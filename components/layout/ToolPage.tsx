@@ -21,6 +21,8 @@ type ToolPageProps = {
   children: ReactNode;
   /** A server-rendered section placed after the explainer, such as worked examples. */
   extra?: ReactNode;
+  /** A whole section of its own after `extra`, such as the e-Doręczenia data. */
+  after?: ReactNode;
 };
 
 const sectionClass = `${toolShellClass} py-[clamp(3.5rem,7vw,4.5rem)]`;
@@ -33,7 +35,7 @@ const ruleClass = "border-t border-[var(--color-border-light)]";
  * Everything except the tool is server-rendered text. That text is what ranks, so it
  * stays plain and complete rather than hidden in the widget.
  */
-export function ToolPage({ content, locale, index, ctas, otherTools, children, extra }: ToolPageProps) {
+export function ToolPage({ content, locale, index, ctas, otherTools, children, extra, after }: ToolPageProps) {
   const { explainer, faq, opero, sources } = content;
 
   return (
@@ -119,6 +121,8 @@ export function ToolPage({ content, locale, index, ctas, otherTools, children, e
       </section>
 
       {extra ? <section aria-labelledby="tool-examples" className={`${sectionClass} ${ruleClass}`}>{extra}</section> : null}
+
+      {after}
 
       {sources ? (
         <section aria-labelledby="tool-sources" className={`${sectionClass} ${ruleClass}`}>

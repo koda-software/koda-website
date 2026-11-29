@@ -7,6 +7,7 @@ import { todayInPoland } from "./business-days";
 import { GOV_REGISTER_PAGE } from "./e-delivery";
 import { buildSnapshot, extractRegisterData, snapshotRows, validateRegister, type RegisterRow, type Snapshot } from "./e-delivery-register";
 import { buildIndex, type SearchIndex } from "./e-delivery-search";
+import { mergeStatsPoints, registerStats, type StatsPoint } from "./e-delivery-stats";
 
 /**
  * Where the institutions list comes from on the server.
@@ -26,6 +27,8 @@ const MANIFEST_PATH = "e-delivery/manifest.json";
 const SNAPSHOT_PATH = "e-delivery/snapshot.json.gz";
 const HISTORY_PREFIX = "e-delivery/snapshots/";
 const HISTORY_KEEP = 10;
+/** The counts of every list version the sync has seen, for the data section. Never pruned (~1.5 kB a point). */
+const STATS_HISTORY_PATH = "e-delivery/stats-history.json";
 const USER_AGENT = "KodaSoft e-delivery sync";
 
 const BLOB_CHECK_MS = 10 * 60 * 1000;
@@ -133,6 +136,31 @@ async function pruneHistory() {
   if (old.length) await del(old.map((blob) => blob.url));
 }
 
+/** The points the daily sync has saved, oldest first; empty when Blob has none yet. */
+export async function readStatsHistory(): Promise<StatsPoint[]> {
+  const body = await readBlob(STATS_HISTORY_PATH);
+  if (!body) return [];
+  const parsed = JSON.parse(body.toString("utf8")) as { points?: StatsPoint[] };
+  return Array.isArray(parsed.points) ? parsed.points : [];
+}
+
+/**
+ * Adds the counts for one list version. `replace` overwrites a point of the same date (gov.pl
+ * republished the list); without it an existing point is kept and nothing is written.
+ */
+async function saveStatsPoint(rows: RegisterRow[], listDate: string, fileName: string, replace: boolean) {
+  const saved = await readStatsHistory();
+  if (!replace && saved.some((point) => point.listDate === listDate)) return;
+  const point: StatsPoint = { ...registerStats(rows, listDate, fileName), source: GOV_REGISTER_PAGE };
+  const others = saved.filter((existing) => existing.listDate !== listDate);
+  await writeBlob(STATS_HISTORY_PATH, JSON.stringify({ points: mergeStatsPoints([point], others) }), "application/json");
+}
+
+function logStatsFailure(error: unknown) {
+  // The snapshot is already in place; a failed stats write only costs one point on the chart until the next run.
+  console.error(`e-delivery stats history not saved: ${error instanceof Error ? error.message : String(error)}`);
+}
+
 export type SyncResult =
   | { status: "updated" | "unchanged" | "not-modified"; manifest: Manifest }
   | { status: "failed"; error: string; manifest: Manifest | null };
@@ -174,6 +202,8 @@ export async function syncSnapshot(): Promise<SyncResult> {
 
     if (manifest?.sha256 === hash) {
       await writeManifest(next);
+      // Fills the point in if an earlier run could not write it.
+      await saveStatsPoint(result.rows, result.listDate, data.fileName, false).catch(logStatsFailure);
       return { status: "unchanged", manifest: next };
     }
 
@@ -182,6 +212,7 @@ export async function syncSnapshot(): Promise<SyncResult> {
     await writeBlob(`${HISTORY_PREFIX}${result.listDate}.json.gz`, gz, "application/gzip");
     await writeManifest(next);
     await pruneHistory().catch(() => undefined);
+    await saveStatsPoint(result.rows, result.listDate, data.fileName, true).catch(logStatsFailure);
     return { status: "updated", manifest: next };
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);

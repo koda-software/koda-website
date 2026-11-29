@@ -7,6 +7,7 @@ import { amountInWordsLabels, amountInWordsPage } from "@/content/pl/tools/amoun
 import { b2bVsEmploymentLabels, b2bVsEmploymentPage } from "@/content/pl/tools/b2b-vs-employment";
 import { counterpartyLabels } from "@/content/pl/tools/counterparty";
 import { eDeliveryLabels, eDeliveryPage } from "@/content/pl/tools/e-delivery";
+import { eDeliveryStatsContent, eDeliveryStatsCsvPath } from "@/content/pl/tools/e-delivery-stats";
 import { jpkViewerLabels, jpkViewerPage } from "@/content/pl/tools/jpk-viewer";
 import { ksefViewerLabels } from "@/content/pl/tools/ksef-viewer";
 import { lateInterestLabels, lateInterestPage } from "@/content/pl/tools/late-interest";
@@ -24,6 +25,7 @@ import { B2bVsEmployment } from "@/components/tools/B2bVsEmployment";
 import { CounterpartyCheck } from "@/components/tools/CounterpartyCheck";
 import { EDeliveryPopular, loadPopularInstitutions } from "@/components/tools/EDeliveryPopular";
 import { EDeliverySearch } from "@/components/tools/EDeliverySearch";
+import { EDeliveryStats } from "@/components/tools/EDeliveryStats";
 import { JpkMarkers } from "@/components/tools/JpkMarkers";
 import { JpkViewer } from "@/components/tools/JpkViewer";
 import { KsefViewer } from "@/components/tools/KsefViewer";
@@ -38,7 +40,10 @@ import { WorkingTime } from "@/components/tools/WorkingTime";
 import { WorkingTimeYears } from "@/components/tools/WorkingTimeYears";
 import { todayInPoland } from "@/lib/tools/business-days";
 import { workingTimeYears } from "@/lib/tools/working-time";
-import { BreadcrumbJsonLd, FaqJsonLd, ToolJsonLd } from "@/lib/seo/json-ld";
+import { BreadcrumbJsonLd, DatasetJsonLd, FaqJsonLd, ToolJsonLd } from "@/lib/seo/json-ld";
+import { GOV_REGISTER_PAGE } from "@/lib/tools/e-delivery";
+import { STAT_CATEGORIES } from "@/lib/tools/e-delivery-stats";
+import { loadStatsSeries, type StatsPoint } from "@/lib/tools/e-delivery-stats-data";
 import { createToolPageMetadata } from "@/lib/seo/metadata";
 import { localizePath } from "@/lib/i18n/routes";
 import { getToolAlternatePaths, localizeToolPath, toolFromSlug, toolKeys, toolSlugs, type ToolKey } from "@/lib/i18n/tools";
@@ -46,6 +51,9 @@ import { nbpCurrencyOptions } from "@/lib/tools/nbp";
 
 /** Only the tools that exist are valid children of the tools index. */
 export const dynamicParams = false;
+
+// Rebuilt at most once a day: the e-Doręczenia list (popular offices, data section) changes on working days.
+export const revalidate = 86400;
 
 export function generateStaticParams() {
   return toolKeys.map((tool) => ({ slug: toolSlugs[tool].pl }));
@@ -71,6 +79,7 @@ export default async function PlToolPage({ params }: PageProps<"/pl/narzedzia/[s
   const content = toolPages[tool];
   const path = localizeToolPath("pl", tool);
   const alternates = getToolAlternatePaths(tool);
+  const stats = tool === "eDelivery" ? await loadStatsSeries() : null;
 
   return (
     <>
@@ -83,6 +92,7 @@ export default async function PlToolPage({ params }: PageProps<"/pl/narzedzia/[s
       />
       <FaqJsonLd items={content.faq.items} />
       <ToolJsonLd description={content.seo.description} locale="pl" name={content.navLabel} path={path} />
+      {stats ? <EDeliveryDatasetJsonLd path={path} points={stats} /> : null}
       <PageShell
         locale="pl"
         page="tools"
@@ -93,6 +103,7 @@ export default async function PlToolPage({ params }: PageProps<"/pl/narzedzia/[s
         <ToolPage
           content={content}
           ctas={toolCtas(tool)}
+          after={stats ? <EDeliveryStats points={stats} /> : undefined}
           extra={await toolExtra(tool)}
           index={{ href: localizePath("pl", "tools"), label: toolsIndexContent.navLabel, breadcrumbLabel: toolsIndexContent.breadcrumbLabel }}
           locale="pl"
@@ -102,6 +113,23 @@ export default async function PlToolPage({ params }: PageProps<"/pl/narzedzia/[s
         </ToolPage>
       </PageShell>
     </>
+  );
+}
+
+/** The e-Doręczenia data section as a schema.org Dataset, so Google Dataset Search can list it. */
+function EDeliveryDatasetJsonLd({ path, points }: { path: string; points: StatsPoint[] }) {
+  return (
+    <DatasetJsonLd
+      basedOn={GOV_REGISTER_PAGE}
+      csvPath={eDeliveryStatsCsvPath}
+      dateModified={points[points.length - 1].listDate}
+      description={eDeliveryStatsContent.description}
+      keywords={["e-Doręczenia", "adres do e-Doręczeń", "podmioty publiczne", "urzędy", "Polska"]}
+      name={eDeliveryStatsContent.title}
+      path={path}
+      temporalCoverage={`${points[0].listDate}/${points[points.length - 1].listDate}`}
+      variables={["Liczba podmiotów publicznych z adresem do e-Doręczeń", ...STAT_CATEGORIES.map((category) => category.label)]}
+    />
   );
 }
 

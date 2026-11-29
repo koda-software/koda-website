@@ -139,7 +139,8 @@ export function validateRegister(
   previousRows: number | null,
   today: string,
   previousListDate: string | null,
-  options: { minRows?: number } = {},
+  // checkRegons: false is for counting old lists only (the 20.12.2024 one lost its leading zeros).
+  options: { minRows?: number; checkRegons?: boolean } = {},
 ): ValidationResult {
   if (data.columns.join(";") !== REGISTER_COLUMNS.join(";")) return { ok: false, error: `columns changed: ${data.columns.join(";")}` };
 
@@ -173,7 +174,7 @@ export function validateRegister(
 
   const dropped = body.length - rows.length;
   if (rows.length < body.length * 0.995) return { ok: false, error: `${dropped} of ${body.length} rows have no valid ADE` };
-  if (regonOk < body.length * 0.99) return { ok: false, error: `${body.length - regonOk} rows have a malformed REGON` };
+  if (options.checkRegons !== false && regonOk < body.length * 0.99) return { ok: false, error: `${body.length - regonOk} rows have a malformed REGON` };
 
   return { ok: true, rows, listDate, dropped };
 }

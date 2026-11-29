@@ -66,6 +66,51 @@ export function FaqJsonLd({ items }: { items: Array<{ question: string; answer: 
   );
 }
 
+/** A data page as a schema.org Dataset, so Google Dataset Search can list it. */
+export function DatasetJsonLd({
+  name,
+  description,
+  path,
+  csvPath,
+  basedOn,
+  temporalCoverage,
+  dateModified,
+  keywords,
+  variables,
+}: {
+  name: string;
+  description: string;
+  path: string;
+  csvPath: string;
+  basedOn: string;
+  temporalCoverage: string;
+  dateModified: string;
+  keywords: string[];
+  variables: string[];
+}) {
+  return (
+    <JsonLd
+      data={{
+        "@context": "https://schema.org",
+        "@type": "Dataset",
+        name,
+        description,
+        url: absoluteUrl(path),
+        inLanguage: "pl",
+        isAccessibleForFree: true,
+        keywords,
+        isBasedOn: basedOn,
+        temporalCoverage,
+        dateModified,
+        spatialCoverage: { "@type": "Place", name: "Polska" },
+        variableMeasured: variables,
+        creator: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
+        distribution: [{ "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: absoluteUrl(csvPath) }],
+      }}
+    />
+  );
+}
+
 export function BreadcrumbJsonLd({ items }: { items: Array<{ name: string; path: string }> }) {
   return (
     <JsonLd
