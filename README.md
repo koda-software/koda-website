@@ -25,6 +25,18 @@ The 2026-10-02 cutover stays in `snapshot` mode; automatic/nightly refresh is de
 
 The `mdast-util-to-markdown` override in `pnpm-workspace.yaml` preserves the docs renderer's working 2.1.2 behavior: 2.1.3 causes recursive stringification with the pinned Fumadocs release. Upgrade these together with runtime checks.
 
+## Developer portal
+
+`/docs/{locale}/developer` is the developer portal: its own collection (`content/developer`, never part of the product docs snapshot, search or sitemaps), layout and look. The home page and each section's landing page are public and static (`/developer-sitemap.xml`). A section whose `meta.json` declares `"scope"` is gated: its other pages render per request only for a browser whose `opero_developer` session holds that scope, and its screenshots live in `assets/developer` and are served by `/docs/developer/_assets/...` under the same check. Opero opens a session by sending the browser to `/docs/{locale}/developer/access?ticket=…&next=…` with a ticket signed by Kodasoft Hub. Plan: vault `opero/extensions/extensions-developer-portal-plan.md`.
+
+Environment (Vercel Production and Preview; `.env.local` to try access locally):
+
+- `HUB_JWKS_URL`: Hub's developer key set, `https://<hub>/.well-known/koda-developer-keys.json`.
+- `HUB_ISSUER`: the issuer Hub signs tickets with.
+- `DEVELOPER_SESSION_SECRET`: at least 32 random characters, signs the session cookie. Changing it ends every session.
+
+Without them the gated sections stay locked for everyone and the logs say which variable is missing; the public pages work as before. `pnpm build` ends with `scripts/developer/check-leaks.mjs`, which fails when a gated page or screenshot reaches the static output, the sitemaps, `static.json`, `llms.txt`, the docs snapshot or `public/`.
+
 ## Search and deployment verification
 
 Production Algolia synchronization retains the existing postbuild timing. It runs only on Vercel Production, validates both exports before writing, and supports `SKIP_ALGOLIA_SYNC=1`. Production requires `ALGOLIA_ADMIN_API_KEY`; never provide it to Preview or browser code. Public search uses `NEXT_PUBLIC_ALGOLIA_APP_ID`, `NEXT_PUBLIC_ALGOLIA_SEARCH_API_KEY`, and the base `NEXT_PUBLIC_ALGOLIA_INDEX_NAME`, with optional `_EN`/`_PL` overrides.

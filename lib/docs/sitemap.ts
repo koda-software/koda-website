@@ -2,7 +2,7 @@ import { locales } from '@/lib/docs/i18n';
 import { isPhysicalLocalePage, source } from '@/lib/docs/source';
 import { absoluteUrl } from '@/lib/seo/site';
 
-function xmlEscape(value: string) {
+export function xmlEscape(value: string) {
   return value
     .replaceAll('&', '&amp;')
     .replaceAll('<', '&lt;')

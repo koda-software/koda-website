@@ -51,6 +51,11 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
+  // The gated developer portal screenshots live outside public/ (D14) and are read from disk by
+  // their route, which the file tracer cannot see through a computed path.
+  outputFileTracingIncludes: {
+    "/docs/developer/**": ["./assets/developer/**/*"],
+  },
   env: {
     // Read by lib/deploy-rotation.ts. Written into the bundle here, so a page regenerated
     // after the build still picks the same promo as the page built with it. The deployment
@@ -139,6 +144,17 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       ...movedGuideRedirects(),
+      // The Extensions docs moved into the developer portal (D16).
+      {
+        source: "/docs/:locale(en|pl)/extensions",
+        destination: "/docs/:locale/developer/extensions",
+        permanent: true,
+      },
+      {
+        source: "/docs/:locale(en|pl)/extensions/:path*",
+        destination: "/docs/:locale/developer/extensions/:path*",
+        permanent: true,
+      },
     ];
   },
   async headers() {

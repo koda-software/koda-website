@@ -3,7 +3,7 @@
 //
 // It drives an already running, signed-in Chrome over raw CDP (Node 24's global WebSocket, no
 // dependencies), opens one tab of its own, shoots every entry of shots.json into
-// public/docs/_assets/extensions/<file>, converts it to WebP with tools/get-low and closes only
+// assets/developer/extensions/<file>, converts it to WebP with tools/get-low and closes only
 // the tab it opened. Start the capture browser yourself and sign in there once; this script never
 // launches Chrome, never types credentials and never touches the other tabs:
 //
@@ -20,7 +20,7 @@
 //
 // A shot entry:
 //   {
-//     "file": "overview/extension-overview.webp",    path under public/docs/_assets/extensions
+//     "file": "overview/extension-overview.webp",    path under assets/developer/extensions
 //     "page": "index", "state": "...",               notes for people: the docs page, the state to set up
 //     "url": "/manage/$ORG/extensions/data-ext?tab=overview",      $ORG is replaced
 //     "waitFor": "css selector",                     waited for after navigation (visible)
@@ -43,7 +43,7 @@ import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const siteRoot = path.resolve(here, '../../..');
-const assetsRoot = path.join(siteRoot, 'public/docs/_assets/extensions');
+const assetsRoot = path.join(siteRoot, 'assets/developer/extensions');
 const getLow = path.join(siteRoot, 'tools/get-low');
 
 const CDP_URL = process.env.CDP_URL ?? 'http://127.0.0.1:9333';

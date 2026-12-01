@@ -1,8 +1,11 @@
 @import 'tailwindcss' source(none);
 @source '.';
 @source '../../../../components/docs';
+@source '../../../../components/developer';
 @source '../../../../lib/docs';
 @source '../../../../content/docs';
+@source '../../../../content/developer';
+@source '../../../../lib/developer';
 @import 'fumadocs-ui/css/neutral.css';
 @import 'fumadocs-ui/css/preset.css';
 @import 'fumadocs-openapi/css/preset.css';
@@ -182,4 +185,19 @@
   > div
   a::before {
   display: none;
+}
+
+/* The developer portal (components/developer/portal-shell.tsx): its own accent, so it never reads as the product docs. */
+.opero-developer {
+  --color-fd-primary: hsl(262 72% 52%);
+  --color-fd-primary-foreground: hsl(0 0% 100%);
+  --color-fd-ring: hsl(262 72% 52%);
+  background-image: radial-gradient(60rem 18rem at 50% -6rem, hsl(262 72% 52% / 0.08), transparent);
+}
+
+.dark .opero-developer {
+  --color-fd-primary: hsl(263 90% 74%);
+  --color-fd-primary-foreground: hsl(262 40% 12%);
+  --color-fd-ring: hsl(263 90% 74%);
+  background-image: radial-gradient(60rem 18rem at 50% -6rem, hsl(263 90% 74% / 0.1), transparent);
 }

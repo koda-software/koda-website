@@ -1,0 +1,339 @@
+---
+title: Webhook z usługi
+description: "Zbuduj rozszerzenie Opero, które daje usłudze adres webhooka, sprawdza podpis każdego wywołania i zgłasza zdarzenie wyzwalacza, od którego zaczynają się reguły organizacji."
+---
+
+Ten przewodnik buduje paczkę **Zamówienia ze sklepu**. Zamiast odczytywać sklep co godzinę, jak w przewodniku [Zdarzenia z usługi](/docs/pl/developer/extensions/scheduled-events), paczka daje sklepowi adres, który on sam wywołuje, gdy zamówienia się zmieniają. Każde podpisane wywołanie uruchamia akcję, która zgłasza wyzwalacz **Zmiana zamówienia** (`x-shop-orders.order_changed`) raz dla każdego zamówienia, które jest nowe albo się zmieniło. Organizacja buduje potem na tym wyzwalaczu własne reguły.
+
+<Files>
+  <Folder name="shop-orders" defaultOpen>
+    <File name="extension.yaml" />
+    <Folder name="connection" defaultOpen>
+      <File name="connection.yaml" />
+    </Folder>
+    <Folder name="triggers" defaultOpen>
+      <Folder name="order-changed" defaultOpen>
+        <File name="trigger.yaml" />
+      </Folder>
+    </Folder>
+    <Folder name="actions" defaultOpen>
+      <Folder name="receive-order" defaultOpen>
+        <File name="action.yaml" />
+        <File name="rule.yaml" />
+        <File name="tests.yaml" />
+      </Folder>
+    </Folder>
+    <Folder name="hooks" defaultOpen>
+      <Folder name="order-updates" defaultOpen>
+        <File name="hook.yaml" />
+      </Folder>
+    </Folder>
+    <Folder name="locales" defaultOpen>
+      <File name="pl.yaml" />
+    </Folder>
+  </Folder>
+</Files>
+
+Sklep w tym przewodniku, `shop.example.com`, podpisuje każde wywołanie HMAC-SHA256 swojego sekretu, w nagłówku `X-Shop-Signature`, i podaje identyfikator dostawy w nagłówku `X-Shop-Delivery`. Sekret przechowuje połączenie paczki.
+
+<Steps>
+<Step>
+### Napisz manifest [#write-the-manifest]
+
+```yaml title="extension.yaml"
+manifestVersion: 2
+extension: shop-orders
+version: 1.0.0
+name: Shop orders
+description: Raises an event for every new or changed order the shop reports to its webhook.
+publisher: Your company
+requires:
+  opero: ">=2026.1.0"
+  modules: [rules]
+permissions:
+  network:
+    - host: shop.example.com
+      reason: The shop that calls the webhook URL and signs each call with the connection's secret.
+connection: connection
+
+actions:
+  - actions/receive-order
+triggers:
+  - triggers/order-changed
+hooks:
+  - hooks/order-updates
+
+locales: [pl]
+```
+
+Paczka z połączeniem wymienia co najmniej jeden host, więc wymienia sklep. Jeśli zaczynasz od `opero-ext init shop-orders`, polecenia `opero-ext add trigger` i `opero-ext add hook` zapiszą foldery i ich wpisy tutaj.
+</Step>
+
+<Step>
+### Dodaj połączenie z sekretem [#add-a-connection-with-the-secret]
+
+```yaml title="connection/connection.yaml"
+methods:
+  - method: secret
+    kind: api_token
+    label: Webhook secret
+    fields:
+      webhookSecret: { type: text, label: Webhook signing secret, required: true }
+scopes: { supported: [organization, company], active: selectable }
+```
+
+Webhook czyta sekret z pola `webhookSecret`, które musi mieć każda metoda połączenia. Dzięki `scopes` każda firma może mieć własny sekret; adres firmy sprawdza wtedy jej wartość. Zobacz [Połączenie i sekrety](/docs/pl/developer/extensions/reference/connection-and-secrets).
+</Step>
+
+<Step>
+### Zadeklaruj wyzwalacz [#declare-the-trigger]
+
+```yaml title="triggers/order-changed/trigger.yaml"
+trigger: order_changed
+label: Order changed
+description: The shop reported a new or changed order.
+data:
+  number: { type: text, label: Order number, required: true }
+  status: { type: select, label: Status, options: [open, paid, shipped], required: true }
+config:
+  status: { type: select, label: Only this status, options: [open, paid, shipped], match: status }
+example: { number: A-1, status: paid }
+```
+
+Każde zdarzenie niesie numer i status zamówienia, a autorzy reguł mogą wybrać **Tylko ten status**. Zobacz [Wyzwalacze](/docs/pl/developer/extensions/reference/triggers).
+</Step>
+
+<Step>
+### Dodaj webhook [#add-the-webhook]
+
+```yaml title="hooks/order-updates/hook.yaml"
+hook: order_updates
+label: Order updates
+description: The shop calls this URL when orders change.
+action: receive_order
+forEach: company
+verify:
+  kind: hmac_sha256
+  header: X-Shop-Signature
+  secret: webhookSecret
+  encoding: hex
+  prefix: "sha256="
+dedupe: { header: X-Shop-Delivery }
+respond: 202
+body:
+  orders:
+    type: list
+    items:
+      type: object
+      fields:
+        number: { type: text, required: true }
+        status: { type: text }
+```
+
+| Klucz | Co tu robi |
+| --- | --- |
+| `forEach: company` | Każda firma dostaje własny adres, a zdarzenia z jej adresu należą do niej. |
+| `verify` | Nagłówek `X-Shop-Signature` musi być równy `sha256=` i HMAC-SHA256 surowej treści, liczonemu sekretem `webhookSecret` i zapisanemu szesnastkowo. Inaczej sklep dostaje 401. |
+| `dedupe` | Sklep, który ponowi tę samą dostawę (ten sam `X-Shop-Delivery`) w ciągu 7 dni, dostaje zwykłą odpowiedź, ale nic się nie uruchamia. |
+| `respond: 202` | Sklep dostaje 202 od razu, a akcja działa w tle. |
+| `body` | Opisuje treść sklepu dla typów skryptów. Nie jest sprawdzana, więc nowe pola sklepu niczego nie psują. |
+
+`opero-ext add hook order_updates --for-each company` zapisuje taki plik razem z akcją `order_updates`, która ma skrypt; w tym przewodniku akcja ma własną nazwę i plik reguły. Zobacz [Webhooki](/docs/pl/developer/extensions/reference/hooks).
+</Step>
+
+<Step>
+### Opisz akcję [#describe-the-action]
+
+```yaml title="actions/receive-order/action.yaml"
+action: receive_order
+label: Receive order updates
+description: Raises an order_changed event for each new or changed order the shop sends.
+output:
+  emitted: { type: integer, label: Emitted }
+  unchanged: { type: integer, label: Unchanged }
+run: rule.yaml
+tests: tests.yaml
+```
+
+Akcja nie ma `input`: dostaje [wejście webhooka](/docs/pl/developer/extensions/reference/hooks#the-actions-input), czyli `hook`, `request`, `subject` i `deliveryId`. Nie ma też `expose`: akcji webhooka nie uruchamia nic innego.
+</Step>
+
+<Step>
+### Napisz regułę [#write-the-rule]
+
+```yaml title="actions/receive-order/rule.yaml"
+entryStepId: emit
+steps:
+  - id: emit
+    type: EMIT_EVENT
+    name: Raise order events
+    contextKey: output
+    config:
+      event: order_changed
+      items: "{{ trigger.data.request.body.orders }}"
+      key: number
+      dedupe: true
+edges: []
+```
+
+Treść żądania sklepu jest w `trigger.data.request.body`. Każde zamówienie staje się jednym zdarzeniem w firmie adresu, a dzięki `key: number` i `dedupe: true` zamówienie bez zmian nie jest zgłaszane ponownie. Zobacz [Zgłaszanie zdarzeń](/docs/pl/developer/extensions/reference/raising-events).
+</Step>
+
+<Step>
+### Przetestuj [#test-it]
+
+Dwa przypadki: nowe zamówienie zgłasza zdarzenie, a to samo zamówienie przysłane ponownie nie zgłasza niczego.
+
+```yaml title="actions/receive-order/tests.yaml"
+- name: a new order raises an event
+  input:
+    hook: order_updates
+    request:
+      method: POST
+      headers: { content-type: application/json, x-shop-delivery: d-1, x-shop-signature: "sha256=00" }
+      query: {}
+      body: { orders: [{ number: A-1, status: paid }] }
+      rawBody: null
+    subject: { kind: company, companyId: co_1 }
+    deliveryId: d-1
+  events:
+    - { event: order_changed, key: A-1, data: { number: A-1, status: paid } }
+  returns: { emitted: 1, unchanged: 0 }
+- name: an order sent again raises nothing
+  input:
+    hook: order_updates
+    request:
+      method: POST
+      headers: { content-type: application/json, x-shop-delivery: d-2, x-shop-signature: "sha256=00" }
+      query: {}
+      body: { orders: [{ number: A-1, status: paid }] }
+      rawBody: null
+    subject: { kind: company, companyId: co_1 }
+    deliveryId: d-2
+  seen:
+    - { event: order_changed, key: A-1, data: { number: A-1, status: paid } }
+  events: []
+  returns: { emitted: 0, unchanged: 1 }
+```
+
+`input` to wejście, które przekazałby webhook. Podpis nie jest tu sprawdzany, bo test uruchamia samą akcję. Zobacz [Testy](/docs/pl/developer/extensions/reference/tests).
+</Step>
+
+<Step>
+### Przetłumacz [#translate-it]
+
+```yaml title="locales/pl.yaml"
+extension:
+  name: Zamówienia ze sklepu
+  description: Zgłasza zdarzenie dla każdego nowego lub zmienionego zamówienia, które sklep przekaże swojemu webhookowi.
+permissions:
+  network:
+    shop.example.com: { reason: "Sklep, który wywołuje adres webhooka i podpisuje każde wywołanie sekretem połączenia." }
+connection:
+  methods:
+    secret:
+      label: Sekret webhooka
+      fields:
+        webhookSecret: { label: Sekret podpisu webhooka }
+actions:
+  receive_order:
+    label: Odbiór zmian zamówień
+    description: Zgłasza zdarzenie order_changed dla każdego nowego lub zmienionego zamówienia przysłanego przez sklep.
+    output:
+      emitted: { label: Zgłoszone }
+      unchanged: { label: Bez zmian }
+triggers:
+  order_changed:
+    label: Zmiana zamówienia
+    description: Sklep zgłosił nowe lub zmienione zamówienie.
+    data:
+      number: { label: Numer zamówienia }
+      status: { label: Status }
+    config:
+      status: { label: Tylko ten status }
+hooks:
+  order_updates:
+    label: Zmiany zamówień
+    description: Sklep wywołuje ten adres, gdy zamówienia się zmieniają.
+```
+</Step>
+
+<Step>
+### Zwaliduj, przetestuj i spakuj [#validate-test-and-pack]
+
+```bash title="Terminal"
+opero-ext validate .
+opero-ext test . --server https://opero.example.com/mcp
+opero-ext pack .
+```
+
+```txt title="Wynik"
+shop-orders 1.0.0 is valid.
+Wrote …/shop-orders-1.0.0.zip (3159 bytes)
+```
+</Step>
+</Steps>
+
+## Po instalacji [#after-installing]
+
+[Zainstaluj plik zip](/docs/pl/developer/extensions/install) jak zwykle. Przegląd pokazuje webhook w sekcji **Wywoływane z zewnątrz**: dla kogo są adresy, metody, jak sprawdzane są wywołania i którą akcję uruchamiają. Po instalacji wpisz sekret w połączeniu, a potem na karcie **Konfiguracja** rozszerzenia, w sekcji **Webhooki**, utwórz adres dla każdej firmy, którą obsługuje sklep, i wklej go w ustawieniach webhooków sklepu razem z sekretem.
+
+<Callout type="warn" title="Adres jest sekretem">
+Kto zna adres, może go wywołać; przed fałszywymi wywołaniami chroni dopiero podpis. Gdy adres wycieknie, zmień go: stary przestaje działać od razu.
+</Callout>
+
+## Reguła, która nasłuchuje [#a-rule-that-listens]
+
+W edytorze reguł otwórz wyzwalacz, kliknij **Zmień wyzwalacz** i wybierz **Zmiana zamówienia** w grupie rozszerzenia w sekcji **Integracje**. Opcjonalnie ustaw **Tylko ten status**. Po zapisaniu wyzwalacz reguły wygląda tak:
+
+```json title="Wyzwalacz jednej z reguł organizacji"
+{
+  "trigger": {
+    "type": "x-shop-orders.order_changed",
+    "config": { "status": "paid" }
+  }
+}
+```
+
+Reguła zaczyna się w firmie, której adres wywołał sklep, i odczytuje zamówienie jako `{{ trigger.data.number }}` i `{{ trigger.data.status }}`.
+
+## Odpowiedź od razu [#answering-at-once]
+
+Niektóre usługi sprawdzają nowy adres, zanim zaczną go używać, i czekają na odpowiedź, na przykład powtórzenie przesłanego wyzwania. Webhook z `respond: action` uruchamia wtedy akcję w trakcie wywołania, a jej krok `HTTP_RESPONSE` odpowiada:
+
+```yaml title="hooks/url-check/hook.yaml"
+hook: url_check
+label: URL check
+description: Answers the shop's check of a new webhook URL.
+action: answer_challenge
+forEach: installation
+methods: [GET]
+verify: { kind: none }
+respond: action
+```
+
+```yaml title="actions/answer-challenge/rule.yaml"
+entryStepId: answer
+steps:
+  - id: answer
+    type: HTTP_RESPONSE
+    name: Echo the challenge
+    config:
+      status: 200
+      headers: { content-type: text/plain }
+      body: "{{ trigger.data.request.query.challenge }}"
+edges: []
+```
+
+Akcja ma na to 10 sekund. Tylko akcja uruchamiana przez webhook z `respond: action` może używać `HTTP_RESPONSE`. Zobacz [HTTP_RESPONSE](/docs/pl/developer/extensions/reference/hooks#http_response).
+
+## Dalej [#next]
+
+<Cards>
+  <Card title="Webhooki" href="/docs/pl/developer/extensions/reference/hooks">
+    Wszystkie klucze `hook.yaml`, rodzaje sprawdzania, odpowiedzi, adresy i kody.
+  </Card>
+  <Card title="Zdarzenia z usługi" href="/docs/pl/developer/extensions/scheduled-events">
+    Gdy usługa nie wywołuje adresów: odczyt co godzinę.
+  </Card>
+</Cards>

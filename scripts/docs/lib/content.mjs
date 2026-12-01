@@ -117,11 +117,22 @@ export function validateCandidate(candidate, accepted, exceptions, maxDrop = 10)
 export function checkLinks(root) {
   const problems = [];
   const docsRoot = path.join(root, 'content/docs');
-  const all = files(docsRoot);
-  const urls = new Set(all.filter((file) => /\.mdx?$/.test(file)).map((file) => {
-    const slug = path.relative(docsRoot, file).replaceAll('\\', '/').replace(/\.mdx?$/, '').replace(/(^|\/)index$/, '');
-    return `/docs/${slug}`;
-  }));
+  // The developer portal (content/developer, /docs/{locale}/developer/...) is a collection of its own;
+  // its pages and the product docs may link to each other.
+  const developerRoot = path.join(root, 'content/developer');
+  const developerFiles = existsSync(developerRoot) ? files(developerRoot) : [];
+  const assetsRoot = path.join(root, 'assets/developer');
+  const docsFiles = files(docsRoot);
+  const all = [...docsFiles, ...developerFiles];
+  const slugOf = (base, file) => path.relative(base, file).replaceAll('\\', '/').replace(/\.mdx?$/, '').replace(/(^|\/)index$/, '');
+  const urls = new Set([
+    ...docsFiles.filter((file) => /\.mdx?$/.test(file)).map((file) => `/docs/${slugOf(docsRoot, file)}`),
+    ...developerFiles.filter((file) => /\.mdx?$/.test(file)).map((file) => {
+      const [locale, ...rest] = slugOf(developerRoot, file).split('/');
+      return [`/docs/${locale}/developer`, ...rest.filter(Boolean)].join('/');
+    }),
+    ...(developerFiles.length ? locales.map((locale) => `/docs/${locale}/developer`) : []),
+  ]);
   for (const file of all) if (/\.(mdx?|json)$/.test(file)) {
     const lines = readFileSync(file, 'utf8').split('\n');
     let fenced = false;
@@ -135,6 +146,9 @@ export function checkLinks(root) {
       // Every internal docs link must land on a page that exists, so crawlers never find a 404.
       for (const [, target] of line.matchAll(/(?:\]\(|href=\{?["'`])(\/docs\/(?:en|pl)[^\s)"'`#?]*)/g))
         if (!urls.has(target.replace(/\/$/, ''))) problems.push(`${file}:${index + 1}: docs link to missing page ${target}`);
+      // Gated screenshots are served from assets/developer by /docs/developer/_assets/... (never public/).
+      for (const [, asset] of line.matchAll(/\/docs\/developer\/_assets\/([^\s)"'`#?]+)/g))
+        if (existsSync(assetsRoot) && !existsSync(path.join(assetsRoot, asset))) problems.push(`${file}:${index + 1}: missing developer asset ${asset}`);
     }
   }
   if (problems.length) throw new Error(problems.join('\n'));

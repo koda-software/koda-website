@@ -1,16 +1,13 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import type { ReactNode } from 'react';
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
 
 import './docs.css';
 
 import { Providers } from '@/components/docs/providers';
-import { baseOptions, createI18nProvider } from '@/lib/docs/layout.shared';
+import { createI18nProvider } from '@/lib/docs/layout.shared';
 import { isLocale, locales, type Locale } from '@/lib/docs/i18n';
 import { docsBasePath, docsOgImage, getSiteUrl, siteDescription, siteName } from '@/lib/docs/site';
-import { withoutPageDescriptions } from '@/lib/docs/page-tree';
-import { source } from '@/lib/docs/source';
 
 export const dynamicParams = false;
 
@@ -48,6 +45,11 @@ export const metadata: Metadata = {
   },
 };
 
+/**
+ * The root of everything under /docs/{locale}: the document, fonts, providers and i18n. The product
+ * docs add their sidebar in (product)/layout.tsx and the developer portal its own chrome in
+ * developer/layout.tsx, so neither shows the other's navigation.
+ */
 export default async function RootLayout({
   children,
   params,
@@ -66,14 +68,7 @@ export default async function RootLayout({
   return (
     <html lang={locale} suppressHydrationWarning>
       <body className="flex min-h-screen flex-col">
-        <Providers i18n={createI18nProvider(safeLocale)}>
-          <DocsLayout
-            tree={withoutPageDescriptions(source.pageTree[safeLocale])}
-            {...baseOptions(safeLocale)}
-          >
-            {children}
-          </DocsLayout>
-        </Providers>
+        <Providers i18n={createI18nProvider(safeLocale)}>{children}</Providers>
       </body>
     </html>
   );

@@ -1,0 +1,339 @@
+---
+title: A webhook from a service
+description: "Build an Opero extension that gives a service a webhook URL, checks the signature of every call and raises a trigger event that the organization's rules start on."
+---
+
+This guide builds **Shop orders**. Instead of reading the shop every hour, as in [Events from a service](/docs/en/developer/extensions/scheduled-events), the package gives the shop a URL that the shop calls itself when orders change. Each signed call runs an action that raises the trigger **Order changed** (`x-shop-orders.order_changed`) once for each order that is new or changed. The organization then builds its own rules on that trigger.
+
+<Files>
+  <Folder name="shop-orders" defaultOpen>
+    <File name="extension.yaml" />
+    <Folder name="connection" defaultOpen>
+      <File name="connection.yaml" />
+    </Folder>
+    <Folder name="triggers" defaultOpen>
+      <Folder name="order-changed" defaultOpen>
+        <File name="trigger.yaml" />
+      </Folder>
+    </Folder>
+    <Folder name="actions" defaultOpen>
+      <Folder name="receive-order" defaultOpen>
+        <File name="action.yaml" />
+        <File name="rule.yaml" />
+        <File name="tests.yaml" />
+      </Folder>
+    </Folder>
+    <Folder name="hooks" defaultOpen>
+      <Folder name="order-updates" defaultOpen>
+        <File name="hook.yaml" />
+      </Folder>
+    </Folder>
+    <Folder name="locales" defaultOpen>
+      <File name="pl.yaml" />
+    </Folder>
+  </Folder>
+</Files>
+
+The shop in this guide, `shop.example.com`, signs each call with an HMAC-SHA256 of its secret in the `X-Shop-Signature` header, and sends a delivery id in the `X-Shop-Delivery` header. The package's connection holds the secret.
+
+<Steps>
+<Step>
+### Write the manifest
+
+```yaml title="extension.yaml"
+manifestVersion: 2
+extension: shop-orders
+version: 1.0.0
+name: Shop orders
+description: Raises an event for every new or changed order the shop reports to its webhook.
+publisher: Your company
+requires:
+  opero: ">=2026.1.0"
+  modules: [rules]
+permissions:
+  network:
+    - host: shop.example.com
+      reason: The shop that calls the webhook URL and signs each call with the connection's secret.
+connection: connection
+
+actions:
+  - actions/receive-order
+triggers:
+  - triggers/order-changed
+hooks:
+  - hooks/order-updates
+
+locales: [pl]
+```
+
+A package with a connection lists at least one host, so it lists the shop. Starting from `opero-ext init shop-orders`, `opero-ext add trigger` and `opero-ext add hook` write the folders and their entries here.
+</Step>
+
+<Step>
+### Add a connection with the secret
+
+```yaml title="connection/connection.yaml"
+methods:
+  - method: secret
+    kind: api_token
+    label: Webhook secret
+    fields:
+      webhookSecret: { type: text, label: Webhook signing secret, required: true }
+scopes: { supported: [organization, company], active: selectable }
+```
+
+The webhook reads its secret from the `webhookSecret` field, which every method of the connection must have. With `scopes`, each company may have its own secret; a company's URL then checks that company's value. See [Connection and secrets](/docs/en/developer/extensions/reference/connection-and-secrets).
+</Step>
+
+<Step>
+### Declare the trigger
+
+```yaml title="triggers/order-changed/trigger.yaml"
+trigger: order_changed
+label: Order changed
+description: The shop reported a new or changed order.
+data:
+  number: { type: text, label: Order number, required: true }
+  status: { type: select, label: Status, options: [open, paid, shipped], required: true }
+config:
+  status: { type: select, label: Only this status, options: [open, paid, shipped], match: status }
+example: { number: A-1, status: paid }
+```
+
+Each event carries the order's number and status, and rule authors may choose **Only this status**. See [Triggers](/docs/en/developer/extensions/reference/triggers).
+</Step>
+
+<Step>
+### Add the webhook
+
+```yaml title="hooks/order-updates/hook.yaml"
+hook: order_updates
+label: Order updates
+description: The shop calls this URL when orders change.
+action: receive_order
+forEach: company
+verify:
+  kind: hmac_sha256
+  header: X-Shop-Signature
+  secret: webhookSecret
+  encoding: hex
+  prefix: "sha256="
+dedupe: { header: X-Shop-Delivery }
+respond: 202
+body:
+  orders:
+    type: list
+    items:
+      type: object
+      fields:
+        number: { type: text, required: true }
+        status: { type: text }
+```
+
+| Key | What it does here |
+| --- | --- |
+| `forEach: company` | Each company gets its own URL, and the events from its URL belong to it. |
+| `verify` | The `X-Shop-Signature` header must equal `sha256=` and the HMAC-SHA256 of the raw body, made with the `webhookSecret` secret and written in hex. Otherwise the shop gets 401. |
+| `dedupe` | When the shop sends the same delivery again (the same `X-Shop-Delivery`) within 7 days, it gets the usual answer but nothing runs. |
+| `respond: 202` | The shop gets 202 at once, and the action runs in the background. |
+| `body` | Describes the shop's body for the script types. It is not checked, so new fields from the shop break nothing. |
+
+`opero-ext add hook order_updates --for-each company` writes such a file together with an `order_updates` action that has a script; in this guide the action has its own name and a rule file. See [Webhooks](/docs/en/developer/extensions/reference/hooks).
+</Step>
+
+<Step>
+### Describe the action
+
+```yaml title="actions/receive-order/action.yaml"
+action: receive_order
+label: Receive order updates
+description: Raises an order_changed event for each new or changed order the shop sends.
+output:
+  emitted: { type: integer, label: Emitted }
+  unchanged: { type: integer, label: Unchanged }
+run: rule.yaml
+tests: tests.yaml
+```
+
+The action has no `input`: it gets the [webhook input](/docs/en/developer/extensions/reference/hooks#the-actions-input), that is `hook`, `request`, `subject` and `deliveryId`. It has no `expose` either: nothing else runs a webhook's action.
+</Step>
+
+<Step>
+### Write the rule
+
+```yaml title="actions/receive-order/rule.yaml"
+entryStepId: emit
+steps:
+  - id: emit
+    type: EMIT_EVENT
+    name: Raise order events
+    contextKey: output
+    config:
+      event: order_changed
+      items: "{{ trigger.data.request.body.orders }}"
+      key: number
+      dedupe: true
+edges: []
+```
+
+The shop's request body is in `trigger.data.request.body`. Each order becomes one event in the URL's company, and with `key: number` and `dedupe: true` an unchanged order is not raised again. See [Raising events](/docs/en/developer/extensions/reference/raising-events).
+</Step>
+
+<Step>
+### Test it
+
+Two cases: a new order raises an event, and the same order sent again raises nothing.
+
+```yaml title="actions/receive-order/tests.yaml"
+- name: a new order raises an event
+  input:
+    hook: order_updates
+    request:
+      method: POST
+      headers: { content-type: application/json, x-shop-delivery: d-1, x-shop-signature: "sha256=00" }
+      query: {}
+      body: { orders: [{ number: A-1, status: paid }] }
+      rawBody: null
+    subject: { kind: company, companyId: co_1 }
+    deliveryId: d-1
+  events:
+    - { event: order_changed, key: A-1, data: { number: A-1, status: paid } }
+  returns: { emitted: 1, unchanged: 0 }
+- name: an order sent again raises nothing
+  input:
+    hook: order_updates
+    request:
+      method: POST
+      headers: { content-type: application/json, x-shop-delivery: d-2, x-shop-signature: "sha256=00" }
+      query: {}
+      body: { orders: [{ number: A-1, status: paid }] }
+      rawBody: null
+    subject: { kind: company, companyId: co_1 }
+    deliveryId: d-2
+  seen:
+    - { event: order_changed, key: A-1, data: { number: A-1, status: paid } }
+  events: []
+  returns: { emitted: 0, unchanged: 1 }
+```
+
+`input` is what the webhook would pass. No signature is checked here, because a test runs the action alone. See [Tests](/docs/en/developer/extensions/reference/tests).
+</Step>
+
+<Step>
+### Translate it
+
+```yaml title="locales/pl.yaml"
+extension:
+  name: Zamówienia ze sklepu
+  description: Zgłasza zdarzenie dla każdego nowego lub zmienionego zamówienia, które sklep przekaże swojemu webhookowi.
+permissions:
+  network:
+    shop.example.com: { reason: "Sklep, który wywołuje adres webhooka i podpisuje każde wywołanie sekretem połączenia." }
+connection:
+  methods:
+    secret:
+      label: Sekret webhooka
+      fields:
+        webhookSecret: { label: Sekret podpisu webhooka }
+actions:
+  receive_order:
+    label: Odbiór zmian zamówień
+    description: Zgłasza zdarzenie order_changed dla każdego nowego lub zmienionego zamówienia przysłanego przez sklep.
+    output:
+      emitted: { label: Zgłoszone }
+      unchanged: { label: Bez zmian }
+triggers:
+  order_changed:
+    label: Zmiana zamówienia
+    description: Sklep zgłosił nowe lub zmienione zamówienie.
+    data:
+      number: { label: Numer zamówienia }
+      status: { label: Status }
+    config:
+      status: { label: Tylko ten status }
+hooks:
+  order_updates:
+    label: Zmiany zamówień
+    description: Sklep wywołuje ten adres, gdy zamówienia się zmieniają.
+```
+</Step>
+
+<Step>
+### Validate, test and pack
+
+```bash title="Terminal"
+opero-ext validate .
+opero-ext test . --server https://opero.example.com/mcp
+opero-ext pack .
+```
+
+```txt title="Output"
+shop-orders 1.0.0 is valid.
+Wrote …/shop-orders-1.0.0.zip (3159 bytes)
+```
+</Step>
+</Steps>
+
+## After installing
+
+[Install the zip](/docs/en/developer/extensions/install) as usual. The review shows the webhook under **Called from outside**: whom its URLs are for, the methods, how calls are checked and which action they run. After installing, enter the secret in the connection, then on the extension's **Configuration** tab, in the **Webhooks** section, create a URL for each company the shop serves and paste it into the shop's webhook settings together with the secret.
+
+<Callout type="warn" title="The URL is a secret">
+Whoever knows the URL can call it; only the signature keeps out forged calls. If a URL leaks, rotate it: the old one stops working at once.
+</Callout>
+
+## A rule that listens
+
+In the rule editor, open the trigger, click **Change trigger** and pick **Order changed** in the extension's group under **Integrations**. Optionally set **Only this status**. Once saved, the rule's trigger looks like this:
+
+```json title="The trigger of one of the organization's rules"
+{
+  "trigger": {
+    "type": "x-shop-orders.order_changed",
+    "config": { "status": "paid" }
+  }
+}
+```
+
+The rule starts in the company whose URL the shop called, and reads the order as `{{ trigger.data.number }}` and `{{ trigger.data.status }}`.
+
+## Answering at once
+
+Some services check a new URL before using it and wait for an answer, such as the challenge they sent, echoed back. A webhook with `respond: action` then runs the action during the call, and its `HTTP_RESPONSE` step answers:
+
+```yaml title="hooks/url-check/hook.yaml"
+hook: url_check
+label: URL check
+description: Answers the shop's check of a new webhook URL.
+action: answer_challenge
+forEach: installation
+methods: [GET]
+verify: { kind: none }
+respond: action
+```
+
+```yaml title="actions/answer-challenge/rule.yaml"
+entryStepId: answer
+steps:
+  - id: answer
+    type: HTTP_RESPONSE
+    name: Echo the challenge
+    config:
+      status: 200
+      headers: { content-type: text/plain }
+      body: "{{ trigger.data.request.query.challenge }}"
+edges: []
+```
+
+The action has 10 seconds for this. Only an action that a webhook with `respond: action` runs may use `HTTP_RESPONSE`. See [HTTP_RESPONSE](/docs/en/developer/extensions/reference/hooks#http_response).
+
+## Next
+
+<Cards>
+  <Card title="Webhooks" href="/docs/en/developer/extensions/reference/hooks">
+    Every `hook.yaml` key, the verify kinds, the answers, the URLs and the codes.
+  </Card>
+  <Card title="Events from a service" href="/docs/en/developer/extensions/scheduled-events">
+    When the service calls no URLs: reading it every hour.
+  </Card>
+</Cards>
