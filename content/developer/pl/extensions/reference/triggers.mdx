@@ -120,7 +120,7 @@ Gdy rozszerzenie działa, wyzwalacz jest w edytorze reguł typem `x-<key>.<trigg
 | Firma | Zdarzenie zgłoszone w uruchomieniu dla firmy uruchamia reguły tej firmy. Zdarzenie zgłoszone bez firmy uruchamia tylko reguły, które nie są ograniczone do wybranych firm. |
 | Wykonawca | Zdarzenie pochodzi od rozszerzenia, więc reguła działa jako rozszerzenie. |
 | Co najmniej raz | To samo zdarzenie może przyjść dwa razy. Pisz reguły tak, żeby drugie uruchomienie niczego nie zmieniało: znajdź rekord po kluczu i zaktualizuj go albo utwórz, gdy go brakuje. |
-| Gdy rozszerzenie nie działa | Wyzwalacza brakuje w edytorze reguł i żadne zdarzenie nie uruchamia reguły, nawet zgłoszone, zanim rozszerzenie stanęło. Reguła, która ma ten wyzwalacz, go zachowuje. Zobacz [Stany](/docs/pl/developer/extensions/after-install#states). |
+| Gdy rozszerzenie nie działa | Wyzwalacza brakuje w edytorze reguł i żadne zdarzenie nie uruchamia reguły, nawet zgłoszone, zanim rozszerzenie stanęło. Reguła, która ma ten wyzwalacz, go zachowuje. Zobacz [Stany](/docs/pl/extensions/after-install#states). |
 
 ## Aktualizacje [#upgrades]
 
@@ -130,7 +130,7 @@ Gdy rozszerzenie działa, wyzwalacz jest w edytorze reguł typem `x-<key>.<trigg
 | Usunięto pola danych najwyższego poziomu wyzwalacza, którego używa reguła | Ostrzeżenie. Reguły nie są przeszukiwane pod kątem miejsc, w których odczytują te pola. | `trigger.data_field_removed` |
 | Dodano wyzwalacz albo zmieniły się etykiety, filtry lub przykład | Nic do potwierdzenia poza przeglądem. | |
 
-Wyzwalacz zachowuje tożsamość, dopóki jego nazwa `trigger` się nie zmienia, więc foldery można dowolnie przemianowywać. Odinstalowanie poddaje kwarantannie aktywne reguły na wyzwalaczach rozszerzenia. Co widzi administrator, opisuje strona [Aktualizacja i odinstalowanie](/docs/pl/developer/extensions/upgrade-and-uninstall#what-a-new-version-can-change).
+Wyzwalacz zachowuje tożsamość, dopóki jego nazwa `trigger` się nie zmienia, więc foldery można dowolnie przemianowywać. Odinstalowanie poddaje kwarantannie aktywne reguły na wyzwalaczach rozszerzenia. Co widzi administrator, opisuje strona [Aktualizacja i odinstalowanie](/docs/pl/extensions/upgrade-and-uninstall#what-a-new-version-can-change).
 
 ## Tłumaczenia [#translations]
 

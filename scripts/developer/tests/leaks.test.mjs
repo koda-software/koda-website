@@ -11,7 +11,8 @@ const repo = process.cwd();
 test('the repository keeps every gated page and screenshot out of public/ and the docs snapshot', () => {
   const inventory = gatedInventory(repo);
   assert.ok(inventory.pages.length > 40, 'the Extensions pages are inventoried');
-  assert.ok(inventory.assets.length > 20, 'the Extensions screenshots are inventoried');
+  // The "Use extensions" pages and their screenshots are public product docs; the rest stay gated.
+  assert.ok(inventory.assets.length > 10, 'the Extensions screenshots are inventoried');
   assert.ok(!inventory.pages.some((page) => page.url.endsWith('/extensions')), 'the landing page is public');
   assert.deepEqual(findLeaks(repo, { buildDir: path.join(repo, '.no-build-here') }), []);
 });

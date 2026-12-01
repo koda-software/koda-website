@@ -9,7 +9,9 @@ import { getDeveloperMDXComponents } from '@/components/developer/mdx';
 import { PortalShell } from '@/components/developer/portal-shell';
 import { SectionStatus } from '@/components/developer/section-status';
 import { developerText } from '@/lib/developer/messages';
+import { currentDeveloperSession } from '@/lib/developer/access';
 import { sectionScope } from '@/lib/developer/sections';
+import { hasScope } from '@/lib/developer/session';
 import {
   developerSource,
   getSections,
@@ -60,8 +62,8 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 }
 
 /**
- * A section's landing page (static, public, indexable): what the section is and how to get in. For a
- * gated section the sidebar shows only the public pages; the full one comes with access.
+ * A section's landing page (public, indexable): what the section is and how to get in. For a gated
+ * section the sidebar shows only the public pages unless the visitor's session holds its scope.
  */
 export default async function SectionLanding({ params }: { params: Promise<Params> }) {
   const { locale: raw, section } = await params;
@@ -73,7 +75,10 @@ export default async function SectionLanding({ params }: { params: Promise<Param
   const text = developerText(locale);
   const scope = sectionScope(section) ?? null;
   const summary = getSections(locale).find((item) => item.key === section);
-  const tree = scope ? publicTree(locale, text.homeLabel) : (sectionTree(locale, section) ?? publicTree(locale, text.homeLabel));
+  // A visitor with the section's scope gets its whole sidebar here too, as on every page inside it;
+  // everyone else only the public pages. Reading the session renders this page per request.
+  const open = !scope || hasScope(await currentDeveloperSession(), scope);
+  const tree = (open ? sectionTree(locale, section) : null) ?? publicTree(locale, text.homeLabel);
   const MDX = page.data.body;
 
   return (

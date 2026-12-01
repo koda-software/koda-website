@@ -45,7 +45,8 @@ export function getSections(locale: Locale): SectionSummary[] {
   return sectionFolders(locale).map((folder) => {
     const key = folderKey(folder, locale);
     const landing = developerSource.getPage([key], locale);
-    const firstPage = firstPageOf(folder);
+    // meta.json lists the landing page (`index`) among the section's pages: skip it.
+    const firstPage = firstPageOf(folder, landing?.url);
 
     return {
       key,
@@ -99,12 +100,12 @@ function folderKey(folder: PageTree.Folder, locale: Locale): string {
   return url.slice(portalHomePath(locale).length + 1).split('/')[0];
 }
 
-function firstPageOf(folder: PageTree.Folder): PageTree.Item | undefined {
+function firstPageOf(folder: PageTree.Folder, skipUrl?: string): PageTree.Item | undefined {
   for (const node of folder.children) {
-    if (node.type === 'page' && !node.external) return node;
+    if (node.type === 'page' && !node.external && node.url !== skipUrl) return node;
     if (node.type === 'folder') {
-      const page = node.index ?? firstPageOf(node);
-      if (page) return page;
+      const page = node.index ?? firstPageOf(node, skipUrl);
+      if (page && page.url !== skipUrl) return page;
     }
   }
 

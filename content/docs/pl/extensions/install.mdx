@@ -19,7 +19,7 @@ Ta strona prowadzi od pliku zip do zainstalowanego rozszerzenia, gotowego do kon
 
 | Rodzaj | Oznaczenie | Kto ją dodaje |
 | --- | --- | --- |
-| Paczka prywatna | **Pakiet prywatny** | Ktoś z twojej organizacji przesyła plik zip. Zainstalować ją może tylko twoja organizacja. |
+| Paczka prywatna | **Paczka prywatna** | Ktoś z twojej organizacji przesyła plik zip. Zainstalować ją może tylko twoja organizacja. |
 | Paczka z katalogu | **Katalog** | Administrator instalacji przesyła ją i udostępnia organizacjom. Niczego nie przesyłasz. |
 
 Oba rodzaje czekają w sekcji **Dostępne do instalacji**, dopóki ktoś ich nie zainstaluje.
@@ -30,9 +30,9 @@ Oba rodzaje czekają w sekcji **Dostępne do instalacji**, dopóki ktoś ich nie
 <Step>
 ### Prześlij plik zip [#upload-the-zip]
 
-Na ekranie **Rozszerzenia** kliknij **Prześlij pakiet** i wybierz plik zip o rozmiarze do 10 MB. Opero sprawdza paczkę i uruchamia jej testy kontraktowe, zanim cokolwiek zapisze.
+Na ekranie **Rozszerzenia** kliknij **Prześlij paczkę** i wybierz plik zip o rozmiarze do 10 MB. Opero sprawdza paczkę i uruchamia jej testy kontraktowe, zanim cokolwiek zapisze.
 
-![Okno przesyłania po sprawdzeniu: paczka gotowa do przesłania, wszystkie testy kontraktowe zaliczone](/docs/developer/_assets/extensions/install/upload-checked.webp)
+![Okno przesyłania po sprawdzeniu: paczka gotowa do przesłania, wszystkie testy kontraktowe zaliczone](/docs/_assets/extensions/install/upload-checked.webp)
 
 **Gotowe do przesłania** oznacza, że paczka jest poprawna. Gdy sprawdzenie znajdzie problemy, każdy jest wymieniony z plikiem i kodem; popraw je w paczce i wybierz plik ponownie.
 </Step>
@@ -41,11 +41,11 @@ Na ekranie **Rozszerzenia** kliknij **Prześlij pakiet** i wybierz plik zip o ro
 
 Kliknij **Prześlij i przejrzyj**. Paczka zostaje zapisana i od razu otwiera się jej przegląd: przegląd instalacji dla nowej paczki albo przegląd aktualizacji, gdy zainstalowana jest jej wcześniejsza wersja. Przegląd pokazuje wszystko, co paczka zrobi, zanim cokolwiek się zmieni; zobacz [Przegląd instalacji](#the-install-review).
 
-![Przegląd instalacji: werdykt, co dodaje, do czego ma dostęp i co zrobić po instalacji](/docs/developer/_assets/extensions/install/review-dialog.webp)
+![Przegląd instalacji: werdykt, co dodaje, do czego ma dostęp i co zrobić po instalacji](/docs/_assets/extensions/install/review-dialog.webp)
 
-Jeśli zamkniesz przegląd albo paczka pochodzi z katalogu, czeka ona w sekcji **Dostępne do instalacji**. Każda karta mówi, co paczka dodaje i z czym się łączy, a **Szczegóły** otwierają [wizytówkę](/docs/pl/developer/extensions/reference/listing) autora. Kliknij na karcie **Przejrzyj i zainstaluj**, aby ponownie otworzyć przegląd.
+Jeśli zamkniesz przegląd albo paczka pochodzi z katalogu, czeka ona w sekcji **Dostępne do instalacji**. Każda karta mówi, co paczka dodaje i z czym się łączy, a **Szczegóły** otwierają [wizytówkę](/docs/pl/developer/extensions) autora. Kliknij na karcie **Przejrzyj i zainstaluj**, aby ponownie otworzyć przegląd.
 
-![Paczki dostępne do instalacji, każda z informacją, co dodaje i z czym się łączy](/docs/developer/_assets/extensions/install/available-cards.webp)
+![Paczki dostępne do instalacji, każda z informacją, co dodaje i z czym się łączy](/docs/_assets/extensions/install/available-cards.webp)
 </Step>
 <Step>
 ### Zainstaluj [#install]
@@ -57,17 +57,17 @@ Kliknij **Zainstaluj**. Otwiera się strona rozszerzenia z informacją, że zost
 
 **Dokończ konfigurację** wymienia, czego jeszcze brakuje, zanim rozszerzenie zacznie działać, zwykle ustawień i połączenia. Każdy krok ma przycisk, który otwiera właściwe miejsce.
 
-![Lista konfiguracji po instalacji: zostało jeszcze połączenie](/docs/developer/_assets/extensions/install/setup-checklist.webp)
+![Lista konfiguracji po instalacji: zostało jeszcze połączenie](/docs/_assets/extensions/install/setup-checklist.webp)
 
-Przejdź dalej do strony [Działanie zainstalowanego rozszerzenia](/docs/pl/developer/extensions/after-install#configuration).
+Przejdź dalej do strony [Działanie zainstalowanego rozszerzenia](/docs/pl/extensions/after-install#configuration).
 </Step>
 </Steps>
 
-Autorzy mogą też przesyłać i instalować paczki z wiersza poleceń, poleceniami `opero-ext push` i `opero-ext install`; zobacz [Narzędzie wiersza poleceń](/docs/pl/developer/extensions/reference/cli#consent).
+Autorzy mogą też przesyłać i instalować paczki z wiersza poleceń, poleceniami `opero-ext push` i `opero-ext install`; zobacz [Narzędzie wiersza poleceń](/docs/pl/developer/extensions).
 
 ## Przegląd instalacji [#the-install-review]
 
-To samo okno przeglądu pokazuje się przy instalacji, [aktualizacji](/docs/pl/developer/extensions/upgrade-and-uninstall) i ponowieniu polecenia przerwanego w trakcie. Nic się nie zmienia, dopóki nie potwierdzisz.
+To samo okno przeglądu pokazuje się przy instalacji, [aktualizacji](/docs/pl/extensions/upgrade-and-uninstall) i ponowieniu polecenia przerwanego w trakcie. Nic się nie zmienia, dopóki nie potwierdzisz.
 
 | Część | Co z niej wynika |
 | --- | --- |
@@ -91,7 +91,7 @@ Część pojawia się tylko wtedy, gdy paczka ma coś, co do niej należy.
 
 Paczka może prosić o odczyt i zmianę własnych rekordów, uruchamianie swoich zapytań, zmianę kontrahentów, wysyłanie e-maili i powiadomień albo tworzenie dokumentów. Każdy zakres jest opisany stałym zdaniem i uzasadnieniem autora.
 
-![Zakresy danych, o które prosi paczka, każdy z uzasadnieniem autora](/docs/developer/_assets/extensions/install/review-data-access.webp)
+![Zakresy danych, o które prosi paczka, każdy z uzasadnieniem autora](/docs/_assets/extensions/install/review-data-access.webp)
 
 Każda reguła, która używa kroków paczki, może wtedy robić to w firmie, w której działa, bez uprawnień swojego autora.
 
@@ -114,15 +114,15 @@ Jeśli coś się zmieni, gdy okno jest otwarte, na przykład jakaś reguła zacz
 | Ostrzeżenie, że klucze się nakładają | Klucz innego zainstalowanego rozszerzenia nakłada się na klucz tego. Zainstaluj tylko jedno z nich albo poproś autora o inny klucz. |
 | **Gotowe do instalacji** z informacją, że paczka przejmuje część tego, co już masz | Paczka instaluje coś pod nazwą, której już używasz. Przeczytaj ostrzeżenia, a potem potwierdź. |
 
-Kody stojące za każdym problemem są wymienione w [Kodach błędów](/docs/pl/developer/extensions/error-codes#in-the-install-review).
+Kody stojące za każdym problemem są wymienione w [Kodach błędów](/docs/pl/developer/extensions).
 
 ## Dalej [#next]
 
 <Cards>
-  <Card title="Działanie zainstalowanego rozszerzenia" href="/docs/pl/developer/extensions/after-install">
+  <Card title="Działanie zainstalowanego rozszerzenia" href="/docs/pl/extensions/after-install">
     Stan, ustawienia, połączenie i to, co dostają członkowie.
   </Card>
-  <Card title="Aktualizacja i odinstalowanie" href="/docs/pl/developer/extensions/upgrade-and-uninstall">
+  <Card title="Aktualizacja i odinstalowanie" href="/docs/pl/extensions/upgrade-and-uninstall">
     Przejrzyj nową wersję albo usuń rozszerzenie.
   </Card>
 </Cards>

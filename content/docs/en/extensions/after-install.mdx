@@ -3,13 +3,13 @@ title: Run an installed extension
 description: "Check an installed Opero extension's health, complete its settings and connection, follow its schedules and runs, and decide what members can use."
 ---
 
-This page covers an extension from the moment it is installed: its health, its three tabs, what members get, and what stays read-only. To install one, see [Install an extension](/docs/en/developer/extensions/install); to upgrade or remove one, see [Upgrade and uninstall](/docs/en/developer/extensions/upgrade-and-uninstall).
+This page covers an extension from the moment it is installed: its health, its three tabs, what members get, and what stays read-only. To install one, see [Install an extension](/docs/en/extensions/install); to upgrade or remove one, see [Upgrade and uninstall](/docs/en/extensions/upgrade-and-uninstall).
 
 ## The list of installed extensions
 
 **Extensions** opens on **Installed**. Each row shows what the extension adds, its version and its status; an arrow next to the version means a newer one is available.
 
-![Installed extensions with their status; three are inactive](/docs/developer/_assets/extensions/after-install/installed-list.webp)
+![Installed extensions with their status; three are inactive](/docs/_assets/extensions/after-install/installed-list.webp)
 
 **Needs attention** shows only the extensions that do not run, and **Updates** only those with a newer version. Open an extension to see its page.
 
@@ -35,7 +35,7 @@ While an extension does not run, its steps and triggers are missing from the rul
 
 Select an item to see its details: what it does, where it is used and, for a rule step, the steps it runs.
 
-![A rule step's details: what it does, where it is used and how it works](/docs/developer/_assets/extensions/after-install/content-step.webp)
+![A rule step's details: what it does, where it is used and how it works](/docs/_assets/extensions/after-install/content-step.webp)
 
 The side column shows **Update available** when there is a newer version, **What it can reach** and **About** the package. **Package details** unfolds its checksum.
 
@@ -43,7 +43,7 @@ The side column shows **Update available** when there is a newer version, **What
 
 **Configuration** holds the extension's settings, its connection and what it was allowed to reach. Changing them needs `org.extensions.update`.
 
-![The Configuration tab with a settings section and the connection](/docs/developer/_assets/extensions/after-install/configuration.webp)
+![The Configuration tab with a settings section and the connection](/docs/_assets/extensions/after-install/configuration.webp)
 
 | Section | What you do |
 | --- | --- |
@@ -61,7 +61,7 @@ Settings apply to the whole organization. The form is read-only while a command 
 
 Each schedule shows how often it runs and for what, how many subjects it has (the organization, each active company or each connected member), and how many are due, running, failing or waiting to reconnect.
 
-![The Activity tab: a schedule waiting for the extension, and Recent runs](/docs/developer/_assets/extensions/after-install/activity-schedules.webp)
+![The Activity tab: a schedule waiting for the extension, and Recent runs](/docs/_assets/extensions/after-install/activity-schedules.webp)
 
 | State | What it means |
 | --- | --- |
@@ -76,9 +76,9 @@ A subject that stays due for more than a few minutes while the extension runs me
 
 ### Connected members
 
-For a package with a [member connection](/docs/en/developer/extensions/reference/member-connections), **Connected members** lists each member who connected their own account: their company, their **Last successful sync**, their state and the **Last error**.
+For a package with a [member connection](/docs/en/developer/extensions), **Connected members** lists each member who connected their own account: their company, their **Last successful sync**, their state and the **Last error**.
 
-![The Connected members section of an extension that no member has connected to yet](/docs/developer/_assets/extensions/after-install/activity-members.webp)
+![The Connected members section of an extension that no member has connected to yet](/docs/_assets/extensions/after-install/activity-members.webp)
 
 A member in **Waiting for the member to reconnect** has to connect again: the service refused their account, an upgrade asks for more, or the company they chose is no longer theirs. Members connect on their own account page, under **Connected apps**.
 
@@ -90,7 +90,7 @@ A member in **Waiting for the member to reconnect** has to connect again: the se
 
 When the package offers block buttons, record commands or record links, **Overview** lists them under **What members can use**.
 
-![Actions and links members can use, each with the permission it needs](/docs/developer/_assets/extensions/after-install/member-actions.webp)
+![Actions and links members can use, each with the permission it needs](/docs/_assets/extensions/after-install/member-actions.webp)
 
 A member uses one only in a company it is offered to, only if they are in its audience, and only with the permission it needs on their company role. After installing, each is offered to every company and all their members; **Manage access** narrows that.
 
@@ -113,7 +113,7 @@ What an extension installs is managed by it: its rules, filters, module, objects
 
 A managed asset opened from **What it adds** says so at the top and offers only what stays yours.
 
-![A rule installed by an extension, shown read-only](/docs/developer/_assets/extensions/after-install/managed-rule.webp)
+![A rule installed by an extension, shown read-only](/docs/_assets/extensions/after-install/managed-rule.webp)
 
 | Asset | Read-only | Still yours |
 | --- | --- | --- |
@@ -133,24 +133,24 @@ Everything it installed stays in place. Its data, forms, lists and pages keep wo
 
 ## The install plan
 
-The review shown before an install or upgrade is described in [Install an extension](/docs/en/developer/extensions/install#the-install-review).
+The review shown before an install or upgrade is described in [Install an extension](/docs/en/extensions/install#the-install-review).
 
 ## When a step fails
 
-The codes a failed step carries are listed in [Actions](/docs/en/developer/extensions/reference/actions#when-a-step-fails).
+The codes a failed step carries are listed in [Actions](/docs/en/developer/extensions).
 
 ## Upgrading
 
-See [Upgrade an extension](/docs/en/developer/extensions/upgrade-and-uninstall#upgrade-an-extension).
+See [Upgrade an extension](/docs/en/extensions/upgrade-and-uninstall#upgrade-an-extension).
 
 ## Uninstalling
 
-See [Uninstall an extension](/docs/en/developer/extensions/upgrade-and-uninstall#uninstall-an-extension).
+See [Uninstall an extension](/docs/en/extensions/upgrade-and-uninstall#uninstall-an-extension).
 
 ## Next
 
 <Cards>
-  <Card title="Upgrade and uninstall" href="/docs/en/developer/extensions/upgrade-and-uninstall">
+  <Card title="Upgrade and uninstall" href="/docs/en/extensions/upgrade-and-uninstall">
     Review a new version, or remove the extension.
   </Card>
 </Cards>

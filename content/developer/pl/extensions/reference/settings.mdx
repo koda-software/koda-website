@@ -3,9 +3,9 @@ title: Ustawienia
 description: Daj rozszerzeniu wartości, które wybiera administrator, na przykład region albo rozmiar partii, i odczytuj je w plikach reguł, skryptach i testach.
 ---
 
-Ustawienia to wartości, które administrator wybiera dla zainstalowanego rozszerzenia, na przykład region, język albo liczbę rekordów wysyłanych w jednym wywołaniu. Nie są sekretne: sekret należy do [połączenia](/docs/pl/developer/extensions/reference/connection-and-secrets). Administrator wypełnia je na karcie [Konfiguracja](/docs/pl/developer/extensions/after-install#configuration) rozszerzenia.
+Ustawienia to wartości, które administrator wybiera dla zainstalowanego rozszerzenia, na przykład region, język albo liczbę rekordów wysyłanych w jednym wywołaniu. Nie są sekretne: sekret należy do [połączenia](/docs/pl/developer/extensions/reference/connection-and-secrets). Administrator wypełnia je na karcie [Konfiguracja](/docs/pl/extensions/after-install#configuration) rozszerzenia.
 
-![Karta Konfiguracja z sekcją ustawień i połączeniem](/docs/developer/_assets/extensions/after-install/configuration.webp)
+![Karta Konfiguracja z sekcją ustawień i połączeniem](/docs/_assets/extensions/after-install/configuration.webp)
 
 ```yaml title="settings.yaml"
 groups:
@@ -64,7 +64,7 @@ Pole bez zapisanej wartości ma wartość z `default`. Opero przechowuje tylko t
 
 ## Wymagane ustawienia [#required-settings]
 
-Dopóki pole z `required: true` nie ma wartości, zapisanej ani domyślnej, rozszerzenie nie działa: jego kroków brakuje w edytorze reguł, a zapisana reguła, która do nich dotrze, kończy się błędem `extension_inactive`. Rozszerzenie znów działa, gdy tylko wartość zostanie zapisana. Zobacz [Stany](/docs/pl/developer/extensions/after-install#states).
+Dopóki pole z `required: true` nie ma wartości, zapisanej ani domyślnej, rozszerzenie nie działa: jego kroków brakuje w edytorze reguł, a zapisana reguła, która do nich dotrze, kończy się błędem `extension_inactive`. Rozszerzenie znów działa, gdy tylko wartość zostanie zapisana. Zobacz [Stany](/docs/pl/extensions/after-install#states).
 
 <Callout type="idea" title="Podaj wartość domyślną, gdy ma to sens">
 Wymagane pole z wartością domyślną nigdy nie zatrzymuje rozszerzenia. Pomiń wartość domyślną tylko dla wartości, której nikt nie zgadnie, na przykład numeru konta albo adresu e-mail.
@@ -141,7 +141,7 @@ Przypadek testowy podaje ustawienia w `settings:`, na najwyższym poziomie przyp
 | Dodano wymagane pole bez wartości domyślnej | Po aktualizacji rozszerzenie stoi, dopóki administrator go nie uzupełni. Ostrzeżenie. | `settings.incomplete_after_upgrade` |
 | Zmieniono wartość domyślną | Nowa wartość domyślna obowiązuje we wszystkich ustawieniach, których administrator nie ustawił. | |
 
-Zmiany ustawień nigdy nie wyłączają połączenia. Odinstalowanie usuwa zapisane wartości. Co widzi administrator, opisuje strona [Aktualizacja i odinstalowanie](/docs/pl/developer/extensions/upgrade-and-uninstall#what-a-new-version-can-change).
+Zmiany ustawień nigdy nie wyłączają połączenia. Odinstalowanie usuwa zapisane wartości. Co widzi administrator, opisuje strona [Aktualizacja i odinstalowanie](/docs/pl/extensions/upgrade-and-uninstall#what-a-new-version-can-change).
 
 ## Tłumaczenia [#translations]
 

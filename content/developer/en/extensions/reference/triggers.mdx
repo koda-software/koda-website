@@ -120,7 +120,7 @@ While the extension runs, the trigger is the type `x-<key>.<trigger>` in the rul
 | Company | An event raised by a run for a company starts that company's rules. An event raised with no company starts only rules that are not limited to particular companies. |
 | Actor | The event comes from the extension, so the rule runs as the extension. |
 | At least once | The same event can arrive twice. Write rules that receive it so that a second run changes nothing: find the record by a key and update it, or create it when it is missing. |
-| While the extension does not run | The trigger is missing from the rule builder, and no event starts a rule, not even one raised before it stopped. A rule that has the trigger keeps it. See [States](/docs/en/developer/extensions/after-install#states). |
+| While the extension does not run | The trigger is missing from the rule builder, and no event starts a rule, not even one raised before it stopped. A rule that has the trigger keeps it. See [States](/docs/en/extensions/after-install#states). |
 
 ## Upgrades
 
@@ -130,7 +130,7 @@ While the extension runs, the trigger is the type `x-<key>.<trigger>` in the rul
 | Top-level data fields of a trigger a rule uses are removed | A warning. Rules are not scanned for where they read the fields. | `trigger.data_field_removed` |
 | A trigger is added, or labels, filters or the example change | Nothing to confirm beyond the review. | |
 
-A trigger keeps its identity while its `trigger` name stays the same, so folders can be renamed freely. An uninstall quarantines the active rules on the extension's triggers. What the administrator sees is in [Upgrade and uninstall](/docs/en/developer/extensions/upgrade-and-uninstall#what-a-new-version-can-change).
+A trigger keeps its identity while its `trigger` name stays the same, so folders can be renamed freely. An uninstall quarantines the active rules on the extension's triggers. What the administrator sees is in [Upgrade and uninstall](/docs/en/extensions/upgrade-and-uninstall#what-a-new-version-can-change).
 
 ## Translations
 

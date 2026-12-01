@@ -144,15 +144,19 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       ...movedGuideRedirects(),
-      // The Extensions docs moved into the developer portal (D16).
+      // The Extensions docs moved into the developer portal (D16), except the section's index and its
+      // "Use extensions" pages, which stayed in the product docs at /docs/:locale/extensions.
       {
-        source: "/docs/:locale(en|pl)/extensions",
-        destination: "/docs/:locale/developer/extensions",
+        source:
+          "/docs/:locale(en|pl)/extensions/:path((?!(?:install|after-install|upgrade-and-uninstall)$).+)",
+        destination: "/docs/:locale/developer/extensions/:path",
         permanent: true,
       },
+      // ...and those three pages' portal URLs point back at them.
       {
-        source: "/docs/:locale(en|pl)/extensions/:path*",
-        destination: "/docs/:locale/developer/extensions/:path*",
+        source:
+          "/docs/:locale(en|pl)/developer/extensions/:page(install|after-install|upgrade-and-uninstall)",
+        destination: "/docs/:locale/extensions/:page",
         permanent: true,
       },
     ];

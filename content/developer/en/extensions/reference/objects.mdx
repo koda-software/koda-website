@@ -123,7 +123,7 @@ Installing an object creates its table and fields only, with no form, list, page
 
 ## The module
 
-All of a package's objects live in the module `x-<key>`. The organization cannot create a module whose key starts with `x-`, so the module can only be this extension's. The object's shape is managed by the extension, and its records stay the organization's; see [Managed assets](/docs/en/developer/extensions/after-install#managed-assets).
+All of a package's objects live in the module `x-<key>`. The organization cannot create a module whose key starts with `x-`, so the module can only be this extension's. The object's shape is managed by the extension, and its records stay the organization's; see [Managed assets](/docs/en/extensions/after-install#managed-assets).
 
 ## Upgrades
 
@@ -134,7 +134,7 @@ All of a package's objects live in the module `x-<key>`. The organization cannot
 | A field changes so that its stored values must be cleared | The same. | |
 | The install takes over an object a previous uninstall kept | The object becomes the extension's again. A warning. | `object.adopts_existing` |
 
-An uninstall keeps the objects and their records by default, as the organization's own. What the administrator sees is in [When an upgrade deletes data](/docs/en/developer/extensions/upgrade-and-uninstall#when-an-upgrade-deletes-data) and [Keep or delete the data](/docs/en/developer/extensions/upgrade-and-uninstall#keep-or-delete-the-data).
+An uninstall keeps the objects and their records by default, as the organization's own. What the administrator sees is in [When an upgrade deletes data](/docs/en/extensions/upgrade-and-uninstall#when-an-upgrade-deletes-data) and [Keep or delete the data](/docs/en/extensions/upgrade-and-uninstall#keep-or-delete-the-data).
 
 ## Problems
 

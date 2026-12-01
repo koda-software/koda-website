@@ -44,6 +44,10 @@ import { fileURLToPath } from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const siteRoot = path.resolve(here, '../../..');
 const assetsRoot = path.join(siteRoot, 'assets/developer/extensions');
+// The "Use extensions" pages live in the public product docs, so their shots are public too.
+const publicAssetsRoot = path.join(siteRoot, 'public/docs/_assets/extensions');
+const PUBLIC_SHOT_FOLDERS = new Set(['install', 'after-install', 'upgrade']);
+const shotRoot = (file) => (PUBLIC_SHOT_FOLDERS.has(file.split('/')[0]) ? publicAssetsRoot : assetsRoot);
 const getLow = path.join(siteRoot, 'tools/get-low');
 
 const CDP_URL = process.env.CDP_URL ?? 'http://127.0.0.1:9333';
@@ -325,7 +329,7 @@ async function shoot(cdp, shot) {
     clip: { x: left, y: top, width: clipWidth, height: clipHeight, scale },
   });
 
-  const target = path.join(assetsRoot, shot.file);
+  const target = path.join(shotRoot(shot.file), shot.file);
   if (path.extname(target) !== '.webp') throw new Error(`${shot.file}: shots are WebP files`);
   const png = target.replace(/\.webp$/, '.png');
   mkdirSync(path.dirname(target), { recursive: true });

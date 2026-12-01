@@ -213,7 +213,7 @@ Only Opero runs the tests, at upload and with `opero-ext test`. Each points at t
 
 ## In the install review
 
-The [install review](/docs/en/developer/extensions/install#the-install-review) of an install or an upgrade shows these. The API and `opero-ext plan` return them as the plan's issues. A code marked *Warning* does not block.
+The [install review](/docs/en/extensions/install#the-install-review) of an install or an upgrade shows these. The API and `opero-ext plan` return them as the plan's issues. A code marked *Warning* does not block.
 
 ### On any install
 
@@ -224,9 +224,9 @@ The [install review](/docs/en/developer/extensions/install#the-install-review) o
 | [`requires.module`](/docs/en/developer/extensions/reference/manifest#problems) | A required module is not available here. |
 | [`key.overlaps_installed`](/docs/en/developer/extensions/reference/manifest#problems) | An installed extension's key overlaps this one, as `order` and `order-sync` do. Only one of them can be installed. |
 | [`version.not_newer`](/docs/en/developer/extensions/reference/manifest#problems) | An upgrade to the same or an older version. |
-| [`permission.missing`](/docs/en/developer/extensions/install#the-install-review) | The person installing lacks a permission the content needs. |
+| [`permission.missing`](/docs/en/extensions/install#the-install-review) | The person installing lacks a permission the content needs. |
 | [`permission.owner_required`](/docs/en/developer/extensions/reference/data-permissions#problems) | The package declares data scopes and the person installing is not an organization owner. |
-| [`rule.save_validation`](/docs/en/developer/extensions/install#the-install-review) | An action's rule would not save. The message says why. |
+| [`rule.save_validation`](/docs/en/extensions/install#the-install-review) | An action's rule would not save. The message says why. |
 | [`filter.save_validation`](/docs/en/developer/extensions/reference/filters#problems) | A filter script would not save: it does not validate or its name is taken. |
 | [`filter.not_sync`](/docs/en/developer/extensions/reference/filters#problems) | A filter waits on something. Filters must answer at once. |
 | [`object.save_validation`](/docs/en/developer/extensions/reference/objects#problems) | An object or field would not save, for example an unknown field type or wrong options. |
@@ -244,30 +244,30 @@ The [install review](/docs/en/developer/extensions/install#the-install-review) o
 
 ### On an upgrade
 
-What each change does to the organization is in [What a new version can change](/docs/en/developer/extensions/upgrade-and-uninstall#what-a-new-version-can-change).
+What each change does to the organization is in [What a new version can change](/docs/en/extensions/upgrade-and-uninstall#what-a-new-version-can-change).
 
 | Code | Meaning |
 | --- | --- |
-| [`step.in_use`](/docs/en/developer/extensions/upgrade-and-uninstall#what-a-new-version-can-change), [`filter.in_use`](/docs/en/developer/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | The new version removes a rule step or a template filter that rules use. |
-| [`trigger.in_use`](/docs/en/developer/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | The new version removes a trigger a rule starts on or listens to. The message names the rules. |
-| [`trigger.data_field_removed`](/docs/en/developer/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | The new version removes data fields of a trigger a rule uses. *Warning.* |
-| [`block_action.in_use`](/docs/en/developer/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | An upgrade drops a block action that one of the organization's own blocks names. |
-| [`query.in_use`](/docs/en/developer/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | An upgrade drops a query that an active SQL list, report or block uses. |
+| [`step.in_use`](/docs/en/extensions/upgrade-and-uninstall#what-a-new-version-can-change), [`filter.in_use`](/docs/en/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | The new version removes a rule step or a template filter that rules use. |
+| [`trigger.in_use`](/docs/en/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | The new version removes a trigger a rule starts on or listens to. The message names the rules. |
+| [`trigger.data_field_removed`](/docs/en/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | The new version removes data fields of a trigger a rule uses. *Warning.* |
+| [`block_action.in_use`](/docs/en/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | An upgrade drops a block action that one of the organization's own blocks names. |
+| [`query.in_use`](/docs/en/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | An upgrade drops a query that an active SQL list, report or block uses. |
 | [`block.breaking_change`](/docs/en/developer/extensions/reference/blocks#upgrades) | A block changes in a way that breaks the pages that place it or the blocks that render it. |
-| [`block.removed_placed`](/docs/en/developer/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | The new version drops a block that pages place; they show a notice in its place. *Warning.* |
-| [`dictionary.released`](/docs/en/developer/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | The new version drops a dictionary that something still uses; it stays as the organization's own. *Warning.* |
-| [`form.in_use`](/docs/en/developer/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | The new version deletes a form that layouts, lists or blocks name; they show it unavailable. *Warning.* |
-| [`list.in_use`](/docs/en/developer/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | The new version archives a list that layouts embed; they show that the extension removed it. *Warning.* |
-| [`page.in_use`](/docs/en/developer/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | The new version archives a page that menus open; those items are hidden while it is archived. *Warning.* |
-| [`object.formless`](/docs/en/developer/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | The new version leaves an object without a form of a type it had. *Warning.* |
-| [`permission.grants_removed`](/docs/en/developer/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | The new version drops a package permission that roles grant; it is removed from them. *Warning.* |
-| [`connection.reverify_required`](/docs/en/developer/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | The new version changes the connection's credentials; the connection is off until it is verified again. *Warning.* |
-| [`settings.value_dropped`](/docs/en/developer/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | The new version no longer has a stored setting, or the value no longer fits it. *Warning.* |
-| [`settings.incomplete_after_upgrade`](/docs/en/developer/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | The new version has a required setting with no value; the extension stops until it is filled in. *Warning.* |
-| [`schedule.removed`](/docs/en/developer/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | The new version stops a schedule; its run state is deleted. *Warning.* |
-| [`schedule.changed`](/docs/en/developer/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | The new version changes when or for whom a schedule runs. *Warning.* |
+| [`block.removed_placed`](/docs/en/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | The new version drops a block that pages place; they show a notice in its place. *Warning.* |
+| [`dictionary.released`](/docs/en/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | The new version drops a dictionary that something still uses; it stays as the organization's own. *Warning.* |
+| [`form.in_use`](/docs/en/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | The new version deletes a form that layouts, lists or blocks name; they show it unavailable. *Warning.* |
+| [`list.in_use`](/docs/en/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | The new version archives a list that layouts embed; they show that the extension removed it. *Warning.* |
+| [`page.in_use`](/docs/en/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | The new version archives a page that menus open; those items are hidden while it is archived. *Warning.* |
+| [`object.formless`](/docs/en/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | The new version leaves an object without a form of a type it had. *Warning.* |
+| [`permission.grants_removed`](/docs/en/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | The new version drops a package permission that roles grant; it is removed from them. *Warning.* |
+| [`connection.reverify_required`](/docs/en/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | The new version changes the connection's credentials; the connection is off until it is verified again. *Warning.* |
+| [`settings.value_dropped`](/docs/en/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | The new version no longer has a stored setting, or the value no longer fits it. *Warning.* |
+| [`settings.incomplete_after_upgrade`](/docs/en/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | The new version has a required setting with no value; the extension stops until it is filled in. *Warning.* |
+| [`schedule.removed`](/docs/en/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | The new version stops a schedule; its run state is deleted. *Warning.* |
+| [`schedule.changed`](/docs/en/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | The new version changes when or for whom a schedule runs. *Warning.* |
 | [`hook.endpoints_removed`](/docs/en/developer/extensions/reference/hooks#upgrades) | The new version drops a webhook that has URLs, or changes its `forEach`; its URLs stop answering and are deleted, so the service needs new ones. *Warning.* |
-| [`member.reconsent_required`](/docs/en/developer/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | The new version asks members for more; every connected member must connect again. *Warning.* |
+| [`member.reconsent_required`](/docs/en/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | The new version asks members for more; every connected member must connect again. *Warning.* |
 
 ## While a step runs
 
@@ -306,7 +306,7 @@ These come on top of the step codes above. The member sees a message; the codes 
 | Code | Meaning |
 | --- | --- |
 | [`step_type_managed_only`](/docs/en/developer/extensions/reference/raising-events#where-it-may-be-used) | A rule of the organization uses `EMIT_EVENT`, which only an extension's own rules may use. |
-| [`rule_type_unavailable`](/docs/en/developer/extensions/after-install#states) | A rule is given the trigger, or a step, of an extension that is not running. |
+| [`rule_type_unavailable`](/docs/en/extensions/after-install#states) | A rule is given the trigger, or a step, of an extension that is not running. |
 
 ## When a member connects
 
@@ -347,32 +347,32 @@ Opero's screens, API and MCP tools answer with these when someone uploads, insta
 
 | Code | Meaning |
 | --- | --- |
-| [`EXTENSION_PACKAGE_INVALID`](/docs/en/developer/extensions/install#upload-the-zip) | An upload was refused. `errors` lists the package's problems, with the codes [above](#when-a-package-is-refused). |
+| [`EXTENSION_PACKAGE_INVALID`](/docs/en/extensions/install#upload-the-zip) | An upload was refused. `errors` lists the package's problems, with the codes [above](#when-a-package-is-refused). |
 | [`EXTENSION_VERSION_EXISTS`](/docs/en/developer/extensions/reference/manifest#problems) | This version was already uploaded with different content. Raise `version` in `extension.yaml`. |
 | [`MODULE_UNAVAILABLE`](/docs/en/developer/extensions/reference/cli#exit-codes) | Checking a package with its tests, or exporting, while the Extension authoring module is off. Installing is not affected. |
-| [`EXTENSION_CONSENT_REQUIRED`](/docs/en/developer/extensions/install#what-your-consent-covers) | An install or upgrade was sent without consent to the plan. |
-| [`EXTENSION_PLAN_STALE`](/docs/en/developer/extensions/install#when-the-review-changes) | The plan changed since it was shown. Review it again. |
-| [`EXTENSION_REQUIREMENT_UNMET`](/docs/en/developer/extensions/install#the-install-review) | The review is blocked; the message says why, with the codes [above](#in-the-install-review). |
-| [`EXTENSION_ALREADY_INSTALLED`](/docs/en/developer/extensions/upgrade-and-uninstall#upgrade-an-extension) | Install was sent for an extension that is installed. Upgrade it instead. |
-| [`EXTENSION_REVISION_CONFLICT`](/docs/en/developer/extensions/upgrade-and-uninstall#upgrade-an-extension) | The installation changed since it was read. Reload and try again. |
-| [`EXTENSION_OPERATION_IN_PROGRESS`](/docs/en/developer/extensions/upgrade-and-uninstall#upgrade-an-extension) | Another operation on this extension is still running. Wait, then try again. |
-| [`EXTENSION_DATA_LOSS_UNCONFIRMED`](/docs/en/developer/extensions/upgrade-and-uninstall#when-an-upgrade-deletes-data) | An upgrade that deletes data was sent without confirming the loss. Nothing changed. |
-| [`EXTENSION_CONFIRM_KEY_MISMATCH`](/docs/en/developer/extensions/upgrade-and-uninstall#keep-or-delete-the-data) | An uninstall through the API that deletes the data was sent without `confirmKey` equal to the extension's key. |
-| [`EXTENSION_DELETE_DATA_BLOCKED`](/docs/en/developer/extensions/upgrade-and-uninstall#keep-or-delete-the-data) | Deleting the data was refused while a kept saved query reads a table the deletion would drop. Nothing changed. |
-| [`EXTENSION_PERMISSION_MISSING`](/docs/en/developer/extensions/upgrade-and-uninstall#keep-or-delete-the-data) | The person uninstalling or exporting lacks a permission the choice needs. `meta.permissions` names them. |
+| [`EXTENSION_CONSENT_REQUIRED`](/docs/en/extensions/install#what-your-consent-covers) | An install or upgrade was sent without consent to the plan. |
+| [`EXTENSION_PLAN_STALE`](/docs/en/extensions/install#when-the-review-changes) | The plan changed since it was shown. Review it again. |
+| [`EXTENSION_REQUIREMENT_UNMET`](/docs/en/extensions/install#the-install-review) | The review is blocked; the message says why, with the codes [above](#in-the-install-review). |
+| [`EXTENSION_ALREADY_INSTALLED`](/docs/en/extensions/upgrade-and-uninstall#upgrade-an-extension) | Install was sent for an extension that is installed. Upgrade it instead. |
+| [`EXTENSION_REVISION_CONFLICT`](/docs/en/extensions/upgrade-and-uninstall#upgrade-an-extension) | The installation changed since it was read. Reload and try again. |
+| [`EXTENSION_OPERATION_IN_PROGRESS`](/docs/en/extensions/upgrade-and-uninstall#upgrade-an-extension) | Another operation on this extension is still running. Wait, then try again. |
+| [`EXTENSION_DATA_LOSS_UNCONFIRMED`](/docs/en/extensions/upgrade-and-uninstall#when-an-upgrade-deletes-data) | An upgrade that deletes data was sent without confirming the loss. Nothing changed. |
+| [`EXTENSION_CONFIRM_KEY_MISMATCH`](/docs/en/extensions/upgrade-and-uninstall#keep-or-delete-the-data) | An uninstall through the API that deletes the data was sent without `confirmKey` equal to the extension's key. |
+| [`EXTENSION_DELETE_DATA_BLOCKED`](/docs/en/extensions/upgrade-and-uninstall#keep-or-delete-the-data) | Deleting the data was refused while a kept saved query reads a table the deletion would drop. Nothing changed. |
+| [`EXTENSION_PERMISSION_MISSING`](/docs/en/extensions/upgrade-and-uninstall#keep-or-delete-the-data) | The person uninstalling or exporting lacks a permission the choice needs. `meta.permissions` names them. |
 | [`EXTENSION_EXPORT_SELECTION_INVALID`](/docs/en/developer/extensions/start-from-your-organization#read-the-report) | An export selected nothing, or more than 200 assets. |
-| [`EXTENSION_SETTINGS_INVALID`](/docs/en/developer/extensions/after-install#configuration) | A settings save with a field the package does not declare, or a value that does not fit its field. |
-| [`EXTENSION_SETTINGS_NOT_DECLARED`](/docs/en/developer/extensions/after-install#configuration) | A settings read or save for an extension that declares no settings. |
-| [`EXTENSION_MANAGED_ASSET`](/docs/en/developer/extensions/after-install#managed-assets) | A change to something the extension manages. Change the package instead. |
+| [`EXTENSION_SETTINGS_INVALID`](/docs/en/extensions/after-install#configuration) | A settings save with a field the package does not declare, or a value that does not fit its field. |
+| [`EXTENSION_SETTINGS_NOT_DECLARED`](/docs/en/extensions/after-install#configuration) | A settings read or save for an extension that declares no settings. |
+| [`EXTENSION_MANAGED_ASSET`](/docs/en/extensions/after-install#managed-assets) | A change to something the extension manages. Change the package instead. |
 | [`DYNAMIC_MODULE_KEY_RESERVED`](/docs/en/developer/extensions/reference/glossary#names-after-install), [`DICTIONARY_KEY_RESERVED`](/docs/en/developer/extensions/reference/glossary#names-after-install) | The organization tried to create a module or dictionary whose key starts with `x-`. |
 | [`CUSTOM_LIST_KEY_RESERVED`](/docs/en/developer/extensions/reference/glossary#names-after-install) | The organization tried to create a Custom List whose key starts with `x-`. |
 | [`CUSTOM_PAGE_SLUG_RESERVED`](/docs/en/developer/extensions/reference/glossary#names-after-install) | The organization tried to create a page whose slug starts with `x-`, or to change a slug to one. |
 | [`SAVED_QUERY_KEY_RESERVED`](/docs/en/developer/extensions/reference/glossary#names-after-install) | The organization tried to create a saved query whose key starts with `x_`, or to rename one to such a key. |
 | [`CUSTOM_SCRIPT_KEY_RESERVED`](/docs/en/developer/extensions/reference/glossary#names-after-install) | The organization tried to create a script whose key starts with `x_`. |
 | [`CUSTOM_BLOCK_KEY_RESERVED`](/docs/en/developer/extensions/reference/glossary#names-after-install) | The organization tried to create a Custom Block whose key starts with `x_`. |
-| [`CUSTOM_LIST_EXTENSION_REMOVED`](/docs/en/developer/extensions/upgrade-and-uninstall#what-is-always-removed) | Restoring a list its extension removed. Installing a version that has the list brings it back. |
-| [`CUSTOM_BLOCK_EXTENSION_REMOVED`](/docs/en/developer/extensions/upgrade-and-uninstall#what-is-always-removed) | Restoring a block its extension removed. Installing a version that has the block brings it back. |
-| [`DYNAMIC_FORM_ACCESS_DENIED`](/docs/en/developer/extensions/upgrade-and-uninstall#keep-or-delete-the-data) | A member opened a record of an object left without a form of that type. An administrator builds one. |
+| [`CUSTOM_LIST_EXTENSION_REMOVED`](/docs/en/extensions/upgrade-and-uninstall#what-is-always-removed) | Restoring a list its extension removed. Installing a version that has the list brings it back. |
+| [`CUSTOM_BLOCK_EXTENSION_REMOVED`](/docs/en/extensions/upgrade-and-uninstall#what-is-always-removed) | Restoring a block its extension removed. Installing a version that has the block brings it back. |
+| [`DYNAMIC_FORM_ACCESS_DENIED`](/docs/en/extensions/upgrade-and-uninstall#keep-or-delete-the-data) | A member opened a record of an object left without a form of that type. An administrator builds one. |
 
 ## On this installation
 
@@ -387,5 +387,5 @@ These depend on how Opero is set up, not on the package. Contact your Opero admi
 
 <Cards>
   <Card title="Command-line tool" href="/docs/en/developer/extensions/reference/cli#reading-a-problem" description="Read a problem report and the exit codes of opero-ext." />
-  <Card title="Install an extension" href="/docs/en/developer/extensions/install" description="What the install review shows, and what it blocks." />
+  <Card title="Install an extension" href="/docs/en/extensions/install" description="What the install review shows, and what it blocks." />
 </Cards>

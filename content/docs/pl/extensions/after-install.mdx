@@ -3,13 +3,13 @@ title: Działanie zainstalowanego rozszerzenia
 description: "Sprawdź stan rozszerzenia, uzupełnij ustawienia i połączenie, śledź harmonogramy i uruchomienia i zdecyduj, z czego korzystają członkowie."
 ---
 
-Ta strona opisuje rozszerzenie od chwili instalacji: jego stan, trzy karty, to, co dostają członkowie, i to, co pozostaje tylko do odczytu. Instalację opisuje strona [Instalacja rozszerzenia](/docs/pl/developer/extensions/install), a aktualizację i usunięcie strona [Aktualizacja i odinstalowanie](/docs/pl/developer/extensions/upgrade-and-uninstall).
+Ta strona opisuje rozszerzenie od chwili instalacji: jego stan, trzy karty, to, co dostają członkowie, i to, co pozostaje tylko do odczytu. Instalację opisuje strona [Instalacja rozszerzenia](/docs/pl/extensions/install), a aktualizację i usunięcie strona [Aktualizacja i odinstalowanie](/docs/pl/extensions/upgrade-and-uninstall).
 
 ## Lista zainstalowanych rozszerzeń [#the-list-of-installed-extensions]
 
 Ekran **Rozszerzenia** otwiera się na karcie **Zainstalowane**. Każdy wiersz pokazuje, co rozszerzenie dodaje, jego wersję i stan; strzałka obok wersji oznacza, że dostępna jest nowsza.
 
-![Zainstalowane rozszerzenia z ich stanem; trzy są nieaktywne](/docs/developer/_assets/extensions/after-install/installed-list.webp)
+![Zainstalowane rozszerzenia z ich stanem; trzy są nieaktywne](/docs/_assets/extensions/after-install/installed-list.webp)
 
 **Wymaga uwagi** pokazuje tylko rozszerzenia, które nie działają, a **Aktualizacje** tylko te, dla których jest nowsza wersja. Otwórz rozszerzenie, żeby zobaczyć jego stronę.
 
@@ -35,15 +35,15 @@ Karta **Przegląd** pokazuje opis i sekcję **Co dodaje**: wszystko, co rozszerz
 
 Wybierz pozycję, żeby zobaczyć jej szczegóły: co robi, gdzie jest używana, a w przypadku kroku reguły także kroki, które wykonuje.
 
-![Szczegóły kroku reguły: co robi, gdzie jest używany i jak działa](/docs/developer/_assets/extensions/after-install/content-step.webp)
+![Szczegóły kroku reguły: co robi, gdzie jest używany i jak działa](/docs/_assets/extensions/after-install/content-step.webp)
 
-Boczna kolumna pokazuje **Dostępna aktualizacja**, gdy jest nowsza wersja, **Do czego ma dostęp** i **Informacje** o paczce. **Szczegóły pakietu** rozwijają jego sumę kontrolną.
+Boczna kolumna pokazuje **Dostępna aktualizacja**, gdy jest nowsza wersja, **Do czego ma dostęp** i **Informacje** o paczce. **Szczegóły paczki** rozwijają jego sumę kontrolną.
 
 ## Konfiguracja [#configuration]
 
 Karta **Konfiguracja** zawiera ustawienia rozszerzenia, jego połączenie i to, do czego pozwolono mu sięgać. Ich zmiana wymaga `org.extensions.update`.
 
-![Karta Konfiguracja z sekcją ustawień i połączeniem](/docs/developer/_assets/extensions/after-install/configuration.webp)
+![Karta Konfiguracja z sekcją ustawień i połączeniem](/docs/_assets/extensions/after-install/configuration.webp)
 
 | Sekcja | Co robisz |
 | --- | --- |
@@ -61,7 +61,7 @@ Karta **Aktywność** pojawia się, gdy rozszerzenie ma reguły, harmonogramy al
 
 Każdy harmonogram pokazuje, jak często działa i dla czego, ile ma podmiotów (organizacja, każda aktywna firma albo każdy połączony członek) i ile z nich jest zaległych, uruchomionych, z błędem albo czeka na ponowne połączenie.
 
-![Karta Aktywność: harmonogram czekający na rozszerzenie i Ostatnie uruchomienia](/docs/developer/_assets/extensions/after-install/activity-schedules.webp)
+![Karta Aktywność: harmonogram czekający na rozszerzenie i Ostatnie uruchomienia](/docs/_assets/extensions/after-install/activity-schedules.webp)
 
 | Stan | Co oznacza |
 | --- | --- |
@@ -76,9 +76,9 @@ Podmiot, który pozostaje zaległy dłużej niż kilka minut, gdy rozszerzenie d
 
 ### Połączeni członkowie [#connected-members]
 
-W paczce z [połączeniem członka](/docs/pl/developer/extensions/reference/member-connections) sekcja **Połączeni członkowie** wymienia każdego członka, który połączył własne konto: jego firmę, **Ostatnia udana synchronizacja**, stan i **Ostatni błąd**.
+W paczce z [połączeniem członka](/docs/pl/developer/extensions) sekcja **Połączeni członkowie** wymienia każdego członka, który połączył własne konto: jego firmę, **Ostatnia udana synchronizacja**, stan i **Ostatni błąd**.
 
-![Sekcja Połączeni członkowie rozszerzenia, z którym nie połączył się jeszcze żaden członek](/docs/developer/_assets/extensions/after-install/activity-members.webp)
+![Sekcja Połączeni członkowie rozszerzenia, z którym nie połączył się jeszcze żaden członek](/docs/_assets/extensions/after-install/activity-members.webp)
 
 Członek w stanie **Czeka na ponowne połączenie przez członka** musi połączyć się ponownie: usługa odrzuciła jego konto, aktualizacja prosi o więcej albo wybrana przez niego firma nie jest już jego. Członkowie łączą się na własnej stronie konta, w sekcji **Połączone aplikacje**.
 
@@ -90,7 +90,7 @@ Członek w stanie **Czeka na ponowne połączenie przez członka** musi połącz
 
 Gdy paczka oferuje przyciski w blokach, polecenia rekordów albo linki rekordów, karta **Przegląd** wymienia je w sekcji **Z czego mogą korzystać członkowie**.
 
-![Akcje i linki, z których mogą korzystać członkowie, każde z wymaganym uprawnieniem](/docs/developer/_assets/extensions/after-install/member-actions.webp)
+![Akcje i linki, z których mogą korzystać członkowie, każde z wymaganym uprawnieniem](/docs/_assets/extensions/after-install/member-actions.webp)
 
 Członek korzysta z nich tylko w firmie, której zostały udostępnione, tylko gdy należy do ich odbiorców i tylko z uprawnieniem, którego każde wymaga w jego roli w firmie. Po instalacji każde jest dostępne dla wszystkich firm i wszystkich ich członków; **Zarządzaj dostępem** to zawęża.
 
@@ -113,7 +113,7 @@ Tym, co rozszerzenie instaluje, zarządza ono samo: regułami, filtrami, modułe
 
 Zasób zarządzany otwarty z sekcji **Co dodaje** mówi o tym na górze i oferuje tylko to, co pozostaje twoje.
 
-![Reguła zainstalowana przez rozszerzenie, pokazana tylko do odczytu](/docs/developer/_assets/extensions/after-install/managed-rule.webp)
+![Reguła zainstalowana przez rozszerzenie, pokazana tylko do odczytu](/docs/_assets/extensions/after-install/managed-rule.webp)
 
 | Zasób | Tylko do odczytu | Nadal twoje |
 | --- | --- | --- |
@@ -133,24 +133,24 @@ Wszystko, co zainstalowało, zostaje na miejscu. Jego dane, formularze, listy i 
 
 ## Plan instalacji [#the-install-plan]
 
-Przegląd pokazywany przed instalacją lub aktualizacją opisuje strona [Instalacja rozszerzenia](/docs/pl/developer/extensions/install#the-install-review).
+Przegląd pokazywany przed instalacją lub aktualizacją opisuje strona [Instalacja rozszerzenia](/docs/pl/extensions/install#the-install-review).
 
 ## Gdy krok się nie powiedzie [#when-a-step-fails]
 
-Kody, które ma krok zakończony błędem, są wymienione w sekcji [Akcje](/docs/pl/developer/extensions/reference/actions#when-a-step-fails).
+Kody, które ma krok zakończony błędem, są wymienione w sekcji [Akcje](/docs/pl/developer/extensions).
 
 ## Aktualizacja [#upgrading]
 
-Zobacz [Aktualizacja rozszerzenia](/docs/pl/developer/extensions/upgrade-and-uninstall#upgrade-an-extension).
+Zobacz [Aktualizacja rozszerzenia](/docs/pl/extensions/upgrade-and-uninstall#upgrade-an-extension).
 
 ## Odinstalowanie [#uninstalling]
 
-Zobacz [Odinstalowanie rozszerzenia](/docs/pl/developer/extensions/upgrade-and-uninstall#uninstall-an-extension).
+Zobacz [Odinstalowanie rozszerzenia](/docs/pl/extensions/upgrade-and-uninstall#uninstall-an-extension).
 
 ## Dalej [#next]
 
 <Cards>
-  <Card title="Aktualizacja i odinstalowanie" href="/docs/pl/developer/extensions/upgrade-and-uninstall">
+  <Card title="Aktualizacja i odinstalowanie" href="/docs/pl/extensions/upgrade-and-uninstall">
     Przejrzyj nową wersję albo usuń rozszerzenie.
   </Card>
 </Cards>

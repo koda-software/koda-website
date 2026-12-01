@@ -3,7 +3,7 @@ title: Uprawnienia do danych
 description: Poproś w permissions.data o zakresy danych, których potrzebują reguły paczki, i sprawdź, kto może zainstalować taką paczkę i kiedy zakresy są sprawdzane.
 ---
 
-Reguła twojej paczki odczytuje i zapisuje dane, uruchamia zapytania i wysyła wiadomości tylko przez [kroki danych](/docs/pl/developer/extensions/reference/data-steps), a każdy krok danych potrzebuje **zakresu danych**, który paczka deklaruje w `permissions.data`. Administrator zgadza się na każdy zakres, z twoim powodem, w [przeglądzie instalacji](/docs/pl/developer/extensions/install#access-to-data).
+Reguła twojej paczki odczytuje i zapisuje dane, uruchamia zapytania i wysyła wiadomości tylko przez [kroki danych](/docs/pl/developer/extensions/reference/data-steps), a każdy krok danych potrzebuje **zakresu danych**, który paczka deklaruje w `permissions.data`. Administrator zgadza się na każdy zakres, z twoim powodem, w [przeglądzie instalacji](/docs/pl/extensions/install#access-to-data).
 
 ```yaml title="extension.yaml"
 permissions:
@@ -78,7 +78,7 @@ Paczka sięga tylko po to, co przynosi ze sobą: własne obiekty w module `x-<ke
 | --- | --- | --- |
 | Dodano zakres | Przegląd pokazuje go jako nowy, do akceptacji przez administratora. Aktualizację może zainstalować tylko właściciel. | |
 
-Co widzi administrator, opisuje strona [Aktualizacja i odinstalowanie](/docs/pl/developer/extensions/upgrade-and-uninstall#what-a-new-version-can-change).
+Co widzi administrator, opisuje strona [Aktualizacja i odinstalowanie](/docs/pl/extensions/upgrade-and-uninstall#what-a-new-version-can-change).
 
 ## Problemy [#problems]
 

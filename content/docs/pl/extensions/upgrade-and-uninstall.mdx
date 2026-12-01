@@ -11,23 +11,23 @@ Ta strona opisuje instalację nowej wersji rozszerzenia i jego usunięcie. Aktua
 <Step>
 ### Zdobądź nową wersję [#get-the-new-version]
 
-Prześlij plik zip nowej wersji tak samo jak pierwszą; zobacz [Instalacja rozszerzenia](/docs/pl/developer/extensions/install#install-a-package). Nowa wersja paczki z katalogu pojawia się sama, gdy administrator instalacji ją prześle.
+Prześlij plik zip nowej wersji tak samo jak pierwszą; zobacz [Instalacja rozszerzenia](/docs/pl/extensions/install#install-a-package). Nowa wersja paczki z katalogu pojawia się sama, gdy administrator instalacji ją prześle.
 </Step>
 <Step>
 ### Sprawdź kartę aktualizacji [#check-the-update-card]
 
 Strona rozszerzenia pokazuje w bocznej kolumnie **Dostępna aktualizacja** z nową wersją i informacją, czy coś ją blokuje. Przy wersji na liście zainstalowanych rozszerzeń pojawia się strzałka.
 
-![Dostępna jest aktualizacja i nic jej nie blokuje](/docs/developer/_assets/extensions/upgrade/update-available.webp)
+![Dostępna jest aktualizacja i nic jej nie blokuje](/docs/_assets/extensions/upgrade/update-available.webp)
 </Step>
 <Step>
 ### Przejrzyj aktualizację [#review-the-update]
 
-Kliknij **Przejrzyj aktualizację**. Gdy przesłano kilka nowszych wersji, **Wersja do instalacji** pozwala wybrać jedną. **Nowe w tej wersji** pokazuje listę zmian każdej wersji nowszej od zainstalowanej, jeśli paczka ma [listę zmian](/docs/pl/developer/extensions/reference/listing#the-changelog).
+Kliknij **Przejrzyj aktualizację**. Gdy przesłano kilka nowszych wersji, **Wersja do instalacji** pozwala wybrać jedną. **Nowe w tej wersji** pokazuje listę zmian każdej wersji nowszej od zainstalowanej, jeśli paczka ma [listę zmian](/docs/pl/developer/extensions).
 
-![Przegląd aktualizacji z listą zmian nowszych wersji](/docs/developer/_assets/extensions/upgrade/review-changelog.webp)
+![Przegląd aktualizacji z listą zmian nowszych wersji](/docs/_assets/extensions/upgrade/review-changelog.webp)
 
-Reszta okna to [przegląd instalacji](/docs/pl/developer/extensions/install#the-install-review). **Co dodaje** wymienia tylko to, co się zmienia: elementy oznaczone jako **Zmodyfikowane** albo **Usunięte** oraz liczbę elementów, które pozostają bez zmian.
+Reszta okna to [przegląd instalacji](/docs/pl/extensions/install#the-install-review). **Co dodaje** wymienia tylko to, co się zmienia: elementy oznaczone jako **Zmodyfikowane** albo **Usunięte** oraz liczbę elementów, które pozostają bez zmian.
 </Step>
 <Step>
 ### Uaktualnij [#upgrade]
@@ -67,7 +67,7 @@ Reguły, które używają kroku, działają między wersjami, dopóki akcja tego
 
 Gdy nowa wersja usuwa obiekt lub pole albo zmienia pole tak, że trzeba wyczyścić jego wartości, przegląd zaczyna się od sekcji **Ta aktualizacja usuwa dane**. Każda strata jest wymieniona z liczbą rekordów.
 
-![Aktualizacja, która usuwa obiekt i pole; czeka na potwierdzenie](/docs/developer/_assets/extensions/upgrade/data-loss.webp)
+![Aktualizacja, która usuwa obiekt i pole; czeka na potwierdzenie](/docs/_assets/extensions/upgrade/data-loss.webp)
 
 **Uaktualnij** pozostaje wyłączone, dopóki nie zaznaczysz **Rozumiem, że te dane zostaną usunięte na zawsze.** Jeśli dane do utraty zmienią się przed potwierdzeniem, aktualizacja jest odrzucana, przegląd jest odczytywany ponownie i pole trzeba zaznaczyć jeszcze raz.
 
@@ -88,7 +88,7 @@ Na stronie rozszerzenia otwórz **Więcej akcji** (trzy kropki w nagłówku) i w
 
 Najpierw wymienione są reguły twojej organizacji, które używają kroków lub wyzwalaczy rozszerzenia: aktywne zatrzymują się i trafiają do kwarantanny, a nieaktywnych nie da się włączyć, dopóki nie usuniesz z nich kroków rozszerzenia. **Zawsze usuwane** rozwija to, co znika w każdym przypadku.
 
-![Okno odinstalowania: zachowanie lub usunięcie danych i to, co jest zawsze usuwane](/docs/developer/_assets/extensions/upgrade/uninstall-dialog.webp)
+![Okno odinstalowania: zachowanie lub usunięcie danych i to, co jest zawsze usuwane](/docs/_assets/extensions/upgrade/uninstall-dialog.webp)
 </Step>
 <Step>
 ### Wybierz, co stanie się z danymi [#choose-what-happens-to-the-data]
@@ -132,10 +132,10 @@ Odinstalowania nie można cofnąć. Twoje reguły, które używają kroków rozs
 ## Dalej [#next]
 
 <Cards>
-  <Card title="Kody błędów" href="/docs/pl/developer/extensions/error-codes">
+  <Card title="Kody błędów" href="/docs/pl/developer/extensions">
     Wszystkie kody, które mogą pokazać przegląd i polecenia.
   </Card>
-  <Card title="Tworzenie rozszerzeń" href="/docs/pl/developer/extensions/before-you-start">
+  <Card title="Tworzenie rozszerzeń" href="/docs/pl/developer/extensions">
     Napisz własną paczkę.
   </Card>
 </Cards>

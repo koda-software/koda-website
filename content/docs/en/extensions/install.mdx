@@ -32,7 +32,7 @@ Both kinds wait under **Available to install** until someone installs them.
 
 On **Extensions**, press **Upload package** and choose the zip file, at most 10 MB. Opero checks the package and runs its contract tests before anything is stored.
 
-![The upload dialog after the check: ready to upload, every contract test passed](/docs/developer/_assets/extensions/install/upload-checked.webp)
+![The upload dialog after the check: ready to upload, every contract test passed](/docs/_assets/extensions/install/upload-checked.webp)
 
 **Ready to upload** means the package is valid. When the check finds problems, each is listed with its file and code; fix them in the package and choose the file again.
 </Step>
@@ -41,11 +41,11 @@ On **Extensions**, press **Upload package** and choose the zip file, at most 10 
 
 Press **Upload and review**. The package is stored and its review opens at once: the install review for a new package, or the upgrade review when an earlier version is installed. The review shows everything the package will do before anything changes; see [The install review](#the-install-review).
 
-![The install review: the verdict, what it adds, what it can reach and what to do after installing](/docs/developer/_assets/extensions/install/review-dialog.webp)
+![The install review: the verdict, what it adds, what it can reach and what to do after installing](/docs/_assets/extensions/install/review-dialog.webp)
 
-If you close the review, or the package comes from the catalog, it waits under **Available to install**. Each card says what the package adds and what it reaches, and **Details** opens the author's [listing](/docs/en/developer/extensions/reference/listing). Press **Review and install** on the card to open the review again.
+If you close the review, or the package comes from the catalog, it waits under **Available to install**. Each card says what the package adds and what it reaches, and **Details** opens the author's [listing](/docs/en/developer/extensions). Press **Review and install** on the card to open the review again.
 
-![Packages available to install, each with what it adds and what it reaches](/docs/developer/_assets/extensions/install/available-cards.webp)
+![Packages available to install, each with what it adds and what it reaches](/docs/_assets/extensions/install/available-cards.webp)
 </Step>
 <Step>
 ### Install
@@ -57,17 +57,17 @@ Press **Install**. The extension's page opens with the notice that it is install
 
 **Finish setting up** lists what is left before the extension can run, usually its settings and its connection. Each step has a button that opens the right place.
 
-![The setup checklist after install: the connection is still to do](/docs/developer/_assets/extensions/install/setup-checklist.webp)
+![The setup checklist after install: the connection is still to do](/docs/_assets/extensions/install/setup-checklist.webp)
 
-Continue with [Run an installed extension](/docs/en/developer/extensions/after-install#configuration).
+Continue with [Run an installed extension](/docs/en/extensions/after-install#configuration).
 </Step>
 </Steps>
 
-Authors can also upload and install from the command line with `opero-ext push` and `opero-ext install`; see [Command-line tool](/docs/en/developer/extensions/reference/cli#consent).
+Authors can also upload and install from the command line with `opero-ext push` and `opero-ext install`; see [Command-line tool](/docs/en/developer/extensions).
 
 ## The install review
 
-The review is the same dialog for an install, an [upgrade](/docs/en/developer/extensions/upgrade-and-uninstall) and a retry after a command stopped part-way. Nothing changes until you confirm.
+The review is the same dialog for an install, an [upgrade](/docs/en/extensions/upgrade-and-uninstall) and a retry after a command stopped part-way. Nothing changes until you confirm.
 
 | Part | What it tells you |
 | --- | --- |
@@ -91,7 +91,7 @@ A part appears only when the package has something for it.
 
 A package can ask to read and change its own records, run its queries, change contractors, send email and notifications, or generate documents. Each scope is shown with a fixed sentence and the author's reason.
 
-![Data scopes a package asks for, each with the author's reason](/docs/developer/_assets/extensions/install/review-data-access.webp)
+![Data scopes a package asks for, each with the author's reason](/docs/_assets/extensions/install/review-data-access.webp)
 
 Any rule that uses the package's steps can then do this in the company it runs in, without its author's own permissions.
 
@@ -114,15 +114,15 @@ If something changes while the dialog is open, for example a rule starts using a
 | A warning that two keys overlap | Another installed extension has a key that overlaps this one. Install only one of them, or ask the author for a different key. |
 | **Ready to install**, saying it takes over things you already have | The package installs something under a name you already use. Read the warnings, then confirm. |
 
-The codes behind each problem are listed in [Error codes](/docs/en/developer/extensions/error-codes#in-the-install-review).
+The codes behind each problem are listed in [Error codes](/docs/en/developer/extensions).
 
 ## Next
 
 <Cards>
-  <Card title="Run an installed extension" href="/docs/en/developer/extensions/after-install">
+  <Card title="Run an installed extension" href="/docs/en/extensions/after-install">
     Health, settings, the connection and what members get.
   </Card>
-  <Card title="Upgrade and uninstall" href="/docs/en/developer/extensions/upgrade-and-uninstall">
+  <Card title="Upgrade and uninstall" href="/docs/en/extensions/upgrade-and-uninstall">
     Review a new version, or remove the extension.
   </Card>
 </Cards>

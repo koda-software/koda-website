@@ -3,7 +3,7 @@ title: Data permissions
 description: Ask for the data scopes your packaged rules need in permissions.data, and learn who can install such a package and when the scopes are checked.
 ---
 
-A rule of your package reads and writes data, runs queries and sends messages only through [data steps](/docs/en/developer/extensions/reference/data-steps), and each data step needs a **data scope** the package declares in `permissions.data`. The administrator agrees to every scope, with your reason, in the [install review](/docs/en/developer/extensions/install#access-to-data).
+A rule of your package reads and writes data, runs queries and sends messages only through [data steps](/docs/en/developer/extensions/reference/data-steps), and each data step needs a **data scope** the package declares in `permissions.data`. The administrator agrees to every scope, with your reason, in the [install review](/docs/en/extensions/install#access-to-data).
 
 ```yaml title="extension.yaml"
 permissions:
@@ -78,7 +78,7 @@ The [contract tests](/docs/en/developer/extensions/reference/tests#data-and-mess
 | --- | --- | --- |
 | A scope is added | It is shown as new in the review, for the administrator to agree to. Only an owner can install the upgrade. | |
 
-What the administrator sees is in [Upgrade and uninstall](/docs/en/developer/extensions/upgrade-and-uninstall#what-a-new-version-can-change).
+What the administrator sees is in [Upgrade and uninstall](/docs/en/extensions/upgrade-and-uninstall#what-a-new-version-can-change).
 
 ## Problems
 

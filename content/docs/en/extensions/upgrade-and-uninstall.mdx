@@ -11,23 +11,23 @@ This page covers installing a new version of an extension, and removing it. Upgr
 <Step>
 ### Get the new version
 
-Upload the new version's zip as you uploaded the first one; see [Install an extension](/docs/en/developer/extensions/install#install-a-package). A catalog package's new version arrives on its own when the installation's administrator uploads it.
+Upload the new version's zip as you uploaded the first one; see [Install an extension](/docs/en/extensions/install#install-a-package). A catalog package's new version arrives on its own when the installation's administrator uploads it.
 </Step>
 <Step>
 ### Check the update card
 
 The extension's page shows **Update available** in its side column, with the new version and whether anything blocks it. Its version in the list of installed extensions gets an arrow.
 
-![An update is available, and nothing blocks it](/docs/developer/_assets/extensions/upgrade/update-available.webp)
+![An update is available, and nothing blocks it](/docs/_assets/extensions/upgrade/update-available.webp)
 </Step>
 <Step>
 ### Review the update
 
-Press **Review update**. When several newer versions are uploaded, **Version to install** chooses one. **New in this version** shows the changelog of every version after the installed one, when the package has a [changelog](/docs/en/developer/extensions/reference/listing#the-changelog).
+Press **Review update**. When several newer versions are uploaded, **Version to install** chooses one. **New in this version** shows the changelog of every version after the installed one, when the package has a [changelog](/docs/en/developer/extensions).
 
-![The upgrade review with the changelog of the newer versions](/docs/developer/_assets/extensions/upgrade/review-changelog.webp)
+![The upgrade review with the changelog of the newer versions](/docs/_assets/extensions/upgrade/review-changelog.webp)
 
-The rest of the review is the [install review](/docs/en/developer/extensions/install#the-install-review). **What it adds** lists only what changes: items marked **Modified** or **Removed**, and a count of the items that stay as they are.
+The rest of the review is the [install review](/docs/en/extensions/install#the-install-review). **What it adds** lists only what changes: items marked **Modified** or **Removed**, and a count of the items that stay as they are.
 </Step>
 <Step>
 ### Upgrade
@@ -67,7 +67,7 @@ Rules that use a step keep working across versions, as long as the step's action
 
 When the new version drops an object or a field, or changes a field so that its values must be cleared, the review opens with **This upgrade deletes data**. Each loss is listed with its number of records.
 
-![An upgrade that deletes an object and a field; it waits for confirmation](/docs/developer/_assets/extensions/upgrade/data-loss.webp)
+![An upgrade that deletes an object and a field; it waits for confirmation](/docs/_assets/extensions/upgrade/data-loss.webp)
 
 **Upgrade** stays off until you tick **I understand that this data is deleted for good.** If the data to lose changes before you confirm, the upgrade is refused, the review is read again, and you tick the box again.
 
@@ -88,7 +88,7 @@ On the extension's page, open **More actions** (the three dots in the header) an
 
 Rules of your organization that use the extension's steps or triggers are listed first: active ones stop and are quarantined, inactive ones cannot be enabled until you remove the extension's steps from them. **Always removed** unfolds what goes in every case.
 
-![The uninstall dialog: keeping or deleting the data, and what is always removed](/docs/developer/_assets/extensions/upgrade/uninstall-dialog.webp)
+![The uninstall dialog: keeping or deleting the data, and what is always removed](/docs/_assets/extensions/upgrade/uninstall-dialog.webp)
 </Step>
 <Step>
 ### Choose what happens to the data
@@ -132,10 +132,10 @@ Uninstalling cannot be undone. Your rules that use the extension's steps or star
 ## Next
 
 <Cards>
-  <Card title="Error codes" href="/docs/en/developer/extensions/error-codes">
+  <Card title="Error codes" href="/docs/en/developer/extensions">
     Every code the review and the commands can show.
   </Card>
-  <Card title="Build extensions" href="/docs/en/developer/extensions/before-you-start">
+  <Card title="Build extensions" href="/docs/en/developer/extensions">
     Write your own package.
   </Card>
 </Cards>
