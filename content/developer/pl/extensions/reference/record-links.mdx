@@ -1,9 +1,11 @@
 ---
 title: Linki rekordów
-description: Dodaj akcję rekordu, która otwiera stronę twojej usługi dla rekordu, czyli adres https zbudowany z identyfikatora i pól rekordu, przez link.yaml.
+description: Sprawdź każdy klucz link.yaml, zasady adresu linku, pola, których może używać, i kody problemów linku rekordu.
 ---
 
-Link do rekordu otwiera stronę usługi zewnętrznej dla rekordu, który ogląda członek, na przykład stronę śledzenia przesyłki u przewoźnika. Pojawia się wśród akcji rekordu i niczego nie uruchamia na serwerze Opero: przeglądarka członka otwiera adres https zbudowany z identyfikatora rekordu i pól, które deklaruje link. Taki link dodaje przewodnik [Blok, przycisk i link](/docs/pl/developer/extensions/blocks-and-actions).
+Link rekordu to akcja rekordu, która otwiera stronę usługi zewnętrznej dla rekordu, który ogląda członek. Niczego nie uruchamia na serwerze Opero: przeglądarka członka otwiera adres https zbudowany z identyfikatora rekordu i pól, które deklaruje link. Każdy link to folder z plikiem `link.yaml`, wymieniony w `links` w `extension.yaml` albo w `module.yaml`. Paczka ma najwyżej 20 linków.
+
+Pojęcie wyjaśnia strona [Z czego korzystają członkowie](/docs/pl/developer/extensions/concepts/member-features). Link dodaje przewodnik [Blok, przycisk i link](/docs/pl/developer/extensions/blocks-and-actions).
 
 ```yaml title="links/open-tracking/link.yaml"
 link: open_tracking
@@ -16,7 +18,7 @@ fields:
 url: "https://track.example.com/parcels/{fields.number}?ref={record.id}"
 ```
 
-Wymień folder w `links` w `extension.yaml` albo w `module.yaml` dołączonego modułu. `opero-ext add link <name>` zapisuje link, który kierujesz potem na własny host i uprawnienie. Paczka ma najwyżej 20 linków.
+`opero-ext add link <name>` zapisuje link, który kierujesz potem na własny host i uprawnienie.
 
 ![Panel szczegółów przesyłki z poleceniem Track parcel i linkiem Open tracking page](/docs/developer/_assets/extensions/blocks-and-actions/record-actions.webp)
 
@@ -31,30 +33,31 @@ Wymień folder w `links` w `extension.yaml` albo w `module.yaml` dołączonego m
     },
     label: {
       type: 'string',
-      description: 'Etykieta akcji na rekordzie, do 120 znaków. Do przetłumaczenia.',
+      description: 'Etykieta akcji na rekordzie, od 1 do 120 znaków. Do przetłumaczenia.',
       required: true,
     },
     description: {
       type: 'string',
-      description: 'Do 2000 znaków. Do przetłumaczenia.',
+      description: 'Od 1 do 2000 znaków. Do przetłumaczenia.',
     },
     permission: {
       type: 'string',
-      description: 'Nazwa z permissions.company w extension.yaml, którą muszą mieć członkowie.',
+      description: 'Nazwa z permissions.company w extension.yaml, którą członek musi mieć.',
       required: true,
     },
     targets: {
-      type: '{ object } | { entity }[]',
-      description: 'Od 1 do 20 obiektów paczki, { object: <key> }, albo dokładnie jeden typ wbudowany, { entity: <type> }. Nigdy jedno i drugie.',
+      type: 'object[]',
+      description: 'Od 1 do 20 typów rekordów, na których pojawia się link. Zobacz targets.',
       required: true,
     },
     fields: {
       type: 'map',
-      description: 'Do 50 pól, których może używać adres, każde { label } do 120 znaków, pokazywane przy zgodzie. Do przetłumaczenia.',
+      description: 'Do 50 pól, których może używać adres, według nazwy pola. Zobacz fields.',
+      default: '{}',
     },
     url: {
       type: 'string',
-      description: 'Adres, do 2000 znaków. Zobacz Adres.',
+      description: 'Adres, od 1 do 2000 znaków. Zobacz Adres.',
       required: true,
     },
   }}
@@ -62,11 +65,57 @@ Wymień folder w `links` w `extension.yaml` albo w `module.yaml` dołączonego m
 
 Link nazwany tak samo jak polecenie rekordu paczki jest pomijany: nazwa zostaje przy poleceniu.
 
+### targets [#targets]
+
+Każdy cel ma dokładnie jeden z tych kluczy. Link wskazuje obiekty paczki albo dokładnie jeden typ wbudowany, nigdy jedno i drugie.
+
+<TypeTable
+  type={{
+    object: {
+      type: 'string',
+      description: 'Obiekt paczki, wskazany kluczem.',
+    },
+    entity: {
+      type: 'string',
+      description: 'Wbudowany typ rekordu: contractor, sales_invoice, cost_invoice, budget albo helpdesk_ticket.',
+    },
+  }}
+/>
+
+### fields [#fields]
+
+Klucz każdego wpisu to nazwa pola: mała litera, potem litery, cyfry i `_`, do 63 znaków. Może kończyć się kropką i nazwą systemu z 1 do 64 małych liter, cyfr, `_` i `-`, jak w `externalId.shop`.
+
+<TypeTable
+  type={{
+    label: {
+      type: 'string',
+      description: 'Nazwa pola w przeglądzie instalacji, gdzie administrator wyraża na nie zgodę. Od 1 do 120 znaków. Do przetłumaczenia.',
+      required: true,
+    },
+  }}
+/>
+
 ## Adres [#the-address]
 
-Adres zaczyna się od `https://`, a jego host jest wpisany wprost, bez symbolu zastępczego, nazwy użytkownika i hasła. `{record.id}` to identyfikator rekordu, a `{fields.<field>}` wartość pola, które deklaruje link; oba mogą stać w ścieżce albo w zapytaniu. Każda wartość jest kodowana tam, gdzie stoi, jako jeden segment ścieżki albo wartość parametru, więc `A/1 B` w ścieżce staje się `A%2F1%20B`.
+Adres to szablon: stały host https, a po nim ścieżka i zapytanie, które mogą zawierać symbole zastępcze.
 
-Host jest wymieniony w `permissions.links` w `extension.yaml`, z powodem. Host linku nie jest hostem, który wywołuje paczka, więc nie trafia do `permissions.network`.
+| Zasada | W przeciwnym razie |
+| --- | --- |
+| Zaczyna się od `https://`. | `link.not_https` |
+| Host jest wpisany wprost: bez symbolu zastępczego, nazwy użytkownika i hasła. Port jest dozwolony i pomijany przy porównywaniu hosta. | `link.template_invalid` |
+| Host jest wymieniony w `permissions.links`. | `link.host_not_declared` |
+| Symbol zastępczy to `{record.id}` albo `{fields.<field>}`, po hoście. Każdy `{` jest zamknięty, a każdy `}` zamyka symbol zastępczy. | `link.template_invalid` |
+| Każdy `{fields.<field>}` wskazuje pole z `fields`. | `link.field_undeclared` |
+
+`{record.id}` to identyfikator rekordu, a `{fields.<field>}` wartość zadeklarowanego pola. Każda wartość jest kodowana tam, gdzie stoi:
+
+| Pozycja | Kodowanie | `A/1 B` staje się |
+| --- | --- | --- |
+| Przed pierwszym `?` albo `#` | Jeden segment ścieżki. | `A%2F1%20B` |
+| Po pierwszym `?` albo `#` | Wartość zapytania, ze spacją jako `+`. | `A%2F1+B` |
+
+Host trafia do `permissions.links` w `extension.yaml`, z powodem. Host linku nie jest hostem, który wywołuje paczka, więc nie trafia do `permissions.network`. Zobacz [extension.yaml](/docs/pl/developer/extensions/reference/manifest#permissions).
 
 ```yaml title="extension.yaml"
 permissions:
@@ -79,7 +128,7 @@ Paczka wymienia do 20 hostów linków, a każdy otwiera link albo [ekran](/docs/
 
 ## Linki na obiektach paczki [#links-on-the-packages-objects]
 
-Przy celach `{ object: <key> }` każde zadeklarowane pole jest polem każdego obiektu docelowego. Link pojawia się na rekordzie tych obiektów tylko wtedy, gdy spełnione są wszystkie warunki; w przeciwnym razie go nie ma, więc członek nigdy nie dostaje adresu z brakującą wartością:
+Przy celach `{ object: <key> }` każde zadeklarowane pole jest polem każdego obiektu docelowego. Link pojawia się na rekordzie tych obiektów tylko wtedy, gdy spełnione są wszystkie warunki. W przeciwnym razie go nie ma, więc członek nigdy nie dostaje adresu z brakującą wartością.
 
 | Warunek | Szczegóły |
 | --- | --- |
@@ -111,27 +160,40 @@ url: "https://registry.example.com/companies/{fields.vatId}"
 
 Daty są zapisywane jako `YYYY-MM-DD`, a kwoty jako zwykłe liczby dziesiętne, na przykład `1230.5`. Do tych zestawów mogą później dojść pola; żadne nie zostanie usunięte. Dane osobowe, takie jak PESEL, adresy e-mail i numery telefonów, są celowo pominięte.
 
-Na rekordzie wbudowanym link pojawia się, gdy członek przechodzi to samo sprawdzenie, może odczytać ten rekord (ma uprawnienie do odczytu; dla zgłoszenia dostęp do jego działu) i każde pole ma wartość. Pola nie muszą być na stronie. Na potrzeby zgody przegląd instalacji pokazuje własne etykiety Opero dla tych pól; etykiety, które piszesz, są mimo to wymagane.
+Na rekordzie wbudowanym link pojawia się, gdy członek przechodzi to samo sprawdzenie, może odczytać ten rekord i każde pole ma wartość. Odczyt zgłoszenia oznacza dostęp do jego działu. Pola nie muszą być na stronie. Na potrzeby zgody przegląd instalacji pokazuje własne etykiety Opero dla tych pól. Etykiety, które piszesz, są mimo to wymagane.
+
+`validate` sprawdza tylko postać nazwy pola wbudowanego. Opero sprawdza nazwę względem zestawu typu przy przesłaniu.
 
 ## Aktualizacje [#upgrades]
 
 | Zmiana w nowej wersji | Co się dzieje | Kod |
 | --- | --- | --- |
+| Link zostaje | Zachowuje firmy i odbiorców ustawionych przez organizację. | |
+| Link jest nowy | Jest udostępniony wszystkim firmom i każdemu członkowi. | |
 | Dodano host linku albo zmienił się adres lub pola linku | Przegląd pokazuje to jako nowe, do akceptacji przez administratora. | |
+| Usunięto link | Znika z rekordów razem z ustawionymi dla niego firmami i odbiorcami. Późniejsza wersja, która znów go ma, zaczyna jak nowy. | |
 
 Każdy link ma osobne udostępnienie i grupę odbiorców, niezależnie od akcji bloków i poleceń rekordów paczki. Co widzi administrator, opisuje sekcja [Z czego mogą korzystać członkowie](/docs/pl/extensions/after-install#what-members-can-use).
 
 ## Tłumaczenia [#translations]
 
-Teksty trafiają do `links.<link>`: `label`, `description` i `fields.<field>.label`. Zobacz [Tłumaczenia](/docs/pl/developer/extensions/reference/translations#translatable-keys).
+| Klucz w `locales/<język>.yaml` | Tekst |
+| --- | --- |
+| `links.<link>.label` | `label` |
+| `links.<link>.description` | `description` |
+| `links.<link>.fields.<field>.label` | Etykieta pola |
+| `permissions.links.<host>.reason` | Powód hosta linku w `extension.yaml` |
+
+Zobacz [Tłumaczenia](/docs/pl/developer/extensions/reference/translations).
 
 ## Problemy [#problems]
 
 | Kod | Przyczyna | Rozwiązanie |
 | --- | --- | --- |
-| `link.invalid` | Nieznany klucz, klucz o złej strukturze albo więcej niż 20 linków. | Popraw klucz wskazany w komunikacie. |
+| `link.invalid` | Nieznany klucz, klucz o złej strukturze, nazwa pola o złej postaci albo więcej niż 20 linków. | Popraw klucz wskazany w komunikacie. |
+| `name.duplicate` | Dwa linki paczki mają tę samą nazwę `link`. | Zmień nazwę jednego. |
 | `link.not_https` | Adres nie zaczyna się od `https://`. | Użyj adresu https. |
-| `link.template_invalid` | Symbol zastępczy w hoście, nazwa użytkownika lub hasło albo symbol zastępczy innej postaci. | Wpisz host wprost; używaj tylko `{record.id}` i `{fields.<field>}`. |
+| `link.template_invalid` | Brak hosta, symbol zastępczy w hoście, nazwa użytkownika lub hasło, `{`, który nie jest zamknięty, `}`, który niczego nie zamyka, albo symbol zastępczy innej postaci. | Wpisz host wprost; używaj tylko `{record.id}` i `{fields.<field>}`. |
 | `link.host_not_declared` | Hosta nie ma w `permissions.links`. | Dodaj go z powodem. |
 | `link.field_undeclared` | `{fields.<field>}` wskazuje pole, którego link nie deklaruje. | Dodaj je w `fields`. |
 | `link.unknown_target` | Cel obiektu, który nie jest obiektem paczki. | Popraw klucz albo dodaj obiekt. |

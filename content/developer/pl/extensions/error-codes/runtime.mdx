@@ -1,0 +1,57 @@
+---
+title: Uruchomienia
+description: "Kody nieudanego kroku, akcji bloku albo polecenia rekordu, zapisu reguły i połączenia członka."
+---
+
+Kody, które spotkasz, gdy rozszerzenie jest już zainstalowane i działa. Każdy wiersz mówi, co oznacza kod, i prowadzi do sekcji, która wyjaśnia przyczynę i sposób naprawy.
+
+## W trakcie działania kroku [#while-a-step-runs]
+
+Nieudany krok przekazuje swój kod na port błędu, gdzie reguła może go obsłużyć.
+
+| Kod | Znaczenie |
+| --- | --- |
+| [`EXTENSION_ACTION_FAILED`](/docs/pl/developer/extensions/reference/actions#when-a-step-fails) | Akcja się nie powiodła, zwykle dlatego, że usługa odpowiedziała błędem. |
+| [`EXTENSION_ACTION_RATE_LIMITED`](/docs/pl/developer/extensions/reference/actions#when-a-step-fails) | Usługa odpowiedziała `429`. |
+| [`EXTENSION_ACTION_INPUT_INVALID`](/docs/pl/developer/extensions/reference/actions#when-a-step-fails) | Wejście kroku nie pasowało do pól wejściowych akcji. |
+| [`EXTENSION_ACTION_OUTPUT_INVALID`](/docs/pl/developer/extensions/reference/actions#when-a-step-fails) | Wynik akcji nie pasował do jej pól wyjściowych. |
+| [`EXTENSION_SCOPE_DENIED`](/docs/pl/developer/extensions/reference/data-steps#when-a-data-step-fails) | Krok danych sięgnąłby poza zakresy danych paczki, więc niczego nie zrobił. |
+| [`EXTENSION_STEP_NO_TARGET`](/docs/pl/developer/extensions/reference/data-steps#when-a-data-step-fails) | Identyfikator rekordu w kroku `UPDATE_RECORD` wyszedł pusty, jak wtedy, gdy wcześniejszy krok niczego nie znalazł. |
+| [`service_connection_not_configured`](/docs/pl/developer/extensions/reference/steps/send-email) | Krok `SEND_EMAIL` uruchomił się w instalacji bez usługi e-mail. |
+| [`EXTENSION_EVENT_INVALID`](/docs/pl/developer/extensions/reference/raising-events#limits-and-failures) | Krok `EMIT_EVENT` dostał elementy niepasujące do danych wyzwalacza. Niczego nie zgłoszono. |
+| [`EXTENSION_EVENT_LIMIT`](/docs/pl/developer/extensions/reference/raising-events#limits-and-failures) | Krok `EMIT_EVENT` dostał ponad 500 elementów albo uruchomienie zgłosiłoby ponad 2000 zdarzeń. |
+| [`EXTENSION_EVENT_NOT_ALLOWED`](/docs/pl/developer/extensions/reference/raising-events#limits-and-failures) | Krok `EMIT_EVENT` uruchomił się poza harmonogramem i hakiem połączenia albo dla niezadeklarowanego wyzwalacza. |
+| [`EXTENSION_ACTION_CREDENTIAL_REVOKED`](/docs/pl/developer/extensions/reference/member-connections#a-refused-token) | W uruchomieniu dla członka usługa odpowiedziała `401` na jego token. Członek jest proszony o ponowne połączenie. |
+| [`EXTENSION_MANAGED_RULE_RUN`](/docs/pl/developer/extensions/reference/actions#problems) | Ktoś próbował bezpośrednio uruchomić, przetestować lub ponowić regułę rozszerzenia. Działa ona tylko przez swój krok. |
+
+## Gdy członek uruchamia akcję bloku albo polecenie rekordu [#when-a-member-runs-a-block-action-or-a-record-command]
+
+Te kody dochodzą do kodów kroku powyżej. Członek widzi komunikat; kody mają znaczenie, gdy czytasz API.
+
+| Kod | Znaczenie |
+| --- | --- |
+| [`EXTENSION_INACTIVE`](/docs/pl/developer/extensions/reference/member-actions#when-a-members-run-is-refused) | Rozszerzenie nie działa. |
+| [`EXTENSION_ACTION_FORBIDDEN`](/docs/pl/developer/extensions/reference/member-actions#when-a-members-run-is-refused) | Członek jest spoza grupy odbiorców albo nie ma uprawnienia paczki. |
+| [`block_action_unavailable`](/docs/pl/developer/extensions/reference/member-actions#when-a-members-run-is-refused) | Akcji bloku nie ma na stronie członka, nie jest udostępniona jego firmie albo zniknęła z zainstalowanej wersji. |
+| [`ENTITY_ACTION_NOT_FOUND`](/docs/pl/developer/extensions/reference/member-actions#when-a-members-run-is-refused) | Polecenie rekordu nie jest już dostępne dla członka. |
+| [`ENTITY_ACTION_DISABLED`](/docs/pl/developer/extensions/reference/member-actions#when-a-members-run-is-refused) | Polecenie z `editGated` na rekordzie, który na swoim etapie jest tylko do odczytu. |
+| [`ENTITY_ACTION_TIMEOUT`](/docs/pl/developer/extensions/reference/member-actions#when-a-members-run-is-refused) | Brak odpowiedzi w ciągu 15 sekund. Uruchomienie trwa dalej. |
+
+## Przy zapisie reguły [#when-a-rule-is-saved]
+
+| Kod | Znaczenie |
+| --- | --- |
+| [`step_type_managed_only`](/docs/pl/developer/extensions/reference/raising-events#where-it-may-be-used) | Reguła organizacji używa `EMIT_EVENT`, którego mogą używać tylko własne reguły rozszerzenia. |
+| [`rule_type_unavailable`](/docs/pl/extensions/after-install#states) | Reguła dostaje wyzwalacz albo krok rozszerzenia, które nie działa. |
+
+## Gdy członek się łączy [#when-a-member-connects]
+
+Członek widzi komunikat w **Połączonych aplikacjach**; kody mają znaczenie, gdy czytasz API.
+
+| Kod | Znaczenie |
+| --- | --- |
+| [`x-<key>.member.<name>`](/docs/pl/developer/extensions/reference/member-connections#failures) | Akcja `afterConnect` zakończyła się błędem ze statusem, który `failures` mapuje na `<name>`. |
+| [`integrations.user_credentials.company_unavailable`](/docs/pl/developer/extensions/member-accounts#after-install) | Firma wybrana w formularzu członka nie jest jego albo już nie jest. |
+| [`integrations.user_credentials.not_available`](/docs/pl/developer/extensions/member-accounts#after-install) | Rozszerzenie nie działa, więc połączenie członka nie jest oferowane. |
+| [`extensions.user_connection.revoked`](/docs/pl/developer/extensions/reference/member-connections#a-refused-token) | Usługa odrzuciła token członka; członek łączy się ponownie, żeby wznowić. |
+| [`extensions.user_connection.reconsent_required`](/docs/pl/developer/extensions/member-accounts#after-install) | Aktualizacja prosi o więcej, niż członek się zgodził; członek łączy się ponownie, żeby wznowić. |

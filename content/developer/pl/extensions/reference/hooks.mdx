@@ -3,7 +3,7 @@ title: Webhooki
 description: "Daj usłudze zewnętrznej adres, który wywołuje: hook.yaml, sprawdzanie podpisu, wejście i odpowiedź akcji, adresy dla instalacji albo każdej firmy."
 ---
 
-Webhook daje usłudze zewnętrznej adres, który ona sama wywołuje, gdy coś się u niej zmienia, zamiast czekać, aż paczka ją odczyta. Każde wywołanie, po sprawdzeniu podpisu, uruchamia jedną z akcji paczki, zwykle kończącą się krokiem `EMIT_EVENT`, więc reguły organizacji zaczynają się od [wyzwalaczy](/docs/pl/developer/extensions/reference/triggers) paczki. Taki webhook buduje przewodnik [Webhook z usługi](/docs/pl/developer/extensions/webhook-from-a-service).
+Webhook daje usłudze zewnętrznej adres, który ona sama wywołuje, gdy coś się u niej zmienia. Każde wywołanie, po sprawdzeniu, uruchamia jedną z akcji paczki. Webhook to folder `hooks/<folder>` z plikiem `hook.yaml`, wymieniony w `hooks` w `extension.yaml` albo w `module.yaml` modułu. Ideę wyjaśnia strona [Zdarzenia](/docs/pl/developer/extensions/concepts/events), a webhook buduje przewodnik [Webhook z usługi](/docs/pl/developer/extensions/webhook-from-a-service).
 
 ```yaml title="hooks/order-updates/hook.yaml"
 hook: order_updates
@@ -21,7 +21,7 @@ dedupe: { header: X-Shop-Delivery }
 respond: 202
 ```
 
-Każdy webhook to folder `hooks/<folder>` z plikiem `hook.yaml`, wymieniony w `hooks` w `extension.yaml` albo w `module.yaml` modułu. `opero-ext add hook <name>` zapisuje go razem z akcją, którą uruchamia, i wpisuje oba na listy.
+`opero-ext add hook <name>` zapisuje folder razem z akcją, którą webhook uruchamia, i wpisuje oba na listy.
 
 ## hook.yaml [#hookyaml]
 
@@ -44,7 +44,7 @@ Każdy webhook to folder `hooks/<folder>` z plikiem `hook.yaml`, wymieniony w `h
     },
     action: {
       type: 'string',
-      description: 'Akcja paczki, którą uruchamia każde wywołanie. Zobacz Akcja webhooka.',
+      description: 'Nazwa akcji paczki, którą uruchamia każde wywołanie, zapisana jak nazwa webhooka. Zobacz Akcja webhooka.',
       required: true,
     },
     forEach: {
@@ -54,16 +54,17 @@ Każdy webhook to folder `hooks/<folder>` z plikiem `hook.yaml`, wymieniony w `h
     },
     methods: {
       type: '("POST" | "PUT" | "PATCH" | "GET")[]',
-      description: 'Metody, które przyjmuje adres. Domyślnie [POST]; inna metoda dostaje 405.',
+      description: 'Metody, które adres przyjmuje: co najmniej jedna, bez powtórzeń. Inna metoda dostaje 405.',
+      default: '[POST]',
     },
     verify: {
       type: 'object',
-      description: 'Jak sprawdzane jest każde wywołanie. Zobacz Sprawdzanie wywołań.',
+      description: 'Jak sprawdzane jest każde wywołanie. Zobacz verify.',
       required: true,
     },
     dedupe: {
-      type: '{ header }',
-      description: 'Nagłówek z identyfikatorem dostawy usługi. Drugie wywołanie z tym samym identyfikatorem w ciągu 7 dni dostaje zwykłą odpowiedź, ale niczego nie uruchamia. Niedozwolone przy standard_webhooks, który deduplikuje po webhook-id sam.',
+      type: 'object',
+      description: 'Gdzie jest identyfikator dostawy usługi. Zobacz dedupe.',
     },
     respond: {
       type: '200 | 202 | 204 | "action"',
@@ -71,30 +72,95 @@ Każdy webhook to folder `hooks/<folder>` z plikiem `hook.yaml`, wymieniony w `h
       required: true,
     },
     body: {
-      type: 'lista pól',
-      description: 'Opisuje request.body dla typów skryptów. Nigdy nie jest sprawdzane, bo usługi dodają pola.',
+      type: 'field list',
+      description: 'Opisuje request.body dla typów skryptów. Zobacz body.',
     },
   }}
 />
 
-Paczka ma najwyżej 20 webhooków. Nazwy nagłówków można pisać dowolną wielkością liter; Opero zapisuje je małymi.
+Paczka ma najwyżej 20 webhooków.
 
-## Sprawdzanie wywołań [#checking-calls]
+## verify [#verify]
 
-`verify.kind` decyduje, co musi zawierać wywołanie. Każdy rodzaj poza `none` czyta sekret z pola połączenia, które wskazuje `verify.secret`. Paczka musi mieć połączenie, a to pole musi mieć każda jego metoda. Gdy połączenie jest firmowe, adres firmy sprawdza jej własną wartość. Zobacz [Połączenie i sekrety](/docs/pl/developer/extensions/reference/connection-and-secrets).
+`verify` mówi, co musi zawierać wywołanie, zanim cokolwiek uruchomi.
 
-| Rodzaj | Klucze | Co jest sprawdzane |
-| --- | --- | --- |
-| `none` |  | Nic. Każdy, kto zna adres, może go wywołać. Przegląd instalacji mówi o tym wyraźnie. |
-| `shared_secret` | `header`, `secret` | Nagłówek `header` ma dokładnie wartość sekretu. Ten nagłówek nigdy nie trafia do akcji. |
-| `hmac_sha256` | `header`, `secret`, `encoding`, `prefix` | Nagłówek `header` to HMAC-SHA256 surowej treści, liczony sekretem i zapisany jako `hex` (domyślnie) albo `base64`, po opcjonalnym `prefix`, np. `sha256=`. |
-| `standard_webhooks` | `secret` | Nagłówki `webhook-id`, `webhook-timestamp` i `webhook-signature` według Standard Webhooks: podpis `id.timestamp.treść`, sekret `whsec_…`, dowolny z podpisów `v1,`, czas najwyżej 5 minut od teraz. Deduplikuje po `webhook-id`. |
+<TypeTable
+  type={{
+    kind: {
+      type: '"none" | "shared_secret" | "hmac_sha256" | "standard_webhooks"',
+      description: 'Rodzaj sprawdzenia. Decyduje, które z pozostałych kluczy są potrzebne i dozwolone.',
+      required: true,
+    },
+    header: {
+      type: 'string',
+      description: 'Nagłówek żądania, który czyta sprawdzenie: litery, cyfry i łączniki, od 1 do 64 znaków. Dowolna wielkość liter; Opero zapisuje go małymi.',
+    },
+    secret: {
+      type: 'string',
+      description: 'Nazwa pola połączenia, które trzyma sekret: litera albo _, potem litery, cyfry i _, do 63 znaków.',
+    },
+    encoding: {
+      type: '"hex" | "base64"',
+      description: 'Jak zapisany jest podpis. Tylko hmac_sha256.',
+      default: 'hex',
+    },
+    prefix: {
+      type: 'string',
+      description: 'Tekst przed podpisem w nagłówku, na przykład sha256=, od 1 do 32 znaków. Tylko hmac_sha256.',
+    },
+  }}
+/>
 
-Podpis jest liczony z bajtów treści dokładnie takich, jakie przyszły. Wywołanie bez nagłówka albo ze złym podpisem lub sekretem dostaje 401 i niczego nie uruchamia. Odpowiedź nie mówi, co się nie zgadzało, a sekret nigdy nie trafia do akcji ani do logów.
+| `kind` | Wymaga | Przyjmuje też | Co jest sprawdzane |
+| --- | --- | --- | --- |
+| `none` | | | Nic. Każdy, kto zna adres, może go wywołać. Przegląd instalacji mówi o tym wyraźnie. |
+| `shared_secret` | `header`, `secret` | | Nagłówek ma dokładnie wartość sekretu. Ten nagłówek nigdy nie trafia do akcji. |
+| `hmac_sha256` | `header`, `secret` | `encoding`, `prefix` | Nagłówek to HMAC-SHA256 surowej treści, liczony sekretem, po `prefix`, gdy jest ustawiony. |
+| `standard_webhooks` | `secret` | | Nagłówki `webhook-id`, `webhook-timestamp` i `webhook-signature` według Standard Webhooks: podpis `id.timestamp.treść`, sekret `whsec_…`, dowolny z podpisów `v1,`, czas najwyżej 5 minut od teraz. |
+
+Klucz, którego rodzaj nie przyjmuje, jest odrzucany.
+
+Każdy rodzaj poza `none` czyta sekret z połączenia. Paczka musi mieć połączenie, a pole, które wskazuje `secret`, musi mieć każda jego metoda. Gdy połączenie jest firmowe, adres firmy sprawdza jej własną wartość. Zobacz [Połączenie i sekrety](/docs/pl/developer/extensions/reference/connection-and-secrets).
+
+Podpis jest liczony z bajtów treści dokładnie takich, jakie przyszły. Wywołanie bez nagłówka albo ze złym podpisem lub sekretem dostaje 401 i niczego nie uruchamia. Odpowiedź nie mówi, co się nie zgadzało. Sekret nigdy nie trafia do akcji ani do logów.
+
+## dedupe [#dedupe]
+
+`dedupe` wskazuje nagłówek z identyfikatorem dostawy usługi, żeby dostawa wysłana dwa razy uruchomiła akcję raz.
+
+<TypeTable
+  type={{
+    header: {
+      type: 'string',
+      description: 'Nagłówek z identyfikatorem dostawy: litery, cyfry i łączniki, od 1 do 64 znaków. Dowolna wielkość liter; Opero zapisuje go małymi.',
+      required: true,
+    },
+  }}
+/>
+
+Drugie wywołanie z tym samym identyfikatorem w ciągu 7 dni dostaje zwykłą odpowiedź, ale niczego nie uruchamia. `dedupe` nie jest dozwolone przy `standard_webhooks`, który sam deduplikuje po `webhook-id`.
+
+## body [#body]
+
+`body` to [lista pól](/docs/pl/developer/extensions/reference/fields), która opisuje treść żądania dla wygenerowanych typów skryptów. Treść nigdy nie jest z nią sprawdzana, bo usługi dodają pola. Lista jest otwarta, a pole może mieć `nullable: true`.
+
+```yaml title="hooks/order-updates/hook.yaml (part)"
+body:
+  orders:
+    type: list
+    label: Orders
+    items:
+      type: object
+      fields:
+        number: { type: text, required: true }
+        status: { type: text, nullable: true }
+```
+
+`opero-ext types` zapisuje typ `Hooks` i `HookInput<"<hook>">`, czyli wejście akcji z tą treścią. Zobacz [Skrypty](/docs/pl/developer/extensions/reference/scripts).
 
 ## Wejście akcji [#the-actions-input]
 
-Akcja webhooka nie deklaruje `input`: dostaje stałe wejście webhooka. Plik reguły odczytuje je jako `{{ trigger.data.… }}`, skrypt jako `input`:
+Akcja webhooka nie deklaruje `input`: dostaje stałe wejście webhooka. Plik reguły odczytuje je jako `{{ trigger.data.… }}`, skrypt jako `input`. Strona [Wartości](/docs/pl/developer/extensions/reference/values#webhook-input) pokazuje, gdzie stoi ono wśród innych wartości.
 
 ```yaml
 hook: order_updates
@@ -110,27 +176,36 @@ subject:
 deliveryId: 6f1c0a2e-…
 ```
 
-| Pole | Znaczenie |
-| --- | --- |
-| `hook` | Nazwa webhooka, który przyjął wywołanie. Kilka webhooków może uruchamiać tę samą akcję. |
-| `request.method` | Metoda wywołania. |
-| `request.headers` | Nagłówki, małymi literami, tylko z bezpiecznej listy: `content-type`, `user-agent`, `x-request-id`, nagłówki sprawdzania i deduplikacji webhooka oraz nagłówki `x-*` i `webhook-*`, których nazwa nie zawiera `authorization`, `cookie`, `token`, `secret`, `signature` ani `key`. Nigdy `authorization` ani ciasteczka. Do 50 nagłówków, każdy do 2 KB. |
-| `request.query` | Parametry adresu: tekst albo lista tekstów. |
-| `request.body` | Treść odczytana jako JSON, gdy typ treści to JSON i treść da się odczytać; w przeciwnym razie `null`. `GET` nie ma treści. |
-| `request.rawBody` | Treść jako tekst, gdy nie jest JSON-em; `null`, gdy `body` jest wypełnione. |
-| `subject.kind`, `subject.companyId` | `forEach` webhooka i firma adresu albo `null` dla adresu instalacji. |
-| `deliveryId` | Identyfikator, który Opero nadało temu wywołaniu. |
+| Pole | Typ | Znaczenie |
+| --- | --- | --- |
+| `hook` | tekst | Nazwa webhooka, który przyjął wywołanie. Kilka webhooków może uruchamiać tę samą akcję. |
+| `request.method` | tekst | Metoda wywołania, jedna z `methods` webhooka. |
+| `request.headers` | obiekt tekstów | Nagłówki tylko z bezpiecznej listy, nazwy małymi literami. Zobacz niżej. |
+| `request.query` | obiekt | Parametry adresu: każdy to tekst albo lista tekstów. |
+| `request.body` | dowolny | Treść odczytana jako JSON, gdy typ treści to JSON i treść da się odczytać; w przeciwnym razie `null`. `GET` nie ma treści. |
+| `request.rawBody` | tekst albo `null` | Treść jako tekst, gdy nie jest JSON-em; `null`, gdy `body` jest wypełnione. |
+| `subject.kind` | tekst | `forEach` webhooka. |
+| `subject.companyId` | tekst albo `null` | Firma adresu; `null` dla adresu instalacji. |
+| `deliveryId` | tekst | Identyfikator, który Opero nadało temu wywołaniu. |
 
-Typ treści opisz w `body` w `hook.yaml`; `opero-ext types` zapisuje typy `Hooks` i `HookInput<"<hook>">`, którym jest wejście akcji. Zobacz [Skrypty](/docs/pl/developer/extensions/reference/scripts).
+`request.headers` zawiera `content-type`, `user-agent`, `x-request-id` oraz nagłówki sprawdzania i deduplikacji webhooka. Zawiera też nagłówki `x-*` i `webhook-*`, których nazwa nie zawiera `authorization`, `cookie`, `token`, `secret`, `signature` ani `key`. Nigdy nie zawiera `authorization`, ciasteczek ani wspólnego sekretu. Nagłówków jest do 50, każdy do 2 KB.
 
 ## Akcja webhooka [#the-webhooks-action]
 
-- To akcja tej paczki, której nie uruchamia nic innego: nie jest krokiem reguły, akcją bloku, poleceniem rekordu, akcją harmonogramu, akcją weryfikacji połączenia ani akcją zaczepu połączenia członka. Kilka webhooków może uruchamiać tę samą akcję.
-- Nie używa `{{ userConnection.* }}`: webhook działa dla firmy albo instalacji, nigdy dla członka.
-- Może zgłaszać zdarzenia krokiem `EMIT_EVENT`; tak reguły organizacji dowiadują się o wywołaniu. Zobacz [Zgłaszanie zdarzeń](/docs/pl/developer/extensions/reference/raising-events).
-- Może używać kroku `HTTP_RESPONSE` tylko wtedy, gdy uruchamia ją webhook z `respond: action`.
+Akcja jest własną akcją paczki i uruchamiają ją tylko webhooki.
+
+| Zasada | Szczegóły |
+| --- | --- |
+| Nieudostępniona | Nie jest krokiem reguły, akcją bloku ani poleceniem rekordu. |
+| Niedzielona | Nie jest akcją harmonogramu, akcją weryfikacji połączenia ani akcją zaczepu połączenia członka. Kilka webhooków może uruchamiać tę samą akcję. |
+| Bez `input` | Dostaje wejście webhooka opisane wyżej. |
+| Bez wartości członka | Nie używa `{{ userConnection.* }}`: webhook działa dla firmy albo instalacji, nigdy dla członka. |
+| Zdarzenia | Może zgłaszać zdarzenia krokiem `EMIT_EVENT`; tak reguły organizacji dowiadują się o wywołaniu. Zobacz [Zgłaszanie zdarzeń](/docs/pl/developer/extensions/reference/raising-events). |
+| `HTTP_RESPONSE` | Może używać tego kroku tylko wtedy, gdy uruchamia ją webhook z `respond: action`. |
 
 ## Odpowiedź [#the-answer]
+
+`respond` decyduje, co dostaje wywołujący i kiedy działa akcja.
 
 | `respond` | Co dostaje wywołujący | Kiedy działa akcja |
 | --- | --- | --- |
@@ -141,7 +216,29 @@ Akcja w tle, której usługa odpowie 429, jest ponawiana po czasie z `Retry-Afte
 
 ### HTTP_RESPONSE [#http_response]
 
-Krok `HTTP_RESPONSE` ustawia odpowiedź: `status` (od 200 do 599, domyślnie 200), `headers` (do 10: `content-type`, `cache-control` i `x-*`) i `body`. Obiekt albo lista w `body` jest wysyłana jako JSON, każda inna wartość jako tekst, chyba że `headers` podaje `content-type`. Treść ma najwyżej 256 KiB. Odpowiedź ustawia pierwszy `HTTP_RESPONSE`, który się wykona; drugi kończy się błędem `HTTP_RESPONSE_ALREADY_SET`. Ten webhook odpowiada na sprawdzenie nowego adresu, powtarzając wyzwanie z parametru `challenge`:
+Krok `HTTP_RESPONSE` ustawia odpowiedź webhooka z `respond: action`. Pełny opis kroku ma wygenerowana strona [Respond to webhook](/docs/pl/developer/extensions/reference/steps/http-response).
+
+<TypeTable
+  type={{
+    status: {
+      type: 'integer | template',
+      description: 'Status HTTP, od 200 do 599.',
+      default: '200',
+    },
+    headers: {
+      type: 'object',
+      description: 'Do 10 nagłówków: tylko content-type, cache-control i x-*, dowolną wielkością liter. Każda wartość to jedna linia do 1024 znaków i może być szablonem.',
+    },
+    body: {
+      type: 'any',
+      description: 'Obiekt albo lista jest wysyłana jako JSON, każda inna wartość jako tekst, chyba że headers podaje content-type. Najwyżej 256 KiB po wyrenderowaniu. Pomiń, żeby treść była pusta.',
+    },
+  }}
+/>
+
+Odpowiedź ustawia pierwszy `HTTP_RESPONSE`, który się wykona. Drugi kończy się błędem `HTTP_RESPONSE_ALREADY_SET`. Krok nie przyjmuje `contextKey` i nie zostawia wyniku.
+
+Ten webhook odpowiada na sprawdzenie nowego adresu, powtarzając wyzwanie z parametru `challenge`:
 
 ```yaml title="hooks/url-check/hook.yaml"
 hook: url_check
@@ -169,14 +266,19 @@ edges: []
 
 ## Adresy [#urls]
 
-Instalacja nie tworzy adresów. Administrator tworzy je na karcie **Konfiguracja** rozszerzenia, w sekcji **Webhooki**, i wkleja w usłudze, która ma je wywoływać. Webhook z `forEach: company` ma osobny adres dla każdej firmy, a z `forEach: installation` jeden adres dla organizacji, bez firmy. Adres ma postać `https://<host>/api/v1/hooks/<token>`. Kto go zna, może go wywołać, więc traktuj go jak sekret.
+Instalacja nie tworzy adresów. Administrator tworzy je na karcie **Konfiguracja** rozszerzenia, w sekcji **Webhooki**, i wkleja w usłudze, która ma je wywoływać.
 
-- Zmiana adresu tworzy nowy; stary przestaje działać od razu.
-- Wyłączony adres odpowiada 404, ale zachowuje swoją postać i można go znowu włączyć.
-- Usunięty adres przestaje istnieć.
-- Zarządzanie adresami wymaga `org.extensions.update`. Agent AI robi to narzędziami MCP `extensions_hook_endpoints_list`, `_create`, `_rotate`, `_set_disabled` i `_delete`.
+Webhook z `forEach: company` ma osobny adres dla każdej firmy. Webhook z `forEach: installation` ma jeden adres dla organizacji, bez firmy. Adres ma postać `https://<host>/api/v1/hooks/<token>`. Kto go zna, może go wywołać, więc traktuj go jak sekret.
 
-Adres odpowiada tylko wtedy, gdy rozszerzenie działa (jest włączone, ma uzupełnione ustawienia i aktywne połączenie), zainstalowana wersja nadal deklaruje ten webhook z tym samym `forEach`, a firma adresu jest aktywna. W każdym innym przypadku odpowiada tak samo jak nieznany adres.
+| Działanie na adresie | Skutek |
+| --- | --- |
+| Zmiana adresu | Tworzy nowy adres; stary przestaje działać od razu. |
+| Wyłączenie | Adres odpowiada 404, ale zachowuje swoją postać i można go znowu włączyć. |
+| Usunięcie | Adres przestaje istnieć. |
+
+Zarządzanie adresami wymaga `org.extensions.update`. Agent AI robi to narzędziami MCP `extensions_hook_endpoints_list`, `_create`, `_rotate`, `_set_disabled` i `_delete`.
+
+Adres odpowiada tylko wtedy, gdy spełnione są trzy warunki: rozszerzenie działa (jest włączone, ma uzupełnione ustawienia i aktywne połączenie), zainstalowana wersja nadal deklaruje ten webhook z tym samym `forEach`, a firma adresu jest aktywna. W każdym innym przypadku odpowiada tak samo jak nieznany adres.
 
 ### Statusy odpowiedzi [#answer-statuses]
 
@@ -191,11 +293,15 @@ Adres odpowiada tylko wtedy, gdy rozszerzenie działa (jest włączone, ma uzupe
 
 ## Jako kto działa uruchomienie [#who-the-run-acts-as]
 
-Uruchomienie webhooka to uruchomienie zainstalowanej reguły akcji, rozpoczęte przez samo rozszerzenie i widoczne w historii tej reguły. Działa jako rozszerzenie, w firmie adresu (bez firmy dla adresu instalacji), z [zakresami danych](/docs/pl/developer/extensions/reference/data-permissions), na które zgodził się administrator, z [ustawieniami](/docs/pl/developer/extensions/reference/settings) i z połączeniem rozszerzenia. Zdarzenia, które zgłasza, należą do firmy adresu.
+Uruchomienie webhooka działa jako rozszerzenie, nigdy jako członek organizacji. To uruchomienie zainstalowanej reguły akcji, rozpoczęte przez samo rozszerzenie i widoczne w historii tej reguły.
+
+Działa w firmie adresu albo bez firmy dla adresu instalacji. Ma [zakresy danych](/docs/pl/developer/extensions/reference/data-permissions), na które zgodził się administrator, [ustawienia](/docs/pl/developer/extensions/reference/settings) i połączenie rozszerzenia. Zdarzenia, które zgłasza, należą do firmy adresu.
 
 ## Testy [#tests]
 
-Przypadki testowe akcji webhooka podają `input` w postaci wejścia webhooka i są z nim sprawdzane; podpis nie jest w nich sprawdzany, bo test uruchamia samą akcję. Test nie może jeszcze sprawdzić odpowiedzi `HTTP_RESPONSE`: poza wywołaniem webhooka ten krok kończy się sukcesem i zapisuje ostrzeżenie. Zobacz [Testy](/docs/pl/developer/extensions/reference/tests).
+Przypadki testowe akcji webhooka podają `input` w postaci wejścia webhooka i są z nim sprawdzane. Podpis nie jest w nich sprawdzany, bo test uruchamia samą akcję.
+
+Test nie może jeszcze sprawdzić odpowiedzi `HTTP_RESPONSE`: poza wywołaniem webhooka ten krok kończy się sukcesem i zapisuje ostrzeżenie. Akcja, która zgłasza zdarzenia, potrzebuje przypadku, który je wymienia. Zobacz [Testy](/docs/pl/developer/extensions/reference/tests).
 
 ## Aktualizacje [#upgrades]
 
@@ -209,13 +315,27 @@ Odinstalowanie usuwa wszystkie adresy. Co widzi administrator, opisuje strona [A
 
 ## Tłumaczenia [#translations]
 
-Teksty trafiają do `hooks.<hook>`: `label` i `description`, a etykiety pól `body` do `hooks.<hook>.body.<pole>.label` i `help`. Zobacz [Tłumaczenia](/docs/pl/developer/extensions/reference/translations).
+Teksty trafiają do `hooks.<hook>` w `locales/`.
+
+| Klucz | Tekst |
+| --- | --- |
+| `hooks.<hook>.label`, `.description` | Nazwa i opis webhooka. |
+| `hooks.<hook>.body.<field>.label`, `.help` | Etykieta i podpowiedź pola treści. |
+| `hooks.<hook>.body.<field>.options.<value>` | Etykieta opcji wyboru zapisanej jako `{ value, label }`. |
+
+Zobacz [Tłumaczenia](/docs/pl/developer/extensions/reference/translations).
 
 ## Problemy [#problems]
 
 | Kod | Przyczyna | Rozwiązanie |
 | --- | --- | --- |
-| `hook.invalid` | Nieznany klucz, wartość, której nie przyjmuje, klucze `verify` niepasujące do rodzaju (np. brak `header`), `dedupe` przy `standard_webhooks` albo więcej niż 20 webhooków. | Popraw klucz z tabelą wyżej. |
+| `hook.invalid` | Nieznany klucz, brak wymaganego klucza, `hook` albo `action`, które nie są poprawną nazwą, za długi tekst albo `forEach` lub `respond` spoza wymienionych wartości. | Porównaj klucz z tabelą [hook.yaml](#hookyaml). |
+| `hook.invalid` | `methods`, które jest puste, powtarza metodę albo wymienia inną metodę. | Wymień każdą metodę raz. |
+| `hook.invalid` | Klucz `verify`, którego rodzaj nie przyjmuje albo którego mu brakuje, nazwa nagłówka z innymi znakami, `secret`, który nie jest nazwą pola, albo `prefix` spoza zakresu od 1 do 32 znaków. | Porównaj klucz z tabelą [verify](#verify). |
+| `hook.invalid` | `dedupe` bez `header` albo `dedupe` przy `standard_webhooks`. | Dodaj nagłówek albo usuń `dedupe`. |
+| `hook.invalid` | Więcej niż 20 webhooków. | Usuń webhooki. |
+| `field.invalid` | Pole `body` o złej strukturze. | Popraw pole. Zobacz [Listy pól](/docs/pl/developer/extensions/reference/fields). |
+| `name.duplicate` | Dwa webhooki o tej samej nazwie. | Zmień nazwę jednego z nich. |
 | `hook.action_unknown` | `action` nie wskazuje żadnej akcji paczki. | Popraw nazwę albo dodaj akcję. |
 | `hook.action_exposed` | Akcja jest udostępniona jako krok reguły, akcja bloku albo polecenie rekordu. | Daj webhookowi własną akcję, której nic nie udostępnia. |
 | `hook.action_member` | Akcja używa `{{ userConnection.* }}`. | Usuń odwołanie: webhook działa dla firmy albo instalacji. |
@@ -224,3 +344,4 @@ Teksty trafiają do `hooks.<hook>`: `label` i `description`, a etykiety pól `bo
 | `hook.requires_connection` | `verify` z sekretem, a paczka nie ma połączenia. | Dodaj `connection: connection` z polem sekretu. |
 | `hook.secret_unknown_field` | `verify.secret` nie jest polem każdej metody połączenia. | Dodaj pole do każdej metody albo popraw nazwę. |
 | `step.http_response_outside_hook` | Akcja używa `HTTP_RESPONSE`, a nie uruchamia jej żaden webhook z `respond: action`. | Ustaw `respond: action` albo usuń krok. |
+| `test.event_untested` | Akcja zgłasza zdarzenia, a żaden jej przypadek testowy nie wymienia oczekiwanych zdarzeń. | Dodaj przypadek z `events`. |

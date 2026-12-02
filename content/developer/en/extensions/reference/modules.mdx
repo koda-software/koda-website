@@ -1,0 +1,163 @@
+---
+title: Modules
+description: Group the parts of a large extension package into module folders, each with a module.yaml that lists its own parts.
+---
+
+A module is a folder of parts with its own `module.yaml`. It keeps a large package in order: `extension.yaml` names each module folder under `include`, and the module lists its parts itself. [Packages and parts](/docs/en/developer/extensions/concepts/packages) explains how a package is put together.
+
+<Files>
+  <Folder name="your-extension" defaultOpen>
+    <File name="extension.yaml" />
+    <Folder name="billing" defaultOpen>
+      <File name="module.yaml" />
+      <Folder name="actions" defaultOpen>
+        <Folder name="create-invoice" defaultOpen>
+          <File name="action.yaml" />
+          <File name="rule.yaml" />
+          <File name="tests.yaml" />
+        </Folder>
+      </Folder>
+    </Folder>
+  </Folder>
+</Files>
+
+```yaml title="extension.yaml"
+include:
+  - billing
+```
+
+```yaml title="billing/module.yaml"
+module: billing
+name: Billing
+description: Invoice steps.
+actions:
+  - actions/create-invoice
+```
+
+## module.yaml
+
+<TypeTable
+  type={{
+    module: {
+      type: 'string',
+      description: 'The module\'s name: a lower-case letter, then lower-case letters, digits and hyphens, up to 41 characters. Unique in the package.',
+      required: true,
+    },
+    name: {
+      type: 'string',
+      description: 'The module\'s display name, 1 to 120 characters.',
+      required: true,
+    },
+    description: {
+      type: 'string',
+      description: '1 to 2,000 characters.',
+    },
+    actions: {
+      type: 'string[]',
+      default: '[]',
+      description: 'Action folders, each written actions/<folder>.',
+    },
+    filters: {
+      type: 'string[]',
+      default: '[]',
+      description: 'Filter folders, each written filters/<folder>.',
+    },
+    objects: {
+      type: 'string[]',
+      default: '[]',
+      description: 'Object folders, each written objects/<folder>.',
+    },
+    dictionaries: {
+      type: 'string[]',
+      default: '[]',
+      description: 'Dictionary folders, each written dictionaries/<folder>.',
+    },
+    queries: {
+      type: 'string[]',
+      default: '[]',
+      description: 'Query folders, each written queries/<folder>.',
+    },
+    triggers: {
+      type: 'string[]',
+      default: '[]',
+      description: 'Trigger folders, each written triggers/<folder>.',
+    },
+    schedules: {
+      type: 'string[]',
+      default: '[]',
+      description: 'Schedule folders, each written schedules/<folder>.',
+    },
+    hooks: {
+      type: 'string[]',
+      default: '[]',
+      description: 'Webhook folders, each written hooks/<folder>.',
+    },
+    blocks: {
+      type: 'string[]',
+      default: '[]',
+      description: 'Block folders, each written blocks/<folder>.',
+    },
+    links: {
+      type: 'string[]',
+      default: '[]',
+      description: 'Record link folders, each written links/<folder>.',
+    },
+    forms: {
+      type: 'string[]',
+      default: '[]',
+      description: 'Form folders, each written forms/<folder>.',
+    },
+    lists: {
+      type: 'string[]',
+      default: '[]',
+      description: 'List folders, each written lists/<folder>.',
+    },
+    pages: {
+      type: 'string[]',
+      default: '[]',
+      description: 'Page folders, each written pages/<folder>.',
+    },
+  }}
+/>
+
+Every list holds up to 200 entries, each once and up to 200 characters. Entries are relative to the module's folder, so `actions/create-invoice` in `billing/module.yaml` is `billing/actions/create-invoice/`.
+
+## Rules
+
+A module lists parts and nothing else.
+
+- Modules go one level deep. A `module.yaml` with `include` is refused with `include.nested`.
+- Identity, requirements, permissions, the connection, settings, languages and the listing stay in `extension.yaml`. Any key outside the table is refused with `manifest.invalid`.
+- The list name `components` is reserved for a later version (`manifest.unsupported_section`).
+- A part's name is unique among its kind in the whole package, not only in its module.
+- The [part limits](/docs/en/developer/extensions/reference/manifest#part-lists) count the whole package, the modules included.
+- The objects of every module still go into the extension's one module `x-<key>`.
+- A module's `name` and `description` have no keys in `locales/`.
+
+## Folder names
+
+An `include` entry is the name of one folder at the top of the package.
+
+- The name is a lower-case letter or a digit, then lower-case letters, digits and `-`, up to 41 characters.
+- These names are reserved: `actions`, `filters`, `objects`, `dictionaries`, `queries`, `triggers`, `schedules`, `hooks`, `blocks`, `links`, `forms`, `lists`, `pages`, `connection`, `locales` and `components`.
+- `extension.yaml` includes up to 50 modules, each once.
+- The folder name and `module` are two names. They need not match.
+
+## When a module.yaml is refused
+
+When a `module.yaml` cannot be read or breaks a rule above, nothing in its folder is judged. Its parts are not checked, and its descriptors are not reported as unlisted. Fix the `module.yaml` and validate again to see what else is wrong in the folder.
+
+An entry refused with `include.invalid` works the other way. The folder is not a module, so each descriptor in it is also refused with `layout.unlisted_feature`.
+
+## Problems
+
+| Code | Cause | Fix |
+| --- | --- | --- |
+| `include.invalid` | An `include` entry with a wrong name, a reserved name, or no `module.yaml` in the folder. | Fix the folder name, or add its `module.yaml`. |
+| `include.nested` | A `module.yaml` with `include`. | Include every module from `extension.yaml`. |
+| `name.duplicate` | Two modules with the same `module`, or two parts of one kind with the same name. | Rename one. |
+| `manifest.invalid` | An unknown key in `module.yaml`, a missing `module` or `name`, a value of the wrong form, or a list entry written twice. | Check the key against the table above. |
+| `manifest.unsupported_section` | The reserved list `components`. | Remove it. |
+| `layout.invalid_path` | A list entry that is not `<kind folder>/<folder>`. | Write it relative to the module's folder. |
+| `layout.missing_descriptor` | A listed folder without its descriptor. | Add the file, or fix the entry. |
+| `file.invalid_yaml`, `file.yaml_feature_not_allowed` | The `module.yaml` breaks the [YAML rules](/docs/en/developer/extensions/reference/package-folder#yaml-rules). | Fix the line given. |

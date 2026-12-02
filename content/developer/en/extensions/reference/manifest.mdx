@@ -1,9 +1,9 @@
 ---
 title: extension.yaml
-description: Reference for extension.yaml, the manifest of an extension package. Its identity, requirements, permissions and the lists of its parts.
+description: Look up every key of extension.yaml, the manifest of an extension package, with its constraints, permissions, part lists and problem codes.
 ---
 
-`extension.yaml` is the manifest at the top of the package folder. It says who the extension is, what it needs, what it may reach, and which parts it installs. [Part 1 of the tutorial](/docs/en/developer/extensions/tutorial/start-the-package) writes one.
+`extension.yaml` is the manifest at the top of the package folder. It says who the extension is, what it needs, what it may reach, and which parts it installs. [Packages and parts](/docs/en/developer/extensions/concepts/packages) explains the idea, and [Part 1 of the tutorial](/docs/en/developer/extensions/tutorial/start-the-package) writes one.
 
 ```yaml title="extension.yaml"
 manifestVersion: 2
@@ -42,40 +42,36 @@ locales: [pl]
     },
     extension: {
       type: 'string',
-      description: 'The key: a lower-case letter, then lower-case letters, digits and hyphens, 2 to 31 characters, not starting with x-. Everything the extension adds is named after it.',
+      description: 'The key: a lower-case letter, then lower-case letters, digits and hyphens, 2 to 31 characters, not starting with x-. See Key and version.',
       required: true,
     },
     version: {
       type: 'string',
-      description: 'Three whole numbers, such as 1.4.0, with no suffix.',
+      description: 'Three whole numbers joined by dots, such as 1.4.0. See Key and version.',
       required: true,
     },
     name: {
       type: 'string',
-      description: 'Shown in lists and on the extension\'s page, up to 120 characters. Translatable.',
+      description: 'Shown in lists and on the extension\'s page, 1 to 120 characters. Translatable.',
       required: true,
     },
     description: {
       type: 'string',
-      description: 'One or two sentences, up to 2,000 characters, shown on the catalog card. Translatable.',
+      description: 'One or two sentences, 1 to 2,000 characters, shown on the catalog card. Translatable.',
       required: true,
     },
     publisher: {
       type: 'string',
-      description: 'Who made it, up to 120 characters.',
+      description: 'Who made it, 1 to 120 characters.',
       required: true,
     },
-    'requires.opero': {
-      type: 'string',
-      description: 'The oldest Opero release it works on, written as a quoted minimum: ">=2026.22.0".',
-    },
-    'requires.modules': {
-      type: 'string[]',
-      description: 'Module keys that must be available in the organization, such as rules. Up to 50.',
+    requires: {
+      type: 'object',
+      description: 'What the organization must have: opero and modules. See Requirements.',
     },
     permissions: {
       type: 'object',
-      description: 'What the package may reach: network, data, links, pageScript and company. See Permissions below.',
+      description: 'What the package may reach: network, data, links, pageScript and company. See Permissions.',
     },
     connection: {
       type: '"connection"',
@@ -85,45 +81,127 @@ locales: [pl]
       type: '"settings.yaml"',
       description: 'Always settings.yaml: the file that declares the extension\'s settings.',
     },
-    'actions, filters, objects, …': {
+    actions: {
       type: 'string[]',
-      description: 'The part folders the package installs, each written <kind folder>/<folder>. See Part lists below.',
+      default: '[]',
+      description: 'Action folders. See Part lists.',
+    },
+    filters: {
+      type: 'string[]',
+      default: '[]',
+      description: 'Template filter folders. See Part lists.',
+    },
+    objects: {
+      type: 'string[]',
+      default: '[]',
+      description: 'Object folders. See Part lists.',
+    },
+    dictionaries: {
+      type: 'string[]',
+      default: '[]',
+      description: 'Dictionary folders. See Part lists.',
+    },
+    queries: {
+      type: 'string[]',
+      default: '[]',
+      description: 'Query folders. See Part lists.',
+    },
+    triggers: {
+      type: 'string[]',
+      default: '[]',
+      description: 'Trigger folders. See Part lists.',
+    },
+    schedules: {
+      type: 'string[]',
+      default: '[]',
+      description: 'Schedule folders. See Part lists.',
+    },
+    hooks: {
+      type: 'string[]',
+      default: '[]',
+      description: 'Webhook folders. See Part lists.',
+    },
+    blocks: {
+      type: 'string[]',
+      default: '[]',
+      description: 'Block folders. See Part lists.',
+    },
+    links: {
+      type: 'string[]',
+      default: '[]',
+      description: 'Record link folders. See Part lists.',
+    },
+    forms: {
+      type: 'string[]',
+      default: '[]',
+      description: 'Form folders. See Part lists.',
+    },
+    lists: {
+      type: 'string[]',
+      default: '[]',
+      description: 'List folders. See Part lists.',
+    },
+    pages: {
+      type: 'string[]',
+      default: '[]',
+      description: 'Page folders. See Part lists.',
     },
     include: {
       type: 'string[]',
-      description: 'Module folders, each with a module.yaml. Up to 50.',
+      default: '[]',
+      description: 'Module folders, each with a module.yaml. Up to 50, each once.',
     },
     locales: {
       type: 'string[]',
-      description: 'Translation languages, such as [pl, de]. Not en: English is written in the descriptors. Up to 40.',
+      default: '[]',
+      description: 'Translation languages, such as [pl, de]: two lower-case letters, optionally a hyphen and two upper-case letters. Not en. Up to 40, each once.',
     },
-    'listing.screenshots': {
-      type: '{ file, caption }[]',
-      description: 'Up to 8 screenshots for the catalog, in display order. See The listing.',
+    listing: {
+      type: 'object',
+      description: 'The screenshots of the catalog listing. See Listing.',
     },
   }}
 />
 
-Any other key is refused with `manifest.invalid`.
+Any other key is refused with `manifest.invalid`. Nothing else in the file is checked until `manifestVersion` is `2`.
+
+`connection: connection` needs `connection/connection.yaml`, and `settings: settings.yaml` needs the file at the top of the package. See [Connection and secrets](/docs/en/developer/extensions/reference/connection-and-secrets), [Settings](/docs/en/developer/extensions/reference/settings), [Modules](/docs/en/developer/extensions/reference/modules) for `include` and [Translations](/docs/en/developer/extensions/reference/translations) for `locales`.
 
 ## Key and version
 
-The key names the extension everywhere and never changes; the version names one upload.
+The key names the extension everywhere and never changes. The version names one upload.
 
 - Opero adds the `x-` prefix itself, so a key may not start with it (`manifest.reserved_key`).
 - Two installed extensions cannot have overlapping keys, where one is the other followed by `-` and more, such as `order` and `order-sync`. The install review refuses the second with `key.overlaps_installed`.
+- Each number of a version is 0 to 999999, written without leading zeros. A suffix such as `-beta.1` is refused.
 - A version, once uploaded, keeps its content. Upload a change under a new, higher version.
+
+[Names after install](/docs/en/developer/extensions/reference/glossary#names-after-install) lists what Opero names after the key.
 
 ## Requirements
 
 `requires` lists what the organization must have for the install review to go ahead.
 
-- `requires.opero` is a minimum only, `">=<year>.<release>.<patch>"`. An older Opero refuses the install (`requires.release`).
-- `requires.modules` must name `objects` when the package has objects, `queries` when it has queries, and `documents` when it uses the `documents:generate` data scope (`requires.module_undeclared`).
+<TypeTable
+  type={{
+    opero: {
+      type: 'string',
+      description: 'The oldest Opero release the package works on, as a quoted minimum: ">=2026.22.0". Up to 40 characters.',
+    },
+    modules: {
+      type: 'string[]',
+      default: '[]',
+      description: 'Module keys that must be available in the organization, such as rules. Each is a lower-case letter, then lower-case letters, digits and hyphens, up to 63 characters. Up to 50, each once.',
+    },
+  }}
+/>
+
+- `opero` is a minimum only, `">=<year>.<release>.<patch>"`. Any other form is refused with `requires.invalid_release`, and an older Opero refuses the install (`requires.release`).
+- `modules` must name `objects` when the package has objects, `queries` when it has queries, and `documents` when it uses the `documents:generate` data scope (`requires.module_undeclared`).
 
 ## Permissions
 
-Each permission names what the package reaches and says why. The administrator reads every reason in the [install review](/docs/en/extensions/install#the-install-review) before agreeing. A missing reason is refused with `permissions.reason_required`.
+Each permission names what the package reaches and says why. The administrator reads every reason in the [install review](/docs/en/extensions/install#the-install-review) before agreeing. [Data and permissions](/docs/en/developer/extensions/concepts/data) explains what consent covers.
 
 ```yaml title="extension.yaml"
 permissions:
@@ -133,64 +211,238 @@ permissions:
   data:
     - scope: records:write
       reason: Stores the status the carrier answers.
+  links:
+    - host: app.example.com
+      reason: Opens the shipment in the carrier's panel.
+  pageScript:
+    reason: Draws the delivery map in the tracking block.
+  company:
+    createShipment:
+      label: Create shipments
+      description: Lets a member send a parcel from an order.
+      reason: Sending a parcel costs money at the carrier.
 ```
 
-| Key | Type | Declares | Reference |
-| --- | --- | --- | --- |
-| `network` | `{ host, reason }[]` | Up to 50 exact host names the package's rules call. No wildcards, ports or paths. | [Network hosts](#network-hosts) |
-| `data` | `{ scope, reason }[]` | The data scopes the package's rules use. | [Data permissions](/docs/en/developer/extensions/reference/data-permissions) |
-| `links` | `{ host, reason }[]` | Up to 20 hosts the package's record links, forms, lists and pages open in members' browsers. | [Record links](/docs/en/developer/extensions/reference/record-links) |
-| `pageScript` | `{ reason }` | That a block of the package runs a script in viewers' browsers. | [Blocks](/docs/en/developer/extensions/reference/blocks#the-script) |
-| `company` | map of `{ label, description?, reason }` | Up to 30 package permissions that members need for its block actions, record commands and links. | [Package permissions](/docs/en/developer/extensions/reference/package-permissions) |
+<TypeTable
+  type={{
+    network: {
+      type: '{ host, reason }[]',
+      default: '[]',
+      description: 'The hosts the package\'s rules call. Up to 50.',
+    },
+    data: {
+      type: '{ scope, reason }[]',
+      default: '[]',
+      description: 'The data scopes the package\'s rules use.',
+    },
+    links: {
+      type: '{ host, reason }[]',
+      default: '[]',
+      description: 'The hosts the package\'s record links, forms, lists and pages open in members\' browsers. Up to 20.',
+    },
+    pageScript: {
+      type: '{ reason }',
+      description: 'That a block of the package runs a script in viewers\' browsers.',
+    },
+    company: {
+      type: 'map of name to { label, description, reason }',
+      description: 'The package permissions members need for its block actions, record commands and links. Up to 30.',
+    },
+  }}
+/>
+
+Every permission has a `reason` of 1 to 500 characters, and every reason is translatable. A missing or blank reason, or an entry written as a bare host or scope, is refused with `permissions.reason_required`.
 
 On an upgrade, the review marks each permission the installed version did not ask for as **New in this version**.
 
 ### Network hosts
 
-The package may call only the hosts it lists, both when it is checked and when it runs.
+The package may call only the hosts `permissions.network` lists, both when it is checked and when it runs.
 
+<TypeTable
+  type={{
+    host: {
+      type: 'string',
+      description: 'An exact host name, such as api.example.com.',
+      required: true,
+    },
+    reason: {
+      type: 'string',
+      description: 'Why the package calls the host, 1 to 500 characters.',
+      required: true,
+    },
+  }}
+/>
+
+- A host is lower case and up to 253 characters: labels of letters, digits and hyphens joined by dots, ending in a top-level domain of 2 to 63 letters.
+- So an IP address, `localhost`, a wildcard, a port and a path are all refused (`manifest.invalid`).
+- Each host is listed once.
 - A package with a connection lists at least one host (`connection.hosts_required`).
 - A package with a [member connection](/docs/en/developer/extensions/reference/member-connections) also lists the host members sign in at and the host Opero exchanges their sign-in at.
-- Each host is listed once.
 
-### Link hosts, page scripts and company permissions
+### Data scopes
 
-`links`, `pageScript` and `company` concern what members use, not what the package's rules do. Each one that nothing in the package uses is refused, so the review never asks for more than the package needs. The codes are on the pages in the table above.
+Each entry of `permissions.data` asks for one data scope. [Data permissions](/docs/en/developer/extensions/reference/data-permissions) lists the scopes and what each allows.
+
+<TypeTable
+  type={{
+    scope: {
+      type: 'string',
+      description: 'One of records:read, records:write, queries:run, queries:mutate, contractors:write, email:send, notifications:send and documents:generate.',
+      required: true,
+    },
+    reason: {
+      type: 'string',
+      description: 'Why the package needs the scope, 1 to 500 characters.',
+      required: true,
+    },
+  }}
+/>
+
+Each scope is listed once. A scope that no rule of the package uses is refused with `permissions.unused_scope`.
+
+### Link hosts
+
+Each entry of `permissions.links` names a host that members' browsers open. It is not a network host: the package's rules cannot call it.
+
+<TypeTable
+  type={{
+    host: {
+      type: 'string',
+      description: 'An exact host name, with the same form as a network host.',
+      required: true,
+    },
+    reason: {
+      type: 'string',
+      description: 'Why the package opens the host, 1 to 500 characters.',
+      required: true,
+    },
+  }}
+/>
+
+Each host is listed once. A host that no record link, form, list or page of the package opens is refused with `permissions.unused_link_host`. See [Record links](/docs/en/developer/extensions/reference/record-links) and [Layouts, references and URLs](/docs/en/developer/extensions/reference/screens#urls).
+
+### Page script
+
+`permissions.pageScript` declares that a block of the package runs a script in viewers' browsers. See [Blocks](/docs/en/developer/extensions/reference/blocks#the-script).
+
+<TypeTable
+  type={{
+    reason: {
+      type: 'string',
+      description: 'Why the package runs a script, 1 to 500 characters.',
+      required: true,
+    },
+  }}
+/>
+
+Without a block that has a script, it is refused with `permissions.unused_page_script`.
+
+### Company permissions
+
+`permissions.company` maps a name to one package permission. The name is a lower-case letter, then letters and digits, up to 41 characters, such as `createShipment`. [Package permissions](/docs/en/developer/extensions/reference/package-permissions) says how members get one and what it guards.
+
+<TypeTable
+  type={{
+    label: {
+      type: 'string',
+      description: 'The permission\'s name, 1 to 120 characters. Translatable.',
+      required: true,
+    },
+    description: {
+      type: 'string',
+      description: 'What the permission allows, 1 to 2,000 characters. Translatable.',
+    },
+    reason: {
+      type: 'string',
+      description: 'Why the package asks for it, 1 to 500 characters.',
+      required: true,
+    },
+  }}
+/>
+
+A permission that no block action, record command or link names is refused with `permissions.unused_company_permission`.
+
+## Listing
+
+`listing` has one key, `screenshots`: up to 8 entries, shown in the order written. Every other part of the listing is found by its path under `listing/`. [The listing](/docs/en/developer/extensions/reference/listing#screenshots) has the image rules.
+
+<TypeTable
+  type={{
+    file: {
+      type: 'string',
+      description: 'listing/screenshots/<name>.png, .jpg, .jpeg or .webp. The name is a lower-case letter or a digit, then lower-case letters, digits, _ and -, up to 64 characters.',
+      required: true,
+    },
+    caption: {
+      type: 'string',
+      description: 'Shown under the screenshot, 1 to 200 characters. Translatable.',
+      required: true,
+    },
+  }}
+/>
 
 ## Part lists
 
-Each list names part folders, written `<kind folder>/<folder>`, and each entry once.
+Each list names part folders, written `<kind folder>/<folder>`. An entry is up to 200 characters and appears once in its list.
 
-| List | Folder form | Up to |
-| --- | --- | --- |
-| `actions` | `actions/<folder>` | 200 |
-| `filters` | `filters/<folder>` | 200 |
-| `objects` | `objects/<folder>` | 50 |
-| `dictionaries` | `dictionaries/<folder>` | 50 |
-| `queries` | `queries/<folder>` | 100 |
-| `triggers` | `triggers/<folder>` | 50 |
-| `schedules` | `schedules/<folder>` | 10 |
-| `hooks` | `hooks/<folder>` | 20 |
-| `blocks` | `blocks/<folder>` | 50 |
-| `links` | `links/<folder>` | 20 |
-| `forms` | `forms/<folder>` | 100 |
-| `lists` | `lists/<folder>` | 50 |
-| `pages` | `pages/<folder>` | 50 |
+| List | Folder form | Up to | Reference |
+| --- | --- | --- | --- |
+| `actions` | `actions/<folder>` | 200 | [Actions](/docs/en/developer/extensions/reference/actions) |
+| `filters` | `filters/<folder>` | 200 | [Template filters](/docs/en/developer/extensions/reference/filters) |
+| `objects` | `objects/<folder>` | 50 | [Objects](/docs/en/developer/extensions/reference/objects) |
+| `dictionaries` | `dictionaries/<folder>` | 50 | [Dictionaries](/docs/en/developer/extensions/reference/dictionaries) |
+| `queries` | `queries/<folder>` | 100 | [Queries](/docs/en/developer/extensions/reference/queries) |
+| `triggers` | `triggers/<folder>` | 50 | [Triggers](/docs/en/developer/extensions/reference/triggers) |
+| `schedules` | `schedules/<folder>` | 10 | [Schedules](/docs/en/developer/extensions/reference/schedules) |
+| `hooks` | `hooks/<folder>` | 20 | [Webhooks](/docs/en/developer/extensions/reference/hooks) |
+| `blocks` | `blocks/<folder>` | 50 | [Blocks](/docs/en/developer/extensions/reference/blocks) |
+| `links` | `links/<folder>` | 20 | [Record links](/docs/en/developer/extensions/reference/record-links) |
+| `forms` | `forms/<folder>` | 100 | [Forms](/docs/en/developer/extensions/reference/forms) |
+| `lists` | `lists/<folder>` | 50 | [Lists](/docs/en/developer/extensions/reference/lists) |
+| `pages` | `pages/<folder>` | 50 | [Pages](/docs/en/developer/extensions/reference/pages) |
 
-A limit counts the whole package, the [modules](/docs/en/developer/extensions/reference/package-folder#modules) included, except for `actions` and `filters`, whose limit is per list. The list name `components` is reserved for a later version.
+A limit counts the whole package, the [modules](/docs/en/developer/extensions/reference/modules) included, except for `actions` and `filters`, whose limit is per list. The list name `components` is reserved for a later version. [The package folder](/docs/en/developer/extensions/reference/package-folder#naming) has the naming rules of a folder.
+
+## Upgrades
+
+| Change | What happens |
+| --- | --- |
+| A higher `version` | The package installs as an upgrade of the installed one. |
+| The same or a lower `version` | The review refuses the upgrade with `version.not_newer`. |
+| Another `extension` key | It is another extension. Nothing of the installed one is upgraded. |
+| A permission the installed version did not ask for | The review marks it **New in this version**, and the administrator agrees again. |
+
+[Upgrade and uninstall](/docs/en/extensions/upgrade-and-uninstall) shows what the administrator sees.
+
+## Translations
+
+These texts of `extension.yaml` have keys in `locales/<lang>.yaml`. See [Translations](/docs/en/developer/extensions/reference/translations).
+
+| Key | Translates |
+| --- | --- |
+| `extension.name`, `extension.description` | `name` and `description`. |
+| `permissions.network.<host>.reason`, `permissions.data.<scope>.reason`, `permissions.links.<host>.reason` | The reason of a host or a scope. |
+| `permissions.pageScript.reason` | The reason for page scripts. |
+| `permissions.company.<name>.label`, `description`, `reason` | A package permission's texts. |
+| `listing.screenshots.<name>.caption` | A screenshot's caption, by its file name without the extension. |
 
 ## Problems
 
 | Code | Cause | Fix |
 | --- | --- | --- |
-| `manifest.invalid` | An unknown key, a value of the wrong form, a list entry written twice, or `en` in `locales`. | Check the key against the table above. |
-| `manifest.unsupported_version` | `manifestVersion` is not 2, or the package is in the old `manifest.json` format. | Write an `extension.yaml` with `manifestVersion: 2`. |
+| `manifest.invalid` | An unknown key, a missing required key, a value of the wrong form or length, an entry, host or scope written twice, or `en` in `locales`. | Check the key against the tables above. |
+| `manifest.unsupported_version` | `manifestVersion` is missing or is not 2, or the package is in the old `manifest.json` format. | Write an `extension.yaml` with `manifestVersion: 2`. |
 | `manifest.unsupported_section` | The reserved list `components`. | Remove it. |
 | `manifest.reserved_key` | `extension` starts with `x-`. | Leave the prefix out; Opero adds it. |
 | `requires.invalid_release` | `requires.opero` is not a minimum such as `">=2026.22.0"`. | Write it in that form, quoted. |
 | `requires.module_undeclared` | Objects, queries or the `documents:generate` scope without `objects`, `queries` or `documents` in `requires.modules`. | Add the module. |
-| `permissions.reason_required` | A permission without a reason, or written as a bare host or scope. | Write `{ host, reason }`, `{ scope, reason }` or `{ reason }`. |
+| `permissions.reason_required` | A permission without a reason, or written as a bare host or scope. | Write `{ host, reason }`, `{ scope, reason }`, `{ reason }` or `{ label, reason }`. |
+| `permissions.invalid_scope` | A `scope` that is not one of the eight data scopes. | Use a scope from [Data permissions](/docs/en/developer/extensions/reference/data-permissions). |
 | `permissions.unused_scope`, `permissions.unused_link_host`, `permissions.unused_page_script`, `permissions.unused_company_permission` | A data scope, link host, `pageScript` or package permission that no part of the package uses. The administrator consents only to what the package uses. | Remove it, or add the part that uses it. |
+| `layout.invalid_path`, `layout.missing_descriptor` | A list entry of the wrong form, or one whose folder has no descriptor. Also `connection` or `settings` without its file. | See [The package folder](/docs/en/developer/extensions/reference/package-folder#problems). |
+| `include.invalid` | An `include` entry that names no module folder. | See [Modules](/docs/en/developer/extensions/reference/modules#problems). |
+| `locale.missing_file` | A language in `locales` without its file. | See [Translations](/docs/en/developer/extensions/reference/translations#problems). |
 | `manifest.unsupported_by_server` | At upload: this Opero does not install a part, or serve a data scope, that the package uses yet. | Leave the part out, or wait for an Opero that supports it. |
 | `requires.release` | In the install review: this Opero is older than `requires.opero`. | Update Opero, or lower the requirement if the package really works on older releases. |
 | `requires.release_unknown` | In the install review: the installation does not know its release, so `requires.opero` was not checked. Does not block. | None. |

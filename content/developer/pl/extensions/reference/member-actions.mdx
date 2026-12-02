@@ -1,16 +1,16 @@
 ---
 title: Akcje bloków i polecenia rekordów
-description: Pozwól członkom samodzielnie uruchamiać akcje paczki, przyciskiem w bloku albo poleceniem na rekordzie, przez expose.blockAction i expose.recordCommand.
+description: Sprawdź expose.blockAction i expose.recordCommand, rekord, dla którego działa akcja, kto może ją uruchomić oraz kody odmów i problemów.
 ---
 
-Krok reguły jest dla osób, które budują reguły. Akcję można też udostępnić członkom organizacji, którzy uruchamiają ją sami, tak jak w przewodniku [Blok, przycisk i link](/docs/pl/developer/extensions/blocks-and-actions):
+Akcja bloku i polecenie rekordu to dwa sposoby, żeby członek sam uruchomił akcję paczki. Oba są kluczami w `expose` w pliku [`action.yaml`](/docs/pl/developer/extensions/reference/actions#expose) akcji. Jedna akcja może być jednocześnie akcją bloku, poleceniem rekordu i krokiem reguły.
 
 | Udostępnienie | Członkowie uruchamiają ją z | Działa dla |
 | --- | --- | --- |
 | `expose.blockAction` | Przycisku w jednym z [bloków](/docs/pl/developer/extensions/reference/blocks#buttons-that-run-actions) paczki. | Rekordu, który pokazuje strona, albo bez rekordu na stronie własnej. |
-| `expose.recordCommand` | Akcji rekordu, którego dotyczy: obiektu paczki albo rekordu wbudowanego, na przykład kontrahenta. | Tego rekordu. |
+| `expose.recordCommand` | Akcji rekordu, którego dotyczy. | Tego rekordu. |
 
-W obu przypadkach akcja działa jako członek, który ją uruchomił. Jedna akcja może być jednocześnie akcją bloku, poleceniem rekordu i krokiem reguły.
+W obu przypadkach akcja działa jako członek, który ją uruchomił. Pojęcie wyjaśnia strona [Z czego korzystają członkowie](/docs/pl/developer/extensions/concepts/member-features). Oba buduje przewodnik [Blok, przycisk i link](/docs/pl/developer/extensions/blocks-and-actions).
 
 ```yaml title="actions/track-parcel/action.yaml"
 action: track_parcel
@@ -35,7 +35,7 @@ expose:
     result: { message: message, details: [status, scannedAt] }
 ```
 
-Akcja udostępniona członkom potrzebuje `description`, a każde udostępnienie wskazuje [uprawnienie paczki](/docs/pl/developer/extensions/reference/package-permissions), które członkowie muszą mieć.
+Akcja udostępniona członkom potrzebuje `description`: pokazuje go przegląd instalacji.
 
 ## expose.blockAction [#exposeblockaction]
 
@@ -43,13 +43,13 @@ Akcja udostępniona członkom potrzebuje `description`, a każde udostępnienie 
   type={{
     permission: {
       type: 'string',
-      description: 'Nazwa z permissions.company w extension.yaml.',
+      description: 'Nazwa z permissions.company w extension.yaml, którą członek musi mieć.',
       required: true,
     },
   }}
 />
 
-Blok paczki uruchamia ją przyciskiem `run-action`, którego `data-action` to `x-<key>.<action>`, a `data-input` to wejście akcji.
+Blok paczki uruchamia akcję przyciskiem `run-action` albo wywołaniem w skrypcie, które wskazuje `x-<key>.<action>`. Zobacz [Przyciski, które uruchamiają akcje](/docs/pl/developer/extensions/reference/blocks#buttons-that-run-actions).
 
 ## expose.recordCommand [#exposerecordcommand]
 
@@ -57,46 +57,95 @@ Blok paczki uruchamia ją przyciskiem `run-action`, którego `data-action` to `x
   type={{
     permission: {
       type: 'string',
-      description: 'Nazwa z permissions.company w extension.yaml.',
+      description: 'Nazwa z permissions.company w extension.yaml, którą członek musi mieć.',
       required: true,
     },
     targets: {
-      type: '{ object } | { entity }[]',
-      description: 'Od 1 do 20 typów rekordów: { object: <key> } dla obiektu paczki albo { entity: contractor | sales_invoice | cost_invoice | budget | helpdesk_ticket }.',
+      type: 'object[]',
+      description: 'Od 1 do 20 typów rekordów, na których pojawia się polecenie. Zobacz targets.',
       required: true,
     },
     icon: {
       type: 'string',
-      description: 'Nazwa ikony: mała litera, potem małe litery, cyfry i myślniki, do 64 znaków.',
+      description: 'Nazwa ikony: mała litera, potem małe litery, cyfry i -, do 64 znaków.',
     },
     intent: {
       type: '"primary" | "secondary" | "danger"',
-      description: 'Jak wyraźnie polecenie jest pokazywane.',
+      description: 'Jak wyraźnie pokazywane jest polecenie.',
       default: 'secondary',
     },
     editGated: {
       type: 'boolean',
-      description: 'Polecenie jest niedostępne, gdy rekord jest tylko do odczytu na swoim etapie procesu.',
+      description: 'Polecenie jest niedostępne, gdy rekord jest na swoim etapie procesu tylko do odczytu.',
       default: 'false',
     },
     confirm: {
       type: '{ title, message }',
-      description: 'Pytanie, na które członek najpierw odpowiada: tytuł do 120 znaków i komunikat do 500. Do przetłumaczenia.',
+      description: 'Pytanie, na które członek odpowiada przed uruchomieniem akcji. Zobacz confirm.',
+      default: 'bez pytania',
     },
-    'result.message': {
-      type: 'string',
-      description: 'Pole wyjścia, którego wartość jest pokazywana jako komunikat polecenia.',
-    },
-    'result.details': {
-      type: 'string[]',
-      description: 'Do 20 pól wyjścia pokazywanych pod nim, każde ze swoją etykietą wyjścia.',
+    result: {
+      type: '{ message?, details? }',
+      description: 'Pola wyjścia pokazywane po uruchomieniu. Zobacz result.',
+      default: 'nic nie jest pokazywane',
     },
   }}
 />
 
-Formularz polecenia to pola wejścia akcji; akcja bez wejścia działa, gdy tylko członek potwierdzi. Polecenie pojawia się tylko na rekordach, których dotyczy, i nie ma go w zewnętrznym API ani w MCP. Jego klucz, `x-<key>.<action>`, można ukryć na etapie procesu jak każdą akcję rekordu.
+Formularz polecenia to pola wejścia akcji. Akcja bez wejścia działa, gdy tylko członek potwierdzi. Polecenia nie ma w zewnętrznym API ani w MCP. Jego klucz, `x-<key>.<action>`, można ukryć na etapie procesu jak każdą akcję rekordu.
 
 ![Panel szczegółów przesyłki z poleceniem Track parcel i linkiem Open tracking page](/docs/developer/_assets/extensions/blocks-and-actions/record-actions.webp)
+
+### targets [#targets]
+
+Każdy cel ma dokładnie jeden z tych kluczy. Polecenie może łączyć oba rodzaje.
+
+<TypeTable
+  type={{
+    object: {
+      type: 'string',
+      description: 'Obiekt paczki, wskazany kluczem.',
+    },
+    entity: {
+      type: 'string',
+      description: 'Wbudowany typ rekordu: contractor, sales_invoice, cost_invoice, budget albo helpdesk_ticket.',
+    },
+  }}
+/>
+
+### confirm [#confirm]
+
+<TypeTable
+  type={{
+    title: {
+      type: 'string',
+      description: 'Od 1 do 120 znaków. Do przetłumaczenia.',
+      required: true,
+    },
+    message: {
+      type: 'string',
+      description: 'Od 1 do 500 znaków. Do przetłumaczenia.',
+      required: true,
+    },
+  }}
+/>
+
+### result [#result]
+
+<TypeTable
+  type={{
+    message: {
+      type: 'string',
+      description: 'Klucz pola wyjścia akcji. Jego wartość jest pokazywana jako komunikat polecenia.',
+    },
+    details: {
+      type: 'string[]',
+      description: 'Do 20 kluczy pól wyjścia, każdy raz. Są pokazywane pod komunikatem, każde ze swoją etykietą wyjścia.',
+    },
+  }}
+/>
+
+Gdy `output` akcji jest plikiem schematu, pola wskazane w `result` nie są sprawdzane przy przesłaniu.
 
 ## Rekord, dla którego działa akcja [#the-record-the-action-runs-for]
 
@@ -108,7 +157,7 @@ Akcja dostaje rekord przez odwołanie, a nie jego wartości:
 | `{{ trigger.record.type }}` | `custom_record` dla rekordu obiektu; `contractor`, `sales_invoice`, `cost_invoice`, `budget` albo `helpdesk_ticket` dla rekordu wbudowanego. |
 | `{{ trigger.record.moduleKey }}`, `{{ trigger.record.objectKey }}` | Dla rekordu obiektu: `x-<key>` i klucz obiektu. |
 
-Skrypt dostaje to samo jako `record` w argumencie albo `null`, gdy akcja działa bez rekordu. Żeby odczytać wartości rekordu, pobierz go krokiem [`FETCH_RECORDS`](/docs/pl/developer/extensions/reference/data-steps#fetch-records).
+Skrypt dostaje to samo jako `record` w argumencie albo `null`, gdy akcja działa bez rekordu. Żeby odczytać wartości rekordu, pobierz go krokiem [`FETCH_RECORDS`](/docs/pl/developer/extensions/reference/steps/fetch-records).
 
 ```yaml title="actions/track-parcel/rule.yaml"
 entryStepId: ask
@@ -137,22 +186,22 @@ edges:
 | Bloku | Tekst `message` z wyjścia jest pokazywany członkowi. Blok dostaje całe wyjście w zdarzeniu `opero:action-done`, a potem się odświeża. |
 | Polecenia rekordu | Pole `result.message` jest pokazywane jako komunikat, a pod nim pola `result.details`, każde z etykietą wyjścia w języku członka. |
 
-Gdy akcja się nie powiedzie, członek widzi jej komunikat, który nigdy nie cytuje odpowiedzi usługi. Uruchomienie dłuższe niż 15 sekund jest zgłaszane jako wciąż trwające; nie jest przerywane.
+Gdy akcja się nie powiedzie, członek widzi jej komunikat, który nigdy nie cytuje odpowiedzi usługi. Uruchomienie dłuższe niż 15 sekund jest zgłaszane jako wciąż trwające. Nie jest przerywane.
 
 ## Kto może ich używać [#who-may-use-them]
 
-Każda akcja bloku, polecenie rekordu i [link do rekordu](/docs/pl/developer/extensions/reference/record-links) są sprawdzane w tej kolejności, za każdym razem, gdy są pokazywane, i ponownie przy użyciu:
+Każda akcja bloku, polecenie rekordu i [link rekordu](/docs/pl/developer/extensions/reference/record-links) są sprawdzane w tej kolejności, za każdym razem, gdy są pokazywane, i ponownie przy użyciu:
 
 1. **Rozszerzenie działa**: jest włączone, ma kompletne ustawienia i włączone połączenie.
 2. **Jest udostępnione firmie członka.** Po instalacji każda akcja bloku, polecenie i link są udostępnione wszystkim firmom.
 3. **Członek jest w jego grupie odbiorców.** Po instalacji to każdy członek.
-4. **Członek ma jego uprawnienie paczki**, `company.x-<key>.<name>`, przez jedną ze swoich ról.
+4. **Członek ma jego uprawnienie paczki**, `company.x-<key>.<name>`, przez jedną ze swoich ról. Zobacz [Uprawnienia paczki](/docs/pl/developer/extensions/reference/package-permissions).
 
-Organizacja może osobno zawęzić firmy i odbiorców każdego z nich, a aktualizacja zachowuje te wybory. Polecenie albo link, które nie przejdą sprawdzenia, w ogóle nie są pokazywane, nigdy jako wyłączone. Blok dostaje `false` w `extension_actions` dla akcji bloku, której oglądający nie może uruchomić.
+Organizacja może osobno zawęzić firmy i odbiorców każdego z nich. Polecenie albo link, które nie przejdą sprawdzenia, w ogóle nie są pokazywane, nigdy jako wyłączone. Blok dostaje `false` w `extension_actions` dla akcji bloku, której oglądający nie może uruchomić.
 
 ## Testy [#tests]
 
-Przypadek testowy takiej akcji podaje rekord w `record`: `type`, `id`, a dla `custom_record` obiekt paczki jako `object`. Zobacz [Testy](/docs/pl/developer/extensions/reference/tests#a-test-case).
+Przypadek testowy takiej akcji podaje rekord w `record`: `type`, `id`, a dla `custom_record` obiekt paczki jako `object`. Zobacz [Testy](/docs/pl/developer/extensions/reference/tests).
 
 ```yaml title="actions/track-parcel/tests.yaml"
 - name: the carrier's status comes back
@@ -172,17 +221,18 @@ Przypadek testowy takiej akcji podaje rekord w `record`: `type`, `id`, a dla `cu
 
 ## Czego te akcje nie mogą robić [#what-these-actions-cannot-do]
 
-| Akcja, która | Nie może być akcją bloku ani poleceniem rekordu | Kod |
+| Akcja, która | Nie może być akcją bloku ani poleceniem rekordu, ponieważ | Kod |
 | --- | --- | --- |
-| Zgłasza zdarzenia krokiem `EMIT_EVENT` | Zdarzenia pochodzą tylko z harmonogramów i haków połączenia członka. | `event.emitted_from_step` |
+| Zgłasza zdarzenia krokiem `EMIT_EVENT` | Uruchomienie rozpoczęte przez członka nigdy nie zgłasza zdarzeń. Robią to tylko harmonogram, webhook i hak połączenia członka. Zobacz [Zgłaszanie zdarzeń](/docs/pl/developer/extensions/reference/raising-events). | `event.emitted_from_step` |
 | Używa `{{ userConnection.<field> }}` | Wartości członka istnieją tylko w uruchomieniach członka. | `action.member_outside_member_run` |
 | Jest uruchamiana przez harmonogram | Akcja harmonogramu nie jest udostępniana. | `schedule.action_exposed` |
+| Jest uruchamiana przez webhook | Akcja webhooka nie jest udostępniana. | `hook.action_exposed` |
 
-Polecenie zawsze działa, gdy członek czeka; nic nie działa w tle.
+Polecenie zawsze działa, gdy członek czeka. Nic nie działa w tle.
 
 ## Gdy uruchomienie członka zostaje odrzucone [#when-a-members-run-is-refused]
 
-Ekrany pokazują je członkowi; kody mają znaczenie, gdy czytasz API.
+Ekrany pokazują je członkowi. Kody mają znaczenie, gdy czytasz API.
 
 | Kod | Kiedy |
 | --- | --- |
@@ -196,15 +246,37 @@ Ekrany pokazują je członkowi; kody mają znaczenie, gdy czytasz API.
 | `EXTENSION_ACTION_FAILED`, `EXTENSION_ACTION_OUTPUT_INVALID` (422) | Akcja zadziałała i się nie powiodła albo zwróciła wyjście niepasujące do jej pól wyjścia. |
 | `ENTITY_ACTION_TIMEOUT` (504) | Brak odpowiedzi w ciągu 15 sekund. Uruchomienie trwa dalej. |
 
+## Aktualizacje [#upgrades]
+
+| Zmiana w nowej wersji | Co się dzieje | Kod |
+| --- | --- | --- |
+| Akcja bloku albo polecenie rekordu zostaje | Zachowuje firmy i odbiorców ustawionych przez organizację. | |
+| Akcja bloku albo polecenie rekordu jest nowe | Jest udostępnione wszystkim firmom i każdemu członkowi. | |
+| Usunięto akcję bloku albo polecenie rekordu | Znika razem z ustawionymi dla niego firmami i odbiorcami. Późniejsza wersja, która znów je ma, zaczyna jak nowe. | |
+| Usunięto akcję bloku, którą wskazuje jeden z własnych bloków organizacji | Zablokowane, dopóki ten blok się nie zmieni. | `block_action.in_use` |
+
+Co widzi administrator, opisuje sekcja [Z czego mogą korzystać członkowie](/docs/pl/extensions/after-install#what-members-can-use).
+
+## Tłumaczenia [#translations]
+
+| Klucz w `locales/<język>.yaml` | Tekst |
+| --- | --- |
+| `actions.<action>.confirm.title` | `confirm.title` polecenia rekordu |
+| `actions.<action>.confirm.message` | `confirm.message` polecenia rekordu |
+| `actions.<action>.output.<field>.label` | Etykieta pola wyjścia. Polecenie rekordu pokazuje ją przy każdym polu, które wskazuje `result`. |
+
+Własną etykietę, opis i etykiety pól akcji opisuje strona [Akcje](/docs/pl/developer/extensions/reference/actions#translations). Format pliku opisuje strona [Tłumaczenia](/docs/pl/developer/extensions/reference/translations).
+
 ## Problemy [#problems]
 
 | Kod | Przyczyna | Rozwiązanie |
 | --- | --- | --- |
-| `action.invalid` | Akcja udostępniona członkom bez `description` albo klucz udostępnienia o złej strukturze. | Dodaj opis; popraw klucz wskazany w komunikacie. |
+| `action.invalid` | Akcja udostępniona członkom bez `description`, nieznany klucz w udostępnieniu albo klucz o złej strukturze. | Dodaj opis; popraw klucz wskazany w komunikacie. |
 | `action.permission_undeclared` | `permission` nie wskazuje niczego w `permissions.company`. | Zadeklaruj uprawnienie albo popraw nazwę. |
 | `action.record_command_invalid` | Polecenie rekordu bez celu albo z więcej niż 20 celami. | Wskaż od 1 do 20 celów. |
 | `action.record_command_unknown_target` | Cel obiektu, który nie jest obiektem paczki. | Popraw klucz albo dodaj obiekt. |
 | `action.record_command_unknown_field` | `result` wskazuje pole, które nie jest polem wyjścia akcji. | Wskaż pole wyjścia. |
-| `event.emitted_from_step` | Akcja, która zgłasza zdarzenia, jest udostępniona. | Zgłaszaj zdarzenia z akcji harmonogramu. |
+| `event.emitted_from_step` | Akcja, która zgłasza zdarzenia, jest udostępniona. | Zgłaszaj zdarzenia z akcji harmonogramu, webhooka albo haka połączenia członka. |
 | `action.member_outside_member_run` | Akcja, która używa wartości członka, jest udostępniona. | Uruchamiaj ją z haka albo harmonogramu połączenia członka. |
 | `schedule.action_exposed` | Akcja harmonogramu jest udostępniona. | Daj harmonogramowi własną akcję. |
+| `hook.action_exposed` | Akcja webhooka jest udostępniona. | Daj webhookowi własną akcję. |

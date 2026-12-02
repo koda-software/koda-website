@@ -1,0 +1,132 @@
+---
+title: Actions
+description: "Understand how an action checks its input, runs a rule file or a script and returns output, what can run it, and why every action has tests."
+---
+
+An action is the only part of a package that does work: it calls the outside service, reads and writes data and raises events. This page explains its shape, the two ways to write its logic, what runs it and how it is tested.
+
+```text
+            ┌────────────────────── action ──────────────────────┐
+ input ───▶ │ check ──▶ logic: a rule file or a script ──▶ check │ ───▶ output
+            └────────────────────────┬───────────────────────────┘
+                                     │ reads
+                    settings, the connection, earlier steps
+```
+
+## Input, logic, output
+
+An action is a folder with an `action.yaml`. The file declares the input fields, the output fields, the file that holds the logic (`run`) and the tests.
+
+Both ends are checked on every run. This is what happens when a rule of the organization reaches a step of an extension:
+
+| # | Stage | What happens |
+| --- | --- | --- |
+| 1 | A rule reaches the step | For example `x-hello-ext.greet`. |
+| 2 | Input check | The values the rule gives the step are checked against the action's input fields. |
+| 3 | The action runs | Its rule file or script runs with the input and the extension's settings. |
+| 4 | Secret added | The credential is inserted at the moment of sending, and only for declared hosts. |
+| 5 | The service answers | The response goes back to the action. |
+| 6 | Output check | The result is checked against the output fields, then handed back to the rule. |
+
+The input is closed: a field the list does not name is refused. The output is open: extra fields pass. The input fields also become the step's form in the rule builder.
+
+The keys are in [Actions](/docs/en/developer/extensions/reference/actions), and the field types in [Field lists](/docs/en/developer/extensions/reference/fields).
+
+## Rule file or script
+
+`run` names one of two kinds of logic.
+
+A **rule file** is a rule written as text: the steps and edges the rule builder saves. Its steps call the service with **Call Webhook**, branch, loop, reshape lists, work with the package's data and raise events.
+
+A **script** is a JavaScript or TypeScript module with one default function. It runs alone in a sandbox. It has no network, no data helpers and no secrets.
+
+| The action | Write |
+| --- | --- |
+| Calls the service, touches data or raises events | A rule file. |
+| Only calculates from its input and settings | A script. |
+| Calls the service, then reshapes the answer | A rule file with a **Run Script** step between the calls. |
+
+In the last case the script reads the earlier steps' results and returns a value for the next step.
+
+A package's other logic is the **template filter**: a script that shapes one value, usable in every template of the organization as `x_<key>_<filter>`. A filter runs no action and does no work of its own.
+
+The steps a rule file may use are in [Rule files](/docs/en/developer/extensions/reference/rule-files#steps-a-rule-file-may-use), the module shape in [Scripts](/docs/en/developer/extensions/reference/scripts), and filters in [Template filters](/docs/en/developer/extensions/reference/filters).
+
+## What the logic reads
+
+A rule file reads values with templates. A script reads the same values from its one argument.
+
+| Value | In a rule file | In a script |
+| --- | --- | --- |
+| The action's input | `{{ trigger.data.<field> }}` | `input.<field>` |
+| The extension's settings | `{{ trigger.settings.<field> }}` | `settings.<field>` |
+| A connection secret | `{{ connection.<field> }}`, only in a **Call Webhook** request | Not available |
+| An earlier step's result | `{{ <contextKey>.… }}` | `context.<contextKey>.…` |
+
+A rule file's result is whatever it leaves under the context key `output`. A script's result is its return value.
+
+Every value, with its limits, is in [Values in rule files and scripts](/docs/en/developer/extensions/reference/values#side-by-side).
+
+## What runs an action
+
+An action runs only when something runs it. Six things can.
+
+| Run by | Declared in |
+| --- | --- |
+| A rule of the organization, as a step | `expose.ruleStep` in `action.yaml` |
+| A member, from a block's button or a record's actions | `expose.blockAction`, `expose.recordCommand` in `action.yaml` |
+| A schedule | `action` in `schedule.yaml` |
+| A webhook that an outside system calls | `action` in `hook.yaml` |
+| **Test connection** on the connection | `verify` in `connection.yaml` |
+| A member connection hook | `afterConnect`, `beforeDisconnect` in `member.yaml` |
+
+An action without `expose` is installed but invisible: no rule author and no member can use it. That suits the last four rows. The action of a schedule, a webhook or a member connection hook serves the package itself and may not be exposed. The verify action usually is not.
+
+One action may be a rule step, a block action and a record command at once. A rule file may also use another action of the package that is published as a step.
+
+The rule behind an action is managed by the extension. It runs only in these ways, never by hand or from another rule of the organization.
+
+The full rules are in [What runs an action](/docs/en/developer/extensions/reference/actions#what-runs-an-action).
+
+## Tests are required
+
+Every action has at least one test case. A case gives an input, scripts the HTTP exchanges and data steps the action is expected to make, and says how the action ends.
+
+```yaml title="actions/greet/tests.yaml"
+- name: the greeting is sent
+  input: { name: Ada }
+  connection: { token: test-token }
+  http:
+    - request: { method: POST, url: https://httpbin.org/anything }
+      response: { status: 200, body: { ok: true } }
+  succeeds: true
+```
+
+Opero runs every case at upload, and on demand with `opero-ext test`. A case sends nothing over the network, reads and writes no data and starts no rule. So the tests need no real credential, and a package with a failing case is refused.
+
+The format is in [Tests](/docs/en/developer/extensions/reference/tests).
+
+## When a step fails
+
+The organization's rule sees a failed action as a failed step, on the step's error port.
+
+The step says which of four things happened: the action failed, the service is rate limiting, the input did not match, or the output did not match. A rate limit carries the time to wait when the service sent one. The message never quotes what the service answered, because an error body could repeat a secret.
+
+The codes are in [When a step fails](/docs/en/developer/extensions/reference/actions#when-a-step-fails).
+
+## Next
+
+<Cards>
+  <Card title="Tutorial: call a service" href="/docs/en/developer/extensions/tutorial/call-a-service">
+    Build three actions with a rule file, a connection and tests.
+  </Card>
+  <Card title="A step that only calculates" href="/docs/en/developer/extensions/calculating-step">
+    Build an action whose logic is one script.
+  </Card>
+  <Card title="Actions" href="/docs/en/developer/extensions/reference/actions">
+    Every key of action.yaml.
+  </Card>
+  <Card title="Values" href="/docs/en/developer/extensions/reference/values">
+    Each value's name in a rule file and in a script.
+  </Card>
+</Cards>

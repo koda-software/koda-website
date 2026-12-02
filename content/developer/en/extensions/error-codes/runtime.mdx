@@ -1,0 +1,57 @@
+---
+title: Runs
+description: "Codes a failed step, a block action or record command, a rule save and a member connection report."
+---
+
+Codes you meet once the extension is installed and working. Each row says what the code means and links to the section that explains the cause and the fix.
+
+## While a step runs
+
+A failed step carries its code on its error port, where a rule can handle it.
+
+| Code | Meaning |
+| --- | --- |
+| [`EXTENSION_ACTION_FAILED`](/docs/en/developer/extensions/reference/actions#when-a-step-fails) | The action failed, usually because the service answered with an error. |
+| [`EXTENSION_ACTION_RATE_LIMITED`](/docs/en/developer/extensions/reference/actions#when-a-step-fails) | The service answered `429`. |
+| [`EXTENSION_ACTION_INPUT_INVALID`](/docs/en/developer/extensions/reference/actions#when-a-step-fails) | The step's input did not match the action's input fields. |
+| [`EXTENSION_ACTION_OUTPUT_INVALID`](/docs/en/developer/extensions/reference/actions#when-a-step-fails) | The action's result did not match its output fields. |
+| [`EXTENSION_SCOPE_DENIED`](/docs/en/developer/extensions/reference/data-steps#when-a-data-step-fails) | A data step would have reached outside the package's data scopes, so it did nothing. |
+| [`EXTENSION_STEP_NO_TARGET`](/docs/en/developer/extensions/reference/data-steps#when-a-data-step-fails) | An `UPDATE_RECORD` step's record id rendered empty, as it does when an earlier step found nothing. |
+| [`service_connection_not_configured`](/docs/en/developer/extensions/reference/steps/send-email) | A `SEND_EMAIL` step ran on an installation without an email service. |
+| [`EXTENSION_EVENT_INVALID`](/docs/en/developer/extensions/reference/raising-events#limits-and-failures) | An `EMIT_EVENT` step was given items that do not fit the trigger's data. Nothing was raised. |
+| [`EXTENSION_EVENT_LIMIT`](/docs/en/developer/extensions/reference/raising-events#limits-and-failures) | An `EMIT_EVENT` step was given more than 500 items, or the run would raise more than 2,000 events. |
+| [`EXTENSION_EVENT_NOT_ALLOWED`](/docs/en/developer/extensions/reference/raising-events#limits-and-failures) | An `EMIT_EVENT` step ran outside a schedule or connection-hook run, or for an undeclared trigger. |
+| [`EXTENSION_ACTION_CREDENTIAL_REVOKED`](/docs/en/developer/extensions/reference/member-connections#a-refused-token) | In a run for a member, the service answered `401` to the member's token. The member is asked to connect again. |
+| [`EXTENSION_MANAGED_RULE_RUN`](/docs/en/developer/extensions/reference/actions#problems) | Someone tried to run, test or replay an extension's rule directly. It runs only through its step. |
+
+## When a member runs a block action or a record command
+
+These come on top of the step codes above. The member sees a message; the codes matter when you read the API.
+
+| Code | Meaning |
+| --- | --- |
+| [`EXTENSION_INACTIVE`](/docs/en/developer/extensions/reference/member-actions#when-a-members-run-is-refused) | The extension is not running. |
+| [`EXTENSION_ACTION_FORBIDDEN`](/docs/en/developer/extensions/reference/member-actions#when-a-members-run-is-refused) | The member is outside the audience, or lacks the package permission. |
+| [`block_action_unavailable`](/docs/en/developer/extensions/reference/member-actions#when-a-members-run-is-refused) | The block action is not on the member's page, not exposed to their company, or gone from the installed version. |
+| [`ENTITY_ACTION_NOT_FOUND`](/docs/en/developer/extensions/reference/member-actions#when-a-members-run-is-refused) | The record command is no longer the member's to run. |
+| [`ENTITY_ACTION_DISABLED`](/docs/en/developer/extensions/reference/member-actions#when-a-members-run-is-refused) | An `editGated` command on a record that is read-only in its stage. |
+| [`ENTITY_ACTION_TIMEOUT`](/docs/en/developer/extensions/reference/member-actions#when-a-members-run-is-refused) | No answer within 15 seconds. The run goes on. |
+
+## When a rule is saved
+
+| Code | Meaning |
+| --- | --- |
+| [`step_type_managed_only`](/docs/en/developer/extensions/reference/raising-events#where-it-may-be-used) | A rule of the organization uses `EMIT_EVENT`, which only an extension's own rules may use. |
+| [`rule_type_unavailable`](/docs/en/extensions/after-install#states) | A rule is given the trigger, or a step, of an extension that is not running. |
+
+## When a member connects
+
+The member sees a message on **Connected apps**; the codes matter when you read the API.
+
+| Code | Meaning |
+| --- | --- |
+| [`x-<key>.member.<name>`](/docs/en/developer/extensions/reference/member-connections#failures) | The `afterConnect` action failed with a status its `failures` maps to `<name>`. |
+| [`integrations.user_credentials.company_unavailable`](/docs/en/developer/extensions/member-accounts#after-install) | The company chosen in the member's form is not one of theirs, or is no longer. |
+| [`integrations.user_credentials.not_available`](/docs/en/developer/extensions/member-accounts#after-install) | The extension is not running, so the member connection is not offered. |
+| [`extensions.user_connection.revoked`](/docs/en/developer/extensions/reference/member-connections#a-refused-token) | The service refused the member's token; the member connects again to resume. |
+| [`extensions.user_connection.reconsent_required`](/docs/en/developer/extensions/member-accounts#after-install) | An upgrade asks for more than the member agreed to; the member connects again to resume. |

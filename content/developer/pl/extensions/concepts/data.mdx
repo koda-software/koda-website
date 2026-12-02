@@ -1,0 +1,107 @@
+---
+title: Dane i uprawnienia
+description: "Zrozum, jakie dane przynosi paczka, jakich zakresów danych potrzebują jej reguły, do czego mogą sięgać i co aktualizacje robią z rekordami."
+---
+
+Paczka może przynieść własne dane: obiekty, słowniki i zapytania, instalowane pod nazwami należącymi do rozszerzenia. Ta strona wyjaśnia, co należy do paczki, co jej reguły mogą robić z danymi i co późniejsze wersje robią z rekordami.
+
+```text
+ W paczce                                Po instalacji, dla klucza shop-ext
+ objects/orders/object.yaml         ──▶  obiekt orders w module x-shop-ext
+ objects/order-notes/object.yaml    ──▶  obiekt order-notes w module x-shop-ext
+ dictionaries/status/dictionary.yaml ─▶  słownik x-shop-ext-status
+ queries/orders-by-day/query.yaml   ──▶  zapisane zapytanie x_shop_ext_orders_by_day
+```
+
+## Własny moduł paczki [#the-packages-own-module]
+
+Dane trzymają trzy rodzaje części.
+
+| Część | Czym jest | Jak jest instalowana |
+| --- | --- | --- |
+| Obiekt | Tabela rekordów z polami. | Prawdziwa tabela w module `x-<key>`. Wszystkie obiekty paczki dzielą ten jeden moduł. |
+| Słownik | Stała lista wartości, na przykład statusów, dla pól wyboru. | Słownik organizacji `x-<key>-<name>`. |
+| Zapytanie | Jedno zapisane polecenie SQL, które odczytuje albo zmienia własne tabele paczki. | Zapisane zapytanie `x_<key>_<name>`. |
+
+Części wskazują na siebie nazwą, nigdy identyfikatorem. Pole wskazuje słownik albo inny obiekt paczki, a zapytanie nazywa tabelę jako `{{object.<key>}}`. Opero wpisuje w ich miejsce zainstalowane identyfikatory i nazwy tabel. Paczka nie może wskazywać własnych obiektów, słowników ani tabel organizacji.
+
+Obiekt przychodzi bez formularza, listy i pozycji w menu. Przynieś je jako [formularze, listy i strony](/docs/pl/developer/extensions/concepts/member-features).
+
+Klucze opisują strony [Obiekty](/docs/pl/developer/extensions/reference/objects), [Słowniki](/docs/pl/developer/extensions/reference/dictionaries) i [Zapytania](/docs/pl/developer/extensions/reference/queries).
+
+## Zarządzany kształt, rekordy organizacji [#managed-shape-the-organizations-records]
+
+To, co instaluje paczka, jest *zarządzane*: tylko do odczytu dla organizacji i zmieniane wyłącznie przez aktualizację. Organizacja nie może edytować pola, wpisu słownika ani SQL-a zapytania i nie może ich usunąć.
+
+Rekordy należą do organizacji. Członkowie je tworzą i edytują. Organizacja decyduje, które firmy widzą obiekty i kto może otwierać rekordy. Może budować na obiektach własne formularze i listy, używać słowników we własnych polach, a zapytań w listach SQL, raportach i blokach.
+
+Podział wymienia sekcja [Zasoby zarządzane](/docs/pl/extensions/after-install#managed-assets).
+
+## Zakresy danych [#data-scopes]
+
+Plik reguły dotyka danych tylko przez kroki danych, a każdy krok danych potrzebuje **zakresu danych**. Paczka deklaruje swoje zakresy w `permissions.data` w `extension.yaml`, każdy z uzasadnieniem.
+
+| Zakresy | Pozwalają plikowi reguły |
+| --- | --- |
+| `records:read`, `records:write` | Odczytywać, tworzyć i zmieniać rekordy własnych obiektów paczki. |
+| `queries:run`, `queries:mutate` | Uruchamiać własne zapytania paczki, odczytujące i zmieniające. |
+| `contractors:write` | Zmieniać kontrahentów organizacji. |
+| `email:send`, `notifications:send`, `documents:generate` | Wysyłać e-maile, powiadamiać członków i generować dokument z szablonu, który wybiera autor reguły. |
+
+Proś tylko o to, czego używasz. Zakres, którego nie używa żaden plik reguły, jest odrzucany.
+
+Krok twojej paczki działa z upoważnienia instalacji, nie autora reguły. Ktokolwiek napisze regułę organizacji, krok robi to, na co pozwalają zakresy, w firmie, dla której ta reguła działa. Zgoda administratora w przeglądzie instalacji jest więc całym upoważnieniem.
+
+<Callout type="warn" title="Paczkę z zakresami danych instaluje tylko właściciel organizacji">
+Paczkę, która deklaruje jakikolwiek zakres danych, instaluje i aktualizuje tylko właściciel organizacji. Dla każdego innego przegląd instalacji jest zablokowany.
+</Callout>
+
+Zakresy opisuje strona [Uprawnienia do danych](/docs/pl/developer/extensions/reference/data-permissions).
+
+## Co może wskazać krok danych [#what-a-data-step-may-name]
+
+Krok danych sięga tylko do tego, co paczka przynosi ze sobą: do jej własnych obiektów w module `x-<key>` i do jej własnych zapytań. Każdy klucz jest wpisany wprost. Nie może pochodzić z szablonu ani z ustawienia, więc sprawdzenie przy przesłaniu zna każdy cel.
+
+Wyjątkami, które nazywają zakresy, są kontrahenci, adresy e-mail, odbiorcy powiadomień i szablon dokumentu.
+
+| Paczka nie może | Zamiast tego |
+| --- | --- |
+| Odczytywać ani zapisywać własnych obiektów organizacji | Zwróć wynik jako wyjście kroku. Pracę na rekordach wykonuje reguła organizacji. |
+| Odczytywać danych ze skryptu | Pobierz je krokiem danych, a w skrypcie odczytaj z `context`. |
+| Dostać pól rekordu, dla którego działa polecenie członka | Rekord przychodzi jako odwołanie. Rekord paczki odczytaj krokiem danych. |
+| Uruchomić kroku danych bez firmy | Krok danych działa w firmie, której dotyczy uruchomienie. Uruchomienie bez firmy kończy się błędem na tym kroku. |
+
+Zasady wspólne dla kroków danych opisuje strona [Kroki danych](/docs/pl/developer/extensions/reference/data-steps), a klucze każdego kroku [Spis kroków](/docs/pl/developer/extensions/reference/steps).
+
+## Aktualizacje i odinstalowanie [#upgrades-and-uninstall]
+
+Nowa wersja zmienia kształt, a kształt trzyma rekordy organizacji. Przegląd aktualizacji jest więc surowy wobec utraty danych.
+
+| Zmiana | Co się dzieje |
+| --- | --- |
+| Dochodzi obiekt albo pole | Jest tworzone. |
+| Znika obiekt albo pole, albo pole zmienia się tak, że jego wartości trzeba wyczyścić | Rekordy albo wartości są usuwane, gdy administrator potwierdzi utratę. Nie da się ich odzyskać. |
+| Wpis słownika zachowuje klucz | Rekordy zachowują wartości. |
+| Znika zapytanie, którego używa lista SQL, raport albo blok | Aktualizacja jest zablokowana, dopóki nie przestaną go używać. |
+| Rozszerzenie jest odinstalowywane | Administrator zachowuje albo usuwa dane. Zachowane obiekty, rekordy i słowniki stają się własnością organizacji. |
+
+Planuj klucze pól i obiektów tak, jak planuje się schemat bazy danych: dodawanie nic nie kosztuje, usuwanie kosztuje organizację jej dane.
+
+Co widzi administrator, opisują sekcje [Gdy aktualizacja usuwa dane](/docs/pl/extensions/upgrade-and-uninstall#when-an-upgrade-deletes-data) i [Zachowanie lub usunięcie danych](/docs/pl/extensions/upgrade-and-uninstall#keep-or-delete-the-data).
+
+## Dalej [#next]
+
+<Cards>
+  <Card title="Paczka z własnymi danymi" href="/docs/pl/developer/extensions/own-data">
+    Zbuduj dwa obiekty, słownik i kroki, które ich używają.
+  </Card>
+  <Card title="Obiekty" href="/docs/pl/developer/extensions/reference/objects">
+    Każdy klucz pliku object.yaml.
+  </Card>
+  <Card title="Uprawnienia do danych" href="/docs/pl/developer/extensions/reference/data-permissions">
+    Osiem zakresów i to, kto może je instalować.
+  </Card>
+  <Card title="Kroki danych" href="/docs/pl/developer/extensions/reference/data-steps">
+    Zasady wspólne dla każdego kroku danych.
+  </Card>
+</Cards>

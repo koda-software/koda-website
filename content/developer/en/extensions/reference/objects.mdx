@@ -1,9 +1,9 @@
 ---
 title: Objects
-description: Bring your own tables of records with object.yaml, with fields, references to the package's own objects and dictionaries, and the x-<key> module.
+description: Bring your own tables of records with object.yaml, and look up every object key, field key, field type and its options.
 ---
 
-An object is a table of records the extension brings with it, such as orders or shipments. At install, Opero creates a real table for each object, in one module named after the extension, `x-<key>`; the package's rules reach the records through [data steps](/docs/en/developer/extensions/reference/data-steps). The guide [A package with its own data](/docs/en/developer/extensions/own-data) builds two.
+An object is a table of records the extension brings with it, such as orders or shipments. Each object has its own folder in `objects/` with an `object.yaml`, listed under `objects` in `extension.yaml`. A package with objects lists `objects` in `requires.modules`. [Data and permissions](/docs/en/developer/extensions/concepts/data) explains the idea, and the guide [A package with its own data](/docs/en/developer/extensions/own-data) builds two objects.
 
 ```yaml title="objects/orders/object.yaml"
 object: orders
@@ -23,9 +23,9 @@ fields:
     options: { toObject: order-notes }
 ```
 
-Each object has its own folder in `objects/`, listed under `objects` in `extension.yaml`, and a package with objects lists `objects` in `requires.modules`.
-
 ## object.yaml
+
+The keys are those the schema builder takes for a new object. `opero-ext validate` checks their form. The install review checks their values, as for an object an administrator creates.
 
 <TypeTable
   type={{
@@ -36,33 +36,96 @@ Each object has its own folder in `objects/`, listed under `objects` in `extensi
     },
     name: {
       type: 'string',
-      description: 'The name of one record, up to 255 characters. English only.',
+      description: 'The name of one record, 1 to 255 characters. English only.',
       required: true,
     },
     namePlural: {
       type: 'string',
-      description: 'The name of several records, up to 255 characters. English only.',
+      description: 'The name of several records, 1 to 255 characters. English only.',
       required: true,
     },
     fields: {
       type: 'field[]',
-      description: 'Up to 200 fields, described below.',
+      description: 'Up to 200 fields. The list may be empty. See A field.',
       required: true,
     },
     icon: {
       type: 'string',
-      description: 'An icon name, as in the schema builder.',
+      description: 'An icon name, 1 to 100 characters.',
     },
     color: {
       type: 'string',
-      description: 'A colour, as in the schema builder.',
+      description: 'A colour, 1 to 20 characters.',
+    },
+    displayLabel: {
+      type: 'string',
+      description: 'The label of a record, 1 to 500 characters: a template of {{field_key}} placeholders, without filters or tags. Without it, the first text field is used.',
+    },
+    kind: {
+      type: '"REGULAR" | "SUBORDINATE"',
+      description: 'REGULAR objects have their own records and screens. SUBORDINATE objects are child rows of another object\'s record.',
+      default: 'REGULAR',
+    },
+    isActive: {
+      type: 'boolean',
+      description: 'Whether the object is active.',
+      default: 'true',
+    },
+    isHidden: {
+      type: 'boolean',
+      description: 'Hides the object from the interface.',
+      default: 'false',
+    },
+    isSingleton: {
+      type: 'boolean',
+      description: 'The object holds at most one record.',
+      default: 'false',
+    },
+    isTimeTrackable: {
+      type: 'boolean',
+      description: 'Makes the object a timesheet target.',
+      default: 'false',
+    },
+    recordVisibility: {
+      type: '"ALL" | "OWN"',
+      description: 'OWN limits a member to the records they own. It needs recordOwnerField.',
+      default: 'ALL',
+    },
+    recordOwnerField: {
+      type: 'string | null',
+      description: 'With OWN: the key of a USER, USER_MULTI or PORTAL_USER field that names the owner, or $createdBy. Up to 50 characters.',
+    },
+    recordLinkedOwnerField: {
+      type: 'string | null',
+      description: 'With OWN: the key of a single-valued REFERENCE field. A member also reads the records whose referenced record names them. Up to 50 characters.',
+    },
+    recordLinkedOwnerTargetField: {
+      type: 'string | null',
+      description: 'The USER, USER_MULTI or PORTAL_USER field on the referenced object. Set exactly when recordLinkedOwnerField is. Up to 50 characters.',
+    },
+    recordTenancy: {
+      type: '"COMPANY" | "ORGANIZATION"',
+      description: 'COMPANY: each company keeps its own records. ORGANIZATION: one pool shared by every company the object is exposed to.',
+      default: 'COMPANY',
+    },
+    documentContentFieldKey: {
+      type: 'string | null',
+      description: 'The key of the RICH_TEXT field shown as a full-page document body. Setting it makes the object a document object. Up to 50 characters.',
+    },
+    documentTitleFieldKey: {
+      type: 'string | null',
+      description: 'The key of the TEXT field shown as the document\'s title. Needs documentContentFieldKey. Up to 50 characters.',
+    },
+    contentSourceLanguage: {
+      type: 'string | null',
+      description: 'The content language the field values are written in, up to 20 characters. One of the organization\'s content languages.',
     },
   }}
 />
 
-The other keys the schema builder takes for a new object are accepted too: `isActive`, `isHidden`, `isSingleton`, `isTimeTrackable`, `kind`, `displayLabel`, `recordVisibility`, `recordTenancy`, `recordOwnerField`, `recordLinkedOwnerField`, `recordLinkedOwnerTargetField`, `documentContentFieldKey`, `documentTitleFieldKey` and `contentSourceLanguage`. Their values are checked in the install review, as for an object an administrator creates.
+`kind`, `recordVisibility` and `recordTenancy` are written in upper-case letters and `_`, up to 40 characters. A value outside the lists above is refused in the install review.
 
-## Fields
+## A field
 
 <TypeTable
   type={{
@@ -73,28 +136,29 @@ The other keys the schema builder takes for a new object are accepted too: `isAc
     },
     name: {
       type: 'string',
-      description: 'The field\'s label, up to 255 characters. English only.',
+      description: 'The field\'s label, 1 to 255 characters. English only.',
       required: true,
     },
     type: {
       type: 'string',
-      description: 'The schema builder\'s field type, in upper case: TEXT, NUMBER, DATE, SELECT, REFERENCE and the others it offers.',
+      description: 'A field type from the list below: an upper-case letter, then upper-case letters, digits and _, up to 64 characters.',
       required: true,
     },
     options: {
       type: 'object',
-      description: 'The options of the field type, as the schema builder takes them, with the references below.',
+      description: 'The options of the field type. See Field types.',
     },
     isIndexed: {
       type: 'boolean',
       description: 'Adds a database index on the field.',
+      default: 'false',
     },
     localizable: {
       type: 'boolean',
-      description: 'The field\'s values can be translated.',
+      description: 'The field\'s values can be translated. For TEXT, TEXTAREA and RICH_TEXT fields.',
     },
     defaultValue: {
-      type: 'value',
+      type: 'any',
       description: 'A default for new records.',
     },
     position: {
@@ -104,7 +168,41 @@ The other keys the schema builder takes for a new object are accepted too: `isAc
   }}
 />
 
-`opero-ext validate` checks that the type is written in upper case. Whether the type exists, its options are right and its module is available is checked in the install review.
+## Field types
+
+`opero-ext validate` checks only that the type is written in upper case. Whether the type exists, its options are right and its module is available is checked in the install review.
+
+| Type | A record holds | `options` |
+| --- | --- | --- |
+| `TEXT`, `TEXTAREA` | A text. | None. |
+| `EMAIL`, `PHONE`, `URL` | A text. | None. |
+| `NUMBER` | An integer. | None. |
+| `DECIMAL` | A decimal number. | None. |
+| `CURRENCY` | A decimal amount. | `currencyKey`, required: the currency. `format`: `decimalScale` (0 to 6, default 2), `useGrouping` (default true), `currencyDisplay` (`symbol`, `code` or `name`; default `symbol`). |
+| `BOOLEAN` | True or false. | `inputMode`: `switch` (the default) or `tri_state`, which adds an unset state. |
+| `DATE` | A calendar day, `YYYY-MM-DD`. | None. |
+| `DATETIME` | A moment in time. | None. |
+| `COLOR` | A colour, `#RRGGBB`. | None. |
+| `SELECT` | One entry's key. | `dictionary`: a dictionary of the package. Or `choices`: a list of `{ key, label, color, icon }`, where only `key` is required. Without options, any text is accepted. |
+| `MULTI_SELECT` | A list of entry keys. | As `SELECT`. |
+| `REFERENCE` | The id of a record of another object, or a list of ids. | `toObject`, required: an object of the package. `cardinality`: `ONE_TO_ONE` (one id, the default) or `ONE_TO_MANY` (a list of ids). |
+| `SUBORDINATE_OBJECT_REFERENCE` | Child rows of a `SUBORDINATE` object, owned by the record. | `toObject`, required: an object of the package. |
+| `USER`, `USER_MULTI` | The id of a member of the organization, or a list of ids. | None. |
+| `CONTRACTOR`, `CONTRACTOR_MULTI` | The id of a contractor, or a list of ids. Needs the `contractors` module. | None. |
+| `BUDGET`, `BUDGET_MULTI` | The id of a budget of the record's company, or a list of ids. Needs the `budgeting` module. | None. |
+| `HELPDESK_TICKET`, `HELPDESK_TICKET_MULTI` | The id of a ticket of the record's company, or a list of ids. Needs the `helpdesk` module. | None. |
+| `PORTAL_USER` | The id of a portal user. Needs the `portal` module. | None. |
+| `FILE`, `FILES` | The id of a file, or a list of ids. | `accept`: accepted MIME types, separated by commas, such as `image/*,application/pdf`. |
+| `SIGNATURE` | A captured signature with its time and signer. | `penColor`, `backgroundColor`, `aspectRatio`, `requireSignerName`, `allowTypedSignature`, `lockAfterSign`, `captureClientMetadata`. |
+| `GEO_POINT` | One point with `lat` and `lng`. | None. |
+| `RICH_TEXT` | A formatted document. | `allowMentions` (default true). |
+| `CUSTOM_HTML` | `{ html, css }`. | `html`, required. `css`. |
+| `GENERATED_CODE` | A text Opero generates when the record is created. | `template` and `sequence.scopeTemplate`, required. `sequence.start`, `sequence.step`, `readOnlyAfterCreate`, `allowManualValueOnCreate`. |
+| `VAT_ID` | A VAT identifier. | `format`, `verification`, `mapping`. |
+| `E_DELIVERY_ADDRESS` | An address for electronic delivery. | `search`, `searchCategories`, `mapping`. |
+| `LINES` | Accounting lines owned by the record. Needs the `accounting` module. | None. |
+
+Options not described here take the values the schema builder takes.
 
 ## References inside the package
 
@@ -115,15 +213,17 @@ A field points at a dictionary or another object of the same package by its name
 | `dictionary: <name>` | `SELECT`, `MULTI_SELECT` | A [dictionary](/docs/en/developer/extensions/reference/dictionaries) of the package. |
 | `toObject: <object>` | `REFERENCE`, `SUBORDINATE_OBJECT_REFERENCE` | An object of the package, by its `object` key. Two objects may point at each other, and an object at itself. |
 
-A field may not write `dictionaryId`, `toObjectId`, `toObjectClientId`, `toModuleKey` or `toObjectKey`: a package cannot point at the organization's own dictionaries or objects.
+A field may not write `dictionaryId`, `toObjectId`, `toObjectClientId`, `toModuleKey` or `toObjectKey`. A package cannot point at the organization's own dictionaries or objects.
 
 ## No form comes with an object
 
-Installing an object creates its table and fields only, with no form, list, page or menu entry, so `createDefaultForm` is refused. Ship the screens as [forms, lists and pages](/docs/en/developer/extensions/reference/screens).
+Installing an object creates its table and fields only, with no form, list, page or menu entry. `createDefaultForm` is therefore refused. Ship the screens as [forms](/docs/en/developer/extensions/reference/forms), [lists](/docs/en/developer/extensions/reference/lists) and [pages](/docs/en/developer/extensions/reference/pages).
 
 ## The module
 
-All of a package's objects live in the module `x-<key>`. The organization cannot create a module whose key starts with `x-`, so the module can only be this extension's. The object's shape is managed by the extension, and its records stay the organization's; see [Managed assets](/docs/en/extensions/after-install#managed-assets).
+All of a package's objects live in the module `x-<key>`. The organization cannot create a module whose key starts with `x-`, so the module can only be this extension's. The extension manages the object's shape, and its records stay the organization's. See [Managed assets](/docs/en/extensions/after-install#managed-assets).
+
+The package's rules reach the records through [data steps](/docs/en/developer/extensions/reference/data-steps), and its [queries](/docs/en/developer/extensions/reference/queries) read the tables.
 
 ## Upgrades
 
@@ -136,11 +236,15 @@ All of a package's objects live in the module `x-<key>`. The organization cannot
 
 An uninstall keeps the objects and their records by default, as the organization's own. What the administrator sees is in [When an upgrade deletes data](/docs/en/extensions/upgrade-and-uninstall#when-an-upgrade-deletes-data) and [Keep or delete the data](/docs/en/extensions/upgrade-and-uninstall#keep-or-delete-the-data).
 
+## Translations
+
+An object's `name`, `namePlural` and field names stay in English. Nothing of `object.yaml` goes into `locales/`.
+
 ## Problems
 
 | Code | Cause | Fix |
 | --- | --- | --- |
-| `object.invalid` | An unknown key, a key or field of the wrong shape, `createDefaultForm`, an option that names an id or another module, `dictionary` on a field that is not a select, `toObject` on a field that is not a reference, or more than 50 objects. | Fix the key the message names. |
+| `object.invalid` | An unknown key, a key or a field of the wrong shape, a field key used twice, `createDefaultForm`, an option that names an id or another module, a `dictionary` or `toObject` that is not a text, `dictionary` on a field that is not a select, `toObject` on a field that is not a reference, or more than 50 objects. | Fix the key the message names. |
 | `object.unknown_reference` | `dictionary` or `toObject` names nothing in the package. | Fix the name, or add the dictionary or object. |
 | `name.duplicate` | Two objects with the same `object` key. | Rename one. |
 | `requires.module_undeclared` | The package has objects but `requires.modules` lacks `objects`. | Add `objects`. |

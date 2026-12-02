@@ -1,41 +1,46 @@
 ---
 title: Glossary
-description: The words the Extensions pages use, and the names Opero gives to what an extension installs.
+description: Look up the words the Extensions pages use and the names Opero gives to everything an extension installs.
 ---
 
 ## Words
 
 | Word | Meaning |
 | --- | --- |
-| Action | A folder with an `action.yaml`, its logic (a rule file or a script) and its tests. See [Actions](/docs/en/developer/extensions/reference/actions). |
+| Action | A folder with an `action.yaml`, its logic (a rule file or a script) and its tests. See [Actions](/docs/en/developer/extensions/concepts/actions). |
 | Block | A piece of a page that the package brings: HTML with Liquid, CSS and an optional script. See [Blocks](/docs/en/developer/extensions/reference/blocks). |
-| Block action | An action that a button in one of the package's blocks runs, as the member who pressed it. |
+| Block action | An action that a button in one of the package's blocks runs, as the member who pressed it. See [What members use](/docs/en/developer/extensions/concepts/member-features). |
 | Catalog package | A package the installation's administrator uploaded and granted to organizations. The other kind is a private package. |
-| Connection | The stored credentials for the outside service, set up by an administrator. See [Connection and secrets](/docs/en/developer/extensions/reference/connection-and-secrets). |
-| Data scope | One entry of `permissions.data`: something the package's rules may do with data, such as `records:write`. See [Data permissions](/docs/en/developer/extensions/reference/data-permissions). |
+| Connection | The stored credentials for the outside service, set up by an administrator. See [Connections and secrets](/docs/en/developer/extensions/concepts/connections). |
+| Consent | The administrator's agreement, given by installing, to the hosts, data scopes, triggers, schedules, webhooks, member connection and screens the install review shows. See [What your consent covers](/docs/en/extensions/install#what-your-consent-covers). |
+| Data scope | One entry of `permissions.data`: something the package's rules may do with data, such as `records:write`. See [Data and permissions](/docs/en/developer/extensions/concepts/data). |
 | Descriptor | The YAML file that describes one part, such as `action.yaml` or `object.yaml`. Its name is fixed. |
 | Effect | A data or messaging step that a test case scripts, the way `http` scripts a call. See [Tests](/docs/en/developer/extensions/reference/tests#data-and-messaging-steps). |
-| Event | One occurrence of a trigger, with its data, raised by the package's `EMIT_EVENT` step. |
+| Event | One occurrence of a trigger, with its data, raised by the package's `EMIT_EVENT` step. See [Events](/docs/en/developer/extensions/concepts/events). |
+| Field list | A map from field keys to field definitions. An action's input and output, credentials, settings and a trigger's data are field lists. See [Field lists](/docs/en/developer/extensions/reference/fields). |
 | Filter | A template filter: a small function that every template of the organization can use. See [Template filters](/docs/en/developer/extensions/reference/filters). |
-| Key | The extension's identifier, for example `hello-ext`. Everything it adds is named after it. |
+| Install review | The dialog that shows everything a package will do before an install or an upgrade changes anything. See [The install review](/docs/en/extensions/install#the-install-review). |
+| Key | The extension's identifier, for example `hello-ext`. Everything it adds is named after it. See [Key and version](/docs/en/developer/extensions/reference/manifest#key-and-version). |
 | Listing | The icon, long description, screenshots and changelog that administrators read about a package. See [The listing](/docs/en/developer/extensions/reference/listing). |
-| Managed | Installed by an extension, and read-only until the extension changes it. See [Managed assets](/docs/en/extensions/after-install#managed-assets). |
+| Managed | Installed by an extension, and read-only until the extension changes it. See [From upload to uninstall](/docs/en/developer/extensions/concepts/lifecycle) and [Managed assets](/docs/en/extensions/after-install#managed-assets). |
 | Manifest | `extension.yaml`, the file at the top of the folder that lists everything in the package. See [extension.yaml](/docs/en/developer/extensions/reference/manifest). |
 | Member action | An action that uses a member's own connection, `{{ userConnection.<field> }}`. It runs only for one member. |
 | Member connection | A member's own account at the outside service, connected by the member through OAuth. See [Member connections](/docs/en/developer/extensions/reference/member-connections). |
-| Module | A folder of parts with its own `module.yaml`, for a large package. See [Modules](/docs/en/developer/extensions/reference/package-folder#modules). |
-| Package | One uploaded version of an extension: a zip of your folder. A version never changes after upload. |
+| Module | A folder of parts with its own `module.yaml`, for a large package. See [Modules](/docs/en/developer/extensions/reference/modules). |
+| Package | One uploaded version of an extension: a zip of your folder. A version never changes after upload. See [Packages and parts](/docs/en/developer/extensions/concepts/packages). |
 | Package permission | A company permission the package declares, which members need for its block actions, record commands and links. See [Package permissions](/docs/en/developer/extensions/reference/package-permissions). |
-| Part | One feature of a package in its own folder: an action, filter, object, trigger, block, page and so on. |
+| Part | One feature of a package in its own folder: an action, filter, object, trigger, block, page and so on. See [Packages and parts](/docs/en/developer/extensions/concepts/packages). |
 | Private package | A package an organization uploaded for itself. |
-| Record command | An action offered among a record's actions, run by the member for that record. |
-| Record link | A record action that opens the service's page for the record in the member's browser. |
+| Record command | An action offered among a record's actions, run by the member for that record. See [Block actions and record commands](/docs/en/developer/extensions/reference/member-actions). |
+| Record link | A record action that opens the service's page for the record in the member's browser. See [Record links](/docs/en/developer/extensions/reference/record-links). |
 | Rule file | An action's logic written as a rule: the steps and edges the rule builder saves. See [Rule files](/docs/en/developer/extensions/reference/rule-files). |
-| Schedule | An action the package runs on its own at a fixed interval, for the installation, each company or each connected member. |
-| Settings | Values that are not secret, chosen by the administrator for the installed extension and read by its actions. |
-| Step | An action published in the rule builder, for the organization's rules to use. |
+| Schedule | An action the package runs on its own at a fixed interval, for the installation, each company or each connected member. See [Schedules](/docs/en/developer/extensions/reference/schedules). |
+| Secret | A credential field of the connection. A rule writes it `{{ connection.<field> }}`, and Opero sends it only where it allows secrets. See [Connections and secrets](/docs/en/developer/extensions/concepts/connections). |
+| Settings | Values that are not secret, chosen by the administrator for the installed extension and read by its actions. See [Settings](/docs/en/developer/extensions/reference/settings). |
+| Step | An action published in the rule builder, for the organization's rules to use. See [Actions](/docs/en/developer/extensions/concepts/actions). |
 | Test case | One entry of an action's tests: an input, the HTTP exchanges and data steps the action makes, the events it raises, and how it ends. It runs at upload without touching the network or any data. See [Tests](/docs/en/developer/extensions/reference/tests). |
-| Trigger | A rule trigger the package declares. The package raises its events; the organization's rules start on them. |
+| Trigger | A rule trigger the package declares. The package raises its events; the organization's rules start on them. See [Triggers](/docs/en/developer/extensions/reference/triggers). |
+| Webhook | A URL an outside service calls when something changes there. Each call runs one of the package's actions. See [Webhooks](/docs/en/developer/extensions/reference/hooks). |
 
 ## Names after install
 

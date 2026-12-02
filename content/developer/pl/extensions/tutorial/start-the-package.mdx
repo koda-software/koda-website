@@ -5,7 +5,7 @@ description: "Utwórz szkielet rozszerzenia Hello poleceniem opero-ext init, poz
 
 W tej części tworzysz szkielet paczki `hello-ext` i czytasz, co zapisało narzędzie. Na końcu masz poprawną paczkę z jednym krokiem, który tworzy powitanie.
 
-Samouczek buduje `hello-ext` dla [httpbin.org](https://httpbin.org), publicznej usługi, która odsyła otrzymane żądania. Każdy pokazany plik jest kompletny, w takiej postaci, w jakiej trafia do gotowej paczki.
+Samouczek buduje `hello-ext` dla [httpbin.org](https://httpbin.org), publicznej usługi, która odsyła otrzymane żądania. Każdy plik jest pokazany w całości.
 
 | Część | Co robisz |
 | --- | --- |
@@ -45,7 +45,7 @@ Do pliku zip trafia tylko to, do czego prowadzi `extension.yaml`, oraz folder `l
 <Step>
 ### Opisz paczkę [#describe-the-package]
 
-`extension.yaml`, czyli manifest, zawiera tożsamość paczki i wymienia każdą część, którą instaluje. Zastąp opis zastępczy:
+`extension.yaml`, czyli manifest, nazywa paczkę i wymienia każdą [część](/docs/pl/developer/extensions/concepts/packages), którą instaluje. Zastąp opis zastępczy:
 
 ```yaml title="extension.yaml"
 # The package's contents: every feature it installs is listed here.
@@ -76,13 +76,13 @@ actions:
 | `name`, `description` | To, co pokazuje lista rozszerzeń, po angielsku. Część 2 je tłumaczy. |
 | `actions` | Foldery akcji. Folder, którego tu nie ma, nie należy do paczki. |
 
-Wszystkie klucze opisuje strona [extension.yaml](/docs/pl/developer/extensions/reference/manifest), a pliki katalogu strona [Wizytówka w katalogu](/docs/pl/developer/extensions/reference/listing).
+Wszystkie klucze opisuje strona [extension.yaml](/docs/pl/developer/extensions/reference/manifest#keys), a pliki katalogu strona [Wizytówka w katalogu](/docs/pl/developer/extensions/reference/listing).
 </Step>
 
 <Step>
 ### Opisz akcję [#describe-the-action]
 
-Akcja to jedna operacja, tutaj udostępniona jako krok reguły. Zastąp opis zastępczy w `action.yaml`:
+[Akcja](/docs/pl/developer/extensions/concepts/actions) to jedna operacja, tutaj udostępniona jako krok reguły. Zastąp opis zastępczy w `action.yaml`:
 
 ```yaml title="actions/hello/action.yaml"
 action: hello
@@ -104,11 +104,11 @@ expose:
 | Klucz | Co to jest |
 | --- | --- |
 | `action` | Nazwa akcji. Nazwa folderu nie ma znaczenia. |
-| `input`, `output` | [Listy pól](/docs/pl/developer/extensions/reference/actions#field-lists). Wejście staje się formularzem kroku w edytorze reguł. |
+| `input`, `output` | [Listy pól](/docs/pl/developer/extensions/reference/fields). Wejście staje się formularzem kroku w edytorze reguł. |
 | `run` | Logika: skrypt albo plik reguły, jak w części 2. |
 | `expose.ruleStep` | Publikuje akcję jako krok `x-hello-ext.hello` w kategorii `data`. |
 
-Wszystkie klucze opisuje strona [Akcje i listy pól](/docs/pl/developer/extensions/reference/actions).
+Wszystkie klucze opisuje sekcja [action.yaml](/docs/pl/developer/extensions/reference/actions#actionyaml).
 </Step>
 
 <Step>
@@ -152,7 +152,7 @@ Argument zawiera też `settings`, `company`, `user` i `context`; zobacz [Skrypty
 <Step>
 ### Przeczytaj test [#read-the-test]
 
-Przypadek testowy podaje wejście i dokładne oczekiwane wyjście. Opero uruchamia go przy każdym przesłaniu.
+Przypadek testowy podaje wejście i dokładne oczekiwane wyjście. Opero uruchamia go przy każdym przesłaniu; zobacz [Testy](/docs/pl/developer/extensions/reference/tests).
 
 ```yaml title="actions/hello/tests.yaml"
 - name: a name gets a greeting

@@ -1,0 +1,102 @@
+---
+title: Połączenia i sekrety
+description: "Zrozum, jak rozszerzenie przechowuje dane uwierzytelniające usługi, gdzie może stać sekret, które hosty wolno wywoływać i jak łączą się członkowie."
+---
+
+Połączenie przechowuje dane uwierzytelniające usługi zewnętrznej. Administrator wpisuje je raz, a Opero przechowuje je w postaci zaszyfrowanej. Ta strona wyjaśnia, jak deklaruje się, sprawdza i wysyła dane uwierzytelniające oraz jak każdy członek może połączyć własne konto.
+
+```text
+ administrator ──▶ formularz połączenia ──▶ zapisane w postaci zaszyfrowanej
+                                                  │
+                                                  │ wstawiane w chwili wysyłki żądania
+                                                  ▼
+ krok Wywołaj webhook ──────────────────▶ żądanie ──▶ host z permissions.network
+   Authorization: "Bearer {{ connection.token }}"
+```
+
+## Połączenie organizacji [#the-organizations-connection]
+
+`connection/connection.yaml` deklaruje jedną albo więcej **metod**, czyli sposobów uwierzytelniania w usłudze, na przykład token API albo identyfikator klienta z sekretem. Każda metoda ma swoje pola danych uwierzytelniających. Takie pole jest sekretem, chyba że zaznaczono inaczej.
+
+Po instalacji administrator wybiera metodę, wypełnia ją, sprawdza i aktywuje połączenie. Do tego czasu rozszerzenie nie działa.
+
+Paczka decyduje też, do kogo należą dane uwierzytelniające: do całej organizacji, do każdej firmy albo według wyboru administratora. Przy danych firmowych krok używa danych tej firmy, dla której działa wywołująca go reguła.
+
+Klucze opisuje strona [Połączenie i sekrety](/docs/pl/developer/extensions/reference/connection-and-secrets).
+
+## Sprawdzenie połączenia [#test-connection]
+
+`verify` w `connection.yaml` wskazuje akcję paczki. **Sprawdź połączenie** uruchamia ją ze sprawdzanymi danymi uwierzytelniającymi, a połączenia nie da się aktywować, dopóki akcja się nie powiedzie. Bez `verify` sprawdzenie zawsze przechodzi.
+
+Napisz akcję weryfikującą jako tanie wywołanie tylko do odczytu, które dowodzi, że dane działają, na przykład odczyt profilu konta. Działa ona bez firmy, więc nie może używać kroków danych ani zgłaszać zdarzeń.
+
+Jej ograniczenia opisuje strona [Połączenie i sekrety](/docs/pl/developer/extensions/reference/connection-and-secrets).
+
+## Gdzie może stać sekret [#where-a-secret-may-appear]
+
+Plik reguły zapisuje sekret jako `{{ connection.<field> }}`, sam w nawiasach. Może on stać w dwóch miejscach kroku **Wywołaj webhook**: w wartości nagłówka i w wartości parametru zapytania adresu URL. Paczka, która ustawia `secretsInBody`, może go też umieścić w ścieżce adresu i w treści żądania.
+
+Opero wstawia prawdziwą wartość dopiero w chwili wysyłki żądania. Z tej jednej zasady wynikają gwarancje, na których polega administrator:
+
+- Wartość nigdy nie trafia do logu, historii uruchomień ani wyniku kroku.
+- Skrypt nigdy nie dostaje sekretu, nawet w `context`. Skrypt, który potrzebuje odpowiedzi usługi, odczytuje ją z kroku, który wykonał wywołanie.
+- Do sekretu nie można zastosować filtra, a warunek, log ani przekształcenie nie mogą go odczytać.
+- Reguła napisana przez organizację nie może odwołać się do twojego połączenia.
+
+Niektóre usługi chcą HTTP Basic, czyli dwóch pól zakodowanych razem. Metoda deklaruje wtedy `scheme`, a krok zapisuje `auth: connection` bez żadnego znacznika.
+
+Dokładne miejsca opisuje strona [Wartości](/docs/pl/developer/extensions/reference/values#secrets).
+
+## Zadeklarowane hosty [#declared-hosts]
+
+Paczka może wywoływać tylko hosty, które wymienia w `permissions.network` w `extension.yaml`, każdy z uzasadnieniem. Host to dokładna nazwa: bez symbolu wieloznacznego, portu i ścieżki.
+
+Adres URL kroku **Wywołaj webhook** zaczyna się od `https://` i hosta wpisanego w całości. Host nie może pochodzić z szablonu ani z ustawienia, więc sprawdzenie przy przesłaniu zna każdy host, do którego paczka może sięgnąć. Sprawdzenie powtarza się przy każdej wysyłce żądania, a sekret trafia tylko do tych hostów.
+
+Administrator czyta każdy host i uzasadnienie w przeglądzie instalacji, zanim się zgodzi. Późniejsza wersja, która dodaje host, prosi o zgodę ponownie.
+
+Zasady opisuje sekcja [Hosty sieciowe](/docs/pl/developer/extensions/reference/manifest#network-hosts).
+
+## Ustawienia to nie sekrety [#settings-are-not-secrets]
+
+Ustawienia to wartości, które administrator wybiera dla zainstalowanego rozszerzenia, na przykład region, język albo wielkość partii. Mieszkają w `settings.yaml`, nie w połączeniu.
+
+Ustawienie można odczytać wszędzie: w każdym szablonie pliku reguły i w każdym skrypcie. Sekretu nie. Wybór jest więc prosty: wartość, której wyciek miałby znaczenie, to pole danych uwierzytelniających, a każda inna to ustawienie.
+
+Dopóki wymagane ustawienie nie ma wartości ani wartości domyślnej, rozszerzenie nie działa.
+
+Klucze opisuje strona [Ustawienia](/docs/pl/developer/extensions/reference/settings).
+
+## Połączenia członków [#member-connections]
+
+Niektóre usługi trzymają dane osobno dla każdej osoby, na przykład konto sportowe. `connection/member.yaml` pozwala każdemu członkowi połączyć własne konto przez OAuth. Klient OAuth należy do organizacji: jego identyfikator i sekret to pola danych uwierzytelniających połączenia organizacji.
+
+Opero przechowuje tokeny każdego członka w postaci zaszyfrowanej. Dwa zaczepy uruchamiają akcję paczki wokół połączenia:
+
+| Zaczep | Kiedy działa | Do czego służy |
+| --- | --- | --- |
+| `afterConnect` | Gdy członek się połączył | Rejestruje członka w usłudze i zapisuje wartości potrzebne późniejszym uruchomieniom. |
+| `beforeDisconnect` | Przed usunięciem połączenia członka | Wyrejestrowuje członka z usługi. |
+
+Plik reguły wysyła token członka jako `{{ userConnection.accessToken }}`, na tych samych zasadach co sekret połączenia. Akcja, która używa `userConnection`, to *akcja członka*. Działa tylko dla jednego członka, z zaczepu albo z harmonogramu, który działa dla każdego połączonego członka. Nigdy nie jest krokiem reguły, akcją bloku, poleceniem rekordu ani akcją weryfikującą.
+
+Opero nie odnawia tokenu. Gdy usługa go odrzuci, dla tego członka nic więcej się nie uruchamia, dopóki nie połączy się ponownie.
+
+Klucze opisuje strona [Połączenia członków](/docs/pl/developer/extensions/reference/member-connections).
+
+## Dalej [#next]
+
+<Cards>
+  <Card title="Samouczek: wywołaj usługę" href="/docs/pl/developer/extensions/tutorial/call-a-service">
+    Dodaj połączenie, akcję weryfikującą i akcję, która wysyła token.
+  </Card>
+  <Card title="Dane z konta każdego członka" href="/docs/pl/developer/extensions/member-accounts">
+    Zbuduj połączenie członka z harmonogramem dla członków.
+  </Card>
+  <Card title="Połączenie i sekrety" href="/docs/pl/developer/extensions/reference/connection-and-secrets">
+    Każdy klucz pliku connection.yaml.
+  </Card>
+  <Card title="Połączenia członków" href="/docs/pl/developer/extensions/reference/member-connections">
+    Każdy klucz pliku member.yaml.
+  </Card>
+</Cards>

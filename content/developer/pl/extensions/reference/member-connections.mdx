@@ -1,9 +1,9 @@
 ---
 title: Połączenia członków
-description: Pozwól każdemu członkowi połączyć przez OAuth własne konto w twojej usłudze dzięki connection/member.yaml i uruchamiaj akcje z jego tokenem.
+description: Pozwól każdemu członkowi połączyć własne konto w twojej usłudze przez OAuth w connection/member.yaml i uruchamiaj akcje z tokenem tego członka.
 ---
 
-Połączenie członka pozwala każdemu członkowi organizacji połączyć własne konto w usłudze zewnętrznej przez OAuth. Akcje paczki wywołują wtedy usługę z tokenem tego członka, wyłącznie dla niego, zwykle z [harmonogramu](/docs/pl/developer/extensions/reference/schedules), który odczytuje nowe dane każdego członka i [zgłasza zdarzenia](/docs/pl/developer/extensions/reference/raising-events). Takie połączenie buduje przewodnik [Dane z konta każdego członka](/docs/pl/developer/extensions/member-accounts).
+Połączenie członka pozwala każdemu członkowi organizacji połączyć własne konto w zewnętrznej usłudze przez OAuth. Plik to `connection/member.yaml`, a `connection.yaml` wskazuje go wpisem `member: member.yaml`, jedyną dopuszczalną wartością. Paczka ma najwyżej jedno takie połączenie. Ideę wyjaśnia strona [Połączenia i sekrety](/docs/pl/developer/extensions/concepts/connections), a takie połączenie buduje przewodnik [Dane z konta każdego członka](/docs/pl/developer/extensions/member-accounts).
 
 ```yaml title="connection/member.yaml"
 label: Sandbox account
@@ -33,88 +33,177 @@ beforeDisconnect:
   action: deregister_member
 ```
 
-Należy do [połączenia](/docs/pl/developer/extensions/reference/connection-and-secrets) paczki: `connection.yaml` wskazuje je wpisem `member: member.yaml`, jedyną dopuszczalną wartością, a administrator organizacji wpisuje tam klienta OAuth. Paczka ma najwyżej jedno połączenie członka.
-
 ## member.yaml [#memberyaml]
 
 <TypeTable
   type={{
     label: {
       type: 'string',
-      description: 'Nazwa połączenia widoczna dla członków, do 120 znaków. Do przetłumaczenia.',
+      description: 'Nazwa połączenia widoczna dla członków, od 1 do 120 znaków. Do przetłumaczenia.',
       required: true,
     },
     description: {
       type: 'string',
-      description: 'Do 2000 znaków. Do przetłumaczenia. Dziś nie jest pokazywany na żadnym ekranie.',
+      description: 'Od 1 do 2000 znaków. Do przetłumaczenia. Dziś nie jest pokazywany na żadnym ekranie.',
     },
-    'oauth.authorize': {
-      type: 'string',
-      description: 'Gdzie przeglądarka członka się loguje i wyraża zgodę: adres https://, do 500 znaków, wpisany w całości.',
-      required: true,
-    },
-    'oauth.token': {
-      type: 'string',
-      description: 'Gdzie Opero wymienia logowanie na token: adres https://, do 500 znaków, wpisany w całości.',
-      required: true,
-    },
-    'oauth.scopes': {
-      type: 'string[]',
-      description: 'Zakresy OAuth, o które proszeni są członkowie, do 50.',
-      default: '[]',
-    },
-    'oauth.clientAuth': {
-      type: '"basic" | "post"',
-      description: 'Jak klient przedstawia się pod adresem tokenu: HTTP Basic albo w treści żądania.',
-      default: 'basic',
-    },
-    'oauth.pkce': {
-      type: 'boolean',
-      description: 'Użyj PKCE.',
-      default: 'false',
-    },
-    'oauth.client': {
-      type: '{ id, secret }',
-      description: 'Dwa pola danych uwierzytelniających jednej metody połączenia: identyfikator i sekret klienta OAuth.',
+    oauth: {
+      type: 'object',
+      description: 'Dostawca OAuth i klient. Zobacz oauth.',
       required: true,
     },
     config: {
       type: 'field list',
-      description: 'Formularz, który wypełnia każdy członek. Najwyżej jedno pole typu company.',
+      description: 'Formularz, który wypełnia każdy członek. Zobacz config.',
     },
     data: {
       type: 'string[]',
-      description: 'Co przekazuje połączenie, do 20 tekstów po najwyżej 200 znaków. Widoczne dla członków i w przeglądzie instalacji. Do przetłumaczenia.',
+      description: 'Co przekazuje połączenie: do 20 tekstów po 1 do 200 znaków. Widoczne dla członków i w przeglądzie instalacji. Do przetłumaczenia.',
     },
     afterConnect: {
-      type: '{ action, output?, failures? }',
-      description: 'Akcja uruchamiana, gdy członek się połączy. Zobacz Połączenie: afterConnect.',
+      type: '{ action, output, failures }',
+      description: 'Akcja uruchamiana, gdy członek się połączy. Zobacz afterConnect.',
       required: true,
     },
     beforeDisconnect: {
       type: '{ action }',
-      description: 'Akcja uruchamiana przed usunięciem połączenia członka.',
+      description: 'Akcja uruchamiana przed usunięciem połączenia członka. Zobacz beforeDisconnect.',
     },
   }}
 />
 
-## OAuth [#oauth]
+### oauth [#oauth]
 
-Członkowie łączą się przepływem OAuth z kodem autoryzacji; inne sposoby logowania członków nie są obsługiwane.
+Członkowie łączą się przepływem OAuth z kodem autoryzacji. Inne sposoby logowania członków nie są obsługiwane.
+
+<TypeTable
+  type={{
+    authorize: {
+      type: 'string',
+      description: 'Gdzie przeglądarka członka się loguje i wyraża zgodę. Adres punktu końcowego, zobacz niżej.',
+      required: true,
+    },
+    token: {
+      type: 'string',
+      description: 'Gdzie Opero wymienia logowanie na token. Adres punktu końcowego, zobacz niżej.',
+      required: true,
+    },
+    scopes: {
+      type: 'string[]',
+      description: 'Zakresy OAuth, o które proszeni są członkowie: do 50, każdy raz, każdy od 1 do 200 znaków.',
+      default: '[]',
+    },
+    clientAuth: {
+      type: '"basic" | "post"',
+      description: 'Jak klient przedstawia się pod adresem tokenu: HTTP Basic albo w treści żądania.',
+      default: 'basic',
+    },
+    pkce: {
+      type: 'boolean',
+      description: 'Użyj PKCE.',
+      default: 'false',
+    },
+    client: {
+      type: '{ id, secret }',
+      description: 'Klient OAuth. Zobacz oauth.client.',
+      required: true,
+    },
+  }}
+/>
+
+Adres punktu końcowego jest wpisany w całości i ma do 500 znaków. Zaczyna się od `https://`, potem host z liter, cyfr, kropek i myślników. Nie ma szablonu, portu ani nazwy użytkownika, a nigdzie nie zawiera białych znaków, `{`, `}` ani `%`. Oba hosty są wymienione w `permissions.network`, więc administrator widzi je przed instalacją.
+
+### oauth.client [#oauthclient]
+
+Klient należy do organizacji: administrator wpisuje go w formularzu połączenia.
+
+<TypeTable
+  type={{
+    id: {
+      type: 'string',
+      description: 'Pole danych uwierzytelniających z identyfikatorem klienta OAuth, do 63 znaków.',
+      required: true,
+    },
+    secret: {
+      type: 'string',
+      description: 'Pole danych uwierzytelniających z sekretem klienta OAuth, do 63 znaków.',
+      required: true,
+    },
+  }}
+/>
+
+Oba są polami danych uwierzytelniających jednej [metody](/docs/pl/developer/extensions/reference/connection-and-secrets#a-method) z `connection.yaml`.
+
+### config [#config]
+
+`config` to [lista pól](/docs/pl/developer/extensions/reference/fields#field-definition): formularz, który każdy członek wypełnia dla swojego połączenia. Pole przyjmuje klucze `type`, `label`, `help`, `required` i `default` oraz `options`, `items` albo `fields`, zależnie od typu. Przyjmuje każdy [typ pola](/docs/pl/developer/extensions/reference/fields#field-types) i odrzuca `nullable`, `secret` oraz `hint`. Zobacz [Gdzie dozwolony jest każdy klucz](/docs/pl/developer/extensions/reference/fields#where-each-key-is-allowed).
+
+Typ `company` jest dozwolony tylko tutaj, w najwyżej jednym polu, na najwyższym poziomie listy.
+
+### afterConnect [#afterconnect]
+
+<TypeTable
+  type={{
+    action: {
+      type: 'string',
+      description: 'Akcja paczki, która nie jest udostępniona jako krok reguły. Mała litera, potem małe litery, cyfry i _, do 41 znaków.',
+      required: true,
+    },
+    output: {
+      type: 'map',
+      description: 'Do 50 pól wyjścia akcji, każde przypisane do secret albo meta. Nazwa pola to litera albo _, potem litery, cyfry i _, do 63 znaków.',
+      default: '{}',
+    },
+    failures: {
+      type: 'map',
+      description: 'Do 50 statusów HTTP, każdy przypisany do niepowodzenia. Zobacz Wpis failures.',
+      default: '{}',
+    },
+  }}
+/>
+
+### Wpis failures [#a-failures-entry]
+
+Klucz to trzycyfrowy status HTTP zaczynający się od `4` albo `5`, zapisany w cudzysłowie: `"403"`. Wartość to sama nazwa albo ten obiekt:
+
+<TypeTable
+  type={{
+    name: {
+      type: 'string',
+      description: 'Nazwa niepowodzenia: mała litera, potem małe litery, cyfry i _, do 41 znaków.',
+      required: true,
+    },
+    message: {
+      type: 'string',
+      description: 'Co widzi członek, od 1 do 500 znaków. Do przetłumaczenia. Jedna nazwa ma jeden komunikat.',
+    },
+  }}
+/>
+
+### beforeDisconnect [#beforedisconnect]
+
+<TypeTable
+  type={{
+    action: {
+      type: 'string',
+      description: 'Akcja paczki, która nie jest udostępniona jako krok reguły. Ta sama postać co afterConnect.action.',
+      required: true,
+    },
+  }}
+/>
+
+## Tokeny [#tokens]
 
 | Zasada | Szczegóły |
 | --- | --- |
-| Oba adresy są wpisane wprost | Bez szablonu, portu ani nazwy użytkownika, a oba hosty są w `permissions.network`, więc administrator widzi je przed instalacją. |
-| Klient należy do organizacji | `client` wskazuje dwa pola danych uwierzytelniających jednej metody połączenia. Administrator wpisuje je w formularzu połączenia. |
 | Zarejestruj Opero u dostawcy | Klient OAuth musi akceptować adres zwrotny połączeń członków danej instalacji Opero. Zapytaj o niego administratora instalacji. |
 | Co jest przechowywane | Token dostępu, token odświeżania i czas wygaśnięcia, gdy dostawca je przyśle, zaszyfrowane. Niczego nie da się odczytać z powrotem. |
-| Bez odświeżania tokenu | Opero nie odnawia tokenu dostępu. Gdy dostawca przestanie go akceptować, członek łączy się ponownie; zobacz [Odrzucony token](#a-refused-token). |
+| Bez odświeżania tokenu | Opero nie odnawia tokenu dostępu. Gdy dostawca przestanie go akceptować, członek łączy się ponownie. Zobacz [Odrzucony token](#a-refused-token). |
 
 ## Formularz członka [#the-members-form]
 
-`config` to [lista pól](/docs/pl/developer/extensions/reference/actions#field-lists) bez sekretów: formularz, który każdy członek wypełnia dla swojego połączenia. Jego wartości trafiają do akcji jako `config`.
+Wartości z `config` trafiają do akcji jako `config`.
 
-Jedno pole może mieć typ `company`, na najwyższym poziomie listy. Członek wybiera jedną ze swoich firm i staje się ona firmą jego uruchomień: w niej działają uruchomienia harmonogramu i akcje haków, w niej pracują kroki danych i do niej trafiają zgłaszane zdarzenia. Typ `company` jest dozwolony tylko tutaj.
+W polu `company` członek wybiera jedną ze swoich firm. Staje się ona firmą jego uruchomień. W niej działają uruchomienia harmonogramu i akcje haków, w niej pracują kroki danych i do niej trafiają zgłaszane zdarzenia.
 
 ## Połączenie: afterConnect [#connecting-afterconnect]
 
@@ -155,7 +244,7 @@ Wejście akcji:
 
 Token dostępu nigdy nie jest częścią wejścia: reguła wysyła go przez `{{ userConnection.accessToken }}`.
 
-`output` mówi, jak każde pole wyjścia akcji jest przechowywane z połączeniem. Pola wyjścia, których `output` nie wymienia, nie są przechowywane.
+`output` mówi, jak każde pole wyjścia akcji jest przechowywane z połączeniem. Pola wyjścia, których `output` nie wymienia, nie są przechowywane. Pole, które wymienia, musi być polem wyjścia akcji.
 
 | `output` | Przechowywane | Odczytywane jako |
 | --- | --- | --- |
@@ -164,15 +253,17 @@ Token dostępu nigdy nie jest częścią wejścia: reguła wysyła go przez `{{ 
 
 ## Niepowodzenia [#failures]
 
-Gdy `afterConnect` się nie powiedzie, połączenie się nie udaje i nic nie jest zapisywane. `failures` przypisuje nazwę statusowi HTTP nieudanego żądania, zapisanemu w cudzysłowie i z zakresu `4xx` albo `5xx`:
+Gdy `afterConnect` się nie powiedzie, połączenie się nie udaje i nic nie jest zapisywane. `failures` przypisuje nazwę statusowi HTTP nieudanego żądania:
 
 | Zapis | Kod niepowodzenia | Co widzi członek |
 | --- | --- | --- |
 | `"409": already_registered` | `x-<key>.member.already_registered` | Ogólny komunikat Opero, że połączenie się nie udało. |
-| `"403": { name: consents_missing, message: … }` | `x-<key>.member.consents_missing` | Ten komunikat, przetłumaczony. Jedna nazwa ma jeden komunikat. |
+| `"403": { name: consents_missing, message: … }` | `x-<key>.member.consents_missing` | Ten komunikat, przetłumaczony. |
 | Status, którego `failures` nie wymienia | Ogólne niepowodzenie połączenia Opero | Ogólny komunikat. Odpowiedź dostawcy nigdy nie jest pokazywana. |
 
-Żeby zamiast tego potraktować status jako sukces, na przykład `409` dla członka, który jest już zarejestrowany, podłącz port błędu kroku webhooka (`branchKey: error`), sprawdź tam `{{ error.httpStatus }}` i zakończ akcję z tej gałęzi.
+Dwa statusy mogą mieć tę samą nazwę. Mają wtedy jeden komunikat: podaj go raz albo podaj ten sam tekst przy obu.
+
+Żeby zamiast tego potraktować status jako sukces, na przykład `409` dla członka, który jest już zarejestrowany, podłącz port błędu kroku webhooka (`branchKey: error`). Sprawdź tam `{{ error.httpStatus }}` i zakończ akcję z tej gałęzi.
 
 ## Rozłączenie: beforeDisconnect [#disconnecting-beforedisconnect]
 
@@ -182,7 +273,7 @@ Jego wejście to `{ meta, config }`, a `{{ userConnection.<field> }}` nadal daje
 
 ## Wartości członka w regułach [#the-members-values-in-rules]
 
-Plik reguły zapisuje sekrety członka jako `{{ userConnection.<field> }}`, ze wszystkimi zasadami [sekretów połączenia](/docs/pl/developer/extensions/reference/connection-and-secrets#secrets):
+Plik reguły zapisuje sekrety członka jako `{{ userConnection.<field> }}`. Mogą stać tam, gdzie sekret połączenia: zobacz [Sekrety](/docs/pl/developer/extensions/reference/connection-and-secrets#secrets) i [Wartości](/docs/pl/developer/extensions/reference/values#secrets).
 
 | Pole | Wartość |
 | --- | --- |
@@ -190,11 +281,13 @@ Plik reguły zapisuje sekrety członka jako `{{ userConnection.<field> }}`, ze w
 | `refreshToken` | Token odświeżania, jeśli dostawca go przysłał. |
 | Wyjście `secret` z `afterConnect` | Ta zapisana wartość. |
 
+Reguła nie może wskazać żadnego innego pola. Czas wygaśnięcia tokenu jest przechowywany, ale reguła nie może go odczytać.
+
 Akcja, której reguła używa `{{ userConnection.<field> }}`, to **akcja członka**. Działa tylko dla jednego członka, z jego wartościami, z haka `afterConnect` lub `beforeDisconnect` albo z harmonogramu `forEach: userConnection`. Nigdy nie jest krokiem reguły, akcją bloku, poleceniem rekordu ani akcją weryfikującą. W przypadku testowym podaj wartości w `userConnection`; zobacz [Testy](/docs/pl/developer/extensions/reference/tests#member-actions).
 
 ## Odrzucony token [#a-refused-token]
 
-Gdy żądanie z tokenem członka dostanie w uruchomieniu harmonogramu odpowiedź `401`, uruchomienie kończy się jako cofnięte dane uwierzytelniające (`EXTENSION_ACTION_CREDENTIAL_REVOKED`). Dla tego członka nic więcej nie jest uruchamiane i jest on proszony o ponowne połączenie; gdy to zrobi, jego uruchomienia ruszają w ciągu minuty.
+Gdy żądanie z tokenem członka dostanie w uruchomieniu harmonogramu odpowiedź `401`, uruchomienie kończy się jako cofnięte dane uwierzytelniające (`EXTENSION_ACTION_CREDENTIAL_REVOKED`). Dla tego członka nic więcej nie jest uruchamiane i jest on proszony o ponowne połączenie. Gdy to zrobi, jego uruchomienia ruszają w ciągu minuty.
 
 `401` na żądanie, które niosło tylko połączenie organizacji, to zwykłe niepowodzenie: uwagi wymaga połączenie administratora. `401` podczas łączenia członka to niepowodzenie połączenia.
 
@@ -207,7 +300,7 @@ Gdy żądanie z tokenem członka dostanie w uruchomieniu harmonogramu odpowiedź
 | `afterConnect` zapisuje nowe wyjście | To samo. | `member.reconsent_required` |
 | Usunięto zakres albo zmieniła się ścieżka lub `clientAuth` | Członkowie pozostają połączeni. | |
 
-Co widzą administrator i członkowie, opisują strony [Aktualizacja i odinstalowanie](/docs/pl/extensions/upgrade-and-uninstall#what-a-new-version-can-change) i [Co robią członkowie](/docs/pl/developer/extensions/member-accounts#what-members-do).
+Co widzą administrator i członkowie, opisują strony [Aktualizacja i odinstalowanie](/docs/pl/extensions/upgrade-and-uninstall#what-a-new-version-can-change) i [Co robią członkowie](/docs/pl/developer/extensions/member-accounts#after-install).
 
 ## Tłumaczenia [#translations]
 
@@ -217,13 +310,14 @@ Teksty trafiają do `member`: `label`, `description`, każdy tekst `data` wedłu
 
 | Kod | Przyczyna | Rozwiązanie |
 | --- | --- | --- |
-| `member.invalid` | Nieznany klucz, brak `label`, `oauth` lub `afterConnect`, adres niewpisany w całości, akcja haka udostępniona jako krok reguły, pole `output`, którego akcja nie zwraca, dwa pola firmy albo jedna nazwa niepowodzenia z dwoma komunikatami. | Popraw klucz wskazany w komunikacie. |
+| `member.invalid` | Nieznany klucz, brak `label`, `oauth` lub `afterConnect`, tekst ponad limit, zakres OAuth wymieniony dwa razy, adres punktu końcowego niewpisany w całości, akcja haka w złej postaci albo udostępniona jako krok reguły, pole `output`, którego akcja nie zwraca, wartość `output` inna niż `secret` lub `meta`, klucz `failures`, który nie jest statusem `4xx` ani `5xx`, dwa pola `company` albo jedna nazwa niepowodzenia z dwoma różnymi komunikatami. | Popraw klucz wskazany w komunikacie. |
 | `member.host_not_listed` | Hosta `authorize` albo `token` nie ma w `permissions.network`. | Dodaj oba hosty z powodem. |
 | `member.client_field_unknown` | `oauth.client` nie wskazuje dwóch pól danych uwierzytelniających jednej metody połączenia. | Wskaż pola identyfikatora i sekretu metody. |
 | `member.action_unknown` | Hak wskazuje akcję, której paczka nie ma. | Popraw nazwę albo dodaj akcję. |
 | `member.requires_connection` | `connection/member.yaml` w paczce, której `extension.yaml` nie ma `connection`. | Dodaj `connection: connection` i jego `connection.yaml`. |
 | `layout.unlisted_feature` | `connection/member.yaml`, którego nie wskazuje `connection.yaml`. | Dodaj `member: member.yaml`. |
-| `field.invalid` | Pole `company` poza formularzem członka albo pole o złej strukturze. | Trzymaj pola `company` w `config`. |
+| `layout.missing_descriptor` | `connection.yaml` zawiera `member: member.yaml`, ale brakuje pliku. | Dodaj plik albo usuń klucz. |
+| `field.invalid` | Pole `config` o złej strukturze: `nullable`, `secret` albo `hint`, albo pole `company` poniżej najwyższego poziomu. Także pole `company` poza formularzem członka. | Trzymaj pola `company` na najwyższym poziomie `config`. |
 | `action.member_outside_member_run` | Akcja członka udostępniona jako krok, akcja bloku albo polecenie rekordu, użyta jako akcja weryfikująca albo uruchamiana przez harmonogram, który nie dotyczy członków. | Uruchamiaj ją tylko z haka albo z harmonogramu `forEach: userConnection`. |
 | `rule.connection_unsupported` | `{{ userConnection.<field> }}` w paczce bez połączenia członka. | Dodaj `connection/member.yaml` albo użyj `connection.*`. |
 | `connection.placeholder_position`, `connection.placeholder_not_bare`, `connection.unknown_field` | Wartość członka poza miejscami, w których może stać sekret, z filtrem albo bez odpowiadającej jej wartości członka. | Zobacz [Połączenie i sekrety](/docs/pl/developer/extensions/reference/connection-and-secrets#problems). |

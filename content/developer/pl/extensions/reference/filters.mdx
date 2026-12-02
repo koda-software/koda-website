@@ -1,9 +1,9 @@
 ---
 title: Filtry szablonów
-description: Dodaj filtr, którego może używać każdy szablon organizacji, za pomocą filter.yaml i małej funkcji, która formatuje albo przekształca wartość.
+description: Dodaj filtr, którego może używać każdy szablon organizacji, i sprawdź klucze filter.yaml oraz zasady jego funkcji.
 ---
 
-Filtr szablonów to mała funkcja, która formatuje albo przekształca jedną wartość. Po instalacji może jej używać każdy szablon organizacji. [Część 2 samouczka](/docs/pl/developer/extensions/tutorial/call-a-service) dodaje taki filtr.
+Filtr szablonów to mała funkcja, która formatuje albo przekształca jedną wartość. To folder w `filters/` z plikiem `filter.yaml` i skryptem, wskazany na liście `filters` w `extension.yaml` albo `module.yaml`. Po instalacji może go używać każdy szablon organizacji. [Część 2 samouczka](/docs/pl/developer/extensions/tutorial/call-a-service) dodaje taki filtr.
 
 ```yaml title="filters/shout/filter.yaml"
 filter: shout
@@ -36,12 +36,12 @@ HI!
     },
     description: {
       type: 'string',
-      description: 'Widoczny tam, gdzie wymienione są filtry, do 2000 znaków. Do tłumaczenia.',
+      description: 'Widoczny tam, gdzie wymienione są filtry, od 1 do 2000 znaków. Do tłumaczenia.',
       required: true,
     },
     script: {
       type: 'string',
-      description: 'Moduł .js albo .ts w folderze filtra.',
+      description: 'Ścieżka modułu .js albo .ts w folderze filtra, do 200 znaków.',
       required: true,
     },
   }}
@@ -53,7 +53,7 @@ Filtr jest instalowany jako `x_<key>_<filter>`, a myślniki klucza zamieniają s
 
 ## Funkcja [#the-function]
 
-Funkcja dostaje wartość przekazaną do filtra, argumenty filtra jako tablicę i kontekst szablonu. Zwraca przefiltrowaną wartość od razu.
+Funkcja dostaje wartość przekazaną do filtra, argumenty filtra jako tablicę i kontekst szablonu. Zwraca przefiltrowaną wartość od razu. Zasady modułu opisuje strona [Skrypty](/docs/pl/developer/extensions/reference/scripts#module-rules).
 
 ```js title="filters/trackingurl/filter.js"
 /** @type {import('../../.opero/types').Filter} */
@@ -72,7 +72,7 @@ Argumenty podaje się w szablonie po dwukropku, oddzielone przecinkami:
 ```
 
 <Callout type="warn" title="Filtry odpowiadają od razu">
-Filtr nie może być `async` i nie może na nic czekać. Domyślny eksport `async` jest odrzucany przy przesłaniu, a filtr, który wywołuje asynchronicznego pomocnika, jest odrzucany w przeglądzie instalacji.
+Filtr nie może być `async` i nie może na nic czekać. Przesłanie wychwytuje tylko wiersz zapisany `export default async …`. Funkcja `async` wyeksportowana inaczej, np. `const f = async …; export default f;`, przechodzi przesłanie i kończy się błędem, gdy użyje jej szablon. Filtr, który wywołuje asynchronicznego pomocnika, jest odrzucany w przeglądzie instalacji.
 </Callout>
 
 ## Kiedy filtry działają [#when-filters-work]
@@ -98,13 +98,20 @@ Pliki reguł tej samej paczki nie mogą używać jej filtrów: wykonaj przekszta
 
 Co widzi administrator, opisuje strona [Aktualizacja i odinstalowanie](/docs/pl/extensions/upgrade-and-uninstall#what-a-new-version-can-change).
 
+## Tłumaczenia [#translations]
+
+`locales/<lang>.yaml` tłumaczy `filters.<filter>.description`. Zobacz [Tłumaczenia](/docs/pl/developer/extensions/reference/translations).
+
 ## Problemy [#problems]
 
 | Kod | Przyczyna | Rozwiązanie |
 | --- | --- | --- |
-| `filter.invalid` | Nieznany klucz albo nazwa z `_`, wielkimi literami lub dłuższa niż 41 znaków. | Użyj małych liter i cyfr. |
+| `filter.invalid` | Nieznany albo brakujący klucz, `description` puste lub za długie albo nazwa z `_`, wielkimi literami lub dłuższa niż 41 znaków. | Użyj trzech kluczy i nazwy z małych liter i cyfr. |
 | `filter.script_invalid` | `script` nie wskazuje pliku `.js` ani `.ts`. | Wskaż moduł skryptu filtra. |
-| `script.invalid` | Skrypt nie jest modułem z jednym `export default` albo jego domyślny eksport jest `async`. | Zobacz [Skrypty](/docs/pl/developer/extensions/reference/scripts#problems). |
+| `layout.invalid_path` | `script` wychodzi poza folder filtra, ma ponad 200 znaków albo inne znaki. | Wskaż plik w folderze filtra, względem niego. |
+| `manifest.missing_file` | `script` wskazuje plik `.js`, którego nie ma w paczce. | Dodaj plik albo popraw nazwę. |
+| `script.not_built` | `script` wskazuje plik `.ts`, a jego `.js` nie ma w paczce. | Spakuj poleceniem `opero-ext pack`. |
+| `script.invalid` | Skrypt nie jest modułem z jednym `export default` albo jest zapisany `export default async`. | Zobacz [Skrypty](/docs/pl/developer/extensions/reference/scripts#problems). |
 | `name.duplicate` | Dwa filtry o tej samej nazwie. | Zmień jedną z nazw. |
 | `rule.own_filter_unsupported` | Plik reguły paczki używa jednego z jej filtrów. | Wykonaj przekształcenie w skrypcie. |
 | `filter.not_sync` | W przeglądzie instalacji: filtr wywołuje asynchronicznego pomocnika. | Spraw, żeby odpowiadał od razu. |

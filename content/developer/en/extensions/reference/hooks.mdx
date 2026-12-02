@@ -3,7 +3,7 @@ title: Webhooks
 description: "Give an outside service a URL to call with hook.yaml: signature checks, the action's input and answer, and URLs for the installation or each company."
 ---
 
-A webhook gives an outside service a URL that it calls itself when something changes there, instead of waiting for the package to read it. Each call, once its signature is checked, runs one of the package's actions, usually ending with an `EMIT_EVENT` step, so the organization's rules start on the package's [triggers](/docs/en/developer/extensions/reference/triggers). The guide [A webhook from a service](/docs/en/developer/extensions/webhook-from-a-service) builds one.
+A webhook gives an outside service a URL that it calls itself when something changes there. Each call, once it is checked, runs one of the package's actions. A webhook is a folder `hooks/<folder>` with a `hook.yaml`, listed under `hooks` in `extension.yaml` or a module's `module.yaml`. [Events](/docs/en/developer/extensions/concepts/events) explains the idea, and the guide [A webhook from a service](/docs/en/developer/extensions/webhook-from-a-service) builds one.
 
 ```yaml title="hooks/order-updates/hook.yaml"
 hook: order_updates
@@ -21,7 +21,7 @@ dedupe: { header: X-Shop-Delivery }
 respond: 202
 ```
 
-Each webhook is a folder `hooks/<folder>` with a `hook.yaml`, listed under `hooks` in `extension.yaml` or a module's `module.yaml`. `opero-ext add hook <name>` writes it together with the action it runs, and lists both.
+`opero-ext add hook <name>` writes the folder together with the action it runs, and lists both.
 
 ## hook.yaml
 
@@ -39,12 +39,12 @@ Each webhook is a folder `hooks/<folder>` with a `hook.yaml`, listed under `hook
     },
     description: {
       type: 'string',
-      description: 'Who calls the URL and when, up to 2000 characters. Shown in the install review. Translatable.',
+      description: 'Who calls the URL and when, up to 2,000 characters. Shown in the install review. Translatable.',
       required: true,
     },
     action: {
       type: 'string',
-      description: 'The package action every call runs. See The webhook\'s action.',
+      description: 'The name of the package action every call runs, written like the webhook\'s name. See The webhook\'s action.',
       required: true,
     },
     forEach: {
@@ -54,16 +54,17 @@ Each webhook is a folder `hooks/<folder>` with a `hook.yaml`, listed under `hook
     },
     methods: {
       type: '("POST" | "PUT" | "PATCH" | "GET")[]',
-      description: 'The methods the URL accepts. [POST] by default; another method gets 405.',
+      description: 'The methods the URL accepts: at least one, none repeated. Another method gets 405.',
+      default: '[POST]',
     },
     verify: {
       type: 'object',
-      description: 'How each call is checked. See Checking calls.',
+      description: 'How each call is checked. See verify.',
       required: true,
     },
     dedupe: {
-      type: '{ header }',
-      description: 'The header with the service\'s delivery id. A second call with the same id within 7 days gets the usual answer but runs nothing. Not allowed with standard_webhooks, which dedupes by webhook-id itself.',
+      type: 'object',
+      description: 'Where the service\'s delivery id is. See dedupe.',
     },
     respond: {
       type: '200 | 202 | 204 | "action"',
@@ -72,29 +73,94 @@ Each webhook is a folder `hooks/<folder>` with a `hook.yaml`, listed under `hook
     },
     body: {
       type: 'field list',
-      description: 'Describes request.body for the script types. Never checked, because services add fields.',
+      description: 'Describes request.body for the script types. See body.',
     },
   }}
 />
 
-A package has at most 20 webhooks. Header names may be written in any case; Opero stores them in lower case.
+A package has at most 20 webhooks.
 
-## Checking calls
+## verify
 
-`verify.kind` decides what a call must carry. Every kind but `none` reads its secret from the connection field `verify.secret` names. The package needs a connection, and every method of it must have that field. When the connection is company-scoped, a company's URL checks that company's own value. See [Connection and secrets](/docs/en/developer/extensions/reference/connection-and-secrets).
+`verify` says what a call must carry before it runs anything.
 
-| Kind | Keys | What is checked |
-| --- | --- | --- |
-| `none` |  | Nothing. Anyone who knows the URL can call it. The install review says so plainly. |
-| `shared_secret` | `header`, `secret` | The header `header` holds exactly the secret. That header never reaches the action. |
-| `hmac_sha256` | `header`, `secret`, `encoding`, `prefix` | The header `header` is the HMAC-SHA256 of the raw body, made with the secret and written as `hex` (the default) or `base64`, after an optional `prefix` such as `sha256=`. |
-| `standard_webhooks` | `secret` | The `webhook-id`, `webhook-timestamp` and `webhook-signature` headers of Standard Webhooks: the signature of `id.timestamp.body`, a `whsec_…` secret, any of the `v1,` signatures, a time within 5 minutes of now. Dedupes by `webhook-id`. |
+<TypeTable
+  type={{
+    kind: {
+      type: '"none" | "shared_secret" | "hmac_sha256" | "standard_webhooks"',
+      description: 'The check. It decides which of the other keys are needed and allowed.',
+      required: true,
+    },
+    header: {
+      type: 'string',
+      description: 'The request header the check reads: letters, digits and hyphens, 1 to 64 characters. Any case; Opero stores it in lower case.',
+    },
+    secret: {
+      type: 'string',
+      description: 'The name of the connection field that holds the secret: a letter or _, then letters, digits and _, up to 63 characters.',
+    },
+    encoding: {
+      type: '"hex" | "base64"',
+      description: 'How the signature is written. hmac_sha256 only.',
+      default: 'hex',
+    },
+    prefix: {
+      type: 'string',
+      description: 'Text before the signature in the header, such as sha256=, 1 to 32 characters. hmac_sha256 only.',
+    },
+  }}
+/>
 
-The signature is computed over the body bytes exactly as they arrived. A call without the header, or with a wrong signature or secret, gets 401 and runs nothing. The answer does not say what did not match, and the secret never reaches the action or the logs.
+| `kind` | Needs | Also takes | What is checked |
+| --- | --- | --- | --- |
+| `none` | | | Nothing. Anyone who knows the URL can call it. The install review says so plainly. |
+| `shared_secret` | `header`, `secret` | | The header holds exactly the secret. That header never reaches the action. |
+| `hmac_sha256` | `header`, `secret` | `encoding`, `prefix` | The header is the HMAC-SHA256 of the raw body, made with the secret, after the `prefix` when one is set. |
+| `standard_webhooks` | `secret` | | The `webhook-id`, `webhook-timestamp` and `webhook-signature` headers of Standard Webhooks: the signature of `id.timestamp.body`, a `whsec_…` secret, any of the `v1,` signatures, a time within 5 minutes of now. |
+
+A key the kind does not take is refused.
+
+Every kind but `none` reads its secret from the connection. The package needs a connection, and every method of it must have the field `secret` names. When the connection is company-scoped, a company's URL checks that company's own value. See [Connection and secrets](/docs/en/developer/extensions/reference/connection-and-secrets).
+
+The signature is computed over the body bytes exactly as they arrived. A call without the header, or with a wrong signature or secret, gets 401 and runs nothing. The answer does not say what did not match. The secret never reaches the action or the logs.
+
+## dedupe
+
+`dedupe` names the header that carries the service's delivery id, so a delivery sent twice runs once.
+
+<TypeTable
+  type={{
+    header: {
+      type: 'string',
+      description: 'The header with the delivery id: letters, digits and hyphens, 1 to 64 characters. Any case; Opero stores it in lower case.',
+      required: true,
+    },
+  }}
+/>
+
+A second call with the same id within 7 days gets the usual answer but runs nothing. `dedupe` is not allowed with `standard_webhooks`, which dedupes by `webhook-id` itself.
+
+## body
+
+`body` is a [field list](/docs/en/developer/extensions/reference/fields) that describes the request body for the generated script types. The body is never checked against it, because services add fields. The list is open, and a field may say `nullable: true`.
+
+```yaml title="hooks/order-updates/hook.yaml (part)"
+body:
+  orders:
+    type: list
+    label: Orders
+    items:
+      type: object
+      fields:
+        number: { type: text, required: true }
+        status: { type: text, nullable: true }
+```
+
+`opero-ext types` writes the `Hooks` type and `HookInput<"<hook>">`, the action's input with this body. See [Scripts](/docs/en/developer/extensions/reference/scripts).
 
 ## The action's input
 
-A webhook's action declares no `input`: it gets the fixed webhook input. A rule file reads it as `{{ trigger.data.… }}`, a script as `input`:
+A webhook's action declares no `input`: it gets the fixed webhook input. A rule file reads it as `{{ trigger.data.… }}`, a script as `input`. [Values](/docs/en/developer/extensions/reference/values#webhook-input) shows where it sits among the other values.
 
 ```yaml
 hook: order_updates
@@ -110,27 +176,36 @@ subject:
 deliveryId: 6f1c0a2e-…
 ```
 
-| Field | Meaning |
-| --- | --- |
-| `hook` | The name of the webhook that took the call. Several webhooks may run the same action. |
-| `request.method` | The call's method. |
-| `request.headers` | Headers, lower-cased, from a safe list only: `content-type`, `user-agent`, `x-request-id`, the webhook's verify and dedupe headers, and `x-*` and `webhook-*` headers whose name contains none of `authorization`, `cookie`, `token`, `secret`, `signature` or `key`. Never `authorization` or cookies. Up to 50 headers, 2 KB each. |
-| `request.query` | The URL's parameters: text or a list of texts. |
-| `request.body` | The body read as JSON, when the content type is JSON and the body parses; otherwise `null`. A `GET` has no body. |
-| `request.rawBody` | The body as text when it is not JSON; `null` when `body` is filled. |
-| `subject.kind`, `subject.companyId` | The webhook's `forEach`, and the URL's company, or `null` for an installation URL. |
-| `deliveryId` | The id Opero gave this call. |
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `hook` | text | The name of the webhook that took the call. Several webhooks may run the same action. |
+| `request.method` | text | The call's method, one of the webhook's `methods`. |
+| `request.headers` | object of texts | Headers from a safe list only, names in lower case. See below. |
+| `request.query` | object | The URL's parameters: each a text or a list of texts. |
+| `request.body` | any | The body read as JSON, when the content type is JSON and the body parses; otherwise `null`. A `GET` has no body. |
+| `request.rawBody` | text or `null` | The body as text when it is not JSON; `null` when `body` is filled. |
+| `subject.kind` | text | The webhook's `forEach`. |
+| `subject.companyId` | text or `null` | The URL's company; `null` for an installation URL. |
+| `deliveryId` | text | The id Opero gave this call. |
 
-Describe the body with `body` in `hook.yaml`; `opero-ext types` writes the `Hooks` and `HookInput<"<hook>">` types, the latter being the action's input. See [Scripts](/docs/en/developer/extensions/reference/scripts).
+`request.headers` holds `content-type`, `user-agent`, `x-request-id`, and the webhook's verify and dedupe headers. It also holds `x-*` and `webhook-*` headers whose name contains none of `authorization`, `cookie`, `token`, `secret`, `signature` or `key`. It never holds `authorization`, cookies or a shared secret. There are up to 50 headers of 2 KB each.
 
 ## The webhook's action
 
-- It is an action of this package that nothing else runs: not a rule step, a block action, a record command, a schedule's action, the connection's verify action or a member connection hook's action. Several webhooks may run the same action.
-- It does not use `{{ userConnection.* }}`: a webhook runs for a company or the installation, never for a member.
-- It may raise events with an `EMIT_EVENT` step; that is how the organization's rules hear of the call. See [Raising events](/docs/en/developer/extensions/reference/raising-events).
-- It may use the `HTTP_RESPONSE` step only when a webhook with `respond: action` runs it.
+The action is one of the package's own, and only webhooks run it.
+
+| Rule | Detail |
+| --- | --- |
+| Not exposed | It is not a rule step, a block action or a record command. |
+| Not shared | It is not a schedule's action, the connection's verify action or a member connection hook's action. Several webhooks may run the same action. |
+| No `input` | It gets the webhook input above. |
+| No member values | It does not use `{{ userConnection.* }}`: a webhook runs for a company or the installation, never for a member. |
+| Events | It may raise events with `EMIT_EVENT`; that is how the organization's rules hear of the call. See [Raising events](/docs/en/developer/extensions/reference/raising-events). |
+| `HTTP_RESPONSE` | It may use the step only when a webhook with `respond: action` runs it. |
 
 ## The answer
+
+`respond` decides what the caller gets and when the action runs.
 
 | `respond` | What the caller gets | When the action runs |
 | --- | --- | --- |
@@ -141,7 +216,29 @@ A background action that the service answers with 429 is tried again after its `
 
 ### HTTP_RESPONSE
 
-The `HTTP_RESPONSE` step sets the answer: `status` (200 to 599, 200 by default), `headers` (up to 10: `content-type`, `cache-control` and `x-*`) and `body`. An object or list `body` is sent as JSON, any other value as text, unless `headers` sets a `content-type`. The body is at most 256 KiB. The first `HTTP_RESPONSE` that runs sets the answer; a second one fails with `HTTP_RESPONSE_ALREADY_SET`. This webhook answers a check of a new URL by echoing the `challenge` parameter:
+The `HTTP_RESPONSE` step sets the answer of a webhook with `respond: action`. The generated page [Respond to webhook](/docs/en/developer/extensions/reference/steps/http-response) has the full step reference.
+
+<TypeTable
+  type={{
+    status: {
+      type: 'integer | template',
+      description: 'The HTTP status, 200 to 599.',
+      default: '200',
+    },
+    headers: {
+      type: 'object',
+      description: 'Up to 10 headers: content-type, cache-control and x-* only, in any case. Each value is one line of up to 1,024 characters and may be a template.',
+    },
+    body: {
+      type: 'any',
+      description: 'An object or a list is sent as JSON, any other value as text, unless headers sets a content-type. At most 256 KiB once rendered. Leave it out for an empty body.',
+    },
+  }}
+/>
+
+The first `HTTP_RESPONSE` that runs sets the answer. A second one fails with `HTTP_RESPONSE_ALREADY_SET`. The step takes no `contextKey` and leaves no result.
+
+This webhook answers a check of a new URL by echoing the `challenge` parameter:
 
 ```yaml title="hooks/url-check/hook.yaml"
 hook: url_check
@@ -169,14 +266,19 @@ edges: []
 
 ## URLs
 
-Installing creates no URL. The administrator creates them on the extension's **Configuration** tab, in the **Webhooks** section, and pastes them into the service that should call them. A webhook with `forEach: company` has a URL for each company, one with `forEach: installation` a single URL for the organization, with no company. A URL looks like `https://<host>/api/v1/hooks/<token>`. Whoever knows it can call it, so treat it as a secret.
+Installing creates no URL. The administrator creates them on the extension's **Configuration** tab, in the **Webhooks** section, and pastes them into the service that should call them.
 
-- Rotating a URL makes a new one; the old one stops working at once.
-- A disabled URL answers 404 but keeps its address, and can be enabled again.
-- A deleted URL is gone.
-- Managing URLs needs `org.extensions.update`. An AI agent does it with the MCP tools `extensions_hook_endpoints_list`, `_create`, `_rotate`, `_set_disabled` and `_delete`.
+A webhook with `forEach: company` has a URL for each company. One with `forEach: installation` has a single URL for the organization, with no company. A URL looks like `https://<host>/api/v1/hooks/<token>`. Whoever knows it can call it, so treat it as a secret.
 
-A URL answers only while the extension runs (enabled, settings complete, connection active), the installed version still declares the webhook with the same `forEach`, and the URL's company is active. Otherwise it answers exactly like an unknown URL.
+| Action on a URL | Effect |
+| --- | --- |
+| Rotate | Makes a new URL; the old one stops working at once. |
+| Disable | The URL answers 404 but keeps its address, and can be enabled again. |
+| Delete | The URL is gone. |
+
+Managing URLs needs `org.extensions.update`. An AI agent does it with the MCP tools `extensions_hook_endpoints_list`, `_create`, `_rotate`, `_set_disabled` and `_delete`.
+
+A URL answers only while three things hold: the extension runs (enabled, settings complete, connection active), the installed version still declares the webhook with the same `forEach`, and the URL's company is active. Otherwise it answers exactly like an unknown URL.
 
 ### Answer statuses
 
@@ -191,11 +293,15 @@ A URL answers only while the extension runs (enabled, settings complete, connect
 
 ## Who the run acts as
 
-A webhook run is a run of the installed action's rule, started by the extension itself and shown in that rule's history. It acts as the extension, in the URL's company (no company for an installation URL), with the [data scopes](/docs/en/developer/extensions/reference/data-permissions) the administrator agreed to, the [settings](/docs/en/developer/extensions/reference/settings) and the extension's connection. The events it raises belong to the URL's company.
+A webhook run acts as the extension, never as a member of the organization. It is a run of the installed action's rule, started by the extension itself and shown in that rule's history.
+
+It runs in the URL's company, or with no company for an installation URL. It has the [data scopes](/docs/en/developer/extensions/reference/data-permissions) the administrator agreed to, the [settings](/docs/en/developer/extensions/reference/settings) and the extension's connection. The events it raises belong to the URL's company.
 
 ## Tests
 
-A webhook action's test cases give `input` in the webhook input's shape and are checked against it; no signature is checked in them, because a test runs the action alone. A test cannot assert the `HTTP_RESPONSE` answer yet: outside a webhook call the step succeeds and logs a warning. See [Tests](/docs/en/developer/extensions/reference/tests).
+A webhook action's test cases give `input` in the webhook input's shape and are checked against it. No signature is checked in them, because a test runs the action alone.
+
+A test cannot assert the `HTTP_RESPONSE` answer yet: outside a webhook call the step succeeds and logs a warning. An action that raises events needs a case that lists them. See [Tests](/docs/en/developer/extensions/reference/tests).
 
 ## Upgrades
 
@@ -209,13 +315,27 @@ Uninstalling deletes every URL. What the administrator sees is on [Upgrade and u
 
 ## Translations
 
-Texts go under `hooks.<hook>`: `label` and `description`, and the labels of `body` fields under `hooks.<hook>.body.<field>.label` and `help`. See [Translations](/docs/en/developer/extensions/reference/translations).
+The texts go under `hooks.<hook>` in `locales/`.
+
+| Key | Text |
+| --- | --- |
+| `hooks.<hook>.label`, `.description` | The webhook's name and description. |
+| `hooks.<hook>.body.<field>.label`, `.help` | A body field's label and hint. |
+| `hooks.<hook>.body.<field>.options.<value>` | The label of a select option written as `{ value, label }`. |
+
+See [Translations](/docs/en/developer/extensions/reference/translations).
 
 ## Problems
 
 | Code | Cause | Fix |
 | --- | --- | --- |
-| `hook.invalid` | An unknown key, a value it does not take, `verify` keys that do not fit the kind (a missing `header`, say), `dedupe` with `standard_webhooks`, or more than 20 webhooks. | Check the key against the table above. |
+| `hook.invalid` | An unknown key, a missing required key, a `hook` or `action` that is not a valid name, a text over its length, or a `forEach` or `respond` outside the listed values. | Check the key against [hook.yaml](#hookyaml). |
+| `hook.invalid` | `methods` that is empty, repeats a method or names another method. | List each method once. |
+| `hook.invalid` | A `verify` key the kind does not take or lacks, a header name with other characters, a `secret` that is not a field name, or a `prefix` outside 1 to 32 characters. | Check the key against [verify](#verify). |
+| `hook.invalid` | `dedupe` without `header`, or `dedupe` with `standard_webhooks`. | Add the header, or remove `dedupe`. |
+| `hook.invalid` | More than 20 webhooks. | Remove webhooks. |
+| `field.invalid` | A `body` field of the wrong shape. | Fix the field. See [Field lists](/docs/en/developer/extensions/reference/fields). |
+| `name.duplicate` | Two webhooks with the same name. | Rename one. |
 | `hook.action_unknown` | `action` names no action of the package. | Fix the name or add the action. |
 | `hook.action_exposed` | The action is exposed as a rule step, a block action or a record command. | Give the webhook its own action that nothing exposes. |
 | `hook.action_member` | The action uses `{{ userConnection.* }}`. | Remove it: a webhook runs for a company or the installation. |
@@ -224,3 +344,4 @@ Texts go under `hooks.<hook>`: `label` and `description`, and the labels of `bod
 | `hook.requires_connection` | A `verify` with a secret, and the package has no connection. | Add `connection: connection` with a secret field. |
 | `hook.secret_unknown_field` | `verify.secret` is not a field of every connection method. | Add the field to every method, or fix the name. |
 | `step.http_response_outside_hook` | The action uses `HTTP_RESPONSE`, but no webhook with `respond: action` runs it. | Set `respond: action` or remove the step. |
+| `test.event_untested` | The action raises events, and no test case of it lists the events it expects. | Add a case with `events`. |

@@ -1,9 +1,9 @@
 ---
-title: Kody błędów
-description: "Znajdź kod z opero-ext, przesłania, przeglądu instalacji, uruchomienia albo odrzuconego polecenia i stronę, która go wyjaśnia."
+title: Przesłanie
+description: "Kody, które opero-ext validate i przesłanie zgłaszają dla plików paczki, oraz kody testów uruchamianych przez Opero przy przesłaniu."
 ---
 
-Wszystkie kody, które Opero i `opero-ext` zgłaszają dla rozszerzeń, pogrupowane według miejsca, w którym je spotkasz. Każdy wiersz mówi, co oznacza kod, i prowadzi do sekcji, która wyjaśnia przyczynę i sposób naprawy. Wszystkie problemy we wszystkich plikach są zgłaszane w jednym przebiegu.
+Kody dla plików paczki i dla jej testów. Każdy wiersz mówi, co oznacza kod, i prowadzi do sekcji, która wyjaśnia przyczynę i sposób naprawy.
 
 ## Gdy paczka jest odrzucana [#when-a-package-is-refused]
 
@@ -163,13 +163,13 @@ Wykrywa je `opero-ext validate`, a potem ponownie Opero przy przesłaniu paczki.
 | [`block.reference_not_literal`](/docs/pl/developer/extensions/reference/blocks#problems) | Nazwa akcji albo renderowanego bloku jest budowana w Liquid zamiast wpisana wprost. |
 | [`block.script_undeclared`](/docs/pl/developer/extensions/reference/blocks#problems) | Blok ma skrypt, ale `extension.yaml` nie ma `permissions.pageScript`. |
 | [`block.test_missing`](/docs/pl/developer/extensions/reference/blocks#problems) | Blok nie ma przypadku renderowania. |
-| [`form.invalid`](/docs/pl/developer/extensions/reference/screens#problems) | Nieznany klucz albo zła wartość w `form.yaml`, układ, który nie jest dokumentem układu widoku, albo więcej niż 100 formularzy. |
-| [`form.unknown_object`](/docs/pl/developer/extensions/reference/screens#problems) | `object` nie wskazuje żadnego obiektu paczki. |
-| [`list.invalid`](/docs/pl/developer/extensions/reference/screens#problems) | Nieznany klucz albo zła wartość w `list.yaml` albo więcej niż 50 list. |
-| [`list.unknown_object`](/docs/pl/developer/extensions/reference/screens#problems) | `source.object` nie wskazuje żadnego obiektu paczki. |
-| [`list.name_too_long`](/docs/pl/developer/extensions/reference/screens#problems) | Zainstalowany klucz `x-<key>-<list>` ma więcej niż 64 znaki. |
-| [`list.action_unsupported`](/docs/pl/developer/extensions/reference/screens#problems) | Akcja listy nie jest typu `OPEN_LINK`. |
-| [`page.invalid`](/docs/pl/developer/extensions/reference/screens#problems) | Nieznany klucz albo zła wartość w `page.yaml`, miejsce wyświetlania inne niż `workspace` albo więcej niż 50 stron. |
+| [`form.invalid`](/docs/pl/developer/extensions/reference/forms#problems) | Nieznany klucz albo zła wartość w `form.yaml`, układ, który nie jest dokumentem układu widoku, albo więcej niż 100 formularzy. |
+| [`form.unknown_object`](/docs/pl/developer/extensions/reference/forms#problems) | `object` nie wskazuje żadnego obiektu paczki. |
+| [`list.invalid`](/docs/pl/developer/extensions/reference/lists#problems) | Nieznany klucz albo zła wartość w `list.yaml` albo więcej niż 50 list. |
+| [`list.unknown_object`](/docs/pl/developer/extensions/reference/lists#problems) | `source.object` nie wskazuje żadnego obiektu paczki. |
+| [`list.name_too_long`](/docs/pl/developer/extensions/reference/lists#problems) | Zainstalowany klucz `x-<key>-<list>` ma więcej niż 64 znaki. |
+| [`list.action_unsupported`](/docs/pl/developer/extensions/reference/lists#problems) | Akcja listy nie jest typu `OPEN_LINK`. |
+| [`page.invalid`](/docs/pl/developer/extensions/reference/pages#problems) | Nieznany klucz albo zła wartość w `page.yaml`, miejsce wyświetlania inne niż `workspace` albo więcej niż 50 stron. |
 | [`layout.ref_invalid`](/docs/pl/developer/extensions/reference/screens#problems) | Odwołanie nie ma dokładnie postaci `{ $ref: "<kind>:<name>" }` z rodzajem `block`, `list`, `form` albo `query`. |
 | [`layout.ref_position`](/docs/pl/developer/extensions/reference/screens#problems) | Odwołanie stoi tam, gdzie nie jest przechowywany identyfikator jego rodzaju. |
 | [`layout.ref_unknown`](/docs/pl/developer/extensions/reference/screens#problems) | Odwołanie wskazuje blok, listę, formularz albo zapytanie, którego paczka nie ma. |
@@ -210,182 +210,3 @@ Testy uruchamia tylko Opero, przy przesłaniu i przez `opero-ext test`. Każdy k
 | [`test.failed`](/docs/pl/developer/extensions/reference/tests#problems) | Przypadek nie mógł się zakończyć, np. zabrakło czasu. |
 | [`test.render_mismatch`](/docs/pl/developer/extensions/reference/blocks#problems) | Przypadek renderowania bloku: HTML nie zawiera tekstu z `contains` albo zawiera tekst z `notContains`. |
 | [`test.render_failed`](/docs/pl/developer/extensions/reference/blocks#problems) | Przypadek renderowania bloku: szablonu nie dało się wyrenderować, na przykład bo używa filtra spoza wbudowanych filtrów Opero. |
-
-## W przeglądzie instalacji [#in-the-install-review]
-
-[Przegląd instalacji](/docs/pl/extensions/install#the-install-review) przy instalacji albo aktualizacji pokazuje te kody. API i `opero-ext plan` zwracają je jako problemy planu. Kod oznaczony jako *Ostrzeżenie* nie blokuje.
-
-### Przy każdej instalacji [#on-any-install]
-
-| Kod | Znaczenie |
-| --- | --- |
-| [`requires.release`](/docs/pl/developer/extensions/reference/manifest#problems) | To Opero jest starsze, niż wymaga paczka. |
-| [`requires.release_unknown`](/docs/pl/developer/extensions/reference/manifest#problems) | Instalacja nie zna swojego wydania, więc `requires.opero` nie zostało sprawdzone. *Ostrzeżenie.* |
-| [`requires.module`](/docs/pl/developer/extensions/reference/manifest#problems) | Wymagany moduł nie jest tu dostępny. |
-| [`key.overlaps_installed`](/docs/pl/developer/extensions/reference/manifest#problems) | Klucz zainstalowanego rozszerzenia nakłada się na ten, jak `order` i `order-sync`. Można zainstalować tylko jedno z nich. |
-| [`version.not_newer`](/docs/pl/developer/extensions/reference/manifest#problems) | Aktualizacja do tej samej lub starszej wersji. |
-| [`permission.missing`](/docs/pl/extensions/install#the-install-review) | Osobie instalującej brakuje uprawnienia, którego wymaga zawartość. |
-| [`permission.owner_required`](/docs/pl/developer/extensions/reference/data-permissions#problems) | Paczka deklaruje zakresy danych, a osoba instalująca nie jest właścicielem organizacji. |
-| [`rule.save_validation`](/docs/pl/extensions/install#the-install-review) | Reguły akcji nie da się zapisać. Komunikat mówi dlaczego. |
-| [`filter.save_validation`](/docs/pl/developer/extensions/reference/filters#problems) | Skryptu filtra nie da się zapisać: nie przechodzi walidacji albo jego nazwa jest zajęta. |
-| [`filter.not_sync`](/docs/pl/developer/extensions/reference/filters#problems) | Filtr na coś czeka. Filtry muszą odpowiadać od razu. |
-| [`object.save_validation`](/docs/pl/developer/extensions/reference/objects#problems) | Obiektu lub pola nie da się zapisać, np. przez nieznany typ pola albo złe opcje. |
-| [`dictionary.save_validation`](/docs/pl/developer/extensions/reference/dictionaries#problems) | Słownika nie dałoby się zapisać, na przykład dlatego, że zniknąłby wpis, który wskazują pola własne. |
-| [`query.save_validation`](/docs/pl/developer/extensions/reference/queries#problems) | SQL zapytania nie da się zapisać albo jego `kind` nie odpowiada temu, co robi SQL. |
-| [`block.save_validation`](/docs/pl/developer/extensions/reference/blocks#problems) | Bloku nie da się zapisać: na przykład parametry zapytania nie pasują albo filtr odczytu rekordów jest błędny. Komunikat mówi dlaczego. |
-| [`block.adopts_existing`](/docs/pl/developer/extensions/reference/blocks#problems) | Istnieje blok własny z zainstalowanym kluczem jednego z bloków paczki, który nie należy do rozszerzenia. |
-| [`form.save_validation`](/docs/pl/developer/extensions/reference/screens#problems) | Formularz nie dałby się zapisać. Komunikat mówi dlaczego. |
-| [`layout.save_validation`](/docs/pl/developer/extensions/reference/screens#problems) | Układ formularza albo strony nie dałby się zapisać, np. dlatego, że węzeł pola wskazuje pole, którego obiekt nie ma. |
-| [`list.save_validation`](/docs/pl/developer/extensions/reference/screens#problems) | Lista nie dałaby się zapisać dla swojego źródła, np. dlatego, że kolumna wskazuje pole, którego źródło nie ma. |
-| [`object.adopts_existing`](/docs/pl/developer/extensions/reference/objects#upgrades) | Moduł albo obiekt zachowany przy wcześniejszym odinstalowaniu zostaje przejęty. *Ostrzeżenie.* |
-| [`dictionary.adopts_existing`](/docs/pl/developer/extensions/reference/dictionaries#upgrades) | Słownik zachowany przy wcześniejszym odinstalowaniu zostaje przejęty. *Ostrzeżenie.* |
-| [`query.adopts_existing`](/docs/pl/developer/extensions/reference/queries#upgrades) | Zapytanie zachowane przy wcześniejszym odinstalowaniu zostaje przejęte. *Ostrzeżenie.* |
-| [`form.default_taken`](/docs/pl/developer/extensions/reference/screens#upgrades) | Organizacja wybrała własny formularz domyślny dla miejsca, które zajmuje formularz paczki; zostaje on. *Ostrzeżenie.* |
-
-### Przy aktualizacji [#on-an-upgrade]
-
-Co każda zmiana oznacza dla organizacji, opisuje [Co może zmienić nowa wersja](/docs/pl/extensions/upgrade-and-uninstall#what-a-new-version-can-change).
-
-| Kod | Znaczenie |
-| --- | --- |
-| [`step.in_use`](/docs/pl/extensions/upgrade-and-uninstall#what-a-new-version-can-change), [`filter.in_use`](/docs/pl/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | Nowa wersja usuwa krok reguły albo filtr szablonów, których używają reguły. |
-| [`trigger.in_use`](/docs/pl/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | Nowa wersja usuwa wyzwalacz, od którego zaczyna się reguła albo na który czeka. Komunikat wymienia reguły. |
-| [`trigger.data_field_removed`](/docs/pl/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | Nowa wersja usuwa pola danych wyzwalacza, którego używa reguła. *Ostrzeżenie.* |
-| [`block_action.in_use`](/docs/pl/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | Aktualizacja usuwa akcję bloku, którą wskazuje jeden z własnych bloków organizacji. |
-| [`query.in_use`](/docs/pl/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | Aktualizacja usuwa zapytanie, którego używa aktywna lista SQL, raport albo blok. |
-| [`block.breaking_change`](/docs/pl/developer/extensions/reference/blocks#upgrades) | Blok zmienia się tak, że psuje strony, które go umieszczają, albo bloki, które go renderują. |
-| [`block.removed_placed`](/docs/pl/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | Nowa wersja usuwa blok, który umieszczają strony; w jego miejscu pokazują komunikat. *Ostrzeżenie.* |
-| [`dictionary.released`](/docs/pl/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | Nowa wersja usuwa słownik, którego coś jeszcze używa; zostaje on własnością organizacji. *Ostrzeżenie.* |
-| [`form.in_use`](/docs/pl/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | Nowa wersja usuwa formularz, który wskazują układy, listy albo bloki; pokazują go jako niedostępny. *Ostrzeżenie.* |
-| [`list.in_use`](/docs/pl/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | Nowa wersja archiwizuje listę osadzoną w układach; pokazują, że rozszerzenie ją usunęło. *Ostrzeżenie.* |
-| [`page.in_use`](/docs/pl/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | Nowa wersja archiwizuje stronę otwieraną z menu; te pozycje są ukryte, dopóki strona jest zarchiwizowana. *Ostrzeżenie.* |
-| [`object.formless`](/docs/pl/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | Nowa wersja zostawia obiekt bez formularza typu, który miał. *Ostrzeżenie.* |
-| [`permission.grants_removed`](/docs/pl/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | Nowa wersja usuwa uprawnienie paczki, które nadają role; znika ono z tych ról. *Ostrzeżenie.* |
-| [`connection.reverify_required`](/docs/pl/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | Nowa wersja zmienia dane uwierzytelniające połączenia; połączenie jest wyłączone do ponownej weryfikacji. *Ostrzeżenie.* |
-| [`settings.value_dropped`](/docs/pl/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | Nowa wersja nie ma już zapisanego ustawienia albo wartość już do niego nie pasuje. *Ostrzeżenie.* |
-| [`settings.incomplete_after_upgrade`](/docs/pl/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | Nowa wersja ma wymagane ustawienie bez wartości; rozszerzenie stoi, dopóki go nie uzupełnisz. *Ostrzeżenie.* |
-| [`schedule.removed`](/docs/pl/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | Nowa wersja zatrzymuje harmonogram; jego stan uruchomień jest usuwany. *Ostrzeżenie.* |
-| [`schedule.changed`](/docs/pl/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | Nowa wersja zmienia, kiedy albo dla kogo działa harmonogram. *Ostrzeżenie.* |
-| [`hook.endpoints_removed`](/docs/pl/developer/extensions/reference/hooks#upgrades) | Nowa wersja usuwa webhook, który ma adresy, albo zmienia jego `forEach`; jego adresy przestają odpowiadać i są usuwane, więc usłudze trzeba przekazać nowe. *Ostrzeżenie.* |
-| [`member.reconsent_required`](/docs/pl/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | Nowa wersja prosi członków o więcej; każdy połączony członek musi połączyć się ponownie. *Ostrzeżenie.* |
-
-## W trakcie działania kroku [#while-a-step-runs]
-
-Nieudany krok przekazuje swój kod na port błędu, gdzie reguła może go obsłużyć.
-
-| Kod | Znaczenie |
-| --- | --- |
-| [`EXTENSION_ACTION_FAILED`](/docs/pl/developer/extensions/reference/actions#when-a-step-fails) | Akcja się nie powiodła, zwykle dlatego, że usługa odpowiedziała błędem. |
-| [`EXTENSION_ACTION_RATE_LIMITED`](/docs/pl/developer/extensions/reference/actions#when-a-step-fails) | Usługa odpowiedziała `429`. |
-| [`EXTENSION_ACTION_INPUT_INVALID`](/docs/pl/developer/extensions/reference/actions#when-a-step-fails) | Wejście kroku nie pasowało do pól wejściowych akcji. |
-| [`EXTENSION_ACTION_OUTPUT_INVALID`](/docs/pl/developer/extensions/reference/actions#when-a-step-fails) | Wynik akcji nie pasował do jej pól wyjściowych. |
-| [`EXTENSION_SCOPE_DENIED`](/docs/pl/developer/extensions/reference/data-steps#when-a-data-step-fails) | Krok danych sięgnąłby poza zakresy danych paczki, więc niczego nie zrobił. |
-| [`EXTENSION_STEP_NO_TARGET`](/docs/pl/developer/extensions/reference/data-steps#when-a-data-step-fails) | Identyfikator rekordu w kroku `UPDATE_RECORD` wyszedł pusty, jak wtedy, gdy wcześniejszy krok niczego nie znalazł. |
-| [`service_connection_not_configured`](/docs/pl/developer/extensions/reference/data-steps#send-an-email) | Krok `SEND_EMAIL` uruchomił się w instalacji bez usługi e-mail. |
-| [`EXTENSION_EVENT_INVALID`](/docs/pl/developer/extensions/reference/raising-events#limits-and-failures) | Krok `EMIT_EVENT` dostał elementy niepasujące do danych wyzwalacza. Niczego nie zgłoszono. |
-| [`EXTENSION_EVENT_LIMIT`](/docs/pl/developer/extensions/reference/raising-events#limits-and-failures) | Krok `EMIT_EVENT` dostał ponad 500 elementów albo uruchomienie zgłosiłoby ponad 2000 zdarzeń. |
-| [`EXTENSION_EVENT_NOT_ALLOWED`](/docs/pl/developer/extensions/reference/raising-events#limits-and-failures) | Krok `EMIT_EVENT` uruchomił się poza harmonogramem i hakiem połączenia albo dla niezadeklarowanego wyzwalacza. |
-| [`EXTENSION_ACTION_CREDENTIAL_REVOKED`](/docs/pl/developer/extensions/reference/member-connections#a-refused-token) | W uruchomieniu dla członka usługa odpowiedziała `401` na jego token. Członek jest proszony o ponowne połączenie. |
-| [`EXTENSION_MANAGED_RULE_RUN`](/docs/pl/developer/extensions/reference/actions#problems) | Ktoś próbował bezpośrednio uruchomić, przetestować lub ponowić regułę rozszerzenia. Działa ona tylko przez swój krok. |
-
-## Gdy członek uruchamia akcję bloku albo polecenie rekordu [#when-a-member-runs-a-block-action-or-a-record-command]
-
-Te kody dochodzą do kodów kroku powyżej. Członek widzi komunikat; kody mają znaczenie, gdy czytasz API.
-
-| Kod | Znaczenie |
-| --- | --- |
-| [`EXTENSION_INACTIVE`](/docs/pl/developer/extensions/reference/member-actions#when-a-members-run-is-refused) | Rozszerzenie nie działa. |
-| [`EXTENSION_ACTION_FORBIDDEN`](/docs/pl/developer/extensions/reference/member-actions#when-a-members-run-is-refused) | Członek jest spoza grupy odbiorców albo nie ma uprawnienia paczki. |
-| [`block_action_unavailable`](/docs/pl/developer/extensions/reference/member-actions#when-a-members-run-is-refused) | Akcji bloku nie ma na stronie członka, nie jest udostępniona jego firmie albo zniknęła z zainstalowanej wersji. |
-| [`ENTITY_ACTION_NOT_FOUND`](/docs/pl/developer/extensions/reference/member-actions#when-a-members-run-is-refused) | Polecenie rekordu nie jest już dostępne dla członka. |
-| [`ENTITY_ACTION_DISABLED`](/docs/pl/developer/extensions/reference/member-actions#when-a-members-run-is-refused) | Polecenie z `editGated` na rekordzie, który na swoim etapie jest tylko do odczytu. |
-| [`ENTITY_ACTION_TIMEOUT`](/docs/pl/developer/extensions/reference/member-actions#when-a-members-run-is-refused) | Brak odpowiedzi w ciągu 15 sekund. Uruchomienie trwa dalej. |
-
-## Przy zapisie reguły [#when-a-rule-is-saved]
-
-| Kod | Znaczenie |
-| --- | --- |
-| [`step_type_managed_only`](/docs/pl/developer/extensions/reference/raising-events#where-it-may-be-used) | Reguła organizacji używa `EMIT_EVENT`, którego mogą używać tylko własne reguły rozszerzenia. |
-| [`rule_type_unavailable`](/docs/pl/extensions/after-install#states) | Reguła dostaje wyzwalacz albo krok rozszerzenia, które nie działa. |
-
-## Gdy członek się łączy [#when-a-member-connects]
-
-Członek widzi komunikat w **Połączonych aplikacjach**; kody mają znaczenie, gdy czytasz API.
-
-| Kod | Znaczenie |
-| --- | --- |
-| [`x-<key>.member.<name>`](/docs/pl/developer/extensions/reference/member-connections#failures) | Akcja `afterConnect` zakończyła się błędem ze statusem, który `failures` mapuje na `<name>`. |
-| [`integrations.user_credentials.company_unavailable`](/docs/pl/developer/extensions/member-accounts#what-members-do) | Firma wybrana w formularzu członka nie jest jego albo już nie jest. |
-| [`integrations.user_credentials.not_available`](/docs/pl/developer/extensions/member-accounts#what-members-do) | Rozszerzenie nie działa, więc połączenie członka nie jest oferowane. |
-| [`extensions.user_connection.revoked`](/docs/pl/developer/extensions/reference/member-connections#a-refused-token) | Usługa odrzuciła token członka; członek łączy się ponownie, żeby wznowić. |
-| [`extensions.user_connection.reconsent_required`](/docs/pl/developer/extensions/member-accounts#what-members-do) | Aktualizacja prosi o więcej, niż członek się zgodził; członek łączy się ponownie, żeby wznowić. |
-
-## Gdy eksport coś pomija [#when-an-export-leaves-something-out]
-
-`opero-ext pull`, narzędzie MCP `extensions_export` i trasa eksportu pomijają każdy zasób z jednym z tych kodów razem ze wszystkim, co go potrzebuje.
-
-| Kod | Znaczenie |
-| --- | --- |
-| [`export.managed`](/docs/pl/developer/extensions/start-from-your-organization#read-the-report) | Zasobem zarządza zainstalowane rozszerzenie; należy on do tego rozszerzenia. |
-| [`export.unsupported_kind`](/docs/pl/developer/extensions/start-from-your-organization#read-the-report) | Ten rodzaj zasobu nie jest eksportowany. Reguły nie są jeszcze eksportowane. |
-| [`export.not_found`](/docs/pl/developer/extensions/start-from-your-organization#read-the-report) | Wybór nie wskazuje niczego w tej organizacji. |
-| [`export.query_foreign_table`](/docs/pl/developer/extensions/start-from-your-organization#read-the-report) | Zapisane zapytanie czyta tabelę, która nie należy do eksportowanych obiektów. |
-| [`export.object_foreign_reference`](/docs/pl/developer/extensions/start-from-your-organization#read-the-report) | Obiekt wskazuje słownik albo obiekt, który nie jest eksportowany, albo wiersz po identyfikatorze. |
-| [`export.block_reference`](/docs/pl/developer/extensions/start-from-your-organization#read-the-report) | Blok wskazuje identyfikator albo klucz, którego eksport nie może przepisać, albo używa filtra szablonów organizacji. |
-| [`export.block_action`](/docs/pl/developer/extensions/start-from-your-organization#read-the-report) | Blok zapisuje przez formularz, uruchamia regułę po identyfikatorze albo uruchamia akcję innego rozszerzenia, czego blok paczki nie może. |
-| [`export.layout_reference`](/docs/pl/developer/extensions/start-from-your-organization#read-the-report) | Układ albo lista wskazuje identyfikatorem coś, czego paczka nie może zawierać, albo pominięty zasób. |
-| [`export.list_action`](/docs/pl/developer/extensions/start-from-your-organization#read-the-report) | Lista ma akcję, która uruchamia regułę albo skrypt; lista w paczce ma tylko akcje `OPEN_LINK`. |
-| [`export.list_source`](/docs/pl/developer/extensions/start-from-your-organization#read-the-report) | Lista odczytuje obiekt, który został pominięty. |
-| [`export.form_public`](/docs/pl/developer/extensions/start-from-your-organization#read-the-report) | Formularz jest publiczny; paczka nie dostarcza formularzy publicznych. |
-| [`export.form_object`](/docs/pl/developer/extensions/start-from-your-organization#read-the-report) | Obiekt formularza został pominięty. |
-| [`export.page_portal`](/docs/pl/developer/extensions/start-from-your-organization#read-the-report) | Strona jest stroną portalu; paczka dostarcza tylko strony obszaru roboczego. |
-| [`export.name_collision`](/docs/pl/developer/extensions/start-from-your-organization#read-the-report) | To nie odmowa: nazwa zasobu była zajęta, więc jest pakowany pod inną nazwą i wymieniony wśród dodanych zasobów. |
-
-## Gdy polecenie administratora jest odrzucane [#when-an-administrators-command-is-refused]
-
-Ekrany, API i narzędzia MCP Opero odpowiadają tymi kodami, gdy ktoś przesyła, instaluje, aktualizuje, odinstalowuje albo eksportuje rozszerzenie albo edytuje to, czym ono zarządza. Ekrany pokazują komunikat. [Kod wyjścia](/docs/pl/developer/extensions/reference/cli#exit-codes) `opero-ext` wynika z tych kodów.
-
-| Kod | Znaczenie |
-| --- | --- |
-| [`EXTENSION_PACKAGE_INVALID`](/docs/pl/extensions/install#upload-the-zip) | Przesłanie zostało odrzucone. `errors` wymienia problemy paczki z kodami opisanymi [wyżej](#when-a-package-is-refused). |
-| [`EXTENSION_VERSION_EXISTS`](/docs/pl/developer/extensions/reference/manifest#problems) | Ta wersja została już przesłana z inną zawartością. Podnieś `version` w `extension.yaml`. |
-| [`MODULE_UNAVAILABLE`](/docs/pl/developer/extensions/reference/cli#exit-codes) | Sprawdzenie paczki z testami albo eksport przy wyłączonym module Tworzenie rozszerzeń. Nie dotyczy instalacji. |
-| [`EXTENSION_CONSENT_REQUIRED`](/docs/pl/extensions/install#what-your-consent-covers) | Instalację albo aktualizację wysłano bez zgody na plan. |
-| [`EXTENSION_PLAN_STALE`](/docs/pl/extensions/install#when-the-review-changes) | Plan zmienił się od chwili wyświetlenia. Przejrzyj go ponownie. |
-| [`EXTENSION_REQUIREMENT_UNMET`](/docs/pl/extensions/install#the-install-review) | Przegląd jest zablokowany; komunikat mówi dlaczego, z kodami opisanymi [wyżej](#in-the-install-review). |
-| [`EXTENSION_ALREADY_INSTALLED`](/docs/pl/extensions/upgrade-and-uninstall#upgrade-an-extension) | Wysłano instalację rozszerzenia, które jest już zainstalowane. Zaktualizuj je zamiast tego. |
-| [`EXTENSION_REVISION_CONFLICT`](/docs/pl/extensions/upgrade-and-uninstall#upgrade-an-extension) | Instalacja zmieniła się od odczytu. Odśwież i spróbuj ponownie. |
-| [`EXTENSION_OPERATION_IN_PROGRESS`](/docs/pl/extensions/upgrade-and-uninstall#upgrade-an-extension) | Trwa inna operacja na tym rozszerzeniu. Poczekaj i spróbuj ponownie. |
-| [`EXTENSION_DATA_LOSS_UNCONFIRMED`](/docs/pl/extensions/upgrade-and-uninstall#when-an-upgrade-deletes-data) | Aktualizację, która usuwa dane, wysłano bez potwierdzenia utraty. Nic się nie zmieniło. |
-| [`EXTENSION_CONFIRM_KEY_MISMATCH`](/docs/pl/extensions/upgrade-and-uninstall#keep-or-delete-the-data) | Odinstalowanie przez API, które usuwa dane, wysłano bez `confirmKey` równego kluczowi rozszerzenia. |
-| [`EXTENSION_DELETE_DATA_BLOCKED`](/docs/pl/extensions/upgrade-and-uninstall#keep-or-delete-the-data) | Usunięcie danych zostało odrzucone, bo zachowywane zapisane zapytanie czyta tabelę, którą usunięcie by skasowało. Nic się nie zmieniło. |
-| [`EXTENSION_PERMISSION_MISSING`](/docs/pl/extensions/upgrade-and-uninstall#keep-or-delete-the-data) | Osobie odinstalowującej albo eksportującej brakuje uprawnienia, którego wymaga wybór. `meta.permissions` je wymienia. |
-| [`EXTENSION_EXPORT_SELECTION_INVALID`](/docs/pl/developer/extensions/start-from-your-organization#read-the-report) | Eksport nie wybrał niczego albo wybrał więcej niż 200 zasobów. |
-| [`EXTENSION_SETTINGS_INVALID`](/docs/pl/extensions/after-install#configuration) | Zapis ustawień z polem, którego paczka nie deklaruje, albo z wartością, która nie pasuje do swojego pola. |
-| [`EXTENSION_SETTINGS_NOT_DECLARED`](/docs/pl/extensions/after-install#configuration) | Odczyt albo zapis ustawień rozszerzenia, które nie deklaruje ustawień. |
-| [`EXTENSION_MANAGED_ASSET`](/docs/pl/extensions/after-install#managed-assets) | Zmiana czegoś, czym zarządza rozszerzenie. Zamiast tego zmień paczkę. |
-| [`DYNAMIC_MODULE_KEY_RESERVED`](/docs/pl/developer/extensions/reference/glossary#names-after-install), [`DICTIONARY_KEY_RESERVED`](/docs/pl/developer/extensions/reference/glossary#names-after-install) | Organizacja próbowała utworzyć moduł lub słownik o kluczu zaczynającym się od `x-`. |
-| [`CUSTOM_LIST_KEY_RESERVED`](/docs/pl/developer/extensions/reference/glossary#names-after-install) | Organizacja próbowała utworzyć listę własną, której klucz zaczyna się od `x-`. |
-| [`CUSTOM_PAGE_SLUG_RESERVED`](/docs/pl/developer/extensions/reference/glossary#names-after-install) | Organizacja próbowała utworzyć stronę, której slug zaczyna się od `x-`, albo zmienić slug na taki. |
-| [`SAVED_QUERY_KEY_RESERVED`](/docs/pl/developer/extensions/reference/glossary#names-after-install) | Organizacja próbowała utworzyć zapisane zapytanie o kluczu zaczynającym się od `x_` albo zmienić klucz istniejącego na taki. |
-| [`CUSTOM_SCRIPT_KEY_RESERVED`](/docs/pl/developer/extensions/reference/glossary#names-after-install) | Organizacja próbowała utworzyć skrypt o kluczu zaczynającym się od `x_`. |
-| [`CUSTOM_BLOCK_KEY_RESERVED`](/docs/pl/developer/extensions/reference/glossary#names-after-install) | Organizacja próbowała utworzyć blok własny, którego klucz zaczyna się od `x_`. |
-| [`CUSTOM_LIST_EXTENSION_REMOVED`](/docs/pl/extensions/upgrade-and-uninstall#what-is-always-removed) | Przywracanie listy, którą usunęło jej rozszerzenie. Wraca po instalacji wersji, która ją ma. |
-| [`CUSTOM_BLOCK_EXTENSION_REMOVED`](/docs/pl/extensions/upgrade-and-uninstall#what-is-always-removed) | Przywracanie bloku, który usunęło jego rozszerzenie. Wraca po instalacji wersji, która go ma. |
-| [`DYNAMIC_FORM_ACCESS_DENIED`](/docs/pl/extensions/upgrade-and-uninstall#keep-or-delete-the-data) | Członek otworzył rekord obiektu, który został bez formularza tego typu. Administrator buduje formularz. |
-
-## W tej instalacji [#on-this-installation]
-
-Te kody zależą od konfiguracji Opero, a nie od paczki. Skontaktuj się z administratorem Opero.
-
-| Kod | Znaczenie |
-| --- | --- |
-| `EXTENSIONS_DISABLED` | Rozszerzenia są wyłączone w tej instalacji. |
-| `form.layout_unsupported` | W przeglądzie instalacji: ten proces Opero nie potrafi instalować układów formularzy. |
-
-## Dalej [#next]
-
-<Cards>
-  <Card title="Narzędzie wiersza poleceń" href="/docs/pl/developer/extensions/reference/cli#reading-a-problem" description="Jak czytać raport problemów i kody wyjścia opero-ext." />
-  <Card title="Instalacja rozszerzenia" href="/docs/pl/extensions/install" description="Co pokazuje przegląd instalacji i co blokuje." />
-</Cards>

@@ -1,0 +1,227 @@
+---
+title: Field lists
+description: Look up the keys of a field definition, the field types, where each key is allowed and when a schema file can stand in for a field list.
+---
+
+A field list describes an object: it maps field keys to typed, labelled definitions. Opero checks values against it, builds forms from it and types your scripts with it. A list is written inside the file that uses it; it has no file of its own.
+
+| A field list describes | Key | File |
+| --- | --- | --- |
+| An action's input and output | `input`, `output` | [`action.yaml`](/docs/en/developer/extensions/reference/actions) |
+| The extension's settings | `groups[].fields` | [`settings.yaml`](/docs/en/developer/extensions/reference/settings) |
+| The credentials of a connection method | `methods[].fields` | [`connection.yaml`](/docs/en/developer/extensions/reference/connection-and-secrets) |
+| The form a member fills in | `config` | [`member.yaml`](/docs/en/developer/extensions/reference/member-connections) |
+| The data of a trigger's events, and its filters | `data`, `config` | [`trigger.yaml`](/docs/en/developer/extensions/reference/triggers) |
+| The body a webhook receives | `body` | [`hook.yaml`](/docs/en/developer/extensions/reference/hooks) |
+
+```yaml title="actions/create-shipment/action.yaml"
+input:
+  order_id: { type: text, label: Order number, required: true, help: As shown on the order. }
+  priority:
+    type: select
+    label: Priority
+    options: [low, normal, { value: high, label: High priority }]
+    default: normal
+  lines:
+    type: list
+    label: Lines
+    items:
+      type: object
+      fields:
+        sku: { type: text, label: SKU }
+        quantity: { type: integer, label: Quantity }
+```
+
+## Field definition
+
+Each entry of a field list is a field key and its definition. A field key is letters, digits and `_`, not starting with a digit, up to 63 characters.
+
+<TypeTable
+  type={{
+    type: {
+      type: 'string',
+      description: 'One of the field types below.',
+      required: true,
+    },
+    label: {
+      type: 'string',
+      description: 'Shown in forms, 1 to 200 characters. Translatable. Not allowed on the items of a list.',
+    },
+    help: {
+      type: 'string',
+      description: 'Shown under the field, 1 to 1,000 characters. Translatable.',
+    },
+    required: {
+      type: 'boolean',
+      description: 'The value must be given. A required text may not be empty. Not allowed on the items of a list.',
+      default: 'false',
+    },
+    default: {
+      type: 'value',
+      description: 'A valid value of the field, checked against its type and options.',
+    },
+    nullable: {
+      type: 'boolean',
+      description: 'The value may also be null. Only in the lists the table below names.',
+      default: 'false',
+    },
+    options: {
+      type: '(string | option)[]',
+      description: 'For select only, and required there: 1 to 200 different values. See Options.',
+    },
+    items: {
+      type: 'field definition',
+      description: 'For list only, and required there: the definition of each item. It may have help, default and nullable, but no label and no required.',
+    },
+    fields: {
+      type: 'field list',
+      description: 'For object only, and required there: a nested field list. {} names no field.',
+    },
+    secret: {
+      type: 'boolean',
+      description: 'Credential fields only, at the top of the list. false shows the value once saved.',
+      default: 'true',
+    },
+    hint: {
+      type: 'boolean',
+      description: 'Credential fields only, at the top of the list. true shows the last four characters of a secret.',
+      default: 'false',
+    },
+  }}
+/>
+
+## Field types
+
+| Type | Value |
+| --- | --- |
+| `text` | A text. |
+| `number` | A number. |
+| `integer` | A whole number. |
+| `boolean` | `true` or `false`. |
+| `date` | A text holding a date, such as `2026-11-12`. |
+| `datetime` | A text holding an ISO 8601 date and time. |
+| `select` | One of `options`. |
+| `list` | A list of `items`. |
+| `object` | An object with `fields`. |
+| `company` | One of the member's companies. Only at the top of a [member connection](/docs/en/developer/extensions/reference/member-connections)'s `config`, at most once. |
+
+An action's input and output check only that a `date` or `datetime` value is a text. The format is not checked.
+
+## Options
+
+An entry of `options` is a bare value, or a value with its label. A bare value is 1 to 255 characters and is shown as written.
+
+<TypeTable
+  type={{
+    value: {
+      type: 'string',
+      description: 'The stored value, 1 to 255 characters. Unique in the list.',
+      required: true,
+    },
+    label: {
+      type: 'string',
+      description: 'Shown in place of the value, 1 to 200 characters. Translatable.',
+      required: true,
+    },
+  }}
+/>
+
+An option with any other key is refused.
+
+## Where each key is allowed
+
+Every list takes `type`, `label`, `help`, `required`, `default`, `options`, `items` and `fields`. The rest depends on the list.
+
+| List | A field the list does not name | `nullable` | `secret`, `hint` | Type `company` | Schema file |
+| --- | --- | --- | --- | --- | --- |
+| Action `input` | Refused | Yes | No | No | Yes |
+| Action `output` | Accepted | Yes | No | No | Yes |
+| Settings `fields` | Refused | No | No | No | No |
+| Connection method `fields` | Refused | No | Top level only | No | Yes |
+| Member `config` | Refused | No | No | Top level, once | No |
+| Trigger `data` | Refused | Yes | No | No | Yes |
+| Trigger `config` | Refused | No | No | No | No |
+| Hook `body` | Accepted | Yes | No | No | No |
+
+A list that refuses unnamed fields refuses them at every level. A list that accepts them accepts them at every level.
+
+Two lists add rules of their own:
+
+- A trigger's `config` field also has `match`, and its type is `text`, `number`, `boolean` or `select`. See [Triggers](/docs/en/developer/extensions/reference/triggers).
+- Setting keys are unique across all groups of `settings.yaml`. See [Settings](/docs/en/developer/extensions/reference/settings).
+
+## Limits
+
+| What | Limit |
+| --- | --- |
+| Field key | 63 characters |
+| Nesting | 5 levels, the top of the list being the first |
+| Fields in one list, at each level | 100 |
+| Options of a `select` | 1 to 200 |
+| Option value | 255 characters |
+| `label`, option label | 200 characters |
+| `help` | 1,000 characters |
+
+## Schema files
+
+A JSON Schema file can stand in for a field list when you need more than field lists offer. Write the file's path in place of the list:
+
+```yaml title="actions/create-shipment/action.yaml"
+input: input.schema.json
+```
+
+The path is relative to the folder of the file that names it: the action's, the trigger's, or `connection/`. The file is JSON or YAML.
+
+| Schema for | Rule | Code when broken |
+| --- | --- | --- |
+| Action `input` | `type: object` at the top. | `action.schema_invalid` |
+| Action `output` | Any schema. | `action.schema_invalid` |
+| Trigger `data` | `type: object` at the top. | `trigger.invalid` |
+| Connection method `fields` | `type: object` at the top. Each property name is letters, digits and `_`, not starting with a digit. | `connection.schema_invalid` |
+
+Three things differ from a field list:
+
+- The file is written in English only. Its texts are not translated, and text keys such as `x-titleKey` are refused.
+- Its fields are not typed in scripts.
+- Unnamed fields follow the schema's own `additionalProperties`.
+
+## Translations
+
+`locales/<lang>.yaml` translates the texts of a field list under the list's own key. For a field `<field>` the keys are:
+
+| Text | Key under the list |
+| --- | --- |
+| `label` | `<field>.label` |
+| `help` | `<field>.help` |
+| The label of a `{ value, label }` option | `<field>.options.<value>` |
+| A field of an `object` | `<field>.fields.<nested field>.label` and so on |
+| The items of a `list` | `<field>.items.help` and so on |
+
+| List | Its key |
+| --- | --- |
+| Action `input`, `output` | `actions.<action>.input`, `actions.<action>.output` |
+| Settings | `settings.fields` |
+| Connection method `fields` | `connection.methods.<method>.fields` |
+| Member `config` | `member.config` |
+| Trigger `data`, `config` | `triggers.<trigger>.data`, `triggers.<trigger>.config` |
+| Hook `body` | `hooks.<hook>.body` |
+
+See [Translations](/docs/en/developer/extensions/reference/translations).
+
+## Problems
+
+| Code | Cause | Fix |
+| --- | --- | --- |
+| `field.invalid` | A list that is not a mapping or has more than 100 fields. | Write `{ <key>: { type: … } }`. |
+| `field.invalid` | A field key of the wrong form, a definition that is not a mapping, or nesting over 5 levels. | Check the key and the nesting. |
+| `field.invalid` | An unknown `type` or an unknown key. | Use the keys and types above. |
+| `field.invalid` | A `label` or `help` that is empty or too long, or a flag that is not `true` or `false`. | Fix the value. |
+| `field.invalid` | A `select` without `options`, a `list` without `items`, an `object` without `fields`, or one of the three on another type. | Give each container its key, and only that one. |
+| `field.invalid` | `options` that is empty, over 200, repeats a value, or holds an entry that is neither a text nor `{ value, label }`. | Fix the options. |
+| `field.invalid` | A `default` that is not a valid value of the field. | Give a value of the field's type, for a `select` one of its options. |
+| `field.invalid` | `label` or `required` on the items of a list. | Put them on the list field. |
+| `field.invalid` | `nullable`, `secret`, `hint` or the type `company` where the list does not allow it. | See [Where each key is allowed](#where-each-key-is-allowed). |
+| `action.schema_invalid`, `trigger.invalid`, `connection.schema_invalid` | A schema file that breaks its rule above, does not compile, or uses a text key. | Fix the schema, or use a field list. |
+| `layout.invalid_path` | A schema file path that leaves the folder, is longer than 200 characters or has other characters. | Name a file in the folder, relative to it. |
+| `manifest.missing_file` | The schema file is not in the package. | Add the file, or fix the name. |
+| `file.invalid_yaml` | The schema file cannot be read as JSON or YAML. | Fix the file. |

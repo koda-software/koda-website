@@ -3,7 +3,7 @@ title: Member connections
 description: Let each member connect their own account at your service by OAuth with connection/member.yaml, and run actions with that member's token.
 ---
 
-A member connection lets each member of the organization connect their own account at the outside service, by OAuth. The package's actions then call the service with that member's token, for that member only, typically from a [schedule](/docs/en/developer/extensions/reference/schedules) that reads each member's new data and [raises events](/docs/en/developer/extensions/reference/raising-events). The guide [Data from each member's account](/docs/en/developer/extensions/member-accounts) builds one.
+A member connection lets each member of the organization connect their own account at the outside service, by OAuth. The file is `connection/member.yaml`, and `connection.yaml` names it with `member: member.yaml`, the only accepted value. A package has at most one. [Connections and secrets](/docs/en/developer/extensions/concepts/connections) explains the idea, and the guide [Data from each member's account](/docs/en/developer/extensions/member-accounts) builds one.
 
 ```yaml title="connection/member.yaml"
 label: Sandbox account
@@ -33,88 +33,177 @@ beforeDisconnect:
   action: deregister_member
 ```
 
-It belongs to the package's [connection](/docs/en/developer/extensions/reference/connection-and-secrets): `connection.yaml` names it with `member: member.yaml`, the only accepted value, and the organization's administrator enters the OAuth client there. A package has at most one member connection.
-
 ## member.yaml
 
 <TypeTable
   type={{
     label: {
       type: 'string',
-      description: 'The name members see for the connection, up to 120 characters. Translatable.',
+      description: 'The name members see for the connection, 1 to 120 characters. Translatable.',
       required: true,
     },
     description: {
       type: 'string',
-      description: 'Up to 2,000 characters. Translatable. Not shown on any screen today.',
+      description: '1 to 2,000 characters. Translatable. Not shown on any screen today.',
     },
-    'oauth.authorize': {
-      type: 'string',
-      description: 'Where the member\'s browser signs in and agrees: an https:// URL, up to 500 characters, written out in full.',
-      required: true,
-    },
-    'oauth.token': {
-      type: 'string',
-      description: 'Where Opero exchanges the sign-in for a token: an https:// URL, up to 500 characters, written out in full.',
-      required: true,
-    },
-    'oauth.scopes': {
-      type: 'string[]',
-      description: 'The OAuth scopes members are asked for, up to 50.',
-      default: '[]',
-    },
-    'oauth.clientAuth': {
-      type: '"basic" | "post"',
-      description: 'How the client identifies itself at the token address: HTTP Basic, or in the request body.',
-      default: 'basic',
-    },
-    'oauth.pkce': {
-      type: 'boolean',
-      description: 'Use PKCE.',
-      default: 'false',
-    },
-    'oauth.client': {
-      type: '{ id, secret }',
-      description: 'Two credential fields of one connection method: the OAuth client\'s id and secret.',
+    oauth: {
+      type: 'object',
+      description: 'The OAuth provider and the client. See oauth.',
       required: true,
     },
     config: {
       type: 'field list',
-      description: 'The form each member fills in. At most one field of type company.',
+      description: 'The form each member fills in. See config.',
     },
     data: {
       type: 'string[]',
-      description: 'What the connection brings in, up to 20 texts of up to 200 characters. Shown to members and in the install review. Translatable.',
+      description: 'What the connection brings in: up to 20 texts of 1 to 200 characters. Shown to members and in the install review. Translatable.',
     },
     afterConnect: {
-      type: '{ action, output?, failures? }',
-      description: 'The action run when a member connects. See Connecting: afterConnect.',
+      type: '{ action, output, failures }',
+      description: 'The action run when a member connects. See afterConnect.',
       required: true,
     },
     beforeDisconnect: {
       type: '{ action }',
-      description: 'The action run before a member\'s connection is removed.',
+      description: 'The action run before a member\'s connection is removed. See beforeDisconnect.',
     },
   }}
 />
 
-## OAuth
+### oauth
 
-Members connect with the OAuth authorization code flow; no other kind of member sign-in is supported.
+Members connect with the OAuth authorization code flow. No other kind of member sign-in is supported.
+
+<TypeTable
+  type={{
+    authorize: {
+      type: 'string',
+      description: 'Where the member\'s browser signs in and agrees. An endpoint URL, see below.',
+      required: true,
+    },
+    token: {
+      type: 'string',
+      description: 'Where Opero exchanges the sign-in for a token. An endpoint URL, see below.',
+      required: true,
+    },
+    scopes: {
+      type: 'string[]',
+      description: 'The OAuth scopes members are asked for: up to 50, each once, each 1 to 200 characters.',
+      default: '[]',
+    },
+    clientAuth: {
+      type: '"basic" | "post"',
+      description: 'How the client identifies itself at the token address: HTTP Basic, or in the request body.',
+      default: 'basic',
+    },
+    pkce: {
+      type: 'boolean',
+      description: 'Use PKCE.',
+      default: 'false',
+    },
+    client: {
+      type: '{ id, secret }',
+      description: 'The OAuth client. See oauth.client.',
+      required: true,
+    },
+  }}
+/>
+
+An endpoint URL is written out in full, up to 500 characters. It starts with `https://`, then a host of letters, digits, dots and hyphens. It has no template, port or user name, and no whitespace, `{`, `}` or `%` anywhere. Both hosts are listed in `permissions.network`, so the administrator sees them before installing.
+
+### oauth.client
+
+The client belongs to the organization: the administrator enters it on the connection form.
+
+<TypeTable
+  type={{
+    id: {
+      type: 'string',
+      description: 'The credential field that holds the OAuth client id, up to 63 characters.',
+      required: true,
+    },
+    secret: {
+      type: 'string',
+      description: 'The credential field that holds the OAuth client secret, up to 63 characters.',
+      required: true,
+    },
+  }}
+/>
+
+Both are credential fields of one [method](/docs/en/developer/extensions/reference/connection-and-secrets#a-method) of `connection.yaml`.
+
+### config
+
+`config` is a [field list](/docs/en/developer/extensions/reference/fields#field-definition): the form each member fills in for their connection. A field takes the keys `type`, `label`, `help`, `required` and `default`, plus `options`, `items` or `fields` for its type. It takes every [field type](/docs/en/developer/extensions/reference/fields#field-types), and it refuses `nullable`, `secret` and `hint`. See [Where each key is allowed](/docs/en/developer/extensions/reference/fields#where-each-key-is-allowed).
+
+The type `company` is accepted only here, on at most one field, at the top level of the list.
+
+### afterConnect
+
+<TypeTable
+  type={{
+    action: {
+      type: 'string',
+      description: 'An action of the package that is not exposed as a rule step. A lower-case letter, then lower-case letters, digits and _, up to 41 characters.',
+      required: true,
+    },
+    output: {
+      type: 'map',
+      description: 'Up to 50 output fields of the action, each mapped to secret or meta. A field name is a letter or _, then letters, digits and _, up to 63 characters.',
+      default: '{}',
+    },
+    failures: {
+      type: 'map',
+      description: 'Up to 50 HTTP statuses, each mapped to a failure. See A failures entry.',
+      default: '{}',
+    },
+  }}
+/>
+
+### A failures entry
+
+The key is an HTTP status of three digits that starts with `4` or `5`, written in quotes: `"403"`. The value is a name alone, or this object:
+
+<TypeTable
+  type={{
+    name: {
+      type: 'string',
+      description: 'The failure\'s name: a lower-case letter, then lower-case letters, digits and _, up to 41 characters.',
+      required: true,
+    },
+    message: {
+      type: 'string',
+      description: 'What the member sees, 1 to 500 characters. Translatable. One name has one message.',
+    },
+  }}
+/>
+
+### beforeDisconnect
+
+<TypeTable
+  type={{
+    action: {
+      type: 'string',
+      description: 'An action of the package that is not exposed as a rule step. The same form as afterConnect.action.',
+      required: true,
+    },
+  }}
+/>
+
+## Tokens
 
 | Rule | Detail |
 | --- | --- |
-| Both addresses are written out | No template, port or user name, and both hosts are in `permissions.network`, so the administrator sees them before installing. |
-| The client is the organization's | `client` names two credential fields of one connection method. The administrator enters them on the connection form. |
 | Register Opero at the provider | The OAuth client must accept the Opero installation's callback address for member connections. Ask the installation's administrator for it. |
 | What is stored | The access token, the refresh token and the expiry, when the provider sends them, encrypted. Nothing can read them back. |
-| No token refresh | Opero does not renew an access token. When the provider stops accepting it, the member connects again; see [A refused token](#a-refused-token). |
+| No token refresh | Opero does not renew an access token. When the provider stops accepting it, the member connects again. See [A refused token](#a-refused-token). |
 
 ## The member's form
 
-`config` is a [field list](/docs/en/developer/extensions/reference/actions#field-lists) without secrets: the form each member fills in for their connection. Its values reach the actions as `config`.
+The values of `config` reach the actions as `config`.
 
-One field may be of type `company`, at the top of the list. The member picks one of their own companies, and it becomes the company of that member's runs: the schedule's runs and the hooks run in it, data steps work in it, and the events they raise go to it. The `company` type is accepted only here.
+The member picks one of their own companies in the `company` field. It becomes the company of that member's runs. The schedule's runs and the hooks run in it, data steps work in it, and the events they raise go to it.
 
 ## Connecting: afterConnect
 
@@ -155,7 +244,7 @@ The action's input:
 
 The access token is never part of the input: the rule sends it with `{{ userConnection.accessToken }}`.
 
-`output` says how each output field of the action is stored with the connection. Output fields it does not name are not stored.
+`output` says how each output field of the action is stored with the connection. Output fields it does not name are not stored. A field it names must be an output field of the action.
 
 | `output` | Stored | Read as |
 | --- | --- | --- |
@@ -164,15 +253,17 @@ The access token is never part of the input: the rule sends it with `{{ userConn
 
 ## Failures
 
-When `afterConnect` fails, the connect fails and nothing is stored. `failures` maps the HTTP status of the failed request, written in quotes and `4xx` or `5xx`, to a name:
+When `afterConnect` fails, the connect fails and nothing is stored. `failures` maps the HTTP status of the failed request to a name:
 
 | Written | The failure's code | The member sees |
 | --- | --- | --- |
 | `"409": already_registered` | `x-<key>.member.already_registered` | Opero's general message that the connection failed. |
-| `"403": { name: consents_missing, message: … }` | `x-<key>.member.consents_missing` | That message, translated. One name has one message. |
+| `"403": { name: consents_missing, message: … }` | `x-<key>.member.consents_missing` | That message, translated. |
 | A status `failures` does not list | Opero's general connect failure | The general message. The provider's answer is never shown. |
 
-To treat a status as success instead, such as `409` for a member who is already registered, connect the webhook step's error port (`branchKey: error`), check `{{ error.httpStatus }}` there, and finish the action from that branch.
+Two statuses may share one name. They then share one message: give it once, or give the same text on both.
+
+To treat a status as success instead, such as `409` for a member who is already registered, connect the webhook step's error port (`branchKey: error`). Check `{{ error.httpStatus }}` there, and finish the action from that branch.
 
 ## Disconnecting: beforeDisconnect
 
@@ -182,7 +273,7 @@ Its input is `{ meta, config }`, and `{{ userConnection.<field> }}` still gives 
 
 ## The member's values in rules
 
-A rule file writes the member's secrets as `{{ userConnection.<field> }}`, with every rule of [connection secrets](/docs/en/developer/extensions/reference/connection-and-secrets#secrets):
+A rule file writes the member's secrets as `{{ userConnection.<field> }}`. They stand where a connection secret may stand: see [Secrets](/docs/en/developer/extensions/reference/connection-and-secrets#secrets) and [Values](/docs/en/developer/extensions/reference/values#secrets).
 
 | Field | Value |
 | --- | --- |
@@ -190,11 +281,13 @@ A rule file writes the member's secrets as `{{ userConnection.<field> }}`, with 
 | `refreshToken` | The refresh token, when the provider sent one. |
 | A `secret` output of `afterConnect` | That stored value. |
 
+A rule can name no other field. The token's expiry is stored, but a rule cannot read it.
+
 An action whose rule uses `{{ userConnection.<field> }}` is a **member action**. It runs only for one member, with that member's values, from the `afterConnect` or `beforeDisconnect` hook or from a schedule `forEach: userConnection`. It is never a rule step, a block action, a record command or the verify action. In a test case, give the values under `userConnection`; see [Tests](/docs/en/developer/extensions/reference/tests#member-actions).
 
 ## A refused token
 
-When a request that carried the member's token is answered `401` in a scheduled run, the run ends as credential revoked (`EXTENSION_ACTION_CREDENTIAL_REVOKED`). Nothing more runs for that member, and they are asked to connect again; once they do, they run within a minute.
+When a request that carried the member's token is answered `401` in a scheduled run, the run ends as credential revoked (`EXTENSION_ACTION_CREDENTIAL_REVOKED`). Nothing more runs for that member, and they are asked to connect again. Once they do, they run within a minute.
 
 A `401` to a request that carried only the organization's connection is an ordinary failure: the administrator's connection needs attention. A `401` while a member connects is a connect failure.
 
@@ -207,7 +300,7 @@ A `401` to a request that carried only the organization's connection is an ordin
 | `afterConnect` stores a new output | The same. | `member.reconsent_required` |
 | A scope is dropped, or a path or `clientAuth` changes | Members stay connected. | |
 
-What the administrator and the members see is in [Upgrade and uninstall](/docs/en/extensions/upgrade-and-uninstall#what-a-new-version-can-change) and [What members do](/docs/en/developer/extensions/member-accounts#what-members-do).
+What the administrator and the members see is in [Upgrade and uninstall](/docs/en/extensions/upgrade-and-uninstall#what-a-new-version-can-change) and [What members do](/docs/en/developer/extensions/member-accounts#after-install).
 
 ## Translations
 
@@ -217,13 +310,14 @@ The texts go under `member`: `label`, `description`, each `data` text by its pos
 
 | Code | Cause | Fix |
 | --- | --- | --- |
-| `member.invalid` | An unknown key, a missing `label`, `oauth` or `afterConnect`, an address not written out in full, a hook action exposed as a rule step, an `output` field the action does not return, two company fields, or one failure name with two messages. | Fix the key the message names. |
+| `member.invalid` | An unknown key, a missing `label`, `oauth` or `afterConnect`, a text over its limit, an OAuth scope listed twice, an endpoint URL not written out in full, a hook action of the wrong form or exposed as a rule step, an `output` field the action does not return, an `output` value other than `secret` or `meta`, a `failures` key that is not a `4xx` or `5xx` status, two `company` fields, or one failure name with two different messages. | Fix the key the message names. |
 | `member.host_not_listed` | The `authorize` or `token` host is not in `permissions.network`. | Add both hosts with a reason. |
 | `member.client_field_unknown` | `oauth.client` does not name two credential fields of one connection method. | Name the method's id and secret fields. |
 | `member.action_unknown` | A hook names no action of the package. | Fix the name, or add the action. |
 | `member.requires_connection` | `connection/member.yaml` in a package whose `extension.yaml` has no `connection`. | Add `connection: connection` and its `connection.yaml`. |
 | `layout.unlisted_feature` | `connection/member.yaml` that `connection.yaml` does not name. | Add `member: member.yaml`. |
-| `field.invalid` | A `company` field outside the member's form, or a field of the wrong shape. | Keep `company` fields in `config`. |
+| `layout.missing_descriptor` | `connection.yaml` says `member: member.yaml`, but the file is missing. | Add the file, or remove the key. |
+| `field.invalid` | A `config` field of the wrong shape: `nullable`, `secret` or `hint`, or a `company` field below the top level. Also a `company` field outside the member's form. | Keep `company` fields at the top of `config`. |
 | `action.member_outside_member_run` | A member action exposed as a step, a block action or a record command, used as the verify action, or run by a schedule that is not over members. | Run it only from a hook or a `forEach: userConnection` schedule. |
 | `rule.connection_unsupported` | `{{ userConnection.<field> }}` in a package without a member connection. | Add `connection/member.yaml`, or use `connection.*`. |
 | `connection.placeholder_position`, `connection.placeholder_not_bare`, `connection.unknown_field` | A member value used outside the places a secret may stand, with a filter, or naming no member value. | See [Connection and secrets](/docs/en/developer/extensions/reference/connection-and-secrets#problems). |

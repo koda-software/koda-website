@@ -1,0 +1,64 @@
+---
+title: Przegląd instalacji
+description: "Kody, które przegląd instalacji pokazuje przy każdej instalacji i przy aktualizacji, oraz które z nich tylko ostrzegają."
+---
+
+Kody, które przegląd instalacji pokazuje, zanim cokolwiek zmieni się w organizacji. Każdy wiersz mówi, co oznacza kod, i prowadzi do sekcji, która wyjaśnia przyczynę i sposób naprawy.
+
+## W przeglądzie instalacji [#in-the-install-review]
+
+[Przegląd instalacji](/docs/pl/extensions/install#the-install-review) przy instalacji albo aktualizacji pokazuje te kody. API i `opero-ext plan` zwracają je jako problemy planu. Kod oznaczony jako *Ostrzeżenie* nie blokuje.
+
+### Przy każdej instalacji [#on-any-install]
+
+| Kod | Znaczenie |
+| --- | --- |
+| [`requires.release`](/docs/pl/developer/extensions/reference/manifest#problems) | To Opero jest starsze, niż wymaga paczka. |
+| [`requires.release_unknown`](/docs/pl/developer/extensions/reference/manifest#problems) | Instalacja nie zna swojego wydania, więc `requires.opero` nie zostało sprawdzone. *Ostrzeżenie.* |
+| [`requires.module`](/docs/pl/developer/extensions/reference/manifest#problems) | Wymagany moduł nie jest tu dostępny. |
+| [`key.overlaps_installed`](/docs/pl/developer/extensions/reference/manifest#problems) | Klucz zainstalowanego rozszerzenia nakłada się na ten, jak `order` i `order-sync`. Można zainstalować tylko jedno z nich. |
+| [`version.not_newer`](/docs/pl/developer/extensions/reference/manifest#problems) | Aktualizacja do tej samej lub starszej wersji. |
+| [`permission.missing`](/docs/pl/extensions/install#the-install-review) | Osobie instalującej brakuje uprawnienia, którego wymaga zawartość. |
+| [`permission.owner_required`](/docs/pl/developer/extensions/reference/data-permissions#problems) | Paczka deklaruje zakresy danych, a osoba instalująca nie jest właścicielem organizacji. |
+| [`rule.save_validation`](/docs/pl/extensions/install#the-install-review) | Reguły akcji nie da się zapisać. Komunikat mówi dlaczego. |
+| [`filter.save_validation`](/docs/pl/developer/extensions/reference/filters#problems) | Skryptu filtra nie da się zapisać: nie przechodzi walidacji albo jego nazwa jest zajęta. |
+| [`filter.not_sync`](/docs/pl/developer/extensions/reference/filters#problems) | Filtr na coś czeka. Filtry muszą odpowiadać od razu. |
+| [`object.save_validation`](/docs/pl/developer/extensions/reference/objects#problems) | Obiektu lub pola nie da się zapisać, np. przez nieznany typ pola albo złe opcje. |
+| [`dictionary.save_validation`](/docs/pl/developer/extensions/reference/dictionaries#problems) | Słownika nie dałoby się zapisać, na przykład dlatego, że zniknąłby wpis, który wskazują pola własne. |
+| [`query.save_validation`](/docs/pl/developer/extensions/reference/queries#problems) | SQL zapytania nie da się zapisać albo jego `kind` nie odpowiada temu, co robi SQL. |
+| [`block.save_validation`](/docs/pl/developer/extensions/reference/blocks#problems) | Bloku nie da się zapisać: na przykład parametry zapytania nie pasują albo filtr odczytu rekordów jest błędny. Komunikat mówi dlaczego. |
+| [`block.adopts_existing`](/docs/pl/developer/extensions/reference/blocks#problems) | Istnieje blok własny z zainstalowanym kluczem jednego z bloków paczki, który nie należy do rozszerzenia. |
+| [`form.save_validation`](/docs/pl/developer/extensions/reference/forms#problems) | Formularz nie dałby się zapisać. Komunikat mówi dlaczego. |
+| [`layout.save_validation`](/docs/pl/developer/extensions/reference/screens#problems) | Układ formularza albo strony nie dałby się zapisać, np. dlatego, że węzeł pola wskazuje pole, którego obiekt nie ma. |
+| [`list.save_validation`](/docs/pl/developer/extensions/reference/lists#problems) | Lista nie dałaby się zapisać dla swojego źródła, np. dlatego, że kolumna wskazuje pole, którego źródło nie ma. |
+| [`object.adopts_existing`](/docs/pl/developer/extensions/reference/objects#upgrades) | Moduł albo obiekt zachowany przy wcześniejszym odinstalowaniu zostaje przejęty. *Ostrzeżenie.* |
+| [`dictionary.adopts_existing`](/docs/pl/developer/extensions/reference/dictionaries#upgrades) | Słownik zachowany przy wcześniejszym odinstalowaniu zostaje przejęty. *Ostrzeżenie.* |
+| [`query.adopts_existing`](/docs/pl/developer/extensions/reference/queries#upgrades) | Zapytanie zachowane przy wcześniejszym odinstalowaniu zostaje przejęte. *Ostrzeżenie.* |
+| [`form.default_taken`](/docs/pl/developer/extensions/reference/forms#upgrades) | Organizacja wybrała własny formularz domyślny dla miejsca, które zajmuje formularz paczki; zostaje on. *Ostrzeżenie.* |
+
+### Przy aktualizacji [#on-an-upgrade]
+
+Co każda zmiana oznacza dla organizacji, opisuje [Co może zmienić nowa wersja](/docs/pl/extensions/upgrade-and-uninstall#what-a-new-version-can-change).
+
+| Kod | Znaczenie |
+| --- | --- |
+| [`step.in_use`](/docs/pl/extensions/upgrade-and-uninstall#what-a-new-version-can-change), [`filter.in_use`](/docs/pl/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | Nowa wersja usuwa krok reguły albo filtr szablonów, których używają reguły. |
+| [`trigger.in_use`](/docs/pl/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | Nowa wersja usuwa wyzwalacz, od którego zaczyna się reguła albo na który czeka. Komunikat wymienia reguły. |
+| [`trigger.data_field_removed`](/docs/pl/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | Nowa wersja usuwa pola danych wyzwalacza, którego używa reguła. *Ostrzeżenie.* |
+| [`block_action.in_use`](/docs/pl/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | Aktualizacja usuwa akcję bloku, którą wskazuje jeden z własnych bloków organizacji. |
+| [`query.in_use`](/docs/pl/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | Aktualizacja usuwa zapytanie, którego używa aktywna lista SQL, raport albo blok. |
+| [`block.breaking_change`](/docs/pl/developer/extensions/reference/blocks#upgrades) | Blok zmienia się tak, że psuje strony, które go umieszczają, albo bloki, które go renderują. |
+| [`block.removed_placed`](/docs/pl/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | Nowa wersja usuwa blok, który umieszczają strony; w jego miejscu pokazują komunikat. *Ostrzeżenie.* |
+| [`dictionary.released`](/docs/pl/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | Nowa wersja usuwa słownik, którego coś jeszcze używa; zostaje on własnością organizacji. *Ostrzeżenie.* |
+| [`form.in_use`](/docs/pl/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | Nowa wersja usuwa formularz, który wskazują układy, listy albo bloki; pokazują go jako niedostępny. *Ostrzeżenie.* |
+| [`list.in_use`](/docs/pl/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | Nowa wersja archiwizuje listę osadzoną w układach; pokazują, że rozszerzenie ją usunęło. *Ostrzeżenie.* |
+| [`page.in_use`](/docs/pl/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | Nowa wersja archiwizuje stronę otwieraną z menu; te pozycje są ukryte, dopóki strona jest zarchiwizowana. *Ostrzeżenie.* |
+| [`object.formless`](/docs/pl/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | Nowa wersja zostawia obiekt bez formularza typu, który miał. *Ostrzeżenie.* |
+| [`permission.grants_removed`](/docs/pl/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | Nowa wersja usuwa uprawnienie paczki, które nadają role; znika ono z tych ról. *Ostrzeżenie.* |
+| [`connection.reverify_required`](/docs/pl/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | Nowa wersja zmienia dane uwierzytelniające połączenia; połączenie jest wyłączone do ponownej weryfikacji. *Ostrzeżenie.* |
+| [`settings.value_dropped`](/docs/pl/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | Nowa wersja nie ma już zapisanego ustawienia albo wartość już do niego nie pasuje. *Ostrzeżenie.* |
+| [`settings.incomplete_after_upgrade`](/docs/pl/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | Nowa wersja ma wymagane ustawienie bez wartości; rozszerzenie stoi, dopóki go nie uzupełnisz. *Ostrzeżenie.* |
+| [`schedule.removed`](/docs/pl/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | Nowa wersja zatrzymuje harmonogram; jego stan uruchomień jest usuwany. *Ostrzeżenie.* |
+| [`schedule.changed`](/docs/pl/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | Nowa wersja zmienia, kiedy albo dla kogo działa harmonogram. *Ostrzeżenie.* |
+| [`hook.endpoints_removed`](/docs/pl/developer/extensions/reference/hooks#upgrades) | Nowa wersja usuwa webhook, który ma adresy, albo zmienia jego `forEach`; jego adresy przestają odpowiadać i są usuwane, więc usłudze trzeba przekazać nowe. *Ostrzeżenie.* |
+| [`member.reconsent_required`](/docs/pl/extensions/upgrade-and-uninstall#what-a-new-version-can-change) | Nowa wersja prosi członków o więcej; każdy połączony członek musi połączyć się ponownie. *Ostrzeżenie.* |

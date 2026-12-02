@@ -1,0 +1,477 @@
+---
+title: Przepisy
+description: "Skopiuj działające fragmenty do typowych zadań rozszerzenia: wywołanie API, obsługa błędów, własne rekordy, webhooki, przyciski i zdarzenia."
+---
+
+Każdy przepis to najmniejszy zestaw plików, który wykonuje jedno zadanie. Mówi, kiedy go użyć, pokazuje pliki, wskazuje to, co ważne, i odsyła do pełnego opisu. Skopiuj przepis i dopasuj nazwy.
+
+Fragmenty pochodzą z jednej paczki o kluczu `crm-ext`, więc jej moduł to `x-crm-ext`, oraz z drugiej paczki, `fit-ext`, dla kont członków. Obie przechodzą `opero-ext validate`. Pliki i klucze, których przepis nie zmienia, są pominięte; `(part)` w tytule oznacza, że plik zawiera coś więcej.
+
+## Wywołanie API tokenem organizacji [#call-an-api-with-the-organizations-token]
+
+Przyda się, gdy administrator wpisuje jeden token dla całej organizacji, a twój krok wysyła go przy każdym wywołaniu.
+
+```yaml title="extension.yaml (part)"
+permissions:
+  network:
+    - host: api.example.com
+      reason: Reads customers from the CRM.
+
+connection: connection
+```
+
+```yaml title="connection/connection.yaml"
+methods:
+  - method: token
+    kind: api_token
+    label: API token
+    fields:
+      token: { type: text, label: API token, required: true }
+scopes: { supported: [organization], active: organization }
+```
+
+```yaml title="actions/find-customer/action.yaml"
+action: find_customer
+label: Find customer
+description: Looks a customer up in the CRM by email.
+input:
+  email: { type: text, label: Email, required: true }
+output: output.yaml   # jedna linia: type: object
+run: rule.yaml
+tests: tests.yaml
+expose:
+  ruleStep: { category: integrations }
+```
+
+```yaml title="actions/find-customer/rule.yaml"
+entryStepId: call
+steps:
+  - id: call
+    type: CALL_WEBHOOK
+    name: Find customer
+    contextKey: output
+    config:
+      url: "https://api.example.com/v1/customers?email={{ trigger.data.email }}"
+      method: GET
+      headers: { Authorization: "Bearer {{ connection.token }}" }
+edges: []
+```
+
+```yaml title="actions/find-customer/tests.yaml"
+- name: the customer comes back
+  input: { email: ada@example.com }
+  connection: { token: test-token }
+  http:
+    - request:
+        method: GET
+        url: https://api.example.com/v1/customers?email=ada@example.com
+        headers: { authorization: Bearer test-token }
+      response:
+        status: 200
+        body: { items: [{ id: c-1, name: Ada }] }
+  succeeds: true
+```
+
+`contextKey: output` sprawia, że odpowiedź, `{ status, headers, body }`, jest wynikiem akcji. Host musi być wymieniony w `permissions.network`, a `{{ connection.<field> }}` działa tylko w wartości nagłówka albo parametru zapytania w adresie, chyba że `connection.yaml` ustawia `secretsInBody`. Każda akcja potrzebuje testu: przypadek opisuje wymianę HTTP, żadne żądanie nie wychodzi poza Opero, a nagłówki pominięte w `request` nie są porównywane.
+
+Więcej: [Część 2: Wywołaj usługę](/docs/pl/developer/extensions/tutorial/call-a-service), [Połączenie i sekrety](/docs/pl/developer/extensions/reference/connection-and-secrets), [Testy](/docs/pl/developer/extensions/reference/tests).
+
+## Wywołanie tokenem członka [#call-it-with-a-members-own-token]
+
+Przyda się, gdy każdy członek loguje się do usługi własnym kontem, a jego dane trzeba odczytać jego tokenem.
+
+```yaml title="connection/connection.yaml"
+methods:
+  - method: client
+    kind: custom
+    label: API client
+    fields:
+      clientId: { type: text, label: Client ID, required: true, secret: false }
+      clientSecret: { type: text, label: Client secret, required: true }
+    scheme: { kind: basic, username: clientId, password: clientSecret }
+member: member.yaml
+```
+
+```yaml title="connection/member.yaml"
+label: Fitness account
+description: Sends your activities to your company's rules.
+oauth:
+  authorize: https://auth.example.com/oauth2/authorize
+  token: https://api.example.com/oauth2/token
+  scopes: [activities.read]
+  client: { id: clientId, secret: clientSecret }
+config:
+  companyId: { type: company, label: Company receiving your data, required: true }
+afterConnect:
+  action: register_member
+  output:
+    userId: meta
+```
+
+```yaml title="schedules/sync-members/schedule.yaml"
+schedule: sync_members
+label: Sync connected members
+description: Reads each connected member's new activities every hour.
+every: 1h
+forEach: userConnection
+action: sync_member
+```
+
+```yaml title="actions/sync-member/rule.yaml (part)"
+  - id: fetch
+    type: CALL_WEBHOOK
+    name: New activities
+    contextKey: activities
+    config:
+      method: GET
+      url: "https://api.example.com/v1/activities?user={{ trigger.data.subject.meta.userId }}"
+      headers: { Authorization: "Bearer {{ userConnection.accessToken }}" }
+```
+
+Połączenie organizacji przechowuje klienta OAuth, `member.yaml` opisuje, jak łączą się członkowie, a oba hosty logowania trafiają do `permissions.network`. `afterConnect` jest wymagane: jego akcja uruchamia się, gdy członek się łączy, a jej wyjście `meta` harmonogram odczytuje potem jako `trigger.data.subject.meta.userId`. `{{ userConnection.accessToken }}` działa tylko w akcji, którą uruchamia `afterConnect`, `beforeDisconnect` albo harmonogram z `forEach: userConnection`, nigdy w kroku reguły, akcji bloku ani poleceniu rekordu.
+
+Więcej: [Dane z konta każdego członka](/docs/pl/developer/extensions/member-accounts), [Połączenia członków](/docs/pl/developer/extensions/reference/member-connections), [Testy](/docs/pl/developer/extensions/reference/tests) dla przypadków z `userConnection` i `credentialRevoked`.
+
+## Obsługa nieudanego wywołania [#handle-a-failed-call]
+
+Przyda się, gdy jeden status błędu jest zwykłą odpowiedzią, na przykład `404` dla klienta, którego CRM nie zna.
+
+```yaml title="actions/find-customer-safe/rule.yaml"
+entryStepId: call
+steps:
+  - id: call
+    type: CALL_WEBHOOK
+    name: Find customer
+    contextKey: answer
+    config:
+      url: "https://api.example.com/v1/customers/by-email?email={{ trigger.data.email }}"
+      method: GET
+      headers: { Authorization: "Bearer {{ connection.token }}" }
+  - id: shape
+    type: RUN_SCRIPT
+    name: Keep the name
+    contextKey: output
+    config:
+      code: { $file: shape.js }
+  - id: is_404
+    type: CONDITION
+    name: Unknown customer (404)?
+    config:
+      value1: "{{ error.httpStatus }}"
+      operator: EQUALS
+      value2: 404
+  - id: not_found
+    type: SAVE_TO_CONTEXT
+    name: Nothing found
+    contextKey: output
+    config:
+      value: { found: false, name: null }
+  - id: refused
+    type: STOP
+    name: The CRM refused
+    config:
+      outcome: failed
+      message: "The CRM answered HTTP {{ error.httpStatus }}."
+edges:
+  - { fromStepId: call, toStepId: shape }
+  - { fromStepId: call, toStepId: is_404, branchKey: error }
+  - { fromStepId: is_404, toStepId: not_found, branchKey: "true" }
+  - { fromStepId: is_404, toStepId: refused, branchKey: "false" }
+```
+
+```yaml title="actions/find-customer/tests.yaml (part)"
+- name: a refused token fails
+  input: { email: ada@example.com }
+  connection: { token: wrong-token }
+  http:
+    - request: { method: GET, url: https://api.example.com/v1/customers?email=ada@example.com }
+      response: { status: 401 }
+  fails: { status: 401 }
+
+- name: a 429 is reported as rate limited
+  input: { email: ada@example.com }
+  connection: { token: test-token }
+  http:
+    - request: { method: GET, url: https://api.example.com/v1/customers?email=ada@example.com }
+      response: { status: 429, headers: { retry-after: "30" } }
+  rateLimited: { status: 429 }
+```
+
+Podłącz wyjście błędu wywołania (`branchKey: error`) i odczytaj tam `{{ error.httpStatus }}`. Przechwycony tam błąd nie wynosi już swojego statusu poza akcję, więc status, który kończy się na `STOP`, testujesz przez `fails: true`, a nie `fails: { status: 500 }`. Wywołanie, którego błędu nie przechwycisz, kończy akcję błędem, co testuje drugi plik; reguła organizacji widzi wtedy na wyjściu błędu `EXTENSION_ACTION_FAILED` albo `EXTENSION_ACTION_RATE_LIMITED`.
+
+Więcej: [Gdy krok się nie powiedzie](/docs/pl/developer/extensions/reference/actions#when-a-step-fails), [Krawędzie](/docs/pl/developer/extensions/reference/rule-files#edges), [Testy](/docs/pl/developer/extensions/reference/tests).
+
+## Przekształcenie odpowiedzi skryptem [#reshape-an-answer-with-a-script]
+
+Przyda się, gdy odpowiedź usługi nie jest wynikiem, którego potrzebujesz.
+
+```yaml title="actions/find-customer-safe/rule.yaml (part)"
+  - id: shape
+    type: RUN_SCRIPT
+    name: Keep the name
+    contextKey: output
+    config:
+      code: { $file: shape.js }
+```
+
+```js title="actions/find-customer-safe/shape.js"
+/** @type {import('../../.opero/types').StepScript<'find_customer_safe'>} */
+export default function shape({ context }) {
+  const customer = context.answer.body;
+  return { found: true, name: customer.name ?? null };
+}
+```
+
+```yaml title="actions/find-customer-safe/action.yaml (part)"
+output:
+  found: { type: boolean, label: Found }
+  name: { type: text, label: Name, nullable: true }
+```
+
+Krok **Uruchom skrypt** odczytuje wcześniejsze wyniki z `context.<contextKey>` i zwraca wynik kroku. Przy `contextKey: output` zwrócona wartość jest sprawdzana z polami wyjściowymi akcji. Skrypt nie ma dostępu do sieci ani do bazy danych: wywołaj usługę krokiem **Wywołaj webhook** przed nim, a rekordy odczytaj krokiem danych.
+
+Więcej: [Skrypty](/docs/pl/developer/extensions/reference/scripts), [Krok, który tylko liczy](/docs/pl/developer/extensions/calculating-step).
+
+## Odczyt i zapis własnych rekordów paczki [#read-the-packages-own-records-and-write-back]
+
+Przyda się, gdy paczka przechowuje rekordy we własnym obiekcie, a krok je zmienia.
+
+```yaml title="extension.yaml (part)"
+requires:
+  modules: [rules, objects]
+permissions:
+  data:
+    - scope: records:read
+      reason: Reads the customers the package keeps.
+    - scope: records:write
+      reason: Marks customers as synced.
+
+objects:
+  - objects/customers
+```
+
+```yaml title="actions/mark-customers/rule.yaml"
+entryStepId: fetch
+steps:
+  - id: fetch
+    type: FETCH_RECORDS
+    name: New customers
+    contextKey: customers
+    config:
+      moduleKey: x-crm-ext
+      objectKey: customers
+      filters:
+        - { field: status, operator: eq, value: new }
+      limit: 1
+  - id: mark
+    type: UPDATE_RECORD
+    name: Mark as synced
+    config:
+      target: "{{ customers.rows[0].id }}"
+      targetModuleKey: x-crm-ext
+      targetObjectKey: customers
+      fieldUpdates: { status: synced }
+  - id: done
+    type: SAVE_TO_CONTEXT
+    name: Done
+    contextKey: output
+    config:
+      value: { done: true }
+edges:
+  - { fromStepId: fetch, toStepId: mark }
+  - { fromStepId: mark, toStepId: done }
+```
+
+```yaml title="actions/mark-customers/tests.yaml"
+- name: the new customer is marked
+  effects:
+    - request: { step: FETCH_RECORDS, objectKey: customers }
+      response:
+        rows: [{ id: 7d1c2a34-0000-4000-8000-000000000001, email: ada@example.com, status: new }]
+        rowCount: 1
+        truncated: false
+    - request:
+        step: UPDATE_RECORD
+        targetObjectKey: customers
+        fieldUpdates: { status: synced }
+  returns: { done: true }
+```
+
+Każdy krok danych potrzebuje swojego zakresu w `permissions.data` i podaje moduł oraz obiekt dosłownie. Kroki danych działają w firmie reguły, która używa twojego kroku. Paczkę z jakimkolwiek zakresem danych instaluje właściciel organizacji.
+
+Więcej: [Paczka z własnymi danymi](/docs/pl/developer/extensions/own-data), [Kroki danych](/docs/pl/developer/extensions/reference/data-steps), [Uprawnienia do danych](/docs/pl/developer/extensions/reference/data-permissions).
+
+## Webhook, który tworzy rekord [#turn-a-webhook-into-a-record]
+
+Przyda się, gdy usługa sama wywołuje Opero, kiedy coś się zmienia, a każde wywołanie ma stać się rekordem.
+
+```yaml title="connection/connection.yaml (part)"
+    fields:
+      token: { type: text, label: API token, required: true }
+      webhookSecret: { type: text, label: Webhook secret, required: true }
+```
+
+```yaml title="hooks/customer-updates/hook.yaml"
+hook: customer_updates
+label: Customer updates
+description: The CRM calls this URL when a customer changes.
+action: receive_customer
+forEach: company
+verify:
+  kind: hmac_sha256
+  header: X-Crm-Signature
+  secret: webhookSecret
+  prefix: "sha256="
+dedupe: { header: X-Crm-Delivery }
+respond: 202
+body:
+  email: { type: text, required: true }
+  name: { type: text }
+```
+
+```yaml title="actions/receive-customer/action.yaml"
+action: receive_customer
+label: Receive a customer
+description: Stores the customer the CRM sends.
+run: rule.yaml
+tests: tests.yaml
+```
+
+```yaml title="actions/receive-customer/rule.yaml"
+entryStepId: create
+steps:
+  - id: create
+    type: CREATE_RECORD
+    name: Store the customer
+    contextKey: output
+    config:
+      targetModuleKey: x-crm-ext
+      targetObjectKey: customers
+      fieldMapping:
+        email: "{{ trigger.data.request.body.email }}"
+        name: "{{ trigger.data.request.body.name }}"
+        status: new
+edges: []
+```
+
+```yaml title="extension.yaml (part)"
+# permissions.data zawiera records:write, jak w poprzednim przepisie.
+hooks:
+  - hooks/customer-updates
+```
+
+Webhook sprawdza podpis sekretem z połączenia. Jego akcja nie deklaruje wejścia: dostaje [wejście webhooka](/docs/pl/developer/extensions/reference/values#webhook-input) (`hook`, `request`, `subject`, `deliveryId`), a jej test przekazuje to wejście razem z efektem `CREATE_RECORD`. `forEach: company` daje każdej firmie własny adres, a rekord trafia do tej firmy; krok danych kończy się błędem w uruchomieniu bez firmy.
+
+Więcej: [Webhook z usługi](/docs/pl/developer/extensions/webhook-from-a-service), [Webhooki](/docs/pl/developer/extensions/reference/hooks).
+
+## Przycisk na rekordzie [#put-a-button-on-a-record]
+
+Przyda się, gdy członkowie mają uruchamiać akcję ze strony rekordu.
+
+```yaml title="extension.yaml (part)"
+permissions:
+  company:
+    send:
+      label: Send customers to the CRM
+      description: Send a customer to the CRM from its page.
+      reason: Only people allowed to change the CRM should press Send.
+```
+
+```yaml title="actions/send-customer/action.yaml"
+action: send_customer
+label: Send to the CRM
+description: Sends one customer to the CRM.
+output:
+  message: { type: text, label: Message }
+run: rule.yaml
+tests: tests.yaml
+expose:
+  recordCommand:
+    permission: send
+    targets: [{ object: customers }]
+    icon: send
+    confirm: { title: Send to the CRM, message: Send this customer to the CRM? }
+    result: { message: message }
+```
+
+```yaml title="actions/send-customer/rule.yaml (part)"
+    config:
+      url: https://api.example.com/v1/customers
+      method: POST
+      headers: { Authorization: "Bearer {{ connection.token }}" }
+      body: { reference: "{{ trigger.record.id }}" }
+```
+
+Polecenie wskazuje uprawnienie paczki, które organizacja nadaje przez role, i nie może zgłaszać zdarzeń ani używać tokenu członka. Rekord przychodzi jako odwołanie, `{{ trigger.record.id }}`; żeby odczytać jego wartości, pobierz go krokiem `FETCH_RECORDS`. Przypadek testowy podaje go jako `record: { type: custom_record, id: rec-1, object: customers }`.
+
+Więcej: [Blok, przycisk i link](/docs/pl/developer/extensions/blocks-and-actions), [Akcje bloków i polecenia rekordów](/docs/pl/developer/extensions/reference/member-actions), [Uprawnienia paczki](/docs/pl/developer/extensions/reference/package-permissions).
+
+## Zdarzenie dla reguł organizacji [#raise-an-event-for-the-organizations-rules]
+
+Przyda się, gdy reguły organizacji mają startować, kiedy coś dzieje się w usłudze.
+
+```yaml title="triggers/customer-changed/trigger.yaml"
+trigger: customer_changed
+label: Customer changed
+description: A customer is new or changed in the CRM.
+data:
+  id: { type: text, label: Customer, required: true }
+  name: { type: text, label: Name, required: true }
+  status: { type: select, label: Status, options: [lead, active, lost], required: true }
+config:
+  status: { type: select, label: Only this status, options: [lead, active, lost], match: status }
+example: { id: c-1, name: Ada, status: active }
+```
+
+```yaml title="schedules/sync-customers/schedule.yaml"
+schedule: sync_customers
+label: Sync customers
+description: Reads the changed customers every hour.
+every: 1h
+forEach: company
+action: sync_customers
+```
+
+```yaml title="actions/sync-customers/rule.yaml"
+entryStepId: fetch
+steps:
+  - id: fetch
+    type: CALL_WEBHOOK
+    name: Customers
+    contextKey: customers
+    config:
+      url: "https://api.example.com/v1/customers?company={{ trigger.data.subject.companyId }}"
+      method: GET
+      headers: { Authorization: "Bearer {{ connection.token }}" }
+  - id: emit
+    type: EMIT_EVENT
+    name: Raise customer events
+    contextKey: output
+    config:
+      event: customer_changed
+      items: "{{ customers.body.items }}"
+      key: id
+      dedupe: true
+edges:
+  - { fromStepId: fetch, toStepId: emit }
+```
+
+```yaml title="actions/sync-customers/tests.yaml"
+- name: a new customer raises an event
+  input: { subject: { kind: company, companyId: co_1 }, lastSucceededAt: null, firstRun: true }
+  connection: { token: test-token }
+  http:
+    - request:
+        method: GET
+        url: https://api.example.com/v1/customers?company=co_1
+      response:
+        status: 200
+        body: { items: [{ id: c-1, name: Ada, status: active }] }
+  events:
+    - { event: customer_changed, key: c-1, data: { id: c-1, name: Ada, status: active } }
+  returns: { emitted: 1, unchanged: 0 }
+```
+
+Akcja harmonogramu zgłasza zdarzenia wyzwalacza krokiem `EMIT_EVENT` i deklaruje w `input.yaml` [wejście harmonogramu](/docs/pl/developer/extensions/reference/values#schedule-input) (`subject`, `lastSucceededAt`, `firstRun`). `EMIT_EVENT` zwraca `{ emitted, unchanged }`; dzięki `key: id` i `dedupe: true` element zgłoszony wcześniej z tymi samymi danymi nie jest zgłaszany ponownie. Akcja webhooka zgłasza zdarzenia tak samo, z `trigger.data.request.body`; kroki reguł, sprawdzenia połączenia, akcje bloków i polecenia rekordów nie mogą zgłaszać zdarzeń.
+
+Więcej: [Zdarzenia z usługi](/docs/pl/developer/extensions/scheduled-events), [Wyzwalacze](/docs/pl/developer/extensions/reference/triggers), [Zgłaszanie zdarzeń](/docs/pl/developer/extensions/reference/raising-events), [Harmonogramy](/docs/pl/developer/extensions/reference/schedules).

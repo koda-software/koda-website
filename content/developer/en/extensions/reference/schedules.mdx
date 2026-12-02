@@ -3,7 +3,7 @@ title: Schedules
 description: Run an action of the package on its own at a fixed interval with schedule.yaml, once for the installation, for each company or for each connected member.
 ---
 
-A schedule runs one of the package's actions on its own, at a fixed interval, without any rule of the organization. Use it to read a service regularly and [raise events](/docs/en/developer/extensions/reference/raising-events) for what is new or changed. The guides [Events from a service](/docs/en/developer/extensions/scheduled-events) and [Data from each member's account](/docs/en/developer/extensions/member-accounts) each build one.
+A schedule runs one of the package's actions on its own, at a fixed interval, without any rule of the organization. It is a folder `schedules/<folder>` with a `schedule.yaml`, listed under `schedules` in `extension.yaml` or a module's `module.yaml`. [Events](/docs/en/developer/extensions/concepts/events) explains the idea. The guides [Events from a service](/docs/en/developer/extensions/scheduled-events) and [Data from each member's account](/docs/en/developer/extensions/member-accounts) each build one.
 
 ```yaml title="schedules/sync-orders/schedule.yaml"
 schedule: sync_orders
@@ -14,7 +14,7 @@ forEach: company
 action: sync_orders
 ```
 
-Each schedule is a folder `schedules/<folder>` with a `schedule.yaml`, listed under `schedules` in `extension.yaml` or a module's `module.yaml`. `opero-ext add schedule <name> --action <action>` writes both.
+`opero-ext add schedule <name> --action <action>` writes the folder and lists it.
 
 ## schedule.yaml
 
@@ -46,7 +46,7 @@ Each schedule is a folder `schedules/<folder>` with a `schedule.yaml`, listed un
     },
     action: {
       type: 'string',
-      description: 'The action each run runs: an action of the package that is not exposed in any way.',
+      description: 'The name of the action each run runs, written like the schedule\'s name. See The schedule\'s action.',
       required: true,
     },
   }}
@@ -64,13 +64,24 @@ A package has at most 10 schedules.
 | `company` | Each active company of the organization. | That company. |
 | `userConnection` | Each member who connected their account through the package's [member connection](/docs/en/developer/extensions/reference/member-connections). | The company the member chose; none when the member connection has no company field. |
 
-[Data steps](/docs/en/developer/extensions/reference/data-steps) work in the run's company, and events the run raises go to it. A new company or a newly connected member gets its first run within the first interval after Opero notices it, within a minute; one that becomes inactive, is deleted or disconnects has no more runs.
+[Data steps](/docs/en/developer/extensions/reference/data-steps) work in the run's company, and events the run raises go to it.
 
-`forEach: userConnection` needs a member connection, and its action must be a member action, one that uses `{{ userConnection.<field> }}`.
+Opero notices a new company or a newly connected member within a minute. Its first run comes within the first interval after that. A company that becomes inactive or is deleted has no more runs, and neither has a member who disconnects.
+
+## The schedule's action
+
+The action is one of the package's own, and nothing may expose it.
+
+| Rule | Detail |
+| --- | --- |
+| Not exposed | It is not a rule step, a block action or a record command. |
+| Not a webhook's action | A [webhook's action](/docs/en/developer/extensions/reference/hooks#the-webhooks-action) takes the webhook input, so a schedule cannot run it. |
+| Member action or not | With `forEach: userConnection` the package needs a member connection, and the action must use `{{ userConnection.<field> }}`. With any other `forEach` it must not. |
+| Input | Its `input` must accept [what the schedule passes](#the-input-each-run-receives). This is checked at upload. |
 
 ## The input each run receives
 
-Opero fills in the action's input. A rule file reads it as `{{ trigger.data.… }}`, a script as `input`:
+Opero fills in the action's input. A rule file reads it as `{{ trigger.data.… }}`, a script as `input`. [Values](/docs/en/developer/extensions/reference/values#schedule-input) shows where it sits among the other values.
 
 <Tabs items={['company', 'installation', 'userConnection']}>
 <Tab value="company">
@@ -112,15 +123,20 @@ firstRun: false
 </Tab>
 </Tabs>
 
-| Field | Meaning |
-| --- | --- |
-| `subject.kind` | The schedule's `forEach`. |
-| `subject.companyId` | The run's company, or `null`. |
-| `subject.userId`, `credentialId`, `config`, `meta` | For a member only: who it is, their connection, their form and the public values `afterConnect` stored. Never their token. |
-| `lastSucceededAt` | When this subject's last successful run finished, or `null` before the first one. Ask the service for what changed since, with some overlap, and let [dedupe](/docs/en/developer/extensions/reference/raising-events#dedupe) leave out what was already raised. |
-| `firstRun` | `true` until this subject has had a successful run, for example to read a longer period the first time. |
+| Field | Type | Present for | Meaning |
+| --- | --- | --- | --- |
+| `subject.kind` | text | every `forEach` | The schedule's `forEach`. |
+| `subject.companyId` | text or `null` | every `forEach` | The run's company, or `null`. |
+| `subject.userId` | text | `userConnection` | The member. |
+| `subject.credentialId` | text | `userConnection` | The member's connection. Never their token. |
+| `subject.config` | object | `userConnection` | What the member filled in on the connection's form. |
+| `subject.meta` | object | `userConnection` | The public values `afterConnect` stored. |
+| `lastSucceededAt` | date and time, or `null` | every `forEach` | When this subject's last successful run finished; `null` before the first one. |
+| `firstRun` | boolean | every `forEach` | `true` until this subject has had a successful run. Use it to read a longer period the first time. |
 
-The action's `input` must accept this. Declare it as a field list, or give a JSON Schema file that leaves `subject` open:
+Ask the service for what changed since `lastSucceededAt`, with some overlap. [Dedupe](/docs/en/developer/extensions/reference/raising-events#dedupe) leaves out what was already raised.
+
+The action's `input` must accept this input. Declare it as a field list, or give a JSON Schema file that leaves `subject` open:
 
 ```yaml title="actions/sync-orders/action.yaml (part)"
 input:
@@ -135,24 +151,30 @@ input:
   firstRun: { type: boolean, required: true }
 ```
 
-A field list closes the object, so for `forEach: userConnection` it must also name `userId`, `credentialId`, `config` and `meta`; an open schema file is simpler there.
+A field list closes the object. For `forEach: userConnection` it must also name `userId`, `credentialId`, `config` and `meta`, so an open schema file is simpler there. The upload check does not look inside `config` and `meta`.
 
 ## Who the run acts as
 
-A schedule run is a run of the action's installed rule, started by the extension itself, and it shows in that rule's history. It acts as the extension, with the [data scopes](/docs/en/developer/extensions/reference/data-permissions) the administrator agreed to, the extension's [settings](/docs/en/developer/extensions/reference/settings) and its connection. A run over member connections also has that member's values, and only that member's.
+A schedule run acts as the extension, never as a member of the organization. It is a run of the action's installed rule, started by the extension itself, and it shows in that rule's history.
+
+The run has the [data scopes](/docs/en/developer/extensions/reference/data-permissions) the administrator agreed to, the extension's [settings](/docs/en/developer/extensions/reference/settings) and its connection. A run over member connections also has that member's values, and only that member's.
 
 ## When it runs
 
-Each subject runs once per interval, at most once at a time, also when Opero runs on several servers. Its first run comes within the first interval after install, spread so that subjects do not all start at the same minute. The next run is counted from the end of the previous one:
+Each subject runs once per interval, and at most once at a time, also when Opero runs on several servers. Its first run comes within the first interval after install, spread so that subjects do not all start at the same minute. The next run is counted from the end of the previous one:
 
 | How the run ended | Next run |
 | --- | --- |
 | Success | One interval later. |
 | Rate limit: a request was answered `429` | After the service's `Retry-After`, or else `RateLimit-Reset`; 15 minutes when it gave none; never later than one interval. Not counted as a failure. |
 | Failure: an HTTP error, an input or output that does not match, a failed step | After 15 minutes, then 30 minutes, 1 hour and so on, doubling, never later than one interval. |
-| A member's token was refused (`401` to a request that carried it) | Not until the member connects again; see [A refused token](/docs/en/developer/extensions/reference/member-connections#a-refused-token). |
+| A member's token was refused (`401` to a request that carried it) | Not until the member connects again. See [A refused token](/docs/en/developer/extensions/reference/member-connections#a-refused-token). |
 
-Missed intervals are never made up: a subject that waited for several intervals runs once. A member is skipped, without a failure, while they have not chosen a company, the chosen company is no longer theirs, or their connection waits for them to connect again. While the extension does not run, its schedules run nothing; when it runs again, each due subject runs once.
+Missed intervals are never made up: a subject that waited for several intervals runs once.
+
+A member is skipped, without a failure, while they have not chosen a company, the chosen company is no longer theirs, or their connection waits for them to connect again.
+
+While the extension does not run, its schedules run nothing. When it runs again, each due subject runs once.
 
 ## Upgrades
 
@@ -166,14 +188,18 @@ Uninstalling stops every schedule. What the administrator sees is in [Upgrade an
 
 ## Translations
 
-The texts go under `schedules.<schedule>`: `label` and `description`. See [Translations](/docs/en/developer/extensions/reference/translations#translatable-keys).
+The texts go under `schedules.<schedule>` in `locales/`: `label` and `description`. See [Translations](/docs/en/developer/extensions/reference/translations#translatable-keys).
 
 ## Problems
 
 | Code | Cause | Fix |
 | --- | --- | --- |
-| `schedule.invalid` | An unknown key, an `every` or `forEach` that is not one of the listed values, `forEach: userConnection` without a member connection or with an action that is not a member action, an action input that does not accept what the schedule passes (the message gives the first difference), or more than 10 schedules. | Fix the key, or the action's input. |
+| `schedule.invalid` | An unknown key, a missing required key, a `schedule` or `action` that is not a valid name, a text over its length, or an `every` or `forEach` that is not one of the listed values. | Fix the key the message names. |
+| `schedule.invalid` | `forEach: userConnection` without a member connection, or with an action that is not a member action. | Add the member connection, or use `{{ userConnection.<field> }}` in the action. |
+| `schedule.invalid` | The action's input does not accept what the schedule passes. The message gives the first difference. | Fix the action's `input`. |
+| `schedule.invalid` | More than 10 schedules. | Remove schedules. |
 | `schedule.action_unknown` | `action` names no action of the package. | Fix the name, or add the action. |
 | `schedule.action_exposed` | The action is exposed as a rule step, a block action or a record command. | Give the schedule its own action that nothing exposes. |
 | `action.member_outside_member_run` | A member action is run by a schedule that is not `forEach: userConnection`. | Use `forEach: userConnection`. |
+| `hook.action_shared` | The schedule's action is also a webhook's action. Reported at the `hook.yaml`. | Give the schedule and the webhook an action each. |
 | `name.duplicate` | Two schedules with the same name. | Rename one. |

@@ -17,6 +17,9 @@ export const developer = defineDocs({
     // which would copy every screenshot into the public /_next/static/media.
     mdxOptions: applyMdxPreset({ remarkImageOptions: false }),
   },
+  // Only the locale folders' meta.json files. content/developer/data holds generator input
+  // (the rule-step snapshot), which is not a page tree meta file.
+  meta: { files: ['en/**/meta.json', 'pl/**/meta.json'] },
 });
 
 export default defineConfig();

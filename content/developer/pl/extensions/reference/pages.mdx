@@ -1,0 +1,138 @@
+---
+title: Strony
+description: Sprawdź każdy klucz page.yaml, to, co może zawierać układ strony, i kody problemów strony obszaru roboczego.
+---
+
+Strona to osobny ekran w obszarze roboczym, który członkowie otwierają z menu. Łączy listy, formularze, bloki i liczniki. Każda strona to folder z plikiem `page.yaml` i plikiem układu, wymieniony w `pages` w `extension.yaml` albo w `module.yaml`. Paczka ma najwyżej 50 stron.
+
+Pojęcie wyjaśnia strona [Z czego korzystają członkowie](/docs/pl/developer/extensions/concepts/member-features). Stronę buduje przewodnik [Formularze, listy i strony](/docs/pl/developer/extensions/workspace-screens).
+
+![Strona Shop w obszarze roboczym: licznik otwartych zamówień, lista, blok podsumowania i formularz nowego zamówienia](/docs/developer/_assets/extensions/workspace-screens/shop-page.webp)
+
+<Files>
+  <Folder name="pages" defaultOpen>
+    <Folder name="orders" defaultOpen>
+      <File name="page.yaml" />
+      <File name="layout.yaml" />
+    </Folder>
+  </Folder>
+</Files>
+
+```yaml title="pages/orders/page.yaml"
+page: orders                     # installed with the slug x-shop-orders
+title: Orders
+description: Open orders and how many there are.
+surface: workspace
+layout: layout.yaml
+```
+
+`opero-ext add page <name>` zapisuje folder startowy i dopisuje go do listy.
+
+## page.yaml [#pageyaml]
+
+<TypeTable
+  type={{
+    page: {
+      type: 'string',
+      description: 'Nazwa: słowa z małych liter i cyfr połączone pojedynczym -, zaczyna się od litery, do 41 znaków. Unikalna w paczce. Slug strony to x-<key>-<page>.',
+      required: true,
+    },
+    title: {
+      type: 'string',
+      description: 'Od 1 do 200 znaków. Do przetłumaczenia.',
+      required: true,
+    },
+    description: {
+      type: 'string',
+      description: 'Od 1 do 2000 znaków. Do przetłumaczenia.',
+    },
+    surface: {
+      type: '"workspace"',
+      description: 'Gdzie strona jest pokazywana. workspace to jedyna wartość.',
+      default: 'workspace',
+    },
+    layout: {
+      type: 'string',
+      description: 'Plik układu strony, plik .yaml w folderze strony.',
+      required: true,
+    },
+  }}
+/>
+
+Slug `x-<key>-<page>` musi składać się ze słów z małych liter i cyfr połączonych pojedynczym `-` i mieć najwyżej 120 znaków. Rozszerzenie, którego klucz zawiera `--` albo kończy się na `-`, nie może więc dostarczać stron.
+
+## Układ [#the-layout]
+
+Plik układu mówi, które komponenty strona pokazuje i gdzie. Listy, bloki, formularze i zapytania paczki wskazuje się odwołaniami.
+
+```yaml title="pages/orders/layout.yaml"
+schemaVersion: 2
+regions:
+  main:
+    - id: open
+      kind: component
+      component: page.counter
+      config:
+        savedQueryId: { $ref: "query:open_count" }
+        valueTemplate: "{{ value }}"
+    - id: list
+      kind: component
+      component: layout.customList
+      config:
+        customListId: { $ref: "list:open-orders" }
+    - id: summary
+      kind: component
+      component: custom_block
+      config:
+        customBlockId: { $ref: "block:order_summary" }
+        inputs: { title: Today }
+    - id: new_order
+      kind: component
+      component: page.form
+      config:
+        formId: { $ref: "form:orders.order" }
+        capability: CREATE
+    - id: shop
+      kind: component
+      component: layout.button
+      config:
+        label: Open the shop
+        action: open_url
+        url: "https://shop.example.test/admin"
+```
+
+Każdy węzeł, komponent i klucz opisuje sekcja [Pliki układu](/docs/pl/developer/extensions/reference/screens#layout-files). Składnię odwołań opisuje sekcja [Odwołania](/docs/pl/developer/extensions/reference/screens#references), a adresy, które może otwierać przycisk, sekcja [Adresy URL](/docs/pl/developer/extensions/reference/screens#urls). Strona może też deklarować parametry URL; zobacz [Parametry strony](/docs/pl/developer/extensions/reference/screens#page-parameters).
+
+## Zainstalowana strona [#the-installed-page]
+
+Strona jest instalowana jako zarządzana strona własna (Custom Page) organizacji, ze slugiem `x-<key>-<page>`. Paczka nie umieszcza jej w żadnym menu: administrator dodaje ją do menu firmy. Strona jest tylko do odczytu i zmienia się tylko przy aktualizacji. Jej udostępnienie, odbiorcy i menu pozostają w gestii organizacji. Organizacja nie może utworzyć strony ze slugiem zaczynającym się od `x-` ani nadać jej takiego sluga.
+
+Zobacz [Zasoby zarządzane](/docs/pl/extensions/after-install#managed-assets), a to, kto widzi stronę po instalacji, w sekcji [Po instalacji](/docs/pl/developer/extensions/workspace-screens#after-install).
+
+## Aktualizacje [#upgrades]
+
+| Zmiana w nowej wersji | Co się dzieje | Kod |
+| --- | --- | --- |
+| Zmienił się układ | Jest publikowany jako nowa wersja. | |
+| Usunięto stronę, którą otwierają menu organizacji | Jest archiwizowana, a pozycje menu są ukrywane. Ostrzeżenie. | `page.in_use` |
+
+Odinstalowanie archiwizuje strony. Ponowna instalacja przywraca je pod tymi samymi identyfikatorami. Co widzi administrator, opisuje strona [Aktualizacja i odinstalowanie](/docs/pl/extensions/upgrade-and-uninstall#what-a-new-version-can-change).
+
+## Tłumaczenia [#translations]
+
+| Klucz w `locales/<język>.yaml` | Tekst |
+| --- | --- |
+| `pages.<page>.title` | `title` |
+| `pages.<page>.description` | `description` |
+
+Teksty z pliku układu zapisuje się w nim, według języka; zobacz [Układy, odwołania i adresy URL](/docs/pl/developer/extensions/reference/screens#translations). Format pliku opisuje strona [Tłumaczenia](/docs/pl/developer/extensions/reference/translations).
+
+## Problemy [#problems]
+
+| Kod | Przyczyna | Rozwiązanie |
+| --- | --- | --- |
+| `page.invalid` | Nieznany klucz, klucz o złej strukturze, slug `x-<key>-<page>`, który nie jest poprawnym slugiem albo ma ponad 120 znaków, `layout`, który nie jest plikiem `.yaml` z folderu strony, plik układu bez `schemaVersion: 2` i mapowania `regions` albo więcej niż 50 stron. | Popraw klucz wskazany w komunikacie. |
+| `name.duplicate` | Dwie strony paczki mają tę samą nazwę `page`. | Zmień nazwę jednej. |
+| `manifest.missing_file` | Pliku układu nie ma w paczce. | Dodaj plik albo popraw `layout`. |
+| `layout.ref_invalid`, `layout.ref_position`, `layout.ref_unknown`, `layout.reference_unsupported`, `layout.host_not_declared` | Odwołanie, identyfikator albo adres URL w pliku układu łamie zasadę. | Zobacz [Układy, odwołania i adresy URL](/docs/pl/developer/extensions/reference/screens#problems). |
+| `layout.save_validation` | W przeglądzie instalacji: układu nie da się zapisać tak, jak zapisuje go edytor stron, na przykład komponent z nieznanym kluczem w `config`. Blokuje instalację. | Popraw układ zgodnie z komunikatem. |

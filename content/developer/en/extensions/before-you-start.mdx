@@ -3,7 +3,9 @@ title: Before you start
 description: "What you need to build an Opero extension and to install it, how to get the opero-ext tool, and what an extension cannot do yet."
 ---
 
-An extension is a folder of YAML files and scripts that you check and pack with a command-line tool, then upload to an organization. This page lists what you need for each half of that work.
+An extension is a folder of YAML files and scripts that you check and pack with a command-line tool, then upload to an organization. This page lists what you need to build one and to install one, and says when an extension is the wrong tool.
+
+How the parts of a package work together is explained in the [concepts](/docs/en/developer/extensions/concepts/packages), which follow the tutorial.
 
 ## To build
 
@@ -13,7 +15,7 @@ An extension is a folder of YAML files and scripts that you check and pack with 
 | An editor with YAML support | Optional. The folder `init` writes tells VS Code (with the YAML extension) which schema each file follows, so keys complete as you type. |
 | The service's API documentation | The exact URLs, how the service authenticates and what it answers. |
 | A test credential for that service | Only for the final live check. The package's own tests do not need it. |
-| The **Extension authoring** module | Only for `opero-ext test` (the tests on Opero) and `opero-ext pull` (export). Uploading and installing do not need it. |
+| The **Extension authoring** module | Only for `opero-ext test` (the tests on Opero), `opero-ext pull` (export) and `opero-ext docs` (these pages). Uploading and installing do not need it. |
 
 ## To install
 
@@ -47,16 +49,16 @@ irm https://hub.kodasoft.pl/extension-cli/install.ps1 | iex
 Check it with `opero-ext version`, which prints the version and the platform. Keep it current with `opero-ext update`, which checks the release's signature. [Command-line tool](/docs/en/developer/extensions/reference/cli#install) lists the platforms and what to do when a browser download is blocked.
 
 <Callout title="Licence">
-**Extension authoring** is a separate licensed module, off by default. Without it, `opero-ext test` and `opero-ext pull` stop with exit 4; everything else works. An administrator switches it on in the organization's modules when the licence includes it.
+**Extension authoring** is a separate licensed module, off by default. Without it, `opero-ext test`, `opero-ext pull` and `opero-ext docs` stop with exit 4. Everything else works. An administrator switches it on in the organization's modules when the licence includes it.
 </Callout>
 
 ## Know the rule builder first
 
-A rule file is a rule written as text, so it helps to have built one rule in Opero with a **Call webhook** step. Read [Rules](/docs/en/opero/07-automatyzacja/reguly-wprowadzenie) and [Actions](/docs/en/opero/07-automatyzacja/akcje) if you have not.
+A rule file is a rule written as text. Build one rule in Opero with a **Call webhook** step before you write one. [Rules](/docs/en/opero/07-automatyzacja/reguly-wprowadzenie) and [Actions](/docs/en/opero/07-automatyzacja/akcje) show how.
 
 ## Choose the right tool for the job
 
-An extension is not always the lightest answer.
+An extension is not always the lightest answer. Each kind of part is explained in the [concepts](/docs/en/developer/extensions/concepts/packages).
 
 | You want to | Use |
 | --- | --- |
@@ -71,11 +73,11 @@ An extension is not always the lightest answer.
 
 | You cannot | Do this instead |
 | --- | --- |
+| Call an outside service or read data from a script | A script has no network and no data helpers. Make the call with a **Call webhook** step (`CALL_WEBHOOK`) and read data with a data step, then reshape the result in a script that reads it from `context`. See [Rule files](/docs/en/developer/extensions/reference/rule-files) and [Scripts](/docs/en/developer/extensions/reference/scripts). |
 | Reach the organization's own objects | A package reads and writes only its own objects and contractors. The rule that uses your step does other record work with the result. |
 | Place anything in a menu | An administrator adds the package's pages to a menu. |
 | Bring forms for objects that are not its own, public forms, portal pages, or list actions that run a rule or a script | Build them in the organization. |
 | Send from a mailbox, or bring email and document templates | Email goes through the installation's email service; documents use a template the organization picks. |
-| Receive webhooks | Read the service on a [schedule](/docs/en/developer/extensions/reference/schedules). Incoming webhooks are planned. |
 | Raise events from a step | Raise them from a schedule run, a member connection hook or a webhook's action. |
 | Run on a cron expression, or at an interval the administrator picks | Choose one of the seven fixed intervals of a schedule. |
 | Renew a member's token | The member connects again when the service stops accepting it. |
@@ -90,5 +92,8 @@ An extension is not always the lightest answer.
 <Cards>
   <Card title="Tutorial: build Hello" href="/docs/en/developer/extensions/tutorial/start-the-package">
     Build, check, install and use a complete extension in four parts.
+  </Card>
+  <Card title="Concepts" href="/docs/en/developer/extensions/concepts/packages">
+    How packages, actions, connections, data, events and member features work.
   </Card>
 </Cards>

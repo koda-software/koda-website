@@ -1,0 +1,116 @@
+---
+title: Paczki i części
+description: "Dowiedz się, z czego składa się paczka rozszerzenia: manifest, rodzaje części, nazwy nadawane przez Opero i to, co zachowuje tożsamość części."
+---
+
+Paczka to folder, który opisuje rozszerzenie: jeden manifest, `extension.yaml`, i osobny folder na każdą część, którą instaluje. Ta strona wyjaśnia, czym są części, jakich reguł trzyma się każdy plik i jak Opero nazywa to, co instaluje.
+
+<Files>
+  <Folder name="hello-ext" defaultOpen>
+    <File name="extension.yaml" />
+    <File name="settings.yaml" />
+    <Folder name="connection" defaultOpen>
+      <File name="connection.yaml" />
+    </Folder>
+    <Folder name="actions" defaultOpen>
+      <Folder name="greet" defaultOpen>
+        <File name="action.yaml" />
+        <File name="rule.yaml" />
+        <File name="tests.yaml" />
+      </Folder>
+    </Folder>
+    <Folder name="locales">
+      <File name="pl.yaml" />
+    </Folder>
+    <Folder name="listing" />
+  </Folder>
+</Files>
+
+## Folder, zip, wersja [#a-folder-a-zip-a-version]
+
+Piszesz folder. `opero-ext pack` sprawdza go i pakuje do pliku zip to, co wymienia manifest. Każdy przesłany zip to jedna wersja rozszerzenia, nazwana kluczem i polem `version` z manifestu.
+
+Wersja jest niezmienna. Po przesłaniu jej zawartość nigdy się nie zmienia, a inny plik z tą samą wersją jest odrzucany. Zmiana wychodzi jako nowa, wyższa wersja, którą administrator instaluje jako aktualizację.
+
+Układ folderu opisuje strona [Folder paczki](/docs/pl/developer/extensions/reference/package-folder).
+
+## Manifest wymienia każdą część [#the-manifest-lists-every-part]
+
+`extension.yaml` mówi cztery rzeczy: czym jest rozszerzenie, co musi mieć organizacja, do czego paczka może sięgać i które części instaluje.
+
+Do paczki należy tylko to, co wymienia manifest. `README.md`, pliki CI i ustawienia edytora są pomijane i nie trafiają do pliku zip. Deskryptor, którego nie wymienia żadna lista, jest odrzucany, więc żadna część nie instaluje się przypadkiem ani nie ginie po cichu.
+
+Tam też, w `permissions`, paczka deklaruje, do czego może sięgać: hosty, zakresy danych, hosty linków i uprawnienia dla ról. Każdy wpis ma uzasadnienie, które administrator czyta przed instalacją.
+
+Wszystkie klucze opisuje strona [extension.yaml](/docs/pl/developer/extensions/reference/manifest).
+
+## Części i ich deskryptory [#parts-and-their-descriptors]
+
+Część to jedna funkcja paczki we własnym folderze, na przykład `actions/greet/`. Folder zawiera jeden deskryptor, czyli plik YAML o stałej nazwie, oraz pliki, które deskryptor wskazuje: plik reguły, skrypt, plik SQL, układ, testy. Te pliki zostają w folderze części.
+
+| Grupa | Części i ich deskryptory | Wyjaśnia |
+| --- | --- | --- |
+| Logika | Akcje (`action.yaml`), filtry szablonów (`filter.yaml`) | [Akcje](/docs/pl/developer/extensions/concepts/actions) |
+| Konfiguracja i dostęp | Połączenie (`connection/connection.yaml`), połączenie członka (`connection/member.yaml`), ustawienia (`settings.yaml`) | [Połączenia i sekrety](/docs/pl/developer/extensions/concepts/connections) |
+| Dane | Obiekty (`object.yaml`), słowniki (`dictionary.yaml`), zapytania (`query.yaml`) | [Dane i uprawnienia](/docs/pl/developer/extensions/concepts/data) |
+| Zdarzenia | Wyzwalacze (`trigger.yaml`), harmonogramy (`schedule.yaml`), webhooki (`hook.yaml`) | [Zdarzenia](/docs/pl/developer/extensions/concepts/events) |
+| Z czego korzystają członkowie | Bloki (`block.yaml`), formularze (`form.yaml`), listy (`list.yaml`), strony (`page.yaml`), linki rekordów (`link.yaml`) | [Z czego korzystają członkowie](/docs/pl/developer/extensions/concepts/member-features) |
+
+Większość części manifest wymienia ścieżką, na przykład `actions/greet`. Połączenie i ustawienia to pojedyncze pliki, więc manifest wskazuje je wpisami `connection: connection` i `settings: settings.yaml`.
+
+Każdy deskryptor ma własną stronę w dokumentacji technicznej, wymienioną w [przeglądzie](/docs/pl/developer/extensions/overview#what-a-package-can-bring).
+
+## Ścisłe pliki [#strict-files]
+
+Każdy plik ma stały zestaw kluczy, a klucz, którego format nie zna, jest odrzucany. Literówka w kluczu kończy się więc błędem sprawdzenia, a nie pominięciem.
+
+YAML też jest czytany ściśle: jeden dokument w pliku, bez kotwic, aliasów, tagów i powtórzonych kluczy. JSON jest poprawnym YAML-em, więc regułę wyeksportowaną z edytora reguł można wkleić bez zmian.
+
+To samo sprawdzenie działa w `opero-ext validate` na twoim komputerze i jeszcze raz przy przesłaniu. Paczka, która przechodzi walidację dziś, nie straci później żadnej części.
+
+Zasady nazw i YAML-a opisuje strona [Folder paczki](/docs/pl/developer/extensions/reference/package-folder).
+
+## Klucz nazywa wszystko [#the-key-names-everything]
+
+Klucz `extension`, na przykład `hello-ext`, to identyfikator rozszerzenia. Nigdy się nie zmienia. Opero samo dodaje prefiks `x-` i od klucza tworzy nazwy wszystkiego, co rozszerzenie instaluje.
+
+| Co jest instalowane | Nazwa | Dla klucza `hello-ext` |
+| --- | --- | --- |
+| Krok reguły | `x-<key>.<action>` | `x-hello-ext.greet` |
+| Moduł obiektów | `x-<key>` | `x-hello-ext` |
+| Filtr szablonów | `x_<key>_<filter>` | `x_hello_ext_shout` |
+
+Tam, gdzie nazwa nie może zawierać myślnika, myślniki klucza zamieniają się w podkreślenia. Organizacja nie może tworzyć własnych modułów, słowników, list ani stron zaczynających się od `x-` ani zapytań, skryptów i bloków zaczynających się od `x_`. Dwa rozszerzenia nigdy się więc nie zderzą, a rozszerzenie nie zderzy się z własną konfiguracją organizacji.
+
+Pełną listę nazw zawiera [Słownik pojęć](/docs/pl/developer/extensions/reference/glossary), a zasady dotyczące klucza strona [extension.yaml](/docs/pl/developer/extensions/reference/manifest#key-and-version).
+
+## Tożsamość między wersjami [#identity-across-versions]
+
+Część rozpoznaje się po nazwie z jej deskryptora, na przykład `action: greet`, nigdy po folderze. Folder możesz dowolnie przemianować.
+
+Dopóki nazwa się nie zmienia, część zachowuje tożsamość z wersji na wersję. Reguły organizacji, które używają kroku, działają dalej, umieszczone bloki zostają na swoich miejscach, a rekordy zostają w swoim obiekcie. Część o zmienionej nazwie to jedna część usunięta i druga dodana, i tak traktuje ją przegląd aktualizacji.
+
+Co robi w aktualizacji każdy rodzaj zmiany, opisuje strona [Od przesłania do odinstalowania](/docs/pl/developer/extensions/concepts/lifecycle).
+
+## Moduły, tłumaczenia i wizytówka [#modules-translations-and-the-listing]
+
+- **Moduły** grupują części dużej paczki w foldery, każdy z plikiem `module.yaml`, który wymienia własne części. Porządkują tylko folder: nazwy po instalacji się nie zmieniają. Zobacz [Moduły](/docs/pl/developer/extensions/reference/modules).
+- **Tłumaczenia** to jeden plik na język, `locales/<lang>.yaml`. Tekst angielski jest zapisany w deskryptorach, a tekst, który pominiesz, pokazuje się po angielsku. Zobacz [Tłumaczenia](/docs/pl/developer/extensions/reference/translations).
+- **Wizytówka** to ikona, długi opis, zrzuty ekranu i lista zmian, które administratorzy czytają o paczce, w folderze `listing/`. Zobacz [Wizytówka w katalogu](/docs/pl/developer/extensions/reference/listing).
+
+## Dalej [#next]
+
+<Cards>
+  <Card title="Samouczek: rozszerzenie Hello" href="/docs/pl/developer/extensions/tutorial/start-the-package">
+    Napisz manifest i pierwszą akcję, zaczynając od pustego folderu.
+  </Card>
+  <Card title="Akcje" href="/docs/pl/developer/extensions/concepts/actions">
+    Jedyna część, która wykonuje pracę, i to, co może ją uruchomić.
+  </Card>
+  <Card title="Folder paczki" href="/docs/pl/developer/extensions/reference/package-folder">
+    Gdzie trafia każda część, zasady nazw i YAML-a.
+  </Card>
+  <Card title="extension.yaml" href="/docs/pl/developer/extensions/reference/manifest">
+    Każdy klucz manifestu.
+  </Card>
+</Cards>

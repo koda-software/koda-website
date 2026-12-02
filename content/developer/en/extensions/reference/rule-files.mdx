@@ -1,9 +1,9 @@
 ---
 title: Rule files
-description: Write an action's logic as a rule file, the steps and edges the rule builder saves, and learn which steps and values a packaged rule may use.
+description: Write an action's logic as a rule file and look up its keys, the step and edge objects, the branch names and the steps a package may use.
 ---
 
-A rule file is an action's logic written as a rule: the steps and edges the rule builder saves. `run: rule.yaml` in [action.yaml](/docs/en/developer/extensions/reference/actions) names it. The rule's name, description and trigger come from `action.yaml`, so the file does not say them.
+A rule file is an action's logic written as a rule: the steps and edges the rule builder saves. `run: rule.yaml` in [action.yaml](/docs/en/developer/extensions/reference/actions) names it. The rule's name, description and trigger come from `action.yaml`, so the file does not say them. [Actions](/docs/en/developer/extensions/concepts/actions) explains when to choose a rule file over a script.
 
 ```yaml title="actions/lookup/rule.yaml"
 entryStepId: call
@@ -32,73 +32,149 @@ edges:
   type={{
     entryStepId: {
       type: 'string',
-      description: 'The id of the step the rule starts at.',
+      description: 'The id of the step the rule starts at. A file with one step starts at that step without it.',
     },
     steps: {
       type: 'step[]',
-      description: 'The steps, each { id, type, name?, contextKey?, config, ui? }.',
-    },
-    'steps[].id': {
-      type: 'string',
-      description: 'A local name: a lower-case letter, then lower-case letters, digits and _, up to 63 characters. Not a UUID. Unique in the file.',
-      required: true,
-    },
-    'steps[].type': {
-      type: 'string',
-      description: 'The step type, from the list below.',
-      required: true,
-    },
-    'steps[].contextKey': {
-      type: 'string',
-      description: 'Where later steps read the step\'s result: {{ <contextKey>.… }}.',
-    },
-    'steps[].config': {
-      type: 'object',
-      description: 'The step\'s settings, as the rule builder saves them.',
+      description: 'The steps. See Steps.',
+      default: '[]',
     },
     edges: {
       type: 'edge[]',
-      description: 'The connections between steps, each { fromStepId, toStepId, branchKey }, using the steps\' ids.',
+      description: 'The connections between steps. See Edges.',
+      default: '[]',
     },
   }}
 />
 
 Any other key at the top of the file, `name`, `description` and `trigger` among them, is refused with `rule.invalid`.
 
+A file with several steps needs `entryStepId`. The package check does not ask for it, but Opero cannot save a rule with several steps and no entry step.
+
+## Steps
+
+<TypeTable
+  type={{
+    id: {
+      type: 'string',
+      description: 'A local name: a lower-case letter, then lower-case letters, digits and _, up to 63 characters. Not a UUID. Unique in the file.',
+      required: true,
+    },
+    type: {
+      type: 'string',
+      description: 'The step type. See Steps a rule file may use.',
+      required: true,
+    },
+    name: {
+      type: 'string',
+      description: 'The step\'s name, shown as written. Not translated.',
+    },
+    contextKey: {
+      type: 'string',
+      description: 'Where later steps read the step\'s result: {{ <contextKey>.… }}. Opero reserves trigger, organization, loop, item, index and error.',
+    },
+    config: {
+      type: 'object',
+      description: 'The step\'s settings. The keys of each step type are in the Step reference.',
+      default: '{}',
+    },
+    ui: {
+      type: 'object',
+      description: 'What the rule builder keeps about the step on its canvas, such as { x, y }. Opero stores it as written and does not read it.',
+    },
+  }}
+/>
+
+Opero gives each step its own id at install. Keep a step's `id` the same across versions and the step keeps its identity.
+
+<Callout title="Step names are not translated">
+A step's `name` is shown as written, for example in the extension's details under **What it does** for a schedule and **How it works** for a rule step. `locales/` cannot translate it. Write it in the language the organization's administrators read, or keep it short and neutral.
+</Callout>
+
+## Edges
+
+An edge says which step runs after an outcome of another step.
+
+<TypeTable
+  type={{
+    fromStepId: {
+      type: 'string',
+      description: 'The id of the step the edge leaves.',
+      required: true,
+    },
+    toStepId: {
+      type: 'string',
+      description: 'The id of the step that runs next.',
+      required: true,
+    },
+    branchKey: {
+      type: 'string',
+      description: 'The outcome of the source step this edge continues. See the table below.',
+      default: 'default',
+    },
+  }}
+/>
+
+| Source step | `branchKey` values |
+| --- | --- |
+| `CONDITION` | `true`, `false` |
+| `SWITCH` | The `id` of a case, and `otherwise` when the step sets `fallback: true` |
+| `LOOP` | `each` for the body, `done` for what follows the loop |
+| `STOP` | None: the step has no outgoing edge |
+| Every other step, the package's own steps included | `default` |
+| Every step but `STOP` | `error`, taken when the step fails |
+
+A step has at most one edge for each `branchKey`. An outcome without an edge ends the rule there. A failed step without an `error` edge fails the action.
+
+Each page of the [Step reference](/docs/en/developer/extensions/reference/steps) lists its step's branches.
+
 ## The result
 
 Whatever the rule leaves under the context key `output` is the action's result, and is checked against the action's output fields. Give the step that produces it `contextKey: output`.
 
-A **Call Webhook** step's result is `{ status, headers, body }`. An error status fails the step, and so the action, unless the step's error port is connected.
+A **Call Webhook** step's result is `{ status, headers, body }`. An error status fails the step, and so the action, unless the step's `error` edge is connected.
 
-## Step ids
+## Values
 
-Step ids are local names such as `call` or `map_items`, and Opero gives each step its own id at install. Keep a step's id the same across versions and the step keeps its identity.
+A template reads the action's input as `{{ trigger.data.<field> }}`, a setting as `{{ trigger.settings.<field> }}` and an earlier step's result as `{{ <contextKey>.… }}`. [Values](/docs/en/developer/extensions/reference/values) lists every value, and where a [secret](/docs/en/developer/extensions/reference/values#secrets) may stand.
 
 ## Call Webhook URLs
 
-A **Call Webhook** URL starts with `https://` and a host written out in full, one of the hosts in [`permissions.network`](/docs/en/developer/extensions/reference/manifest#network-hosts). The host cannot come from a template, and the URL carries no port, user name or password. The path and query may use templates.
+A **Call Webhook** URL starts with `https://` and a host written out in full.
 
-`auth: connection` sends the connection's credentials as HTTP Basic, when every method of the connection declares a `scheme`. No other `auth` is accepted. See [HTTP Basic from the connection](/docs/en/developer/extensions/reference/connection-and-secrets#http-basic-from-the-connection).
+| Part of the URL | Rule |
+| --- | --- |
+| Scheme | `https://` only. |
+| Host | One of the hosts in [`permissions.network`](/docs/en/developer/extensions/reference/manifest#network-hosts), compared without regard to case. No template, no `%`, no space. |
+| Port, user name, password | Not allowed. |
+| Path, query | May use templates. |
+
+A step without a `url` is refused like a URL of the wrong form.
+
+### auth
+
+`auth: connection` sends the connection's credentials as HTTP Basic. It needs a connection whose every method declares a `scheme`. No other value of `auth` is accepted. See [HTTP Basic from the connection](/docs/en/developer/extensions/reference/connection-and-secrets#http-basic-from-the-connection).
 
 ## Script files
 
-A **Run Script** step may keep its code in a script file of the action's folder: `code: { $file: shape.js }`. That is the only place `$file` is accepted. The file is a module, as [Scripts](/docs/en/developer/extensions/reference/scripts) describes.
+A **Run Script** step may keep its code in a script file of the action's folder: `code: { $file: shape.js }`. That is the only place `$file` is accepted. The file is a `.js` or `.ts` module, as [Scripts](/docs/en/developer/extensions/reference/scripts) describes.
 
-## Values available in a rule file
+## What is dropped without a message
 
-| Write | To get |
-| --- | --- |
-| `{{ trigger.data.<field> }}` | A field of the action's input. In an action a [schedule](/docs/en/developer/extensions/reference/schedules) runs, the schedule's input: `subject`, `lastSucceededAt` and `firstRun`. In an action a [webhook](/docs/en/developer/extensions/reference/hooks) runs, the webhook input: `hook`, `request`, `subject` and `deliveryId`. |
-| `{{ trigger.settings.<field> }}` | One of the extension's [settings](/docs/en/developer/extensions/reference/settings), with its default applied. Not secret, so usable anywhere. |
-| `{{ connection.<field> }}` | A secret field of the connection, only in a **Call Webhook** header value or URL query value, and also in the URL path and body when `connection.yaml` sets `secretsInBody`. See [Secrets](/docs/en/developer/extensions/reference/connection-and-secrets#secrets). |
-| `{{ userConnection.<field> }}` | A member's token or secret value, in a member action only, with the same limits as a connection secret. See [Member connections](/docs/en/developer/extensions/reference/member-connections#the-members-values-in-rules). |
-| `{{ trigger.record.id }}` | The record a [block action or record command](/docs/en/developer/extensions/reference/member-actions#the-record-the-action-runs-for) runs for; also `type`, `moduleKey` and `objectKey`. |
-| `{{ <contextKey>.… }}` | The result of an earlier step, under its context key. |
+The package check keeps only the keys in the tables above. These are dropped, and nothing is reported:
 
-Inside an action, templates get Opero's built-in filters only. Filters from other extensions, from the organization's own scripts, or from this package are not available.
+- any other key of a step or an edge;
+- a `config` that is not a mapping, which becomes `{}`;
+- a `name`, `contextKey` or `branchKey` that is not a text;
+- a `ui` that is not a mapping.
+
+<Callout type="warn" title="Quote true and false">
+YAML reads a bare `true` or `false` as a boolean, not a text. `branchKey: true` is therefore dropped, and the edge becomes a `default` edge. Write `branchKey: "true"` and `branchKey: "false"`.
+</Callout>
 
 ## Steps a rule file may use
+
+Every step's config keys, allowed values, an example and its result are in the [Step reference](/docs/en/developer/extensions/reference/steps).
 
 | Step type | Use it to |
 | --- | --- |
@@ -113,7 +189,7 @@ Inside an action, templates get Opero's built-in filters only. Filters from othe
 | `STOP` | End the rule. |
 | `x-<key>.<action>` | Run another action of the package that is published as a rule step. Actions may not call each other in a circle. |
 | `EMIT_EVENT` | Raise events of the package's own triggers, in an action a schedule, a member connection hook or a webhook runs. See [Raising events](/docs/en/developer/extensions/reference/raising-events). |
-| `HTTP_RESPONSE` | Answer the caller, only in an action a webhook with `respond: action` runs. See [Webhooks](/docs/en/developer/extensions/reference/hooks#http_response). |
+| `HTTP_RESPONSE` | Answer the caller, only in an action a webhook with `respond: action` runs. See [Webhooks](/docs/en/developer/extensions/reference/hooks). |
 
 ### Data steps
 
@@ -140,7 +216,7 @@ You can build the logic in the rule builder first, export the rule as JSON and p
 Remove `name`, `description`, `trigger` and any other key but `entryStepId`, `steps` and `edges`.
 </Step>
 <Step>
-Replace the step UUIDs with short local ids, in the steps and in the edges.
+Replace the step UUIDs with short local ids, in the steps, in the edges and in `entryStepId`.
 </Step>
 <Step>
 Replace hard-coded credentials with `{{ connection.<field> }}`.
@@ -154,17 +230,27 @@ Give the step that produces the result `contextKey: output`.
 
 | Code | Cause | Fix |
 | --- | --- | --- |
-| `rule.invalid` | A key other than `entryStepId`, `steps` and `edges`, `steps` or `edges` that is not a list, a step without a `type`, or an edge that is not an object. | Keep only the three keys, in the shape above. |
-| `rule.invalid_step_id` | A step id that is a UUID or has other characters. | Use a short local name. |
+| `rule.invalid` | A key other than `entryStepId`, `steps` and `edges`, `steps` or `edges` that is not a list, a step that is not an object with a text `type`, or an edge that is not an object. | Keep only the three keys, in the shape above. |
+| `rule.invalid_step_id` | A step without an `id`, or an id that is a UUID, is over 63 characters or has other characters. | Use a short local name. |
 | `rule.duplicate_step_id` | Two steps with the same id. | Rename one. |
-| `rule.unknown_step` | `entryStepId` or an edge names no step of the file. | Fix the id. |
+| `rule.unknown_step` | `entryStepId`, or the `fromStepId` or `toStepId` of an edge, is missing or names no step of the file. | Fix the id. |
 | `rule.file_reference_misplaced` | `$file` anywhere but the `code` of a `RUN_SCRIPT` step. | Move the script to a `RUN_SCRIPT` step. |
-| `rule.host_not_literal` | A **Call Webhook** URL that is not `https://`, or whose host is a template or has a port or user name. | Write the host out. |
+| `rule.host_not_literal` | A **Call Webhook** step without a `url`, a URL that is not `https://`, or a host that is a template or has a port or user name. | Write the host out. |
 | `rule.host_not_declared` | A **Call Webhook** host missing from `permissions.network`. | Add the host with a reason. |
+| `step.config_not_allowed` | An `auth` other than `connection`, or `auth: connection` when a connection method has no `scheme`. | Remove `auth`, or give every method a `scheme`. |
+| `connection.undeclared` | `auth: connection` or `{{ connection.<field> }}` in a package without a connection. | Add a connection. |
 | `rule.own_filter_unsupported` | A template of the rule uses one of the package's own filters. | Do the conversion in a script. |
 | `rule.connection_unsupported` | `{{ userConnection.<field> }}` in a package without a member connection. | Add `connection/member.yaml`, or use `connection.*`. |
 | `step.type_not_allowed` | A step type outside the lists above. | Move that work to the rule that uses your step. |
+| `step.http_response_outside_hook` | `HTTP_RESPONSE` in an action that no webhook with `respond: action` runs. | Run the action from such a webhook, or remove the step. |
 | `manifest.missing_file` | `run` names a rule file that is not in the action's folder. | Add the file, or fix the name. |
-| `script.invalid_path`, `script.missing_file` | `$file` names no `.js` or `.ts` file of the action's folder. | See [Scripts](/docs/en/developer/extensions/reference/scripts#problems). |
+| `file.invalid_yaml` | The rule file cannot be read as YAML. | Fix the file. |
+| `script.invalid_path`, `script.missing_file`, `script.invalid`, `script.not_built` | `$file` names no usable `.js` or `.ts` module of the action's folder. | See [Scripts](/docs/en/developer/extensions/reference/scripts#problems). |
 
-The codes about secrets in a rule (`connection.*`) are under [Connection and secrets](/docs/en/developer/extensions/reference/connection-and-secrets), and the ones about data steps (`step.scope_missing`, `step.target_not_own`, `step.target_not_literal`, `step.config_not_allowed`) under [Data steps](/docs/en/developer/extensions/reference/data-steps).
+Other codes a rule file can raise live on the page that owns the rule:
+
+| Codes | Page |
+| --- | --- |
+| `connection.placeholder_position`, `connection.placeholder_not_bare`, `connection.unknown_field` | [Connection and secrets](/docs/en/developer/extensions/reference/connection-and-secrets) |
+| `step.scope_missing`, `step.target_not_own`, `step.target_not_literal`, and `step.config_not_allowed` on a data step | [Data steps](/docs/en/developer/extensions/reference/data-steps) |
+| `event.*`, and `step.config_not_allowed` on `EMIT_EVENT` | [Raising events](/docs/en/developer/extensions/reference/raising-events) |

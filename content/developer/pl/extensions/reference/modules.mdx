@@ -1,0 +1,163 @@
+---
+title: Moduły
+description: Pogrupuj części dużej paczki rozszerzenia w folderach modułów, z których każdy ma module.yaml z listami własnych części.
+---
+
+Moduł to folder części z własnym plikiem `module.yaml`. Porządkuje dużą paczkę: `extension.yaml` wskazuje każdy folder modułu w `include`, a moduł sam wymienia swoje części. Jak zbudowana jest paczka, wyjaśnia strona [Paczki i części](/docs/pl/developer/extensions/concepts/packages).
+
+<Files>
+  <Folder name="your-extension" defaultOpen>
+    <File name="extension.yaml" />
+    <Folder name="billing" defaultOpen>
+      <File name="module.yaml" />
+      <Folder name="actions" defaultOpen>
+        <Folder name="create-invoice" defaultOpen>
+          <File name="action.yaml" />
+          <File name="rule.yaml" />
+          <File name="tests.yaml" />
+        </Folder>
+      </Folder>
+    </Folder>
+  </Folder>
+</Files>
+
+```yaml title="extension.yaml"
+include:
+  - billing
+```
+
+```yaml title="billing/module.yaml"
+module: billing
+name: Billing
+description: Invoice steps.
+actions:
+  - actions/create-invoice
+```
+
+## module.yaml [#moduleyaml]
+
+<TypeTable
+  type={{
+    module: {
+      type: 'string',
+      description: 'Nazwa modułu: mała litera, potem małe litery, cyfry i myślniki, do 41 znaków. Unikalna w paczce.',
+      required: true,
+    },
+    name: {
+      type: 'string',
+      description: 'Wyświetlana nazwa modułu, od 1 do 120 znaków.',
+      required: true,
+    },
+    description: {
+      type: 'string',
+      description: 'Od 1 do 2000 znaków.',
+    },
+    actions: {
+      type: 'string[]',
+      default: '[]',
+      description: 'Foldery akcji, każdy zapisany jako actions/<folder>.',
+    },
+    filters: {
+      type: 'string[]',
+      default: '[]',
+      description: 'Foldery filtrów, każdy zapisany jako filters/<folder>.',
+    },
+    objects: {
+      type: 'string[]',
+      default: '[]',
+      description: 'Foldery obiektów, każdy zapisany jako objects/<folder>.',
+    },
+    dictionaries: {
+      type: 'string[]',
+      default: '[]',
+      description: 'Foldery słowników, każdy zapisany jako dictionaries/<folder>.',
+    },
+    queries: {
+      type: 'string[]',
+      default: '[]',
+      description: 'Foldery zapytań, każdy zapisany jako queries/<folder>.',
+    },
+    triggers: {
+      type: 'string[]',
+      default: '[]',
+      description: 'Foldery wyzwalaczy, każdy zapisany jako triggers/<folder>.',
+    },
+    schedules: {
+      type: 'string[]',
+      default: '[]',
+      description: 'Foldery harmonogramów, każdy zapisany jako schedules/<folder>.',
+    },
+    hooks: {
+      type: 'string[]',
+      default: '[]',
+      description: 'Foldery webhooków, każdy zapisany jako hooks/<folder>.',
+    },
+    blocks: {
+      type: 'string[]',
+      default: '[]',
+      description: 'Foldery bloków, każdy zapisany jako blocks/<folder>.',
+    },
+    links: {
+      type: 'string[]',
+      default: '[]',
+      description: 'Foldery linków rekordów, każdy zapisany jako links/<folder>.',
+    },
+    forms: {
+      type: 'string[]',
+      default: '[]',
+      description: 'Foldery formularzy, każdy zapisany jako forms/<folder>.',
+    },
+    lists: {
+      type: 'string[]',
+      default: '[]',
+      description: 'Foldery list, każdy zapisany jako lists/<folder>.',
+    },
+    pages: {
+      type: 'string[]',
+      default: '[]',
+      description: 'Foldery stron, każdy zapisany jako pages/<folder>.',
+    },
+  }}
+/>
+
+Każda lista mieści do 200 wpisów, każdy raz i do 200 znaków. Wpisy są względne wobec folderu modułu, więc `actions/create-invoice` w `billing/module.yaml` to `billing/actions/create-invoice/`.
+
+## Zasady [#rules]
+
+Moduł wymienia części i nic więcej.
+
+- Moduły mają jeden poziom. `module.yaml` z `include` zostaje odrzucony z kodem `include.nested`.
+- Tożsamość, wymagania, uprawnienia, połączenie, ustawienia, języki i wizytówka zostają w `extension.yaml`. Każdy klucz spoza tabeli zostaje odrzucony z kodem `manifest.invalid`.
+- Nazwa listy `components` jest zarezerwowana dla przyszłej wersji (`manifest.unsupported_section`).
+- Nazwa części jest unikalna w swoim rodzaju w całej paczce, nie tylko w module.
+- [Limity części](/docs/pl/developer/extensions/reference/manifest#part-lists) liczą całą paczkę razem z modułami.
+- Obiekty ze wszystkich modułów i tak trafiają do jednego modułu rozszerzenia, `x-<key>`.
+- `name` i `description` modułu nie mają kluczy w `locales/`.
+
+## Nazwy folderów [#folder-names]
+
+Wpis `include` to nazwa jednego folderu na górze paczki.
+
+- Nazwa to mała litera albo cyfra, potem małe litery, cyfry i `-`, do 41 znaków.
+- Zarezerwowane są nazwy: `actions`, `filters`, `objects`, `dictionaries`, `queries`, `triggers`, `schedules`, `hooks`, `blocks`, `links`, `forms`, `lists`, `pages`, `connection`, `locales` i `components`.
+- `extension.yaml` dołącza do 50 modułów, każdy raz.
+- Nazwa folderu i `module` to dwie nazwy. Nie muszą być takie same.
+
+## Gdy module.yaml zostaje odrzucony [#when-a-moduleyaml-is-refused]
+
+Gdy `module.yaml` nie daje się odczytać albo łamie którąś z zasad wyżej, nic w jego folderze nie jest oceniane. Jego części nie są sprawdzane, a jego deskryptory nie są zgłaszane jako niewymienione. Popraw `module.yaml` i uruchom walidację ponownie, żeby zobaczyć, co jeszcze jest nie tak w folderze.
+
+Wpis odrzucony z kodem `include.invalid` działa odwrotnie. Folder nie jest modułem, więc każdy deskryptor w nim zostaje dodatkowo odrzucony z kodem `layout.unlisted_feature`.
+
+## Problemy [#problems]
+
+| Kod | Przyczyna | Rozwiązanie |
+| --- | --- | --- |
+| `include.invalid` | Wpis `include` o złej lub zarezerwowanej nazwie albo folder bez `module.yaml`. | Popraw nazwę folderu albo dodaj jego `module.yaml`. |
+| `include.nested` | `module.yaml` z `include`. | Dołączaj wszystkie moduły w `extension.yaml`. |
+| `name.duplicate` | Dwa moduły o tym samym `module` albo dwie części jednego rodzaju o tej samej nazwie. | Zmień jedną z nazw. |
+| `manifest.invalid` | Nieznany klucz w `module.yaml`, brak `module` lub `name`, wartość w złej postaci albo dwa razy ten sam wpis listy. | Sprawdź klucz z tabelą wyżej. |
+| `manifest.unsupported_section` | Zarezerwowana lista `components`. | Usuń ją. |
+| `layout.invalid_path` | Wpis listy, który nie ma postaci `<folder rodzaju>/<folder>`. | Zapisz go względem folderu modułu. |
+| `layout.missing_descriptor` | Folder z listy bez swojego deskryptora. | Dodaj plik albo popraw wpis. |
+| `file.invalid_yaml`, `file.yaml_feature_not_allowed` | `module.yaml` łamie [zasady YAML](/docs/pl/developer/extensions/reference/package-folder#yaml-rules). | Popraw wskazany wiersz. |

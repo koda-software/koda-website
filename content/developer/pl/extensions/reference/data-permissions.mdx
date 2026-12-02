@@ -3,7 +3,7 @@ title: Uprawnienia do danych
 description: Poproś w permissions.data o zakresy danych, których potrzebują reguły paczki, i sprawdź, kto może zainstalować taką paczkę i kiedy zakresy są sprawdzane.
 ---
 
-Reguła twojej paczki odczytuje i zapisuje dane, uruchamia zapytania i wysyła wiadomości tylko przez [kroki danych](/docs/pl/developer/extensions/reference/data-steps), a każdy krok danych potrzebuje **zakresu danych**, który paczka deklaruje w `permissions.data`. Administrator zgadza się na każdy zakres, z twoim powodem, w [przeglądzie instalacji](/docs/pl/extensions/install#access-to-data).
+Zakres danych to uprawnienie, o które prosi paczka, żeby jej reguły mogły użyć [kroku danych](/docs/pl/developer/extensions/reference/data-steps). Zakresy deklaruje się w `permissions.data` w `extension.yaml`. Administrator zgadza się na każdy zakres, z twoim powodem, w [przeglądzie instalacji](/docs/pl/extensions/install#access-to-data). Ideę wyjaśnia strona [Dane i uprawnienia](/docs/pl/developer/extensions/concepts/data).
 
 ```yaml title="extension.yaml"
 permissions:
@@ -16,6 +16,8 @@ permissions:
 
 ## permissions.data [#permissionsdata]
 
+Lista najwyżej 100 wpisów. Każdy zakres wymienia się raz.
+
 <TypeTable
   type={{
     scope: {
@@ -25,7 +27,7 @@ permissions:
     },
     reason: {
       type: 'string',
-      description: 'Co rozszerzenie z nim robi, w jednym zdaniu, z perspektywy administratora. Do przetłumaczenia w permissions.data.<scope>.reason.',
+      description: 'Co rozszerzenie z nim robi, w jednym zdaniu, z perspektywy administratora. Do 500 znaków. Do przetłumaczenia.',
       required: true,
     },
   }}
@@ -37,30 +39,28 @@ Proś tylko o to, czego używasz: zadeklarowany zakres, którego nie używa żad
 
 | Zakres | Pozwala regule paczki | Krokiem |
 | --- | --- | --- |
-| `records:read` | Odczytywać rekordy własnych obiektów paczki. | `FETCH_RECORDS` |
-| `records:write` | Tworzyć i zmieniać rekordy własnych obiektów paczki. | `CREATE_RECORD`, `UPDATE_RECORD` |
-| `queries:run` | Uruchamiać własne zapytania FETCH paczki. | `RUN_QUERY` |
-| `queries:mutate` | Uruchamiać własne zapytania MUTATION paczki. | `RUN_QUERY` |
-| `contractors:write` | Zmieniać kontrahentów organizacji. | `UPDATE_CONTRACTOR` |
-| `email:send` | Wysyłać e-maile na dowolny adres przez usługę e-mail instalacji, z dowolnym plikiem organizacji dołączonym po identyfikatorze. | `SEND_EMAIL` |
-| `notifications:send` | Wysyłać powiadomienia członkom organizacji. | `SEND_NOTIFICATION` |
-| `documents:generate` | Generować dokumenty z szablonu dokumentu, który wybiera autor reguły organizacji. Wymaga też `documents` w `requires.modules`. | `GENERATE_DOCUMENT` |
+| `records:read` | Odczytywać rekordy własnych obiektów paczki. | [`FETCH_RECORDS`](/docs/pl/developer/extensions/reference/steps/fetch-records) |
+| `records:write` | Tworzyć i zmieniać rekordy własnych obiektów paczki. | [`CREATE_RECORD`](/docs/pl/developer/extensions/reference/steps/create-record), [`UPDATE_RECORD`](/docs/pl/developer/extensions/reference/steps/update-record) |
+| `queries:run` | Uruchamiać własne zapytania FETCH paczki. | [`RUN_QUERY`](/docs/pl/developer/extensions/reference/steps/run-query) |
+| `queries:mutate` | Uruchamiać własne zapytania MUTATION paczki. | [`RUN_QUERY`](/docs/pl/developer/extensions/reference/steps/run-query) |
+| `contractors:write` | Zmieniać kontrahentów organizacji. | [`UPDATE_CONTRACTOR`](/docs/pl/developer/extensions/reference/steps/update-contractor) |
+| `email:send` | Wysyłać e-maile na dowolny adres przez usługę e-mail instalacji, z dowolnym plikiem organizacji dołączonym po identyfikatorze. | [`SEND_EMAIL`](/docs/pl/developer/extensions/reference/steps/send-email) |
+| `notifications:send` | Wysyłać powiadomienia członkom organizacji. | [`SEND_NOTIFICATION`](/docs/pl/developer/extensions/reference/steps/send-notification) |
+| `documents:generate` | Generować dokumenty z szablonu dokumentu, który wybiera autor reguły organizacji. Wymaga też `documents` w `requires.modules`. | [`GENERATE_DOCUMENT`](/docs/pl/developer/extensions/reference/steps/generate-document) |
+
+Co może wskazać każdy krok i których kluczy nie może ustawić, opisuje strona [Kroki danych](/docs/pl/developer/extensions/reference/data-steps#the-steps).
 
 <Callout type="warn" title="Załączniki: dowolny plik organizacji">
-Krok `SEND_EMAIL` może dołączyć dowolny plik organizacji po jego identyfikatorze: nie tylko dokument wygenerowany w tym samym uruchomieniu i nie tylko pliki firmy, w której działa reguła, albo pliki, które może otworzyć jej autor. Odrzucane są tylko pliki, których źródło chroni je przed regułami, na przykład niektóre załączniki e-maili. Krok, który bierze identyfikator pliku z wejścia, pozwala więc każdemu autorowi reguł w organizacji wysłać ten plik na dowolny adres. Może to zostać później zawężone, na przykład do dokumentów generowanych w tym samym uruchomieniu.
+Krok `SEND_EMAIL` może dołączyć dowolny plik organizacji po jego identyfikatorze. To nie tylko dokument wygenerowany w tym samym uruchomieniu i nie tylko pliki firmy, w której działa reguła, albo pliki, które może otworzyć jej autor. Odrzucane są tylko pliki, których źródło chroni je przed regułami, na przykład niektóre załączniki e-maili. Krok, który bierze identyfikator pliku z wejścia, pozwala więc każdemu autorowi reguł w organizacji wysłać ten plik na dowolny adres. Może to zostać później zawężone, na przykład do dokumentów generowanych w tym samym uruchomieniu.
 </Callout>
 
 ## Kto może ją zainstalować [#who-can-install-it]
 
-Kroki twojej paczki działają z uprawnieniami **instalacji**: niezależnie od tego, kto napisał regułę organizacji, która używa twojego kroku, krok robi to, na co pozwalają zakresy, w firmie, dla której działa ta reguła, bez własnych uprawnień tej osoby. Zgoda jest więc całym upoważnieniem.
+Kroki twojej paczki działają z uprawnieniami **instalacji**. Niezależnie od tego, kto napisał regułę organizacji, która używa twojego kroku, krok robi to, na co pozwalają zakresy, w firmie, dla której działa ta reguła. Własne uprawnienia tej osoby nie mają znaczenia. Zgoda jest więc całym upoważnieniem.
 
 <Callout type="warn" title="Paczkę z zakresami danych instaluje tylko właściciel organizacji">
 Paczkę, która deklaruje jakikolwiek zakres danych, może zainstalować, zaktualizować albo naprawić tylko właściciel organizacji, członek z rolą przyznającą wszystkie uprawnienia albo administrator systemu. Dla każdego innego przegląd instalacji jest zablokowany kodem `permission.owner_required`.
 </Callout>
-
-## Co może wskazać każdy krok [#what-each-step-may-name]
-
-Paczka sięga tylko po to, co przynosi ze sobą: własne obiekty w module `x-<key>` i własne zapytania, każde wpisane wprost, nigdy zbudowane z szablonu ani ustawienia. Wyjątki, które nazywają zakresy, to kontrahenci, adresy e-mail i odbiorcy powiadomień. Klucze każdego kroku i klucze, których reguła paczki nie może ustawić, opisuje strona [Kroki danych](/docs/pl/developer/extensions/reference/data-steps).
 
 ## Kiedy jest to sprawdzane [#when-it-is-checked]
 
@@ -80,6 +80,10 @@ Paczka sięga tylko po to, co przynosi ze sobą: własne obiekty w module `x-<ke
 
 Co widzi administrator, opisuje strona [Aktualizacja i odinstalowanie](/docs/pl/extensions/upgrade-and-uninstall#what-a-new-version-can-change).
 
+## Tłumaczenia [#translations]
+
+Powód zakresu trafia do `permissions.data.<scope>.reason`. Zobacz [Tłumaczenia](/docs/pl/developer/extensions/reference/translations#translatable-keys).
+
 ## Problemy [#problems]
 
 | Kod | Przyczyna | Rozwiązanie |
@@ -87,6 +91,7 @@ Co widzi administrator, opisuje strona [Aktualizacja i odinstalowanie](/docs/pl/
 | `permissions.invalid_scope` | Zakres spoza ośmiu wymienionych. | Użyj zakresu z tabeli. |
 | `permissions.reason_required` | Zakres bez powodu. | Dodaj jedno zdanie. |
 | `permissions.unused_scope` | Zadeklarowany zakres, którego nie używa żadna reguła paczki. | Usuń go. |
+| `manifest.invalid` | Zakres wymieniony dwa razy, powód dłuższy niż 500 znaków, nieznany klucz we wpisie albo więcej niż 100 wpisów. | Popraw wpis wskazany w komunikacie. |
 | `requires.module_undeclared` | Zakres `documents:generate` bez `documents` w `requires.modules`. | Dodaj `documents`. |
 | `test.invalid` | Przypadek testowy z `effects` w paczce bez zakresów danych. | Zadeklaruj zakres albo usuń efekty. |
 | `permission.owner_required` | W przeglądzie instalacji: instalująca osoba nie jest właścicielem organizacji. Blokuje instalację. | Poproś właściciela o instalację. |

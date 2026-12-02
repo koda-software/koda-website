@@ -1,0 +1,2134 @@
+{
+  "formatVersion": 1,
+  "steps": [
+    {
+      "type": "CONDITION",
+      "kind": "control",
+      "category": "logic",
+      "label": {
+        "en": "Condition",
+        "pl": "Warunek"
+      },
+      "description": {
+        "en": "Stop or continue the pipeline based on a field value",
+        "pl": "Zatrzymaj lub kontynuuj przepływ na podstawie wartości pola"
+      },
+      "branchKeys": [
+        "true",
+        "false",
+        "error"
+      ],
+      "supportsContextKey": false,
+      "configSchema": {
+        "type": "object",
+        "description": "Either a single comparison (value1/operator/value2) or a group (logic/conditions), and groups may nest. The step routes: its 'true' edge continues when the condition holds, its 'false' edge when it does not; an unwired port ends the run SUCCESS.",
+        "$defs": {
+          "leaf": {
+            "type": "object",
+            "properties": {
+              "value1": {
+                "description": "Left operand. Normally a Liquid expression over the rule context, e.g. \"{{ trigger.data.amount }}\"."
+              },
+              "operator": {
+                "enum": [
+                  "EQUALS",
+                  "NOT_EQUALS",
+                  "GREATER_THAN",
+                  "GREATER_THAN_OR_EQUALS",
+                  "LESS_THAN",
+                  "LESS_THAN_OR_EQUALS",
+                  "CONTAINS",
+                  "NOT_CONTAINS",
+                  "IS_EMPTY",
+                  "IS_NOT_EMPTY"
+                ],
+                "description": "Comparison operator."
+              },
+              "value2": {
+                "description": "Right operand it is compared against. Omit for IS_EMPTY / IS_NOT_EMPTY."
+              },
+              "key": {
+                "type": "string",
+                "description": "Optional label for this clause, echoed back as failedKey. Not an operand."
+              }
+            },
+            "required": [
+              "value1",
+              "operator"
+            ],
+            "additionalProperties": false
+          },
+          "group": {
+            "type": "object",
+            "properties": {
+              "logic": {
+                "enum": [
+                  "AND",
+                  "OR"
+                ],
+                "description": "How this group combines its clauses. Defaults to AND."
+              },
+              "conditions": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/node"
+                },
+                "minItems": 1
+              }
+            },
+            "required": [
+              "conditions"
+            ],
+            "additionalProperties": false
+          },
+          "node": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/leaf"
+              },
+              {
+                "$ref": "#/$defs/group"
+              }
+            ]
+          }
+        },
+        "properties": {
+          "value1": {
+            "description": "Left operand. Normally a Liquid expression over the rule context, e.g. \"{{ trigger.data.amount }}\"."
+          },
+          "operator": {
+            "enum": [
+              "EQUALS",
+              "NOT_EQUALS",
+              "GREATER_THAN",
+              "GREATER_THAN_OR_EQUALS",
+              "LESS_THAN",
+              "LESS_THAN_OR_EQUALS",
+              "CONTAINS",
+              "NOT_CONTAINS",
+              "IS_EMPTY",
+              "IS_NOT_EMPTY"
+            ],
+            "description": "Comparison operator."
+          },
+          "value2": {
+            "description": "Right operand it is compared against. Omit for IS_EMPTY / IS_NOT_EMPTY."
+          },
+          "key": {
+            "type": "string",
+            "description": "Optional label for this clause, echoed back as failedKey. Not an operand."
+          },
+          "logic": {
+            "enum": [
+              "AND",
+              "OR"
+            ],
+            "description": "How the group combines its conditions. Defaults to AND."
+          },
+          "conditions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/node"
+            },
+            "minItems": 1,
+            "description": "Group mode: the clauses to combine. Each is a leaf or a nested group."
+          }
+        },
+        "anyOf": [
+          {
+            "required": [
+              "value1",
+              "operator"
+            ]
+          },
+          {
+            "required": [
+              "conditions"
+            ]
+          }
+        ],
+        "additionalProperties": false
+      },
+      "configExample": {
+        "value1": "{{ trigger.data.amount }}",
+        "operator": "GREATER_THAN_OR_EQUALS",
+        "value2": 500
+      },
+      "outputSchema": null,
+      "package": {
+        "scope": null,
+        "target": null,
+        "refusedKeys": []
+      }
+    },
+    {
+      "type": "SWITCH",
+      "kind": "control",
+      "category": "logic",
+      "label": {
+        "en": "Switch",
+        "pl": "Przełącznik"
+      },
+      "description": {
+        "en": "Route to one of several branches by matching a value against the step's cases",
+        "pl": "Kieruje wykonanie do jednej z gałęzi, dopasowując wartość do przypadków kroku"
+      },
+      "branchKeys": [
+        "error"
+      ],
+      "supportsContextKey": true,
+      "configSchema": {
+        "type": "object",
+        "description": "Multi-way value branch. Renders `expression`, compares the result to each case's `value` with the same EQUALS semantics CONDITION uses (numeric when both sides are numeric, string otherwise), and follows the edge whose branchKey is the FIRST matching case id. No match takes the 'otherwise' branch, wireable only when `fallback` is true. A taken branch with no edge ends the run SUCCESS.",
+        "properties": {
+          "expression": {
+            "type": "string",
+            "description": "The value to route on, e.g. \"{{ trigger.data.status }}\". A full template expression may resolve to a non-string value."
+          },
+          "cases": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 50,
+            "description": "Match candidates, checked in order - first match wins. Each case id doubles as the out-edge branchKey, so ids must be stable: reordering or relabeling cases never rewires edges; only deleting a case orphans its edge (rejected at save).",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64,
+                  "pattern": "^[A-Za-z0-9_-]+$",
+                  "not": {
+                    "enum": [
+                      "default",
+                      "true",
+                      "false",
+                      "otherwise"
+                    ]
+                  },
+                  "description": "Stable generated id, unique within the step; used as the edge branchKey. The graph vocabulary (default/true/false/otherwise) is reserved."
+                },
+                "label": {
+                  "type": "string",
+                  "maxLength": 100,
+                  "description": "Display label for the builder port."
+                },
+                "value": {
+                  "type": [
+                    "string",
+                    "number",
+                    "boolean",
+                    "null"
+                  ],
+                  "description": "Value this case matches (EQUALS semantics against the rendered expression). Strings support templates."
+                }
+              },
+              "required": [
+                "id",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "fallback": {
+            "type": "boolean",
+            "description": "Adds the 'otherwise' branch for \"no case matched\". Without it (or with the port unwired), no match ends the run SUCCESS."
+          }
+        },
+        "required": [
+          "expression",
+          "cases"
+        ],
+        "additionalProperties": false
+      },
+      "configExample": {
+        "expression": "{{ trigger.data.status }}",
+        "cases": [
+          {
+            "id": "c_paid",
+            "label": "Paid",
+            "value": "paid"
+          },
+          {
+            "id": "c_overdue",
+            "label": "Overdue",
+            "value": "overdue"
+          }
+        ],
+        "fallback": true
+      },
+      "outputSchema": "string",
+      "package": {
+        "scope": null,
+        "target": null,
+        "refusedKeys": []
+      }
+    },
+    {
+      "type": "LOOP",
+      "kind": "control",
+      "category": "logic",
+      "label": {
+        "en": "Loop",
+        "pl": "Pętla"
+      },
+      "description": {
+        "en": "Repeat the connected body once per item of an array or a fixed number of times",
+        "pl": "Powtarza podłączoną gałąź dla każdego elementu tablicy lub określoną liczbę razy"
+      },
+      "branchKeys": [
+        "each",
+        "done",
+        "error"
+      ],
+      "supportsContextKey": true,
+      "configSchema": {
+        "type": "object",
+        "description": "Iterates the body subgraph hanging off the 'each' edge - once per array item (mode 'items') or per tick (mode 'count') - exposing loop.item / loop.index / loop.count / loop.first / loop.last to body steps. The body wires back into this node to advance; 'done' continues afterwards. The source is frozen at initialization and a source larger than maxIterations FAILS the run (nothing is processed) rather than truncating. WAIT steps and nested LOOPs are rejected inside the body.",
+        "properties": {
+          "mode": {
+            "enum": [
+              "items",
+              "count"
+            ],
+            "description": "'items' iterates an array from context; 'count' runs a fixed number of times (loop.item is the tick index)."
+          },
+          "items": {
+            "type": "string",
+            "description": "Items mode: a full \"{{ expression }}\" resolving to an array (e.g. a RUN_QUERY output). Non-arrays fail the run."
+          },
+          "count": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minimum": 0,
+            "description": "Count mode: number of iterations. Accepts a template resolving to a non-negative integer."
+          },
+          "maxIterations": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25,
+            "description": "Safety bound (default 25, hard cap 100). A source exceeding it fails the run loudly."
+          },
+          "collect": {
+            "type": "string",
+            "description": "Optional: evaluated each time the body returns (e.g. \"{{ emailResult.id }}\"); the accumulated array becomes this step's output under contextKey after 'done'."
+          }
+        },
+        "required": [
+          "mode"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "mode": {
+                  "const": "items"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "items"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "mode": {
+                  "const": "count"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "count"
+              ]
+            }
+          }
+        ],
+        "additionalProperties": false
+      },
+      "configExample": {
+        "mode": "items",
+        "items": "{{ overdueInvoices }}",
+        "maxIterations": 25,
+        "collect": "{{ loop.item.id }}"
+      },
+      "outputSchema": "unknown[]",
+      "package": {
+        "scope": null,
+        "target": null,
+        "refusedKeys": []
+      }
+    },
+    {
+      "type": "STOP",
+      "kind": "control",
+      "category": "flow",
+      "label": {
+        "en": "Stop",
+        "pl": "Zatrzymaj"
+      },
+      "description": {
+        "en": "End the run here with a chosen outcome and an optional message",
+        "pl": "Zakończ przebieg w tym miejscu z wybranym wynikiem i opcjonalnym komunikatem"
+      },
+      "branchKeys": [],
+      "supportsContextKey": false,
+      "configSchema": {
+        "type": "object",
+        "description": "Ends the run here with a deliberate outcome. Unlike a step failure this is never intercepted - a STOP with outcome \"failed\" always ends the run FAILED, and the message becomes the execution error. The node has no out-edges at all; wiring anything after it is rejected at save.",
+        "properties": {
+          "outcome": {
+            "enum": [
+              "success",
+              "failed"
+            ],
+            "description": "How the execution is recorded. \"failed\" also sets the execution error text."
+          },
+          "message": {
+            "type": "string",
+            "description": "Optional reason shown in the execution history, up to 500 characters."
+          }
+        },
+        "required": [
+          "outcome"
+        ],
+        "additionalProperties": false
+      },
+      "configExample": {
+        "outcome": "success",
+        "message": "No overdue invoices today"
+      },
+      "outputSchema": null,
+      "package": {
+        "scope": null,
+        "target": null,
+        "refusedKeys": []
+      }
+    },
+    {
+      "type": "FILTER",
+      "kind": "control",
+      "category": "data",
+      "label": {
+        "en": "Filter",
+        "pl": "Filtruj"
+      },
+      "description": {
+        "en": "Keep only the array items that match a per-item condition",
+        "pl": "Zachowaj tylko te elementy tablicy, które spełniają warunek"
+      },
+      "branchKeys": [
+        "default",
+        "error"
+      ],
+      "supportsContextKey": true,
+      "configSchema": {
+        "type": "object",
+        "description": "Keeps the items of an array that satisfy a per-item condition, in order. The condition is evaluated once per item with `item` and `index` bound, so it is written against `{{ item.* }}` - unlike every other config field, it is NOT rendered against the ambient context first. Its language is CONDITION's: the same operators, the same nestable AND/OR groups. Output is the filtered array; an empty result is a success, not a skip.",
+        "$defs": {
+          "leaf": {
+            "type": "object",
+            "properties": {
+              "value1": {
+                "description": "Left operand. Normally a Liquid expression over the rule context, e.g. \"{{ trigger.data.amount }}\"."
+              },
+              "operator": {
+                "enum": [
+                  "EQUALS",
+                  "NOT_EQUALS",
+                  "GREATER_THAN",
+                  "GREATER_THAN_OR_EQUALS",
+                  "LESS_THAN",
+                  "LESS_THAN_OR_EQUALS",
+                  "CONTAINS",
+                  "NOT_CONTAINS",
+                  "IS_EMPTY",
+                  "IS_NOT_EMPTY"
+                ],
+                "description": "Comparison operator."
+              },
+              "value2": {
+                "description": "Right operand it is compared against. Omit for IS_EMPTY / IS_NOT_EMPTY."
+              },
+              "key": {
+                "type": "string",
+                "description": "Optional label for this clause, echoed back as failedKey. Not an operand."
+              }
+            },
+            "required": [
+              "value1",
+              "operator"
+            ],
+            "additionalProperties": false
+          },
+          "group": {
+            "type": "object",
+            "properties": {
+              "logic": {
+                "enum": [
+                  "AND",
+                  "OR"
+                ],
+                "description": "How this group combines its clauses. Defaults to AND."
+              },
+              "conditions": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/node"
+                },
+                "minItems": 1
+              }
+            },
+            "required": [
+              "conditions"
+            ],
+            "additionalProperties": false
+          },
+          "node": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/leaf"
+              },
+              {
+                "$ref": "#/$defs/group"
+              }
+            ]
+          }
+        },
+        "properties": {
+          "items": {
+            "type": "string",
+            "description": "A full \"{{ expression }}\" resolving to the array to filter. Non-arrays fail the run."
+          },
+          "condition": {
+            "$ref": "#/$defs/node",
+            "description": "Per-item condition, written against {{ item.* }} and {{ index }}. A leaf (value1/operator/value2) or a group (logic/conditions)."
+          }
+        },
+        "required": [
+          "items",
+          "condition"
+        ],
+        "additionalProperties": false
+      },
+      "configExample": {
+        "items": "{{ overdueInvoices }}",
+        "condition": {
+          "value1": "{{ item.amount }}",
+          "operator": "GREATER_THAN",
+          "value2": 1000
+        }
+      },
+      "outputSchema": "unknown[]",
+      "package": {
+        "scope": null,
+        "target": null,
+        "refusedKeys": []
+      }
+    },
+    {
+      "type": "TRANSFORM",
+      "kind": "control",
+      "category": "data",
+      "label": {
+        "en": "Transform",
+        "pl": "Przekształć"
+      },
+      "description": {
+        "en": "Reshape each array item into an object with the keys you define",
+        "pl": "Przekształć każdy element tablicy w obiekt o zdefiniowanych przez Ciebie kluczach"
+      },
+      "branchKeys": [
+        "default",
+        "error"
+      ],
+      "supportsContextKey": true,
+      "configSchema": {
+        "type": "object",
+        "description": "Reshapes every item of an array into an object with exactly the mapping's keys. Mapping values are evaluated once per item with `item` and `index` bound (they are NOT rendered against the ambient context first). A whole \"{{ x }}\" keeps the value's own type; interpolated text produces a string. There is no merge-with-original mode - write \"orig\": \"{{ item }}\" when you want the source item alongside.",
+        "properties": {
+          "items": {
+            "type": "string",
+            "description": "A full \"{{ expression }}\" resolving to the array to reshape."
+          },
+          "mapping": {
+            "type": "object",
+            "description": "Output key → per-item template, 1–50 entries. Keys must be plain identifiers so downstream templates can address them.",
+            "minProperties": 1,
+            "maxProperties": 50,
+            "propertyNames": {
+              "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$"
+            },
+            "additionalProperties": true,
+            "x-opero-keys": "your own choice of output keys"
+          }
+        },
+        "required": [
+          "items",
+          "mapping"
+        ],
+        "additionalProperties": false
+      },
+      "configExample": {
+        "items": "{{ invoices }}",
+        "mapping": {
+          "email": "{{ item.contractor_email }}",
+          "label": "Invoice {{ item.number }} ({{ item.amount }} PLN)"
+        }
+      },
+      "outputSchema": "object[]",
+      "package": {
+        "scope": null,
+        "target": null,
+        "refusedKeys": []
+      }
+    },
+    {
+      "type": "AGGREGATE",
+      "kind": "control",
+      "category": "data",
+      "label": {
+        "en": "Aggregate",
+        "pl": "Agreguj"
+      },
+      "description": {
+        "en": "Collapse an array into one value: count, sum, average, min, max, first, last or joined text",
+        "pl": "Zredukuj tablicę do jednej wartości: liczba, suma, średnia, min, maks, pierwszy, ostatni lub połączony tekst"
+      },
+      "branchKeys": [
+        "default",
+        "error"
+      ],
+      "supportsContextKey": true,
+      "configSchema": {
+        "type": "object",
+        "description": "Collapses an array to a single value. `field` is evaluated once per item with `item` and `index` bound (NOT rendered against the ambient context first). A non-numeric value in sum/avg/min/max fails the run naming the item index rather than producing NaN. On an empty array count and sum return 0 and join returns \"\", while avg/min/max/first/last fail loudly - their identity is undefined.",
+        "properties": {
+          "items": {
+            "type": "string",
+            "description": "A full \"{{ expression }}\" resolving to the array to aggregate."
+          },
+          "operation": {
+            "enum": [
+              "count",
+              "sum",
+              "avg",
+              "min",
+              "max",
+              "first",
+              "last",
+              "join"
+            ],
+            "description": "count and first/last ignore `field`; every other operation requires it."
+          },
+          "field": {
+            "type": "string",
+            "description": "Per-item value to aggregate, e.g. \"{{ item.amount }}\". Required for sum, avg, min, max and join."
+          },
+          "separator": {
+            "type": "string",
+            "description": "join only. Defaults to \", \"."
+          }
+        },
+        "required": [
+          "items",
+          "operation"
+        ],
+        "additionalProperties": false
+      },
+      "configExample": {
+        "items": "{{ invoices }}",
+        "operation": "sum",
+        "field": "{{ item.amount }}"
+      },
+      "outputSchema": "number",
+      "package": {
+        "scope": null,
+        "target": null,
+        "refusedKeys": []
+      }
+    },
+    {
+      "type": "SORT",
+      "kind": "control",
+      "category": "data",
+      "label": {
+        "en": "Sort",
+        "pl": "Sortuj"
+      },
+      "description": {
+        "en": "Order an array by a per-item key and optionally keep only the first N items",
+        "pl": "Uporządkuj tablicę według klucza elementu i opcjonalnie zachowaj tylko pierwsze N elementów"
+      },
+      "branchKeys": [
+        "default",
+        "error"
+      ],
+      "supportsContextKey": true,
+      "configSchema": {
+        "type": "object",
+        "description": "\"Top N by X\" in one node: orders an array by a per-item key, then optionally keeps the first `limit` items. `by` is evaluated once per item with `item` and `index` bound (NOT rendered against the ambient context first). When every key is numeric the comparison is numeric, otherwise it is a locale string comparison; null/undefined keys sort last in both directions, and equal keys keep their source order.",
+        "properties": {
+          "items": {
+            "type": "string",
+            "description": "A full \"{{ expression }}\" resolving to the array to sort."
+          },
+          "by": {
+            "type": "string",
+            "description": "Per-item sort key, e.g. \"{{ item.due_date }}\"."
+          },
+          "direction": {
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "description": "Defaults to 'asc'."
+          },
+          "limit": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 10000,
+                "description": "Keep only the first N items after sorting."
+              },
+              {
+                "type": "string",
+                "pattern": "\\{\\{"
+              }
+            ],
+            "description": "Keep only the first N items after sorting."
+          }
+        },
+        "required": [
+          "items",
+          "by"
+        ],
+        "additionalProperties": false
+      },
+      "configExample": {
+        "items": "{{ invoices }}",
+        "by": "{{ item.due_date }}",
+        "direction": "asc",
+        "limit": 10
+      },
+      "outputSchema": "unknown[]",
+      "package": {
+        "scope": null,
+        "target": null,
+        "refusedKeys": []
+      }
+    },
+    {
+      "type": "DEDUPE",
+      "kind": "control",
+      "category": "data",
+      "label": {
+        "en": "Remove duplicates",
+        "pl": "Usuń duplikaty"
+      },
+      "description": {
+        "en": "Keep the first occurrence of each item, by a key or by the whole item",
+        "pl": "Zachowaj pierwsze wystąpienie każdego elementu, według klucza lub całego elementu"
+      },
+      "branchKeys": [
+        "default",
+        "error"
+      ],
+      "supportsContextKey": true,
+      "configSchema": {
+        "type": "object",
+        "description": "Removes duplicates from an array - first occurrence wins, order preserved. With `by` (evaluated per item with `item` and `index` bound, NOT rendered against the ambient context first) the key is that expression; without it the whole item is the key. Keys are compared by their JSON form, so 1 and \"1\" are different and two objects match only when they serialize identically.",
+        "properties": {
+          "items": {
+            "type": "string",
+            "description": "A full \"{{ expression }}\" resolving to the array to deduplicate."
+          },
+          "by": {
+            "type": "string",
+            "description": "Optional per-item uniqueness key, e.g. \"{{ item.contractor_id }}\". Omit to compare whole items."
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "configExample": {
+        "items": "{{ merged }}",
+        "by": "{{ item.contractor_id }}"
+      },
+      "outputSchema": "unknown[]",
+      "package": {
+        "scope": null,
+        "target": null,
+        "refusedKeys": []
+      }
+    },
+    {
+      "type": "SAVE_TO_CONTEXT",
+      "kind": "control",
+      "category": "flow",
+      "label": {
+        "en": "Save to context",
+        "pl": "Zapisz do kontekstu"
+      },
+      "description": {
+        "en": "Evaluate a value (supports templates) and store it in the pipeline context under a key",
+        "pl": "Oblicz wartość (obsługuje szablony) i zapisz ją w kontekście potoku pod podanym kluczem"
+      },
+      "branchKeys": [
+        "default",
+        "error"
+      ],
+      "supportsContextKey": true,
+      "configSchema": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "description": "Any value, stored under this step's contextKey. Deliberately unconstrained."
+          }
+        },
+        "required": [
+          "value"
+        ],
+        "additionalProperties": false
+      },
+      "configExample": {
+        "value": {
+          "checked": true
+        }
+      },
+      "outputSchema": {
+        "outputType": "any",
+        "stepType": "SAVE_TO_CONTEXT"
+      },
+      "package": {
+        "scope": null,
+        "target": null,
+        "refusedKeys": []
+      }
+    },
+    {
+      "type": "LOG_OUTPUT",
+      "kind": "control",
+      "category": "flow",
+      "label": {
+        "en": "Log to output",
+        "pl": "Zapisz do logów"
+      },
+      "description": {
+        "en": "Write a message (supports templates) to execution logs for later inspection",
+        "pl": "Zapisz wiadomość (z obsługą szablonów) do logów wykonania w celu późniejszej analizy"
+      },
+      "branchKeys": [
+        "default",
+        "error"
+      ],
+      "supportsContextKey": false,
+      "configSchema": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "Message written to the run log."
+          },
+          "level": {
+            "enum": [
+              "info",
+              "warn",
+              "error"
+            ],
+            "default": "info",
+            "description": "Severity the message is logged at. Defaults to info."
+          }
+        },
+        "required": [
+          "message"
+        ],
+        "additionalProperties": false
+      },
+      "configExample": {
+        "message": "Processed {{ trigger.data.id }}"
+      },
+      "outputSchema": "string",
+      "package": {
+        "scope": null,
+        "target": null,
+        "refusedKeys": []
+      }
+    },
+    {
+      "type": "WAIT",
+      "kind": "control",
+      "category": "flow",
+      "label": {
+        "en": "Wait",
+        "pl": "Czekaj"
+      },
+      "description": {
+        "en": "Pause pipeline execution for a given number of seconds (max 300)",
+        "pl": "Wstrzymaj wykonanie potoku na podaną liczbę sekund (maks. 300)"
+      },
+      "branchKeys": [
+        "default",
+        "error"
+      ],
+      "supportsContextKey": false,
+      "configSchema": {
+        "type": "object",
+        "properties": {
+          "seconds": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 300,
+                "description": "Seconds to wait, 1–300."
+              },
+              {
+                "type": "string",
+                "pattern": "\\{\\{"
+              }
+            ],
+            "description": "Seconds to wait, 1–300."
+          }
+        },
+        "required": [
+          "seconds"
+        ],
+        "additionalProperties": false
+      },
+      "configExample": {
+        "seconds": 30
+      },
+      "outputSchema": "number",
+      "package": {
+        "scope": null,
+        "target": null,
+        "refusedKeys": []
+      }
+    },
+    {
+      "type": "RUN_SCRIPT",
+      "kind": "control",
+      "category": "logic",
+      "label": {
+        "en": "Run script",
+        "pl": "Uruchom skrypt"
+      },
+      "description": {
+        "en": "Execute a JavaScript snippet with access to context and queries",
+        "pl": "Wykonaj fragment JavaScript z dostępem do kontekstu i zapytań"
+      },
+      "branchKeys": [
+        "default",
+        "error"
+      ],
+      "supportsContextKey": true,
+      "configSchema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Sandboxed JavaScript. See scriptSandbox in rules_describe for the allowlist; validate with rules_validate_script."
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "additionalProperties": false
+      },
+      "configExample": {
+        "code": "return { total: context.trigger.data.amount * 2 };"
+      },
+      "outputSchema": {
+        "outputType": "unknown",
+        "stepType": "RUN_SCRIPT"
+      },
+      "package": {
+        "scope": null,
+        "target": null,
+        "refusedKeys": []
+      }
+    },
+    {
+      "type": "CALL_WEBHOOK",
+      "kind": "control",
+      "category": "integrations",
+      "label": {
+        "en": "Call webhook",
+        "pl": "Wywołaj webhook"
+      },
+      "description": {
+        "en": "Make an HTTP request to an external URL",
+        "pl": "Wykonaj żądanie HTTP do zewnętrznego adresu URL"
+      },
+      "branchKeys": [
+        "default",
+        "error"
+      ],
+      "supportsContextKey": true,
+      "configSchema": {
+        "type": "object",
+        "description": "Sends one HTTP request (30 s timeout, public hosts on ports 80/443 only, request body at most 64 KiB, redirects not followed). Output under contextKey: { status, headers, body } - headers lower-cased without Set-Cookie; a JSON content type (incl. +json) is parsed, an empty JSON body is null, anything else stays text. A response over 1 MiB FAILS the step (never truncated); so does any non-2xx status not listed in acceptStatuses (a 4xx/5xx error message carries the first 200 characters of the body, and the failure carries httpStatus and retryAfterSeconds). Execution history keeps each output up to 8 KiB, beyond that a { __truncated } marker. Set cookieJar to keep a cookie session across steps.",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "Target URL.",
+            "x-widget": "template"
+          },
+          "method": {
+            "type": "string",
+            "description": "HTTP method. Defaults to POST."
+          },
+          "headers": {
+            "type": "object",
+            "description": "Request headers. Values may be Liquid expressions. Keys are not fixed by this contract - get them from the receiving service.",
+            "additionalProperties": true,
+            "x-opero-keys": "the receiving service"
+          },
+          "body": {
+            "type": "object",
+            "description": "JSON body. Values may be Liquid expressions. Keys are not fixed by this contract - get them from the receiving service.",
+            "additionalProperties": true,
+            "x-opero-keys": "the receiving service"
+          },
+          "auth": {
+            "type": "object",
+            "description": "Authenticate with an organization credential (Organization settings → Credentials). The credential type decides how: an Authorization header, an API key header or query parameter, or an HMAC signature of the body. The value is added server-side when the request is sent and is never visible to the rule. For a custom header format use {{ credentials.<key>.<field> }} in a header or query value instead.",
+            "properties": {
+              "credential": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{1,62}$",
+                "description": "Key of the credential."
+              },
+              "root": {
+                "type": "string",
+                "enum": [
+                  "credentials",
+                  "connection"
+                ],
+                "description": "Where the credential lives: `credentials` (an organization credential, the default) or `connection` (an extension's own connection, which only that extension's installed rules may use)."
+              }
+            },
+            "required": [
+              "credential"
+            ],
+            "additionalProperties": false
+          },
+          "acceptStatuses": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 300,
+              "maximum": 599
+            },
+            "uniqueItems": true,
+            "maxItems": 20,
+            "description": "Non-2xx statuses (300-599, at most 20) that count as success: the step publishes { status, headers, body } and takes its default edge, e.g. [409] for \"already exists\". Any other non-2xx status still fails the step with its httpStatus. Prefer this to catching the failure on an error edge when only some statuses are expected, so the others keep failing with their status."
+          },
+          "cookieJar": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$",
+            "description": "Per-run cookie jar name. Steps sharing a name store the Set-Cookie headers they receive (also on a failed status) and send matching cookies back by domain, path and Secure. Cookies never enter context, templates or history, a CALL_RULE child starts with an empty jar, and a Cookie header in headers is refused."
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "additionalProperties": false
+      },
+      "configExample": {
+        "url": "https://example.test/hooks/ticket",
+        "method": "POST",
+        "body": {
+          "id": "{{ trigger.data.id }}"
+        }
+      },
+      "outputSchema": {
+        "status": "number",
+        "headers": "object",
+        "body": "unknown"
+      },
+      "package": {
+        "scope": null,
+        "target": null,
+        "refusedKeys": []
+      }
+    },
+    {
+      "type": "HTTP_RESPONSE",
+      "kind": "control",
+      "category": "flow",
+      "label": {
+        "en": "Respond to webhook",
+        "pl": "Odpowiedz na webhook"
+      },
+      "description": {
+        "en": "Set the status, headers and body (supports templates) the caller of a synchronous webhook run receives",
+        "pl": "Ustaw status, nagłówki i treść (obsługuje szablony), które otrzyma wywołujący synchroniczne uruchomienie webhooka"
+      },
+      "branchKeys": [
+        "default",
+        "error"
+      ],
+      "supportsContextKey": false,
+      "configSchema": {
+        "type": "object",
+        "description": "Answers the caller of a synchronous webhook run (a WEBHOOK rule whose graph contains this step). The first HTTP_RESPONSE that runs sets the response; a second one fails its step with HTTP_RESPONSE_ALREADY_SET (an error edge may catch it) and later steps still run. On any other run it does nothing and logs a warning. The body is at most 256 KiB once rendered; a larger one fails the step. No output.",
+        "properties": {
+          "status": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 200,
+                "maximum": 599,
+                "description": "HTTP status, 200–599. Defaults to 200."
+              },
+              {
+                "type": "string",
+                "pattern": "\\{\\{"
+              }
+            ],
+            "description": "HTTP status, 200–599. Defaults to 200."
+          },
+          "headers": {
+            "type": "object",
+            "description": "Up to 10 response headers, only content-type, cache-control and x-* (any case). Values are one-line text up to 1024 characters and may be Liquid expressions.",
+            "maxProperties": 10,
+            "propertyNames": {
+              "pattern": "^(?:[cC][oO][nN][tT][eE][nN][tT]-[tT][yY][pP][eE]|[cC][aA][cC][hH][eE]-[cC][oO][nN][tT][rR][oO][lL]|[Xx]-[A-Za-z0-9][A-Za-z0-9-]{0,62})$"
+            },
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "body": {
+            "description": "Response body. An object or array (or a full \"{{ expression }}\" resolving to one) is sent as JSON with content-type application/json unless headers set one; anything else is sent as text with content-type text/plain. Omit for an empty body."
+          }
+        },
+        "additionalProperties": false
+      },
+      "configExample": {
+        "status": 200,
+        "headers": {
+          "cache-control": "no-store"
+        },
+        "body": {
+          "challenge": "{{ trigger.data.body.challenge }}"
+        }
+      },
+      "outputSchema": null,
+      "package": {
+        "scope": null,
+        "target": null,
+        "refusedKeys": []
+      }
+    },
+    {
+      "type": "EMIT_EVENT",
+      "kind": "control",
+      "category": "flow",
+      "label": {
+        "en": "Raise extension event",
+        "pl": "Zgłoś zdarzenie rozszerzenia"
+      },
+      "description": {
+        "en": "Raise an event of the extension's own trigger for each item (used only in an extension's rules)",
+        "pl": "Zgłoś zdarzenie własnego wyzwalacza rozszerzenia dla każdego elementu (tylko w regułach rozszerzenia)"
+      },
+      "branchKeys": [
+        "default",
+        "error"
+      ],
+      "supportsContextKey": true,
+      "configSchema": {
+        "type": "object",
+        "description": "Raises one event of the extension's own trigger for each item (at most 500 per step, 2000 per run). Each item is validated against the trigger's data. With dedupe, an item is raised only when it differs from what this subject last raised under its key.",
+        "properties": {
+          "event": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,62}$",
+            "description": "The trigger's name in the package (`order_changed`), written out; the event type is `x-<key>.<event>`."
+          },
+          "items": {
+            "type": "string",
+            "description": "A full \"{{ expression }}\" resolving to an array of objects, each an event's data."
+          },
+          "key": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The item field that identifies it (a text or number); required with dedupe."
+          },
+          "dedupe": {
+            "type": "boolean",
+            "description": "Raise an item only when it is new or changed since this subject last raised it."
+          }
+        },
+        "required": [
+          "event",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "configExample": {
+        "event": "order_changed",
+        "items": "{{ orders.body.items }}",
+        "key": "number",
+        "dedupe": true
+      },
+      "outputSchema": {
+        "emitted": "number",
+        "unchanged": "number"
+      },
+      "package": {
+        "scope": null,
+        "target": "one of the package's own triggers, written literally, and only in an action a schedule, a member connection hook or a webhook runs",
+        "refusedKeys": []
+      }
+    },
+    {
+      "type": "FETCH_RECORDS",
+      "kind": "data",
+      "category": "data",
+      "label": {
+        "en": "Fetch records",
+        "pl": "Pobierz rekordy"
+      },
+      "description": {
+        "en": "Read records of a custom object with filters, ordering and a row limit",
+        "pl": "Odczytaj rekordy obiektu niestandardowego z filtrami, sortowaniem i limitem wierszy"
+      },
+      "branchKeys": [
+        "default",
+        "error"
+      ],
+      "supportsContextKey": true,
+      "configSchema": {
+        "type": "object",
+        "description": "Reads records of one custom object - no saved query needed. Company-scoped: the rule context must carry a company. Filters are AND-ed and use the record-list operators (the same ones the list endpoints accept, validated per field against the object's schema); for OR, groups, or anything richer, follow this step with a FILTER. Output is { rows, rowCount, truncated }, and rows are typed from the object's fields in rules_context_schema, so rows[0].<field> autocompletes. `limit` is a hard ceiling (max 100, the record-list page cap) and `truncated` says whether more matched than were returned.",
+        "properties": {
+          "moduleKey": {
+            "type": "string",
+            "description": "Custom module key to read from."
+          },
+          "objectKey": {
+            "type": "string",
+            "description": "Custom object key to read from."
+          },
+          "filters": {
+            "type": "array",
+            "maxItems": 20,
+            "description": "AND-ed conditions. Values may be Liquid expressions and are resolved against the rule context.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "field": {
+                  "type": "string",
+                  "description": "Field key to filter on. Get the filterable keys and their legal operators from rules_describe with moduleKey/objectKey (entityFields)."
+                },
+                "operator": {
+                  "enum": [
+                    "contains",
+                    "eq",
+                    "neq",
+                    "startsWith",
+                    "endsWith",
+                    "in",
+                    "notIn",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "isNull",
+                    "isNotNull",
+                    "between",
+                    "hasAny",
+                    "hasAll",
+                    "hasNone",
+                    "isEmpty",
+                    "isNotEmpty",
+                    "near"
+                  ]
+                },
+                "value": {
+                  "description": "Array for in/notIn, two-element array for between, omitted for isNull/isNotNull, { lat, lng, radiusKm } for near on a GEO_POINT field."
+                }
+              },
+              "required": [
+                "field",
+                "operator"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "sortBy": {
+            "type": "string",
+            "description": "Field key to order by."
+          },
+          "sortDirection": {
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "description": "Defaults to 'asc'. Ignored without sortBy."
+          },
+          "limit": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100,
+                "description": "Maximum rows to return, 1–100."
+              },
+              {
+                "type": "string",
+                "pattern": "\\{\\{"
+              }
+            ],
+            "description": "Maximum rows to return, 1–100."
+          }
+        },
+        "required": [
+          "moduleKey",
+          "objectKey",
+          "limit"
+        ],
+        "additionalProperties": false
+      },
+      "configExample": {
+        "moduleKey": "crm",
+        "objectKey": "contractors",
+        "filters": [
+          {
+            "field": "status",
+            "operator": "eq",
+            "value": "{{ trigger.data.status }}"
+          }
+        ],
+        "sortBy": "created_at",
+        "sortDirection": "desc",
+        "limit": 50
+      },
+      "outputSchema": {
+        "rows": "object[]",
+        "rowCount": "number",
+        "truncated": "boolean"
+      },
+      "package": {
+        "scope": "records:read",
+        "target": "a package object, written literally: moduleKey is \"x-<key>\" and objectKey names an object of the package",
+        "refusedKeys": [],
+        "configExample": {
+          "moduleKey": "x-shop",
+          "objectKey": "orders",
+          "filters": [
+            {
+              "field": "status",
+              "operator": "eq",
+              "value": "{{ trigger.data.status }}"
+            }
+          ],
+          "sortBy": "created_at",
+          "sortDirection": "desc",
+          "limit": 50
+        }
+      }
+    },
+    {
+      "type": "CREATE_RECORD",
+      "kind": "data",
+      "category": "data",
+      "label": {
+        "en": "Create record",
+        "pl": "Utwórz rekord"
+      },
+      "description": {
+        "en": "Create a new record in a dynamic object",
+        "pl": "Utwórz nowy rekord w obiekcie dynamicznym"
+      },
+      "branchKeys": [
+        "default",
+        "error"
+      ],
+      "supportsContextKey": true,
+      "configSchema": {
+        "type": "object",
+        "properties": {
+          "targetModuleKey": {
+            "type": "string",
+            "description": "Custom module key to create in."
+          },
+          "targetObjectKey": {
+            "type": "string",
+            "description": "Custom object key to create in."
+          },
+          "fieldMapping": {
+            "anyOf": [
+              {
+                "type": "object",
+                "description": "Values for the new record, keyed by the target object field key. Values may be Liquid expressions. Translations of localizable fields go under the reserved key \"$i18n\". Keys are not fixed by this contract - get them from rules_describe with moduleKey/objectKey (entityFields).",
+                "additionalProperties": true,
+                "x-opero-keys": "rules_describe with moduleKey/objectKey (entityFields)",
+                "properties": {
+                  "$i18n": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "description": "Content translations, as runtime_records_update takes them: { \"<locale>\": { \"<fieldKey>\": value } }. A patch: locales and fields left out stay as they are, and null deletes that translation. Only fields marked localizable (custom_objects_get_object) and the organization's content languages other than the object's contentSourceLanguage are accepted. Values may be Liquid expressions.",
+                        "additionalProperties": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "additionalProperties": true
+                            },
+                            {
+                              "type": "string",
+                              "pattern": "\\{\\{"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "\\{\\{"
+                      }
+                    ],
+                    "description": "Content translations, as runtime_records_update takes them: { \"<locale>\": { \"<fieldKey>\": value } }. A patch: locales and fields left out stay as they are, and null deletes that translation. Only fields marked localizable (custom_objects_get_object) and the organization's content languages other than the object's contentSourceLanguage are accepted. Values may be Liquid expressions."
+                  }
+                }
+              },
+              {
+                "type": "string",
+                "pattern": "\\{\\{"
+              }
+            ],
+            "description": "Values for the new record, keyed by the target object field key. Values may be Liquid expressions. Translations of localizable fields go under the reserved key \"$i18n\". Keys are not fixed by this contract - get them from rules_describe with moduleKey/objectKey (entityFields)."
+          },
+          "customFields": {
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": true,
+                "x-opero-keys": "Custom field definition keys of the target entity"
+              },
+              {
+                "type": "string",
+                "pattern": "\\{\\{"
+              }
+            ]
+          },
+          "workflowId": {
+            "type": "string",
+            "description": "Workflow to start on the new record (an id from workflows_list). Without it no workflow starts. Required when a workflow required on create targets the object; it must be one of the workflows that target it, and at run time must apply in the run company or the step fails WORKFLOW_NOT_APPLICABLE."
+          }
+        },
+        "required": [
+          "targetModuleKey",
+          "targetObjectKey",
+          "fieldMapping"
+        ],
+        "additionalProperties": false
+      },
+      "configExample": {
+        "targetModuleKey": "support",
+        "targetObjectKey": "ticket",
+        "fieldMapping": {
+          "title": "{{ trigger.data.title }}",
+          "status": "open"
+        }
+      },
+      "outputSchema": {
+        "id": "string",
+        "workflowInstanceId": "string | null"
+      },
+      "package": {
+        "scope": "records:write",
+        "target": "a package object, written literally: targetModuleKey is \"x-<key>\" and targetObjectKey names an object of the package",
+        "refusedKeys": [],
+        "configExample": {
+          "targetModuleKey": "x-shop",
+          "targetObjectKey": "orders",
+          "fieldMapping": {
+            "number": "{{ trigger.data.number }}",
+            "status": "new"
+          }
+        }
+      }
+    },
+    {
+      "type": "UPDATE_RECORD",
+      "kind": "data",
+      "category": "data",
+      "label": {
+        "en": "Update record",
+        "pl": "Zaktualizuj rekord"
+      },
+      "description": {
+        "en": "Update fields on an existing dynamic record",
+        "pl": "Zaktualizuj pola istniejącego rekordu dynamicznego"
+      },
+      "branchKeys": [
+        "default",
+        "error"
+      ],
+      "supportsContextKey": true,
+      "configSchema": {
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string",
+            "description": "Which record to update. \"self\" (default) updates the triggering record; any other string may be a literal record id or a Liquid template resolving to one, and then targetModuleKey/targetObjectKey are required. A singleton object ignores the id: use \"singleton\"."
+          },
+          "targetModuleKey": {
+            "type": "string",
+            "description": "Custom module key - required when target is not \"self\"."
+          },
+          "targetObjectKey": {
+            "type": "string",
+            "description": "Custom object key - required when target is not \"self\"."
+          },
+          "fieldUpdates": {
+            "anyOf": [
+              {
+                "type": "object",
+                "description": "Values to write, keyed by the object field key. Values may be Liquid expressions. Translations of localizable fields go under the reserved key \"$i18n\". Keys are not fixed by this contract - get them from rules_describe with moduleKey/objectKey (entityFields).",
+                "additionalProperties": true,
+                "x-opero-keys": "rules_describe with moduleKey/objectKey (entityFields)",
+                "properties": {
+                  "$i18n": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "description": "Content translations, as runtime_records_update takes them: { \"<locale>\": { \"<fieldKey>\": value } }. A patch: locales and fields left out stay as they are, and null deletes that translation. Only fields marked localizable (custom_objects_get_object) and the organization's content languages other than the object's contentSourceLanguage are accepted. Values may be Liquid expressions.",
+                        "additionalProperties": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "additionalProperties": true
+                            },
+                            {
+                              "type": "string",
+                              "pattern": "\\{\\{"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "\\{\\{"
+                      }
+                    ],
+                    "description": "Content translations, as runtime_records_update takes them: { \"<locale>\": { \"<fieldKey>\": value } }. A patch: locales and fields left out stay as they are, and null deletes that translation. Only fields marked localizable (custom_objects_get_object) and the organization's content languages other than the object's contentSourceLanguage are accepted. Values may be Liquid expressions."
+                  }
+                }
+              },
+              {
+                "type": "string",
+                "pattern": "\\{\\{"
+              }
+            ],
+            "description": "Values to write, keyed by the object field key. Values may be Liquid expressions. Translations of localizable fields go under the reserved key \"$i18n\". Keys are not fixed by this contract - get them from rules_describe with moduleKey/objectKey (entityFields)."
+          },
+          "subordinateObjects": {
+            "type": "object",
+            "description": "Owned (subordinate) rows to write with the record, keyed by its SUBORDINATE_OBJECT_REFERENCE field key, in the recursive envelope of runtime_records_update_aggregate: { create: [{ clientId, values, subordinateObjects? }], update: [{ recordId, values?, subordinateObjects? }], removeIds: [...], order: [...] }, nested at most 3 levels below the root. Values may be Liquid expressions. Saved through the root, as one update with one record.updated event carrying ownedChanges. A singleton object needs no record id (target: \"singleton\"). Not combinable with customFields.",
+            "additionalProperties": {
+              "type": "object"
+            }
+          },
+          "customFields": {
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": true,
+                "x-opero-keys": "Custom field definition keys of the target entity"
+              },
+              {
+                "type": "string",
+                "pattern": "\\{\\{"
+              }
+            ]
+          }
+        },
+        "anyOf": [
+          {
+            "required": [
+              "fieldUpdates"
+            ]
+          },
+          {
+            "required": [
+              "subordinateObjects"
+            ]
+          }
+        ],
+        "additionalProperties": false
+      },
+      "configExample": {
+        "fieldUpdates": {
+          "status": "closed"
+        }
+      },
+      "outputSchema": null,
+      "package": {
+        "scope": "records:write",
+        "target": "a package object, written literally: targetModuleKey is \"x-<key>\" and targetObjectKey names an object of the package; never the triggering record: target is a record id of that object",
+        "refusedKeys": [],
+        "configExample": {
+          "target": "{{ trigger.data.orderId }}",
+          "targetModuleKey": "x-shop",
+          "targetObjectKey": "orders",
+          "fieldUpdates": {
+            "status": "shipped"
+          }
+        }
+      }
+    },
+    {
+      "type": "RUN_QUERY",
+      "kind": "data",
+      "category": "data",
+      "label": {
+        "en": "Run query",
+        "pl": "Uruchom zapytanie"
+      },
+      "description": {
+        "en": "Run a SQL query (fetch or mutation) and store the result in context",
+        "pl": "Uruchom zapytanie SQL (pobierające lub zmieniające dane) i zapisz wynik w kontekście"
+      },
+      "branchKeys": [
+        "default",
+        "error"
+      ],
+      "supportsContextKey": true,
+      "configSchema": {
+        "type": "object",
+        "properties": {
+          "queryKey": {
+            "type": "string",
+            "description": "Saved-query key. Use this or queryId."
+          },
+          "queryId": {
+            "type": "string",
+            "description": "Saved-query id. Use this or queryKey."
+          },
+          "params": {
+            "type": "object",
+            "description": "Parameter values passed to the saved query. Keys are not fixed by this contract - get them from saved_queries_get (the query parameter definitions).",
+            "additionalProperties": true,
+            "x-opero-keys": "saved_queries_get (the query parameter definitions)"
+          }
+        },
+        "anyOf": [
+          {
+            "required": [
+              "queryKey"
+            ]
+          },
+          {
+            "required": [
+              "queryId"
+            ]
+          }
+        ],
+        "additionalProperties": false
+      },
+      "configExample": {
+        "queryKey": "open-tickets",
+        "params": {
+          "status": "open"
+        }
+      },
+      "outputSchema": "Row[]",
+      "package": {
+        "scope": "queries:run or queries:mutate",
+        "target": "a package query, written literally: queryKey is \"x_<key_snake>_<name>\" for a query of the package",
+        "refusedKeys": [
+          "queryId"
+        ],
+        "configExample": {
+          "queryKey": "x_shop_open_orders",
+          "params": {
+            "status": "open"
+          }
+        }
+      }
+    },
+    {
+      "type": "UPDATE_CONTRACTOR",
+      "kind": "data",
+      "category": "data",
+      "label": {
+        "en": "Update contractor",
+        "pl": "Zaktualizuj kontrahenta"
+      },
+      "description": {
+        "en": "Update fields on a contractor record",
+        "pl": "Zaktualizuj pola rekordu kontrahenta"
+      },
+      "branchKeys": [
+        "default",
+        "error"
+      ],
+      "supportsContextKey": false,
+      "configSchema": {
+        "type": "object",
+        "properties": {
+          "contractorId": {
+            "type": "string",
+            "description": "Contractor to update."
+          },
+          "fields": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "acronym": {},
+                  "fullName": {},
+                  "contractorType": {},
+                  "isCompany": {},
+                  "country": {},
+                  "vatId": {},
+                  "pesel": {},
+                  "regon": {},
+                  "krs": {},
+                  "phone": {},
+                  "website": {},
+                  "creditLimit": {},
+                  "creditLimitCurrency": {},
+                  "creditLimitGrantedAt": {},
+                  "creditLimitExpiresAt": {},
+                  "riskStatus": {},
+                  "accountManagerId": {}
+                },
+                "additionalProperties": false
+              },
+              {
+                "type": "string",
+                "pattern": "\\{\\{"
+              }
+            ]
+          },
+          "customFields": {
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": true,
+                "x-opero-keys": "Custom field definition keys of the target entity"
+              },
+              {
+                "type": "string",
+                "pattern": "\\{\\{"
+              }
+            ]
+          }
+        },
+        "required": [
+          "contractorId",
+          "fields"
+        ],
+        "additionalProperties": false
+      },
+      "configExample": {
+        "contractorId": "{{ trigger.data.contractorId }}",
+        "fields": {
+          "fullName": "Updated contractor"
+        }
+      },
+      "outputSchema": null,
+      "package": {
+        "scope": "contractors:write",
+        "target": null,
+        "refusedKeys": [],
+        "configExample": {
+          "contractorId": "{{ trigger.data.contractorId }}",
+          "fields": {
+            "fullName": "{{ trigger.data.name }}"
+          }
+        }
+      }
+    },
+    {
+      "type": "SEND_EMAIL",
+      "kind": "data",
+      "category": "notifications",
+      "label": {
+        "en": "Send email",
+        "pl": "Wyślij e-mail"
+      },
+      "description": {
+        "en": "Send an email with a custom subject and either an organization email template or an HTML body, plus key-value data and optional file attachments",
+        "pl": "Wyślij e-mail z własnym tematem oraz szablonem e-mail organizacji lub treścią HTML, danymi klucz-wartość i opcjonalnymi załącznikami"
+      },
+      "branchKeys": [
+        "default",
+        "error"
+      ],
+      "supportsContextKey": false,
+      "configSchema": {
+        "type": "object",
+        "properties": {
+          "accountId": {
+            "type": "string",
+            "description": "Optional literal authorized mailbox account id. When present, uses the durable mailbox outbox; when absent, preserves transactional email behavior."
+          },
+          "to": {
+            "type": "string",
+            "description": "Recipient address."
+          },
+          "cc": {
+            "type": "string",
+            "description": "Comma-separated mailbox Cc recipients."
+          },
+          "bcc": {
+            "type": "string",
+            "description": "Comma-separated mailbox Bcc recipients."
+          },
+          "subject": {
+            "type": "string",
+            "description": "Subject line. Reaches the template as `ruleEmail.subject`; the default template renders it directly."
+          },
+          "templateId": {
+            "type": "string",
+            "description": "Published organization email template to render. Omit to use the system default rule email template. The template supplies the frame and branding; this step supplies the content through \"subject\", \"html\" and \"data\", which reach it as ruleEmail.subject, ruleEmail.rawHtml, ruleEmail.data and ruleEmail.rows."
+          },
+          "locale": {
+            "type": "string",
+            "description": "Render locale for the chosen template and the Opero attribution (\"en\" or \"pl\"). Defaults to the template's own locale, then to \"en\"."
+          },
+          "html": {
+            "type": "string",
+            "description": "HTML body. Reaches the template as `ruleEmail.rawHtml`, sanitized as \"bodyFormat\" says. Put the per-rule content here with your own {{ ... }} - it is resolved against the rule context before the email template renders. When omitted, data is rendered as a key-value table."
+          },
+          "bodyFormat": {
+            "enum": [
+              "RICH_TEXT",
+              "HTML"
+            ],
+            "description": "RICH_TEXT (default): \"html\" is reduced to basic formatting (paragraphs, headings, lists, tables, links, images) and edited in the visual editor. HTML: inline styles, classes and <style> blocks (media queries included) are kept and inlined by the email layout, scripts, event handlers and executable CSS are removed, and the rule builder edits \"html\" as source. Set HTML whenever the body carries CSS."
+          },
+          "text": {
+            "type": "string",
+            "description": "Plain-text mailbox body."
+          },
+          "saveAsDraft": {
+            "type": "boolean",
+            "description": "For mailbox sends, persist an idempotent draft without queueing delivery."
+          },
+          "data": {
+            "type": "object",
+            "description": "Values rendered as a key-value table when html is omitted. Keys are not fixed by this contract - get them from your own choice of keys.",
+            "additionalProperties": true,
+            "x-opero-keys": "your own choice of keys"
+          },
+          "attachmentFileIds": {
+            "anyOf": [
+              {
+                "type": "array",
+                "description": "File ids to attach.",
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "fileId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "fileId"
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "string",
+                "pattern": "\\{\\{"
+              }
+            ],
+            "description": "File ids to attach."
+          },
+          "fileIds": {
+            "anyOf": [
+              {
+                "type": "array",
+                "description": "Deprecated alias for attachmentFileIds.",
+                "items": {
+                  "type": "string"
+                }
+              },
+              {
+                "type": "string",
+                "pattern": "\\{\\{"
+              }
+            ],
+            "description": "Deprecated alias for attachmentFileIds."
+          }
+        },
+        "required": [
+          "to"
+        ],
+        "additionalProperties": false
+      },
+      "configExample": {
+        "to": "{{ trigger.data.email }}",
+        "subject": "Your ticket was updated",
+        "html": "<p>Status: {{ trigger.data.status }}</p>"
+      },
+      "outputSchema": null,
+      "package": {
+        "scope": "email:send",
+        "target": null,
+        "refusedKeys": [
+          "accountId",
+          "templateId",
+          "cc",
+          "bcc",
+          "text",
+          "saveAsDraft"
+        ],
+        "configExample": {
+          "to": "{{ trigger.data.email }}",
+          "subject": "Order {{ trigger.data.number }} shipped",
+          "html": "<p>Your order {{ trigger.data.number }} is on its way.</p>"
+        }
+      }
+    },
+    {
+      "type": "SEND_NOTIFICATION",
+      "kind": "data",
+      "category": "notifications",
+      "label": {
+        "en": "Send notification",
+        "pl": "Wyślij powiadomienie"
+      },
+      "description": {
+        "en": "Send an in-app notification (and email, where policy allows) to users or role holders",
+        "pl": "Wyślij powiadomienie w aplikacji (oraz e-mail, jeśli pozwala na to polityka) do użytkowników lub posiadaczy ról"
+      },
+      "branchKeys": [
+        "default",
+        "error"
+      ],
+      "supportsContextKey": true,
+      "configSchema": {
+        "type": "object",
+        "properties": {
+          "typeKey": {
+            "type": "string",
+            "description": "Notification type key. Omit to use the generic \"rules.custom\" type and supply title/body directly."
+          },
+          "recipients": {
+            "type": "object",
+            "description": "Exactly one of userIds, orgRoleIds, companyRoleIds (+companyId), allOrgMembers or combine.",
+            "properties": {
+              "userIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "orgRoleIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "companyRoleIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "companyId": {
+                "type": "string"
+              },
+              "allOrgMembers": {
+                "type": "boolean"
+              },
+              "combine": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "title": {
+            "type": "string",
+            "description": "Title, used only when typeKey is omitted."
+          },
+          "body": {
+            "type": "string",
+            "description": "Body, used only when typeKey is omitted."
+          },
+          "payload": {
+            "type": "object",
+            "description": "Render context for the notification type templates, and the payload validated against its schema. Keys are not fixed by this contract - get them from the notification type's payload schema.",
+            "additionalProperties": true,
+            "x-opero-keys": "the notification type's payload schema"
+          },
+          "entityRef": {
+            "type": "object",
+            "description": "Deep-link target.",
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "id"
+            ]
+          },
+          "linkUrl": {
+            "type": "string",
+            "description": "Explicit URL when no entity reference fits."
+          },
+          "dedupeKey": {
+            "type": "string",
+            "description": "Collapses repeats of the same key. Needs a collapse window: either the chosen type declares one, or set collapseWindowMinutes below."
+          },
+          "collapseWindowMinutes": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "How long dedupeKey collapses repeats, in minutes. Ignored when the chosen notification type declares its own window - a type's window is policy and cannot be weakened here."
+          }
+        },
+        "required": [
+          "recipients"
+        ],
+        "additionalProperties": false
+      },
+      "configExample": {
+        "recipients": {
+          "userIds": [
+            "{{ trigger.data.assigneeId }}"
+          ]
+        },
+        "title": "Record {{ trigger.data.code }} needs review",
+        "body": "Assigned by {{ actor.firstName }}."
+      },
+      "outputSchema": {
+        "notificationId": "string",
+        "recipientCount": "number",
+        "collapsed": "boolean",
+        "suppressed": "boolean"
+      },
+      "package": {
+        "scope": "notifications:send",
+        "target": null,
+        "refusedKeys": [
+          "typeKey"
+        ],
+        "configExample": {
+          "recipients": {
+            "userIds": [
+              "{{ trigger.data.ownerId }}"
+            ]
+          },
+          "title": "Order {{ trigger.data.number }} needs review",
+          "body": "Total: {{ trigger.data.total }}"
+        }
+      }
+    },
+    {
+      "type": "GENERATE_DOCUMENT",
+      "kind": "data",
+      "category": "files",
+      "label": {
+        "en": "Generate document",
+        "pl": "Wygeneruj dokument"
+      },
+      "description": {
+        "en": "Generate a PDF from a document template and store the file reference in context",
+        "pl": "Wygeneruj PDF z szablonu dokumentu i zapisz referencję do pliku w kontekście"
+      },
+      "branchKeys": [
+        "default",
+        "error"
+      ],
+      "supportsContextKey": true,
+      "configSchema": {
+        "type": "object",
+        "properties": {
+          "templateId": {
+            "type": "string",
+            "description": "Document template id."
+          },
+          "templateVersionId": {
+            "type": "string",
+            "description": "Pin a specific template version. Defaults to the published one."
+          },
+          "entityId": {
+            "type": "string",
+            "description": "Record to render. Required for document types bound to an entity."
+          },
+          "invoiceId": {
+            "type": "string",
+            "description": "Deprecated alias for entityId."
+          },
+          "data": {
+            "type": "object",
+            "description": "Payload for document types that render caller-supplied data. Keys are not fixed by this contract - get them from the template variables (templates_list_variables).",
+            "additionalProperties": true,
+            "x-opero-keys": "the template variables (templates_list_variables)"
+          },
+          "metadata": {
+            "type": "object",
+            "description": "Metadata stored with the generated file. Keys are not fixed by this contract - get them from your own choice of keys.",
+            "additionalProperties": true,
+            "x-opero-keys": "your own choice of keys"
+          }
+        },
+        "required": [
+          "templateId"
+        ],
+        "additionalProperties": false
+      },
+      "configExample": {
+        "templateId": "tpl_123",
+        "data": {
+          "title": "Report"
+        }
+      },
+      "outputSchema": {
+        "fileId": "string",
+        "documentGenerationJobId": "string",
+        "templateId": "string",
+        "templateVersionId": "string | null",
+        "mimeType": "string",
+        "originalName": "string"
+      },
+      "package": {
+        "scope": "documents:generate",
+        "target": "templateId is a bare {{ trigger.data.<field> }}: the organization's rule author supplies it through the step's input",
+        "refusedKeys": [
+          "entityId",
+          "invoiceId"
+        ],
+        "configExample": {
+          "templateId": "{{ trigger.data.templateId }}",
+          "data": {
+            "title": "Order {{ trigger.data.number }}"
+          }
+        }
+      }
+    }
+  ]
+}

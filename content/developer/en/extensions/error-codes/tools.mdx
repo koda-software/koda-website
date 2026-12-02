@@ -1,0 +1,69 @@
+---
+title: Commands and exports
+description: "Codes an export, a refused administrator command and the installation itself report."
+---
+
+Codes for exports, for the commands of administrators and for the Opero installation itself. Each row says what the code means and links to the section that explains the cause and the fix.
+
+## When an export leaves something out
+
+`opero-ext pull`, the MCP tool `extensions_export` and the export route leave out each asset with one of these codes, and everything that needs it.
+
+| Code | Meaning |
+| --- | --- |
+| [`export.managed`](/docs/en/developer/extensions/start-from-your-organization#read-the-report) | An installed extension manages the asset; it belongs to that extension. |
+| [`export.unsupported_kind`](/docs/en/developer/extensions/start-from-your-organization#read-the-report) | That kind of asset is not exported. Rules are not exported yet. |
+| [`export.not_found`](/docs/en/developer/extensions/start-from-your-organization#read-the-report) | The selection names nothing of this organization. |
+| [`export.query_foreign_table`](/docs/en/developer/extensions/start-from-your-organization#read-the-report) | A saved query reads a table that is not one of the exported objects'. |
+| [`export.object_foreign_reference`](/docs/en/developer/extensions/start-from-your-organization#read-the-report) | An object names a dictionary or object that is not exported, or a row by id. |
+| [`export.block_reference`](/docs/en/developer/extensions/start-from-your-organization#read-the-report) | A block names an id or key the export cannot rewrite, or uses one of the organization's template filters. |
+| [`export.block_action`](/docs/en/developer/extensions/start-from-your-organization#read-the-report) | A block writes through a form, runs a rule by id, or runs another extension's action, which a package block cannot. |
+| [`export.layout_reference`](/docs/en/developer/extensions/start-from-your-organization#read-the-report) | A layout or list names by id what a package cannot carry, or an asset that is left out. |
+| [`export.list_action`](/docs/en/developer/extensions/start-from-your-organization#read-the-report) | A list has an action that runs a rule or a script; a package list carries `OPEN_LINK` actions only. |
+| [`export.list_source`](/docs/en/developer/extensions/start-from-your-organization#read-the-report) | A list reads an object that is left out. |
+| [`export.form_public`](/docs/en/developer/extensions/start-from-your-organization#read-the-report) | A form is public; a package ships no public forms. |
+| [`export.form_object`](/docs/en/developer/extensions/start-from-your-organization#read-the-report) | A form's object is left out. |
+| [`export.page_portal`](/docs/en/developer/extensions/start-from-your-organization#read-the-report) | A page is a portal page; a package ships workspace pages only. |
+| [`export.name_collision`](/docs/en/developer/extensions/start-from-your-organization#read-the-report) | Not a refusal: the asset's name was taken, so it is packaged under another name, listed among the added assets. |
+
+## When an administrator's command is refused
+
+Opero's screens, API and MCP tools answer with these when someone uploads, installs, upgrades, uninstalls or exports, or edits what an extension manages. The screens show the message. The [exit code](/docs/en/developer/extensions/reference/cli#exit-codes) of `opero-ext` follows from them.
+
+| Code | Meaning |
+| --- | --- |
+| [`EXTENSION_PACKAGE_INVALID`](/docs/en/extensions/install#upload-the-zip) | An upload was refused. `errors` lists the package's problems, with the codes [above](/docs/en/developer/extensions/error-codes/upload#when-a-package-is-refused). |
+| [`EXTENSION_VERSION_EXISTS`](/docs/en/developer/extensions/reference/manifest#problems) | This version was already uploaded with different content. Raise `version` in `extension.yaml`. |
+| [`MODULE_UNAVAILABLE`](/docs/en/developer/extensions/reference/cli#exit-codes) | Checking a package with its tests, or exporting, while the Extension authoring module is off. Installing is not affected. |
+| [`EXTENSION_CONSENT_REQUIRED`](/docs/en/extensions/install#what-your-consent-covers) | An install or upgrade was sent without consent to the plan. |
+| [`EXTENSION_PLAN_STALE`](/docs/en/extensions/install#when-the-review-changes) | The plan changed since it was shown. Review it again. |
+| [`EXTENSION_REQUIREMENT_UNMET`](/docs/en/extensions/install#the-install-review) | The review is blocked; the message says why, with the codes [above](/docs/en/developer/extensions/error-codes/install#in-the-install-review). |
+| [`EXTENSION_ALREADY_INSTALLED`](/docs/en/extensions/upgrade-and-uninstall#upgrade-an-extension) | Install was sent for an extension that is installed. Upgrade it instead. |
+| [`EXTENSION_REVISION_CONFLICT`](/docs/en/extensions/upgrade-and-uninstall#upgrade-an-extension) | The installation changed since it was read. Reload and try again. |
+| [`EXTENSION_OPERATION_IN_PROGRESS`](/docs/en/extensions/upgrade-and-uninstall#upgrade-an-extension) | Another operation on this extension is still running. Wait, then try again. |
+| [`EXTENSION_DATA_LOSS_UNCONFIRMED`](/docs/en/extensions/upgrade-and-uninstall#when-an-upgrade-deletes-data) | An upgrade that deletes data was sent without confirming the loss. Nothing changed. |
+| [`EXTENSION_CONFIRM_KEY_MISMATCH`](/docs/en/extensions/upgrade-and-uninstall#keep-or-delete-the-data) | An uninstall through the API that deletes the data was sent without `confirmKey` equal to the extension's key. |
+| [`EXTENSION_DELETE_DATA_BLOCKED`](/docs/en/extensions/upgrade-and-uninstall#keep-or-delete-the-data) | Deleting the data was refused while a kept saved query reads a table the deletion would drop. Nothing changed. |
+| [`EXTENSION_PERMISSION_MISSING`](/docs/en/extensions/upgrade-and-uninstall#keep-or-delete-the-data) | The person uninstalling or exporting lacks a permission the choice needs. `meta.permissions` names them. |
+| [`EXTENSION_EXPORT_SELECTION_INVALID`](/docs/en/developer/extensions/start-from-your-organization#read-the-report) | An export selected nothing, or more than 200 assets. |
+| [`EXTENSION_SETTINGS_INVALID`](/docs/en/extensions/after-install#configuration) | A settings save with a field the package does not declare, or a value that does not fit its field. |
+| [`EXTENSION_SETTINGS_NOT_DECLARED`](/docs/en/extensions/after-install#configuration) | A settings read or save for an extension that declares no settings. |
+| [`EXTENSION_MANAGED_ASSET`](/docs/en/extensions/after-install#managed-assets) | A change to something the extension manages. Change the package instead. |
+| [`DYNAMIC_MODULE_KEY_RESERVED`](/docs/en/developer/extensions/reference/glossary#names-after-install), [`DICTIONARY_KEY_RESERVED`](/docs/en/developer/extensions/reference/glossary#names-after-install) | The organization tried to create a module or dictionary whose key starts with `x-`. |
+| [`CUSTOM_LIST_KEY_RESERVED`](/docs/en/developer/extensions/reference/glossary#names-after-install) | The organization tried to create a Custom List whose key starts with `x-`. |
+| [`CUSTOM_PAGE_SLUG_RESERVED`](/docs/en/developer/extensions/reference/glossary#names-after-install) | The organization tried to create a page whose slug starts with `x-`, or to change a slug to one. |
+| [`SAVED_QUERY_KEY_RESERVED`](/docs/en/developer/extensions/reference/glossary#names-after-install) | The organization tried to create a saved query whose key starts with `x_`, or to rename one to such a key. |
+| [`CUSTOM_SCRIPT_KEY_RESERVED`](/docs/en/developer/extensions/reference/glossary#names-after-install) | The organization tried to create a script whose key starts with `x_`. |
+| [`CUSTOM_BLOCK_KEY_RESERVED`](/docs/en/developer/extensions/reference/glossary#names-after-install) | The organization tried to create a Custom Block whose key starts with `x_`. |
+| [`CUSTOM_LIST_EXTENSION_REMOVED`](/docs/en/extensions/upgrade-and-uninstall#what-is-always-removed) | Restoring a list its extension removed. Installing a version that has the list brings it back. |
+| [`CUSTOM_BLOCK_EXTENSION_REMOVED`](/docs/en/extensions/upgrade-and-uninstall#what-is-always-removed) | Restoring a block its extension removed. Installing a version that has the block brings it back. |
+| [`DYNAMIC_FORM_ACCESS_DENIED`](/docs/en/extensions/upgrade-and-uninstall#keep-or-delete-the-data) | A member opened a record of an object left without a form of that type. An administrator builds one. |
+
+## On this installation
+
+These depend on how Opero is set up, not on the package. Contact your Opero administrator.
+
+| Code | Meaning |
+| --- | --- |
+| `EXTENSIONS_DISABLED` | Extensions are switched off on this installation. |
+| `form.layout_unsupported` | In the install review: this Opero process cannot install form layouts. |

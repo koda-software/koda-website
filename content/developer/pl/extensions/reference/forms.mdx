@@ -1,0 +1,189 @@
+---
+title: Formularze
+description: Sprawdź każdy klucz form.yaml, to, jak formularz staje się domyślnym formularzem obiektu, i kody problemów formularza.
+---
+
+Formularz to ekran, który otwiera, edytuje albo tworzy rekordy jednego z własnych [obiektów](/docs/pl/developer/extensions/reference/objects) paczki. Każdy formularz to folder z plikiem `form.yaml` i plikiem układu, wymieniony w `forms` w `extension.yaml` albo w `module.yaml`. Paczka ma najwyżej 100 formularzy.
+
+Pojęcie wyjaśnia strona [Z czego korzystają członkowie](/docs/pl/developer/extensions/concepts/member-features). Dwa formularze buduje przewodnik [Formularze, listy i strony](/docs/pl/developer/extensions/workspace-screens).
+
+<Files>
+  <Folder name="forms" defaultOpen>
+    <Folder name="order" defaultOpen>
+      <File name="form.yaml" />
+      <File name="layout.yaml" />
+    </Folder>
+  </Folder>
+</Files>
+
+```yaml title="forms/order/form.yaml"
+form: order                      # referenced as orders.order
+object: orders
+name: Order
+types: [view, edit, create]
+default: [view, edit, create]    # claims the object's slots when they are empty
+config:
+  title: New order
+  successMessage: Saved
+layout: layout.yaml
+```
+
+`opero-ext add form <name> --object <object>` zapisuje folder startowy i dopisuje go do listy.
+
+## form.yaml [#formyaml]
+
+<TypeTable
+  type={{
+    form: {
+      type: 'string',
+      description: 'Nazwa: mała litera, potem małe litery, cyfry i _, do 63 znaków. Unikalna na swoim obiekcie. Odwołania wskazują formularz jako <object>.<form>, na przykład orders.order.',
+      required: true,
+    },
+    object: {
+      type: 'string',
+      description: 'Obiekt paczki, wskazany kluczem. Paczka dostarcza formularze tylko dla własnych obiektów.',
+      required: true,
+    },
+    name: {
+      type: 'string',
+      description: 'Nazwa formularza, od 1 do 200 znaków. Tylko po angielsku.',
+      required: true,
+    },
+    types: {
+      type: 'string[]',
+      description: 'Do czego służy formularz: view, edit, create. Co najmniej jedno, każde raz.',
+      required: true,
+    },
+    default: {
+      type: 'string[]',
+      description: 'Domyślne miejsca obiektu, które formularz zajmuje: view, edit, create, każde raz i każde spośród types. Zobacz Formularze domyślne.',
+      default: '[]',
+    },
+    isActive: {
+      type: 'boolean',
+      description: 'Czy formularz jest w użyciu.',
+      default: 'true',
+    },
+    config: {
+      type: 'object',
+      description: 'Teksty formularza i to, co dzieje się po zapisie. Zobacz config.',
+      default: '{}',
+    },
+    layout: {
+      type: 'string',
+      description: 'Plik układu formularza, plik .yaml w folderze formularza.',
+      required: true,
+    },
+  }}
+/>
+
+### config [#config]
+
+`config` przyjmuje tylko te klucze.
+
+<TypeTable
+  type={{
+    title: {
+      type: 'string',
+      description: 'Tytuł formularza, od 1 do 200 znaków. Do przetłumaczenia.',
+    },
+    description: {
+      type: 'string',
+      description: 'Od 1 do 2000 znaków. Tylko po angielsku.',
+    },
+    successMessage: {
+      type: 'string',
+      description: 'Pokazywany po zapisie, od 1 do 2000 znaków. Do przetłumaczenia.',
+    },
+    resetAfterSubmit: {
+      type: 'boolean',
+      description: 'Czyści formularz po zapisie.',
+    },
+    redirectUrl: {
+      type: 'string',
+      description: 'Dokąd przejść po zapisie, od 1 do 2000 znaków: ścieżka albo adres https na hoście z permissions.links.',
+    },
+  }}
+/>
+
+`redirectUrl` spełnia [zasadę adresów URL](/docs/pl/developer/extensions/reference/screens#urls).
+
+## Układ [#the-layout]
+
+Plik układu mówi, które pola, bloki i listy formularz pokazuje i gdzie. Węzły pól podają klucze pól obiektu. Bloki, listy i formularze paczki wskazuje się odwołaniami.
+
+```yaml title="forms/order/layout.yaml"
+schemaVersion: 2
+regions:
+  main:
+    - id: details
+      kind: card
+      children:
+        - { id: f_title, kind: field, field: { source: dynamic, key: title } }
+        - { id: f_status, kind: field, field: { source: dynamic, key: status } }
+    - id: summary
+      kind: component
+      component: custom_block
+      config:
+        customBlockId: { $ref: "block:order_summary" }
+        inputs: { title: "Order {{ record.title }}" }
+    - id: lines
+      kind: component
+      component: layout.customList
+      config:
+        customListId: { $ref: "list:order-lines" }
+        params: { order: "{{ record.id }}" }
+```
+
+Każdy węzeł, komponent i klucz opisuje sekcja [Pliki układu](/docs/pl/developer/extensions/reference/screens#layout-files). Składnię odwołań opisuje sekcja [Odwołania](/docs/pl/developer/extensions/reference/screens#references).
+
+## Formularze domyślne [#default-forms]
+
+Obiekt ma trzy domyślne miejsca: formularz, który otwiera rekord (`view`), formularz, który go edytuje (`edit`), i formularz, który go tworzy (`create`). W jednym miejscu jest jeden formularz.
+
+Formularz zajmuje miejsca, które wymienia w `default`.
+
+| Miejsce | Co się dzieje |
+| --- | --- |
+| Jest puste | Formularz je zajmuje. |
+| Ma formularz tego rozszerzenia | Formularz je zajmuje. |
+| Ma formularz wybrany przez organizację | Miejsce zachowuje formularz organizacji. Przegląd instalacji mówi to kodem `form.default_taken`, jako ostrzeżenie. |
+
+Aktualizacja i ponowna instalacja działają według tej samej tabeli. Nigdy nie przejmują domyślnego formularza wybranego przez organizację.
+
+## Zainstalowany formularz [#the-installed-form]
+
+Formularz jest instalowany jako zarządzany formularz dynamiczny organizacji, na zainstalowanym obiekcie, z `form` jako kluczem. Nigdy nie jest publiczny. Jest tylko do odczytu i zmienia się tylko przy aktualizacji. To, kto może go używać, i formularze domyślne obiektu pozostają w gestii organizacji. Zobacz [Zasoby zarządzane](/docs/pl/extensions/after-install#managed-assets), a to, kto widzi formularz po instalacji, w sekcji [Po instalacji](/docs/pl/developer/extensions/workspace-screens#after-install).
+
+## Aktualizacje [#upgrades]
+
+| Zmiana w nowej wersji | Co się dzieje | Kod |
+| --- | --- | --- |
+| Zmienił się układ | Jest publikowany jako nowa wersja. | |
+| Formularz zajmuje domyślne miejsce, które organizacja wypełniła | Miejsce zachowuje formularz organizacji. Ostrzeżenie. | `form.default_taken` |
+| Usunięto formularz, który wskazują układy, listy albo bloki organizacji | Formularz jest usuwany. Jego miejsca domyślne przechodzą na inny formularz rozszerzenia tego samego typu albo zostają puste. Ostrzeżenie. | `form.in_use` |
+| Usunięto ostatni formularz danego typu dla obiektu | Członkowie nie mogą otwierać ani tworzyć jego rekordów, dopóki administrator nie zbuduje formularza. Ostrzeżenie. | `object.formless` |
+
+Odinstalowanie usuwa formularze. Co widzi administrator, opisuje strona [Aktualizacja i odinstalowanie](/docs/pl/extensions/upgrade-and-uninstall#what-a-new-version-can-change).
+
+## Tłumaczenia [#translations]
+
+| Klucz w `locales/<język>.yaml` | Tekst |
+| --- | --- |
+| `forms.<object>.<form>.config.title` | `config.title` |
+| `forms.<object>.<form>.config.successMessage` | `config.successMessage` |
+
+`name` i `config.description` formularza są tylko po angielsku. Teksty z pliku układu zapisuje się w nim, według języka; zobacz [Układy, odwołania i adresy URL](/docs/pl/developer/extensions/reference/screens#translations). Format pliku opisuje strona [Tłumaczenia](/docs/pl/developer/extensions/reference/translations).
+
+## Problemy [#problems]
+
+| Kod | Przyczyna | Rozwiązanie |
+| --- | --- | --- |
+| `form.invalid` | Nieznany klucz, klucz o złej strukturze, brak `types`, miejsce w `default` spoza `types`, `layout`, który nie jest plikiem `.yaml` z folderu formularza, plik układu bez `schemaVersion: 2` i mapowania `regions` albo więcej niż 100 formularzy. | Popraw klucz wskazany w komunikacie. |
+| `form.unknown_object` | `object` nie wskazuje żadnego obiektu paczki. | Popraw klucz albo dodaj obiekt. |
+| `name.duplicate` | Dwa formularze jednego obiektu mają tę samą nazwę `form`. | Zmień nazwę jednego. |
+| `manifest.missing_file` | Pliku układu nie ma w paczce. | Dodaj plik albo popraw `layout`. |
+| `layout.host_not_declared` | `config.redirectUrl` nie jest ani ścieżką Opero, ani adresem https na hoście z `permissions.links`. | Dodaj host z powodem albo użyj ścieżki. |
+| `layout.ref_invalid`, `layout.ref_position`, `layout.ref_unknown`, `layout.reference_unsupported` | Odwołanie albo identyfikator w pliku układu łamie zasadę. | Zobacz [Układy, odwołania i adresy URL](/docs/pl/developer/extensions/reference/screens#problems). |
+| `form.save_validation` | W przeglądzie instalacji: formularza nie da się zapisać tak, jak zapisuje go edytor formularzy. Blokuje instalację. | Popraw formularz zgodnie z komunikatem. |
+| `layout.save_validation` | W przeglądzie instalacji: układu nie da się zapisać, na przykład węzeł pola wskazuje pole, którego obiekt nie ma. Blokuje instalację. | Popraw układ zgodnie z komunikatem. |

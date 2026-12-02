@@ -1,9 +1,9 @@
 ---
 title: The package folder
-description: How an extension package folder is laid out, where each part goes, and the naming and YAML rules every file of the package follows.
+description: Lay out an extension package folder, put each part where Opero looks for it, and follow the naming and YAML rules of every file.
 ---
 
-A package is a folder with `extension.yaml` at the top and one folder per part. Only what `extension.yaml` lists belongs to the package. [Part 1 of the tutorial](/docs/en/developer/extensions/tutorial/start-the-package) builds one from scratch.
+A package is a folder with `extension.yaml` at the top and one folder per part. Only what `extension.yaml` lists belongs to the package. [Packages and parts](/docs/en/developer/extensions/concepts/packages) explains the idea, and [Part 1 of the tutorial](/docs/en/developer/extensions/tutorial/start-the-package) builds a folder from scratch.
 
 The smallest package has a manifest and one action:
 
@@ -48,14 +48,15 @@ Each part lives in its own folder under its kind's folder, for example `actions/
 | `queries/<folder>/` | `query.yaml` and its `.sql` file. | [Queries](/docs/en/developer/extensions/reference/queries) |
 | `triggers/<folder>/` | `trigger.yaml`, and a data schema file when it uses one. | [Triggers](/docs/en/developer/extensions/reference/triggers) |
 | `schedules/<folder>/` | `schedule.yaml`. | [Schedules](/docs/en/developer/extensions/reference/schedules) |
+| `hooks/<folder>/` | `hook.yaml`. | [Webhooks](/docs/en/developer/extensions/reference/hooks) |
 | `blocks/<folder>/` | `block.yaml`, its HTML, CSS and script files, and its render tests. | [Blocks](/docs/en/developer/extensions/reference/blocks) |
 | `links/<folder>/` | `link.yaml`. | [Record links](/docs/en/developer/extensions/reference/record-links) |
-| `forms/<folder>/` | `form.yaml` and its layout file. | [Forms, lists and pages](/docs/en/developer/extensions/reference/screens#formyaml) |
-| `lists/<folder>/` | `list.yaml`. | [Forms, lists and pages](/docs/en/developer/extensions/reference/screens#listyaml) |
-| `pages/<folder>/` | `page.yaml` and its layout file. | [Forms, lists and pages](/docs/en/developer/extensions/reference/screens#pageyaml) |
+| `forms/<folder>/` | `form.yaml` and its layout file. | [Forms](/docs/en/developer/extensions/reference/forms) |
+| `lists/<folder>/` | `list.yaml`. | [Lists](/docs/en/developer/extensions/reference/lists) |
+| `pages/<folder>/` | `page.yaml` and its layout file. | [Pages](/docs/en/developer/extensions/reference/pages) |
 | `settings.yaml` | The extension's settings, when `extension.yaml` says `settings: settings.yaml`. | [Settings](/docs/en/developer/extensions/reference/settings) |
 | `connection/` | `connection.yaml`, when `extension.yaml` says `connection: connection`, and `member.yaml`, when `connection.yaml` names it. | [Connection and secrets](/docs/en/developer/extensions/reference/connection-and-secrets), [Member connections](/docs/en/developer/extensions/reference/member-connections) |
-| `<module>/` | `module.yaml` and its own part folders. | [Modules](#modules) |
+| `<module folder>/` | `module.yaml` and the module's own part folders. | [Modules](/docs/en/developer/extensions/reference/modules) |
 | `locales/` | One `<lang>.yaml` per language in `locales`. | [Translations](/docs/en/developer/extensions/reference/translations) |
 | `listing/` | The icon, long description, screenshots and changelog. All optional. | [The listing](/docs/en/developer/extensions/reference/listing) |
 
@@ -69,81 +70,48 @@ A descriptor file that no list names is refused with `layout.unlisted_feature`, 
 
 ## Naming
 
-Every path the package uses is lower case: letters, digits, `.`, `_` and `-`, each part starting with a letter or a digit.
+Every path the package uses is lower case: letters, digits, `.`, `_` and `-`, each segment starting with a letter or a digit.
 
-- A list entry is `<kind folder>/<folder>`, such as `actions/greet`, never deeper.
-- Folder names are yours. They never become identifiers: the name an action, filter or object gets comes from its descriptor. You can rename a folder without breaking what uses the part.
-- A file a descriptor names (`run`, `script`, a schema file) is a path relative to the part's folder, and stays inside it.
+| Name | Rule |
+| --- | --- |
+| List entry | `<kind folder>/<folder>`, such as `actions/greet`, never deeper. Up to 200 characters, each entry once in its list. |
+| Part folder | A lower-case letter or a digit, then lower-case letters, digits, `.`, `_` and `-`. Up to 81 characters. |
+| Module folder | A lower-case letter or a digit, then lower-case letters, digits and `-`. Up to 41 characters. See [Modules](/docs/en/developer/extensions/reference/modules#folder-names). |
+| File a descriptor names (`run`, `script`, a schema file) | A path relative to the part's folder that stays inside it. Up to 200 characters. |
+
+Folder names are yours and never become identifiers. The name of an action, filter or object comes from its descriptor, so you can rename a folder without breaking what uses the part.
 
 ## YAML rules
 
 Every YAML file is read strictly, as YAML 1.2.
 
 - One document per file, in UTF-8, not empty.
+- A test file is a list at the top. Every other file is a mapping of keys to values.
 - No anchors, aliases, tags, merge keys or repeated keys.
+- Every key is a text. Quote a key that reads as a number or a boolean: `"200":`, not `200:`.
 - `yes`, `no`, `on` and `off` are texts. Write `true` and `false` for booleans.
 
 JSON is valid YAML, so a rule exported from the rule builder can be pasted as it is.
 
 ## Modules
 
-A large package can group parts into module folders. `extension.yaml` names each module folder under `include`, and the folder holds a `module.yaml` that lists its own parts:
-
-```yaml title="extension.yaml"
-include:
-  - billing
-```
-
-```yaml title="billing/module.yaml"
-module: billing
-name: Billing
-description: Invoice steps.
-actions:
-  - actions/create-invoice
-```
-
-<TypeTable
-  type={{
-    module: {
-      type: 'string',
-      description: 'The module\'s name: a lower-case letter, then letters, digits and hyphens, up to 41 characters. Unique in the package.',
-      required: true,
-    },
-    name: {
-      type: 'string',
-      description: 'Up to 120 characters.',
-      required: true,
-    },
-    description: {
-      type: 'string',
-      description: 'Up to 2,000 characters.',
-    },
-    'actions, filters, objects, …': {
-      type: 'string[]',
-      description: 'The same lists as in extension.yaml, relative to the module\'s folder: actions, filters, objects, dictionaries, queries, triggers, schedules, blocks, links, forms, lists and pages.',
-    },
-  }}
-/>
-
-- Modules go one level deep: a `module.yaml` cannot `include` another.
-- A module folder's name is lower-case letters, digits and `-`, and cannot be the name of a part folder (`actions`, `objects`, …), `connection` or `locales`.
-- The objects of every module still go into the extension's one module `x-<key>`.
+A large package can group its parts into module folders, each with a `module.yaml` that lists its own parts. [Modules](/docs/en/developer/extensions/reference/modules) has the keys and the rules.
 
 ## Problems
 
 | Code | Cause | Fix |
 | --- | --- | --- |
 | `manifest.missing` | No `extension.yaml` at the top of the folder or zip. | Pack the folder that holds it. |
-| `layout.invalid_path` | A list entry that is not `<kind folder>/<folder>`, or a file name that leaves the part's folder or breaks the naming rule. | Use the form shown; keep files in the part's folder. |
-| `layout.missing_descriptor` | A listed folder without its descriptor, or `settings: settings.yaml` without the file. | Add the file, or fix the entry. |
+| `layout.invalid_path` | A list entry that is not `<kind folder>/<folder>`, or a file name that leaves the part's folder, is over 200 characters or breaks the naming rule. | Use the form shown; keep files in the part's folder. |
+| `layout.missing_descriptor` | A listed folder without its descriptor, `settings: settings.yaml` without the file, or `member: member.yaml` without the file. | Add the file, or fix the entry. |
 | `layout.unlisted_feature` | A descriptor, `settings.yaml` or `connection/member.yaml` that nothing names. | List or name it, or delete it. |
 | `manifest.missing_file` | A descriptor names a file that is not in the package. | Add the file, or fix the name. |
-| `include.invalid` | An `include` entry with a wrong name, a reserved name, or no `module.yaml`. | Fix the folder name, or add its `module.yaml`. |
-| `include.nested` | A `module.yaml` with `include`. | Include every module from `extension.yaml`. |
 | `name.duplicate` | Two parts of one kind with the same name, two modules with the same `module`, or two forms with the same name on one object. | Rename one. |
-| `file.invalid_yaml` | The file is not YAML, is empty, is not UTF-8, or has the wrong shape at the top. | Fix the line given; quote a text that contains `: `. |
-| `file.yaml_feature_not_allowed` | An anchor, alias, tag, merge key or a second document. | Write the values out. |
+| `file.invalid_yaml` | The file is not YAML, is empty, is not UTF-8, repeats a key, is nested too deep, or has the wrong shape at the top. | Fix the line given; quote a text that contains `: `. |
+| `file.yaml_feature_not_allowed` | An anchor, alias, tag, merge key, a second document, or a key that is not a text. | Write the values out; quote the key. |
 | `archive.invalid_path` | A file the package uses has upper-case letters, spaces or other characters outside the naming rule. | Rename it. |
 | `archive.invalid` | The upload is not a zip that can be read. | Pack the folder with `opero-ext pack`. |
 | `archive.unsafe_path` | A zip entry that leaves the folder, a link, or the same path twice. | Pack the folder with `opero-ext pack`. |
-| `archive.too_large`, `archive.too_many_entries`, `archive.entry_too_large` | The zip, a file in it, or their number is over a [limit](/docs/en/developer/extensions/reference/limits). | Remove files the package does not use, or make them smaller. |
+| `archive.too_large`, `archive.too_many_entries`, `archive.entry_too_large` | The zip, a file in it, or their number is over a [limit](/docs/en/developer/extensions/reference/limits#the-zip-and-its-files). | Remove files the package does not use, or make them smaller. |
+
+The `include.*` codes are in [Modules](/docs/en/developer/extensions/reference/modules#problems).

@@ -1,0 +1,116 @@
+---
+title: Packages and parts
+description: "Learn what an extension package is made of: the manifest, the kinds of part, the names Opero gives them, and what keeps a part's identity."
+---
+
+A package is a folder that describes an extension: one manifest, `extension.yaml`, and one folder for each part it installs. This page explains what the parts are, the rules every file follows, and how Opero names what it installs.
+
+<Files>
+  <Folder name="hello-ext" defaultOpen>
+    <File name="extension.yaml" />
+    <File name="settings.yaml" />
+    <Folder name="connection" defaultOpen>
+      <File name="connection.yaml" />
+    </Folder>
+    <Folder name="actions" defaultOpen>
+      <Folder name="greet" defaultOpen>
+        <File name="action.yaml" />
+        <File name="rule.yaml" />
+        <File name="tests.yaml" />
+      </Folder>
+    </Folder>
+    <Folder name="locales">
+      <File name="pl.yaml" />
+    </Folder>
+    <Folder name="listing" />
+  </Folder>
+</Files>
+
+## A folder, a zip, a version
+
+You write a folder. `opero-ext pack` checks it and zips what the manifest lists. Each uploaded zip is one version of the extension, named by the key and the `version` in the manifest.
+
+A version is immutable. Once it is uploaded, its content never changes, and a different file with the same version is refused. A change goes out as a new, higher version, which an administrator installs as an upgrade.
+
+The layout of the folder is in [The package folder](/docs/en/developer/extensions/reference/package-folder).
+
+## The manifest lists every part
+
+`extension.yaml` says four things: who the extension is, what the organization must have, what the package may reach, and which parts it installs.
+
+Only what the manifest lists belongs to the package. A `README.md`, CI files and editor settings are ignored and left out of the zip. A descriptor that no list names is refused, so a part is never installed by accident or forgotten in silence.
+
+What the package may reach is declared there too, under `permissions`: hosts, data scopes, link hosts and permissions for roles. Each entry carries a reason that the administrator reads before installing.
+
+Every key is in [extension.yaml](/docs/en/developer/extensions/reference/manifest).
+
+## Parts and their descriptors
+
+A part is one feature of the package in its own folder, such as `actions/greet/`. The folder holds one descriptor, a YAML file with a fixed name, and the files the descriptor names: a rule file, a script, an SQL file, a layout, tests. Those files stay inside the part's folder.
+
+| Group | Parts and their descriptors | Explained in |
+| --- | --- | --- |
+| Logic | Actions (`action.yaml`), template filters (`filter.yaml`) | [Actions](/docs/en/developer/extensions/concepts/actions) |
+| Configuration and access | The connection (`connection/connection.yaml`), the member connection (`connection/member.yaml`), settings (`settings.yaml`) | [Connections and secrets](/docs/en/developer/extensions/concepts/connections) |
+| Data | Objects (`object.yaml`), dictionaries (`dictionary.yaml`), queries (`query.yaml`) | [Data and permissions](/docs/en/developer/extensions/concepts/data) |
+| Events | Triggers (`trigger.yaml`), schedules (`schedule.yaml`), webhooks (`hook.yaml`) | [Events](/docs/en/developer/extensions/concepts/events) |
+| What members use | Blocks (`block.yaml`), forms (`form.yaml`), lists (`list.yaml`), pages (`page.yaml`), record links (`link.yaml`) | [What members use](/docs/en/developer/extensions/concepts/member-features) |
+
+The manifest lists most parts by path, such as `actions/greet`. The connection and the settings are single files, so the manifest names them with `connection: connection` and `settings: settings.yaml`.
+
+Each descriptor has its own reference page, listed in the [overview](/docs/en/developer/extensions/overview#what-a-package-can-bring).
+
+## Strict files
+
+Every file has a fixed set of keys, and a key the format does not know is refused. So a misspelled key fails the check instead of being ignored.
+
+YAML is read strictly too: one document per file, no anchors, aliases, tags or repeated keys. JSON is valid YAML, so a rule exported from the rule builder can be pasted as it is.
+
+The same check runs in `opero-ext validate` on your machine and again at upload. A package that validates today does not lose a part later.
+
+The naming and YAML rules are in [The package folder](/docs/en/developer/extensions/reference/package-folder).
+
+## The key names everything
+
+The `extension` key, such as `hello-ext`, is the extension's identifier. It never changes. Opero adds the prefix `x-` itself and names everything the extension installs after the key.
+
+| Installed | Name | For key `hello-ext` |
+| --- | --- | --- |
+| A rule step | `x-<key>.<action>` | `x-hello-ext.greet` |
+| The module of its objects | `x-<key>` | `x-hello-ext` |
+| A template filter | `x_<key>_<filter>` | `x_hello_ext_shout` |
+
+The key's hyphens become underscores where a name cannot hold a hyphen. The organization cannot create its own modules, dictionaries, lists or pages that start with `x-`, or queries, scripts and blocks that start with `x_`. So two extensions never collide, and an extension never collides with the organization's own configuration.
+
+The full list of names is in the [Glossary](/docs/en/developer/extensions/reference/glossary), and the rules for the key in [extension.yaml](/docs/en/developer/extensions/reference/manifest#key-and-version).
+
+## Identity across versions
+
+A part is identified by the name in its descriptor, such as `action: greet`, never by its folder. You can rename a folder freely.
+
+While the name stays the same, the part keeps its identity from one version to the next. The organization's rules that use the step keep working, placed blocks stay placed, and records stay in their object. A renamed part is one part removed and another added, and the upgrade review treats it that way.
+
+What each kind of change does in an upgrade is in [From upload to uninstall](/docs/en/developer/extensions/concepts/lifecycle).
+
+## Modules, translations and the listing
+
+- **Modules** group the parts of a large package into folders, each with a `module.yaml` that lists its own parts. They only organize the folder: the installed names do not change. See [Modules](/docs/en/developer/extensions/reference/modules).
+- **Translations** are one file per language, `locales/<lang>.yaml`. English is written in the descriptors, and a text you leave out shows in English. See [Translations](/docs/en/developer/extensions/reference/translations).
+- **The listing** is the icon, long description, screenshots and changelog that administrators read about the package, in `listing/`. See [The listing](/docs/en/developer/extensions/reference/listing).
+
+## Next
+
+<Cards>
+  <Card title="Tutorial: build Hello" href="/docs/en/developer/extensions/tutorial/start-the-package">
+    Write a manifest and a first action from an empty folder.
+  </Card>
+  <Card title="Actions" href="/docs/en/developer/extensions/concepts/actions">
+    The one part that does work, and what can run it.
+  </Card>
+  <Card title="The package folder" href="/docs/en/developer/extensions/reference/package-folder">
+    Where each part goes, naming and YAML rules.
+  </Card>
+  <Card title="extension.yaml" href="/docs/en/developer/extensions/reference/manifest">
+    Every key of the manifest.
+  </Card>
+</Cards>

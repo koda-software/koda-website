@@ -5,7 +5,7 @@ description: "Scaffold the Hello extension with opero-ext init, read the manifes
 
 In this part you scaffold the `hello-ext` package and read what the tool wrote. At the end you have a valid package with one step that builds a greeting.
 
-The tutorial builds `hello-ext` against [httpbin.org](https://httpbin.org), a public service that echoes requests back. Every file shown is the complete file as the finished package holds it.
+The tutorial builds `hello-ext` against [httpbin.org](https://httpbin.org), a public service that echoes requests back. Every file is shown in full.
 
 | Part | What you do |
 | --- | --- |
@@ -45,7 +45,7 @@ Only what `extension.yaml` reaches goes into the zip, plus the `listing/` folder
 <Step>
 ### Describe the package
 
-`extension.yaml`, the manifest, holds the package's identity and lists every part it installs. Replace the placeholder description:
+`extension.yaml`, the manifest, names the package and lists every [part](/docs/en/developer/extensions/concepts/packages) it installs. Replace the placeholder description:
 
 ```yaml title="extension.yaml"
 # The package's contents: every feature it installs is listed here.
@@ -76,13 +76,13 @@ actions:
 | `name`, `description` | What the extension list shows, in English. Part 2 translates them. |
 | `actions` | The action folders. A folder that is not listed is not part of the package. |
 
-Every key is in [extension.yaml](/docs/en/developer/extensions/reference/manifest); the catalog files are in [The listing](/docs/en/developer/extensions/reference/listing).
+Every key is in [extension.yaml](/docs/en/developer/extensions/reference/manifest#keys); the catalog files are in [The listing](/docs/en/developer/extensions/reference/listing).
 </Step>
 
 <Step>
 ### Describe the action
 
-An action is one operation, here exposed as a rule step. Replace the placeholder description in `action.yaml`:
+An [action](/docs/en/developer/extensions/concepts/actions) is one operation, here exposed as a rule step. Replace the placeholder description in `action.yaml`:
 
 ```yaml title="actions/hello/action.yaml"
 action: hello
@@ -104,11 +104,11 @@ expose:
 | Key | What it is |
 | --- | --- |
 | `action` | The action's name. The folder name does not matter. |
-| `input`, `output` | [Field lists](/docs/en/developer/extensions/reference/actions#field-lists). The input becomes the step's form in the rule builder. |
+| `input`, `output` | [Field lists](/docs/en/developer/extensions/reference/fields). The input becomes the step's form in the rule builder. |
 | `run` | The logic: a script, or a rule file as in Part 2. |
 | `expose.ruleStep` | Publishes the action as the step `x-hello-ext.hello`, listed under the `data` category. |
 
-See [Actions and field lists](/docs/en/developer/extensions/reference/actions) for every key.
+Every key is in [action.yaml](/docs/en/developer/extensions/reference/actions#actionyaml).
 </Step>
 
 <Step>
@@ -152,7 +152,7 @@ The argument also holds `settings`, `company`, `user` and `context`; see [Script
 <Step>
 ### Read the test
 
-A test case gives an input and the exact output expected. Opero runs it at every upload.
+A test case gives an input and the exact output expected. Opero runs it at every upload; see [Tests](/docs/en/developer/extensions/reference/tests).
 
 ```yaml title="actions/hello/tests.yaml"
 - name: a name gets a greeting

@@ -1,0 +1,189 @@
+---
+title: Forms
+description: Look up every key of form.yaml, how a form becomes an object's default form, and the problem codes of a form.
+---
+
+A form is the screen that opens, edits or creates the records of one of the package's own [objects](/docs/en/developer/extensions/reference/objects). Each form is a folder with a `form.yaml` and a layout file, listed under `forms` in `extension.yaml` or a `module.yaml`. A package has at most 100 forms.
+
+The concept is in [What members use](/docs/en/developer/extensions/concepts/member-features). The guide [Forms, lists and pages](/docs/en/developer/extensions/workspace-screens) builds two.
+
+<Files>
+  <Folder name="forms" defaultOpen>
+    <Folder name="order" defaultOpen>
+      <File name="form.yaml" />
+      <File name="layout.yaml" />
+    </Folder>
+  </Folder>
+</Files>
+
+```yaml title="forms/order/form.yaml"
+form: order                      # referenced as orders.order
+object: orders
+name: Order
+types: [view, edit, create]
+default: [view, edit, create]    # claims the object's slots when they are empty
+config:
+  title: New order
+  successMessage: Saved
+layout: layout.yaml
+```
+
+`opero-ext add form <name> --object <object>` writes a starting folder and lists it.
+
+## form.yaml
+
+<TypeTable
+  type={{
+    form: {
+      type: 'string',
+      description: 'The name: a lower-case letter, then lower-case letters, digits and _, up to 63 characters. Unique on its object. References name the form <object>.<form>, for example orders.order.',
+      required: true,
+    },
+    object: {
+      type: 'string',
+      description: 'An object of the package, by its key. A package ships forms for its own objects only.',
+      required: true,
+    },
+    name: {
+      type: 'string',
+      description: 'The form\'s name, 1 to 200 characters. English only.',
+      required: true,
+    },
+    types: {
+      type: 'string[]',
+      description: 'What the form is for: view, edit, create. At least one, each once.',
+      required: true,
+    },
+    default: {
+      type: 'string[]',
+      description: 'The default slots of the object the form claims: view, edit, create, each once and each one of types. See Default forms.',
+      default: '[]',
+    },
+    isActive: {
+      type: 'boolean',
+      description: 'Whether the form is in use.',
+      default: 'true',
+    },
+    config: {
+      type: 'object',
+      description: 'The form\'s texts and what happens after a save. See config.',
+      default: '{}',
+    },
+    layout: {
+      type: 'string',
+      description: 'The form\'s layout file, a .yaml file in the form\'s folder.',
+      required: true,
+    },
+  }}
+/>
+
+### config
+
+`config` takes only these keys.
+
+<TypeTable
+  type={{
+    title: {
+      type: 'string',
+      description: 'The form\'s title, 1 to 200 characters. Translatable.',
+    },
+    description: {
+      type: 'string',
+      description: '1 to 2,000 characters. English only.',
+    },
+    successMessage: {
+      type: 'string',
+      description: 'Shown after a save, 1 to 2,000 characters. Translatable.',
+    },
+    resetAfterSubmit: {
+      type: 'boolean',
+      description: 'Empty the form after a save.',
+    },
+    redirectUrl: {
+      type: 'string',
+      description: 'Where to go after a save, 1 to 2,000 characters: a path, or an https address on a host of permissions.links.',
+    },
+  }}
+/>
+
+`redirectUrl` follows the [URL rule](/docs/en/developer/extensions/reference/screens#urls).
+
+## The layout
+
+The layout file says which fields, blocks and lists the form shows, and where. Field nodes name the object's field keys. Blocks, lists and forms of the package are named with references.
+
+```yaml title="forms/order/layout.yaml"
+schemaVersion: 2
+regions:
+  main:
+    - id: details
+      kind: card
+      children:
+        - { id: f_title, kind: field, field: { source: dynamic, key: title } }
+        - { id: f_status, kind: field, field: { source: dynamic, key: status } }
+    - id: summary
+      kind: component
+      component: custom_block
+      config:
+        customBlockId: { $ref: "block:order_summary" }
+        inputs: { title: "Order {{ record.title }}" }
+    - id: lines
+      kind: component
+      component: layout.customList
+      config:
+        customListId: { $ref: "list:order-lines" }
+        params: { order: "{{ record.id }}" }
+```
+
+Every node, component and key is in [Layout files](/docs/en/developer/extensions/reference/screens#layout-files). The reference syntax is in [References](/docs/en/developer/extensions/reference/screens#references).
+
+## Default forms
+
+An object has three default slots: the form that opens a record (`view`), the form that edits it (`edit`) and the form that creates one (`create`). A slot holds one form.
+
+A form claims the slots it lists under `default`.
+
+| The slot | What happens |
+| --- | --- |
+| Is empty | The form takes it. |
+| Holds a form of this extension | The form takes it. |
+| Holds a form the organization chose | The organization's form keeps it. The install review says so with `form.default_taken`, a warning. |
+
+An upgrade and a reinstall follow the same table. They never take over a default the organization chose.
+
+## The installed form
+
+A form is installed as a managed Dynamic Form of the organization, on the installed object, with `form` as its key. It is never public. It is read-only and changes only with an upgrade. Who may use it and the object's default forms stay the organization's to set. See [Managed assets](/docs/en/extensions/after-install#managed-assets) and, for who sees a form after install, [After install](/docs/en/developer/extensions/workspace-screens#after-install).
+
+## Upgrades
+
+| Change in a new version | What happens | Code |
+| --- | --- | --- |
+| The layout changes | It is published as a new version. | |
+| A form claims a default slot the organization filled | The organization's form keeps the slot. A warning. | `form.default_taken` |
+| A form the organization's layouts, lists or blocks name is dropped | The form is deleted. Its default slots go to another form of the extension of the same type, or stay empty. A warning. | `form.in_use` |
+| The last form of a type of an object is dropped | Members cannot open or create its records until an administrator builds a form. A warning. | `object.formless` |
+
+An uninstall deletes the forms. What the administrator sees is in [Upgrade and uninstall](/docs/en/extensions/upgrade-and-uninstall#what-a-new-version-can-change).
+
+## Translations
+
+| Key in `locales/<language>.yaml` | Text |
+| --- | --- |
+| `forms.<object>.<form>.config.title` | `config.title` |
+| `forms.<object>.<form>.config.successMessage` | `config.successMessage` |
+
+The form's `name` and `config.description` are English only. Texts inside the layout file are written there, by language; see [Layouts, references and URLs](/docs/en/developer/extensions/reference/screens#translations). The file format is in [Translations](/docs/en/developer/extensions/reference/translations).
+
+## Problems
+
+| Code | Cause | Fix |
+| --- | --- | --- |
+| `form.invalid` | An unknown key, a key of the wrong shape, no `types`, a `default` slot that is not one of `types`, a `layout` that is not a `.yaml` file of the form's folder, a layout file without `schemaVersion: 2` and a `regions` mapping, or more than 100 forms. | Fix the key the message names. |
+| `form.unknown_object` | `object` names no object of the package. | Fix the key, or add the object. |
+| `name.duplicate` | Two forms of one object have the same `form` name. | Rename one. |
+| `manifest.missing_file` | The layout file is not in the package. | Add the file, or fix `layout`. |
+| `layout.host_not_declared` | `config.redirectUrl` is neither an Opero path nor an https address on a host of `permissions.links`. | Add the host with a reason, or use a path. |
+| `layout.ref_invalid`, `layout.ref_position`, `layout.ref_unknown`, `layout.reference_unsupported` | A reference or an id in the layout file breaks a rule. | See [Layouts, references and URLs](/docs/en/developer/extensions/reference/screens#problems). |
+| `form.save_validation` | In the install review: the form would not save as the form editor saves it. Blocks the install. | Fix the form as the message says. |
+| `layout.save_validation` | In the install review: the layout would not save, for example a field node names a field the object does not have. Blocks the install. | Fix the layout as the message says. |

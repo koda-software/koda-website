@@ -3,7 +3,7 @@ title: Blok, przycisk i link
 description: "Zbuduj rozszerzenie Opero, którego członkowie używają na stronach rekordów: blok z przyciskiem, polecenie rekordu, link i chroniące je uprawnienia."
 ---
 
-Ten przewodnik buduje paczkę **Przesyłki**, której członkowie używają na stronie samej przesyłki. Przynosi obiekt **Parcel** i blok **Karta przesyłki**, który pokazuje przesyłkę z **Plakietką statusu** i przyciskiem **Track now**. Przycisk uruchamia akcję **Śledź przesyłkę** (`x-parcels.track_parcel`), która pyta przewoźnika, gdzie jest przesyłka; ta sama akcja jest oferowana jako polecenie na każdej przesyłce. Link **Otwórz stronę śledzenia** otwiera przesyłkę u przewoźnika. Dwa uprawnienia paczki, **Śledzenie przesyłek** i **Otwieranie stron śledzenia**, decydują, kto może z nich korzystać.
+Ten przewodnik buduje paczkę **Przesyłki**, której członkowie używają na stronie samej przesyłki. Przynosi obiekt **Parcel** i blok **Karta przesyłki**, który pokazuje przesyłkę z **Plakietką statusu** i przyciskiem **Track now**. Przycisk uruchamia akcję **Śledź przesyłkę** (`x-parcels.track_parcel`), która pyta przewoźnika, gdzie jest przesyłka; ta sama akcja jest oferowana jako polecenie na każdej przesyłce. Link **Otwórz stronę śledzenia** otwiera przesyłkę u przewoźnika. Dwa uprawnienia paczki, **Śledzenie przesyłek** i **Otwieranie stron śledzenia**, decydują, kto może z nich korzystać. Strona [Z czego korzystają członkowie](/docs/pl/developer/extensions/concepts/member-features) wyjaśnia te części.
 
 ![Karta przesyłki na stronie przesyłki, z plakietką statusu i przyciskiem Track now](/docs/developer/_assets/extensions/blocks-and-actions/parcel-card.webp)
 
@@ -48,8 +48,6 @@ Ten przewodnik buduje paczkę **Przesyłki**, której członkowie używają na s
     </Folder>
   </Folder>
 </Files>
-
-Przewoźnik w tym przewodniku zna każdą przesyłkę po identyfikatorze jej rekordu w Opero, który dostał przy jej rejestracji.
 
 <Steps>
 <Step>
@@ -177,7 +175,7 @@ export default function answer({ context }) {
 }
 ```
 
-`trigger.record.id` to rekord, dla którego członek uruchamia akcję, niezależnie od tego, czy nacisnął przycisk na karcie, czy polecenie.
+`trigger.record.id` to rekord, dla którego członek uruchamia akcję, niezależnie od tego, czy nacisnął przycisk na karcie, czy polecenie. Przewoźnik w tym przewodniku zna każdą przesyłkę po tym identyfikatorze, który dostał przy jej rejestracji.
 </Step>
 
 <Step>
@@ -207,7 +205,7 @@ export default function answer({ context }) {
   fails: { status: 404 }
 ```
 
-`record` to rekord, dla którego działa przypadek.
+`record` to rekord, dla którego działa przypadek. Zobacz [Testy](/docs/pl/developer/extensions/reference/tests).
 </Step>
 
 <Step>
@@ -400,7 +398,7 @@ Wrote …/parcels-0.1.0.zip (6181 bytes)
 
 ## Po instalacji [#after-install]
 
-[Zainstaluj plik zip](/docs/pl/extensions/install) jak zwykle, jako administrator, który może też tworzyć bloki własne i zmieniać własny HTML. Przegląd wymienia bloki ze skryptem karty, to, z czego mogą korzystać członkowie, z uprawnieniem, którego wymaga każda pozycja, link z tym, co wysyła do `track.example.com`, oraz dwa uprawnienia paczki. Potem organizacja robi trzy rzeczy.
+[Zainstaluj plik zip](/docs/pl/extensions/install) jak zwykle, jako administrator, który może też tworzyć bloki własne i zmieniać własny HTML. Przegląd wymienia bloki ze skryptem karty oraz to, z czego mogą korzystać członkowie, z uprawnieniem, którego wymaga każda pozycja. Wymienia też link z tym, co wysyła do `track.example.com`, oraz dwa uprawnienia paczki. Potem organizacja robi trzy rzeczy.
 
 <Steps>
 <Step>
@@ -429,13 +427,13 @@ Po instalacji każda akcja i każdy link są udostępnione wszystkim firmom i ws
 ## Dalej [#next]
 
 <Cards>
+  <Card title="Z czego korzystają członkowie" href="/docs/pl/developer/extensions/concepts/member-features">
+    Jak łączą się bloki, polecenia, linki i uprawnienia paczki.
+  </Card>
   <Card title="Bloki" href="/docs/pl/developer/extensions/reference/blocks">
     Wejścia, zapytania, odczyty rekordów, przyciski, skrypty i testy renderowania.
   </Card>
   <Card title="Akcje bloków i polecenia rekordów" href="/docs/pl/developer/extensions/reference/member-actions">
     Wszystkie klucze expose.blockAction i expose.recordCommand.
-  </Card>
-  <Card title="Linki rekordów" href="/docs/pl/developer/extensions/reference/record-links">
-    Linki na obiektach paczki i na rekordach wbudowanych.
   </Card>
 </Cards>

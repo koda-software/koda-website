@@ -1,0 +1,107 @@
+---
+title: Data and permissions
+description: "Understand the data a package brings, the data scopes its rules need, what those rules can and cannot reach, and what upgrades do to records."
+---
+
+A package can bring its own data: objects, dictionaries and queries, installed under names that belong to the extension. This page explains what the package owns, what its rules may do with data, and what later versions do to the records.
+
+```text
+ In the package                          Installed for the key shop-ext
+ objects/orders/object.yaml         ──▶  object orders in the module x-shop-ext
+ objects/order-notes/object.yaml    ──▶  object order-notes in the module x-shop-ext
+ dictionaries/status/dictionary.yaml ─▶  dictionary x-shop-ext-status
+ queries/orders-by-day/query.yaml   ──▶  saved query x_shop_ext_orders_by_day
+```
+
+## The package's own module
+
+Three kinds of part hold data.
+
+| Part | What it is | Installed as |
+| --- | --- | --- |
+| Object | A table of records, with fields. | A real table in the module `x-<key>`. All objects of a package share that one module. |
+| Dictionary | A fixed list of values, such as statuses, for select fields. | An organization dictionary `x-<key>-<name>`. |
+| Query | One saved SQL statement that reads or changes the package's own tables. | A saved query `x_<key>_<name>`. |
+
+The parts point at each other by name, never by id. A field names a dictionary or another object of the package, and a query names a table as `{{object.<key>}}`. Opero writes the installed ids and table names in their place. A package cannot point at the organization's own objects, dictionaries or tables.
+
+An object comes without a form, a list or a menu entry. Bring those as [forms, lists and pages](/docs/en/developer/extensions/concepts/member-features).
+
+The keys are in [Objects](/docs/en/developer/extensions/reference/objects), [Dictionaries](/docs/en/developer/extensions/reference/dictionaries) and [Queries](/docs/en/developer/extensions/reference/queries).
+
+## Managed shape, the organization's records
+
+What the package installs is *managed*: read-only for the organization, and changed only by an upgrade. The organization cannot edit a field, a dictionary entry or a query's SQL, and cannot delete them.
+
+The records are the organization's. Members create and edit them. The organization decides which companies see the objects and who may open the records. It can build its own forms and lists on the objects, use the dictionaries in its own fields, and use the queries in SQL lists, reports and blocks.
+
+The split is listed in [Managed assets](/docs/en/extensions/after-install#managed-assets).
+
+## Data scopes
+
+A rule file touches data only through data steps, and each data step needs a **data scope**. The package declares its scopes under `permissions.data` in `extension.yaml`, each with a reason.
+
+| Scopes | Let a rule file |
+| --- | --- |
+| `records:read`, `records:write` | Read, create and change records of the package's own objects. |
+| `queries:run`, `queries:mutate` | Run the package's own reading and changing queries. |
+| `contractors:write` | Change the organization's contractors. |
+| `email:send`, `notifications:send`, `documents:generate` | Send email, notify members, and generate a document from a template the rule author picks. |
+
+Ask only for what you use. A scope that no rule file uses is refused.
+
+A step of your package runs on the installation's authority, not on the rule author's. Whoever writes the organization's rule, the step does what the scopes allow, in the company that rule runs for. The administrator's consent in the install review is therefore the whole authorization.
+
+<Callout type="warn" title="Only an organization owner installs a package with data scopes">
+A package that declares any data scope is installed and upgraded only by an organization owner. For anyone else the install review is blocked.
+</Callout>
+
+The scopes are in [Data permissions](/docs/en/developer/extensions/reference/data-permissions).
+
+## What a data step may name
+
+A data step reaches only what the package brings with it: its own objects in the module `x-<key>`, and its own queries. Each key is written out. It cannot come from a template or a setting, so the check at upload knows every target.
+
+Contractors, email addresses, notification recipients and the document template are the exceptions the scopes name.
+
+| A package cannot | Do this instead |
+| --- | --- |
+| Read or write the organization's own objects | Return the result as the step's output. The organization's rule does the record work. |
+| Read data from a script | Fetch it with a data step, then read it in the script from `context`. |
+| Get the fields of the record a member's command runs for | The record arrives by reference. Read a record of the package with a data step. |
+| Run a data step without a company | A data step works in the company the run is for. A run without one fails at the step. |
+
+The rules for every data step are in [Data steps](/docs/en/developer/extensions/reference/data-steps), and each step's keys in the [Step reference](/docs/en/developer/extensions/reference/steps).
+
+## Upgrades and uninstall
+
+A new version changes the shape, and the shape holds the organization's records. So the upgrade review is strict about loss.
+
+| Change | What happens |
+| --- | --- |
+| An object or a field is added | It is created. |
+| An object or a field is dropped, or a field changes so that its values must be cleared | The records or values are deleted, once the administrator confirms the loss. They cannot be recovered. |
+| A dictionary entry keeps its key | Records keep their values. |
+| A query that an SQL list, report or block uses is dropped | The upgrade is blocked until they stop using it. |
+| The extension is uninstalled | The administrator keeps or deletes the data. Kept objects, records and dictionaries become the organization's own. |
+
+Plan field keys and object keys as you plan a database schema: adding is free, removing costs the organization its data.
+
+What the administrator sees is in [When an upgrade deletes data](/docs/en/extensions/upgrade-and-uninstall#when-an-upgrade-deletes-data) and [Keep or delete the data](/docs/en/extensions/upgrade-and-uninstall#keep-or-delete-the-data).
+
+## Next
+
+<Cards>
+  <Card title="A package with its own data" href="/docs/en/developer/extensions/own-data">
+    Build two objects, a dictionary and the steps that use them.
+  </Card>
+  <Card title="Objects" href="/docs/en/developer/extensions/reference/objects">
+    Every key of object.yaml.
+  </Card>
+  <Card title="Data permissions" href="/docs/en/developer/extensions/reference/data-permissions">
+    The eight scopes and who can install them.
+  </Card>
+  <Card title="Data steps" href="/docs/en/developer/extensions/reference/data-steps">
+    The rules for every data step.
+  </Card>
+</Cards>

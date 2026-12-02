@@ -3,7 +3,7 @@ title: Krok, który tylko liczy
 description: "Zbuduj małe rozszerzenie Opero z krokiem reguły Margin napisanym jako skrypt, bez połączenia i bez dostępu do sieci."
 ---
 
-Krok nie musi niczego wywoływać. Ta paczka dodaje krok **Margin** (`x-calc-ext.margin`), który przyjmuje cenę i koszt, a zwraca marżę i jej wartość procentową. Nie ma połączenia ani dostępu do sieci, więc działa zaraz po instalacji.
+Reguły często potrzebują obliczenia, którego nie wykona żaden wbudowany krok. Ta paczka dodaje krok **Margin** (`x-calc-ext.margin`), który przyjmuje cenę i koszt, a zwraca marżę i jej wartość procentową. Nie ma połączenia ani dostępu do sieci, więc działa zaraz po instalacji.
 
 ![Formularz kroku Margin w edytorze reguł](/docs/developer/_assets/extensions/calculating-step/margin-step.webp)
 
@@ -58,7 +58,7 @@ actions:
 <Step>
 ### Opisz akcję [#describe-the-action]
 
-Pola wejściowe stają się formularzem kroku; `help` otwiera się ze znaku zapytania obok etykiety.
+Pola wejściowe stają się formularzem kroku; `help` otwiera się ze znaku zapytania obok etykiety. Wszystkie klucze pola opisuje strona [Listy pól](/docs/pl/developer/extensions/reference/fields).
 
 ```yaml title="actions/margin/action.yaml"
 action: margin
@@ -87,7 +87,7 @@ Wartości, które reguła podaje krokowi, są sprawdzane względem jego pól wej
 <Step>
 ### Napisz skrypt [#write-the-script]
 
-Rzucenie błędu kończy krok błędem.
+Skrypt dostaje wejście i zwraca wyjście; rzucenie błędu kończy krok błędem. Zobacz [Skrypty](/docs/pl/developer/extensions/reference/scripts).
 
 ```js title="actions/margin/run.js"
 /** @type {import('../../.opero/types').Action<'margin'>} */
@@ -161,5 +161,8 @@ Jeśli obliczenie przelicza pojedynczą wartość, [filtr szablonu](/docs/pl/dev
 <Cards>
   <Card title="Paczka z własnymi danymi" href="/docs/pl/developer/extensions/own-data">
     Dodaj obiekt, słownik i zapytanie oraz krok, który pracuje na ich rekordach.
+  </Card>
+  <Card title="Akcje" href="/docs/pl/developer/extensions/concepts/actions">
+    Czym jest akcja i co może ją uruchomić.
   </Card>
 </Cards>

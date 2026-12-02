@@ -1,9 +1,9 @@
 ---
 title: Wyzwalacze
-description: Zadeklaruj wyzwalacz w trigger.yaml, żeby reguły organizacji startowały, gdy coś dzieje się w twojej usłudze, z jego danymi, filtrami i deduplikacją.
+description: Zadeklaruj wyzwalacz w trigger.yaml, żeby reguły organizacji startowały od zdarzeń z twojej usługi, z jego danymi, filtrami i deduplikacją.
 ---
 
-Wyzwalacz pozwala regułom organizacji startować, gdy coś dzieje się w usłudze zewnętrznej. Paczka deklaruje wyzwalacz i zgłasza jego zdarzenia; organizacja buduje na nim reguły, jak na każdym innym [wyzwalaczu reguł](/docs/pl/opero/07-automatyzacja/wyzwalacze). Taki wyzwalacz buduje przewodnik [Zdarzenia z usługi](/docs/pl/developer/extensions/scheduled-events).
+Wyzwalacz pozwala regułom organizacji startować, gdy coś dzieje się w usłudze zewnętrznej. To folder `triggers/<folder>` z plikiem `trigger.yaml`, wymieniony w `triggers` w `extension.yaml` albo w `module.yaml` modułu. Ideę wyjaśnia strona [Zdarzenia](/docs/pl/developer/extensions/concepts/events), a wyzwalacz buduje przewodnik [Zdarzenia z usługi](/docs/pl/developer/extensions/scheduled-events).
 
 ```yaml title="triggers/order-changed/trigger.yaml"
 trigger: order_changed
@@ -20,10 +20,10 @@ dedupe: { retentionDays: 30 }
 example: { number: A-1, status: open, total: 120.5, updatedAt: "2026-11-01T10:00:00Z" }
 ```
 
-Każdy wyzwalacz to folder `triggers/<folder>` z plikiem `trigger.yaml`, wymieniony w `triggers` w `extension.yaml` albo w `module.yaml` modułu. `opero-ext add trigger <name>` zapisuje jedno i drugie.
+`opero-ext add trigger <name>` zapisuje folder i wpisuje go na listę.
 
 <Callout title="Sam wyzwalacz niczego nie zgłasza">
-Zdarzenia wyzwalacza zgłasza tylko paczka, krokiem [`EMIT_EVENT`](/docs/pl/developer/extensions/reference/raising-events), z uruchomienia [harmonogramu](/docs/pl/developer/extensions/reference/schedules), z haka [połączenia członka](/docs/pl/developer/extensions/reference/member-connections) albo z wywołania [webhooka](/docs/pl/developer/extensions/reference/hooks). Reguła organizacji nie może ich zgłaszać.
+Zdarzenia wyzwalacza zgłasza tylko paczka, krokiem [`EMIT_EVENT`](/docs/pl/developer/extensions/reference/raising-events). Reguła organizacji nie może ich zgłaszać.
 </Callout>
 
 ## trigger.yaml [#triggeryaml]
@@ -46,63 +46,116 @@ Zdarzenia wyzwalacza zgłasza tylko paczka, krokiem [`EMIT_EVENT`](/docs/pl/deve
       required: true,
     },
     data: {
-      type: 'field list | schema file',
-      description: 'Co niesie każde zdarzenie, odczytywane przez reguły jako trigger.data. Zobacz Dane.',
+      type: 'field list | string',
+      description: 'Co niesie każde zdarzenie: lista pól albo nazwa pliku JSON Schema w folderze. Zobacz Dane.',
       required: true,
     },
     config: {
-      type: 'field list',
-      description: 'Filtry, które może ustawić reguła. Zobacz Filtry.',
+      type: 'object',
+      description: 'Filtry, które może ustawić reguła, po jednym kluczu na filtr. Zobacz Filtry.',
     },
-    'dedupe.retentionDays': {
-      type: 'integer',
-      description: 'Przez ile dni element jest pamiętany na potrzeby deduplikacji, od 1 do 365.',
-      default: '90',
+    dedupe: {
+      type: 'object',
+      description: 'Jak długo pamiętane są zgłoszone elementy. Zobacz Czas pamiętania deduplikacji.',
     },
     example: {
       type: 'object',
-      description: 'Dane jednego zdarzenia, podawane jako przykładowe dane przy testowaniu reguły. Muszą pasować do data; do 32 KB.',
+      description: 'Dane jednego zdarzenia, podawane jako przykładowe dane przy testowaniu reguły. Muszą pasować do data i mieć najwyżej 32 KB JSON-a. Zobacz Przykład.',
     },
   }}
 />
 
+Paczka ma najwyżej 50 wyzwalaczy.
+
 ## Dane [#the-data]
 
-`data` to umowa między paczką a regułami zbudowanymi na wyzwalaczu: reguła uruchomiona przez zdarzenie odczytuje `{{ trigger.data.<field> }}`, a dane każdego zdarzenia są zachowywane w historii uruchomień reguły.
+`data` to umowa między paczką a regułami zbudowanymi na wyzwalaczu. Reguła uruchomiona przez zdarzenie odczytuje `{{ trigger.data.<field> }}`, a historia uruchomień reguły zachowuje dane każdego zdarzenia.
 
-| Zasada | Szczegóły |
+| Zapisane jako | Zasady |
 | --- | --- |
-| [Lista pól](/docs/pl/developer/extensions/reference/actions#field-lists) albo plik JSON Schema w folderze | Przy liście pól pole, którego lista nie wymienia, jest odrzucane. |
-| `nullable: true` | Wartością pola może być też `null`. Przyjmują to tylko wejścia i wyjścia akcji oraz dane wyzwalaczy. |
-| Sprawdzane przed zgłoszeniem | Zdarzenie, które nie pasuje, kończy błędem krok, który je zgłasza, i nic nie jest zgłaszane. |
-| Najwyżej 32 KB | JSON-a, na jedno zdarzenie. |
+| [Lista pól](/docs/pl/developer/extensions/reference/fields) | Lista jest zamknięta: zdarzenie z polem, którego lista nie wymienia, jest odrzucane. Pole może mieć `nullable: true`, wtedy jego wartością może być też `null`. |
+| Nazwa pliku JSON Schema w folderze wyzwalacza, na przykład `data.schema.json` | Schemat musi mieć `type: object`. Jego tytuły i opisy są po angielsku: klucze tekstów (`x-titleKey`, `x-descriptionKey`) są odrzucane. Zobacz [Pliki schematów](/docs/pl/developer/extensions/reference/fields#schema-files). |
+
+Każde zdarzenie jest sprawdzane z `data`, zanim zostanie zgłoszone, a jedno zdarzenie ma najwyżej 32 KB JSON-a. Co dzieje się ze zdarzeniem, które nie pasuje, opisuje [Zgłaszanie zdarzeń](/docs/pl/developer/extensions/reference/raising-events#limits-and-failures).
 
 Wygenerowany typ `Triggers` w `.opero/types/index.d.ts` daje skryptowi, który buduje elementy, ich kształt.
 
 ## Filtry [#filters]
 
-`config` wymienia filtry, które może ustawić autor reguły. Każde pole ma `type` równy `text`, `number`, `boolean` albo `select` oraz `match`: pole danych najwyższego poziomu, z którym jest porównywane.
+`config` wymienia filtry, które może ustawić autor reguły. Każdy klucz to nazwa filtra, zapisana jak [klucz pola](/docs/pl/developer/extensions/reference/fields#field-definition), a każda wartość to definicja pola z jednym dodatkowym kluczem, `match`.
 
 ```yaml title="triggers/activity/trigger.yaml (part)"
 config:
   member: { type: text, label: Only this member, match: userId }
 ```
 
-Reguła startuje tylko dla zdarzeń, których pole danych jest równe ustawionej wartości; gdy pole danych jest listą, lista musi zawierać tę wartość. Pusty filtr niczego nie filtruje, a wartości są porównywane dokładnie, bez konwersji: `10` nie pasuje do `"10"`.
+<TypeTable
+  type={{
+    type: {
+      type: '"text" | "number" | "boolean" | "select"',
+      description: 'Typ filtra. Żaden inny typ pola nie jest filtrem.',
+      required: true,
+    },
+    match: {
+      type: 'string',
+      description: 'Pole danych najwyższego poziomu, z którym filtr jest porównywany. Gdy data to plik schematu bez właściwości najwyższego poziomu, nazwa nie jest sprawdzana.',
+      required: true,
+    },
+    label: {
+      type: 'string',
+      description: 'Nazwa filtra w edytorze reguł, do 200 znaków. Do przetłumaczenia.',
+    },
+    help: {
+      type: 'string',
+      description: 'Podpowiedź pod filtrem, do 1000 znaków. Do przetłumaczenia.',
+    },
+    options: {
+      type: '(string | { value, label })[]',
+      description: 'Tylko dla select i tam wymagane: od 1 do 200 różnych wartości.',
+    },
+    required: {
+      type: 'boolean',
+      description: 'Jak w każdej liście pól.',
+      default: 'false',
+    },
+    default: {
+      type: 'typ pola',
+      description: 'Jak w każdej liście pól.',
+    },
+  }}
+/>
+
+Filtr nie przyjmuje `nullable`, `secret` ani `hint`.
+
+Reguła startuje tylko dla zdarzeń, których pole danych jest równe ustawionej wartości. Gdy pole danych jest listą, lista musi zawierać tę wartość. Pusty filtr niczego nie filtruje. Wartości są porównywane dokładnie, bez konwersji: `10` nie pasuje do `"10"`.
 
 ## Czas pamiętania deduplikacji [#dedupe-retention]
 
-Gdy [`EMIT_EVENT`](/docs/pl/developer/extensions/reference/raising-events#dedupe) działa z `dedupe: true`, Opero pamięta każdy zgłoszony element, żeby niezmieniony element nie był zgłaszany ponownie. `dedupe.retentionDays` mówi, jak długo: element niezgłaszany przez tyle dni zostaje zapomniany i zgłoszony jeszcze raz, jeśli usługa wciąż go zwraca.
+`dedupe` ustawia, jak długo Opero pamięta element, który [`EMIT_EVENT`](/docs/pl/developer/extensions/reference/raising-events#dedupe) zgłosił z `dedupe: true`.
 
-Wybierz czas dłuższy niż okres, przez który usługa zwraca niezmieniony element, albo pytaj usługę tylko o najnowsze elementy. Pamięć jest osobna dla instalacji, wyzwalacza i podmiotu uruchomienia: to samo zamówienie widziane w dwóch firmach jest pamiętane dwa razy. Aktualizacja ją zachowuje, odinstalowanie usuwa.
+<TypeTable
+  type={{
+    retentionDays: {
+      type: 'integer',
+      description: 'Przez ile dni element jest pamiętany, od 1 do 365.',
+      default: '90',
+    },
+  }}
+/>
+
+Element niezgłaszany przez tyle dni zostaje zapomniany i zgłoszony jeszcze raz, jeśli usługa wciąż go zwraca. Wybierz czas dłuższy niż okres, przez który usługa zwraca niezmieniony element, albo pytaj usługę tylko o najnowsze elementy.
+
+Pamięć jest osobna dla instalacji, wyzwalacza i podmiotu uruchomienia: to samo zamówienie widziane w dwóch firmach jest pamiętane dwa razy. Aktualizacja ją zachowuje, odinstalowanie usuwa.
 
 ## Przykład [#the-example]
 
-`example` to dane jednego zdarzenia. Gdy reguła na wyzwalaczu jest testowana i nie ma wcześniejszego uruchomienia do odtworzenia, Opero podaje je jako przykładowe dane. Bez przykładu Opero buduje go z pól danych: ich wartości domyślnych, pierwszej opcji wyboru, daty dla pola daty, etykiety pola tekstowego, `0`, `false` i pustych list.
+`example` to dane jednego zdarzenia. Gdy reguła na wyzwalaczu jest testowana i nie ma wcześniejszego uruchomienia do odtworzenia, Opero podaje je jako przykładowe dane.
+
+Bez przykładu Opero buduje go z pól danych: ich wartości domyślnych, pierwszej opcji wyboru, daty dla pola daty, etykiety pola tekstowego, `0`, `false` i pustych list.
 
 ## W regułach organizacji [#in-the-organizations-rules]
 
-Gdy rozszerzenie działa, wyzwalacz jest w edytorze reguł typem `x-<key>.<trigger>`, w sekcji **Integracje**, z filtrami jako formularzem:
+Gdy rozszerzenie działa, wyzwalacz jest w edytorze reguł typem `x-<key>.<trigger>`, w sekcji **Integracje**, z filtrami jako formularzem. Zachowuje się jak każdy inny [wyzwalacz reguł](/docs/pl/opero/07-automatyzacja/wyzwalacze).
 
 ![Wyzwalacz Order changed na liście wyzwalaczy w edytorze reguł, w sekcji Integracje](/docs/developer/_assets/extensions/scheduled-events/trigger-picker.webp)
 
@@ -119,7 +172,7 @@ Gdy rozszerzenie działa, wyzwalacz jest w edytorze reguł typem `x-<key>.<trigg
 | --- | --- |
 | Firma | Zdarzenie zgłoszone w uruchomieniu dla firmy uruchamia reguły tej firmy. Zdarzenie zgłoszone bez firmy uruchamia tylko reguły, które nie są ograniczone do wybranych firm. |
 | Wykonawca | Zdarzenie pochodzi od rozszerzenia, więc reguła działa jako rozszerzenie. |
-| Co najmniej raz | To samo zdarzenie może przyjść dwa razy. Pisz reguły tak, żeby drugie uruchomienie niczego nie zmieniało: znajdź rekord po kluczu i zaktualizuj go albo utwórz, gdy go brakuje. |
+| Co najmniej raz | To samo zdarzenie może przyjść dwa razy. Zobacz [Dostarczane co najmniej raz](/docs/pl/developer/extensions/reference/raising-events#delivered-at-least-once). |
 | Gdy rozszerzenie nie działa | Wyzwalacza brakuje w edytorze reguł i żadne zdarzenie nie uruchamia reguły, nawet zgłoszone, zanim rozszerzenie stanęło. Reguła, która ma ten wyzwalacz, go zachowuje. Zobacz [Stany](/docs/pl/extensions/after-install#states). |
 
 ## Aktualizacje [#upgrades]
@@ -134,13 +187,28 @@ Wyzwalacz zachowuje tożsamość, dopóki jego nazwa `trigger` się nie zmienia,
 
 ## Tłumaczenia [#translations]
 
-Teksty trafiają do `triggers.<trigger>`: `label`, `description`, `data.<field>` i `config.<field>`. Zobacz [Tłumaczenia](/docs/pl/developer/extensions/reference/translations#translatable-keys).
+Teksty trafiają do `triggers.<trigger>` w `locales/`. `data` z pliku schematu nie ma tekstów do przetłumaczenia.
+
+| Klucz | Tekst |
+| --- | --- |
+| `triggers.<trigger>.label`, `.description` | Nazwa i opis wyzwalacza. |
+| `triggers.<trigger>.data.<field>.label`, `.help` | Etykieta i podpowiedź pola danych. |
+| `triggers.<trigger>.config.<filter>.label`, `.help` | Etykieta i podpowiedź filtra. |
+| `….<field>.options.<value>` | Etykieta opcji wyboru zapisanej jako `{ value, label }`. |
+
+Zobacz [Tłumaczenia](/docs/pl/developer/extensions/reference/translations#translatable-keys).
 
 ## Problemy [#problems]
 
 | Kod | Przyczyna | Rozwiązanie |
 | --- | --- | --- |
-| `trigger.invalid` | Nieznany klucz, brak `label`, `description` lub `data`, filtr bez `match` albo innego typu, `retentionDays` spoza zakresu od 1 do 365, przykład, który nie pasuje do danych albo ma ponad 32 KB, plik schematu, który się nie kompiluje, albo więcej niż 50 wyzwalaczy. | Popraw klucz wskazany w komunikacie. |
+| `trigger.invalid` | Nieznany klucz, brak `trigger`, `label`, `description` lub `data`, nazwa albo tekst poza wzorcem lub długością albo `retentionDays` spoza zakresu od 1 do 365. | Popraw klucz wskazany w komunikacie. |
+| `trigger.invalid` | Filtr, który nie jest mapą z tekstowym `match`, albo którego `type` nie jest `text`, `number`, `boolean` ani `select`. | Daj filtrowi jeden z czterech typów i `match`. |
+| `trigger.invalid` | `example`, który nie pasuje do `data` albo ma ponad 32 KB. | Popraw przykład. |
+| `trigger.invalid` | Plik schematu, który nie ma `type: object`, używa klucza tekstu albo się nie kompiluje. | Popraw plik schematu. |
+| `trigger.invalid` | Więcej niż 50 wyzwalaczy. | Usuń wyzwalacze. |
 | `trigger.match_unknown_field` | `match` filtra nie wskazuje żadnego pola danych najwyższego poziomu. | Wskaż pole danych najwyższego poziomu. |
-| `field.invalid` | Pole danych albo filtra o złej strukturze, w tym `nullable` w filtrze. | Popraw pole. |
+| `field.invalid` | Pole danych albo filtra o złej strukturze, w tym `nullable` w filtrze. | Popraw pole. Zobacz [Listy pól](/docs/pl/developer/extensions/reference/fields). |
+| `layout.invalid_path` | Nazwa pliku w `data` wychodzi poza folder wyzwalacza albo używa znaków innych niż małe litery, cyfry, `.`, `_` i `-`. | Trzymaj plik w folderze i zmień jego nazwę. |
+| `manifest.missing_file` | Pliku schematu, który wskazuje `data`, nie ma w paczce. | Dodaj plik albo popraw nazwę. |
 | `name.duplicate` | Dwa wyzwalacze o tej samej nazwie. | Zmień nazwę jednego z nich. |

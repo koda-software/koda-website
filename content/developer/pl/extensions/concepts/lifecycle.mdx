@@ -1,0 +1,124 @@
+---
+title: Od przesłania do odinstalowania
+description: "Prześledź drogę paczki od folderu do działającego rozszerzenia, przez aktualizacje i odinstalowanie, i zobacz, gdzie na każdym etapie widać problemy."
+---
+
+Każda paczka przechodzi te same etapy: piszesz ją i sprawdzasz, Opero sprawdza ją ponownie, a administrator przegląda, instaluje i konfiguruje. Ta strona wyjaśnia, co dzieje się na każdym etapie, kto działa i gdzie widać problem.
+
+```text
+ Ty                                             Opero                             Administrator
+ napisz ─▶ zwaliduj ─▶ przetestuj ─▶ spakuj ─▶  przesłanie: ponowne sprawdzenie ─▶ przegląd instalacji ─▶ konfiguracja ─▶ działanie
+                                                i uruchomienie testów                                                        │
+   nowa, wyższa wersja ───────────────────────▶ przesłanie ─────────────────────▶ przegląd aktualizacji ◀────────────────────┤
+                                                                                                                             ▼
+                                                                                                                      odinstalowanie
+```
+
+## Napisz, zwaliduj, przetestuj, spakuj [#write-validate-test-pack]
+
+Pracujesz w folderze, z narzędziem wiersza poleceń `opero-ext`.
+
+| Etap | Co się dzieje |
+| --- | --- |
+| Pisanie | Piszesz `extension.yaml`, osobny folder na każdą część, testy, tłumaczenia i opcjonalnie wizytówkę. `opero-ext init` tworzy folder startowy. |
+| Walidacja | `opero-ext validate` sprawdza folder bez połączenia z serwerem: klucze każdego pliku, nazwy, to, co części wskazują w sobie nawzajem, hosty i zakresy danych potrzebne każdemu krokowi. |
+| Testy | `opero-ext test` uruchamia każdy przypadek testowy na serwerze Opero i niczego nie zapisuje. To krok opcjonalny, bo przesłanie uruchamia te same testy. |
+| Pakowanie | `opero-ext pack` sprawdza folder ponownie i pakuje do pliku zip to, co wymienia manifest. |
+
+Walidacja nie potrzebuje serwera, więc uruchamiaj ją po każdej zmianie. Testy może uruchomić tylko serwer.
+
+Polecenia opisuje strona [Narzędzie wiersza poleceń](/docs/pl/developer/extensions/reference/cli).
+
+## Przesłanie [#upload]
+
+Opero nie ufa żadnemu plikowi zip. Przy przesłaniu wykonuje to samo sprawdzenie co `validate`, a potem uruchamia każdy przypadek testowy, zanim cokolwiek zapisze. Paczka z problemem albo z testem, który nie przechodzi, jest odrzucana, z plikiem i kodem każdego problemu.
+
+Zapisana wersja nigdy się nie zmienia. Inny plik pod tą samą wersją jest odrzucany, więc każda zmiana wymaga wyższej wartości `version`.
+
+Paczka trafia do organizacji na jeden z dwóch sposobów.
+
+| Rodzaj | Kto przesyła | Kto może zainstalować |
+| --- | --- | --- |
+| Paczka prywatna | Ktoś z organizacji. | Tylko ta organizacja. |
+| Paczka z katalogu | Administrator instalacji, który udostępnia ją organizacjom. | Organizacje, którym ją udostępniono. |
+
+Samo przesłanie opisuje strona [Instalacja rozszerzenia](/docs/pl/extensions/install#install-a-package).
+
+## Przegląd instalacji [#the-install-review]
+
+Przesłanie niczego nie instaluje. Administrator otwiera przegląd instalacji, który pokazuje, co paczka zrobi, zanim cokolwiek się zmieni.
+
+| Przegląd pokazuje | Skąd |
+| --- | --- |
+| Co dodaje | Każda część, którą wymienia manifest. |
+| Do czego ma dostęp | Hosty, zakresy danych i skrypty stron, każdy z twoim uzasadnieniem. |
+| Co działa bez reguły | Harmonogramy, webhooki i połączenie członka. |
+| Co jest potrzebne do instalacji | Uprawnienia osoby instalującej i moduły organizacji. |
+
+Sprawdzenia, które wymagają organizacji, odbywają się tutaj, nie przy przesłaniu. Obejmują jej moduły i wydanie Opero, nazwy już zajęte, SQL zapytań i typy pól obiektów. Problem albo blokuje instalację, albo jest ostrzeżeniem.
+
+Instalacja to zgoda dokładnie na to, co pokazał przegląd. Każdy przegląd ma skrót, a instalacja jest wykonywana tylko dla tego skrótu. Gdy w międzyczasie coś się zmieniło, przegląd jest pokazywany ponownie. Paczkę z zakresami danych instaluje tylko właściciel organizacji.
+
+Stronę administratora opisuje sekcja [Przegląd instalacji](/docs/pl/extensions/install#the-install-review).
+
+## Konfiguracja i działanie [#set-up-and-run]
+
+Zainstalowane rozszerzenie jeszcze nie działa. Administrator wypełnia wymagane ustawienia, wpisuje i sprawdza dane uwierzytelniające oraz aktywuje połączenie. Dla tego, z czego korzystają członkowie, administrator przypisuje też uprawnienia paczki, umieszcza bloki i dodaje strony do menu.
+
+Rozszerzenie działa, dopóki jest włączone, jego wymagane ustawienia mają wartości, jego połączenie jest aktywne, a potrzebne mu moduły są dostępne. Gdy nie działa, jego kroków i wyzwalaczy nie ma w edytorze reguł, a zapisana reguła kończy się błędem na jego kroku. Jego zdarzenia nie uruchamiają żadnej reguły, a harmonogramy czekają.
+
+Stany opisuje strona [Działanie zainstalowanego rozszerzenia](/docs/pl/extensions/after-install#states).
+
+## Aktualizacja [#upgrade]
+
+Nową wersję przesyła się tak jak pierwszą. Przegląd aktualizacji pokazuje listę zmian i tylko to, co się zmienia. Części zachowują tożsamość po nazwie, więc to, co organizacja na nich zbudowała, działa dalej.
+
+| Nowa wersja | Co się dzieje |
+| --- | --- |
+| Dodaje części | Są instalowane. |
+| Prosi o więcej: host, zakres danych, wyzwalacz, harmonogram, webhook | Jest to oznaczone jako **Nowe w tej wersji**, a administrator zgadza się ponownie. |
+| Usuwa krok, wyzwalacz albo filtr, którego używa reguła | Aktualizacja jest zablokowana, dopóki reguła nie przestanie go używać. |
+| Usuwa blok, listę albo stronę, z której korzysta organizacja | Ostrzeżenie. Zasób jest archiwizowany. |
+| Usuwa obiekt albo pole | Dane są usuwane. Administrator musi najpierw potwierdzić utratę. |
+| Zmienia metody albo pola danych uwierzytelniających połączenia | Połączenie jest wyłączane, dopóki ponownie nie przejdzie sprawdzenia. |
+
+Zmiany każdej części opisuje sekcja **Aktualizacje** na jej stronie w dokumentacji technicznej. Stronę administratora opisuje sekcja [Co może zmienić nowa wersja](/docs/pl/extensions/upgrade-and-uninstall#what-a-new-version-can-change).
+
+## Odinstalowanie [#uninstall]
+
+Odinstalowanie usuwa to, co rozszerzenie zainstalowało: jego reguły, filtry, wyzwalacze, bloki, ustawienia i połączenie z każdymi zapisanymi danymi uwierzytelniającymi. Harmonogramy się zatrzymują, adresy webhooków są usuwane, a konta członków rozłączane. Reguły organizacji, które używają jego kroków albo wyzwalaczy, są zatrzymywane.
+
+Wyjątkiem są dane. Administrator wybiera, czy zachować, czy usunąć obiekty, ich rekordy i słowniki. Zachowane dane stają się własnością organizacji, a ponowna instalacja rozszerzenia je przejmuje.
+
+Stronę administratora opisuje sekcja [Odinstalowanie rozszerzenia](/docs/pl/extensions/upgrade-and-uninstall#uninstall-an-extension).
+
+## Gdzie widać problemy [#where-problems-surface]
+
+Każdy problem ma kod, a etap decyduje, kto go widzi.
+
+| Etap | Kto widzi problem | Kody |
+| --- | --- | --- |
+| Walidacja i przesłanie | Ty, z plikiem i wierszem. | [Przesłanie](/docs/pl/developer/extensions/error-codes/upload) |
+| Testy przy przesłaniu | Ty, z przypadkiem, który nie przeszedł. | [Przesłanie](/docs/pl/developer/extensions/error-codes/upload) |
+| Przegląd instalacji i aktualizacji | Administrator, jako problem blokujący albo ostrzeżenie. | [Przegląd instalacji](/docs/pl/developer/extensions/error-codes/install) |
+| Gdy rozszerzenie działa | Autor reguły, na wyjściu błędu kroku, albo członek, który nacisnął przycisk. | [Uruchomienia](/docs/pl/developer/extensions/error-codes/runtime) |
+| Polecenia narzędzia i administratorów | Ten, kto uruchomił polecenie. | [Polecenia i eksporty](/docs/pl/developer/extensions/error-codes/tools) |
+
+Każdy kod zawiera strona [Kody błędów](/docs/pl/developer/extensions/error-codes).
+
+## Dalej [#next]
+
+<Cards>
+  <Card title="Samouczek: sprawdź i spakuj" href="/docs/pl/developer/extensions/tutorial/check-and-pack">
+    Zwaliduj, przetestuj i spakuj paczkę Hello.
+  </Card>
+  <Card title="Samouczek: zainstaluj i używaj" href="/docs/pl/developer/extensions/tutorial/install-and-use">
+    Prześlij ją, przeczytaj przegląd, zainstaluj i użyj jej kroku.
+  </Card>
+  <Card title="Narzędzie wiersza poleceń" href="/docs/pl/developer/extensions/reference/cli">
+    Każde polecenie, opcja i kod wyjścia.
+  </Card>
+  <Card title="Kody błędów" href="/docs/pl/developer/extensions/error-codes">
+    Każdy kod według etapu, na którym się pojawia.
+  </Card>
+</Cards>

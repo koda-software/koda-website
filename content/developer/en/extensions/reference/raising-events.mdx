@@ -3,7 +3,7 @@ title: Raising events
 description: Raise the events of the package's own triggers with the EMIT_EVENT step, with keys and dedupe so an unchanged item starts no rule twice.
 ---
 
-A packaged rule raises the events of the package's own [triggers](/docs/en/developer/extensions/reference/triggers) with the step `EMIT_EVENT`. Each item of a list becomes one event, and each event can start the organization's rules on that trigger. The guide [Events from a service](/docs/en/developer/extensions/scheduled-events) uses it.
+A packaged rule raises the events of the package's own [triggers](/docs/en/developer/extensions/reference/triggers) with the step `EMIT_EVENT`. Each item of a list becomes one event, and each event can start the organization's rules on that trigger. [Events](/docs/en/developer/extensions/concepts/events) explains the idea, and the guide [Events from a service](/docs/en/developer/extensions/scheduled-events) uses the step.
 
 ```yaml title="actions/sync-orders/rule.yaml"
 entryStepId: fetch
@@ -30,37 +30,24 @@ edges:
 
 ## Settings
 
-<TypeTable
-  type={{
-    event: {
-      type: 'string',
-      description: 'The name of one of the package\'s triggers, written out. Never a template or another extension\'s trigger.',
-      required: true,
-    },
-    items: {
-      type: 'string',
-      description: 'One {{ expression }} and nothing around it, resolving to a list of objects: one event per object.',
-      required: true,
-    },
-    key: {
-      type: 'string',
-      description: 'A top-level data field of the trigger, written out, that identifies an item, such as an order number. Required with dedupe.',
-    },
-    dedupe: {
-      type: 'boolean',
-      description: 'Raise an item only when it is new or changed since it was last raised.',
-      default: 'false',
-    },
-  }}
-/>
+The step's config keys, types and output are on the generated page [Raise extension event](/docs/en/developer/extensions/reference/steps/emit-event). A package adds these rules:
 
-Nothing else is accepted. The step sets no company and no actor: an event belongs to the company of the run that raises it, comes from the extension, and carries the run's chain of rules, so a rule already in that chain does not start again.
+| Setting | Rule in a package |
+| --- | --- |
+| `event` | The name of one of the package's triggers, written out. Never a template, and never another extension's trigger. |
+| `items` | One `{{ expression }}` and nothing around it. It resolves to a list of objects: one event per object. |
+| `key` | A top-level data field of the trigger, written out: a letter or `_`, then letters, digits and `_`, up to 63 characters. Required with `dedupe: true`. When the trigger's data is a schema file that lists no top-level properties, the field is not checked. |
+| `dedupe` | `true` or `false`, written out. `false` by default. |
+
+Nothing else is accepted. The step sets no company and no actor. An event belongs to the company of the run that raises it and comes from the extension. It carries the run's chain of rules, so a rule already in that chain does not start again.
 
 ## Items
 
-Each element of `items` is an object that must match the trigger's `data`: a field the field list does not name, a missing required field or a value of the wrong type is refused, and a field marked `nullable` may be `null`. When the service's answer has another shape, reshape it first with a **Run Script** step or the list steps (`TRANSFORM`, `FILTER` and others).
+Each element of `items` is an object that must match the trigger's [`data`](/docs/en/developer/extensions/reference/triggers#the-data). A field the field list does not name, a missing required field or a value of the wrong type is refused. A field marked `nullable` may be `null`.
 
-`key` names the field whose value identifies the item. In every item, that value is a text of 1 to 200 characters or a number.
+When the service's answer has another shape, reshape it first with a **Run Script** step or the list steps (`TRANSFORM`, `FILTER` and others).
+
+`key` names the field whose value identifies the item, such as an order number. In every item, that value is a text of 1 to 200 characters or a number.
 
 The step returns `{ emitted, unchanged }`: how many events it raised, and how many items it left out because they had not changed.
 
@@ -70,28 +57,34 @@ Without `dedupe`, every item is raised on every run. With `dedupe: true` and a `
 
 | Rule | Detail |
 | --- | --- |
-| Unchanged | All of the item's data is the same as when it was last raised for that key. The order of the fields does not matter; any other difference counts as a change, even in a field no rule reads. |
+| Unchanged | All of the item's data is the same as when it was last raised for that key. The order of the fields does not matter. Any other difference counts as a change, even in a field no rule reads. |
 | Per run subject | The memory is kept per installation, company or connected member. The same key in two companies is two items. |
 | Within one step | A key that repeats is compared with what the step itself just raised. |
 | How long | The trigger's [`dedupe.retentionDays`](/docs/en/developer/extensions/reference/triggers#dedupe-retention). |
 
 ## Delivered at least once
 
-Opero raises an event first and remembers it afterwards, so if something stops in between, the next run raises the same item again. The organization's rules on the trigger should therefore treat a second event as harmless: look the record up by the item's key and update it, or create it when it is missing.
+An event can be raised twice, so the rules that receive it must treat a second one as harmless. Opero raises an event first and remembers it afterwards. If something stops in between, the next run raises the same item again.
+
+The organization's rules on the trigger should look the record up by the item's key and update it, or create it when it is missing.
 
 ## Where it may be used
 
-`EMIT_EVENT` runs only in runs Opero starts for the extension itself:
+`EMIT_EVENT` runs only in runs Opero starts for the extension itself.
 
 | The action that uses it is run by | Allowed |
 | --- | --- |
 | A [schedule](/docs/en/developer/extensions/reference/schedules) | Yes |
+| A [webhook](/docs/en/developer/extensions/reference/hooks) | Yes |
 | The `afterConnect` or `beforeDisconnect` hook of a [member connection](/docs/en/developer/extensions/reference/member-connections) | Yes |
+| A [test case](/docs/en/developer/extensions/reference/tests#events) of the action | Yes. The events are recorded and compared, not raised. |
 | An organization rule, as a rule step | No |
 | A member, as a block action or a record command | No |
 | **Test connection**, as the verify action | No |
 
-The organization's own rules cannot use `EMIT_EVENT` either: the rule builder does not offer it, and saving a rule that contains it is refused (`step_type_managed_only`). An action that uses it needs at least one test case that lists the events it expects; see [Tests](/docs/en/developer/extensions/reference/tests#events).
+The organization's own rules cannot use `EMIT_EVENT` either. The rule builder does not offer it, and saving a rule that contains it is refused (`step_type_managed_only`).
+
+An action that uses the step needs at least one test case that lists the events it expects. This holds for a webhook's action too. See [Tests](/docs/en/developer/extensions/reference/tests#events).
 
 ## Limits and failures
 
@@ -100,6 +93,7 @@ The organization's own rules cannot use `EMIT_EVENT` either: the rule builder do
 | Items in one step | 500 |
 | Events in one run | 2,000 |
 | One item | 32 KB of JSON |
+| An item's key value | 200 characters |
 
 Every item is checked before any is raised. When a check fails, the step fails and raises nothing, and the run stops there unless the step's error port is connected. Events raised by earlier steps of the run stay raised. For a schedule, it counts as a failed run.
 
@@ -116,6 +110,6 @@ Every item is checked before any is raised. When a check fails, the step fails a
 | `event.unknown` | `event` names no trigger of the package. | Fix the name, or add the trigger. |
 | `event.not_literal` | `event` is a template. | Write the trigger's name out. |
 | `event.key_required` | `dedupe: true` without `key`. | Add the field that identifies an item. |
-| `event.emitted_from_step` | An action that raises events is exposed in any way, or is the connection's verify action. | Run it from a schedule or a member connection hook. |
-| `step.config_not_allowed` | A setting other than the four above, `items` that is not one expression, `dedupe` that is not true or false, or a `key` that is not a data field of the trigger. | Keep to the four settings. |
+| `event.emitted_from_step` | An action that raises events is exposed as a rule step, a block action or a record command, or is the connection's verify action. | Run it from a schedule, a webhook or a member connection hook. |
+| `step.config_not_allowed` | A setting other than the four above, `items` that is not one expression, `dedupe` that is not `true` or `false`, or a `key` that is not a field key or not a data field of the trigger. | Keep to the four settings. |
 | `test.event_untested` | No test case of the action lists the events it expects. | Add a case with `events`. |

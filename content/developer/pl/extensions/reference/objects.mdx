@@ -1,9 +1,9 @@
 ---
 title: Obiekty
-description: Dodaj własne tabele rekordów przez object.yaml, z polami, odwołaniami do obiektów i słowników tej samej paczki oraz modułem x-<key>.
+description: Dodaj własne tabele rekordów przez object.yaml i sprawdź każdy klucz obiektu, klucz pola, typ pola i jego opcje.
 ---
 
-Obiekt to tabela rekordów, którą rozszerzenie przynosi ze sobą, na przykład zamówienia albo przesyłki. Przy instalacji Opero tworzy prawdziwą tabelę dla każdego obiektu, w jednym module nazwanym od rozszerzenia, `x-<key>`; reguły paczki docierają do rekordów [krokami danych](/docs/pl/developer/extensions/reference/data-steps). Dwa obiekty buduje przewodnik [Paczka z własnymi danymi](/docs/pl/developer/extensions/own-data).
+Obiekt to tabela rekordów, którą rozszerzenie przynosi ze sobą, na przykład zamówienia albo przesyłki. Każdy obiekt ma własny folder w `objects/` z plikiem `object.yaml`, wymieniony w `objects` w `extension.yaml`. Paczka z obiektami wymienia `objects` w `requires.modules`. Ideę wyjaśnia strona [Dane i uprawnienia](/docs/pl/developer/extensions/concepts/data), a dwa obiekty buduje przewodnik [Paczka z własnymi danymi](/docs/pl/developer/extensions/own-data).
 
 ```yaml title="objects/orders/object.yaml"
 object: orders
@@ -23,9 +23,9 @@ fields:
     options: { toObject: order-notes }
 ```
 
-Każdy obiekt ma własny folder w `objects/`, wymieniony w `objects` w `extension.yaml`, a paczka z obiektami wymienia `objects` w `requires.modules`.
-
 ## object.yaml [#objectyaml]
+
+Klucze są takie, jakie kreator schematu przyjmuje dla nowego obiektu. `opero-ext validate` sprawdza ich postać. Przegląd instalacji sprawdza ich wartości, tak jak dla obiektu tworzonego przez administratora.
 
 <TypeTable
   type={{
@@ -36,33 +36,96 @@ Każdy obiekt ma własny folder w `objects/`, wymieniony w `objects` w `extensio
     },
     name: {
       type: 'string',
-      description: 'Nazwa jednego rekordu, do 255 znaków. Tylko po angielsku.',
+      description: 'Nazwa jednego rekordu, od 1 do 255 znaków. Tylko po angielsku.',
       required: true,
     },
     namePlural: {
       type: 'string',
-      description: 'Nazwa wielu rekordów, do 255 znaków. Tylko po angielsku.',
+      description: 'Nazwa wielu rekordów, od 1 do 255 znaków. Tylko po angielsku.',
       required: true,
     },
     fields: {
       type: 'field[]',
-      description: 'Do 200 pól, opisanych niżej.',
+      description: 'Do 200 pól. Lista może być pusta. Zobacz Pole.',
       required: true,
     },
     icon: {
       type: 'string',
-      description: 'Nazwa ikony, jak w kreatorze schematu.',
+      description: 'Nazwa ikony, od 1 do 100 znaków.',
     },
     color: {
       type: 'string',
-      description: 'Kolor, jak w kreatorze schematu.',
+      description: 'Kolor, od 1 do 20 znaków.',
+    },
+    displayLabel: {
+      type: 'string',
+      description: 'Etykieta rekordu, od 1 do 500 znaków: szablon z symboli {{field_key}}, bez filtrów i tagów. Bez niej używane jest pierwsze pole tekstowe.',
+    },
+    kind: {
+      type: '"REGULAR" | "SUBORDINATE"',
+      description: 'Obiekty REGULAR mają własne rekordy i ekrany. Obiekty SUBORDINATE to wiersze podrzędne rekordu innego obiektu.',
+      default: 'REGULAR',
+    },
+    isActive: {
+      type: 'boolean',
+      description: 'Czy obiekt jest aktywny.',
+      default: 'true',
+    },
+    isHidden: {
+      type: 'boolean',
+      description: 'Ukrywa obiekt w interfejsie.',
+      default: 'false',
+    },
+    isSingleton: {
+      type: 'boolean',
+      description: 'Obiekt ma najwyżej jeden rekord.',
+      default: 'false',
+    },
+    isTimeTrackable: {
+      type: 'boolean',
+      description: 'Czyni obiekt celem wpisów czasu pracy.',
+      default: 'false',
+    },
+    recordVisibility: {
+      type: '"ALL" | "OWN"',
+      description: 'OWN ogranicza członka do rekordów, których jest właścicielem. Wymaga recordOwnerField.',
+      default: 'ALL',
+    },
+    recordOwnerField: {
+      type: 'string | null',
+      description: 'Przy OWN: klucz pola USER, USER_MULTI albo PORTAL_USER, które wskazuje właściciela, albo $createdBy. Do 50 znaków.',
+    },
+    recordLinkedOwnerField: {
+      type: 'string | null',
+      description: 'Przy OWN: klucz jednowartościowego pola REFERENCE. Członek odczytuje też rekordy, których wskazany rekord go wymienia. Do 50 znaków.',
+    },
+    recordLinkedOwnerTargetField: {
+      type: 'string | null',
+      description: 'Pole USER, USER_MULTI albo PORTAL_USER we wskazywanym obiekcie. Ustawione dokładnie wtedy, gdy recordLinkedOwnerField. Do 50 znaków.',
+    },
+    recordTenancy: {
+      type: '"COMPANY" | "ORGANIZATION"',
+      description: 'COMPANY: każda firma ma własne rekordy. ORGANIZATION: jedna pula wspólna dla wszystkich firm, którym obiekt jest udostępniony.',
+      default: 'COMPANY',
+    },
+    documentContentFieldKey: {
+      type: 'string | null',
+      description: 'Klucz pola RICH_TEXT pokazywanego jako pełnostronicowa treść dokumentu. Ustawienie go czyni obiekt obiektem dokumentowym. Do 50 znaków.',
+    },
+    documentTitleFieldKey: {
+      type: 'string | null',
+      description: 'Klucz pola TEXT pokazywanego jako tytuł dokumentu. Wymaga documentContentFieldKey. Do 50 znaków.',
+    },
+    contentSourceLanguage: {
+      type: 'string | null',
+      description: 'Język treści, w którym zapisane są wartości pól, do 20 znaków. Jeden z języków treści organizacji.',
     },
   }}
 />
 
-Przyjmowane są też pozostałe klucze, które kreator schematu przyjmuje dla nowego obiektu: `isActive`, `isHidden`, `isSingleton`, `isTimeTrackable`, `kind`, `displayLabel`, `recordVisibility`, `recordTenancy`, `recordOwnerField`, `recordLinkedOwnerField`, `recordLinkedOwnerTargetField`, `documentContentFieldKey`, `documentTitleFieldKey` i `contentSourceLanguage`. Ich wartości są sprawdzane w przeglądzie instalacji, tak jak dla obiektu tworzonego przez administratora.
+`kind`, `recordVisibility` i `recordTenancy` zapisuje się wielkimi literami i `_`, do 40 znaków. Wartość spoza powyższych list odrzuca przegląd instalacji.
 
-## Pola [#fields]
+## Pole [#a-field]
 
 <TypeTable
   type={{
@@ -73,28 +136,29 @@ Przyjmowane są też pozostałe klucze, które kreator schematu przyjmuje dla no
     },
     name: {
       type: 'string',
-      description: 'Etykieta pola, do 255 znaków. Tylko po angielsku.',
+      description: 'Etykieta pola, od 1 do 255 znaków. Tylko po angielsku.',
       required: true,
     },
     type: {
       type: 'string',
-      description: 'Typ pola z kreatora schematu, wielkimi literami: TEXT, NUMBER, DATE, SELECT, REFERENCE i pozostałe, które oferuje.',
+      description: 'Typ pola z listy poniżej: wielka litera, potem wielkie litery, cyfry i _, do 64 znaków.',
       required: true,
     },
     options: {
       type: 'object',
-      description: 'Opcje typu pola, tak jak przyjmuje je kreator schematu, z odwołaniami opisanymi niżej.',
+      description: 'Opcje typu pola. Zobacz Typy pól.',
     },
     isIndexed: {
       type: 'boolean',
       description: 'Dodaje indeks bazy danych na polu.',
+      default: 'false',
     },
     localizable: {
       type: 'boolean',
-      description: 'Wartości pola można tłumaczyć.',
+      description: 'Wartości pola można tłumaczyć. Dla pól TEXT, TEXTAREA i RICH_TEXT.',
     },
     defaultValue: {
-      type: 'value',
+      type: 'any',
       description: 'Wartość domyślna dla nowych rekordów.',
     },
     position: {
@@ -104,7 +168,41 @@ Przyjmowane są też pozostałe klucze, które kreator schematu przyjmuje dla no
   }}
 />
 
-`opero-ext validate` sprawdza, czy typ jest zapisany wielkimi literami. Czy typ istnieje, czy ma dobre opcje i czy jego moduł jest dostępny, sprawdza przegląd instalacji.
+## Typy pól [#field-types]
+
+`opero-ext validate` sprawdza tylko, czy typ jest zapisany wielkimi literami. Czy typ istnieje, czy ma dobre opcje i czy jego moduł jest dostępny, sprawdza przegląd instalacji.
+
+| Typ | Co przechowuje rekord | `options` |
+| --- | --- | --- |
+| `TEXT`, `TEXTAREA` | Tekst. | Brak. |
+| `EMAIL`, `PHONE`, `URL` | Tekst. | Brak. |
+| `NUMBER` | Liczbę całkowitą. | Brak. |
+| `DECIMAL` | Liczbę dziesiętną. | Brak. |
+| `CURRENCY` | Kwotę dziesiętną. | `currencyKey`, wymagany: waluta. `format`: `decimalScale` (od 0 do 6, domyślnie 2), `useGrouping` (domyślnie true), `currencyDisplay` (`symbol`, `code` albo `name`; domyślnie `symbol`). |
+| `BOOLEAN` | Prawdę albo fałsz. | `inputMode`: `switch` (domyślnie) albo `tri_state`, który dodaje stan nieustawiony. |
+| `DATE` | Dzień kalendarzowy, `YYYY-MM-DD`. | Brak. |
+| `DATETIME` | Moment w czasie. | Brak. |
+| `COLOR` | Kolor, `#RRGGBB`. | Brak. |
+| `SELECT` | Klucz jednego wpisu. | `dictionary`: słownik paczki. Albo `choices`: lista `{ key, label, color, icon }`, w której wymagany jest tylko `key`. Bez opcji przyjmowany jest dowolny tekst. |
+| `MULTI_SELECT` | Listę kluczy wpisów. | Jak `SELECT`. |
+| `REFERENCE` | Identyfikator rekordu innego obiektu albo listę identyfikatorów. | `toObject`, wymagany: obiekt paczki. `cardinality`: `ONE_TO_ONE` (jeden identyfikator, domyślnie) albo `ONE_TO_MANY` (lista identyfikatorów). |
+| `SUBORDINATE_OBJECT_REFERENCE` | Wiersze podrzędne obiektu `SUBORDINATE`, należące do rekordu. | `toObject`, wymagany: obiekt paczki. |
+| `USER`, `USER_MULTI` | Identyfikator członka organizacji albo listę identyfikatorów. | Brak. |
+| `CONTRACTOR`, `CONTRACTOR_MULTI` | Identyfikator kontrahenta albo listę identyfikatorów. Wymaga modułu `contractors`. | Brak. |
+| `BUDGET`, `BUDGET_MULTI` | Identyfikator budżetu firmy rekordu albo listę identyfikatorów. Wymaga modułu `budgeting`. | Brak. |
+| `HELPDESK_TICKET`, `HELPDESK_TICKET_MULTI` | Identyfikator zgłoszenia firmy rekordu albo listę identyfikatorów. Wymaga modułu `helpdesk`. | Brak. |
+| `PORTAL_USER` | Identyfikator użytkownika portalu. Wymaga modułu `portal`. | Brak. |
+| `FILE`, `FILES` | Identyfikator pliku albo listę identyfikatorów. | `accept`: przyjmowane typy MIME, oddzielone przecinkami, na przykład `image/*,application/pdf`. |
+| `SIGNATURE` | Złożony podpis z czasem i osobą podpisującą. | `penColor`, `backgroundColor`, `aspectRatio`, `requireSignerName`, `allowTypedSignature`, `lockAfterSign`, `captureClientMetadata`. |
+| `GEO_POINT` | Jeden punkt z `lat` i `lng`. | Brak. |
+| `RICH_TEXT` | Sformatowany dokument. | `allowMentions` (domyślnie true). |
+| `CUSTOM_HTML` | `{ html, css }`. | `html`, wymagany. `css`. |
+| `GENERATED_CODE` | Tekst, który Opero generuje przy tworzeniu rekordu. | `template` i `sequence.scopeTemplate`, wymagane. `sequence.start`, `sequence.step`, `readOnlyAfterCreate`, `allowManualValueOnCreate`. |
+| `VAT_ID` | Identyfikator VAT. | `format`, `verification`, `mapping`. |
+| `E_DELIVERY_ADDRESS` | Adres do doręczeń elektronicznych. | `search`, `searchCategories`, `mapping`. |
+| `LINES` | Pozycje księgowe należące do rekordu. Wymaga modułu `accounting`. | Brak. |
+
+Opcje, których tu nie opisano, przyjmują wartości takie jak w kreatorze schematu.
 
 ## Odwołania wewnątrz paczki [#references-inside-the-package]
 
@@ -115,15 +213,17 @@ Pole wskazuje słownik albo inny obiekt tej samej paczki nazwą, nigdy identyfik
 | `dictionary: <name>` | `SELECT`, `MULTI_SELECT` | [Słownik](/docs/pl/developer/extensions/reference/dictionaries) paczki. |
 | `toObject: <object>` | `REFERENCE`, `SUBORDINATE_OBJECT_REFERENCE` | Obiekt paczki, według jego klucza `object`. Dwa obiekty mogą wskazywać na siebie nawzajem, a obiekt na samego siebie. |
 
-Pole nie może zawierać `dictionaryId`, `toObjectId`, `toObjectClientId`, `toModuleKey` ani `toObjectKey`: paczka nie może wskazywać własnych słowników ani obiektów organizacji.
+Pole nie może zawierać `dictionaryId`, `toObjectId`, `toObjectClientId`, `toModuleKey` ani `toObjectKey`. Paczka nie może wskazywać własnych słowników ani obiektów organizacji.
 
 ## Obiekt nie ma formularza [#no-form-comes-with-an-object]
 
-Instalacja obiektu tworzy tylko jego tabelę i pola, bez formularza, listy, strony i pozycji menu, dlatego `createDefaultForm` jest odrzucane. Ekrany dostarcz jako [formularze, listy i strony](/docs/pl/developer/extensions/reference/screens).
+Instalacja obiektu tworzy tylko jego tabelę i pola, bez formularza, listy, strony i pozycji menu. Dlatego `createDefaultForm` jest odrzucane. Ekrany dostarcz jako [formularze](/docs/pl/developer/extensions/reference/forms), [listy](/docs/pl/developer/extensions/reference/lists) i [strony](/docs/pl/developer/extensions/reference/pages).
 
 ## Moduł [#the-module]
 
-Wszystkie obiekty paczki należą do modułu `x-<key>`. Organizacja nie może utworzyć modułu, którego klucz zaczyna się od `x-`, więc ten moduł może należeć tylko do tego rozszerzenia. Kształtem obiektu zarządza rozszerzenie, a jego rekordy pozostają własnością organizacji; zobacz [Zasoby zarządzane](/docs/pl/extensions/after-install#managed-assets).
+Wszystkie obiekty paczki należą do modułu `x-<key>`. Organizacja nie może utworzyć modułu, którego klucz zaczyna się od `x-`, więc ten moduł może należeć tylko do tego rozszerzenia. Kształtem obiektu zarządza rozszerzenie, a jego rekordy pozostają własnością organizacji. Zobacz [Zasoby zarządzane](/docs/pl/extensions/after-install#managed-assets).
+
+Reguły paczki docierają do rekordów [krokami danych](/docs/pl/developer/extensions/reference/data-steps), a jej [zapytania](/docs/pl/developer/extensions/reference/queries) czytają tabele.
 
 ## Aktualizacje [#upgrades]
 
@@ -136,11 +236,15 @@ Wszystkie obiekty paczki należą do modułu `x-<key>`. Organizacja nie może ut
 
 Odinstalowanie domyślnie zachowuje obiekty i ich rekordy jako własność organizacji. Co widzi administrator, opisują sekcje [Gdy aktualizacja usuwa dane](/docs/pl/extensions/upgrade-and-uninstall#when-an-upgrade-deletes-data) i [Zachowanie lub usunięcie danych](/docs/pl/extensions/upgrade-and-uninstall#keep-or-delete-the-data).
 
+## Tłumaczenia [#translations]
+
+`name` i `namePlural` obiektu oraz nazwy pól pozostają po angielsku. Nic z `object.yaml` nie trafia do `locales/`.
+
 ## Problemy [#problems]
 
 | Kod | Przyczyna | Rozwiązanie |
 | --- | --- | --- |
-| `object.invalid` | Nieznany klucz, klucz albo pole o złej strukturze, `createDefaultForm`, opcja wskazująca identyfikator albo inny moduł, `dictionary` w polu, które nie jest wyborem, `toObject` w polu, które nie jest odwołaniem, albo więcej niż 50 obiektów. | Popraw klucz wskazany w komunikacie. |
+| `object.invalid` | Nieznany klucz, klucz albo pole o złej strukturze, klucz pola użyty dwa razy, `createDefaultForm`, opcja wskazująca identyfikator albo inny moduł, `dictionary` albo `toObject`, które nie jest tekstem, `dictionary` w polu, które nie jest wyborem, `toObject` w polu, które nie jest odwołaniem, albo więcej niż 50 obiektów. | Popraw klucz wskazany w komunikacie. |
 | `object.unknown_reference` | `dictionary` albo `toObject` nie wskazuje niczego w paczce. | Popraw nazwę albo dodaj słownik lub obiekt. |
 | `name.duplicate` | Dwa obiekty o tym samym kluczu `object`. | Zmień nazwę jednego z nich. |
 | `requires.module_undeclared` | Paczka ma obiekty, ale w `requires.modules` brakuje `objects`. | Dodaj `objects`. |

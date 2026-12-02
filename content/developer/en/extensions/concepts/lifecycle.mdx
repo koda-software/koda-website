@@ -1,0 +1,124 @@
+---
+title: From upload to uninstall
+description: "Follow a package from your folder to a running extension, through upgrades and uninstall, and see where problems surface at each stage."
+---
+
+Every package goes through the same stages: you write and check it, Opero checks it again, and an administrator reviews, installs and sets it up. This page explains what happens at each stage, who acts, and where a problem shows.
+
+```text
+ You                                   Opero                    The administrator
+ write ─▶ validate ─▶ test ─▶ pack ─▶  upload: checked again ─▶ install review ─▶ set up ─▶ run
+                                       and tests run                                          │
+   a new, higher version ─────────────▶ upload ───────────────▶ upgrade review ◀──────────────┤
+                                                                                              ▼
+                                                                                         uninstall
+```
+
+## Write, validate, test, pack
+
+You work in a folder, with the command-line tool `opero-ext`.
+
+| Stage | What happens |
+| --- | --- |
+| Write | You write `extension.yaml`, one folder per part, the tests, the translations and, optionally, a listing. `opero-ext init` writes a starting folder. |
+| Validate | `opero-ext validate` checks the folder offline: every file's keys, the names, what the parts name in each other, the hosts and the data scopes each step needs. |
+| Test | `opero-ext test` runs every test case on an Opero server and stores nothing. It is optional, because the upload runs the same tests. |
+| Pack | `opero-ext pack` checks the folder again and zips what the manifest lists. |
+
+Validation needs no server, so run it after every edit. Only a server can run the tests.
+
+The commands are in [Command-line tool](/docs/en/developer/extensions/reference/cli).
+
+## Upload
+
+Opero trusts no zip. At upload it runs the same check as `validate`, then runs every test case, before anything is stored. A package with a problem or a failing test is refused, with the file and the code of each problem.
+
+A stored version never changes. A different file under the same version is refused, so every change needs a higher `version`.
+
+A package reaches an organization in one of two ways.
+
+| Kind | Uploaded by | Who can install it |
+| --- | --- | --- |
+| Private package | Someone in the organization. | That organization only. |
+| Catalog package | The installation's administrator, who grants it to organizations. | The organizations it is granted to. |
+
+The upload itself is in [Install an extension](/docs/en/extensions/install#install-a-package).
+
+## The install review
+
+Uploading installs nothing. An administrator opens the install review, which shows what the package will do before anything changes.
+
+| The review shows | From |
+| --- | --- |
+| What it adds | Every part the manifest lists. |
+| What it can reach | The hosts, the data scopes and the page scripts, each with your reason. |
+| What runs without a rule | The schedules, the webhooks and the member connection. |
+| What is needed to install | The permissions of the person installing and the modules of the organization. |
+
+Checks that need the organization happen here, not at upload. They cover its modules and Opero release, names already in use, the SQL of the queries and the field types of the objects. A problem either blocks the install or is a warning.
+
+Installing is a consent to exactly what the review showed. Each review has a hash, and the install is carried out only for that hash. When something changed in the meantime, the review is shown again. A package with data scopes is installed only by an organization owner.
+
+The administrator's side is in [The install review](/docs/en/extensions/install#the-install-review).
+
+## Set up and run
+
+An installed extension does not run yet. The administrator fills in the required settings, enters and tests the credentials, and activates the connection. For what members use, the administrator also grants the package permissions, places the blocks and adds the pages to a menu.
+
+The extension runs while it is enabled, its required settings have values, its connection is active and the modules it needs are available. While it does not run, its steps and triggers are missing from the rule builder, and a saved rule fails at its step. Its events start no rule, and its schedules wait.
+
+The states are in [Run an installed extension](/docs/en/extensions/after-install#states).
+
+## Upgrade
+
+A new version is uploaded like the first one. The upgrade review shows the changelog and only what changes. Parts keep their identity by name, so what the organization built on them keeps working.
+
+| The new version | What happens |
+| --- | --- |
+| Adds parts | They are installed. |
+| Asks for more: a host, a data scope, a trigger, a schedule, a webhook | It is marked **New in this version**, and the administrator agrees again. |
+| Removes a step, a trigger or a filter that a rule uses | The upgrade is blocked until the rule stops using it. |
+| Removes a block, a list or a page that the organization uses | A warning. It is archived. |
+| Drops an object or a field | The data is deleted. The administrator must confirm the loss first. |
+| Changes the connection's methods or credential fields | The connection is switched off until it passes a test again. |
+
+Each part's own changes are in the **Upgrades** section of its reference page. The administrator's side is in [What a new version can change](/docs/en/extensions/upgrade-and-uninstall#what-a-new-version-can-change).
+
+## Uninstall
+
+Uninstalling removes what the extension installed: its rules, filters, triggers, blocks, settings and the connection with every stored credential. Schedules stop, webhook URLs are deleted and members' accounts are disconnected. The organization's rules that use its steps or triggers are stopped.
+
+The data is the exception. The administrator chooses to keep or delete the objects, their records and the dictionaries. Kept data becomes the organization's own, and installing the extension again takes it over.
+
+The administrator's side is in [Uninstall an extension](/docs/en/extensions/upgrade-and-uninstall#uninstall-an-extension).
+
+## Where problems surface
+
+Every problem has a code, and the stage decides who sees it.
+
+| Stage | Who sees the problem | Codes |
+| --- | --- | --- |
+| Validate and upload | You, with the file and the line. | [Upload](/docs/en/developer/extensions/error-codes/upload) |
+| Tests at upload | You, with the failing case. | [Upload](/docs/en/developer/extensions/error-codes/upload) |
+| Install and upgrade review | The administrator, as a blocking problem or a warning. | [Install](/docs/en/developer/extensions/error-codes/install) |
+| While the extension runs | The rule author, on the step's error port, or the member who pressed a button. | [Runtime](/docs/en/developer/extensions/error-codes/runtime) |
+| Commands of the tool and of administrators | Whoever ran the command. | [Tools](/docs/en/developer/extensions/error-codes/tools) |
+
+Every code is in [Error codes](/docs/en/developer/extensions/error-codes).
+
+## Next
+
+<Cards>
+  <Card title="Tutorial: check and pack" href="/docs/en/developer/extensions/tutorial/check-and-pack">
+    Validate, test and pack the Hello package.
+  </Card>
+  <Card title="Tutorial: install and use" href="/docs/en/developer/extensions/tutorial/install-and-use">
+    Upload it, read the review, install it and use its step.
+  </Card>
+  <Card title="Command-line tool" href="/docs/en/developer/extensions/reference/cli">
+    Every command, option and exit code.
+  </Card>
+  <Card title="Error codes" href="/docs/en/developer/extensions/error-codes">
+    Every code, by the stage that shows it.
+  </Card>
+</Cards>

@@ -1,9 +1,9 @@
 ---
 title: Webhook z usługi
-description: "Zbuduj rozszerzenie Opero, które daje usłudze adres webhooka, sprawdza podpis każdego wywołania i zgłasza zdarzenie wyzwalacza, od którego zaczynają się reguły organizacji."
+description: "Zbuduj rozszerzenie Opero, które daje usłudze adres webhooka, sprawdza podpis każdego wywołania i zgłasza zdarzenie dla reguł organizacji."
 ---
 
-Ten przewodnik buduje paczkę **Zamówienia ze sklepu**. Zamiast odczytywać sklep co godzinę, jak w przewodniku [Zdarzenia z usługi](/docs/pl/developer/extensions/scheduled-events), paczka daje sklepowi adres, który on sam wywołuje, gdy zamówienia się zmieniają. Każde podpisane wywołanie uruchamia akcję, która zgłasza wyzwalacz **Zmiana zamówienia** (`x-shop-orders.order_changed`) raz dla każdego zamówienia, które jest nowe albo się zmieniło. Organizacja buduje potem na tym wyzwalaczu własne reguły.
+Ten przewodnik buduje paczkę **Zamówienia ze sklepu**. Zamiast odczytywać sklep co godzinę, jak w przewodniku [Zdarzenia z usługi](/docs/pl/developer/extensions/scheduled-events), paczka daje sklepowi adres, który on sam wywołuje, gdy zamówienia się zmieniają. Każde podpisane wywołanie uruchamia akcję, która zgłasza wyzwalacz **Zmiana zamówienia** (`x-shop-orders.order_changed`) raz dla każdego zamówienia, które jest nowe albo się zmieniło. Organizacja buduje potem na tym wyzwalaczu własne reguły. Strona [Zdarzenia](/docs/pl/developer/extensions/concepts/events) wyjaśnia webhooki, wyzwalacze i deduplikację.
 
 <Files>
   <Folder name="shop-orders" defaultOpen>
@@ -33,8 +33,6 @@ Ten przewodnik buduje paczkę **Zamówienia ze sklepu**. Zamiast odczytywać skl
     </Folder>
   </Folder>
 </Files>
-
-Sklep w tym przewodniku, `shop.example.com`, podpisuje każde wywołanie HMAC-SHA256 swojego sekretu, w nagłówku `X-Shop-Signature`, i podaje identyfikator dostawy w nagłówku `X-Shop-Delivery`. Sekret przechowuje połączenie paczki.
 
 <Steps>
 <Step>
@@ -72,6 +70,8 @@ Paczka z połączeniem wymienia co najmniej jeden host, więc wymienia sklep. Je
 <Step>
 ### Dodaj połączenie z sekretem [#add-a-connection-with-the-secret]
 
+Sklep w tym przewodniku, `shop.example.com`, podpisuje każde wywołanie swoim sekretem. Ten sekret przechowuje połączenie paczki.
+
 ```yaml title="connection/connection.yaml"
 methods:
   - method: secret
@@ -82,7 +82,7 @@ methods:
 scopes: { supported: [organization, company], active: selectable }
 ```
 
-Webhook czyta sekret z pola `webhookSecret`, które musi mieć każda metoda połączenia. Dzięki `scopes` każda firma może mieć własny sekret; adres firmy sprawdza wtedy jej wartość. Zobacz [Połączenie i sekrety](/docs/pl/developer/extensions/reference/connection-and-secrets).
+Webhook czyta sekret z pola `webhookSecret`, które musi mieć każda metoda połączenia. Dzięki `scopes` każda firma może mieć własny sekret, a adres firmy sprawdza wtedy jej wartość. Zobacz [Połączenie i sekrety](/docs/pl/developer/extensions/reference/connection-and-secrets).
 </Step>
 
 <Step>
@@ -105,6 +105,8 @@ Każde zdarzenie niesie numer i status zamówienia, a autorzy reguł mogą wybra
 
 <Step>
 ### Dodaj webhook [#add-the-webhook]
+
+Sklep wysyła podpis HMAC-SHA256 w nagłówku `X-Shop-Signature`, a identyfikator dostawy w nagłówku `X-Shop-Delivery`.
 
 ```yaml title="hooks/order-updates/hook.yaml"
 hook: order_updates
@@ -138,7 +140,7 @@ body:
 | `respond: 202` | Sklep dostaje 202 od razu, a akcja działa w tle. |
 | `body` | Opisuje treść sklepu dla typów skryptów. Nie jest sprawdzana, więc nowe pola sklepu niczego nie psują. |
 
-`opero-ext add hook order_updates --for-each company` zapisuje taki plik razem z akcją `order_updates`, która ma skrypt; w tym przewodniku akcja ma własną nazwę i plik reguły. Zobacz [Webhooki](/docs/pl/developer/extensions/reference/hooks).
+`opero-ext add hook order_updates --for-each company` zapisuje taki plik razem z akcją `order_updates`, która ma skrypt. W tym przewodniku akcja ma własną nazwę i plik reguły. Zobacz [Webhooki](/docs/pl/developer/extensions/reference/hooks).
 </Step>
 
 <Step>
@@ -155,7 +157,7 @@ run: rule.yaml
 tests: tests.yaml
 ```
 
-Akcja nie ma `input`: dostaje [wejście webhooka](/docs/pl/developer/extensions/reference/hooks#the-actions-input), czyli `hook`, `request`, `subject` i `deliveryId`. Nie ma też `expose`: akcji webhooka nie uruchamia nic innego.
+Akcja nie ma `input`: dostaje [wejście webhooka](/docs/pl/developer/extensions/reference/values#webhook-input), czyli `hook`, `request`, `subject` i `deliveryId`. Nie ma też `expose`: akcji webhooka nie uruchamia nic innego. Tak jak akcja harmonogramu, może zgłaszać zdarzenia.
 </Step>
 
 <Step>
@@ -274,9 +276,9 @@ Wrote …/shop-orders-1.0.0.zip (3159 bytes)
 </Step>
 </Steps>
 
-## Po instalacji [#after-installing]
+## Po instalacji [#after-install]
 
-[Zainstaluj plik zip](/docs/pl/extensions/install) jak zwykle. Przegląd pokazuje webhook w sekcji **Wywoływane z zewnątrz**: dla kogo są adresy, metody, jak sprawdzane są wywołania i którą akcję uruchamiają. Po instalacji wpisz sekret w połączeniu, a potem na karcie **Konfiguracja** rozszerzenia, w sekcji **Webhooki**, utwórz adres dla każdej firmy, którą obsługuje sklep, i wklej go w ustawieniach webhooków sklepu razem z sekretem.
+[Zainstaluj plik zip](/docs/pl/extensions/install) jak zwykle. Przegląd pokazuje webhook w sekcji **Wywoływane z zewnątrz**: dla kogo są adresy, metody, jak sprawdzane są wywołania i którą akcję uruchamiają. Po instalacji wpisz sekret w połączeniu. Potem na karcie [**Konfiguracja**](/docs/pl/extensions/after-install#configuration) rozszerzenia, w sekcji **Webhooki**, utwórz adres dla każdej firmy, którą obsługuje sklep. Wklej go w ustawieniach webhooków sklepu razem z sekretem.
 
 <Callout type="warn" title="Adres jest sekretem">
 Kto zna adres, może go wywołać; przed fałszywymi wywołaniami chroni dopiero podpis. Gdy adres wycieknie, zmień go: stary przestaje działać od razu.
@@ -325,7 +327,7 @@ steps:
 edges: []
 ```
 
-Akcja ma na to 10 sekund. Tylko akcja uruchamiana przez webhook z `respond: action` może używać `HTTP_RESPONSE`. Zobacz [HTTP_RESPONSE](/docs/pl/developer/extensions/reference/hooks#http_response).
+Akcja ma na to 10 sekund. Tylko akcja uruchamiana przez webhook z `respond: action` może używać `HTTP_RESPONSE`. Zobacz [Webhooki](/docs/pl/developer/extensions/reference/hooks).
 
 ## Dalej [#next]
 
@@ -335,5 +337,8 @@ Akcja ma na to 10 sekund. Tylko akcja uruchamiana przez webhook z `respond: acti
   </Card>
   <Card title="Zdarzenia z usługi" href="/docs/pl/developer/extensions/scheduled-events">
     Gdy usługa nie wywołuje adresów: odczyt co godzinę.
+  </Card>
+  <Card title="Zdarzenia" href="/docs/pl/developer/extensions/concepts/events">
+    Jak łączą się wyzwalacze, harmonogramy, webhooki i deduplikacja.
   </Card>
 </Cards>

@@ -1,16 +1,16 @@
 ---
 title: Block actions and record commands
-description: Let members run the package's actions themselves, from a button in a block or a command on a record, with expose.blockAction and expose.recordCommand.
+description: Look up expose.blockAction and expose.recordCommand, the record an action runs for, who may run it and the refusal and problem codes.
 ---
 
-A rule step is used by the people who build rules. An action can also be offered to the organization's members, who run it themselves, as the guide [A block, a button and a link](/docs/en/developer/extensions/blocks-and-actions) does:
+A block action and a record command are two ways to let a member run an action of the package. Both are keys under `expose` in the action's [`action.yaml`](/docs/en/developer/extensions/reference/actions#expose). One action may be a block action, a record command and a rule step at once.
 
 | Exposure | Members run it from | Runs for |
 | --- | --- | --- |
 | `expose.blockAction` | A button in one of the package's [blocks](/docs/en/developer/extensions/reference/blocks#buttons-that-run-actions). | The record the page shows, or no record on a custom page. |
-| `expose.recordCommand` | The actions of a record it targets: an object of the package or a built-in record such as a contractor. | That record. |
+| `expose.recordCommand` | The actions of a record it targets. | That record. |
 
-Either way the action runs as the member who pressed it. One action may be a block action, a record command and a rule step at once.
+Either way the action runs as the member who pressed it. The concept is in [What members use](/docs/en/developer/extensions/concepts/member-features). The guide [A block, a button and a link](/docs/en/developer/extensions/blocks-and-actions) builds both.
 
 ```yaml title="actions/track-parcel/action.yaml"
 action: track_parcel
@@ -35,7 +35,7 @@ expose:
     result: { message: message, details: [status, scannedAt] }
 ```
 
-An action offered to members needs a `description`, and each exposure names a [package permission](/docs/en/developer/extensions/reference/package-permissions) members must hold.
+An action exposed to members needs a `description`: the install review shows it.
 
 ## expose.blockAction
 
@@ -43,13 +43,13 @@ An action offered to members needs a `description`, and each exposure names a [p
   type={{
     permission: {
       type: 'string',
-      description: 'A name in permissions.company of extension.yaml.',
+      description: 'A name in permissions.company of extension.yaml that the member must hold.',
       required: true,
     },
   }}
 />
 
-A block of the package runs it with a `run-action` button whose `data-action` is `x-<key>.<action>`, and whose `data-input` is the action's input.
+A block of the package runs the action with a `run-action` button or a script call that names `x-<key>.<action>`. See [Buttons that run actions](/docs/en/developer/extensions/reference/blocks#buttons-that-run-actions).
 
 ## expose.recordCommand
 
@@ -57,17 +57,17 @@ A block of the package runs it with a `run-action` button whose `data-action` is
   type={{
     permission: {
       type: 'string',
-      description: 'A name in permissions.company of extension.yaml.',
+      description: 'A name in permissions.company of extension.yaml that the member must hold.',
       required: true,
     },
     targets: {
-      type: '{ object } | { entity }[]',
-      description: '1 to 20 record types: { object: <key> } for an object of the package, or { entity: contractor | sales_invoice | cost_invoice | budget | helpdesk_ticket }.',
+      type: 'object[]',
+      description: '1 to 20 record types the command appears on. See targets.',
       required: true,
     },
     icon: {
       type: 'string',
-      description: 'An icon name: a lower-case letter, then lower-case letters, digits and hyphens, up to 64 characters.',
+      description: 'An icon name: a lower-case letter, then lower-case letters, digits and -, up to 64 characters.',
     },
     intent: {
       type: '"primary" | "secondary" | "danger"',
@@ -81,22 +81,71 @@ A block of the package runs it with a `run-action` button whose `data-action` is
     },
     confirm: {
       type: '{ title, message }',
-      description: 'A question the member answers first: a title of up to 120 characters and a message of up to 500. Translatable.',
+      description: 'A question the member answers before the action runs. See confirm.',
+      default: 'no question',
     },
-    'result.message': {
-      type: 'string',
-      description: 'An output field whose value is shown as the command\'s message.',
-    },
-    'result.details': {
-      type: 'string[]',
-      description: 'Up to 20 output fields shown below it, each with its output label.',
+    result: {
+      type: '{ message?, details? }',
+      description: 'The output fields shown after a run. See result.',
+      default: 'nothing shown',
     },
   }}
 />
 
-The command's form is the action's input fields; an action without input runs as soon as the member confirms. A command shows only on the records it targets, and is not on the external API or MCP. Its key, `x-<key>.<action>`, can be hidden in a workflow stage like any record action.
+The command's form is the action's input fields. An action without input runs as soon as the member confirms. A command is not on the external API or MCP. Its key, `x-<key>.<action>`, can be hidden in a workflow stage like any record action.
 
 ![A parcel's details panel with the Track parcel command and the Open tracking page link](/docs/developer/_assets/extensions/blocks-and-actions/record-actions.webp)
+
+### targets
+
+Each target has exactly one of these keys. A command may mix both kinds.
+
+<TypeTable
+  type={{
+    object: {
+      type: 'string',
+      description: 'An object of the package, by its key.',
+    },
+    entity: {
+      type: 'string',
+      description: 'A built-in record type: contractor, sales_invoice, cost_invoice, budget or helpdesk_ticket.',
+    },
+  }}
+/>
+
+### confirm
+
+<TypeTable
+  type={{
+    title: {
+      type: 'string',
+      description: '1 to 120 characters. Translatable.',
+      required: true,
+    },
+    message: {
+      type: 'string',
+      description: '1 to 500 characters. Translatable.',
+      required: true,
+    },
+  }}
+/>
+
+### result
+
+<TypeTable
+  type={{
+    message: {
+      type: 'string',
+      description: 'The key of an output field of the action. Its value is shown as the command\'s message.',
+    },
+    details: {
+      type: 'string[]',
+      description: 'Up to 20 keys of output fields, each once. They are shown below the message, each with its output label.',
+    },
+  }}
+/>
+
+When the action's `output` is a schema file, the fields `result` names are not checked at upload.
 
 ## The record the action runs for
 
@@ -108,7 +157,7 @@ The action gets the record by reference, not its values:
 | `{{ trigger.record.type }}` | `custom_record` for a record of an object; `contractor`, `sales_invoice`, `cost_invoice`, `budget` or `helpdesk_ticket` for a built-in record. |
 | `{{ trigger.record.moduleKey }}`, `{{ trigger.record.objectKey }}` | For a record of an object: `x-<key>` and the object's key. |
 
-A script receives the same as `record` in its argument, or `null` when the action runs without a record. To read the record's values, fetch it with [`FETCH_RECORDS`](/docs/en/developer/extensions/reference/data-steps#fetch-records).
+A script receives the same as `record` in its argument, or `null` when the action runs without a record. To read the record's values, fetch it with [`FETCH_RECORDS`](/docs/en/developer/extensions/reference/steps/fetch-records).
 
 ```yaml title="actions/track-parcel/rule.yaml"
 entryStepId: ask
@@ -137,7 +186,7 @@ edges:
 | A block | A `message` text in the output is shown to the member. The block receives the whole output in the event `opero:action-done`, then refreshes. |
 | A record command | The `result.message` field is shown as the message, with the `result.details` fields below it, each with its output label in the member's language. |
 
-When the action fails, the member sees its message, which never quotes what the service answered. A run that takes longer than 15 seconds is reported as still running; it is not cancelled.
+When the action fails, the member sees its message, which never quotes what the service answered. A run that takes longer than 15 seconds is reported as still running. It is not cancelled.
 
 ## Who may use them
 
@@ -146,13 +195,13 @@ Each block action, record command and [record link](/docs/en/developer/extension
 1. **The extension is running**: enabled, its settings complete, its connection switched on.
 2. **It is exposed to the member's company.** After install, every block action, command and link is exposed to all companies.
 3. **The member is in its audience.** After install, that is every member.
-4. **The member holds its package permission**, `company.x-<key>.<name>`, through one of their roles.
+4. **The member holds its package permission**, `company.x-<key>.<name>`, through one of their roles. See [Package permissions](/docs/en/developer/extensions/reference/package-permissions).
 
-The organization can narrow the companies and the audience of each one separately, and an upgrade keeps those choices. A command or a link that fails the check is not shown at all, never shown disabled. A block receives `false` in `extension_actions` for a block action the viewer may not run.
+The organization can narrow the companies and the audience of each one separately. A command or a link that fails the check is not shown at all, never shown disabled. A block receives `false` in `extension_actions` for a block action the viewer may not run.
 
 ## Tests
 
-A test case of such an action gives the record under `record`: `type`, `id`, and for `custom_record` the package object as `object`. See [Tests](/docs/en/developer/extensions/reference/tests#a-test-case).
+A test case of such an action gives the record under `record`: `type`, `id`, and for `custom_record` the package object as `object`. See [Tests](/docs/en/developer/extensions/reference/tests).
 
 ```yaml title="actions/track-parcel/tests.yaml"
 - name: the carrier's status comes back
@@ -172,17 +221,18 @@ A test case of such an action gives the record under `record`: `type`, `id`, and
 
 ## What these actions cannot do
 
-| An action that | Cannot be a block action or a record command | Code |
+| An action that | Cannot be a block action or a record command, because | Code |
 | --- | --- | --- |
-| Raises events with `EMIT_EVENT` | Events come only from schedules and member connection hooks. | `event.emitted_from_step` |
+| Raises events with `EMIT_EVENT` | A run a member starts never raises events. Only a schedule, a webhook and a member connection hook do. See [Raising events](/docs/en/developer/extensions/reference/raising-events). | `event.emitted_from_step` |
 | Uses `{{ userConnection.<field> }}` | Member values exist only in member runs. | `action.member_outside_member_run` |
 | A schedule runs | A schedule's action is not exposed. | `schedule.action_exposed` |
+| A webhook runs | A webhook's action is not exposed. | `hook.action_exposed` |
 
-A command always runs while the member waits; nothing runs in the background.
+A command always runs while the member waits. Nothing runs in the background.
 
 ## When a member's run is refused
 
-The screens show these to the member; the codes matter when you read the API.
+The screens show these to the member. The codes matter when you read the API.
 
 | Code | When |
 | --- | --- |
@@ -196,15 +246,37 @@ The screens show these to the member; the codes matter when you read the API.
 | `EXTENSION_ACTION_FAILED`, `EXTENSION_ACTION_OUTPUT_INVALID` (422) | The action ran and failed, or returned an output that does not match its output fields. |
 | `ENTITY_ACTION_TIMEOUT` (504) | No answer within 15 seconds. The run goes on. |
 
+## Upgrades
+
+| Change in a new version | What happens | Code |
+| --- | --- | --- |
+| A block action or record command is kept | It keeps the companies and the audience the organization set. | |
+| A block action or record command is new | It is exposed to all companies and every member. | |
+| A block action or record command is dropped | It is removed with the companies and the audience set for it. A later version that has it again starts as new. | |
+| A block action that one of the organization's own blocks names is dropped | Blocked until that block changes. | `block_action.in_use` |
+
+What the administrator sees is in [What members can use](/docs/en/extensions/after-install#what-members-can-use).
+
+## Translations
+
+| Key in `locales/<language>.yaml` | Text |
+| --- | --- |
+| `actions.<action>.confirm.title` | `confirm.title` of the record command |
+| `actions.<action>.confirm.message` | `confirm.message` of the record command |
+| `actions.<action>.output.<field>.label` | The label of an output field. A record command shows it beside each field that `result` names. |
+
+The action's own label, description and field labels are in [Actions](/docs/en/developer/extensions/reference/actions#translations). The file format is in [Translations](/docs/en/developer/extensions/reference/translations).
+
 ## Problems
 
 | Code | Cause | Fix |
 | --- | --- | --- |
-| `action.invalid` | An action exposed to members without a `description`, or an exposure key of the wrong shape. | Add a description; fix the key the message names. |
+| `action.invalid` | An action exposed to members without a `description`, an unknown key under an exposure, or a key of the wrong shape. | Add a description; fix the key the message names. |
 | `action.permission_undeclared` | `permission` names nothing in `permissions.company`. | Declare the permission, or fix the name. |
 | `action.record_command_invalid` | A record command with no target or more than 20. | Name 1 to 20 targets. |
 | `action.record_command_unknown_target` | An object target that is not an object of the package. | Fix the key, or add the object. |
 | `action.record_command_unknown_field` | `result` names a field that is not an output field of the action. | Name an output field. |
-| `event.emitted_from_step` | An action that raises events is exposed. | Raise events from a schedule's action. |
+| `event.emitted_from_step` | An action that raises events is exposed. | Raise events from the action of a schedule, a webhook or a member connection hook. |
 | `action.member_outside_member_run` | An action that uses a member's values is exposed. | Run it from a member connection hook or schedule. |
 | `schedule.action_exposed` | A schedule's action is exposed. | Give the schedule its own action. |
+| `hook.action_exposed` | A webhook's action is exposed. | Give the webhook its own action. |

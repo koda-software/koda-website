@@ -1,9 +1,9 @@
 ---
 title: Folder paczki
-description: Jak zbudowany jest folder paczki rozszerzenia, gdzie trafia każda jej część oraz jakie zasady nazw i YAML obowiązują każdy plik paczki.
+description: Ułóż folder paczki rozszerzenia, umieść każdą część tam, gdzie szuka jej Opero, i trzymaj się zasad nazw oraz YAML każdego pliku.
 ---
 
-Paczka to folder z `extension.yaml` na górze i osobnym folderem na każdą część. Do paczki należy tylko to, co wymienia `extension.yaml`. [Część 1 samouczka](/docs/pl/developer/extensions/tutorial/start-the-package) buduje taką paczkę od zera.
+Paczka to folder z `extension.yaml` na górze i osobnym folderem na każdą część. Do paczki należy tylko to, co wymienia `extension.yaml`. Ideę wyjaśnia strona [Paczki i części](/docs/pl/developer/extensions/concepts/packages), a [Część 1 samouczka](/docs/pl/developer/extensions/tutorial/start-the-package) buduje taki folder od zera.
 
 Najmniejsza paczka ma manifest i jedną akcję:
 
@@ -48,14 +48,15 @@ Każda część ma własny folder w folderze swojego rodzaju, na przykład `acti
 | `queries/<folder>/` | `query.yaml` i jego plik `.sql`. | [Zapytania](/docs/pl/developer/extensions/reference/queries) |
 | `triggers/<folder>/` | `trigger.yaml` i plik schematu danych, jeśli go używa. | [Wyzwalacze](/docs/pl/developer/extensions/reference/triggers) |
 | `schedules/<folder>/` | `schedule.yaml`. | [Harmonogramy](/docs/pl/developer/extensions/reference/schedules) |
+| `hooks/<folder>/` | `hook.yaml`. | [Webhooki](/docs/pl/developer/extensions/reference/hooks) |
 | `blocks/<folder>/` | `block.yaml`, jego pliki HTML, CSS i skryptu oraz testy renderowania. | [Bloki](/docs/pl/developer/extensions/reference/blocks) |
 | `links/<folder>/` | `link.yaml`. | [Linki rekordów](/docs/pl/developer/extensions/reference/record-links) |
-| `forms/<folder>/` | `form.yaml` i plik jego układu. | [Formularze, listy i strony](/docs/pl/developer/extensions/reference/screens#formyaml) |
-| `lists/<folder>/` | `list.yaml`. | [Formularze, listy i strony](/docs/pl/developer/extensions/reference/screens#listyaml) |
-| `pages/<folder>/` | `page.yaml` i plik jej układu. | [Formularze, listy i strony](/docs/pl/developer/extensions/reference/screens#pageyaml) |
+| `forms/<folder>/` | `form.yaml` i plik jego układu. | [Formularze](/docs/pl/developer/extensions/reference/forms) |
+| `lists/<folder>/` | `list.yaml`. | [Listy](/docs/pl/developer/extensions/reference/lists) |
+| `pages/<folder>/` | `page.yaml` i plik jej układu. | [Strony](/docs/pl/developer/extensions/reference/pages) |
 | `settings.yaml` | Ustawienia rozszerzenia, gdy `extension.yaml` zawiera `settings: settings.yaml`. | [Ustawienia](/docs/pl/developer/extensions/reference/settings) |
 | `connection/` | `connection.yaml`, gdy `extension.yaml` zawiera `connection: connection`, oraz `member.yaml`, gdy wskazuje go `connection.yaml`. | [Połączenie i sekrety](/docs/pl/developer/extensions/reference/connection-and-secrets), [Połączenia członków](/docs/pl/developer/extensions/reference/member-connections) |
-| `<module>/` | `module.yaml` i foldery części tego modułu. | [Moduły](#modules) |
+| `<folder modułu>/` | `module.yaml` i foldery części tego modułu. | [Moduły](/docs/pl/developer/extensions/reference/modules) |
 | `locales/` | Jeden plik `<lang>.yaml` na każdy język z `locales`. | [Tłumaczenia](/docs/pl/developer/extensions/reference/translations) |
 | `listing/` | Ikona, długi opis, zrzuty ekranu i lista zmian. Wszystko opcjonalne. | [Wizytówka w katalogu](/docs/pl/developer/extensions/reference/listing) |
 
@@ -71,79 +72,46 @@ Plik deskryptora, którego nie wymienia żadna lista, zostaje odrzucony z kodem 
 
 Każda ścieżka używana przez paczkę jest pisana małymi literami: litery, cyfry, `.`, `_` i `-`, a każdy jej człon zaczyna się od litery albo cyfry.
 
-- Wpis listy ma postać `<folder rodzaju>/<folder>`, np. `actions/greet`, nigdy głębiej.
-- Nazwy folderów wybierasz sam. Nigdy nie stają się identyfikatorami: nazwę akcji, filtra czy obiektu bierze się z jego deskryptora. Możesz zmienić nazwę folderu bez psucia tego, co korzysta z części.
-- Plik wskazany w deskryptorze (`run`, `script`, plik schematu) to ścieżka względem folderu części i nie wychodzi poza niego.
+| Nazwa | Zasada |
+| --- | --- |
+| Wpis listy | `<folder rodzaju>/<folder>`, np. `actions/greet`, nigdy głębiej. Do 200 znaków, każdy wpis raz na swojej liście. |
+| Folder części | Mała litera albo cyfra, potem małe litery, cyfry, `.`, `_` i `-`. Do 81 znaków. |
+| Folder modułu | Mała litera albo cyfra, potem małe litery, cyfry i `-`. Do 41 znaków. Zobacz [Moduły](/docs/pl/developer/extensions/reference/modules#folder-names). |
+| Plik wskazany w deskryptorze (`run`, `script`, plik schematu) | Ścieżka względem folderu części, która nie wychodzi poza niego. Do 200 znaków. |
+
+Nazwy folderów wybierasz sam i nigdy nie stają się identyfikatorami. Nazwę akcji, filtra czy obiektu bierze się z jego deskryptora, więc możesz zmienić nazwę folderu bez psucia tego, co korzysta z części.
 
 ## Zasady YAML [#yaml-rules]
 
 Każdy plik YAML jest czytany ściśle, jako YAML 1.2.
 
 - Jeden dokument na plik, w UTF-8, niepusty.
+- Plik testów to lista na najwyższym poziomie. Każdy inny plik to mapowanie kluczy na wartości.
 - Bez kotwic, aliasów, tagów, kluczy scalania i powtórzonych kluczy.
+- Każdy klucz jest tekstem. Klucz, który wygląda jak liczba albo wartość logiczna, ujmij w cudzysłów: `"200":`, nie `200:`.
 - `yes`, `no`, `on` i `off` to teksty. Wartości logiczne zapisuj jako `true` i `false`.
 
 JSON jest poprawnym YAML-em, więc regułę wyeksportowaną z edytora reguł możesz wkleić bez zmian.
 
 ## Moduły [#modules]
 
-Duża paczka może grupować części w folderach modułów. `extension.yaml` wskazuje każdy folder modułu w `include`, a folder zawiera `module.yaml` z listami własnych części:
-
-```yaml title="extension.yaml"
-include:
-  - billing
-```
-
-```yaml title="billing/module.yaml"
-module: billing
-name: Billing
-description: Invoice steps.
-actions:
-  - actions/create-invoice
-```
-
-<TypeTable
-  type={{
-    module: {
-      type: 'string',
-      description: 'Nazwa modułu: mała litera, potem małe litery, cyfry i myślniki, do 41 znaków. Unikalna w paczce.',
-      required: true,
-    },
-    name: {
-      type: 'string',
-      description: 'Do 120 znaków.',
-      required: true,
-    },
-    description: {
-      type: 'string',
-      description: 'Do 2000 znaków.',
-    },
-    'actions, filters, objects, …': {
-      type: 'string[]',
-      description: 'Te same listy co w extension.yaml, względem folderu modułu: actions, filters, objects, dictionaries, queries, triggers, schedules, blocks, links, forms, lists i pages.',
-    },
-  }}
-/>
-
-- Moduły mają jeden poziom: `module.yaml` nie może dołączać (`include`) innego modułu.
-- Nazwa folderu modułu to małe litery, cyfry i `-` i nie może być nazwą folderu części (`actions`, `objects`, …), `connection` ani `locales`.
-- Obiekty ze wszystkich modułów i tak trafiają do jednego modułu rozszerzenia, `x-<key>`.
+Duża paczka może grupować części w folderach modułów, z których każdy ma `module.yaml` z listami własnych części. Klucze i zasady opisuje strona [Moduły](/docs/pl/developer/extensions/reference/modules).
 
 ## Problemy [#problems]
 
 | Kod | Przyczyna | Rozwiązanie |
 | --- | --- | --- |
 | `manifest.missing` | Brak `extension.yaml` na górze folderu albo pliku zip. | Spakuj folder, który go zawiera. |
-| `layout.invalid_path` | Wpis listy, który nie ma postaci `<folder rodzaju>/<folder>`, albo nazwa pliku wychodząca poza folder części lub łamiąca zasady nazw. | Użyj pokazanej postaci; trzymaj pliki w folderze części. |
-| `layout.missing_descriptor` | Folder z listy bez swojego deskryptora albo `settings: settings.yaml` bez pliku. | Dodaj plik albo popraw wpis. |
+| `layout.invalid_path` | Wpis listy, który nie ma postaci `<folder rodzaju>/<folder>`, albo nazwa pliku, która wychodzi poza folder części, ma ponad 200 znaków lub łamie zasady nazw. | Użyj pokazanej postaci; trzymaj pliki w folderze części. |
+| `layout.missing_descriptor` | Folder z listy bez swojego deskryptora, `settings: settings.yaml` bez pliku albo `member: member.yaml` bez pliku. | Dodaj plik albo popraw wpis. |
 | `layout.unlisted_feature` | Deskryptor, `settings.yaml` albo `connection/member.yaml`, którego nic nie wskazuje. | Dodaj go do listy lub wskaż albo usuń. |
 | `manifest.missing_file` | Deskryptor wskazuje plik, którego nie ma w paczce. | Dodaj plik albo popraw nazwę. |
-| `include.invalid` | Wpis `include` o złej lub zarezerwowanej nazwie albo bez `module.yaml`. | Popraw nazwę folderu albo dodaj jego `module.yaml`. |
-| `include.nested` | `module.yaml` z `include`. | Dołączaj wszystkie moduły w `extension.yaml`. |
 | `name.duplicate` | Dwie części jednego rodzaju o tej samej nazwie, dwa moduły o tym samym `module` albo dwa formularze o tej samej nazwie na jednym obiekcie. | Zmień jedną z nazw. |
-| `file.invalid_yaml` | Plik nie jest YAML-em, jest pusty, nie jest w UTF-8 albo ma zły kształt na najwyższym poziomie. | Popraw wskazany wiersz; tekst zawierający `: ` ujmij w cudzysłów. |
-| `file.yaml_feature_not_allowed` | Kotwica, alias, tag, klucz scalania albo drugi dokument. | Wpisz wartości wprost. |
+| `file.invalid_yaml` | Plik nie jest YAML-em, jest pusty, nie jest w UTF-8, powtarza klucz, jest zbyt głęboko zagnieżdżony albo ma zły kształt na najwyższym poziomie. | Popraw wskazany wiersz; tekst zawierający `: ` ujmij w cudzysłów. |
+| `file.yaml_feature_not_allowed` | Kotwica, alias, tag, klucz scalania, drugi dokument albo klucz, który nie jest tekstem. | Wpisz wartości wprost; ujmij klucz w cudzysłów. |
 | `archive.invalid_path` | Plik używany przez paczkę ma w nazwie wielkie litery, spacje lub inne znaki spoza zasad nazw. | Zmień jego nazwę. |
 | `archive.invalid` | Przesłany plik nie jest czytelnym plikiem zip. | Spakuj folder poleceniem `opero-ext pack`. |
 | `archive.unsafe_path` | Wpis zip wychodzący poza folder, dowiązanie albo dwa razy ta sama ścieżka. | Spakuj folder poleceniem `opero-ext pack`. |
-| `archive.too_large`, `archive.too_many_entries`, `archive.entry_too_large` | Plik zip, plik w nim albo ich liczba przekracza [limit](/docs/pl/developer/extensions/reference/limits). | Usuń pliki, których paczka nie używa, albo je zmniejsz. |
+| `archive.too_large`, `archive.too_many_entries`, `archive.entry_too_large` | Plik zip, plik w nim albo ich liczba przekracza [limit](/docs/pl/developer/extensions/reference/limits#the-zip-and-its-files). | Usuń pliki, których paczka nie używa, albo je zmniejsz. |
+
+Kody `include.*` opisuje strona [Moduły](/docs/pl/developer/extensions/reference/modules#problems).

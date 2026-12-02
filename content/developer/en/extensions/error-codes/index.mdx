@@ -1,0 +1,311 @@
+---
+title: Error codes
+description: "Look up any code from opero-ext, an upload, the install review, a run or a refused command, and find the page that explains it."
+---
+
+Every code Opero and `opero-ext` report for extensions, grouped by where you meet it. Each row on the pages below says what the code means and links to the section that explains the cause and the fix. Every problem in every file is reported in one run. If you already have a code, find it in [All codes from A to Z](#all-codes-from-a-to-z) on this page.
+
+## Where to look
+
+| When you meet the code | Page |
+| --- | --- |
+| `opero-ext validate` or an upload refuses the package | [When a package is refused](/docs/en/developer/extensions/error-codes/upload#when-a-package-is-refused) |
+| The tests fail at upload or with `opero-ext test` | [When the tests run at upload](/docs/en/developer/extensions/error-codes/upload#when-the-tests-run-at-upload) |
+| The install review of an install or an upgrade blocks or warns | [In the install review](/docs/en/developer/extensions/error-codes/install#in-the-install-review) |
+| A step fails while it runs | [While a step runs](/docs/en/developer/extensions/error-codes/runtime#while-a-step-runs) |
+| A member runs a block action or a record command | [When a member runs a block action or a record command](/docs/en/developer/extensions/error-codes/runtime#when-a-member-runs-a-block-action-or-a-record-command) |
+| A rule is saved | [When a rule is saved](/docs/en/developer/extensions/error-codes/runtime#when-a-rule-is-saved) |
+| A member connects | [When a member connects](/docs/en/developer/extensions/error-codes/runtime#when-a-member-connects) |
+| An export leaves something out | [When an export leaves something out](/docs/en/developer/extensions/error-codes/tools#when-an-export-leaves-something-out) |
+| An administrator's command is refused | [When an administrator's command is refused](/docs/en/developer/extensions/error-codes/tools#when-an-administrators-command-is-refused) |
+| The code depends on this Opero installation | [On this installation](/docs/en/developer/extensions/error-codes/tools#on-this-installation) |
+
+## All codes from A to Z
+
+Each code links to the section of the page that lists it.
+
+| Code | Where |
+| --- | --- |
+| `action.cycle` | [When a package is refused: Logic](/docs/en/developer/extensions/error-codes/upload#logic) |
+| `action.invalid` | [When a package is refused: Logic](/docs/en/developer/extensions/error-codes/upload#logic) |
+| `action.member_outside_member_run` | [When a package is refused: Configuration and access](/docs/en/developer/extensions/error-codes/upload#configuration-and-access) |
+| `action.missing_test` | [When a package is refused: Logic](/docs/en/developer/extensions/error-codes/upload#logic) |
+| `action.permission_undeclared` | [When a package is refused: What members use](/docs/en/developer/extensions/error-codes/upload#what-members-use) |
+| `action.record_command_invalid` | [When a package is refused: What members use](/docs/en/developer/extensions/error-codes/upload#what-members-use) |
+| `action.record_command_unknown_field` | [When a package is refused: What members use](/docs/en/developer/extensions/error-codes/upload#what-members-use) |
+| `action.record_command_unknown_target` | [When a package is refused: What members use](/docs/en/developer/extensions/error-codes/upload#what-members-use) |
+| `action.run_invalid` | [When a package is refused: Logic](/docs/en/developer/extensions/error-codes/upload#logic) |
+| `action.schema_invalid` | [When a package is refused: Logic](/docs/en/developer/extensions/error-codes/upload#logic) |
+| `action.verify_uses_data` | [When a package is refused: Configuration and access](/docs/en/developer/extensions/error-codes/upload#configuration-and-access) |
+| `archive.entry_too_large` | [When a package is refused: The package](/docs/en/developer/extensions/error-codes/upload#the-package) |
+| `archive.invalid` | [When a package is refused: The package](/docs/en/developer/extensions/error-codes/upload#the-package) |
+| `archive.invalid_path` | [When a package is refused: The package](/docs/en/developer/extensions/error-codes/upload#the-package) |
+| `archive.too_large` | [When a package is refused: The package](/docs/en/developer/extensions/error-codes/upload#the-package) |
+| `archive.too_many_entries` | [When a package is refused: The package](/docs/en/developer/extensions/error-codes/upload#the-package) |
+| `archive.unsafe_path` | [When a package is refused: The package](/docs/en/developer/extensions/error-codes/upload#the-package) |
+| `block.adopts_existing` | [In the install review: On any install](/docs/en/developer/extensions/error-codes/install#on-any-install) |
+| `block.breaking_change` | [In the install review: On an upgrade](/docs/en/developer/extensions/error-codes/install#on-an-upgrade) |
+| `block.form_unsupported` | [When a package is refused: What members use](/docs/en/developer/extensions/error-codes/upload#what-members-use) |
+| `block.invalid` | [When a package is refused: What members use](/docs/en/developer/extensions/error-codes/upload#what-members-use) |
+| `block.name_too_long` | [When a package is refused: What members use](/docs/en/developer/extensions/error-codes/upload#what-members-use) |
+| `block.reference_not_literal` | [When a package is refused: What members use](/docs/en/developer/extensions/error-codes/upload#what-members-use) |
+| `block.removed_placed` | [In the install review: On an upgrade](/docs/en/developer/extensions/error-codes/install#on-an-upgrade) |
+| `block.render_cycle` | [When a package is refused: What members use](/docs/en/developer/extensions/error-codes/upload#what-members-use) |
+| `block.render_not_own` | [When a package is refused: What members use](/docs/en/developer/extensions/error-codes/upload#what-members-use) |
+| `block.rule_unsupported` | [When a package is refused: What members use](/docs/en/developer/extensions/error-codes/upload#what-members-use) |
+| `block.save_validation` | [In the install review: On any install](/docs/en/developer/extensions/error-codes/install#on-any-install) |
+| `block.script_undeclared` | [When a package is refused: What members use](/docs/en/developer/extensions/error-codes/upload#what-members-use) |
+| `block.test_missing` | [When a package is refused: What members use](/docs/en/developer/extensions/error-codes/upload#what-members-use) |
+| `block.unknown_action` | [When a package is refused: What members use](/docs/en/developer/extensions/error-codes/upload#what-members-use) |
+| `block.unknown_object` | [When a package is refused: What members use](/docs/en/developer/extensions/error-codes/upload#what-members-use) |
+| `block.unknown_query` | [When a package is refused: What members use](/docs/en/developer/extensions/error-codes/upload#what-members-use) |
+| `block_action.in_use` | [In the install review: On an upgrade](/docs/en/developer/extensions/error-codes/install#on-an-upgrade) |
+| `block_action_unavailable` | [When a member runs a block action or a record command](/docs/en/developer/extensions/error-codes/runtime#when-a-member-runs-a-block-action-or-a-record-command) |
+| `connection.hosts_required` | [When a package is refused: Configuration and access](/docs/en/developer/extensions/error-codes/upload#configuration-and-access) |
+| `connection.invalid` | [When a package is refused: Configuration and access](/docs/en/developer/extensions/error-codes/upload#configuration-and-access) |
+| `connection.placeholder_not_bare` | [When a package is refused: Configuration and access](/docs/en/developer/extensions/error-codes/upload#configuration-and-access) |
+| `connection.placeholder_position` | [When a package is refused: Configuration and access](/docs/en/developer/extensions/error-codes/upload#configuration-and-access) |
+| `connection.reverify_required` | [In the install review: On an upgrade](/docs/en/developer/extensions/error-codes/install#on-an-upgrade) |
+| `connection.schema_invalid` | [When a package is refused: Configuration and access](/docs/en/developer/extensions/error-codes/upload#configuration-and-access) |
+| `connection.undeclared` | [When a package is refused: Configuration and access](/docs/en/developer/extensions/error-codes/upload#configuration-and-access) |
+| `connection.unknown_field` | [When a package is refused: Configuration and access](/docs/en/developer/extensions/error-codes/upload#configuration-and-access) |
+| `CUSTOM_BLOCK_EXTENSION_REMOVED` | [When an administrator's command is refused](/docs/en/developer/extensions/error-codes/tools#when-an-administrators-command-is-refused) |
+| `CUSTOM_BLOCK_KEY_RESERVED` | [When an administrator's command is refused](/docs/en/developer/extensions/error-codes/tools#when-an-administrators-command-is-refused) |
+| `CUSTOM_LIST_EXTENSION_REMOVED` | [When an administrator's command is refused](/docs/en/developer/extensions/error-codes/tools#when-an-administrators-command-is-refused) |
+| `CUSTOM_LIST_KEY_RESERVED` | [When an administrator's command is refused](/docs/en/developer/extensions/error-codes/tools#when-an-administrators-command-is-refused) |
+| `CUSTOM_PAGE_SLUG_RESERVED` | [When an administrator's command is refused](/docs/en/developer/extensions/error-codes/tools#when-an-administrators-command-is-refused) |
+| `CUSTOM_SCRIPT_KEY_RESERVED` | [When an administrator's command is refused](/docs/en/developer/extensions/error-codes/tools#when-an-administrators-command-is-refused) |
+| `dictionary.adopts_existing` | [In the install review: On any install](/docs/en/developer/extensions/error-codes/install#on-any-install) |
+| `dictionary.invalid` | [When a package is refused: Data](/docs/en/developer/extensions/error-codes/upload#data) |
+| `dictionary.released` | [In the install review: On an upgrade](/docs/en/developer/extensions/error-codes/install#on-an-upgrade) |
+| `dictionary.save_validation` | [In the install review: On any install](/docs/en/developer/extensions/error-codes/install#on-any-install) |
+| `DICTIONARY_KEY_RESERVED` | [When an administrator's command is refused](/docs/en/developer/extensions/error-codes/tools#when-an-administrators-command-is-refused) |
+| `DYNAMIC_FORM_ACCESS_DENIED` | [When an administrator's command is refused](/docs/en/developer/extensions/error-codes/tools#when-an-administrators-command-is-refused) |
+| `DYNAMIC_MODULE_KEY_RESERVED` | [When an administrator's command is refused](/docs/en/developer/extensions/error-codes/tools#when-an-administrators-command-is-refused) |
+| `ENTITY_ACTION_DISABLED` | [When a member runs a block action or a record command](/docs/en/developer/extensions/error-codes/runtime#when-a-member-runs-a-block-action-or-a-record-command) |
+| `ENTITY_ACTION_NOT_FOUND` | [When a member runs a block action or a record command](/docs/en/developer/extensions/error-codes/runtime#when-a-member-runs-a-block-action-or-a-record-command) |
+| `ENTITY_ACTION_TIMEOUT` | [When a member runs a block action or a record command](/docs/en/developer/extensions/error-codes/runtime#when-a-member-runs-a-block-action-or-a-record-command) |
+| `event.emitted_from_step` | [When a package is refused: Events](/docs/en/developer/extensions/error-codes/upload#events) |
+| `event.key_required` | [When a package is refused: Events](/docs/en/developer/extensions/error-codes/upload#events) |
+| `event.not_literal` | [When a package is refused: Events](/docs/en/developer/extensions/error-codes/upload#events) |
+| `event.unknown` | [When a package is refused: Events](/docs/en/developer/extensions/error-codes/upload#events) |
+| `export.block_action` | [When an export leaves something out](/docs/en/developer/extensions/error-codes/tools#when-an-export-leaves-something-out) |
+| `export.block_reference` | [When an export leaves something out](/docs/en/developer/extensions/error-codes/tools#when-an-export-leaves-something-out) |
+| `export.form_object` | [When an export leaves something out](/docs/en/developer/extensions/error-codes/tools#when-an-export-leaves-something-out) |
+| `export.form_public` | [When an export leaves something out](/docs/en/developer/extensions/error-codes/tools#when-an-export-leaves-something-out) |
+| `export.layout_reference` | [When an export leaves something out](/docs/en/developer/extensions/error-codes/tools#when-an-export-leaves-something-out) |
+| `export.list_action` | [When an export leaves something out](/docs/en/developer/extensions/error-codes/tools#when-an-export-leaves-something-out) |
+| `export.list_source` | [When an export leaves something out](/docs/en/developer/extensions/error-codes/tools#when-an-export-leaves-something-out) |
+| `export.managed` | [When an export leaves something out](/docs/en/developer/extensions/error-codes/tools#when-an-export-leaves-something-out) |
+| `export.name_collision` | [When an export leaves something out](/docs/en/developer/extensions/error-codes/tools#when-an-export-leaves-something-out) |
+| `export.not_found` | [When an export leaves something out](/docs/en/developer/extensions/error-codes/tools#when-an-export-leaves-something-out) |
+| `export.object_foreign_reference` | [When an export leaves something out](/docs/en/developer/extensions/error-codes/tools#when-an-export-leaves-something-out) |
+| `export.page_portal` | [When an export leaves something out](/docs/en/developer/extensions/error-codes/tools#when-an-export-leaves-something-out) |
+| `export.query_foreign_table` | [When an export leaves something out](/docs/en/developer/extensions/error-codes/tools#when-an-export-leaves-something-out) |
+| `export.unsupported_kind` | [When an export leaves something out](/docs/en/developer/extensions/error-codes/tools#when-an-export-leaves-something-out) |
+| `EXTENSION_ACTION_CREDENTIAL_REVOKED` | [While a step runs](/docs/en/developer/extensions/error-codes/runtime#while-a-step-runs) |
+| `EXTENSION_ACTION_FAILED` | [While a step runs](/docs/en/developer/extensions/error-codes/runtime#while-a-step-runs) |
+| `EXTENSION_ACTION_FORBIDDEN` | [When a member runs a block action or a record command](/docs/en/developer/extensions/error-codes/runtime#when-a-member-runs-a-block-action-or-a-record-command) |
+| `EXTENSION_ACTION_INPUT_INVALID` | [While a step runs](/docs/en/developer/extensions/error-codes/runtime#while-a-step-runs) |
+| `EXTENSION_ACTION_OUTPUT_INVALID` | [While a step runs](/docs/en/developer/extensions/error-codes/runtime#while-a-step-runs) |
+| `EXTENSION_ACTION_RATE_LIMITED` | [While a step runs](/docs/en/developer/extensions/error-codes/runtime#while-a-step-runs) |
+| `EXTENSION_ALREADY_INSTALLED` | [When an administrator's command is refused](/docs/en/developer/extensions/error-codes/tools#when-an-administrators-command-is-refused) |
+| `EXTENSION_CONFIRM_KEY_MISMATCH` | [When an administrator's command is refused](/docs/en/developer/extensions/error-codes/tools#when-an-administrators-command-is-refused) |
+| `EXTENSION_CONSENT_REQUIRED` | [When an administrator's command is refused](/docs/en/developer/extensions/error-codes/tools#when-an-administrators-command-is-refused) |
+| `EXTENSION_DATA_LOSS_UNCONFIRMED` | [When an administrator's command is refused](/docs/en/developer/extensions/error-codes/tools#when-an-administrators-command-is-refused) |
+| `EXTENSION_DELETE_DATA_BLOCKED` | [When an administrator's command is refused](/docs/en/developer/extensions/error-codes/tools#when-an-administrators-command-is-refused) |
+| `EXTENSION_EVENT_INVALID` | [While a step runs](/docs/en/developer/extensions/error-codes/runtime#while-a-step-runs) |
+| `EXTENSION_EVENT_LIMIT` | [While a step runs](/docs/en/developer/extensions/error-codes/runtime#while-a-step-runs) |
+| `EXTENSION_EVENT_NOT_ALLOWED` | [While a step runs](/docs/en/developer/extensions/error-codes/runtime#while-a-step-runs) |
+| `EXTENSION_EXPORT_SELECTION_INVALID` | [When an administrator's command is refused](/docs/en/developer/extensions/error-codes/tools#when-an-administrators-command-is-refused) |
+| `EXTENSION_INACTIVE` | [When a member runs a block action or a record command](/docs/en/developer/extensions/error-codes/runtime#when-a-member-runs-a-block-action-or-a-record-command) |
+| `EXTENSION_MANAGED_ASSET` | [When an administrator's command is refused](/docs/en/developer/extensions/error-codes/tools#when-an-administrators-command-is-refused) |
+| `EXTENSION_MANAGED_RULE_RUN` | [While a step runs](/docs/en/developer/extensions/error-codes/runtime#while-a-step-runs) |
+| `EXTENSION_OPERATION_IN_PROGRESS` | [When an administrator's command is refused](/docs/en/developer/extensions/error-codes/tools#when-an-administrators-command-is-refused) |
+| `EXTENSION_PACKAGE_INVALID` | [When an administrator's command is refused](/docs/en/developer/extensions/error-codes/tools#when-an-administrators-command-is-refused) |
+| `EXTENSION_PERMISSION_MISSING` | [When an administrator's command is refused](/docs/en/developer/extensions/error-codes/tools#when-an-administrators-command-is-refused) |
+| `EXTENSION_PLAN_STALE` | [When an administrator's command is refused](/docs/en/developer/extensions/error-codes/tools#when-an-administrators-command-is-refused) |
+| `EXTENSION_REQUIREMENT_UNMET` | [When an administrator's command is refused](/docs/en/developer/extensions/error-codes/tools#when-an-administrators-command-is-refused) |
+| `EXTENSION_REVISION_CONFLICT` | [When an administrator's command is refused](/docs/en/developer/extensions/error-codes/tools#when-an-administrators-command-is-refused) |
+| `EXTENSION_SCOPE_DENIED` | [While a step runs](/docs/en/developer/extensions/error-codes/runtime#while-a-step-runs) |
+| `EXTENSION_SETTINGS_INVALID` | [When an administrator's command is refused](/docs/en/developer/extensions/error-codes/tools#when-an-administrators-command-is-refused) |
+| `EXTENSION_SETTINGS_NOT_DECLARED` | [When an administrator's command is refused](/docs/en/developer/extensions/error-codes/tools#when-an-administrators-command-is-refused) |
+| `EXTENSION_STEP_NO_TARGET` | [While a step runs](/docs/en/developer/extensions/error-codes/runtime#while-a-step-runs) |
+| `EXTENSION_VERSION_EXISTS` | [When an administrator's command is refused](/docs/en/developer/extensions/error-codes/tools#when-an-administrators-command-is-refused) |
+| `extensions.user_connection.reconsent_required` | [When a member connects](/docs/en/developer/extensions/error-codes/runtime#when-a-member-connects) |
+| `extensions.user_connection.revoked` | [When a member connects](/docs/en/developer/extensions/error-codes/runtime#when-a-member-connects) |
+| `EXTENSIONS_DISABLED` | [On this installation](/docs/en/developer/extensions/error-codes/tools#on-this-installation) |
+| `field.invalid` | [When a package is refused: Logic](/docs/en/developer/extensions/error-codes/upload#logic) |
+| `file.invalid_yaml` | [When a package is refused: The package](/docs/en/developer/extensions/error-codes/upload#the-package) |
+| `file.yaml_feature_not_allowed` | [When a package is refused: The package](/docs/en/developer/extensions/error-codes/upload#the-package) |
+| `filter.in_use` | [In the install review: On an upgrade](/docs/en/developer/extensions/error-codes/install#on-an-upgrade) |
+| `filter.invalid` | [When a package is refused: Logic](/docs/en/developer/extensions/error-codes/upload#logic) |
+| `filter.not_sync` | [In the install review: On any install](/docs/en/developer/extensions/error-codes/install#on-any-install) |
+| `filter.save_validation` | [In the install review: On any install](/docs/en/developer/extensions/error-codes/install#on-any-install) |
+| `filter.script_invalid` | [When a package is refused: Logic](/docs/en/developer/extensions/error-codes/upload#logic) |
+| `form.default_taken` | [In the install review: On any install](/docs/en/developer/extensions/error-codes/install#on-any-install) |
+| `form.in_use` | [In the install review: On an upgrade](/docs/en/developer/extensions/error-codes/install#on-an-upgrade) |
+| `form.invalid` | [When a package is refused: What members use](/docs/en/developer/extensions/error-codes/upload#what-members-use) |
+| `form.layout_unsupported` | [On this installation](/docs/en/developer/extensions/error-codes/tools#on-this-installation) |
+| `form.save_validation` | [In the install review: On any install](/docs/en/developer/extensions/error-codes/install#on-any-install) |
+| `form.unknown_object` | [When a package is refused: What members use](/docs/en/developer/extensions/error-codes/upload#what-members-use) |
+| `hook.action_exposed` | [When a package is refused: Events](/docs/en/developer/extensions/error-codes/upload#events) |
+| `hook.action_member` | [When a package is refused: Events](/docs/en/developer/extensions/error-codes/upload#events) |
+| `hook.action_shared` | [When a package is refused: Events](/docs/en/developer/extensions/error-codes/upload#events) |
+| `hook.action_unknown` | [When a package is refused: Events](/docs/en/developer/extensions/error-codes/upload#events) |
+| `hook.endpoints_removed` | [In the install review: On an upgrade](/docs/en/developer/extensions/error-codes/install#on-an-upgrade) |
+| `hook.input_declared` | [When a package is refused: Events](/docs/en/developer/extensions/error-codes/upload#events) |
+| `hook.invalid` | [When a package is refused: Events](/docs/en/developer/extensions/error-codes/upload#events) |
+| `hook.requires_connection` | [When a package is refused: Events](/docs/en/developer/extensions/error-codes/upload#events) |
+| `hook.secret_unknown_field` | [When a package is refused: Events](/docs/en/developer/extensions/error-codes/upload#events) |
+| `include.invalid` | [When a package is refused: The package](/docs/en/developer/extensions/error-codes/upload#the-package) |
+| `include.nested` | [When a package is refused: The package](/docs/en/developer/extensions/error-codes/upload#the-package) |
+| `integrations.user_credentials.company_unavailable` | [When a member connects](/docs/en/developer/extensions/error-codes/runtime#when-a-member-connects) |
+| `integrations.user_credentials.not_available` | [When a member connects](/docs/en/developer/extensions/error-codes/runtime#when-a-member-connects) |
+| `key.overlaps_installed` | [In the install review: On any install](/docs/en/developer/extensions/error-codes/install#on-any-install) |
+| `layout.host_not_declared` | [When a package is refused: What members use](/docs/en/developer/extensions/error-codes/upload#what-members-use) |
+| `layout.invalid_path` | [When a package is refused: The package](/docs/en/developer/extensions/error-codes/upload#the-package) |
+| `layout.missing_descriptor` | [When a package is refused: The package](/docs/en/developer/extensions/error-codes/upload#the-package) |
+| `layout.ref_invalid` | [When a package is refused: What members use](/docs/en/developer/extensions/error-codes/upload#what-members-use) |
+| `layout.ref_position` | [When a package is refused: What members use](/docs/en/developer/extensions/error-codes/upload#what-members-use) |
+| `layout.ref_unknown` | [When a package is refused: What members use](/docs/en/developer/extensions/error-codes/upload#what-members-use) |
+| `layout.reference_unsupported` | [When a package is refused: What members use](/docs/en/developer/extensions/error-codes/upload#what-members-use) |
+| `layout.save_validation` | [In the install review: On any install](/docs/en/developer/extensions/error-codes/install#on-any-install) |
+| `layout.unlisted_feature` | [When a package is refused: The package](/docs/en/developer/extensions/error-codes/upload#the-package) |
+| `link.field_not_on_object` | [When a package is refused: What members use](/docs/en/developer/extensions/error-codes/upload#what-members-use) |
+| `link.field_undeclared` | [When a package is refused: What members use](/docs/en/developer/extensions/error-codes/upload#what-members-use) |
+| `link.field_unknown` | [When a package is refused: What members use](/docs/en/developer/extensions/error-codes/upload#what-members-use) |
+| `link.host_not_declared` | [When a package is refused: What members use](/docs/en/developer/extensions/error-codes/upload#what-members-use) |
+| `link.invalid` | [When a package is refused: What members use](/docs/en/developer/extensions/error-codes/upload#what-members-use) |
+| `link.mixed_targets` | [When a package is refused: What members use](/docs/en/developer/extensions/error-codes/upload#what-members-use) |
+| `link.not_https` | [When a package is refused: What members use](/docs/en/developer/extensions/error-codes/upload#what-members-use) |
+| `link.template_invalid` | [When a package is refused: What members use](/docs/en/developer/extensions/error-codes/upload#what-members-use) |
+| `link.unknown_target` | [When a package is refused: What members use](/docs/en/developer/extensions/error-codes/upload#what-members-use) |
+| `list.action_unsupported` | [When a package is refused: What members use](/docs/en/developer/extensions/error-codes/upload#what-members-use) |
+| `list.in_use` | [In the install review: On an upgrade](/docs/en/developer/extensions/error-codes/install#on-an-upgrade) |
+| `list.invalid` | [When a package is refused: What members use](/docs/en/developer/extensions/error-codes/upload#what-members-use) |
+| `list.name_too_long` | [When a package is refused: What members use](/docs/en/developer/extensions/error-codes/upload#what-members-use) |
+| `list.save_validation` | [In the install review: On any install](/docs/en/developer/extensions/error-codes/install#on-any-install) |
+| `list.unknown_object` | [When a package is refused: What members use](/docs/en/developer/extensions/error-codes/upload#what-members-use) |
+| `listing.changelog_too_large` | [When a package is refused: The package](/docs/en/developer/extensions/error-codes/upload#the-package) |
+| `listing.description_html` | [When a package is refused: The package](/docs/en/developer/extensions/error-codes/upload#the-package) |
+| `listing.description_too_large` | [When a package is refused: The package](/docs/en/developer/extensions/error-codes/upload#the-package) |
+| `listing.image_dimensions` | [When a package is refused: The package](/docs/en/developer/extensions/error-codes/upload#the-package) |
+| `listing.image_external` | [When a package is refused: The package](/docs/en/developer/extensions/error-codes/upload#the-package) |
+| `listing.image_invalid` | [When a package is refused: The package](/docs/en/developer/extensions/error-codes/upload#the-package) |
+| `listing.image_too_large` | [When a package is refused: The package](/docs/en/developer/extensions/error-codes/upload#the-package) |
+| `listing.invalid` | [When a package is refused: The package](/docs/en/developer/extensions/error-codes/upload#the-package) |
+| `listing.link_invalid` | [When a package is refused: The package](/docs/en/developer/extensions/error-codes/upload#the-package) |
+| `listing.missing_file` | [When a package is refused: The package](/docs/en/developer/extensions/error-codes/upload#the-package) |
+| `listing.too_many_images` | [When a package is refused: The package](/docs/en/developer/extensions/error-codes/upload#the-package) |
+| `listing.unknown_locale` | [When a package is refused: The package](/docs/en/developer/extensions/error-codes/upload#the-package) |
+| `listing.unused_file` | [When a package is refused: The package](/docs/en/developer/extensions/error-codes/upload#the-package) |
+| `locale.invalid` | [When a package is refused: The package](/docs/en/developer/extensions/error-codes/upload#the-package) |
+| `locale.missing_file` | [When a package is refused: The package](/docs/en/developer/extensions/error-codes/upload#the-package) |
+| `locale.unknown_text` | [When a package is refused: The package](/docs/en/developer/extensions/error-codes/upload#the-package) |
+| `manifest.invalid` | [When a package is refused: The package](/docs/en/developer/extensions/error-codes/upload#the-package) |
+| `manifest.missing` | [When a package is refused: The package](/docs/en/developer/extensions/error-codes/upload#the-package) |
+| `manifest.missing_file` | [When a package is refused: The package](/docs/en/developer/extensions/error-codes/upload#the-package) |
+| `manifest.reserved_key` | [When a package is refused: The package](/docs/en/developer/extensions/error-codes/upload#the-package) |
+| `manifest.unsupported_by_server` | [When a package is refused: The package](/docs/en/developer/extensions/error-codes/upload#the-package) |
+| `manifest.unsupported_section` | [When a package is refused: The package](/docs/en/developer/extensions/error-codes/upload#the-package) |
+| `manifest.unsupported_version` | [When a package is refused: The package](/docs/en/developer/extensions/error-codes/upload#the-package) |
+| `member.action_unknown` | [When a package is refused: Configuration and access](/docs/en/developer/extensions/error-codes/upload#configuration-and-access) |
+| `member.client_field_unknown` | [When a package is refused: Configuration and access](/docs/en/developer/extensions/error-codes/upload#configuration-and-access) |
+| `member.host_not_listed` | [When a package is refused: Configuration and access](/docs/en/developer/extensions/error-codes/upload#configuration-and-access) |
+| `member.invalid` | [When a package is refused: Configuration and access](/docs/en/developer/extensions/error-codes/upload#configuration-and-access) |
+| `member.reconsent_required` | [In the install review: On an upgrade](/docs/en/developer/extensions/error-codes/install#on-an-upgrade) |
+| `member.requires_connection` | [When a package is refused: Configuration and access](/docs/en/developer/extensions/error-codes/upload#configuration-and-access) |
+| `MODULE_UNAVAILABLE` | [When an administrator's command is refused](/docs/en/developer/extensions/error-codes/tools#when-an-administrators-command-is-refused) |
+| `name.duplicate` | [When a package is refused: The package](/docs/en/developer/extensions/error-codes/upload#the-package) |
+| `object.adopts_existing` | [In the install review: On any install](/docs/en/developer/extensions/error-codes/install#on-any-install) |
+| `object.formless` | [In the install review: On an upgrade](/docs/en/developer/extensions/error-codes/install#on-an-upgrade) |
+| `object.invalid` | [When a package is refused: Data](/docs/en/developer/extensions/error-codes/upload#data) |
+| `object.save_validation` | [In the install review: On any install](/docs/en/developer/extensions/error-codes/install#on-any-install) |
+| `object.unknown_reference` | [When a package is refused: Data](/docs/en/developer/extensions/error-codes/upload#data) |
+| `page.in_use` | [In the install review: On an upgrade](/docs/en/developer/extensions/error-codes/install#on-an-upgrade) |
+| `page.invalid` | [When a package is refused: What members use](/docs/en/developer/extensions/error-codes/upload#what-members-use) |
+| `permission.grants_removed` | [In the install review: On an upgrade](/docs/en/developer/extensions/error-codes/install#on-an-upgrade) |
+| `permission.missing` | [In the install review: On any install](/docs/en/developer/extensions/error-codes/install#on-any-install) |
+| `permission.owner_required` | [In the install review: On any install](/docs/en/developer/extensions/error-codes/install#on-any-install) |
+| `permissions.invalid_scope` | [When a package is refused: Data](/docs/en/developer/extensions/error-codes/upload#data) |
+| `permissions.reason_required` | [When a package is refused: The package](/docs/en/developer/extensions/error-codes/upload#the-package) |
+| `permissions.unused_company_permission` | [When a package is refused: The package](/docs/en/developer/extensions/error-codes/upload#the-package) |
+| `permissions.unused_link_host` | [When a package is refused: The package](/docs/en/developer/extensions/error-codes/upload#the-package) |
+| `permissions.unused_page_script` | [When a package is refused: The package](/docs/en/developer/extensions/error-codes/upload#the-package) |
+| `permissions.unused_scope` | [When a package is refused: The package](/docs/en/developer/extensions/error-codes/upload#the-package) |
+| `query.adopts_existing` | [In the install review: On any install](/docs/en/developer/extensions/error-codes/install#on-any-install) |
+| `query.in_use` | [In the install review: On an upgrade](/docs/en/developer/extensions/error-codes/install#on-an-upgrade) |
+| `query.invalid` | [When a package is refused: Data](/docs/en/developer/extensions/error-codes/upload#data) |
+| `query.save_validation` | [In the install review: On any install](/docs/en/developer/extensions/error-codes/install#on-any-install) |
+| `query.unknown_object` | [When a package is refused: Data](/docs/en/developer/extensions/error-codes/upload#data) |
+| `requires.invalid_release` | [When a package is refused: The package](/docs/en/developer/extensions/error-codes/upload#the-package) |
+| `requires.module` | [In the install review: On any install](/docs/en/developer/extensions/error-codes/install#on-any-install) |
+| `requires.module_undeclared` | [When a package is refused: The package](/docs/en/developer/extensions/error-codes/upload#the-package) |
+| `requires.release` | [In the install review: On any install](/docs/en/developer/extensions/error-codes/install#on-any-install) |
+| `requires.release_unknown` | [In the install review: On any install](/docs/en/developer/extensions/error-codes/install#on-any-install) |
+| `rule.connection_unsupported` | [When a package is refused: Logic](/docs/en/developer/extensions/error-codes/upload#logic) |
+| `rule.duplicate_step_id` | [When a package is refused: Logic](/docs/en/developer/extensions/error-codes/upload#logic) |
+| `rule.file_reference_misplaced` | [When a package is refused: Logic](/docs/en/developer/extensions/error-codes/upload#logic) |
+| `rule.host_not_declared` | [When a package is refused: Logic](/docs/en/developer/extensions/error-codes/upload#logic) |
+| `rule.host_not_literal` | [When a package is refused: Logic](/docs/en/developer/extensions/error-codes/upload#logic) |
+| `rule.invalid` | [When a package is refused: Logic](/docs/en/developer/extensions/error-codes/upload#logic) |
+| `rule.invalid_step_id` | [When a package is refused: Logic](/docs/en/developer/extensions/error-codes/upload#logic) |
+| `rule.own_filter_unsupported` | [When a package is refused: Logic](/docs/en/developer/extensions/error-codes/upload#logic) |
+| `rule.save_validation` | [In the install review: On any install](/docs/en/developer/extensions/error-codes/install#on-any-install) |
+| `rule.unknown_step` | [When a package is refused: Logic](/docs/en/developer/extensions/error-codes/upload#logic) |
+| `rule_type_unavailable` | [When a rule is saved](/docs/en/developer/extensions/error-codes/runtime#when-a-rule-is-saved) |
+| `SAVED_QUERY_KEY_RESERVED` | [When an administrator's command is refused](/docs/en/developer/extensions/error-codes/tools#when-an-administrators-command-is-refused) |
+| `schedule.action_exposed` | [When a package is refused: Events](/docs/en/developer/extensions/error-codes/upload#events) |
+| `schedule.action_unknown` | [When a package is refused: Events](/docs/en/developer/extensions/error-codes/upload#events) |
+| `schedule.changed` | [In the install review: On an upgrade](/docs/en/developer/extensions/error-codes/install#on-an-upgrade) |
+| `schedule.invalid` | [When a package is refused: Events](/docs/en/developer/extensions/error-codes/upload#events) |
+| `schedule.removed` | [In the install review: On an upgrade](/docs/en/developer/extensions/error-codes/install#on-an-upgrade) |
+| `script.invalid` | [When a package is refused: Logic](/docs/en/developer/extensions/error-codes/upload#logic) |
+| `script.invalid_path` | [When a package is refused: Logic](/docs/en/developer/extensions/error-codes/upload#logic) |
+| `script.missing_file` | [When a package is refused: Logic](/docs/en/developer/extensions/error-codes/upload#logic) |
+| `script.not_built` | [When a package is refused: Logic](/docs/en/developer/extensions/error-codes/upload#logic) |
+| `service_connection_not_configured` | [While a step runs](/docs/en/developer/extensions/error-codes/runtime#while-a-step-runs) |
+| `settings.incomplete_after_upgrade` | [In the install review: On an upgrade](/docs/en/developer/extensions/error-codes/install#on-an-upgrade) |
+| `settings.invalid` | [When a package is refused: Configuration and access](/docs/en/developer/extensions/error-codes/upload#configuration-and-access) |
+| `settings.value_dropped` | [In the install review: On an upgrade](/docs/en/developer/extensions/error-codes/install#on-an-upgrade) |
+| `step.config_not_allowed` | [When a package is refused: Data](/docs/en/developer/extensions/error-codes/upload#data) |
+| `step.http_response_outside_hook` | [When a package is refused: Events](/docs/en/developer/extensions/error-codes/upload#events) |
+| `step.in_use` | [In the install review: On an upgrade](/docs/en/developer/extensions/error-codes/install#on-an-upgrade) |
+| `step.invalid` | [When a package is refused: Logic](/docs/en/developer/extensions/error-codes/upload#logic) |
+| `step.scope_missing` | [When a package is refused: Data](/docs/en/developer/extensions/error-codes/upload#data) |
+| `step.target_not_literal` | [When a package is refused: Data](/docs/en/developer/extensions/error-codes/upload#data) |
+| `step.target_not_own` | [When a package is refused: Data](/docs/en/developer/extensions/error-codes/upload#data) |
+| `step.type_not_allowed` | [When a package is refused: Logic](/docs/en/developer/extensions/error-codes/upload#logic) |
+| `step.unknown_category` | [When a package is refused: Logic](/docs/en/developer/extensions/error-codes/upload#logic) |
+| `step_type_managed_only` | [When a rule is saved](/docs/en/developer/extensions/error-codes/runtime#when-a-rule-is-saved) |
+| `test.effect_mismatch` | [When the tests run at upload](/docs/en/developer/extensions/error-codes/upload#when-the-tests-run-at-upload) |
+| `test.event_mismatch` | [When the tests run at upload](/docs/en/developer/extensions/error-codes/upload#when-the-tests-run-at-upload) |
+| `test.event_untested` | [When a package is refused: Logic](/docs/en/developer/extensions/error-codes/upload#logic) |
+| `test.failed` | [When the tests run at upload](/docs/en/developer/extensions/error-codes/upload#when-the-tests-run-at-upload) |
+| `test.invalid` | [When a package is refused: Logic](/docs/en/developer/extensions/error-codes/upload#logic) |
+| `test.missing_event` | [When the tests run at upload](/docs/en/developer/extensions/error-codes/upload#when-the-tests-run-at-upload) |
+| `test.outcome_mismatch` | [When the tests run at upload](/docs/en/developer/extensions/error-codes/upload#when-the-tests-run-at-upload) |
+| `test.output_mismatch` | [When the tests run at upload](/docs/en/developer/extensions/error-codes/upload#when-the-tests-run-at-upload) |
+| `test.output_schema` | [When the tests run at upload](/docs/en/developer/extensions/error-codes/upload#when-the-tests-run-at-upload) |
+| `test.render_failed` | [When the tests run at upload](/docs/en/developer/extensions/error-codes/upload#when-the-tests-run-at-upload) |
+| `test.render_mismatch` | [When the tests run at upload](/docs/en/developer/extensions/error-codes/upload#when-the-tests-run-at-upload) |
+| `test.request_mismatch` | [When the tests run at upload](/docs/en/developer/extensions/error-codes/upload#when-the-tests-run-at-upload) |
+| `test.unexpected_effect` | [When the tests run at upload](/docs/en/developer/extensions/error-codes/upload#when-the-tests-run-at-upload) |
+| `test.unexpected_event` | [When the tests run at upload](/docs/en/developer/extensions/error-codes/upload#when-the-tests-run-at-upload) |
+| `test.unexpected_request` | [When the tests run at upload](/docs/en/developer/extensions/error-codes/upload#when-the-tests-run-at-upload) |
+| `test.unused_effect` | [When the tests run at upload](/docs/en/developer/extensions/error-codes/upload#when-the-tests-run-at-upload) |
+| `test.unused_exchange` | [When the tests run at upload](/docs/en/developer/extensions/error-codes/upload#when-the-tests-run-at-upload) |
+| `trigger.data_field_removed` | [In the install review: On an upgrade](/docs/en/developer/extensions/error-codes/install#on-an-upgrade) |
+| `trigger.in_use` | [In the install review: On an upgrade](/docs/en/developer/extensions/error-codes/install#on-an-upgrade) |
+| `trigger.invalid` | [When a package is refused: Events](/docs/en/developer/extensions/error-codes/upload#events) |
+| `trigger.match_unknown_field` | [When a package is refused: Events](/docs/en/developer/extensions/error-codes/upload#events) |
+| `version.not_newer` | [In the install review: On any install](/docs/en/developer/extensions/error-codes/install#on-any-install) |
+| `x-<key>.member.<name>` | [When a member connects](/docs/en/developer/extensions/error-codes/runtime#when-a-member-connects) |
+
+## Next
+
+<Cards>
+  <Card title="Command-line tool" href="/docs/en/developer/extensions/reference/cli#reading-a-problem" description="Read a problem report and the exit codes of opero-ext." />
+  <Card title="Install an extension" href="/docs/en/extensions/install" description="What the install review shows, and what it blocks." />
+</Cards>

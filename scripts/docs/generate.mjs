@@ -20,6 +20,8 @@ function run(command, args) {
 
 // The orchestrator owns snapshot/live mode and the local no-key fallback (9.3a).
 run(bin("tsx"), ["scripts/docs/generate-validated.ts"]);
+// The Extensions step reference (gated portal pages) from the committed rule-step snapshot.
+run(process.execPath, ["scripts/developer/generate-rule-steps.mjs"]);
 run(bin("fumadocs-mdx"), []);
 
 run(process.execPath, ["scripts/docs/check-links.mjs"]);

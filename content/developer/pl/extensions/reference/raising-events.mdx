@@ -3,7 +3,7 @@ title: Zgłaszanie zdarzeń
 description: Zgłaszaj zdarzenia własnych wyzwalaczy paczki krokiem EMIT_EVENT, z kluczami i deduplikacją, żeby niezmieniony element nie uruchamiał reguły dwa razy.
 ---
 
-Reguła paczki zgłasza zdarzenia własnych [wyzwalaczy](/docs/pl/developer/extensions/reference/triggers) paczki krokiem `EMIT_EVENT`. Każdy element listy staje się jednym zdarzeniem, a każde zdarzenie może uruchomić reguły organizacji na tym wyzwalaczu. Używa go przewodnik [Zdarzenia z usługi](/docs/pl/developer/extensions/scheduled-events).
+Reguła paczki zgłasza zdarzenia własnych [wyzwalaczy](/docs/pl/developer/extensions/reference/triggers) paczki krokiem `EMIT_EVENT`. Każdy element listy staje się jednym zdarzeniem, a każde zdarzenie może uruchomić reguły organizacji na tym wyzwalaczu. Ideę wyjaśnia strona [Zdarzenia](/docs/pl/developer/extensions/concepts/events), a kroku używa przewodnik [Zdarzenia z usługi](/docs/pl/developer/extensions/scheduled-events).
 
 ```yaml title="actions/sync-orders/rule.yaml"
 entryStepId: fetch
@@ -30,37 +30,24 @@ edges:
 
 ## Ustawienia [#settings]
 
-<TypeTable
-  type={{
-    event: {
-      type: 'string',
-      description: 'Nazwa jednego z wyzwalaczy paczki, wpisana wprost. Nigdy szablon ani wyzwalacz innego rozszerzenia.',
-      required: true,
-    },
-    items: {
-      type: 'string',
-      description: 'Jedno wyrażenie {{ … }} bez niczego wokół, dające listę obiektów: jedno zdarzenie na obiekt.',
-      required: true,
-    },
-    key: {
-      type: 'string',
-      description: 'Pole danych najwyższego poziomu wyzwalacza, wpisane wprost, które identyfikuje element, na przykład numer zamówienia. Wymagane przy dedupe.',
-    },
-    dedupe: {
-      type: 'boolean',
-      description: 'Zgłaszaj element tylko wtedy, gdy jest nowy albo zmienił się od ostatniego zgłoszenia.',
-      default: 'false',
-    },
-  }}
-/>
+Klucze konfiguracji kroku, ich typy i wynik opisuje wygenerowana strona [Raise extension event](/docs/pl/developer/extensions/reference/steps/emit-event). Paczka dodaje te zasady:
 
-Nic więcej nie jest przyjmowane. Krok nie ustawia firmy ani wykonawcy: zdarzenie należy do firmy uruchomienia, które je zgłasza, pochodzi od rozszerzenia i niesie łańcuch reguł tego uruchomienia, więc reguła, która już jest w tym łańcuchu, nie startuje ponownie.
+| Ustawienie | Zasada w paczce |
+| --- | --- |
+| `event` | Nazwa jednego z wyzwalaczy paczki, wpisana wprost. Nigdy szablon ani wyzwalacz innego rozszerzenia. |
+| `items` | Jedno wyrażenie `{{ … }}` bez niczego wokół. Daje listę obiektów: jedno zdarzenie na obiekt. |
+| `key` | Pole danych najwyższego poziomu wyzwalacza, wpisane wprost: litera albo `_`, potem litery, cyfry i `_`, do 63 znaków. Wymagane przy `dedupe: true`. Gdy dane wyzwalacza to plik schematu bez właściwości najwyższego poziomu, pole nie jest sprawdzane. |
+| `dedupe` | `true` albo `false`, wpisane wprost. Domyślnie `false`. |
+
+Nic więcej nie jest przyjmowane. Krok nie ustawia firmy ani wykonawcy. Zdarzenie należy do firmy uruchomienia, które je zgłasza, i pochodzi od rozszerzenia. Niesie łańcuch reguł tego uruchomienia, więc reguła, która już jest w tym łańcuchu, nie startuje ponownie.
 
 ## Elementy [#items]
 
-Każdy element `items` to obiekt, który musi pasować do `data` wyzwalacza: pole, którego lista pól nie wymienia, brak wymaganego pola albo wartość złego typu są odrzucane, a pole oznaczone `nullable` może mieć wartość `null`. Gdy odpowiedź usługi ma inny kształt, najpierw przekształć ją krokiem **Uruchom skrypt** albo krokami list (`TRANSFORM`, `FILTER` i innymi).
+Każdy element `items` to obiekt, który musi pasować do [`data`](/docs/pl/developer/extensions/reference/triggers#the-data) wyzwalacza. Pole, którego lista pól nie wymienia, brak wymaganego pola albo wartość złego typu są odrzucane. Pole oznaczone `nullable` może mieć wartość `null`.
 
-`key` wskazuje pole, którego wartość identyfikuje element. W każdym elemencie ta wartość to tekst o długości od 1 do 200 znaków albo liczba.
+Gdy odpowiedź usługi ma inny kształt, najpierw przekształć ją krokiem **Uruchom skrypt** albo krokami list (`TRANSFORM`, `FILTER` i innymi).
+
+`key` wskazuje pole, którego wartość identyfikuje element, na przykład numer zamówienia. W każdym elemencie ta wartość to tekst o długości od 1 do 200 znaków albo liczba.
 
 Krok zwraca `{ emitted, unchanged }`: ile zdarzeń zgłosił i ile elementów pominął, bo się nie zmieniły.
 
@@ -70,28 +57,34 @@ Bez `dedupe` każdy element jest zgłaszany przy każdym uruchomieniu. Z `dedupe
 
 | Zasada | Szczegóły |
 | --- | --- |
-| Niezmieniony | Wszystkie dane elementu są takie same jak przy ostatnim zgłoszeniu dla tego klucza. Kolejność pól nie ma znaczenia; każda inna różnica jest zmianą, nawet w polu, którego nie odczytuje żadna reguła. |
+| Niezmieniony | Wszystkie dane elementu są takie same jak przy ostatnim zgłoszeniu dla tego klucza. Kolejność pól nie ma znaczenia. Każda inna różnica jest zmianą, nawet w polu, którego nie odczytuje żadna reguła. |
 | Na podmiot uruchomienia | Pamięć jest osobna dla instalacji, firmy albo połączonego członka. Ten sam klucz w dwóch firmach to dwa elementy. |
 | W jednym kroku | Powtarzający się klucz jest porównywany z tym, co krok właśnie zgłosił. |
 | Jak długo | [`dedupe.retentionDays`](/docs/pl/developer/extensions/reference/triggers#dedupe-retention) wyzwalacza. |
 
 ## Dostarczane co najmniej raz [#delivered-at-least-once]
 
-Opero najpierw zgłasza zdarzenie, a potem je zapamiętuje, więc jeśli coś przerwie pracę pomiędzy, następne uruchomienie zgłosi ten sam element ponownie. Reguły organizacji na wyzwalaczu powinny więc traktować drugie zdarzenie jako nieszkodliwe: znaleźć rekord po kluczu elementu i go zaktualizować albo utworzyć, gdy go brakuje.
+Zdarzenie może zostać zgłoszone dwa razy, więc reguły, które je odbierają, muszą traktować drugie jako nieszkodliwe. Opero najpierw zgłasza zdarzenie, a potem je zapamiętuje. Jeśli coś przerwie pracę pomiędzy, następne uruchomienie zgłosi ten sam element ponownie.
+
+Reguły organizacji na wyzwalaczu powinny znaleźć rekord po kluczu elementu i go zaktualizować albo utworzyć, gdy go brakuje.
 
 ## Gdzie można go używać [#where-it-may-be-used]
 
-`EMIT_EVENT` działa tylko w uruchomieniach, które Opero rozpoczyna dla samego rozszerzenia:
+`EMIT_EVENT` działa tylko w uruchomieniach, które Opero rozpoczyna dla samego rozszerzenia.
 
 | Akcję, która go używa, uruchamia | Dozwolone |
 | --- | --- |
 | [Harmonogram](/docs/pl/developer/extensions/reference/schedules) | Tak |
+| [Webhook](/docs/pl/developer/extensions/reference/hooks) | Tak |
 | Hak `afterConnect` albo `beforeDisconnect` [połączenia członka](/docs/pl/developer/extensions/reference/member-connections) | Tak |
+| [Przypadek testowy](/docs/pl/developer/extensions/reference/tests#events) akcji | Tak. Zdarzenia są zapisywane i porównywane, a nie zgłaszane. |
 | Reguła organizacji, jako krok reguły | Nie |
 | Członek, jako akcja bloku albo polecenie rekordu | Nie |
 | **Sprawdź połączenie**, jako akcja weryfikująca | Nie |
 
-Własne reguły organizacji też nie mogą używać `EMIT_EVENT`: edytor reguł go nie oferuje, a zapis reguły, która go zawiera, jest odrzucany (`step_type_managed_only`). Akcja, która go używa, potrzebuje co najmniej jednego przypadku testowego wymieniającego oczekiwane zdarzenia; zobacz [Testy](/docs/pl/developer/extensions/reference/tests#events).
+Własne reguły organizacji też nie mogą używać `EMIT_EVENT`. Edytor reguł go nie oferuje, a zapis reguły, która go zawiera, jest odrzucany (`step_type_managed_only`).
+
+Akcja, która używa tego kroku, potrzebuje co najmniej jednego przypadku testowego wymieniającego oczekiwane zdarzenia. Dotyczy to także akcji webhooka. Zobacz [Testy](/docs/pl/developer/extensions/reference/tests#events).
 
 ## Limity i błędy [#limits-and-failures]
 
@@ -100,6 +93,7 @@ Własne reguły organizacji też nie mogą używać `EMIT_EVENT`: edytor reguł 
 | Elementy w jednym kroku | 500 |
 | Zdarzenia w jednym uruchomieniu | 2000 |
 | Jeden element | 32 KB JSON-a |
+| Wartość klucza elementu | 200 znaków |
 
 Każdy element jest sprawdzany, zanim jakikolwiek zostanie zgłoszony. Gdy sprawdzenie się nie powiedzie, krok kończy się błędem i niczego nie zgłasza, a uruchomienie zatrzymuje się na nim, chyba że port błędu kroku jest podłączony. Zdarzenia zgłoszone przez wcześniejsze kroki uruchomienia pozostają zgłoszone. Dla harmonogramu liczy się to jako nieudane uruchomienie.
 
@@ -116,6 +110,6 @@ Każdy element jest sprawdzany, zanim jakikolwiek zostanie zgłoszony. Gdy spraw
 | `event.unknown` | `event` nie wskazuje żadnego wyzwalacza paczki. | Popraw nazwę albo dodaj wyzwalacz. |
 | `event.not_literal` | `event` jest szablonem. | Wpisz nazwę wyzwalacza wprost. |
 | `event.key_required` | `dedupe: true` bez `key`. | Dodaj pole, które identyfikuje element. |
-| `event.emitted_from_step` | Akcja, która zgłasza zdarzenia, jest w jakikolwiek sposób udostępniona albo jest akcją weryfikującą połączenie. | Uruchamiaj ją z harmonogramu albo z haka połączenia członka. |
-| `step.config_not_allowed` | Ustawienie inne niż cztery powyższe, `items`, które nie jest jednym wyrażeniem, `dedupe`, które nie jest true ani false, albo `key`, który nie jest polem danych wyzwalacza. | Trzymaj się czterech ustawień. |
+| `event.emitted_from_step` | Akcja, która zgłasza zdarzenia, jest udostępniona jako krok reguły, akcja bloku albo polecenie rekordu albo jest akcją weryfikującą połączenie. | Uruchamiaj ją z harmonogramu, z webhooka albo z haka połączenia członka. |
+| `step.config_not_allowed` | Ustawienie inne niż cztery powyższe, `items`, które nie jest jednym wyrażeniem, `dedupe`, które nie jest `true` ani `false`, albo `key`, który nie jest kluczem pola lub polem danych wyzwalacza. | Trzymaj się czterech ustawień. |
 | `test.event_untested` | Żaden przypadek testowy akcji nie wymienia oczekiwanych zdarzeń. | Dodaj przypadek z `events`. |

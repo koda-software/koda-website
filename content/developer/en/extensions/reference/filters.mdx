@@ -1,9 +1,9 @@
 ---
 title: Template filters
-description: Add a template filter that every template of the organization can use, with filter.yaml and a small function that formats or converts a value.
+description: Add a template filter that every template of the organization can use, and look up the keys of filter.yaml and the rules of its function.
 ---
 
-A template filter is a small function that formats or converts one value. After install, every template of the organization can use it. [Part 2 of the tutorial](/docs/en/developer/extensions/tutorial/call-a-service) adds one.
+A template filter is a small function that formats or converts one value. It is a folder under `filters/` with a `filter.yaml` and a script, named in the `filters` list of `extension.yaml` or a `module.yaml`. After install, every template of the organization can use it. [Part 2 of the tutorial](/docs/en/developer/extensions/tutorial/call-a-service) adds one.
 
 ```yaml title="filters/shout/filter.yaml"
 filter: shout
@@ -36,12 +36,12 @@ HI!
     },
     description: {
       type: 'string',
-      description: 'Shown where filters are listed, up to 2,000 characters. Translatable.',
+      description: 'Shown where filters are listed, 1 to 2,000 characters. Translatable.',
       required: true,
     },
     script: {
       type: 'string',
-      description: 'A .js or .ts module in the filter\'s folder.',
+      description: 'The path of a .js or .ts module in the filter\'s folder, up to 200 characters.',
       required: true,
     },
   }}
@@ -53,7 +53,7 @@ A filter is installed as `x_<key>_<filter>`, with the key's hyphens as underscor
 
 ## The function
 
-The function receives the value piped into it, the filter's arguments as an array, and the template's context. It returns the filtered value at once.
+The function receives the value piped into it, the filter's arguments as an array, and the template's context. It returns the filtered value at once. The module rules are under [Scripts](/docs/en/developer/extensions/reference/scripts#module-rules).
 
 ```js title="filters/trackingurl/filter.js"
 /** @type {import('../../.opero/types').Filter} */
@@ -72,7 +72,7 @@ Arguments follow a colon in the template, separated by commas:
 ```
 
 <Callout type="warn" title="Filters answer at once">
-A filter may not be `async` and may not wait on anything. An `async` default export is refused at upload, and a filter that calls an asynchronous helper is refused in the install review.
+A filter may not be `async` and may not wait on anything. Upload catches only a line written `export default async …`. An `async` function exported another way, such as `const f = async …; export default f;`, passes upload and fails when a template uses it. A filter that calls an asynchronous helper is refused in the install review.
 </Callout>
 
 ## When filters work
@@ -98,13 +98,20 @@ The package's own rule files cannot use its filters: do the conversion in a scri
 
 What the administrator sees is in [Upgrade and uninstall](/docs/en/extensions/upgrade-and-uninstall#what-a-new-version-can-change).
 
+## Translations
+
+`locales/<lang>.yaml` translates `filters.<filter>.description`. See [Translations](/docs/en/developer/extensions/reference/translations).
+
 ## Problems
 
 | Code | Cause | Fix |
 | --- | --- | --- |
-| `filter.invalid` | An unknown key, or a name with `_`, upper-case letters or over 41 characters. | Use lower-case letters and digits. |
+| `filter.invalid` | An unknown or missing key, a `description` that is empty or too long, or a name with `_`, upper-case letters or over 41 characters. | Use the three keys, and a name of lower-case letters and digits. |
 | `filter.script_invalid` | `script` does not name a `.js` or `.ts` file. | Name the filter's script module. |
-| `script.invalid` | The script is not a module with one `export default`, or its default export is `async`. | See [Scripts](/docs/en/developer/extensions/reference/scripts#problems). |
+| `layout.invalid_path` | `script` leaves the filter's folder, is longer than 200 characters or has other characters. | Name a file in the filter's folder, relative to it. |
+| `manifest.missing_file` | `script` names a `.js` file that is not in the package. | Add the file, or fix the name. |
+| `script.not_built` | `script` names a `.ts` file and its `.js` is not in the package. | Pack with `opero-ext pack`. |
+| `script.invalid` | The script is not a module with one `export default`, or it is written `export default async`. | See [Scripts](/docs/en/developer/extensions/reference/scripts#problems). |
 | `name.duplicate` | Two filters with the same name. | Rename one. |
 | `rule.own_filter_unsupported` | A rule file of the package uses one of its own filters. | Do the conversion in a script. |
 | `filter.not_sync` | In the install review: the filter calls an asynchronous helper. | Make it answer at once. |

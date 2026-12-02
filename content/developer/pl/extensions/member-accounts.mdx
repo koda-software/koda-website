@@ -3,7 +3,7 @@ title: Dane z konta każdego członka
 description: "Zbuduj rozszerzenie Opero, w którym każdy członek łączy własne konto w usłudze, a harmonogram przynosi do reguł nowe dane każdego członka."
 ---
 
-Niektóre dane należą do ludzi, a nie do firm, na przykład aktywności każdego członka w usłudze sportowej albo podróżnej. Ten przewodnik buduje paczkę **Aktywności członków**. Organizacja raz wpisuje klienta OAuth usługi. Potem każdy członek łączy własne konto, a co godzinę harmonogram odczytuje nowe aktywności każdego połączonego członka jego tokenem i zgłasza wyzwalacz **Zsynchronizowana aktywność** (`x-member-activities.activity`).
+Niektóre dane należą do ludzi, a nie do firm, na przykład aktywności każdego członka w usłudze sportowej albo podróżnej. Ten przewodnik buduje paczkę **Aktywności członków**. Organizacja raz wpisuje klienta OAuth usługi. Potem każdy członek łączy własne konto, a co godzinę harmonogram odczytuje nowe aktywności każdego połączonego członka jego tokenem i zgłasza wyzwalacz **Zsynchronizowana aktywność** (`x-member-activities.activity`). Działa to jak [Zdarzenia z usługi](/docs/pl/developer/extensions/scheduled-events), z trzema różnicami: połączeniem członka, wyzwalaczem, który wskazuje członka, i harmonogramem uruchamianym dla każdego połączonego członka. Strona [Połączenia i sekrety](/docs/pl/developer/extensions/concepts/connections) wyjaśnia oba rodzaje połączeń.
 
 ![Co przegląd instalacji pokazuje o harmonogramie i kontach członków](/docs/developer/_assets/extensions/member-accounts/review-member-accounts.webp)
 
@@ -30,8 +30,6 @@ Niektóre dane należą do ludzi, a nie do firm, na przykład aktywności każde
     </Folder>
   </Folder>
 </Files>
-
-Działa to jak [Zdarzenia z usługi](/docs/pl/developer/extensions/scheduled-events), z trzema różnicami: połączeniem członka, wyzwalaczem, który wskazuje członka, i harmonogramem uruchamianym dla każdego połączonego członka.
 
 <Steps>
 <Step>
@@ -120,7 +118,7 @@ edges: []
   succeeds: true
 ```
 
-Zobacz [HTTP Basic z połączenia](/docs/pl/developer/extensions/reference/connection-and-secrets#http-basic-from-the-connection).
+Zobacz [Połączenie i sekrety](/docs/pl/developer/extensions/reference/connection-and-secrets).
 </Step>
 
 <Step>
@@ -146,7 +144,7 @@ afterConnect:
     sandboxUserId: meta
 ```
 
-`client` bierze klienta OAuth z pól połączenia. `config.companyId` pyta każdego członka, do której firmy mają trafiać jego dane. Gdy członek się zgodzi, `afterConnect` uruchamia `register_member` i zapisuje jej wynik `sandboxUserId` jako publiczną informację o połączeniu. Zobacz [member.yaml](/docs/pl/developer/extensions/reference/member-connections#memberyaml).
+`client` bierze klienta OAuth z pól połączenia. `config.companyId` pyta każdego członka, do której firmy mają trafiać jego dane. Gdy członek się zgodzi, `afterConnect` uruchamia `register_member` i zapisuje jej wynik `sandboxUserId` jako publiczną informację o połączeniu. Zobacz [Połączenia członków](/docs/pl/developer/extensions/reference/member-connections).
 </Step>
 
 <Step>
@@ -207,7 +205,7 @@ edges:
   returns: { sandboxUserId: "1234" }
 ```
 
-`{{ userConnection.accessToken }}` to token członka, wstawiany tylko na czas wysłania żądania. Akcja, która go używa, jest akcją członka: działa tylko dla jednego członka i nigdy nie jest krokiem reguły. W teście ten token podaje `userConnection`. Zobacz [Łączenie: afterConnect](/docs/pl/developer/extensions/reference/member-connections#connecting-afterconnect).
+`{{ userConnection.accessToken }}` to token członka, wstawiany tylko na czas wysłania żądania. Akcja, która go używa, jest akcją członka: działa tylko dla jednego członka i nigdy nie jest krokiem reguły. W teście ten token podaje `userConnection`. Zobacz [Sekrety](/docs/pl/developer/extensions/reference/values#secrets).
 </Step>
 
 <Step>
@@ -226,7 +224,7 @@ config:
   member: { type: text, label: Only this member, match: userId }
 ```
 
-Dane niosą członka (`userId`), a filtr **Tylko ten członek** pozwala regule śledzić jedną osobę.
+Dane niosą członka (`userId`), a filtr **Tylko ten członek** pozwala regule śledzić jedną osobę. Zobacz [Wyzwalacze](/docs/pl/developer/extensions/reference/triggers).
 </Step>
 
 <Step>
@@ -325,7 +323,7 @@ Zdarzenia każdego członka trafiają do wybranej przez niego firmy, a deduplika
   credentialRevoked: true
 ```
 
-Drugi przypadek pokazuje usługę, która odrzuca token członka. W prawdziwym uruchomieniu nic więcej nie działa dla tego członka, dopóki nie połączy się ponownie. Zobacz [Odrzucony token](/docs/pl/developer/extensions/reference/member-connections#a-refused-token).
+Drugi przypadek pokazuje usługę, która odrzuca token członka. W prawdziwym uruchomieniu nic więcej nie działa dla tego członka, dopóki nie połączy się ponownie. Zobacz [Testy](/docs/pl/developer/extensions/reference/tests).
 </Step>
 
 <Step>
@@ -389,21 +387,26 @@ Wrote …/member-activities-1.0.0.zip (6070 bytes)
 
 ## Po instalacji [#after-install]
 
-[Zainstaluj plik zip](/docs/pl/extensions/install) jak zwykle; instalacja nie łączy żadnego członka. Potem administrator konfiguruje połączenie na karcie **Konfiguracja**, wpisując identyfikator i sekret klienta usługi, sprawdza je i aktywuje:
+[Zainstaluj plik zip](/docs/pl/extensions/install) jak zwykle; instalacja nie łączy żadnego członka. Potem konfiguruje się połączenie, a każdy członek łączy własne konto:
+
+| Kto | Co robi |
+| --- | --- |
+| Administrator | Konfiguruje połączenie na karcie **Konfiguracja**, wpisując identyfikator i sekret klienta usługi, sprawdza je i aktywuje. |
+| Każdy członek | Dopóki rozszerzenie działa, znajduje **Konto sandboksa** w sekcji **Połączone aplikacje** ustawień swojego konta. Klika **Połącz**, loguje się w usłudze i wybiera firmę, która otrzyma jego dane. |
+| Połączony członek | Po otwarciu połączenia widzi **Data połączenia**, **Ostatnio zsynchronizowano** i **Co trafia do Opero**. **Odłącz** usuwa połączenie. |
+| Członek, którego połączenie przestało działać | Znajduje je w sekcji **Wymagają uwagi**, z przyciskiem **Połącz konto ponownie**. |
+| Administrator | Śledzi członków na karcie **Aktywność** rozszerzenia, w sekcji [Połączeni członkowie](/docs/pl/extensions/after-install#connected-members). |
 
 ![Połączenie na karcie Konfiguracja, które prosi o identyfikator i sekret klienta OAuth](/docs/developer/_assets/extensions/member-accounts/client-connection.webp)
-
-## Co robią członkowie [#what-members-do]
-
-Dopóki rozszerzenie działa, każdy członek znajduje **Konto sandboksa** w sekcji **Połączone aplikacje** ustawień swojego konta. Członek klika **Połącz**, loguje się w usłudze i wybiera firmę, która otrzyma jego dane. Po otwarciu połączenia widzi **Data połączenia**, **Ostatnio zsynchronizowano** i **Co trafia do Opero**, a **Odłącz** usuwa połączenie. Połączenie, które przestało działać, jest w sekcji **Wymagają uwagi**, z przyciskiem **Połącz konto ponownie**.
-
-Administrator śledzi członków na karcie **Aktywność** rozszerzenia, w sekcji **Połączeni członkowie**: zobacz [Połączeni członkowie](/docs/pl/extensions/after-install#connected-members).
 
 ## Dalej [#next]
 
 <Cards>
   <Card title="Połączenia członków" href="/docs/pl/developer/extensions/reference/member-connections">
     Wszystkie klucze member.yaml, beforeDisconnect, odrzucone tokeny i ponowna zgoda.
+  </Card>
+  <Card title="Połączenia i sekrety" href="/docs/pl/developer/extensions/concepts/connections">
+    Jak połączenie organizacji i połączenia członków przechowują sekrety.
   </Card>
   <Card title="Blok, przycisk i link" href="/docs/pl/developer/extensions/blocks-and-actions">
     Pozwól członkom uruchamiać akcje paczki z bloku i z rekordu.

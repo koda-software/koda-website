@@ -3,7 +3,7 @@ title: Forms, lists and pages
 description: "Build an Opero extension that brings the screens members work with: forms on its own objects, Custom Lists and a workspace page."
 ---
 
-An object is only useful when members can open, list and create its records. This guide builds **Shop**, a package that keeps orders and their lines and brings the screens for them: an **Order** form that shows the order's lines, a list of **Open orders**, and an **Orders** workspace page that puts a counter, the list, a block and the form together.
+An object is only useful when members can open, list and create its records. This guide builds **Shop**, a package that keeps orders and their lines and brings the screens for them: an **Order** form that shows the order's lines, a list of **Open orders**, and an **Orders** workspace page that puts a counter, the list, a block and the form together. [What members use](/docs/en/developer/extensions/concepts/member-features) explains how screens reach members.
 
 ![The Shop workspace page: the open orders counter, the list, a summary block and the new order form](/docs/developer/_assets/extensions/workspace-screens/shop-page.webp)
 
@@ -36,8 +36,6 @@ An object is only useful when members can open, list and create its records. Thi
     </Folder>
   </Folder>
 </Files>
-
-Screens refer to each other with references such as `{ $ref: "list:open-orders" }`, never by id, because ids differ in every organization. Opero replaces each reference with the installed id. See [References](/docs/en/developer/extensions/reference/screens#references).
 
 <Steps>
 <Step>
@@ -112,7 +110,7 @@ Each line points at its order. See [Objects](/docs/en/developer/extensions/refer
 <Step>
 ### Add the counter's query and the block
 
-The page counts open orders with a query, and both the page and the form show a small block.
+The page counts open orders with a [query](/docs/en/developer/extensions/reference/queries), and both the page and the form show a small [block](/docs/en/developer/extensions/reference/blocks).
 
 ```yaml title="queries/open-count/query.yaml"
 query: open_count
@@ -152,7 +150,7 @@ tests: tests.yaml
 <Step>
 ### Add the order form
 
-`form.yaml` describes the form; `layout.yaml` is its [View Layout](/docs/en/developer/extensions/reference/screens#formyaml). `default` makes it the form an order opens in, when the object has none yet.
+`form.yaml` describes the form, and `layout.yaml` is its [layout](/docs/en/developer/extensions/reference/screens#layout-files). `default` makes it the form an order opens in, when the object has none yet.
 
 ```yaml title="forms/order/form.yaml"
 form: order
@@ -189,7 +187,7 @@ regions:
         params: { order: "{{ record.id }}" }
 ```
 
-The last component embeds the lines list and passes it the order's id as the parameter `order`.
+Screens name each other with [references](/docs/en/developer/extensions/reference/screens#references) such as `{ $ref: "list:order-lines" }`, never by id, because ids differ in every organization. The last component embeds the lines list and passes it the order's id as the parameter `order`. See [form.yaml](/docs/en/developer/extensions/reference/forms#formyaml).
 </Step>
 
 <Step>
@@ -256,7 +254,7 @@ config:
   create: { formId: { $ref: "form:order-lines.line" } }
 ```
 
-A form is named as `<object>.<form>`. The lines list takes the parameter `order` and shows only that order's lines. A list can also read a built-in source, such as contractors, with `source: { builtIn: contractors }`. See [list.yaml](/docs/en/developer/extensions/reference/screens#listyaml).
+A reference names a form as `<object>.<form>`. The lines list takes the parameter `order` and shows only that order's lines. A list can also read a built-in source, such as contractors, with `source: { builtIn: contractors }`. See [list.yaml](/docs/en/developer/extensions/reference/lists#listyaml).
 </Step>
 
 <Step>
@@ -306,7 +304,7 @@ regions:
         url: "https://shop.example.test/admin"
 ```
 
-The page is installed with the slug `x-shop-orders`. See [page.yaml](/docs/en/developer/extensions/reference/screens#pageyaml).
+The page is installed with the slug `x-shop-orders`. See [page.yaml](/docs/en/developer/extensions/reference/pages#pageyaml).
 </Step>
 
 <Step>
@@ -335,7 +333,7 @@ pages:
     description: Otwarte zamówienia i ich liczba.
 ```
 
-Form names, list names, column labels and action labels are English only. See [Translations](/docs/en/developer/extensions/reference/screens#translations).
+Form names, list names, column labels and action labels are English only. See [Translations](/docs/en/developer/extensions/reference/translations).
 </Step>
 
 <Step>
@@ -372,13 +370,16 @@ An order now opens in the packaged form, with its lines below:
 
 ![An order opened in the form the package brings, with the summary block and the order's lines](/docs/developer/_assets/extensions/workspace-screens/shop-form.webp)
 
-The forms, lists and page are read-only and change only with an upgrade. See [What the organization does next](/docs/en/extensions/after-install#what-the-organization-does-next).
+The forms, lists and page are read-only and change only with an [upgrade](/docs/en/extensions/upgrade-and-uninstall). See [What the organization does next](/docs/en/extensions/after-install#what-the-organization-does-next).
 
 ## Next
 
 <Cards>
-  <Card title="Forms, lists and pages reference" href="/docs/en/developer/extensions/reference/screens">
-    Every key of form.yaml, list.yaml and page.yaml, and what upgrades do to screens.
+  <Card title="What members use" href="/docs/en/developer/extensions/concepts/member-features">
+    How blocks, screens, commands and links reach members.
+  </Card>
+  <Card title="Layouts, references and URLs" href="/docs/en/developer/extensions/reference/screens">
+    The rules that forms, lists and pages share, and what upgrades do to screens.
   </Card>
   <Card title="Events from a service" href="/docs/en/developer/extensions/scheduled-events">
     Bring a service's changes into Opero as events that rules start on.

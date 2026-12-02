@@ -1,0 +1,120 @@
+---
+title: Zdarzenia
+description: "Zrozum, jak paczka uruchamia reguły organizacji: wyzwalacze, krok EMIT_EVENT oraz harmonogramy i webhooki, które zgłaszają zdarzenia."
+---
+
+Zdarzenie to jedno wystąpienie wyzwalacza zadeklarowanego przez paczkę, zgłoszone przez paczkę razem z danymi. Ta strona wyjaśnia, jak zdarzenia odwracają zwykły kierunek, i opisuje dwa źródła, które je zgłaszają.
+
+```text
+ harmonogram odczytuje usługę ──┐
+                                ├─▶ AKCJA ── EMIT_EVENT ──▶ zdarzenia x-<key>.<trigger>
+ usługa wywołuje webhook ───────┘                                      │
+                                                                       ▼
+                                                    uruchamiają się reguły organizacji
+```
+
+## Kierunek się odwraca [#the-direction-turns-around]
+
+Przy kroku reguły to reguła organizacji wywołuje paczkę. Przy wyzwalaczu to paczka uruchamia reguły organizacji.
+
+Paczka deklaruje wyzwalacz i zgłasza jego zdarzenia. Organizacja buduje na nim reguły jak na każdym innym wyzwalaczu reguł: w edytorze reguł widać go jako `x-<key>.<trigger>`. Co te reguły robią, to sprawa organizacji. Paczka mówi tylko, że coś się stało, i przekazuje dane.
+
+Sam wyzwalacz niczego nie zgłasza. Jego zdarzenia zgłasza tylko paczka, a reguła organizacji nie może.
+
+## Wyzwalacz deklaruje dane i filtry [#a-trigger-declares-data-and-filters]
+
+`trigger.yaml` to umowa z regułami, które na nim zbudowano.
+
+- **Dane** to lista pól, które niesie każde zdarzenie. Reguły odczytują je jako `{{ trigger.data.<field> }}`. Każde zdarzenie jest sprawdzane względem listy, zanim zostanie zgłoszone. Zdarzenie, które nie pasuje, kończy krok błędem i nic nie jest zgłaszane.
+- **Filtry** to pola, które może ustawić autor reguły, każde porównywane z jednym polem danych. Reguła uruchamia się tylko dla zdarzeń pasujących do ustawionych wartości.
+- **Przykład** to dane jednego zdarzenia, podsuwane jako dane próbne przy testowaniu reguły.
+
+Traktuj dane jak publiczny interfejs. Reguły czytają jego pola, więc przegląd aktualizacji blokuje usunięcie wyzwalacza, którego używa reguła, i ostrzega, gdy znikają pola danych.
+
+Klucze opisuje strona [Wyzwalacze](/docs/pl/developer/extensions/reference/triggers).
+
+## Zgłaszanie zdarzeń [#raising-events]
+
+Plik reguły zgłasza zdarzenia krokiem `EMIT_EVENT`. Krok przyjmuje listę, a każdy jej element staje się jednym zdarzeniem.
+
+```yaml title="actions/sync-orders/rule.yaml (part)"
+  - id: emit
+    type: EMIT_EVENT
+    name: Raise order events
+    contextKey: output
+    config:
+      event: order_changed
+      items: "{{ orders.body.items }}"
+      key: number
+      dedupe: true
+```
+
+`key` wskazuje pole danych, które identyfikuje element, na przykład numer zamówienia. Przy `dedupe: true` Opero pamięta, co zgłosiło dla każdego klucza, i zgłasza element tylko wtedy, gdy jest nowy albo się zmienił. Akcja może więc przy każdym uruchomieniu czytać tę samą listę, a reguły ruszą tylko dla tego, co nowe.
+
+Zdarzenia są dostarczane co najmniej raz. Opero najpierw zgłasza zdarzenie, a dopiero potem je zapamiętuje, więc uruchomienie przerwane pomiędzy zgłosi ten sam element ponownie. Reguły na wyzwalaczu powinny sprawić, że drugie zdarzenie nie szkodzi: znaleźć rekord po kluczu elementu i go zaktualizować albo utworzyć, gdy go brakuje.
+
+Zdarzenie należy do firmy uruchomienia, które je zgłasza, a reguła, którą uruchamia, działa jako rozszerzenie.
+
+Klucze i limity kroku opisuje strona [Zgłaszanie zdarzeń](/docs/pl/developer/extensions/reference/raising-events).
+
+## Które uruchomienia mogą zgłaszać zdarzenia [#which-runs-may-raise-events]
+
+`EMIT_EVENT` działa tylko w uruchomieniach, które Opero zaczyna dla samego rozszerzenia.
+
+| Akcję uruchamia | Może zgłaszać zdarzenia |
+| --- | --- |
+| Harmonogram | Tak |
+| Webhook | Tak |
+| Zaczep połączenia członka | Tak |
+| Reguła organizacji, jako krok | Nie |
+| Członek, jako akcję bloku albo polecenie rekordu | Nie |
+| **Sprawdź połączenie** | Nie |
+
+Akcja, która zgłasza zdarzenia, nigdy nie jest więc udostępniona. Jej testy wymieniają zdarzenia, których oczekuje każdy przypadek.
+
+Zasadę opisuje strona [Zgłaszanie zdarzeń](/docs/pl/developer/extensions/reference/raising-events).
+
+## Harmonogramy [#schedules]
+
+Harmonogram uruchamia jedną akcję paczki w stałym odstępie, bez udziału żadnej reguły organizacji. Użyj go do odczytywania usługi, która sama się nie odzywa.
+
+Odstęp to jedna z siedmiu stałych wartości, od 15 minut do 24 godzin. Nie ma wyrażeń cron, a administrator nie może go zmienić.
+
+`forEach` mówi, czego dotyczy jedno uruchomienie: całej instalacji, każdej firmy albo każdego połączonego członka. Uruchomienie dla firmy działa w tej firmie, a jego zdarzenia trafiają do reguł tej firmy.
+
+Każde uruchomienie dostaje `lastSucceededAt`, czyli czas zakończenia ostatniego udanego uruchomienia. Zapytaj usługę o to, co zmieniło się od tego czasu, z pewnym zapasem, i pozwól, by dedupe pominęło to, co już zgłoszono. Nieudane uruchomienie jest ponawiane po rosnącym opóźnieniu, a pominięte odstępy nigdy nie są nadrabiane.
+
+Klucze i czasy opisuje strona [Harmonogramy](/docs/pl/developer/extensions/reference/schedules).
+
+## Webhooki [#webhooks]
+
+Webhook daje usłudze zewnętrznej adres URL, który ta wywołuje, gdy coś się u niej zmieni. Po instalacji administrator tworzy adres, jeden dla instalacji albo po jednym dla każdej firmy, i wkleja go w usłudze.
+
+Każde wywołanie przechodzi trzy etapy, zanim uruchomi akcję webhooka.
+
+| Etap | Co robi |
+| --- | --- |
+| Weryfikacja | Sprawdza sekret albo podpis wywołania względem pola połączenia. Wywołanie, które jej nie przejdzie, dostaje `401` i niczego nie uruchamia. Webhook może też niczego nie sprawdzać, a przegląd instalacji wtedy to mówi. |
+| Dedupe | Odczytuje z nagłówka identyfikator dostawy nadany przez usługę. Powtórzona dostawa dostaje zwykłą odpowiedź i niczego nie uruchamia. |
+| Odpowiedź | Odpowiada od razu stałym statusem i uruchamia akcję w tle albo pozwala odpowiedzieć akcji. |
+
+Akcja dostaje żądanie jako wejście i zwykle kończy się krokiem `EMIT_EVENT`.
+
+Klucze opisuje strona [Webhooki](/docs/pl/developer/extensions/reference/hooks).
+
+## Dalej [#next]
+
+<Cards>
+  <Card title="Zdarzenia z usługi" href="/docs/pl/developer/extensions/scheduled-events">
+    Zbuduj wyzwalacz i harmonogram, który zgłasza jego zdarzenia.
+  </Card>
+  <Card title="Webhook z usługi" href="/docs/pl/developer/extensions/webhook-from-a-service">
+    Zbuduj webhook ze sprawdzaniem podpisu.
+  </Card>
+  <Card title="Wyzwalacze" href="/docs/pl/developer/extensions/reference/triggers">
+    Każdy klucz pliku trigger.yaml.
+  </Card>
+  <Card title="Zgłaszanie zdarzeń" href="/docs/pl/developer/extensions/reference/raising-events">
+    Krok EMIT_EVENT, dedupe i limity.
+  </Card>
+</Cards>

@@ -1,0 +1,120 @@
+---
+title: Events
+description: "Understand how a package starts the organization's rules: triggers, the EMIT_EVENT step, and the schedules and webhooks that raise events."
+---
+
+An event is one occurrence of a trigger that the package declares, raised by the package with its data. This page explains how events turn the usual direction around, and the two sources that raise them.
+
+```text
+ a schedule reads the service ──┐
+                                ├─▶ ACTION ── EMIT_EVENT ──▶ events of x-<key>.<trigger>
+ the service calls a webhook ───┘                                      │
+                                                                       ▼
+                                                    the organization's rules start
+```
+
+## The direction turns around
+
+With a rule step, a rule of the organization calls the package. With a trigger, the package starts the organization's rules.
+
+The package declares the trigger and raises its events. The organization builds rules on it as on any other rule trigger: it appears in the rule builder as `x-<key>.<trigger>`. What those rules do is the organization's business. The package only says that something happened and hands over the data.
+
+A trigger alone raises nothing. Only the package raises its events, and a rule of the organization cannot.
+
+## A trigger declares data and filters
+
+A `trigger.yaml` is a contract with the rules built on it.
+
+- **Data** is the list of fields every event carries. Rules read them as `{{ trigger.data.<field> }}`. Each event is checked against the list before it is raised. An event that does not fit fails the step, and nothing is raised.
+- **Filters** are fields a rule author may set, each compared with one data field. A rule starts only for events that match the values set.
+- **An example** is one event's data, offered as sample data when a rule is tested.
+
+Treat the data as a public interface. Rules read its fields, so the upgrade review blocks the removal of a trigger that a rule uses, and warns when data fields disappear.
+
+The keys are in [Triggers](/docs/en/developer/extensions/reference/triggers).
+
+## Raising events
+
+A rule file raises events with the `EMIT_EVENT` step. The step takes a list, and each item becomes one event.
+
+```yaml title="actions/sync-orders/rule.yaml (part)"
+  - id: emit
+    type: EMIT_EVENT
+    name: Raise order events
+    contextKey: output
+    config:
+      event: order_changed
+      items: "{{ orders.body.items }}"
+      key: number
+      dedupe: true
+```
+
+`key` names the data field that identifies an item, such as an order number. With `dedupe: true`, Opero remembers what it raised for each key and raises an item only when it is new or changed. So an action can read the same list on every run and still start rules only for what is new.
+
+Events are delivered at least once. Opero raises an event first and remembers it afterwards, so a run that stops in between raises the same item again. Rules on the trigger should make a second event harmless: find the record by the item's key and update it, or create it when it is missing.
+
+An event belongs to the company of the run that raises it, and the rule it starts runs as the extension.
+
+The step's keys and limits are in [Raising events](/docs/en/developer/extensions/reference/raising-events).
+
+## Which runs may raise events
+
+`EMIT_EVENT` works only in runs that Opero starts for the extension itself.
+
+| The action is run by | May raise events |
+| --- | --- |
+| A schedule | Yes |
+| A webhook | Yes |
+| A member connection hook | Yes |
+| A rule of the organization, as a step | No |
+| A member, as a block action or a record command | No |
+| **Test connection** | No |
+
+An action that raises events is therefore never exposed. Its tests list the events each case expects.
+
+The rule is in [Raising events](/docs/en/developer/extensions/reference/raising-events).
+
+## Schedules
+
+A schedule runs one action of the package at a fixed interval, with no rule of the organization involved. Use it to read a service that does not call back.
+
+The interval is one of seven fixed values, from 15 minutes to 24 hours. There are no cron expressions, and the administrator cannot change it.
+
+`forEach` says what one run is for: the whole installation, each company, or each connected member. A run for a company works in that company, and its events go to that company's rules.
+
+Each run receives `lastSucceededAt`, the time its last successful run finished. Ask the service for what changed since then, with some overlap, and let dedupe drop what was already raised. A failed run is tried again after a growing delay, and missed intervals are never made up.
+
+The keys and the timing are in [Schedules](/docs/en/developer/extensions/reference/schedules).
+
+## Webhooks
+
+A webhook gives the outside service a URL to call when something changes there. After installing, the administrator creates the URL, one for the installation or one for each company, and pastes it into the service.
+
+Each call passes three stages before it runs the webhook's action.
+
+| Stage | What it does |
+| --- | --- |
+| Verification | Checks the call's secret or signature against a field of the connection. A call that fails gets `401` and runs nothing. A webhook may also check nothing, and the install review then says so. |
+| Dedupe | Reads the service's delivery id from a header. A repeated delivery gets the usual answer and runs nothing. |
+| The answer | Answers with a fixed status at once and runs the action in the background, or lets the action answer. |
+
+The action gets the request as its input and usually ends with `EMIT_EVENT`.
+
+The keys are in [Webhooks](/docs/en/developer/extensions/reference/hooks).
+
+## Next
+
+<Cards>
+  <Card title="Events from a service" href="/docs/en/developer/extensions/scheduled-events">
+    Build a trigger and a schedule that raises its events.
+  </Card>
+  <Card title="A webhook from a service" href="/docs/en/developer/extensions/webhook-from-a-service">
+    Build a webhook with a signature check.
+  </Card>
+  <Card title="Triggers" href="/docs/en/developer/extensions/reference/triggers">
+    Every key of trigger.yaml.
+  </Card>
+  <Card title="Raising events" href="/docs/en/developer/extensions/reference/raising-events">
+    The EMIT_EVENT step, dedupe and limits.
+  </Card>
+</Cards>

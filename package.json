@@ -27,7 +27,9 @@
     "test:tools": "tsx --test lib/tools/*.test.ts lib/consent/*.test.ts lib/blog/*.test.ts lib/analytics/*.test.ts lib/developer/*.test.ts scripts/developer/tests/*.test.mjs",
     "predev": "pnpm run docs:generate",
     "docs:accept-snapshot": "tsx scripts/docs/generate-validated.ts --accept-snapshot",
-    "docs:sync-preview-algolia": "tsx scripts/docs/sync-preview-algolia.ts"
+    "docs:sync-preview-algolia": "tsx scripts/docs/sync-preview-algolia.ts",
+    "docs:sync-rule-steps": "node scripts/developer/sync-rule-steps.mjs",
+    "docs:generate-rule-steps": "node scripts/developer/generate-rule-steps.mjs"
   },
   "dependencies": {
     "@next/third-parties": "^16.3.4",

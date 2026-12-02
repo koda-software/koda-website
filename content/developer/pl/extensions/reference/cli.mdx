@@ -3,9 +3,16 @@ title: Narzędzie wiersza poleceń
 description: "Zainstaluj opero-ext, zaloguj się i sprawdź każde polecenie z jego opcjami, zgodą, wynikiem w JSON i kodami wyjścia."
 ---
 
-`opero-ext` to narzędzie wiersza poleceń do rozszerzeń. Tworzy szkielet paczki albo eksportuje ją z twojej organizacji, sprawdza ją, zapisuje plik zip, uruchamia jej testy w Opero, przesyła ją, a także planuje, instaluje i aktualizuje. To jeden plik wykonywalny z wbudowanym Node.js; nic więcej nie jest potrzebne.
+`opero-ext` to narzędzie wiersza poleceń do rozszerzeń. Tworzy szkielet paczki albo eksportuje ją z twojej organizacji, sprawdza ją, testuje w Opero, przesyła, a także planuje, instaluje i aktualizuje. To jeden plik wykonywalny z wbudowanym Node.js; nic więcej nie jest potrzebne.
 
-Narzędzie samo się dokumentuje: `opero-ext <command> --help` wypisuje opcje polecenia, to, co zmienia ono na serwerze, przykłady i kody wyjścia, a `opero-ext guide` wypisuje cały cykl pracy dla agenta AI.
+Narzędzie samo się dokumentuje:
+
+| Polecenie | Co wypisuje |
+| --- | --- |
+| `opero-ext <command> --help` | Opcje polecenia i najwyżej dwa przykłady. |
+| `opero-ext <command> --help --full` | Pełny opis: co robi polecenie, co zmienia na serwerze, wszystkie przykłady i kody wyjścia. |
+| `opero-ext --help --full` | Listę poleceń, cykl pracy i kody wyjścia. |
+| `opero-ext guide` | Cały cykl pracy dla agenta AI. |
 
 ## Instalacja [#install]
 
@@ -44,7 +51,7 @@ Narzędzie trafia do `%LOCALAPPDATA%\Opero\extension-cli\<version>\`, polecenie 
 </Tab>
 </Tabs>
 
-Żaden z instalatorów nie wymaga uprawnień administratora ani nie zapisuje niczego poza twoimi folderami. Oba pobierają z Kodasoft Hub wyłącznie przez HTTPS, porównują rozmiar i SHA-256 archiwum z manifestem wydania i sprawdzają, czy nowy plik wykonywalny się uruchamia, zanim się na niego przełączą. Wcześniejsze wersje pozostają zainstalowane.
+Żaden z instalatorów nie wymaga uprawnień administratora ani nie zapisuje niczego poza twoimi folderami. Oba pobierają z Kodasoft Hub wyłącznie przez HTTPS, porównują rozmiar i SHA-256 archiwum z manifestem wydania i sprawdzają, czy nowy plik wykonywalny się uruchamia, zanim się na niego przełączą. Wcześniejsze wersje pozostają zainstalowane. Żeby później przejść na nowsze wydanie, uruchom [`update`](#update).
 
 | Platforma | Obsługiwana |
 | --- | --- |
@@ -52,285 +59,412 @@ Narzędzie trafia do `%LOCALAPPDATA%\Opero\extension-cli\<version>\`, polecenie 
 | macOS | Apple silicon i Intel. |
 | Windows | x64. |
 
-**Podpis wydania.** Manifest każdego wydania jest podpisany przez Kodasoft. `install.sh` sprawdza podpis, gdy jest zainstalowany OpenSSL 3. macOS ma LibreSSL, który tego nie potrafi: instalator mówi wtedy o tym i opiera się na SHA-256 i HTTPS; jeśli chcesz, by podpis był sprawdzany, zainstaluj OpenSSL 3 (na przykład `brew install openssl@3`), umieść go na początku `PATH` i uruchom instalator ponownie. `install.ps1` nigdy go nie sprawdza (PowerShell tego nie potrafi) i o tym mówi. `opero-ext update` sprawdza go zawsze.
+**Podpis wydania.** Manifest każdego wydania jest podpisany przez Kodasoft. `install.sh` sprawdza podpis, gdy jest zainstalowany OpenSSL 3. macOS ma LibreSSL, który tego nie potrafi: instalator mówi wtedy o tym i opiera się na SHA-256 i HTTPS. Żeby podpis był sprawdzany, zainstaluj OpenSSL 3 (na przykład `brew install openssl@3`), umieść go na początku `PATH` i uruchom instalator ponownie. `install.ps1` nigdy go nie sprawdza (PowerShell tego nie potrafi) i o tym mówi. `opero-ext update` sprawdza go zawsze.
 
 **Pobranie przez przeglądarkę.** Polecenia jednolinijkowe uruchamiają narzędzie bez pytań. Jeśli zamiast tego pobierzesz archiwum przeglądarką, system może je zatrzymać przy pierwszym uruchomieniu:
 
 - macOS, „nie można otworzyć, ponieważ nie można zweryfikować dewelopera”: uruchom `xattr -d com.apple.quarantine opero-ext` albo wybierz **Otwórz mimo to** w Ustawieniach systemowych → Prywatność i ochrona.
 - Windows, „System Windows ochronił ten komputer”: wybierz **Więcej informacji** → **Uruchom mimo to**.
 
-## Aktualizacja [#update]
-
-```bash title="Terminal"
-opero-ext version
-opero-ext update
-opero-ext update --version 1.4.0
-```
-
-`version` wypisuje wersję, kompilację, platformę i wbudowany Node.js; `opero-ext --version` wypisuje samą wersję.
-
-`update` instaluje wydanie, które Kodasoft oznaczył jako najnowsze, albo z `--version` wybrane, także starsze, aby się wycofać. Odrzuca wydanie niepodpisane, podpisane kluczem, którego narzędzie nie zna, albo takie, którego archiwum nie zgadza się z manifestem, i wtedy niczego nie zmienia (kod 1). Nowa wersja dostaje własny folder, a polecenie od razu się na nią przełącza; poprzednia wersja zostaje. Gdy masz już najnowszą, polecenie o tym mówi.
-
 ## Polecenia [#commands]
 
 | Polecenie | Co robi | Serwer | Moduł Tworzenie rozszerzeń |
 | --- | --- | --- | --- |
-| `init <folder>` | Zapisuje działającą paczkę z jedną akcją i startową [wizytówką](/docs/pl/developer/extensions/reference/listing). | Nie | |
-| `add action <name>` | Dodaje folder akcji i wpisuje go do manifestu. | Nie | |
-| `add filter <name>` | Dodaje folder filtra i wpisuje go na listę. | Nie | |
-| `add trigger <name>` | Dodaje folder wyzwalacza i wpisuje go na listę. | Nie | |
-| `add schedule <name> --action <action>` | Dodaje folder harmonogramu, który uruchamia akcję, i wpisuje go na listę. | Nie | |
-| `add hook <name>` | Dodaje folder webhooka i akcję, którą uruchamia, i wpisuje oba na listy. | Nie | |
-| `add block <name>` | Dodaje folder bloku z HTML, CSS i testem renderowania i wpisuje go na listę. | Nie | |
-| `add link <name>` | Dodaje folder linku rekordu i wpisuje go na listę. | Nie | |
-| `add form <name> --object <object>` | Dodaje folder formularza z układem dla obiektu paczki i wpisuje go na listę. | Nie | |
-| `add list <name>` | Dodaje folder listy własnej i wpisuje go na listę. | Nie | |
-| `add page <name>` | Dodaje folder strony obszaru roboczego z układem i wpisuje go na listę. | Nie | |
-| `validate <folder or zip>` | Sprawdza paczkę offline. | Nie | |
-| `pack <folder>` | Sprawdza, a potem zapisuje plik zip. | Nie | |
-| `types [folder]` | Zapisuje `.opero/types/index.d.ts`, z typem `Settings` z `settings.yaml` i typem `Triggers` z danymi każdego wyzwalacza. | Nie | |
-| `schema [folder]` | Zapisuje `.opero/schemas/`, schematy dla edytora, w tym schemat dla `settings.yaml`. | Nie | |
-| `login` | Loguje cię do Opero w przeglądarce. | Tak | |
-| `orgs` | Wypisuje twoje organizacje i ich identyfikatory. | Tak | |
-| `list` | Wypisuje rozszerzenia zainstalowane w organizacji i wersje, które może zainstalować. | Tak | |
-| `pull <folder>` | Eksportuje własne słowniki, obiekty, zapisane zapytania, filtry szablonów, bloki własne, formularze, listy własne i strony obszaru roboczego organizacji jako nowy folder paczki. Zobacz [Zacznij od swojej organizacji](/docs/pl/developer/extensions/start-from-your-organization). | Tak | Potrzebny |
-| `test <folder or zip>` | Uruchamia wszystkie przypadki testowe i przypadki renderowania bloków na serwerze i wypisuje każdy wynik. Niczego nie zapisuje. | Tak | Potrzebny |
-| `push <folder or zip>` | Przesyła jako paczkę prywatną. | Tak | |
-| `plan [folder or zip]` | Przesyła paczkę, a potem wypisuje, co zrobiłaby instalacja albo aktualizacja, oraz skrót planu. | Tak | |
-| `install [folder or zip]` | Przesyła, planuje, prosi o twoją zgodę i instaluje. | Tak | |
-| `upgrade [folder or zip]` | Przesyła, planuje, prosi o twoją zgodę i aktualizuje zainstalowane rozszerzenie. | Tak | |
-| `guide` | Wypisuje cykl pracy dla agenta AI. | Nie | |
-| `version` | Wypisuje wersję, kompilację, platformę i Node.js. | Nie | |
-| `update` | Instaluje najnowsze wydanie, ze sprawdzeniem podpisu. | Kodasoft Hub | |
+| [`init`](#init) | Zapisuje działającą paczkę z jedną akcją i startową wizytówką. | Nie | |
+| [`add`](#add) | Dodaje folder części i wpisuje go do manifestu. | Nie | |
+| [`validate`](#validate) | Sprawdza paczkę offline. | Nie | |
+| [`pack`](#pack) | Sprawdza, a potem zapisuje plik zip. | Nie | |
+| [`types`](#types) | Zapisuje typy skryptów w `.opero/types/`. | Nie | |
+| [`schema`](#schema) | Zapisuje schematy dla edytora w `.opero/schemas/`. | Nie | |
+| [`login`](#login) | Loguje cię do Opero w przeglądarce. | Tak | |
+| [`orgs`](#orgs) | Wypisuje twoje organizacje i ich identyfikatory. | Tak | |
+| [`list`](#list) | Wypisuje zainstalowane rozszerzenia i wersje, które organizacja może zainstalować. | Tak | |
+| [`pull`](#pull) | Eksportuje własną konfigurację organizacji jako nowy folder paczki. | Tak | Potrzebny |
+| [`test`](#test) | Uruchamia wszystkie przypadki testowe i przypadki renderowania bloków na serwerze. Niczego nie zapisuje. | Tak | Potrzebny |
+| [`push`](#push) | Przesyła jako paczkę prywatną. | Tak | |
+| [`plan`](#plan) | Przesyła paczkę, a potem wypisuje, co zrobiłaby instalacja albo aktualizacja, oraz skrót planu. | Tak | |
+| [`install`, `upgrade`](#install-upgrade) | Przesyłają, planują, proszą o twoją zgodę, a potem instalują albo aktualizują. | Tak | |
+| [`docs`](#docs) | Otwiera tę dokumentację w przeglądarce, z logowaniem przez Opero. | Tak | Potrzebny |
+| [`guide`](#guide) | Wypisuje cykl pracy dla agenta AI. | Nie | |
+| [`version`](#version) | Wypisuje wersję, kompilację, platformę i Node.js. | Nie | |
+| [`update`](#update) | Instaluje najnowsze wydanie, ze sprawdzeniem podpisu. | Kodasoft Hub | |
 
-Tylko `pull` i `test` potrzebują w organizacji modułu **Tworzenie rozszerzeń**. Przesyłanie, planowanie, instalacja i aktualizacja go nie wymagają, podobnie jak działanie zainstalowanego rozszerzenia. Bez tego modułu `pull` i `test` kończą się kodem 4.
+`pull`, `test` i `docs` potrzebują w organizacji modułu **Tworzenie rozszerzeń** i bez niego kończą się kodem 4. `docs` potrzebuje też uprawnienia `org.extensions.read` i licencji online. Przesyłanie, planowanie, instalacja i aktualizacja niczego z tego nie wymagają, podobnie jak działanie zainstalowanego rozszerzenia.
 
-Nie ma polecenia `add` dla obiektów, słowników i zapytań: utwórz ich foldery ręcznie i wymień je w `extension.yaml` albo wyeksportuj je poleceniem `pull`. Zobacz [Obiekty](/docs/pl/developer/extensions/reference/objects), [Słowniki](/docs/pl/developer/extensions/reference/dictionaries) i [Zapytania](/docs/pl/developer/extensions/reference/queries). `validate` je sprawdza, łącznie z odwołaniami do obiektów w pliku SQL, a `pack` pakuje plik `.sql` każdego zapytania. `schema` zapisuje schematy dla edytora także dla `object.yaml`, `dictionary.yaml` i `query.yaml`.
+### Wspólne opcje [#shared-options]
 
-Nie ma polecenia `add` dla połączenia członka: napisz `connection/member.yaml` ręcznie i wskaż go w `connection.yaml` przez `member: member.yaml`. Zobacz [Połączenia członków](/docs/pl/developer/extensions/reference/member-connections). `schema` zapisuje schematy dla edytora także dla `trigger.yaml`, `schedule.yaml` i `member.yaml`.
+| Opcja | Gdzie | Znaczenie |
+| --- | --- | --- |
+| `--server <mcp-url>` | Każde polecenie, które łączy się z Opero. Wymagana. | Adres MCP twojego Opero. |
+| `--org <organizationId>` | Każde polecenie serwerowe poza `login` i `orgs`. | Organizacja. Potrzebna, gdy należysz do więcej niż jednej; bez niej polecenie kończy się kodem 2. |
+| `--json` | Zobacz [Wynik w JSON](#json-output). | Wypisuje jeden dokument JSON i o nic nie pyta. |
+| `-h`, `--help` | Każde polecenie. | Wypisuje pomoc; z `--full` pełny opis. |
+| `-V`, `--version` | Samo `opero-ext`, przed poleceniem. | Wypisuje samą wersję. |
 
-Nie ma też polecenia `add` dla ustawień, a `init` ich nie zapisuje: utwórz `settings.yaml` ręcznie i wskaż go w `extension.yaml` przez `settings: settings.yaml`. Zobacz [Ustawienia](/docs/pl/developer/extensions/reference/settings). `validate` sprawdza go razem z resztą paczki, a dla poprawnego folderu odświeża typy i schematy dla edytora.
+## Polecenia do pisania paczki [#authoring-commands]
+
+Te polecenia pracują na twoich plikach i nigdy nie łączą się z serwerem. Odmowa kończy się kodem 1.
+
+### init [#init]
+
+`init` zapisuje nową paczkę, która od razu przechodzi `validate`.
+
+```bash title="Synopsis"
+opero-ext init <directory> [--key <key>] [--name <name>] [--publisher <name>] [--typescript]
+```
+
+| Opcja | Domyślnie | Znaczenie |
+| --- | --- | --- |
+| `--key <key>` | Z nazwy folderu | Klucz rozszerzenia: małe litery, cyfry i `-`, zaczyna się literą, od 2 do 31 znaków. |
+| `--name <name>` | Z klucza | Nazwa paczki. |
+| `--publisher <name>` | `Your company` | Nazwa twojej firmy. |
+| `--typescript` | Wyłączone | Zapisuje skrypty jako `.ts`, z plikiem `tsconfig.json`. |
+
+Zapisuje `extension.yaml` w wersji `0.1.0`, akcję `hello` ze skryptem i testem oraz startową [wizytówkę](/docs/pl/developer/extensions/reference/listing): `listing/description.md`, `listing/changelog.md` i zastępczą ikonę `listing/icon.png`. Zapisuje też `README.md`, listę ignorowanych plików i `.opero/`.
+
+Folder jest tworzony, gdy go brakuje. `init` odmawia folderu, który ma już `extension.yaml` albo dowolny plik, który polecenie by zapisało. Istniejące `README.md` i `.gitignore` zostają bez zmian.
+
+### add [#add]
+
+`add <kind> <name>` zapisuje folder jednej części i wpisuje go do `extension.yaml` albo, z `--module`, do pliku modułu.
+
+```bash title="Synopsis"
+opero-ext add <kind> <name> [--package <dir>] [--module <folder>] [options of the kind]
+```
+
+| Rodzaj | Co zapisuje | Własne opcje |
+| --- | --- | --- |
+| `action` | `action.yaml`, skrypt i test. | `--rule`, `--typescript` |
+| `filter` | `filter.yaml` i skrypt. | `--typescript` |
+| `trigger` | `trigger.yaml` z jednym polem danych, jednym filtrem i przykładem do podmiany. | |
+| `schedule` | `schedule.yaml`, który uruchamia istniejącą akcję. | `--action`, `--every`, `--for-each` |
+| `hook` | `hook.yaml` z `verify: none`, `respond: 202` i przykładowym `body` oraz akcję o tej samej nazwie ze skryptem i testem. | `--for-each`, `--typescript` |
+| `block` | `block.yaml`, `block.html`, `block.css` i `tests.yaml` z jednym przypadkiem renderowania. Skrypt dodajesz sam, razem z `permissions.pageScript`. | |
+| `link` | `link.yaml`: link do strony kontrahenta na `app.example.com`, który wymaga uprawnienia paczki `openLinks`. | |
+| `form` | `form.yaml` dla typów view, edit i create, zajmujący domyślne miejsca obiektu, oraz `layout.yaml` z pierwszymi pięcioma polami obiektu. | `--object` |
+| `list` | `list.yaml` na obiekcie, z kolumną dla każdego z jego pierwszych pięciu pól, albo na wbudowanym źródle `contractors`. | `--object` |
+| `page` | `page.yaml`, stronę obszaru roboczego, i pusty `layout.yaml` z komentarzem pokazującym, jak osadzić listę. | |
+
+| Opcja | Domyślnie | Znaczenie |
+| --- | --- | --- |
+| `--package <dir>` | `.` | Folder paczki. |
+| `--module <folder>` | Manifest | Dodaje część do tego dołączonego modułu. |
+| `--typescript` | Wyłączone | Zapisuje skrypt jako `.ts`. |
+| `--rule` | Wyłączone | `action`: zaczyna od pliku reguły z krokiem skryptu zamiast od samego skryptu. |
+| `--action <name>` | Wymagana | `schedule`: akcja, którą uruchamia. Musi istnieć, nie może być krokiem reguły i musi być akcją członka dokładnie wtedy, gdy `--for-each userConnection`. |
+| `--every <interval>` | `1h` | `schedule`: `15m`, `30m`, `1h`, `2h`, `6h`, `12h` albo `24h`. |
+| `--for-each <subject>` | `company` | `schedule`: `installation`, `company` albo `userConnection`. `hook`: `installation` albo `company`. |
+| `--object <name>` | Wymagana dla `form` | `form`: obiekt paczki, na którym jest formularz. `list`: obiekt paczki, który lista wyświetla. |
+
+| Zasada | Szczegóły |
+| --- | --- |
+| Nazwy | Mała litera, potem małe litery, cyfry i `_`. Nazwa filtra nie ma `_`. Nazwa listy albo strony to słowa z małych liter połączone `-`. |
+| Folder | Nazwa z `-` zamiast `_`, w folderze rodzaju. |
+| Odmowa | Nazwa, której paczka już używa, folder, który istnieje, opcja innego rodzaju i paczka, która od początku nie jest poprawna. |
+| Po zapisie | Paczka jest sprawdzana ponownie i zapisywane jest `.opero/`. |
+| Komentarze | `add` zachowuje twoje komentarze w `extension.yaml`. Gdy plik kończy się komentarzem, wstawia przed nim jedną pustą linię. |
+
+Po `add link` paczka nie jest poprawna, dopóki nie zadeklarujesz hosta w `permissions.links` i uprawnienia w `permissions.company` albo nie zmienisz linku na własny. Polecenie o tym przypomina.
+
+Niektóre części nie mają polecenia `add`. Napisz je ręcznie albo wyeksportuj poleceniem [`pull`](#pull):
+
+| Część | Jak ją dodać |
+| --- | --- |
+| [Obiekty](/docs/pl/developer/extensions/reference/objects), [słowniki](/docs/pl/developer/extensions/reference/dictionaries), [zapytania](/docs/pl/developer/extensions/reference/queries) | Utwórz folder i wymień go w `extension.yaml`. |
+| [Połączenie członka](/docs/pl/developer/extensions/reference/member-connections) | Napisz `connection/member.yaml` i wskaż go w `connection.yaml` przez `member: member.yaml`. |
+| [Ustawienia](/docs/pl/developer/extensions/reference/settings) | Napisz `settings.yaml` i wskaż go w `extension.yaml` przez `settings: settings.yaml`. |
+
+### validate [#validate]
+
+`validate` czyta folder albo zip tak, jak zrobi to Opero, i wypisuje każdy problem.
+
+```bash title="Synopsis"
+opero-ext validate <package> [--json]
+```
+
+| Opcja | Domyślnie | Znaczenie |
+| --- | --- | --- |
+| `--json` | Wyłączone | Zobacz [Wynik w JSON](#json-output). |
+
+Gdy poprawny folder ma już `.opero/`, `validate` zapisuje tam ponownie typy skryptów i schematy dla edytora. Do folderu bez `.opero/` nigdy go nie dodaje; do tego służą `types` i `schema`.
+
+Dla poprawnej paczki dopisuje na stderr uwagi, które nie są problemami: że Opero nie pokazuje `README.md`, gdy paczka nie ma `listing/description.md`, oraz które obrazy wizytówki zajmują ponad połowę swojego limitu.
+
+**Kody wyjścia.** `1`, gdy paczka ma problemy. Wynik pokazuje sekcja [Jak czytać problem](#reading-a-problem).
+
+### pack [#pack]
+
+`pack` sprawdza folder paczki tak jak `validate`, a potem zapisuje zip, który wysłałby `push`.
+
+```bash title="Synopsis"
+opero-ext pack <directory> [--out <file.zip>]
+```
+
+| Opcja | Domyślnie | Znaczenie |
+| --- | --- | --- |
+| `--out <file.zip>` | `<key>-<version>.zip` w bieżącym folderze | Gdzie zapisać zip. Brakujące foldery są tworzone. |
+
+Zip zawiera tylko pliki, do których prowadzi `extension.yaml`, oraz [wizytówkę](/docs/pl/developer/extensions/reference/listing). TypeScript jest pakowany jako zbudowany `.js`, pakowany jest też plik `.sql` każdego zapytania. Ten sam folder zawsze daje ten sam zip, bajt w bajt. Gdy paczka ma obrazy wizytówki, `pack` wypisuje po rozmiarze zipa ich łączny rozmiar.
+
+**Kody wyjścia.** `1`, gdy paczka ma problemy; zip nie jest zapisywany.
+
+### types [#types]
+
+`types` zapisuje `.opero/types/index.d.ts`, czyli typy, które importują twoje skrypty.
+
+```bash title="Synopsis"
+opero-ext types [package]
+```
+
+`package` to folder paczki, domyślnie `.`. Paczka musi być poprawna.
+
+| Typ | Co zawiera |
+| --- | --- |
+| `Actions` | Wejście i wyjście każdej akcji. |
+| `Triggers` | Dane każdego wyzwalacza. |
+| `Hooks`, `HookInput` | Każdy webhook i wejście akcji, którą uruchamia. |
+| `Settings` | Wartości z `settings.yaml`, z zastosowanymi wartościami domyślnymi. |
+| `Action`, `StepScript`, `Filter` | Sygnatury, którymi skrypt opisuje sam siebie. |
+| `Block`, `BlockContext` | Typy skryptów bloków, gdy paczka ma bloki. |
+
+Zobacz [Skrypty](/docs/pl/developer/extensions/reference/scripts).
+
+### schema [#schema]
+
+`schema` zapisuje `.opero/schemas/`: po jednym JSON Schema na rodzaj deskryptora, do podpowiedzi i sprawdzania w edytorze.
+
+```bash title="Synopsis"
+opero-ext schema [package]
+```
+
+`package` to folder paczki, domyślnie `.`. Musi zawierać `extension.yaml`. Schematy obejmują każdy deskryptor, w tym `settings.yaml`, `object.yaml`, `dictionary.yaml`, `query.yaml`, `trigger.yaml`, `schedule.yaml`, `member.yaml`, `form.yaml`, `list.yaml`, `page.yaml` i pliki układu.
 
 ## Logowanie [#signing-in]
 
-Każde polecenie, które łączy się z Opero, przyjmuje `--server <mcp-url>`, czyli adres MCP twojego Opero, oraz `--org <organizationId>`, gdy należysz do więcej niż jednej organizacji (bez tego takie polecenie kończy się kodem 2).
+Każde polecenie, które łączy się z Opero, działa jako ty, z twoimi uprawnieniami w każdej organizacji.
 
 ```bash title="Terminal"
 opero-ext login --server https://opero.example.com/mcp
 opero-ext orgs --server https://opero.example.com/mcp
 ```
 
-`login` otwiera przeglądarkę z **Zaloguj się przez Opero**. Musi to dokończyć człowiek; agent AI tego nie potrafi i prosi cię o uruchomienie polecenia. Potem narzędzie działa jako ty, z twoimi uprawnieniami w każdej organizacji. Logowanie jest zapamiętywane osobno dla każdego serwera w `~/.config/opero-extension-cli/credentials.json`, czytelnym tylko dla ciebie, i odświeżane, gdy wygaśnie. Organizacja, która wymaga MFA albo SSO, odrzuca logowanie wykonane bez nich (kod 3): zaloguj się do Opero w ten sposób, a potem uruchom `login` ponownie.
+### login [#login]
 
-`orgs` wypisuje organizacje, do których należysz, wraz z identyfikatorami dla `--org`.
+`login` otwiera przeglądarkę z **Zaloguj się przez Opero** i czeka na zakończenie logowania.
 
-## Opcje [#options]
-
-<Accordions type="multiple">
-<Accordion title="init">
-
-```bash title="Terminal"
-opero-ext init hello-ext --name Hello --publisher "Your company" --typescript
+```bash title="Synopsis"
+opero-ext login --server <mcp-url>
 ```
 
-| Opcja | Znaczenie |
+Logowanie musi dokończyć człowiek; agent AI tego nie potrafi i prosi cię o uruchomienie polecenia. Logowanie jest zapamiętywane osobno dla każdego serwera i odświeżane, gdy wygaśnie. Jest zapisane w `~/.config/opero-extension-cli/credentials.json`, albo w `$XDG_CONFIG_HOME`, gdy jest ustawione, i czytelne tylko dla ciebie.
+
+Organizacja, która wymaga MFA albo SSO, odrzuca logowanie wykonane bez nich (kod 3). Zaloguj się do Opero w ten sposób, a potem uruchom `login` ponownie.
+
+### orgs [#orgs]
+
+`orgs` wypisuje organizacje, do których należysz, na potrzeby `--org`.
+
+```bash title="Synopsis"
+opero-ext orgs --server <mcp-url> [--json]
+```
+
+Każdy wiersz ma identyfikator organizacji, jej nazwę, liczbę jej firm, do których należysz, oraz informację, czy odrzuca to logowanie, bo wymaga MFA albo SSO.
+
+## Polecenia serwerowe [#server-commands]
+
+Każde z nich przyjmuje `--server` oraz `--org`, gdy należysz do więcej niż jednej organizacji. **Kody wyjścia** wspólne dla wszystkich: `2` bez potrzebnego `--org`, `3`, gdy nie jesteś zalogowany, `7`, gdy nie da się połączyć z serwerem.
+
+### list [#list]
+
+`list` pokazuje, co organizacja ma zainstalowane i co może zainstalować.
+
+```bash title="Synopsis"
+opero-ext list --server <mcp-url> [--org <organizationId>] [--json]
+```
+
+| Tabela | Kolumny |
 | --- | --- |
-| `--key <key>` | Klucz rozszerzenia. Domyślnie nazwa folderu. |
-| `--name <name>` | Nazwa paczki. Domyślnie z klucza. |
-| `--publisher <name>` | Nazwa twojej firmy. |
-| `--typescript` | Zapisuje skrypty jako `.ts`, z plikiem `tsconfig.json`. |
+| Installed | Klucz, wersja, status, czy rozszerzenie działa i dlaczego nie, oraz jego rewizja. |
+| Available to install | Klucz, wersja, zakres, wydawca i identyfikator paczki. Własne paczki prywatne organizacji mają zakres `ORGANIZATION`, udostępnione jej paczki z katalogu `INSTALLATION`. |
 
-Nie nadpisuje istniejących plików. Oprócz akcji zapisuje startową [wizytówkę](/docs/pl/developer/extensions/reference/listing): `listing/description.md`, `listing/changelog.md` i zastępczą ikonę `listing/icon.png`. Potem uzupełnij opis, podmień tekst i ikonę wizytówki, a także dopisz uzasadnienia uprawnień i prawdziwe testy.
+Identyfikator paczki to wartość dla `--package-id`.
 
-</Accordion>
-<Accordion title="add action, add filter">
+### pull [#pull]
 
-```bash title="Terminal"
-opero-ext add action greet --rule
-opero-ext add filter shout
+`pull` eksportuje własną konfigurację organizacji jako nowy folder paczki. Eksport opisuje strona [Zacznij od swojej organizacji](/docs/pl/developer/extensions/start-from-your-organization).
+
+```bash title="Synopsis"
+opero-ext pull <directory> --server <mcp-url> [--org <organizationId>] \
+  --key <key> --name <name> --publisher <publisher> [--version <version>] \
+  --select <kind:ref> [--select <kind:ref> …] [--force] [--json]
 ```
 
-| Opcja | Znaczenie |
+| Opcja | Domyślnie | Znaczenie |
+| --- | --- | --- |
+| `--key <key>` | Wymagana | Klucz paczki, bez przedrostka `x-`. |
+| `--name <name>` | Wymagana | Nazwa paczki. |
+| `--publisher <publisher>` | Wymagana | Wydawca paczki. |
+| `--version <version>` | `0.1.0` | Wersja paczki. |
+| `--select <kind:ref>` | Wymagana | Zasób do eksportu; powtórz dla każdego. |
+| `--force` | Wyłączone | Zapisuje do folderu, który nie jest pusty, nadpisując tylko pliki zapisywane przez eksport. |
+
+| `--select` | Co eksportuje |
 | --- | --- |
-| `--rule` | Zaczyna akcję od pliku reguły z krokiem skryptu zamiast od samego skryptu. Tylko akcje. |
-| `--module <folder>` | Dodaje ją do dołączonego modułu zamiast do manifestu. |
-| `--package <folder>` | Folder paczki, gdy uruchamiasz polecenie z innego miejsca. Domyślnie bieżący folder. |
-| `--typescript` | Zapisuje skrypt jako `.ts`. |
+| `dictionary:<key>` | Słownik. |
+| `object:<moduleKey>.<objectKey>` | Obiekt. |
+| `query:<key>` | Zapisane zapytanie. |
+| `filter:<key>` | Filtr szablonów. |
+| `block:<key>` | Blok własny. |
+| `form:<id>` | Formularz z układem. |
+| `list:<key>` | Listę własną. |
+| `page:<slug>` | Stronę obszaru roboczego. |
 
-`add` zachowuje twoje komentarze w `extension.yaml`. Gdy plik kończy się komentarzem, wstawia przed nim jedną pustą linię.
+`rule:<id>` jest przyjmowane, ale reguły nie są jeszcze eksportowane. To, czym zarządza rozszerzenie, nigdy nie jest eksportowane.
 
-</Accordion>
-<Accordion title="add trigger, add schedule">
+Polecenie wypisuje, co zapisało, co dodało, bo potrzebuje tego wybrany zasób, co pominęło i dlaczego, oraz co musisz jeszcze napisać przed przesłaniem. Gdy zapisany folder jest poprawny, `.opero/` jest zapisywane tak, jak robi to `validate`.
 
-```bash title="Terminal"
-opero-ext add trigger order_changed
-opero-ext add schedule sync_orders --action sync_orders --every 1h --for-each company
+**Kody wyjścia.** `2`, gdy folder nie jest pusty, a nie podano `--force`, gdy cel jest plikiem albo gdy wartość `--select` jest błędna. `4` bez modułu Tworzenie rozszerzeń. `1` z `EXTENSION_PERMISSION_MISSING`, gdy brakuje ci uprawnienia odczytu wybranego rodzaju.
+
+### test [#test]
+
+`test` uruchamia wszystkie przypadki testowe i przypadki renderowania bloków na serwerze i wypisuje jeden wiersz na przypadek. Nic nie jest zapisywane, żadne żądanie nie opuszcza serwera i dane żadnej organizacji nie są ruszane.
+
+```bash title="Synopsis"
+opero-ext test <package> --server <mcp-url> [--org <organizationId>] [--json]
 ```
 
-`add trigger` zapisuje `triggers/<name>/trigger.yaml` (nazwa z `-` zamiast `_`) z jednym polem danych, jednym filtrem i przykładem do podmiany, i wpisuje folder na listę.
+`package` to folder albo zip. Kolumna **Part** podaje akcję albo `block <name>` dla przypadku renderowania bloku. Zobacz [Testy](/docs/pl/developer/extensions/reference/tests).
 
-`add schedule` zapisuje `schedules/<name>/schedule.yaml` i wpisuje folder na listę:
+**Kody wyjścia.** `1`, gdy paczka ma problemy albo przypadek się nie powiedzie. `4` bez modułu Tworzenie rozszerzeń.
 
-| Opcja | Znaczenie |
+### push [#push]
+
+`push` sprawdza paczkę offline, a potem przesyła ją jako paczkę prywatną organizacji. Niczego nie instaluje.
+
+```bash title="Synopsis"
+opero-ext push <package> --server <mcp-url> [--org <organizationId>] [--json]
+```
+
+Opero najpierw uruchamia te same kontrole i testy i niczego nie zapisuje, gdy się nie powiodą. Ponowne wysłanie tych samych bajtów zwraca zapisaną wersję.
+
+**Kody wyjścia.** `1`, gdy kontrola albo test się nie powiedzie. `6`, gdy dla istniejącej wersji wysłano inne bajty: podnieś `version` w `extension.yaml`.
+
+### plan [#plan]
+
+`plan` wypisuje, co zrobiłaby instalacja albo aktualizacja do danej wersji. Sam plan niczego nie zmienia.
+
+```bash title="Synopsis"
+opero-ext plan [package] [--package-id <id>] --server <mcp-url> [--org <organizationId>] [--json]
+```
+
+| Opcja | Domyślnie | Znaczenie |
+| --- | --- | --- |
+| `--package-id <id>` | Brak | Planuje zapisaną wersję (z `list`) zamiast folderu albo pliku zip. |
+
+Podaj folder albo zip, albo `--package-id`, ale nie oba naraz. Folder albo zip jest najpierw przesyłany, jak przy `push`.
+
+Plan wymienia uprawnienia z uzasadnieniami, to, co wersja dodaje, jej wyzwalacze, harmonogramy, webhooki, połączenie członka, uprawnienia paczki, bloki, akcje członków i linki, zmiany, utratę danych, problemy i skrót planu. Przy aktualizacji zaczyna od sekcji [listy zmian](/docs/pl/developer/extensions/reference/listing#the-changelog) nowszych od zainstalowanej wersji, pod nagłówkiem **New since the installed version**. Kończy się poleceniem `install` albo `upgrade` do uruchomienia za twoją zgodą.
+
+**Kody wyjścia.** `1`, gdy plan jest zablokowany. `2`, gdy podano i paczkę, i `--package-id`, albo żadne z nich.
+
+### install, upgrade [#install-upgrade]
+
+`install` i `upgrade` przesyłają, planują, wypisują plan, proszą o twoją [zgodę](#consent), a potem działają.
+
+```bash title="Synopsis"
+opero-ext install [package] [--package-id <id>] --server <mcp-url> [--org <organizationId>] \
+  [--plan-hash <hash>] [--yes] [--confirm-data-loss] [--json]
+opero-ext upgrade [package] [--package-id <id>] --server <mcp-url> [--org <organizationId>] \
+  [--plan-hash <hash>] [--yes] [--confirm-data-loss] [--json]
+```
+
+| Opcja | Domyślnie | Znaczenie |
+| --- | --- | --- |
+| `--package-id <id>` | Brak | Używa zapisanej wersji (z `list`) zamiast folderu albo pliku zip. |
+| `--plan-hash <hash>` | Brak | Zgoda na plan o tym skrócie. Polecenie działa bez pytania. |
+| `--yes` | Wyłączone | W terminalu: zgoda bez pytania y/N. |
+| `--confirm-data-loss` | Wyłączone | Potwierdza utratę danych z planu. W terminalu pomija pytanie, które prosi o wpisanie klucza rozszerzenia. |
+
+Oba przyjmują dowolną wersję, którą organizacja może zainstalować: jej własne paczki prywatne i udostępnione jej paczki z katalogu. Przed `upgrade` podnieś `version` w `extension.yaml`. Wyłączone rozszerzenie po aktualizacji pozostaje wyłączone.
+
+**Kody wyjścia.**
+
+| Kod | Kiedy |
 | --- | --- |
-| `--action <name>` | Akcja, którą uruchamia. Wymagana. Musi to być akcja paczki, która nie jest udostępniona jako krok, i akcja członka dokładnie wtedy, gdy `--for-each userConnection`. |
-| `--every <interval>` | `15m`, `30m`, `1h`, `2h`, `6h`, `12h` albo `24h`. Domyślnie `1h`. |
-| `--for-each <subject>` | `installation`, `company` albo `userConnection`. Domyślnie `company`. |
-| `--module <folder>` | Dodaje go do dołączonego modułu zamiast do manifestu. |
-| `--package <folder>` | Folder paczki, gdy uruchamiasz polecenie z innego miejsca. |
+| `1` | Plan jest zablokowany albo serwer odmówił. |
+| `2` | `--yes` bez terminala albo podano i paczkę, i `--package-id`, albo żadne z nich. |
+| `5` | Brak zgody. Zobacz [Zgoda](#consent). |
+| `6` | `install` dla rozszerzenia, które jest już zainstalowane: użyj `upgrade`. Ponowne wysłanie `install` po nieudanej instalacji ją wznawia. |
+| `6` | `upgrade` dla rozszerzenia, które nie jest zainstalowane: użyj `install`. |
+| `6` | Rewizja instalacji zmieniła się po tym, jak polecenie odczytało ją na początku. |
 
-Oba odmawiają nazwy, której paczka już używa, i paczki, która od początku nie jest poprawna.
+### docs [#docs]
 
-</Accordion>
-<Accordion title="add hook">
+`docs` otwiera dokumentację rozszerzeń w portalu deweloperskim Kodasoft w przeglądarce, z logowaniem przez Opero i w twoim języku Opero.
 
-```bash title="Terminal"
-opero-ext add hook order_updates --for-each company
+```bash title="Synopsis"
+opero-ext docs [path] --server <mcp-url> [--org <organizationId>] [--print] [--json]
 ```
 
-`add hook` zapisuje `hooks/<name>/hook.yaml` (nazwa z `-` zamiast `_`) z `verify: none`, `respond: 202` i przykładowym `body` do podmiany, oraz akcję o tej samej nazwie w `actions/<name>/`, ze skryptem, który czyta treść żądania, i testem z wejściem webhooka. Wpisuje oba foldery na listy. Instalacja nie tworzy adresów: administrator tworzy je w Opero. Zobacz [Webhooki](/docs/pl/developer/extensions/reference/hooks).
+| Opcja | Domyślnie | Znaczenie |
+| --- | --- | --- |
+| `path` | `extensions` | Strona portalu do otwarcia, na przykład `extensions/actions`. |
+| `--print` | Wyłączone | Wypisuje link zamiast otwierać przeglądarkę. Link działa raz, dopóki nie wygaśnie. |
 
-| Opcja | Znaczenie |
-| --- | --- |
-| `--for-each <subject>` | `installation`: jeden adres dla instalacji, albo `company`: osobny dla każdej firmy. Domyślnie `company`. |
-| `--typescript` | Pisze skrypt akcji w TypeScripcie (`run.ts`) zamiast w JavaScripcie. |
-| `--module <folder>` | Dodaje go do dołączonego modułu zamiast do manifestu. |
-| `--package <folder>` | Folder paczki, gdy uruchamiasz polecenie z innego miejsca. |
+Opero prosi Kodasoft Hub o bilet, który loguje cię do portalu na około pięć minut. Potem portal pamięta cię przez siedem dni. W Opero nic się nie zmienia.
 
-Odmawia nazwy, której paczka już używa dla webhooka albo akcji, folderu akcji, który już istnieje, i paczki, która od początku nie jest poprawna.
+Z `--json` pole `data` to `{ url, scopes, expiresAt, opened }`.
 
-</Accordion>
-<Accordion title="add block, add link">
+**Kody wyjścia.** `4` bez modułu Tworzenie rozszerzeń, uprawnienia `org.extensions.read` albo licencji online. `7`, gdy Kodasoft Hub nie odpowiada.
 
-```bash title="Terminal"
-opero-ext add block status_card
-opero-ext add link open_it
+## Polecenia narzędzia [#tool-commands]
+
+### guide [#guide]
+
+`guide` wypisuje cały cykl pracy dla agenta AI: logowanie, organizacje, polecenia po kolei, zasadę zgody, `--json`, kody wyjścia i rozwiązywanie problemów. Nie przyjmuje opcji i nie łączy się z serwerem.
+
+```bash title="Synopsis"
+opero-ext guide
 ```
 
-`add block` zapisuje `blocks/<name>/` (nazwę z `-` zamiast `_`) z plikami `block.yaml`, `block.html`, `block.css` i `tests.yaml` z jednym przypadkiem renderowania i wpisuje folder na listę. Skrypt dodajesz sam, razem z `permissions.pageScript`.
+### version [#version]
 
-`add link` zapisuje `links/<name>/link.yaml`, link do strony kontrahenta na `app.example.com`, który wymaga uprawnienia paczki `openLinks`, i wpisuje folder na listę. Paczka nie jest poprawna, dopóki nie zadeklarujesz hosta w `permissions.links` i uprawnienia w `permissions.company` albo nie zmienisz linku na własny; polecenie o tym przypomina.
+`version` wypisuje wersję, commit i kompilację, z których powstała, platformę, wbudowany Node.js i ścieżkę pliku wykonywalnego.
 
-| Opcja | Znaczenie |
-| --- | --- |
-| `--module <folder>` | Dodaje go do dołączonego modułu zamiast do manifestu. |
-| `--package <folder>` | Folder paczki, gdy uruchamiasz polecenie z innego miejsca. |
-
-Oba odmawiają nazwy, która nie składa się z małych liter, cyfr i `_`.
-
-</Accordion>
-<Accordion title="add form, add list, add page">
-
-```bash title="Terminal"
-opero-ext add form quick --object orders
-opero-ext add list all-orders --object orders
-opero-ext add page order-desk
+```bash title="Synopsis"
+opero-ext version [--json]
+opero-ext --version
 ```
 
-`add form` zapisuje `forms/<name>/` z plikiem `form.yaml`, z typami view, edit i create i zajmowaniem domyślnych miejsc obiektu, oraz `layout.yaml` z kartą zawierającą pierwsze pięć pól obiektu, i wpisuje folder na listę. Obiekt musi należeć do paczki.
+`opero-ext --version`, czyli `-V`, wypisuje samą wersję.
 
-`add list` zapisuje `lists/<name>/list.yaml` i wpisuje folder na listę: z `--object` listę na tym obiekcie z kolumną dla każdego z jego pierwszych pięciu pól, bez tej opcji listę na wbudowanym źródle `contractors`.
+### update [#update]
 
-`add page` zapisuje `pages/<name>/` z plikiem `page.yaml`, stroną obszaru roboczego, i pustym `layout.yaml` z komentarzem pokazującym, jak osadzić listę, i wpisuje folder na listę.
+`update` instaluje z Kodasoft Hub wydanie, które Kodasoft oznaczył jako najnowsze.
 
-| Opcja | Znaczenie |
-| --- | --- |
-| `--object <name>` | `add form`: obiekt paczki, na którym jest formularz. Wymagana. `add list`: obiekt paczki, który lista wyświetla. |
-| `--module <folder>` | Dodaje go do dołączonego modułu zamiast do manifestu. |
-| `--package <folder>` | Folder paczki, gdy uruchamiasz polecenie z innego miejsca. |
-
-Nazwa formularza składa się z małych liter, cyfr i `_`; nazwa listy albo strony to słowa z małych liter połączone `-`. `schema` zapisuje schematy edytora dla `form.yaml`, `list.yaml`, `page.yaml` i ich plików układu. Zobacz [Formularze, listy i strony](/docs/pl/developer/extensions/reference/screens).
-
-</Accordion>
-<Accordion title="validate, pack">
-
-```bash title="Terminal"
-opero-ext validate .
-opero-ext pack . --out hello.zip
+```bash title="Synopsis"
+opero-ext update [--version <x.y.z>] [--json]
 ```
 
-`validate` czyta folder albo zip tak, jak zrobi to Opero, i wypisuje każdy problem. Gdy poprawny folder ma już `.opero/` (zapisane przez `init` albo `add`), zapisuje tam ponownie typy skryptów i schematy dla edytora; do folderu bez `.opero/` nigdy go nie dodaje.
+| Opcja | Domyślnie | Znaczenie |
+| --- | --- | --- |
+| `--version <x.y.z>` | Najnowsze wydanie | Instaluje to wydanie, także starsze, aby się wycofać. |
 
-| Opcja | Znaczenie |
-| --- | --- |
-| `--out <file.zip>` | Tylko `pack`. Nazwa pliku zip. Domyślnie `<key>-<version>.zip`. |
-| `--json` | Tylko `validate`. Zobacz [Wynik w JSON](#json-output). |
+Nowa wersja dostaje własny folder, a polecenie od razu się na nią przełącza. Poprzednia wersja zostaje. Gdy masz już to wydanie, `update` o tym mówi.
 
-Zip zawiera tylko pliki, do których prowadzi `extension.yaml`, oraz [wizytówkę](/docs/pl/developer/extensions/reference/listing); TypeScript jest pakowany jako zbudowany `.js`. Ten sam folder zawsze daje ten sam zip, bajt w bajt. Gdy paczka ma obrazy wizytówki, `pack` wypisuje po rozmiarze zipa ich łączny rozmiar.
-
-Dla poprawnej paczki oba polecenia dopisują na stderr uwagi, które nie są problemami: że Opero nie pokazuje `README.md`, gdy paczka nie ma `listing/description.md`, oraz które obrazy wizytówki zajmują ponad połowę swojego limitu.
-
-</Accordion>
-<Accordion title="pull">
-
-```bash title="Terminal"
-opero-ext pull ./orders --server https://opero.example.com/mcp --org <organizationId> \
-  --key orders --name Orders --publisher "Your company" \
-  --select object:sales.orders --select block:order_summary
-```
-
-| Opcja | Znaczenie |
-| --- | --- |
-| `--key <key>` | Klucz paczki, bez przedrostka `x-`. Wymagany. |
-| `--name <name>` | Nazwa paczki. Wymagana. |
-| `--publisher <publisher>` | Wydawca paczki. Wymagany. |
-| `--version <version>` | Wersja paczki. Domyślnie `0.1.0`. |
-| `--select <kind:ref>` | Zasób do eksportu; powtórz dla każdego. Wymagany. `dictionary:<key>`, `object:<moduleKey>.<objectKey>`, `query:<key>`, `filter:<key>`, `block:<key>`, `form:<id>`, `list:<key>` albo `page:<slug>`. |
-| `--force` | Zapisuje do folderu, który nie jest pusty, nadpisując tylko pliki zapisywane przez eksport. |
-
-Folder musi być nowy albo pusty. Polecenie wypisuje, co zapisało, co dodało, bo potrzebuje tego wybrany zasób, co pominęło i dlaczego, oraz co musisz jeszcze napisać przed przesłaniem. Eksport opisuje strona [Zacznij od swojej organizacji](/docs/pl/developer/extensions/start-from-your-organization).
-
-</Accordion>
-<Accordion title="test, push">
-
-```bash title="Terminal"
-opero-ext test . --server https://opero.example.com/mcp --org <organizationId>
-opero-ext push . --server https://opero.example.com/mcp --org <organizationId>
-```
-
-`test` wypisuje jeden wiersz na przypadek; kolumna **Part** podaje akcję albo `block <name>` dla przypadku renderowania bloku. Wymaga modułu Tworzenie rozszerzeń.
-
-`push` sprawdza paczkę offline, a potem przesyła ją jako paczkę prywatną organizacji. Opero najpierw uruchamia te same kontrole i testy i niczego nie zapisuje, gdy się nie powiodą. Ponowne wysłanie tych samych bajtów zwraca zapisaną wersję; inne bajty dla istniejącej wersji są odrzucane (kod 6): podnieś `version` w `extension.yaml`.
-
-</Accordion>
-<Accordion title="list, plan">
-
-```bash title="Terminal"
-opero-ext list --server https://opero.example.com/mcp --org <organizationId>
-opero-ext plan . --server https://opero.example.com/mcp --org <organizationId>
-```
-
-`list` pokazuje zainstalowane rozszerzenia (klucz, wersję, status, czy działa i dlaczego nie, oraz rewizję) i każdą wersję, którą organizacja może zainstalować: jej własne paczki prywatne i udostępnione jej paczki z katalogu, każdą z identyfikatorem paczki.
-
-`plan` przesyła folder albo zip jak `push` albo bierze zapisaną wersję z `--package-id <id>` i wypisuje, co zrobiłaby instalacja albo aktualizacja do niej: uprawnienia z uzasadnieniami, to, co dodaje, wyzwalacze, harmonogramy, połączenie członka, uprawnienia paczki, bloki, akcje członków, linki, zmiany, utratę danych, problemy i skrót planu. Przy aktualizacji zaczyna od sekcji [listy zmian](/docs/pl/developer/extensions/reference/listing#the-changelog) nowszych od zainstalowanej wersji, pod nagłówkiem **New since the installed version**. Zablokowany plan kończy się kodem 1. Sam plan niczego nie zmienia.
-
-</Accordion>
-<Accordion title="install, upgrade">
-
-```bash title="Terminal"
-opero-ext install . --server https://opero.example.com/mcp --org <organizationId>
-opero-ext upgrade . --server https://opero.example.com/mcp --org <organizationId>
-```
-
-| Opcja | Znaczenie |
-| --- | --- |
-| `--package-id <id>` | Używa zapisanej wersji (z `list`) zamiast folderu albo pliku zip. |
-| `--plan-hash <hash>` | Zgoda na plan o tym skrócie; działa bez pytania. |
-| `--yes` | W terminalu: zgoda bez pytania y/N. |
-| `--confirm-data-loss` | `upgrade`: potwierdza utratę danych z planu. |
-
-Oba instalują dowolną wersję, którą organizacja może zainstalować: jej własne paczki prywatne i udostępnione jej paczki z katalogu. Ponowne wysłanie `install` wznawia nieudaną instalację; rozszerzenie, które jest już zainstalowane, kończy się kodem 6, więc użyj `upgrade`. Przed `upgrade` podnieś `version` w `extension.yaml`. Rewizja instalacji jest odczytywana na początku polecenia; jeśli w międzyczasie się zmieni, polecenie kończy się kodem 6. Wyłączone rozszerzenie po aktualizacji pozostaje wyłączone.
-
-</Accordion>
-</Accordions>
+**Kody wyjścia.** `1`, gdy wydanie jest niepodpisane, podpisane kluczem, którego narzędzie nie zna, albo jego archiwum nie zgadza się z manifestem; nic się nie zmienia. `7`, gdy nie da się połączyć z Kodasoft Hub.
 
 ## Zgoda [#consent]
 
-Instalacja albo aktualizacja przyznaje to, co wymienia plan: uprawnienia, o które prosi paczka, z ich uzasadnieniami, to, co dodaje, jej wyzwalacze, harmonogramy, webhooki, połączenie członka, uprawnienia paczki, bloki, akcje członków i linki, a przy aktualizacji także dane, które usuwa. Dlatego `install` i `upgrade` wypisują plan i działają tylko za twoją zgodą:
+Instalacja albo aktualizacja przyznaje to, co wymienia plan: uprawnienia, o które prosi paczka, z ich uzasadnieniami, to, co dodaje, jej wyzwalacze, harmonogramy, webhooki, połączenie członka, uprawnienia paczki, bloki, akcje członków i linki, a przy aktualizacji także dane, które usuwa. Dlatego `install` i `upgrade` wypisują plan i działają tylko za twoją zgodą.
 
-- **W terminalu** pytają o zgodę (y/N). Plan z utratą danych prosi też o wpisanie klucza rozszerzenia. `--yes` pomija tylko pierwsze pytanie.
-- **Bez terminala albo z `--json`** działają tylko z `--plan-hash <hash>` ze świeżego planu, a przy aktualizacji, która usuwa dane, także z `--confirm-data-loss`. Bez nich wypisują plan, niczego nie zmieniają i kończą się kodem 5.
-- **Skrót jest porównywany z planem utworzonym w tej chwili.** Jeśli od czasu, gdy go widziałeś, coś się zmieniło (paczka, organizacja, zainstalowana rewizja), skrót jest inny i polecenie kończy się kodem 5: zaplanuj ponownie.
+| Jak uruchamiasz | Co jest zgodą |
+| --- | --- |
+| W terminalu | Polecenie pyta y/N; `--yes` pomija to pytanie. Plan z utratą danych prosi też o wpisanie klucza rozszerzenia; `--confirm-data-loss` pomija to pytanie. |
+| Z `--plan-hash <hash>` | Polecenie działa bez pytania, gdy skrót jest równy skrótowi planu, który właśnie utworzyło. Plan z utratą danych wymaga też `--confirm-data-loss`. |
+| Bez terminala albo z `--json`, bez `--plan-hash` | Nic. Polecenie wypisuje plan, niczego nie zmienia i kończy się kodem 5. `--yes` jest tam błędem użycia (kod 2). |
+
+Skrót jest porównywany z planem utworzonym w tej chwili. Jeśli od czasu, gdy go widziałeś, coś się zmieniło (paczka, organizacja, zainstalowana rewizja), skrót jest inny i polecenie kończy się kodem 5: zaplanuj ponownie.
 
 Skrypt albo agent AI uruchamia więc `opero-ext plan . --json`, pokazuje ci plan i dopiero po twojej zgodzie uruchamia:
 
@@ -343,13 +477,13 @@ Zgoda zawsze należy do ciebie. Agent nie może podać `--plan-hash` planu, któ
 
 ## Wynik w JSON [#json-output]
 
-`--json` działa z `orgs`, `list`, `plan`, `install`, `upgrade`, `push`, `test`, `pull`, `validate`, `version` i `update`. Polecenie o nic wtedy nie pyta i wypisuje jeden dokument JSON:
+`--json` działa z `validate`, `orgs`, `list`, `pull`, `test`, `push`, `plan`, `install`, `upgrade`, `docs`, `version` i `update`. Polecenie o nic wtedy nie pyta i wypisuje jeden dokument JSON:
 
-```json title="Sukces"
+```json title="Success"
 { "ok": true, "command": "plan", "data": { "package": {}, "plan": {} } }
 ```
 
-```json title="Błąd"
+```json title="Failure"
 {
   "ok": false,
   "command": "install",
@@ -361,7 +495,9 @@ Zgoda zawsze należy do ciebie. Agent nie może podać `--plan-hash` planu, któ
 }
 ```
 
-`data` przy błędzie zawiera to, czego polecenie dowiedziało się wcześniej, na przykład plan do pokazania. Uwagi i ostrzeżenia trafiają na standardowe wyjście błędów. Decyzje podejmuj na podstawie kodu wyjścia, nie tekstu.
+`data` przy błędzie zawiera to, czego polecenie dowiedziało się wcześniej, na przykład plan do pokazania; gdy nie ma nic, pole jest pomijane. Błąd użycia nie ma `data`, a jego `command` to `null`, gdy nie rozpoznano żadnego polecenia.
+
+`reason` wynika z kodu wyjścia: `refused`, `usage`, `auth`, `module_unavailable`, `consent_required`, `conflict` albo `server`. Uwagi i ostrzeżenia trafiają na standardowe wyjście błędów. Decyzje podejmuj na podstawie kodu wyjścia, nie tekstu.
 
 ## Kody wyjścia [#exit-codes]
 
@@ -371,7 +507,7 @@ Zgoda zawsze należy do ciebie. Agent nie może podać `--plan-hash` planu, któ
 | `1` | Paczka albo serwer odmówiły. Problemy są wypisane (z `--json` w `errors`). | Popraw to, co wskazują. |
 | `2` | Błąd użycia: zły argument albo opcja, albo brak `--org`, gdy należysz do kilku organizacji. | Przeczytaj `--help`; podaj `--org`. |
 | `3` | Brak logowania, logowanie wygasło albo organizacja je odrzuciła (wymaga MFA albo SSO). | Uruchom `opero-ext login`. |
-| `4` | Organizacja nie ma modułu Tworzenie rozszerzeń albo licencja na niego nie pozwala. Potrzebują go tylko `test` i `pull`. | Poproś administratora o jego włączenie. |
+| `4` | Organizacja nie ma modułu Tworzenie rozszerzeń albo licencja na niego nie pozwala. Potrzebują go tylko `test`, `pull` i `docs`; `docs` potrzebuje też `org.extensions.read` i licencji online. | Poproś administratora o jego włączenie. |
 | `5` | Brak zgody: brak terminala i `--plan-hash`, `--plan-hash`, który nie jest skrótem bieżącego planu, niepotwierdzona utrata danych albo odmowa. | Zaplanuj ponownie, przejrzyj, wyraź zgodę. |
 | `6` | Konflikt: wersja już istnieje, instalacja zmieniła się od odczytu, rozszerzenie jest już (albo jeszcze nie jest) zainstalowane albo trwa inna operacja. | Podnieś wersję, użyj `upgrade` albo `install` albo uruchom ponownie. |
 | `7` | Nie udało się połączyć z serwerem albo serwer zawiódł. | Spróbuj później. |
@@ -380,26 +516,27 @@ Zgoda zawsze należy do ciebie. Agent nie może podać `--plan-hash` planu, któ
 
 Problem jest wypisywany jako kod, potem `file:line #/place`, a potem komunikat:
 
-```txt title="Wynik"
+```txt title="Output"
   rule.host_not_declared  actions/greet/rule.yaml:9 #/steps/0/config/url
     Host "api.httpbin.org" is not listed in permissions.network.
 ```
 
-Kontrola offline obejmuje pliki i ich strukturę, łącznie z zakresami danych, których potrzebuje każdy krok, oraz kluczami akcji, zapytaniami, obiektami i blokami, które wskazuje blok; tylko serwer może uruchomić testy i wyrenderować bloki. Pola linku na rekordzie wbudowanym także sprawdza serwer. SQL zapytania i typy pól obiektu sprawdza przegląd instalacji. [Kody błędów](/docs/pl/developer/extensions/error-codes) wymieniają wszystkie kody.
+| Kto sprawdza | Co |
+| --- | --- |
+| `validate`, offline | Pliki i ich strukturę, zakresy danych, których potrzebuje każdy krok, odwołania do obiektów w zapytaniu oraz klucze akcji, zapytania, obiekty i bloki, które wskazuje blok. |
+| Serwer, przy `test` i przesyłaniu | Testy i przypadki renderowania bloków. Pola linku na rekordzie wbudowanym. |
+| Przegląd instalacji, przy `plan` | SQL zapytania i typy pól obiektu. |
+
+[Kody błędów](/docs/pl/developer/extensions/error-codes) wymieniają wszystkie kody.
 
 ## Cykl pracy [#the-working-loop]
 
-<Steps>
-<Step>
-Zacznij od `init` albo od `pull` z własnej konfiguracji organizacji.
-</Step>
-<Step>
-Uruchamiaj `validate` po każdej zmianie. Działa offline i szybko, a w folderze utworzonym przez `init` utrzymuje typy w `.opero/` w zgodzie z twoimi deskryptorami.
-</Step>
-<Step>
-Uruchom `test`, gdy pliki są poprawne.
-</Step>
-<Step>
-Uruchom `plan`, aby zobaczyć, co zrobi paczka, a potem `install` albo, po podniesieniu wersji, `upgrade`. Możesz też uruchomić `push` albo przesłać zip z `pack` i zainstalować paczkę w Opero.
-</Step>
-</Steps>
+```bash title="Terminal"
+opero-ext init ./orders                  # or: opero-ext pull ./orders …
+opero-ext validate ./orders              # after every edit
+opero-ext test ./orders --server <mcp-url>
+opero-ext plan ./orders --server <mcp-url>
+opero-ext install ./orders --server <mcp-url>   # upgrade, after raising the version
+```
+
+`validate` działa offline i utrzymuje `.opero/` w zgodzie z twoimi deskryptorami. Możesz też uruchomić `push` albo przesłać zip z `pack` i zainstalować paczkę w Opero. Przez cały cykl prowadzi [samouczek](/docs/pl/developer/extensions/tutorial/start-the-package).

@@ -3,7 +3,7 @@ title: Data from each member's account
 description: "Build an Opero extension where each member connects their own account at a service, and a schedule brings each member's new data to the rules."
 ---
 
-Some data belongs to people, not companies: each member's activities in a fitness or travel service, for example. This guide builds **Member activities**. The organization enters the service's OAuth client once. Each member then connects their own account, and every hour a schedule reads each connected member's new activities with that member's token and raises the trigger **Activity synced** (`x-member-activities.activity`).
+Some data belongs to people, not companies: each member's activities in a fitness or travel service, for example. This guide builds **Member activities**. The organization enters the service's OAuth client once. Each member then connects their own account, and every hour a schedule reads each connected member's new activities with that member's token and raises the trigger **Activity synced** (`x-member-activities.activity`). It works like [Events from a service](/docs/en/developer/extensions/scheduled-events), with three differences: a member connection, a trigger that names the member, and a schedule that runs for each connected member. [Connections and secrets](/docs/en/developer/extensions/concepts/connections) explains both kinds of connection.
 
 ![What the install review shows about the schedule and the member accounts](/docs/developer/_assets/extensions/member-accounts/review-member-accounts.webp)
 
@@ -30,8 +30,6 @@ Some data belongs to people, not companies: each member's activities in a fitnes
     </Folder>
   </Folder>
 </Files>
-
-It works like [Events from a service](/docs/en/developer/extensions/scheduled-events), with three differences: a member connection, a trigger that names the member, and a schedule that runs for each connected member.
 
 <Steps>
 <Step>
@@ -120,7 +118,7 @@ edges: []
   succeeds: true
 ```
 
-See [HTTP Basic from the connection](/docs/en/developer/extensions/reference/connection-and-secrets#http-basic-from-the-connection).
+See [Connection and secrets](/docs/en/developer/extensions/reference/connection-and-secrets).
 </Step>
 
 <Step>
@@ -146,7 +144,7 @@ afterConnect:
     sandboxUserId: meta
 ```
 
-`client` takes the OAuth client from the connection's fields. `config.companyId` asks each member which company their data goes to. After the member agrees, `afterConnect` runs `register_member` and stores its `sandboxUserId` output as public information about the connection. See [member.yaml](/docs/en/developer/extensions/reference/member-connections#memberyaml).
+`client` takes the OAuth client from the connection's fields. `config.companyId` asks each member which company their data goes to. After the member agrees, `afterConnect` runs `register_member` and stores its `sandboxUserId` output as public information about the connection. See [Member connections](/docs/en/developer/extensions/reference/member-connections).
 </Step>
 
 <Step>
@@ -207,7 +205,7 @@ edges:
   returns: { sandboxUserId: "1234" }
 ```
 
-`{{ userConnection.accessToken }}` is the member's token, put in only while the request is sent. An action that uses it is a member action: it runs only for one member, never as a rule step. In a test, `userConnection` gives that token. See [Connecting: afterConnect](/docs/en/developer/extensions/reference/member-connections#connecting-afterconnect).
+`{{ userConnection.accessToken }}` is the member's token, put in only while the request is sent. An action that uses it is a member action: it runs only for one member, never as a rule step. In a test, `userConnection` gives that token. See [Secrets](/docs/en/developer/extensions/reference/values#secrets).
 </Step>
 
 <Step>
@@ -226,7 +224,7 @@ config:
   member: { type: text, label: Only this member, match: userId }
 ```
 
-The data carries the member (`userId`), and the filter **Only this member** lets a rule follow one person.
+The data carries the member (`userId`), and the filter **Only this member** lets a rule follow one person. See [Triggers](/docs/en/developer/extensions/reference/triggers).
 </Step>
 
 <Step>
@@ -325,7 +323,7 @@ Each member's events go to the company they chose, and dedupe remembers each mem
   credentialRevoked: true
 ```
 
-The second case shows a service that refuses the member's token. In a real run, nothing more runs for that member until they connect again. See [A refused token](/docs/en/developer/extensions/reference/member-connections#a-refused-token).
+The second case shows a service that refuses the member's token. In a real run, nothing more runs for that member until they connect again. See [Tests](/docs/en/developer/extensions/reference/tests).
 </Step>
 
 <Step>
@@ -389,21 +387,26 @@ Wrote …/member-activities-1.0.0.zip (6070 bytes)
 
 ## After install
 
-[Install the zip](/docs/en/extensions/install) as usual; installing connects no member. Then an administrator sets up the connection on the **Configuration** tab with the service's client ID and secret, tests it and activates it:
+[Install the zip](/docs/en/extensions/install) as usual; installing connects no member. Then the connection is set up and each member connects their own account:
+
+| Who | What they do |
+| --- | --- |
+| An administrator | Sets up the connection on the **Configuration** tab with the service's client ID and secret, tests it and activates it. |
+| Each member | While the extension is running, finds **Sandbox account** on **Connected apps** in their account settings. Presses **Connect**, signs in at the service and chooses the company that receives their data. |
+| A connected member | Opens the connection to see **Connected on**, **Last synced** and **What reaches Opero**. **Disconnect** removes it. |
+| A member whose connection stopped working | Finds it under **Needs attention**, with **Reconnect account**. |
+| An administrator | Follows the members on the extension's **Activity** tab, under [Connected members](/docs/en/extensions/after-install#connected-members). |
 
 ![The connection on the Configuration tab, asking for the OAuth client's ID and secret](/docs/developer/_assets/extensions/member-accounts/client-connection.webp)
-
-## What members do
-
-While the extension is running, each member finds **Sandbox account** on **Connected apps** in their account settings. A member presses **Connect**, signs in at the service, and chooses the company that receives their data. Opening the connection shows **Connected on**, **Last synced** and **What reaches Opero**, and **Disconnect** removes it. A connection that stopped working is listed under **Needs attention**, with **Reconnect account**.
-
-The administrator follows the members on the extension's **Activity** tab, under **Connected members**: see [Connected members](/docs/en/extensions/after-install#connected-members).
 
 ## Next
 
 <Cards>
   <Card title="Member connections" href="/docs/en/developer/extensions/reference/member-connections">
     Every key of member.yaml, beforeDisconnect, refused tokens and re-consent.
+  </Card>
+  <Card title="Connections and secrets" href="/docs/en/developer/extensions/concepts/connections">
+    How the organization's connection and member connections keep secrets.
   </Card>
   <Card title="A block, a button and a link" href="/docs/en/developer/extensions/blocks-and-actions">
     Let members run the package's actions from a block and a record.

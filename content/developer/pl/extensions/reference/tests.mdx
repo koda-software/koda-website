@@ -1,9 +1,9 @@
 ---
 title: Testy
-description: Napisz przypadki testowe, których potrzebuje każda akcja. Opisują wywołania i kroki danych akcji, a Opero uruchamia je offline przy każdym przesłaniu.
+description: Napisz przypadki testowe, których potrzebuje każda akcja, i sprawdź klucze przypadku, wymiany HTTP, efektu i zdarzenia oraz to, jak kończy się przypadek.
 ---
 
-Każda akcja ma co najmniej jeden przypadek testowy. Przypadek podaje wejście, opisuje wywołania HTTP i kroki danych, które akcja ma wykonać, i mówi, jak się kończy. Opero uruchamia wszystkie przypadki przy przesłaniu, a na żądanie przez `opero-ext test`, niczego nie wysyłając przez sieć, nie odczytując ani nie zapisując żadnych danych i nie uruchamiając żadnej reguły. [Część 3 samouczka](/docs/pl/developer/extensions/tutorial/check-and-pack) je uruchamia.
+Każda akcja ma co najmniej jeden przypadek testowy. Przypadek podaje wejście, opisuje wywołania HTTP i kroki danych, które akcja ma wykonać, i mówi, jak się kończy. Plik testów wskazuje `tests` w [action.yaml](/docs/pl/developer/extensions/reference/actions). Opero uruchamia wszystkie przypadki przy przesłaniu, a na żądanie przez `opero-ext test`. Nic nie jest wysyłane przez sieć, żadne dane nie są odczytywane ani zapisywane i żadna reguła się nie zaczyna. [Część 3 samouczka](/docs/pl/developer/extensions/tutorial/check-and-pack) je uruchamia.
 
 ```yaml title="actions/greet/tests.yaml"
 - name: the greeting is sent
@@ -28,18 +28,19 @@ Każda akcja ma co najmniej jeden przypadek testowy. Przypadek podaje wejście, 
 
 ## Przypadek testowy [#a-test-case]
 
-Plik testów to lista przypadków. Każdy przypadek ma nazwę, to, z czym działa akcja, i dokładnie jeden [wynik](#how-a-case-ends).
+Plik testów to lista przypadków. Każdy przypadek ma nazwę, to, z czym działa akcja, i dokładnie jeden [wynik](#how-a-case-ends). Każdy inny klucz jest odrzucany.
 
 <TypeTable
   type={{
     name: {
       type: 'string',
-      description: 'Widoczna w wynikach, do 200 znaków.',
+      description: 'Widoczna w wynikach, od 1 do 200 znaków.',
       required: true,
     },
     input: {
       type: 'object',
-      description: 'Wejście akcji. Musi pasować do pól wejściowych. Pomiń, gdy akcja nie ma wejścia.',
+      description: 'Wejście akcji. Musi pasować do pól wejściowych.',
+      default: '{}',
     },
     settings: {
       type: 'object',
@@ -47,61 +48,119 @@ Plik testów to lista przypadków. Każdy przypadek ma nazwę, to, z czym dział
     },
     connection: {
       type: 'object',
-      description: 'Pola danych uwierzytelniających, dla paczki z połączeniem.',
+      description: 'Wartości pól danych uwierzytelniających połączenia. Czyta je {{ connection.<field> }}. Bez klucza config.',
     },
     companyId: {
       type: 'string | null',
       description: 'Firma, dla której działa przypadek, dla paczek z danymi uwierzytelniającymi firm.',
+      default: 'null',
     },
     http: {
       type: 'exchange[]',
       description: 'Wywołania HTTP akcji, po kolei, do 50. Zobacz Wymiany HTTP.',
+      default: '[]',
     },
     effects: {
       type: 'effect[]',
-      description: 'Kroki danych i wiadomości akcji, po kolei, do 50. Tylko w paczce z zakresami danych.',
+      description: 'Kroki danych i wiadomości akcji, po kolei, do 50. Tylko w paczce z zakresami danych. Zobacz Kroki danych i wiadomości.',
+      default: '[]',
     },
     events: {
-      type: '{ event, key?, data? }[]',
-      description: 'Zdarzenia, które akcja musi zgłosić, po kolei, do 500. Tylko dla akcji, która zgłasza zdarzenia.',
+      type: 'event[]',
+      description: 'Zdarzenia, które akcja musi zgłosić, po kolei, do 500. Niepusta lista tylko dla akcji, która zgłasza zdarzenia. Zobacz Zdarzenia.',
+      default: 'niesprawdzane',
     },
     seen: {
-      type: '{ event, key, data }[]',
-      description: 'Co Opero pamięta już do deduplikacji, gdy przypadek się zaczyna, do 500.',
+      type: 'seen[]',
+      description: 'Co Opero pamięta już do deduplikacji, gdy przypadek się zaczyna, do 500. Zobacz Zdarzenia.',
+      default: '[]',
     },
     userConnection: {
-      type: 'object',
-      description: 'Wartości członka, jako teksty. Tylko dla akcji członka.',
+      type: 'object of texts',
+      description: 'Wartości członka. Tylko dla akcji członka. Zobacz Akcje członka.',
     },
     record: {
       type: '{ type, id, object? }',
-      description: 'Rekord, dla którego działa akcja bloku albo polecenie rekordu, odczytywany jako trigger.record. type to custom_record, contractor, sales_invoice, cost_invoice, budget albo helpdesk_ticket; object wskazuje obiekt paczki.',
+      description: 'Rekord, dla którego działa akcja bloku albo polecenie rekordu. Zobacz Rekord.',
     },
   }}
 />
 
 ## Wymiany HTTP [#http-exchanges]
 
-Każdy wpis `http` to `request`, które akcja musi wysłać jako następne, i `response`, które dostaje w odpowiedzi.
+Każdy wpis `http` to żądanie, które akcja musi wysłać jako następne, i odpowiedź, którą dostaje.
 
-| Klucz | Znaczenie |
-| --- | --- |
-| `request.method` | `GET`, `POST`, `PUT`, `PATCH` albo `DELETE`. Wymagane. |
-| `request.url` | Cały adres `https://`, z parametrami zapytania. Wymagane. |
-| `request.headers` | Nagłówki, które muszą zostać wysłane z tymi wartościami. Nazwy pasują bez względu na wielkość liter; pominięte nagłówki nie są porównywane. |
-| `request.body` | Treść, porównywana dokładnie, gdy jest podana. Treść JSON jest porównywana jako JSON. |
-| `response.status` | Status, który dostaje akcja, od `100` do `599`. Wymagane. |
-| `response.headers`, `response.body` | Co jeszcze dostaje akcja. |
+<TypeTable
+  type={{
+    request: {
+      type: 'object',
+      description: 'Co akcja musi wysłać.',
+      required: true,
+    },
+    response: {
+      type: 'object',
+      description: 'Co akcja dostaje w odpowiedzi.',
+      required: true,
+    },
+  }}
+/>
 
-Wartości, które Opero wstawia za sekrety, są w żądaniu przed porównaniem, więc przypadek sprawdza `Bearer test-token` z `token`, który podaje w `connection`.
+### request [#request]
+
+<TypeTable
+  type={{
+    method: {
+      type: 'string',
+      description: 'GET, POST, PUT, PATCH albo DELETE.',
+      required: true,
+    },
+    url: {
+      type: 'string',
+      description: 'Cały adres URL, z parametrami zapytania. Zaczyna się od https://.',
+      required: true,
+    },
+    headers: {
+      type: 'object of texts',
+      description: 'Nagłówki, które muszą zostać wysłane z tymi wartościami. Nazwy pasują bez względu na wielkość liter. Pominięte nagłówki nie są porównywane.',
+    },
+    body: {
+      type: 'any',
+      description: 'Treść, porównywana dokładnie, gdy jest podana. Treść, którą akcja wysyła jako JSON, jest porównywana jako JSON.',
+    },
+  }}
+/>
+
+### response [#response]
+
+<TypeTable
+  type={{
+    status: {
+      type: 'integer',
+      description: 'Status, który dostaje akcja, od 100 do 599.',
+      required: true,
+    },
+    headers: {
+      type: 'object of texts',
+      description: 'Nagłówki odpowiedzi.',
+    },
+    body: {
+      type: 'any',
+      description: 'Treść odpowiedzi.',
+    },
+  }}
+/>
+
+Wartość nagłówka jest tekstem. Liczbę ujmij w cudzysłów: `retry-after: "30"`.
+
+Wartości, które Opero wstawia za sekrety, są w żądaniu przed porównaniem. Przypadek sprawdza więc `Bearer test-token` z `token`, który podaje w `connection`.
 
 ## Ustawienia w przypadku [#settings-in-a-case]
 
-Ustawienia przypadku, z zastosowanymi wartościami domyślnymi, muszą pasować do `settings.yaml`. Wymagane ustawienie bez wartości domyślnej trzeba więc podać w każdym przypadku, także w przypadkach akcji, które go nie czytają. Zobacz [Ustawienia w testach](/docs/pl/developer/extensions/reference/settings#settings-in-tests).
+Ustawienia przypadku, z zastosowanymi wartościami domyślnymi, muszą pasować do `settings.yaml`. Wymagane ustawienie bez wartości domyślnej trzeba więc podać w każdym przypadku, także w przypadkach akcji, które go nie czytają. Zobacz [Ustawienia](/docs/pl/developer/extensions/reference/settings#settings-in-tests).
 
 ## Kroki danych i wiadomości [#data-and-messaging-steps]
 
-Gdy reguła akcji używa [kroków danych](/docs/pl/developer/extensions/reference/data-steps), przypadek opisuje je w `effects`, tak jak `http` opisuje wywołania. Żaden rekord nie jest odczytywany ani zapisywany i nic nie jest wysyłane: każdy krok jest porównywany ze swoim efektem i zwraca jego `response`.
+Gdy reguła akcji używa [kroków danych](/docs/pl/developer/extensions/reference/data-steps), przypadek opisuje je w `effects`, tak jak `http` opisuje wywołania. Żaden rekord nie jest odczytywany ani zapisywany i nic nie jest wysyłane. Każdy krok jest porównywany ze swoim efektem i zwraca jego `response`.
 
 ```yaml title="actions/sync-order/tests.yaml"
 - name: the open order gets the status the carrier answers
@@ -125,17 +184,37 @@ Gdy reguła akcji używa [kroków danych](/docs/pl/developer/extensions/referenc
   succeeds: true
 ```
 
-| Klucz | Znaczenie |
-| --- | --- |
-| `request.step` | Typ kroku: `FETCH_RECORDS`, `CREATE_RECORD`, `UPDATE_RECORD`, `RUN_QUERY`, `UPDATE_CONTRACTOR`, `SEND_EMAIL`, `SEND_NOTIFICATION` albo `GENERATE_DOCUMENT`. Wymagany. |
-| Inne klucze `request` | Klucze ustawień kroku, porównywane z tym, co krok dostał po wypełnieniu szablonów. Pominięte klucze nie są porównywane. |
-| `response` | Co zwraca krok, w kształcie, który zwraca prawdziwy krok. Pomiń dla `UPDATE_RECORD`, `UPDATE_CONTRACTOR` i `SEND_EMAIL`, które niczego nie zwracają. |
+<TypeTable
+  type={{
+    request: {
+      type: 'object',
+      description: 'Krok, który akcja musi wykonać jako następny.',
+      required: true,
+    },
+    'request.step': {
+      type: 'string',
+      description: 'Typ kroku: FETCH_RECORDS, CREATE_RECORD, UPDATE_RECORD, RUN_QUERY, UPDATE_CONTRACTOR, SEND_EMAIL, SEND_NOTIFICATION albo GENERATE_DOCUMENT.',
+      required: true,
+    },
+    'request.<config key>': {
+      type: 'any',
+      description: 'Klucz konfiguracji kroku, porównywany z tym, co krok dostał po wypełnieniu szablonów. Pominięte klucze nie są porównywane.',
+    },
+    response: {
+      type: 'any',
+      description: 'Co zwraca krok, w kształcie, który zwraca prawdziwy krok. Pomiń dla UPDATE_RECORD, UPDATE_CONTRACTOR i SEND_EMAIL, które niczego nie zwracają.',
+      default: 'null',
+    },
+  }}
+/>
 
 `effects` i `http` to dwie osobne listy, każda w kolejności, w jakiej używa ich akcja. Efekt `RUN_QUERY` wskazuje zapytanie po jego zainstalowanym kluczu, tak jak reguła: `queryKey: x_orders_ext_orders_by_day`. Każdy krok jest sprawdzany z zakresami danych paczki, zanim dostanie swój efekt, więc test nie przejdzie z krokiem, na który zakresy nie pozwalają.
 
+Klucze konfiguracji i wynik każdego kroku są w [Spisie kroków](/docs/pl/developer/extensions/reference/steps).
+
 ## Zdarzenia [#events]
 
-Dla akcji, której reguła używa [`EMIT_EVENT`](/docs/pl/developer/extensions/reference/raising-events), `events` wymienia zdarzenia, które uruchomienie musi zgłosić, a `seen` mówi, co Opero już pamięta, gdy przypadek się zaczyna, żeby przetestować deduplikację.
+Dla akcji, której reguła używa [`EMIT_EVENT`](/docs/pl/developer/extensions/reference/raising-events), `events` wymienia zdarzenia, które uruchomienie musi zgłosić. `seen` mówi, co Opero już pamięta, gdy przypadek się zaczyna, żeby przetestować deduplikację.
 
 ```yaml title="actions/sync-orders/tests.yaml"
 - name: an order seen before, unchanged, raises nothing
@@ -153,18 +232,59 @@ Dla akcji, której reguła używa [`EMIT_EVENT`](/docs/pl/developer/extensions/r
   returns: { emitted: 0, unchanged: 1 }
 ```
 
-| Klucz | Znaczenie |
-| --- | --- |
-| `events[].event` | Nazwa wyzwalacza. Wymagana. |
-| `events[].key` | Klucz elementu. Porównywany, gdy jest podany. |
-| `events[].data` | Dane zdarzenia. Porównywane dokładnie, gdy są podane. |
-| `seen[]` | `event`, `key` i `data` elementu w takiej postaci, w jakiej był ostatnio zgłoszony. Element z tym samym kluczem i tymi samymi danymi jest niezmieniony. |
+Wpis `events`:
 
-`events` jest porównywane po kolei. `events: []` mówi, że uruchomienie niczego nie zgłasza; przypadek bez `events` w ogóle nie sprawdza zdarzeń. Każde zgłoszone zdarzenie jest sprawdzane z danymi wyzwalacza, tak jak w prawdziwym uruchomieniu. Nic nie trafia do kolejki i żadna reguła się nie zaczyna. Akcja, która zgłasza zdarzenia, potrzebuje co najmniej jednego przypadku z niepustym `events`.
+<TypeTable
+  type={{
+    event: {
+      type: 'string',
+      description: 'Nazwa wyzwalacza paczki.',
+      required: true,
+    },
+    key: {
+      type: 'string | number',
+      description: 'Klucz elementu. Porównywany jako tekst, gdy jest podany.',
+    },
+    data: {
+      type: 'object',
+      description: 'Dane zdarzenia. Porównywane dokładnie, gdy są podane.',
+    },
+  }}
+/>
+
+Wpis `seen`:
+
+<TypeTable
+  type={{
+    event: {
+      type: 'string',
+      description: 'Nazwa wyzwalacza paczki.',
+      required: true,
+    },
+    key: {
+      type: 'string | number',
+      description: 'Klucz elementu zgłoszonego wcześniej.',
+      required: true,
+    },
+    data: {
+      type: 'object',
+      description: 'Element w takiej postaci, w jakiej był ostatnio zgłoszony. Element z tym samym kluczem i tymi samymi danymi jest niezmieniony.',
+      required: true,
+    },
+  }}
+/>
+
+| Przypadek z | Sprawdza |
+| --- | --- |
+| `events: [ … ]` | Uruchomienie zgłasza dokładnie te zdarzenia, w tej kolejności. |
+| `events: []` | Uruchomienie niczego nie zgłasza. |
+| Bez `events` | Nic, co dotyczy zdarzeń. |
+
+Każde zgłoszone zdarzenie jest sprawdzane z danymi wyzwalacza, tak jak w prawdziwym uruchomieniu. Nic nie trafia do kolejki i żadna reguła się nie zaczyna. Akcja, która zgłasza zdarzenia, potrzebuje co najmniej jednego przypadku z niepustym `events`.
 
 ## Akcje członka [#member-actions]
 
-[Akcja członka](/docs/pl/developer/extensions/reference/member-connections#the-members-values-in-rules) używa `{{ userConnection.<field> }}`. Jej przypadek podaje te wartości w `userConnection` oraz `input`, które przekazuje zaczep albo harmonogram.
+[Akcja członka](/docs/pl/developer/extensions/reference/member-connections) używa `{{ userConnection.<field> }}`. Jej przypadek podaje te wartości w `userConnection` oraz `input`, które przekazuje zaczep albo harmonogram.
 
 ```yaml title="actions/sync-member/tests.yaml"
 - name: a revoked token
@@ -182,25 +302,71 @@ Dla akcji, której reguła używa [`EMIT_EVENT`](/docs/pl/developer/extensions/r
   credentialRevoked: true
 ```
 
-`userConnection` przyjmuje `accessToken`, `refreshToken` i wyjścia `secret` z `afterConnect`. `credentialRevoked: true` to wynik, gdy żądanie z tokenem członka dostało odpowiedź `401`; w prawdziwym uruchomieniu dla tego członka nic więcej się wtedy nie uruchamia, dopóki [nie połączy się ponownie](/docs/pl/developer/extensions/reference/member-connections#a-refused-token). Odpowiedź `401` na żądanie bez tokenu członka to zwykły błąd: oczekuj `fails: { status: 401 }`.
+| Klucz `userConnection` | Zawiera |
+| --- | --- |
+| `accessToken` | Token dostępu członka, jako tekst. |
+| `refreshToken` | Token odświeżania członka, jako tekst. |
+| Wyjście `secret` z `afterConnect` | Tę wartość, jako tekst. |
+
+Każdy inny klucz jest odrzucany. `credentialRevoked: true` to wynik, gdy żądanie z tokenem członka dostało odpowiedź `401`. W prawdziwym uruchomieniu dla tego członka nic więcej się wtedy nie uruchamia, dopóki [nie połączy się ponownie](/docs/pl/developer/extensions/reference/member-connections#a-refused-token). Odpowiedź `401` na żądanie bez tokenu członka to zwykły błąd: oczekuj `fails: { status: 401 }`.
+
+## Rekord [#the-record]
+
+`record` to rekord, dla którego działa [akcja bloku albo polecenie rekordu](/docs/pl/developer/extensions/reference/member-actions). Reguła czyta go jako [`trigger.record`](/docs/pl/developer/extensions/reference/values#record-company-user-and-organization).
+
+<TypeTable
+  type={{
+    type: {
+      type: 'string',
+      description: 'custom_record, contractor, sales_invoice, cost_invoice, budget albo helpdesk_ticket.',
+      required: true,
+    },
+    id: {
+      type: 'string',
+      description: 'Id rekordu. Niepuste.',
+      required: true,
+    },
+    object: {
+      type: 'string',
+      description: 'Dla custom_record: nazwa obiektu paczki.',
+    },
+  }}
+/>
 
 ## Przypadki renderowania bloków [#block-render-cases]
 
-Każdy [blok](/docs/pl/developer/extensions/reference/blocks#render-tests) ma własny `tests.yaml` z przypadkami renderowania: danymi wejściowymi i wierszami do renderowania oraz tekstami, które HTML musi zawierać albo których nie może zawierać. Opero renderuje je przy przesłaniu, po przypadkach akcji, w tych samych limitach.
+Każdy [blok](/docs/pl/developer/extensions/reference/blocks#render-tests) ma własny `tests.yaml` z przypadkami renderowania: danymi wejściowymi i wierszami do renderowania oraz tekstami, które HTML musi zawierać albo których nie może zawierać. Opero renderuje je przy przesłaniu, po przypadkach akcji, w tych samych limitach. Ich klucze opisuje strona [Bloki](/docs/pl/developer/extensions/reference/blocks#render-tests).
 
 ## Jak kończy się przypadek [#how-a-case-ends]
 
-Każdy przypadek ma dokładnie jeden wynik:
+Każdy przypadek ma dokładnie jeden z tych kluczy.
 
-| Wynik | Przechodzi, gdy |
-| --- | --- |
-| `returns: <output>` | Akcja zwraca dokładnie ten wynik. |
-| `succeeds: true` | Akcja kończy się bez błędu, niezależnie od tego, co zwraca. |
-| `fails: true` | Akcja kończy się błędem. |
-| `fails: { status: 409 }` | Akcja kończy się błędem, bo usługa odpowiedziała tym statusem. |
-| `rateLimited: true` | Usługa odpowiedziała `429`. |
-| `rateLimited: { status: 429 }` | To samo, z wpisanym statusem. |
-| `credentialRevoked: true` | Akcja członka: żądanie, które niosło token członka, dostało odpowiedź `401`. |
+<TypeTable
+  type={{
+    returns: {
+      type: 'any',
+      description: 'Przechodzi, gdy akcja zwraca dokładnie ten wynik.',
+    },
+    succeeds: {
+      type: 'true',
+      description: 'Przechodzi, gdy akcja kończy się bez błędu, niezależnie od tego, co zwraca.',
+    },
+    fails: {
+      type: 'true | { status }',
+      description: 'Przechodzi, gdy akcja kończy się błędem. Z { status: 409 } tylko wtedy, gdy nieudane wywołanie dostało ten status.',
+    },
+    rateLimited: {
+      type: 'true | { status }',
+      description: 'Przechodzi, gdy usługa odpowiedziała 429. { status: 429 } zapisuje status wprost.',
+    },
+    credentialRevoked: {
+      type: 'true',
+      description: 'Tylko akcja członka. Przechodzi, gdy żądanie, które niosło token członka, dostało odpowiedź 401.',
+    },
+  }}
+/>
+
+`status` to liczba całkowita od 100 do 599.
 
 <Tabs items={['Sukces', 'Błąd', 'Limit zapytań', 'Bez sieci']}>
 <Tab value="Sukces">
@@ -258,14 +424,15 @@ Skrypt, który niczego nie wywołuje, nie potrzebuje listy `http`:
 
 ## Kiedy przypadek nie przechodzi [#when-a-case-fails]
 
-Nieudany przypadek jest wskazywany przez plik i pozycję, np. `actions/greet/tests.yaml#/0`, a przy wymianie albo efekcie przez miejsce wewnątrz niego, np. `…#/0/http/1`. Każdy nieudany przypadek paczki jest zgłaszany w jednym przebiegu. Kody wymienia sekcja [Problemy](#problems).
+Nieudany przypadek jest wskazywany przez plik i pozycję, np. `actions/greet/tests.yaml#/0`. Wymiana albo efekt są wskazywane przez miejsce wewnątrz przypadku, np. `…#/0/http/1`. Każdy nieudany przypadek paczki jest zgłaszany w jednym przebiegu. Przy odczycie paczki zgłaszany jest tylko pierwszy problem każdego przypadku. Kody wymienia sekcja [Problemy](#problems).
 
 ## Limity [#limits]
 
 | Co | Limit |
 | --- | --- |
-| Przypadki na akcję | Od 1 do 50 |
+| Przypadki na akcję | Od 1 do 50, we wszystkich jej plikach testów |
 | Przypadki na paczkę | 200, przypadki akcji i renderowania bloków razem |
+| Nazwa przypadku | 200 znaków |
 | Wymiany i efekty na przypadek | Po 50 |
 | `events` i `seen` na przypadek | Po 500 |
 | Czas na przypadek | 10 sekund |
@@ -273,7 +440,7 @@ Nieudany przypadek jest wskazywany przez plik i pozycję, np. `actions/greet/tes
 
 ## Kilka plików testów [#several-test-files]
 
-`tests` w `action.yaml` może wskazywać folder zamiast pliku. Każdy plik `.yaml` bezpośrednio w tym folderze jest wtedy plikiem testów:
+`tests` w `action.yaml` wskazuje plik, gdy kończy się na `.yaml`. Każda inna wartość wskazuje folder:
 
 <Files>
   <Folder name="actions" defaultOpen>
@@ -292,16 +459,28 @@ Nieudany przypadek jest wskazywany przez plik i pozycję, np. `actions/greet/tes
 tests: tests/
 ```
 
+Każdy plik `.yaml` bezpośrednio w tym folderze jest plikiem testów, czytanym w kolejności nazw plików. Plik `.yml` i plik w podfolderze nie są czytane.
+
 ## Problemy [#problems]
 
 Przy odczycie paczki, przez `opero-ext validate` i przy przesłaniu:
 
 | Kod | Przyczyna | Rozwiązanie |
 | --- | --- | --- |
-| `test.invalid` | Przypadek w złym kształcie, bez wyniku albo z dwoma, wejście niepasujące do pól wejściowych, ustawienia niepasujące do `settings.yaml`, podane bez niego albo w `connection.config`, `effects` bez zakresów danych, `events` lub `seen` przy akcji, która niczego nie zgłasza, `userConnection` albo `credentialRevoked` przy akcji, która nie jest akcją członka, albo ponad 50 przypadków. | Popraw przypadek tak, jak mówi komunikat. |
-| `action.missing_test` | Akcja bez przypadku. | Napisz przypadek. |
+| `test.invalid` | Przypadek w złym kształcie: nieznany klucz, brak `name`, URL, który nie zaczyna się od `https://`, wartość nagłówka, która nie jest tekstem, status spoza zakresu od 100 do 599. | Sprawdź przypadek z tabelami wyżej. |
+| `test.invalid` | Brak wyniku albo więcej niż jeden. | Podaj dokładnie jeden. |
+| `test.invalid` | `input`, które nie pasuje do pól wejściowych. | Popraw wejście. |
+| `test.invalid` | Ustawienia, które nie pasują do `settings.yaml`, są podane bez niego albo w `connection.config`. | Podaj każde wymagane ustawienie w `settings`. |
+| `test.invalid` | `effects` w paczce bez zakresów danych. | Zadeklaruj zakres albo usuń efekty. |
+| `test.invalid` | Niepuste `events` albo `seen` przy akcji, która nie zgłasza zdarzeń. | Usuń je. |
+| `test.invalid` | `userConnection` albo `credentialRevoked` przy akcji, która nie jest akcją członka, albo klucz `userConnection`, który nie jest wartością członka. | Użyj `accessToken`, `refreshToken` albo wyjścia `secret` z `afterConnect`. |
+| `test.invalid` | Ponad 50 przypadków jednej akcji. | Usuń część przypadków. |
+| `action.missing_test` | Akcja bez przypadku albo folder `tests` bez pliku `.yaml`. | Napisz przypadek. |
 | `event.unknown` | `events` albo `seen` wskazuje wyzwalacz, którego paczka nie ma. | Popraw nazwę. |
 | `test.event_untested` | Żaden przypadek akcji, która zgłasza zdarzenia, nie wymienia oczekiwanych zdarzeń. | Dodaj przypadek z niepustym `events`. |
+| `file.invalid_yaml` | Plik testów, którego nie da się odczytać jako YAML albo który nie jest listą na najwyższym poziomie. | Zapisz przypadki jako listę. |
+| `layout.invalid_path` | `tests` wychodzi poza folder akcji, ma ponad 200 znaków albo inne znaki. | Wskaż plik albo folder w folderze akcji. |
+| `manifest.missing_file` | `tests` wskazuje plik `.yaml`, którego nie ma w paczce. | Dodaj plik albo popraw nazwę. |
 
 Przy uruchamianiu przypadków, przy przesłaniu i w `opero-ext test`:
 

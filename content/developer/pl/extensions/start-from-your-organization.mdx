@@ -1,14 +1,14 @@
 ---
 title: Zacznij od swojej organizacji
-description: "Zamień konfigurację, którą Twoja organizacja już zbudowała, w paczkę rozszerzenia poleceniem opero-ext pull, dokończ ją i zainstaluj w innej organizacji."
+description: "Zamień konfigurację, którą twoja organizacja już zbudowała, w paczkę rozszerzenia poleceniem opero-ext pull i zainstaluj ją w innej organizacji."
 ---
 
-Gdy twoja organizacja ma już to, co paczka ma wnosić, nie musisz pisać tego od nowa. `opero-ext pull` eksportuje własną konfigurację organizacji do nowego folderu paczki. Potem dopisujesz to, co możesz napisać tylko ty (opis, testy, uzasadnienia uprawnień), sprawdzasz paczkę i instalujesz ją w innej organizacji.
+Gdy twoja organizacja ma już to, co paczka ma wnosić, nie musisz pisać tego od nowa. `opero-ext pull` eksportuje własną konfigurację organizacji do nowego folderu paczki. Potem dopisujesz to, co możesz napisać tylko ty (opis, testy i uzasadnienia uprawnień), i instalujesz paczkę w innej organizacji.
 
 ## Czego potrzebujesz [#what-you-need]
 
 - Włączonego w organizacji modułu **Tworzenie rozszerzeń**. Bez niego `pull` kończy się kodem 4.
-- Uprawnienia `org.extensions.create` oraz uprawnienia do odczytu każdego rodzaju, który eksportujesz: słowników, modułów własnych (dla obiektów i formularzy), zapisanych zapytań, skryptów własnych (dla filtrów), bloków własnych, list własnych albo stron. Brak któregoś kończy się odmową z kodem `EXTENSION_PERMISSION_MISSING`, który je wskazuje.
+- Uprawnienia `org.extensions.create` oraz uprawnienia do odczytu każdego rodzaju, który eksportujesz: słowników, modułów własnych (dla obiektów i formularzy), zapisanych zapytań, skryptów własnych (dla filtrów), bloków własnych, list własnych albo stron. Brak któregoś kończy się odmową z kodem `EXTENSION_PERMISSION_MISSING` (kod wyjścia 1), który je wskazuje.
 - `opero-ext` zalogowanego do twojego Opero. Zobacz [Narzędzie wiersza poleceń](/docs/pl/developer/extensions/reference/cli#signing-in).
 
 ## Co można wyeksportować [#what-can-be-exported]
@@ -20,11 +20,11 @@ Gdy twoja organizacja ma już to, co paczka ma wnosić, nie musisz pisać tego o
 | `query:<key>` | `queries/<name>/query.yaml` i `query.sql` | Nazwy tabel w SQL stają się odwołaniami `{{object.<name>}}`. |
 | `filter:<key>` | `filters/<name>/filter.yaml` i jego skrypt | Klucz skryptu filtra szablonu. Gdy brakuje opisu, zastępuje go nazwa skryptu. |
 | `block:<key>` | `blocks/<name>/` z `block.yaml`, HTML, CSS i skryptem | Blok ze skryptem dostaje `permissions.pageScript` bez uzasadnienia. |
-| `form:<id>` | `forms/<name>/form.yaml` i `layout.yaml` | Formularz po identyfikatorze, z opublikowanym układem, typami i domyślnymi miejscami, które zajmuje. Formularze publiczne nie są eksportowane. |
-| `list:<key>` | `lists/<name>/list.yaml` | Jej konfiguracja i akcje `OPEN_LINK`. |
-| `page:<slug>` | `pages/<name>/page.yaml` i `layout.yaml` | Tylko strony obszaru roboczego. Tytuł i opis zachowują tłumaczenia, zapisane w `locales/`. |
+| `form:<id>` | `forms/<name>/form.yaml` i `layout.yaml` | [Formularz](/docs/pl/developer/extensions/reference/forms) po identyfikatorze, z opublikowanym układem, typami i domyślnymi miejscami, które zajmuje. Formularze publiczne nie są eksportowane. |
+| `list:<key>` | `lists/<name>/list.yaml` | Konfiguracja [listy](/docs/pl/developer/extensions/reference/lists) i jej akcje `OPEN_LINK`. |
+| `page:<slug>` | `pages/<name>/page.yaml` i `layout.yaml` | Tylko [strony](/docs/pl/developer/extensions/reference/pages) obszaru roboczego. Tytuł i opis zachowują tłumaczenia, zapisane w `locales/`. |
 
-Eksportowane jest tylko to, co organizacja utworzyła sama: zasób, którym zarządza zainstalowane rozszerzenie, jest pomijany. Reguły nie są jeszcze eksportowane. Etykiety są eksportowane w języku, w którym je napisano, z wyjątkiem tytułów i opisów stron; pozostałe [tłumaczenia](/docs/pl/developer/extensions/reference/translations) dodaj sam.
+Eksportowane jest tylko to, co organizacja utworzyła sama: zasób, którym zarządza zainstalowane rozszerzenie, jest pomijany. Reguły nie są jeszcze eksportowane: `--select rule:<id>` jest przyjmowane i trafia na listę pominiętych. Etykiety są eksportowane w języku, w którym je napisano, z wyjątkiem tytułów i opisów stron; pozostałe [tłumaczenia](/docs/pl/developer/extensions/reference/translations) dodaj sam.
 
 Nazwy powstają z kluczy organizacji w postaci, jakiej wymaga dany plik, na przykład `order_summary` daje folder `blocks/order-summary`. Gdy dwa zasoby dostałyby tę samą nazwę, jeden dostaje numer, a raport o tym informuje (`export.name_collision`).
 
@@ -116,7 +116,7 @@ opero-ext test ./contacts-kit --server https://opero.example.com/mcp --org <orga
 <Step>
 ### Zainstaluj ją gdzie indziej [#install-it-elsewhere]
 
-Zaplanuj i zainstaluj paczkę w organizacji, która ma ją dostać, jak każdą inną paczkę:
+Zainstaluj paczkę w organizacji, która ma ją dostać, jak każdą inną paczkę:
 
 ```bash title="Terminal"
 opero-ext install ./contacts-kit --server https://opero.example.com/mcp --org <otherOrganizationId>
@@ -140,7 +140,7 @@ Eksport jest też narzędziem MCP `extensions_export` i ścieżką API `POST /v1
   <Card title="Narzędzie wiersza poleceń" href="/docs/pl/developer/extensions/reference/cli">
     Wszystkie polecenia i opcje opero-ext, łącznie z pull.
   </Card>
-  <Card title="Kody błędów" href="/docs/pl/developer/extensions/error-codes#when-an-export-leaves-something-out">
+  <Card title="Kody błędów" href="/docs/pl/developer/extensions/error-codes/tools#when-an-export-leaves-something-out">
     Dlaczego eksport pominął zasób.
   </Card>
 </Cards>

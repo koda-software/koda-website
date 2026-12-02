@@ -3,9 +3,16 @@ title: Command-line tool
 description: "Install opero-ext, sign in, and look up every command with its options, consent, JSON output and exit codes."
 ---
 
-`opero-ext` is the command-line tool for extensions. It scaffolds a package or exports one from your organization, checks it, writes the zip, runs its tests on Opero, uploads it, and plans, installs and upgrades it. It is one executable with Node.js inside; nothing else is needed.
+`opero-ext` is the command-line tool for extensions. It scaffolds a package or exports one from your organization, checks it, tests it on Opero, uploads it, and plans, installs and upgrades it. It is one executable with Node.js inside; nothing else is needed.
 
-The tool documents itself: `opero-ext <command> --help` prints a command's options, what it changes on the server, examples and the exit codes, and `opero-ext guide` prints the whole loop for an AI agent.
+The tool documents itself:
+
+| Command | Prints |
+| --- | --- |
+| `opero-ext <command> --help` | The command's options and up to two examples. |
+| `opero-ext <command> --help --full` | The whole reference: what the command does, what it changes on the server, every example and the exit codes. |
+| `opero-ext --help --full` | The command list, the authoring loop and the exit codes. |
+| `opero-ext guide` | The whole loop for an AI agent. |
 
 ## Install
 
@@ -44,7 +51,7 @@ The tool goes to `%LOCALAPPDATA%\Opero\extension-cli\<version>\`, the command is
 </Tab>
 </Tabs>
 
-Neither needs administrator rights or writes outside your own folders. Both download from the Kodasoft Hub over HTTPS only, check the archive's size and SHA-256 against the release manifest, and check that the new executable starts before switching to it. Earlier versions stay installed.
+Neither needs administrator rights or writes outside your own folders. Both download from the Kodasoft Hub over HTTPS only, check the archive's size and SHA-256 against the release manifest, and check that the new executable starts before switching to it. Earlier versions stay installed. To move to a newer release later, run [`update`](#update).
 
 | Platform | Supported |
 | --- | --- |
@@ -52,285 +59,412 @@ Neither needs administrator rights or writes outside your own folders. Both down
 | macOS | Apple silicon and Intel. |
 | Windows | x64. |
 
-**The release signature.** Each release manifest is signed by Kodasoft. `install.sh` checks the signature when OpenSSL 3 is installed. macOS ships LibreSSL, which cannot check it: the installer then says so and relies on the SHA-256 and HTTPS; install OpenSSL 3 (for example `brew install openssl@3`), put it first on your `PATH` and run the installer again if you want the signature checked. `install.ps1` never checks it (PowerShell cannot) and says so. `opero-ext update` always checks it.
+**The release signature.** Each release manifest is signed by Kodasoft. `install.sh` checks the signature when OpenSSL 3 is installed. macOS ships LibreSSL, which cannot check it: the installer then says so and relies on the SHA-256 and HTTPS. To have the signature checked, install OpenSSL 3 (for example `brew install openssl@3`), put it first on your `PATH` and run the installer again. `install.ps1` never checks it (PowerShell cannot) and says so. `opero-ext update` always checks it.
 
 **Downloaded with a browser.** The one-liners start the tool without a prompt. If you download an archive with a browser instead, the system may stop it the first time:
 
 - macOS, "cannot be opened because the developer cannot be verified": run `xattr -d com.apple.quarantine opero-ext`, or choose **Open Anyway** in System Settings → Privacy & Security.
 - Windows, "Windows protected your PC": choose **More info** → **Run anyway**.
 
-## Update
-
-```bash title="Terminal"
-opero-ext version
-opero-ext update
-opero-ext update --version 1.4.0
-```
-
-`version` prints the version, the build, the platform and the Node.js inside; `opero-ext --version` prints the version alone.
-
-`update` installs the release Kodasoft marked as the latest, or with `--version` a given one, also an older one to go back. It refuses a release that is unsigned, signed with a key the tool does not know, or whose archive does not match the manifest, and then changes nothing (exit 1). The new version gets its own folder and the command switches to it at once; the previous version is kept. When you already run the latest, it says so.
-
 ## Commands
 
 | Command | Does | Server | Extension authoring module |
 | --- | --- | --- | --- |
-| `init <folder>` | Writes a working package with one action and a starter [listing](/docs/en/developer/extensions/reference/listing). | No | |
-| `add action <name>` | Adds an action folder and lists it in the manifest. | No | |
-| `add filter <name>` | Adds a filter folder and lists it. | No | |
-| `add trigger <name>` | Adds a trigger folder and lists it. | No | |
-| `add schedule <name> --action <action>` | Adds a schedule folder that runs the action, and lists it. | No | |
-| `add hook <name>` | Adds a webhook folder and the action it runs, and lists both. | No | |
-| `add block <name>` | Adds a block folder with its HTML, CSS and a render test, and lists it. | No | |
-| `add link <name>` | Adds a record link folder and lists it. | No | |
-| `add form <name> --object <object>` | Adds a form folder with its layout for an object of the package, and lists it. | No | |
-| `add list <name>` | Adds a Custom List folder and lists it. | No | |
-| `add page <name>` | Adds a workspace page folder with its layout, and lists it. | No | |
-| `validate <folder or zip>` | Checks the package offline. | No | |
-| `pack <folder>` | Checks, then writes the zip. | No | |
-| `types [folder]` | Writes `.opero/types/index.d.ts`, with the `Settings` type from `settings.yaml` and the `Triggers` type with each trigger's data. | No | |
-| `schema [folder]` | Writes `.opero/schemas/`, the editor schemas, including one for `settings.yaml`. | No | |
-| `login` | Signs you in with Opero in the browser. | Yes | |
-| `orgs` | Lists your organizations and their ids. | Yes | |
-| `list` | Lists the organization's installed extensions and the versions it may install. | Yes | |
-| `pull <folder>` | Exports the organization's own dictionaries, objects, saved queries, template filters, Custom Blocks, forms, Custom Lists and workspace pages as a new package folder. See [Start from your organization](/docs/en/developer/extensions/start-from-your-organization). | Yes | Needed |
-| `test <folder or zip>` | Runs every test case and block render case on the server and prints each result. Stores nothing. | Yes | Needed |
-| `push <folder or zip>` | Uploads as a private package. | Yes | |
-| `plan [folder or zip]` | Uploads, then prints what installing or upgrading would do, and the plan hash. | Yes | |
-| `install [folder or zip]` | Uploads, plans, asks for your consent and installs. | Yes | |
-| `upgrade [folder or zip]` | Uploads, plans, asks for your consent and upgrades an installed extension. | Yes | |
-| `guide` | Prints the authoring loop for an AI agent. | No | |
-| `version` | Prints the version, build, platform and Node.js. | No | |
-| `update` | Installs the latest release, signature checked. | Kodasoft Hub | |
+| [`init`](#init) | Writes a working package with one action and a starter listing. | No | |
+| [`add`](#add) | Adds a part's folder and lists it in the manifest. | No | |
+| [`validate`](#validate) | Checks a package offline. | No | |
+| [`pack`](#pack) | Checks, then writes the zip. | No | |
+| [`types`](#types) | Writes the script types into `.opero/types/`. | No | |
+| [`schema`](#schema) | Writes the editor schemas into `.opero/schemas/`. | No | |
+| [`login`](#login) | Signs you in with Opero in the browser. | Yes | |
+| [`orgs`](#orgs) | Lists your organizations and their ids. | Yes | |
+| [`list`](#list) | Lists the installed extensions and the versions the organization may install. | Yes | |
+| [`pull`](#pull) | Exports the organization's own configuration as a new package folder. | Yes | Needed |
+| [`test`](#test) | Runs every test case and block render case on the server. Stores nothing. | Yes | Needed |
+| [`push`](#push) | Uploads as a private package. | Yes | |
+| [`plan`](#plan) | Uploads, then prints what installing or upgrading would do, and the plan hash. | Yes | |
+| [`install`, `upgrade`](#install-upgrade) | Upload, plan, ask for your consent, then install or upgrade. | Yes | |
+| [`docs`](#docs) | Opens these docs in the browser, signed in through Opero. | Yes | Needed |
+| [`guide`](#guide) | Prints the authoring loop for an AI agent. | No | |
+| [`version`](#version) | Prints the version, build, platform and Node.js. | No | |
+| [`update`](#update) | Installs the latest release, signature checked. | Kodasoft Hub | |
 
-Only `pull` and `test` need the organization's **Extension authoring** module. Uploading, planning, installing and upgrading do not, and neither does running an installed extension. Without the module, `pull` and `test` stop with exit 4.
+`pull`, `test` and `docs` need the organization's **Extension authoring** module, and stop with exit 4 without it. `docs` also needs the permission `org.extensions.read` and an online licence. Uploading, planning, installing and upgrading need none of these, and neither does running an installed extension.
 
-There is no `add` command for objects, dictionaries and queries: create their folders by hand and list them in `extension.yaml`, or export them with `pull`. See [Objects](/docs/en/developer/extensions/reference/objects), [Dictionaries](/docs/en/developer/extensions/reference/dictionaries) and [Queries](/docs/en/developer/extensions/reference/queries). `validate` checks them, including the SQL file's object placeholders, and `pack` packs each query's `.sql` file. `schema` writes editor schemas for `object.yaml`, `dictionary.yaml` and `query.yaml` too.
+### Shared options
 
-There is no `add` command for the member connection: write `connection/member.yaml` by hand and name it in `connection.yaml` with `member: member.yaml`. See [Member connections](/docs/en/developer/extensions/reference/member-connections). `schema` writes editor schemas for `trigger.yaml`, `schedule.yaml` and `member.yaml` too.
+| Option | On | Meaning |
+| --- | --- | --- |
+| `--server <mcp-url>` | Every command that talks to Opero. Required. | Your Opero's MCP address. |
+| `--org <organizationId>` | Every server command but `login` and `orgs`. | The organization. Needed when you belong to more than one; without it the command stops with exit 2. |
+| `--json` | See [JSON output](#json-output). | Print one JSON document and ask nothing. |
+| `-h`, `--help` | Every command. | Print help; with `--full`, the whole reference. |
+| `-V`, `--version` | `opero-ext` itself, before any command. | Print the version alone. |
 
-There is no `add` command for settings either, and `init` writes none: create `settings.yaml` by hand and name it in `extension.yaml` with `settings: settings.yaml`. See [Settings](/docs/en/developer/extensions/reference/settings). `validate` checks it with the rest of the package and, for a valid folder, refreshes the types and editor schemas.
+## Authoring commands
+
+These commands work on your files and never contact a server. A refusal exits 1.
+
+### init
+
+`init` writes a new package that already passes `validate`.
+
+```bash title="Synopsis"
+opero-ext init <directory> [--key <key>] [--name <name>] [--publisher <name>] [--typescript]
+```
+
+| Option | Default | Meaning |
+| --- | --- | --- |
+| `--key <key>` | From the folder name | The extension's key: lower-case letters, digits and `-`, starting with a letter, 2 to 31 characters. |
+| `--name <name>` | From the key | The package's name. |
+| `--publisher <name>` | `Your company` | Your company's name. |
+| `--typescript` | Off | Write scripts as `.ts`, with a `tsconfig.json`. |
+
+It writes `extension.yaml` at version `0.1.0`, the action `hello` with its script and test, and a starter [listing](/docs/en/developer/extensions/reference/listing): `listing/description.md`, `listing/changelog.md` and a placeholder `listing/icon.png`. It also writes a `README.md`, an ignore list and `.opero/`.
+
+The folder is created when missing. `init` refuses a folder that already holds an `extension.yaml` or any file it would write. An existing `README.md` or `.gitignore` is kept as it is.
+
+### add
+
+`add <kind> <name>` writes one part's folder and lists it in `extension.yaml`, or in a module's file with `--module`.
+
+```bash title="Synopsis"
+opero-ext add <kind> <name> [--package <dir>] [--module <folder>] [options of the kind]
+```
+
+| Kind | Writes | Own options |
+| --- | --- | --- |
+| `action` | `action.yaml`, a script and a test. | `--rule`, `--typescript` |
+| `filter` | `filter.yaml` and a script. | `--typescript` |
+| `trigger` | `trigger.yaml` with one data field, one filter and an example to replace. | |
+| `schedule` | `schedule.yaml` that runs an existing action. | `--action`, `--every`, `--for-each` |
+| `hook` | `hook.yaml` with `verify: none`, `respond: 202` and a sample `body`, and an action of the same name with a script and a test. | `--for-each`, `--typescript` |
+| `block` | `block.yaml`, `block.html`, `block.css` and a `tests.yaml` with one render case. Add a script yourself, with `permissions.pageScript`. | |
+| `link` | `link.yaml`: a link to a contractor's page at `app.example.com` that requires the package permission `openLinks`. | |
+| `form` | `form.yaml` for the view, edit and create types, claiming the object's default slots, and a `layout.yaml` with the object's first five fields. | `--object` |
+| `list` | `list.yaml` over the object, with a column for each of its first five fields, or over the built-in `contractors` source. | `--object` |
+| `page` | `page.yaml`, a workspace page, and an empty `layout.yaml` with a comment showing how to embed a list. | |
+
+| Option | Default | Meaning |
+| --- | --- | --- |
+| `--package <dir>` | `.` | The package folder. |
+| `--module <folder>` | The manifest | Add the part to this included module. |
+| `--typescript` | Off | Write the script as `.ts`. |
+| `--rule` | Off | `action`: start from a rule file with a script step instead of a script alone. |
+| `--action <name>` | Required | `schedule`: the action it runs. It must exist, must not be a rule step, and must be a member action exactly when `--for-each userConnection`. |
+| `--every <interval>` | `1h` | `schedule`: `15m`, `30m`, `1h`, `2h`, `6h`, `12h` or `24h`. |
+| `--for-each <subject>` | `company` | `schedule`: `installation`, `company` or `userConnection`. `hook`: `installation` or `company`. |
+| `--object <name>` | Required for `form` | `form`: the package object the form is on. `list`: the package object it lists. |
+
+| Rule | Detail |
+| --- | --- |
+| Names | A lower-case letter, then lower-case letters, digits and `_`. A filter name has no `_`. A list or page name is lower-case words joined by `-`. |
+| Folder | The name with `-` for `_`, under the kind's folder. |
+| Refused | A name the package already uses, a folder that exists, an option of another kind, and a package that is not valid to begin with. |
+| After writing | The package is checked again and `.opero/` is written. |
+| Comments | `add` keeps your comments in `extension.yaml`. When the file ends with a comment, it inserts one blank line before that comment. |
+
+After `add link` the package is not valid until you declare the host in `permissions.links` and the permission in `permissions.company`, or change the link to your own. The command says so.
+
+Some parts have no `add` command. Write them by hand, or export them with [`pull`](#pull):
+
+| Part | How to add it |
+| --- | --- |
+| [Objects](/docs/en/developer/extensions/reference/objects), [dictionaries](/docs/en/developer/extensions/reference/dictionaries), [queries](/docs/en/developer/extensions/reference/queries) | Create the folder and list it in `extension.yaml`. |
+| [Member connection](/docs/en/developer/extensions/reference/member-connections) | Write `connection/member.yaml` and name it in `connection.yaml` with `member: member.yaml`. |
+| [Settings](/docs/en/developer/extensions/reference/settings) | Write `settings.yaml` and name it in `extension.yaml` with `settings: settings.yaml`. |
+
+### validate
+
+`validate` reads a folder or a zip as Opero will and prints every problem.
+
+```bash title="Synopsis"
+opero-ext validate <package> [--json]
+```
+
+| Option | Default | Meaning |
+| --- | --- | --- |
+| `--json` | Off | See [JSON output](#json-output). |
+
+For a valid folder that already has `.opero/`, `validate` writes the script types and editor schemas there again. It never adds `.opero/` to a folder without it; run `types` and `schema` for that.
+
+For a valid package it adds notes on stderr that are not problems: that `README.md` is not shown in Opero when the package has no `listing/description.md`, and which listing images use more than half their size limit.
+
+**Exit codes.** `1` when the package has problems. [Reading a problem](#reading-a-problem) shows the output.
+
+### pack
+
+`pack` checks a package folder like `validate`, then writes the zip that `push` would send.
+
+```bash title="Synopsis"
+opero-ext pack <directory> [--out <file.zip>]
+```
+
+| Option | Default | Meaning |
+| --- | --- | --- |
+| `--out <file.zip>` | `<key>-<version>.zip` in the current folder | Where to write the zip. Missing folders are created. |
+
+The zip holds only the files `extension.yaml` reaches and the [listing](/docs/en/developer/extensions/reference/listing). TypeScript is packed as the built `.js`, and each query's `.sql` file is packed too. The same folder always produces the same zip, byte for byte. When the package has listing images, `pack` prints their total size after the zip's.
+
+**Exit codes.** `1` when the package has problems; no zip is written.
+
+### types
+
+`types` writes `.opero/types/index.d.ts`, the types your scripts import.
+
+```bash title="Synopsis"
+opero-ext types [package]
+```
+
+`package` is the package folder, `.` by default. The package must be valid.
+
+| Type | Holds |
+| --- | --- |
+| `Actions` | Each action's input and output. |
+| `Triggers` | Each trigger's data. |
+| `Hooks`, `HookInput` | Each webhook, and the input of the action it runs. |
+| `Settings` | The values of `settings.yaml`, defaults applied. |
+| `Action`, `StepScript`, `Filter` | The signatures a script annotates itself with. |
+| `Block`, `BlockContext` | The block script types, when the package has blocks. |
+
+See [Scripts](/docs/en/developer/extensions/reference/scripts).
+
+### schema
+
+`schema` writes `.opero/schemas/`: one JSON Schema per descriptor kind, for completion and checks in an editor.
+
+```bash title="Synopsis"
+opero-ext schema [package]
+```
+
+`package` is the package folder, `.` by default. It must hold an `extension.yaml`. The schemas cover every descriptor, including `settings.yaml`, `object.yaml`, `dictionary.yaml`, `query.yaml`, `trigger.yaml`, `schedule.yaml`, `member.yaml`, `form.yaml`, `list.yaml`, `page.yaml` and the layout files.
 
 ## Signing in
 
-Every command that talks to Opero takes `--server <mcp-url>`, your Opero's MCP address, and `--org <organizationId>` when you belong to more than one organization (without it such a command stops with exit 2).
+Every command that talks to Opero acts as you, with your permissions in each organization.
 
 ```bash title="Terminal"
 opero-ext login --server https://opero.example.com/mcp
 opero-ext orgs --server https://opero.example.com/mcp
 ```
 
-`login` opens the browser for **Sign in with Opero**. A person must finish it; an AI agent cannot, and asks you to run it. The tool then acts as you, with your permissions in each organization. The sign-in is kept per server in `~/.config/opero-extension-cli/credentials.json`, readable by you only, and refreshed when it runs out. An organization that requires MFA or SSO refuses a sign-in made without it (exit 3): sign in to Opero that way, then run `login` again.
+### login
 
-`orgs` lists the organizations you belong to with their ids, for `--org`.
+`login` opens the browser for **Sign in with Opero** and waits for it to finish.
 
-## Options
-
-<Accordions type="multiple">
-<Accordion title="init">
-
-```bash title="Terminal"
-opero-ext init hello-ext --name Hello --publisher "Your company" --typescript
+```bash title="Synopsis"
+opero-ext login --server <mcp-url>
 ```
 
-| Option | Meaning |
+A person must finish the sign-in; an AI agent cannot, and asks you to run it. The sign-in is kept per server and refreshed when it runs out. It is stored in `~/.config/opero-extension-cli/credentials.json`, or under `$XDG_CONFIG_HOME` when that is set, readable by you only.
+
+An organization that requires MFA or SSO refuses a sign-in made without it (exit 3). Sign in to Opero that way, then run `login` again.
+
+### orgs
+
+`orgs` lists the organizations you belong to, for `--org`.
+
+```bash title="Synopsis"
+opero-ext orgs --server <mcp-url> [--json]
+```
+
+Each row has the organization's id, its name, how many of its companies you belong to, and whether it refuses this sign-in because it needs MFA or SSO.
+
+## Server commands
+
+Each of these takes `--server`, and `--org` when you belong to more than one organization. **Exit codes** shared by all: `2` without a needed `--org`, `3` when you are not signed in, `7` when the server cannot be reached.
+
+### list
+
+`list` shows what the organization has installed and what it may install.
+
+```bash title="Synopsis"
+opero-ext list --server <mcp-url> [--org <organizationId>] [--json]
+```
+
+| Table | Columns |
 | --- | --- |
-| `--key <key>` | The extension's key. By default the folder name. |
-| `--name <name>` | The package's name. By default from the key. |
-| `--publisher <name>` | Your company's name. |
-| `--typescript` | Write scripts as `.ts`, with a `tsconfig.json`. |
+| Installed | Key, version, status, whether it runs and why not, and its revision. |
+| Available to install | Key, version, scope, publisher and package id. The organization's own private packages have the scope `ORGANIZATION`, catalog packages granted to it `INSTALLATION`. |
 
-It refuses to overwrite files that exist. Besides the action it writes a starter [listing](/docs/en/developer/extensions/reference/listing): `listing/description.md`, `listing/changelog.md` and a placeholder `listing/icon.png`. Then fill in the description, replace the listing's text and icon, and write the reasons of any permission and real tests.
+The package id is what `--package-id` takes.
 
-</Accordion>
-<Accordion title="add action, add filter">
+### pull
 
-```bash title="Terminal"
-opero-ext add action greet --rule
-opero-ext add filter shout
+`pull` exports the organization's own configuration as a new package folder. [Start from your organization](/docs/en/developer/extensions/start-from-your-organization) explains the export.
+
+```bash title="Synopsis"
+opero-ext pull <directory> --server <mcp-url> [--org <organizationId>] \
+  --key <key> --name <name> --publisher <publisher> [--version <version>] \
+  --select <kind:ref> [--select <kind:ref> …] [--force] [--json]
 ```
 
-| Option | Meaning |
+| Option | Default | Meaning |
+| --- | --- | --- |
+| `--key <key>` | Required | The package's key, without the `x-` prefix. |
+| `--name <name>` | Required | The package's name. |
+| `--publisher <publisher>` | Required | Who publishes the package. |
+| `--version <version>` | `0.1.0` | The package's version. |
+| `--select <kind:ref>` | Required | An asset to export; repeat it for each. |
+| `--force` | Off | Write into a folder that is not empty, overwriting only the files the export writes. |
+
+| `--select` | Exports |
 | --- | --- |
-| `--rule` | Start the action from a rule file with a script step instead of a script alone. Actions only. |
-| `--module <folder>` | Add it to an included module instead of the manifest. |
-| `--package <folder>` | The package folder, when you run the command from elsewhere. By default the current folder. |
-| `--typescript` | Write the script as `.ts`. |
+| `dictionary:<key>` | A dictionary. |
+| `object:<moduleKey>.<objectKey>` | An object. |
+| `query:<key>` | A saved query. |
+| `filter:<key>` | A template filter. |
+| `block:<key>` | A Custom Block. |
+| `form:<id>` | A form with its layout. |
+| `list:<key>` | A Custom List. |
+| `page:<slug>` | A workspace page. |
 
-`add` keeps your comments in `extension.yaml`. When the file ends with a comment, it inserts one blank line before that comment.
+`rule:<id>` is accepted, but rules are not exported yet. What an extension manages is never exported.
 
-</Accordion>
-<Accordion title="add trigger, add schedule">
+The command prints what it wrote, what it added because a selected asset needs it, what it left out and why, and what you must still write before uploading. When the written folder is valid, `.opero/` is written as `validate` writes it.
 
-```bash title="Terminal"
-opero-ext add trigger order_changed
-opero-ext add schedule sync_orders --action sync_orders --every 1h --for-each company
+**Exit codes.** `2` when the folder is not empty and `--force` is not given, when the target is a file, or when a `--select` value is wrong. `4` without the Extension authoring module. `1` with `EXTENSION_PERMISSION_MISSING` when you lack the read permission of a selected kind.
+
+### test
+
+`test` runs every test case and block render case on the server and prints one row per case. Nothing is stored, no request leaves the server, and no organization's data is touched.
+
+```bash title="Synopsis"
+opero-ext test <package> --server <mcp-url> [--org <organizationId>] [--json]
 ```
 
-`add trigger` writes `triggers/<name>/trigger.yaml` (the name with `-` for `_`) with one data field, one filter and an example to replace, and lists the folder.
+`package` is a folder or a zip. The **Part** column names the action, or `block <name>` for a block's render case. See [Tests](/docs/en/developer/extensions/reference/tests).
 
-`add schedule` writes `schedules/<name>/schedule.yaml` and lists the folder:
+**Exit codes.** `1` when the package has problems or a case fails. `4` without the Extension authoring module.
 
-| Option | Meaning |
+### push
+
+`push` checks the package offline, then uploads it as a private package of the organization. It installs nothing.
+
+```bash title="Synopsis"
+opero-ext push <package> --server <mcp-url> [--org <organizationId>] [--json]
+```
+
+Opero runs the same checks and the tests first, and stores nothing when they fail. Sending the same bytes again answers the stored version.
+
+**Exit codes.** `1` when a check or a test fails. `6` when other bytes are sent for a version that exists: raise `version` in `extension.yaml`.
+
+### plan
+
+`plan` prints what installing or upgrading to a version would do. The plan itself changes nothing.
+
+```bash title="Synopsis"
+opero-ext plan [package] [--package-id <id>] --server <mcp-url> [--org <organizationId>] [--json]
+```
+
+| Option | Default | Meaning |
+| --- | --- | --- |
+| `--package-id <id>` | None | Plan a stored version (from `list`) instead of a folder or zip. |
+
+Give a folder or zip, or `--package-id`, but not both. A folder or zip is uploaded first, like `push`.
+
+The plan lists the permissions with their reasons, what the version adds, its triggers, schedules, webhooks, member connection, package permissions, blocks, member actions and links, the changes, data loss, problems, and the plan hash. On an upgrade it starts with the [changelog](/docs/en/developer/extensions/reference/listing#the-changelog) sections since the installed version, under **New since the installed version**. It ends with the `install` or `upgrade` command to run with your consent.
+
+**Exit codes.** `1` when the plan is blocked. `2` when both a package and `--package-id` are given, or neither.
+
+### install, upgrade
+
+`install` and `upgrade` upload, plan, print the plan, ask for your [consent](#consent), then act.
+
+```bash title="Synopsis"
+opero-ext install [package] [--package-id <id>] --server <mcp-url> [--org <organizationId>] \
+  [--plan-hash <hash>] [--yes] [--confirm-data-loss] [--json]
+opero-ext upgrade [package] [--package-id <id>] --server <mcp-url> [--org <organizationId>] \
+  [--plan-hash <hash>] [--yes] [--confirm-data-loss] [--json]
+```
+
+| Option | Default | Meaning |
+| --- | --- | --- |
+| `--package-id <id>` | None | Use a stored version (from `list`) instead of a folder or zip. |
+| `--plan-hash <hash>` | None | Consent to the plan with this hash. The command acts without a question. |
+| `--yes` | Off | On a terminal: consent without the y/N question. |
+| `--confirm-data-loss` | Off | Confirm the plan's data loss. On a terminal it skips the question that asks you to type the extension's key. |
+
+Both take any version the organization may install: its own private packages and the catalog packages granted to it. For `upgrade`, raise `version` in `extension.yaml` first. A disabled extension stays disabled after an upgrade.
+
+**Exit codes.**
+
+| Code | When |
 | --- | --- |
-| `--action <name>` | The action it runs. Required. It must be an action of the package that is not exposed as a step, and a member action exactly when `--for-each userConnection`. |
-| `--every <interval>` | `15m`, `30m`, `1h`, `2h`, `6h`, `12h` or `24h`. By default `1h`. |
-| `--for-each <subject>` | `installation`, `company` or `userConnection`. By default `company`. |
-| `--module <folder>` | Add it to an included module instead of the manifest. |
-| `--package <folder>` | The package folder, when you run the command from elsewhere. |
+| `1` | The plan is blocked, or the server refused. |
+| `2` | `--yes` without a terminal, or both a package and `--package-id`, or neither. |
+| `5` | Consent is missing. See [Consent](#consent). |
+| `6` | `install` on an extension that is already installed: use `upgrade`. Sending `install` again after a failed install resumes it instead. |
+| `6` | `upgrade` on an extension that is not installed: use `install`. |
+| `6` | The installation's revision changed after the command read it at its start. |
 
-Both refuse a name the package already uses and a package that is not valid to begin with.
+### docs
 
-</Accordion>
-<Accordion title="add hook">
+`docs` opens the Extensions docs on the Kodasoft developer portal in your browser, signed in through Opero and in your Opero language.
 
-```bash title="Terminal"
-opero-ext add hook order_updates --for-each company
+```bash title="Synopsis"
+opero-ext docs [path] --server <mcp-url> [--org <organizationId>] [--print] [--json]
 ```
 
-`add hook` writes `hooks/<name>/hook.yaml` (the name with `-` for `_`) with `verify: none`, `respond: 202` and a sample `body` to replace, and an action of the same name under `actions/<name>/`, with a script that reads the request body and a test with the webhook input. It lists both folders. Installing creates no URL: the administrator creates them in Opero. See [Webhooks](/docs/en/developer/extensions/reference/hooks).
+| Option | Default | Meaning |
+| --- | --- | --- |
+| `path` | `extensions` | The portal page to open, such as `extensions/actions`. |
+| `--print` | Off | Print the link instead of opening the browser. The link works once, until it expires. |
 
-| Option | Meaning |
-| --- | --- |
-| `--for-each <subject>` | `installation`: one URL for the installation, or `company`: one for each company. By default `company`. |
-| `--typescript` | Write the action's script in TypeScript (`run.ts`) instead of JavaScript. |
-| `--module <folder>` | Add it to an included module instead of the manifest. |
-| `--package <folder>` | The package folder, when you run the command from elsewhere. |
+Opero asks the Kodasoft Hub for a ticket that signs you in to the portal for about five minutes. The portal then remembers you for seven days. Nothing changes in Opero.
 
-It refuses a name the package already uses for a webhook or an action, an action folder that exists already, and a package that is not valid to begin with.
+With `--json`, `data` is `{ url, scopes, expiresAt, opened }`.
 
-</Accordion>
-<Accordion title="add block, add link">
+**Exit codes.** `4` without the Extension authoring module, the permission `org.extensions.read` or an online licence. `7` when the Kodasoft Hub does not answer.
 
-```bash title="Terminal"
-opero-ext add block status_card
-opero-ext add link open_it
+## Tool commands
+
+### guide
+
+`guide` prints the end-to-end authoring loop for an AI agent: sign-in, organizations, the commands in order, the consent rule, `--json`, exit codes and troubleshooting. It takes no options and contacts no server.
+
+```bash title="Synopsis"
+opero-ext guide
 ```
 
-`add block` writes `blocks/<name>/` (the name with `-` for `_`) with `block.yaml`, `block.html`, `block.css` and a `tests.yaml` with one render case, and lists the folder. Add a script yourself, with `permissions.pageScript`.
+### version
 
-`add link` writes `links/<name>/link.yaml`, a link to a contractor's page at `app.example.com` that requires the package permission `openLinks`, and lists the folder. The package is not valid until you declare the host in `permissions.links` and the permission in `permissions.company`, or change the link to your own; the command says so.
+`version` prints the version, the commit and build it was made from, the platform, the Node.js inside and the executable's path.
 
-| Option | Meaning |
-| --- | --- |
-| `--module <folder>` | Add it to an included module instead of the manifest. |
-| `--package <folder>` | The package folder, when you run the command from elsewhere. |
-
-Both refuse a name that is not lower-case letters, digits and `_`.
-
-</Accordion>
-<Accordion title="add form, add list, add page">
-
-```bash title="Terminal"
-opero-ext add form quick --object orders
-opero-ext add list all-orders --object orders
-opero-ext add page order-desk
+```bash title="Synopsis"
+opero-ext version [--json]
+opero-ext --version
 ```
 
-`add form` writes `forms/<name>/` with `form.yaml`, for the view, edit and create types and claiming the object's default slots, and a `layout.yaml` with a card holding the object's first five fields, and lists the folder. The object must be one of the package's.
+`opero-ext --version`, or `-V`, prints the version alone.
 
-`add list` writes `lists/<name>/list.yaml` and lists the folder: with `--object`, a list over that object with a column for each of its first five fields; without it, a list over the built-in `contractors` source.
+### update
 
-`add page` writes `pages/<name>/` with `page.yaml`, a workspace page, and an empty `layout.yaml` with a comment showing how to embed a list, and lists the folder.
+`update` installs the release Kodasoft marked as the latest from the Kodasoft Hub.
 
-| Option | Meaning |
-| --- | --- |
-| `--object <name>` | `add form`: the package object the form is on. Required. `add list`: the package object it lists. |
-| `--module <folder>` | Add it to an included module instead of the manifest. |
-| `--package <folder>` | The package folder, when you run the command from elsewhere. |
-
-A form name is lower-case letters, digits and `_`; a list or page name is lower-case words joined by `-`. `schema` writes editor schemas for `form.yaml`, `list.yaml`, `page.yaml` and their layout files. See [Forms, lists and pages](/docs/en/developer/extensions/reference/screens).
-
-</Accordion>
-<Accordion title="validate, pack">
-
-```bash title="Terminal"
-opero-ext validate .
-opero-ext pack . --out hello.zip
+```bash title="Synopsis"
+opero-ext update [--version <x.y.z>] [--json]
 ```
 
-`validate` reads a folder or a zip as Opero will and prints every problem. For a valid folder that already has `.opero/` (one `init` or `add` wrote), it writes the script types and editor schemas there again; it never adds `.opero/` to a folder without it.
+| Option | Default | Meaning |
+| --- | --- | --- |
+| `--version <x.y.z>` | The latest release | Install this release instead, also an older one to go back. |
 
-| Option | Meaning |
-| --- | --- |
-| `--out <file.zip>` | `pack` only. The zip's name. By default `<key>-<version>.zip`. |
-| `--json` | `validate` only. See [JSON output](#json-output). |
+The new version gets its own folder and the command switches to it at once. The previous version is kept. When you already run the release, `update` says so.
 
-The zip holds only the files `extension.yaml` reaches and the [listing](/docs/en/developer/extensions/reference/listing); TypeScript is packed as the built `.js`. The same folder always produces the same zip, byte for byte. When the package has listing images, `pack` prints their total size after the zip's.
-
-For a valid package both commands add notes on stderr that are not problems: that `README.md` is not shown in Opero, when the package has no `listing/description.md`, and which listing images use more than half their size limit.
-
-</Accordion>
-<Accordion title="pull">
-
-```bash title="Terminal"
-opero-ext pull ./orders --server https://opero.example.com/mcp --org <organizationId> \
-  --key orders --name Orders --publisher "Your company" \
-  --select object:sales.orders --select block:order_summary
-```
-
-| Option | Meaning |
-| --- | --- |
-| `--key <key>` | The package's key, without the `x-` prefix. Required. |
-| `--name <name>` | The package's name. Required. |
-| `--publisher <publisher>` | Who publishes the package. Required. |
-| `--version <version>` | The package's version. By default `0.1.0`. |
-| `--select <kind:ref>` | An asset to export; repeat it for each. Required. `dictionary:<key>`, `object:<moduleKey>.<objectKey>`, `query:<key>`, `filter:<key>`, `block:<key>`, `form:<id>`, `list:<key>` or `page:<slug>`. |
-| `--force` | Write into a folder that is not empty, overwriting only the files the export writes. |
-
-The folder must be new or empty. The command prints what it wrote, what it added because a selected asset needs it, what it left out and why, and what you must still write before uploading. [Start from your organization](/docs/en/developer/extensions/start-from-your-organization) explains the export.
-
-</Accordion>
-<Accordion title="test, push">
-
-```bash title="Terminal"
-opero-ext test . --server https://opero.example.com/mcp --org <organizationId>
-opero-ext push . --server https://opero.example.com/mcp --org <organizationId>
-```
-
-`test` prints one row per case; the **Part** column names the action, or `block <name>` for a block's render case. It needs the Extension authoring module.
-
-`push` checks the package offline, then uploads it as a private package of the organization. Opero runs the same checks and the tests first and stores nothing when they fail. Sending the same bytes again answers the stored version; other bytes for a version that exists are refused (exit 6): raise `version` in `extension.yaml`.
-
-</Accordion>
-<Accordion title="list, plan">
-
-```bash title="Terminal"
-opero-ext list --server https://opero.example.com/mcp --org <organizationId>
-opero-ext plan . --server https://opero.example.com/mcp --org <organizationId>
-```
-
-`list` shows the installed extensions (key, version, status, whether each runs and why not, and its revision) and every version the organization may install: its own private packages and the catalog packages granted to it, each with its package id.
-
-`plan` uploads the folder or zip like `push`, or takes a stored version with `--package-id <id>`, and prints what installing or upgrading to it would do: the permissions with their reasons, what it adds, triggers, schedules, the member connection, package permissions, blocks, member actions, links, the changes, data loss, problems, and the plan hash. On an upgrade it starts with the [changelog](/docs/en/developer/extensions/reference/listing#the-changelog) sections since the installed version, under **New since the installed version**. A blocked plan exits 1. The plan itself changes nothing.
-
-</Accordion>
-<Accordion title="install, upgrade">
-
-```bash title="Terminal"
-opero-ext install . --server https://opero.example.com/mcp --org <organizationId>
-opero-ext upgrade . --server https://opero.example.com/mcp --org <organizationId>
-```
-
-| Option | Meaning |
-| --- | --- |
-| `--package-id <id>` | Use a stored version (from `list`) instead of a folder or zip. |
-| `--plan-hash <hash>` | Consent to the plan with this hash; acts without a question. |
-| `--yes` | On a terminal: consent without the y/N question. |
-| `--confirm-data-loss` | `upgrade`: confirm the plan's data loss. |
-
-Both install any version the organization may install: its own private packages and the catalog packages granted to it. Sending `install` again resumes a failed install; an extension that is already installed exits 6, so use `upgrade`. For `upgrade`, raise `version` in `extension.yaml` first. The installation's revision is read when the command starts; if it changes in between, the command exits 6. A disabled extension stays disabled after an upgrade.
-
-</Accordion>
-</Accordions>
+**Exit codes.** `1` when the release is unsigned, signed with a key the tool does not know, or its archive does not match the manifest; nothing changes. `7` when the Kodasoft Hub cannot be reached.
 
 ## Consent
 
-Installing or upgrading grants what the plan lists: the permissions the package asks for, with their reasons, what it adds, its triggers, schedules, webhooks, member connection, package permissions, blocks, member actions and links, and on an upgrade the data it deletes. `install` and `upgrade` therefore print the plan and act only with your consent:
+Installing or upgrading grants what the plan lists: the permissions the package asks for, with their reasons, what it adds, its triggers, schedules, webhooks, member connection, package permissions, blocks, member actions and links, and on an upgrade the data it deletes. `install` and `upgrade` therefore print the plan and act only with your consent.
 
-- **On a terminal** they ask y/N. A plan with data loss also asks you to type the extension's key. `--yes` skips the first question only.
-- **Without a terminal, or with `--json`,** they act only with `--plan-hash <hash>` from a fresh plan, and on an upgrade that drops data also `--confirm-data-loss`. Without them they print the plan, change nothing and exit 5.
-- **The hash is checked against a plan made at that moment.** If anything changed since you saw it (the package, the organization, the installed revision), the hash differs and the command exits 5: plan again.
+| How you run it | What consents |
+| --- | --- |
+| On a terminal | The command asks y/N; `--yes` skips that question. A plan with data loss also asks you to type the extension's key; `--confirm-data-loss` skips that question. |
+| With `--plan-hash <hash>` | The command acts without a question when the hash equals the plan it just made. A plan with data loss also needs `--confirm-data-loss`. |
+| Without a terminal, or with `--json`, and no `--plan-hash` | Nothing. The command prints the plan, changes nothing and exits 5. `--yes` is a usage error there (exit 2). |
+
+The hash is checked against a plan made at that moment. If anything changed since you saw it (the package, the organization, the installed revision), the hash differs and the command exits 5: plan again.
 
 So a script or an AI agent runs `opero-ext plan . --json`, shows you the plan, and only after you agree runs:
 
@@ -343,7 +477,7 @@ The consent is always yours. An agent must not pass a `--plan-hash` whose plan i
 
 ## JSON output
 
-`--json` works with `orgs`, `list`, `plan`, `install`, `upgrade`, `push`, `test`, `pull`, `validate`, `version` and `update`. The command then asks nothing and prints one JSON document:
+`--json` works with `validate`, `orgs`, `list`, `pull`, `test`, `push`, `plan`, `install`, `upgrade`, `docs`, `version` and `update`. The command then asks nothing and prints one JSON document:
 
 ```json title="Success"
 { "ok": true, "command": "plan", "data": { "package": {}, "plan": {} } }
@@ -361,7 +495,9 @@ The consent is always yours. An agent must not pass a `--plan-hash` whose plan i
 }
 ```
 
-`data` on a failure holds what was learned before it, for example the plan to show. Notes and warnings go to standard error. Branch on the exit code, not on the text.
+`data` on a failure holds what was learned before it, for example the plan to show; it is left out when there is nothing. A usage error has no `data`, and its `command` is `null` when no command was recognized.
+
+`reason` follows the exit code: `refused`, `usage`, `auth`, `module_unavailable`, `consent_required`, `conflict` or `server`. Notes and warnings go to standard error. Branch on the exit code, not on the text.
 
 ## Exit codes
 
@@ -371,7 +507,7 @@ The consent is always yours. An agent must not pass a `--plan-hash` whose plan i
 | `1` | The package or the server refused. The problems are printed (with `--json`, in `errors`). | Fix what they say. |
 | `2` | Usage error: a wrong argument or option, or `--org` missing while you belong to several organizations. | Read `--help`; pass `--org`. |
 | `3` | Not signed in, the sign-in expired, or the organization refused it (MFA or SSO required). | Run `opero-ext login`. |
-| `4` | The organization does not have the Extension authoring module, or the licence does not allow it. Only `test` and `pull` need it. | Ask an administrator to switch it on. |
+| `4` | The organization does not have the Extension authoring module, or the licence does not allow it. Only `test`, `pull` and `docs` need it; `docs` also needs `org.extensions.read` and an online licence. | Ask an administrator to switch it on. |
 | `5` | Consent missing: no terminal and no `--plan-hash`, a `--plan-hash` that is not the current plan's, data loss not confirmed, or you declined. | Plan again, review, consent. |
 | `6` | Conflict: the version exists already, the installation changed since it was read, the extension is already (or not yet) installed, or another operation is running. | Raise the version, use `upgrade` or `install`, or run it again. |
 | `7` | The server could not be reached or failed. | Try again later. |
@@ -385,21 +521,22 @@ A problem prints as its code, then `file:line #/place`, then the message:
     Host "api.httpbin.org" is not listed in permissions.network.
 ```
 
-The offline check covers the files and their shape, including the data scopes each step needs and the action keys, queries, objects and blocks a block names; only the server can run the tests and render the blocks. The fields of a link on a built-in record are checked by the server too. A query's SQL and an object's field types are checked by the install review. [Error codes](/docs/en/developer/extensions/error-codes) lists every code.
+| Checked by | What |
+| --- | --- |
+| `validate`, offline | The files and their shape, the data scopes each step needs, a query's object placeholders, and the action keys, queries, objects and blocks a block names. |
+| The server, on `test` and upload | The tests and the block render cases. The fields of a link on a built-in record. |
+| The install review, on `plan` | A query's SQL and an object's field types. |
+
+[Error codes](/docs/en/developer/extensions/error-codes) lists every code.
 
 ## The working loop
 
-<Steps>
-<Step>
-Start with `init`, or with `pull` from your organization's own configuration.
-</Step>
-<Step>
-Run `validate` after every edit. It is offline and fast, and keeps the `.opero/` types of a folder `init` made in step with your descriptors.
-</Step>
-<Step>
-Run `test` when the files are valid.
-</Step>
-<Step>
-Run `plan` to see what the package would do, then `install`, or `upgrade` after raising the version. You can also run `push`, or upload the zip from `pack`, and install in Opero.
-</Step>
-</Steps>
+```bash title="Terminal"
+opero-ext init ./orders                  # or: opero-ext pull ./orders …
+opero-ext validate ./orders              # after every edit
+opero-ext test ./orders --server <mcp-url>
+opero-ext plan ./orders --server <mcp-url>
+opero-ext install ./orders --server <mcp-url>   # upgrade, after raising the version
+```
+
+`validate` is offline and keeps `.opero/` in step with your descriptors. You can also run `push`, or upload the zip from `pack`, and install in Opero. The [tutorial](/docs/en/developer/extensions/tutorial/start-the-package) walks through the loop.

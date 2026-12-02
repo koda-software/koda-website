@@ -3,7 +3,7 @@ title: Data permissions
 description: Ask for the data scopes your packaged rules need in permissions.data, and learn who can install such a package and when the scopes are checked.
 ---
 
-A rule of your package reads and writes data, runs queries and sends messages only through [data steps](/docs/en/developer/extensions/reference/data-steps), and each data step needs a **data scope** the package declares in `permissions.data`. The administrator agrees to every scope, with your reason, in the [install review](/docs/en/extensions/install#access-to-data).
+A data scope is a permission the package asks for so its rules may use a [data step](/docs/en/developer/extensions/reference/data-steps). The scopes are declared under `permissions.data` in `extension.yaml`. The administrator agrees to every scope, with your reason, in the [install review](/docs/en/extensions/install#access-to-data). [Data and permissions](/docs/en/developer/extensions/concepts/data) explains the idea.
 
 ```yaml title="extension.yaml"
 permissions:
@@ -16,6 +16,8 @@ permissions:
 
 ## permissions.data
 
+A list of up to 100 entries. Each scope is listed once.
+
 <TypeTable
   type={{
     scope: {
@@ -25,7 +27,7 @@ permissions:
     },
     reason: {
       type: 'string',
-      description: 'What the extension does with it, in one sentence, from the administrator\'s side. Translatable under permissions.data.<scope>.reason.',
+      description: 'What the extension does with it, in one sentence, from the administrator\'s side. Up to 500 characters. Translatable.',
       required: true,
     },
   }}
@@ -37,30 +39,28 @@ Ask only for what you use: a declared scope no packaged rule uses is refused.
 
 | Scope | Lets a packaged rule | With the step |
 | --- | --- | --- |
-| `records:read` | Read records of the package's own objects. | `FETCH_RECORDS` |
-| `records:write` | Create and change records of the package's own objects. | `CREATE_RECORD`, `UPDATE_RECORD` |
-| `queries:run` | Run the package's own FETCH queries. | `RUN_QUERY` |
-| `queries:mutate` | Run the package's own MUTATION queries. | `RUN_QUERY` |
-| `contractors:write` | Change the organization's contractors. | `UPDATE_CONTRACTOR` |
-| `email:send` | Send emails to any address through the installation's email service, with any file of the organization attached by its id. | `SEND_EMAIL` |
-| `notifications:send` | Send notifications to members of the organization. | `SEND_NOTIFICATION` |
-| `documents:generate` | Generate documents from a document template the organization's rule author picks. Also needs `documents` in `requires.modules`. | `GENERATE_DOCUMENT` |
+| `records:read` | Read records of the package's own objects. | [`FETCH_RECORDS`](/docs/en/developer/extensions/reference/steps/fetch-records) |
+| `records:write` | Create and change records of the package's own objects. | [`CREATE_RECORD`](/docs/en/developer/extensions/reference/steps/create-record), [`UPDATE_RECORD`](/docs/en/developer/extensions/reference/steps/update-record) |
+| `queries:run` | Run the package's own FETCH queries. | [`RUN_QUERY`](/docs/en/developer/extensions/reference/steps/run-query) |
+| `queries:mutate` | Run the package's own MUTATION queries. | [`RUN_QUERY`](/docs/en/developer/extensions/reference/steps/run-query) |
+| `contractors:write` | Change the organization's contractors. | [`UPDATE_CONTRACTOR`](/docs/en/developer/extensions/reference/steps/update-contractor) |
+| `email:send` | Send emails to any address through the installation's email service, with any file of the organization attached by its id. | [`SEND_EMAIL`](/docs/en/developer/extensions/reference/steps/send-email) |
+| `notifications:send` | Send notifications to members of the organization. | [`SEND_NOTIFICATION`](/docs/en/developer/extensions/reference/steps/send-notification) |
+| `documents:generate` | Generate documents from a document template the organization's rule author picks. Also needs `documents` in `requires.modules`. | [`GENERATE_DOCUMENT`](/docs/en/developer/extensions/reference/steps/generate-document) |
+
+What each step may name, and the keys it may not set, is on [Data steps](/docs/en/developer/extensions/reference/data-steps#the-steps).
 
 <Callout type="warn" title="Attachments: any file of the organization">
-A `SEND_EMAIL` step may attach any file of the organization by its id: not only a document the same run generated, and not only files of the company the rule runs in or files its author can open. Only files whose source keeps them from rules, such as some email attachments, are refused. So a step that takes a file id from its input lets any rule author of the organization mail that file to any address. This may be narrowed later, for example to documents the same run generates.
+A `SEND_EMAIL` step may attach any file of the organization by its id. That is not only a document the same run generated, and not only files of the company the rule runs in or files its author can open. Only files whose source keeps them from rules, such as some email attachments, are refused. A step that takes a file id from its input therefore lets any rule author of the organization mail that file to any address. This may be narrowed later, for example to documents the same run generates.
 </Callout>
 
 ## Who can install it
 
-The steps of your package run on the **installation's** authority: whoever wrote the organization's rule that uses your step, the step does what the scopes allow, in the company that rule runs for, without that person's own permissions. The consent is therefore the whole authorization.
+The steps of your package run on the **installation's** authority. Whoever wrote the organization's rule that uses your step, the step does what the scopes allow, in the company that rule runs for. That person's own permissions play no part. The consent is therefore the whole authorization.
 
 <Callout type="warn" title="Only an organization owner installs a package with data scopes">
 A package that declares any data scope can be installed, upgraded or repaired only by an organization owner, a member with a role that grants every permission, or a system administrator. For anyone else the install review is blocked with `permission.owner_required`.
 </Callout>
-
-## What each step may name
-
-A package reaches only what it brings with it: its own objects in the module `x-<key>` and its own queries, each written out, never built from a template or a setting. Contractors, email addresses and notification recipients are the exceptions the scopes name. Each step's keys, and the keys a packaged rule may not set, are on [Data steps](/docs/en/developer/extensions/reference/data-steps).
 
 ## When it is checked
 
@@ -80,6 +80,10 @@ The [contract tests](/docs/en/developer/extensions/reference/tests#data-and-mess
 
 What the administrator sees is in [Upgrade and uninstall](/docs/en/extensions/upgrade-and-uninstall#what-a-new-version-can-change).
 
+## Translations
+
+A scope's reason goes under `permissions.data.<scope>.reason`. See [Translations](/docs/en/developer/extensions/reference/translations#translatable-keys).
+
 ## Problems
 
 | Code | Cause | Fix |
@@ -87,6 +91,7 @@ What the administrator sees is in [Upgrade and uninstall](/docs/en/extensions/up
 | `permissions.invalid_scope` | A scope that is not one of the eight. | Use a scope from the table. |
 | `permissions.reason_required` | A scope without a reason. | Add one sentence. |
 | `permissions.unused_scope` | A declared scope no packaged rule uses. | Remove it. |
+| `manifest.invalid` | A scope listed twice, a reason over 500 characters, an unknown key in an entry, or more than 100 entries. | Fix the entry the message names. |
 | `requires.module_undeclared` | The `documents:generate` scope without `documents` in `requires.modules`. | Add `documents`. |
 | `test.invalid` | A test case with `effects` in a package without data scopes. | Declare the scope, or remove the effects. |
 | `permission.owner_required` | In the install review: the person installing is not an organization owner. Blocks the install. | Ask an owner to install it. |

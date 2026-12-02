@@ -1,0 +1,227 @@
+---
+title: Listy pól
+description: Sprawdź klucze definicji pola, typy pól, gdzie każdy klucz jest dozwolony i kiedy plik schematu może zastąpić listę pól.
+---
+
+Lista pól opisuje obiekt: mapuje klucze pól na definicje z typem i etykietą. Opero sprawdza nią wartości, buduje z niej formularze i nadaje z niej typy twoim skryptom. Listę zapisuje się w pliku, który jej używa; nie ma własnego pliku.
+
+| Lista pól opisuje | Klucz | Plik |
+| --- | --- | --- |
+| Wejście i wyjście akcji | `input`, `output` | [`action.yaml`](/docs/pl/developer/extensions/reference/actions) |
+| Ustawienia rozszerzenia | `groups[].fields` | [`settings.yaml`](/docs/pl/developer/extensions/reference/settings) |
+| Dane uwierzytelniające metody połączenia | `methods[].fields` | [`connection.yaml`](/docs/pl/developer/extensions/reference/connection-and-secrets) |
+| Formularz, który wypełnia członek | `config` | [`member.yaml`](/docs/pl/developer/extensions/reference/member-connections) |
+| Dane zdarzeń wyzwalacza i jego filtry | `data`, `config` | [`trigger.yaml`](/docs/pl/developer/extensions/reference/triggers) |
+| Treść, którą odbiera webhook | `body` | [`hook.yaml`](/docs/pl/developer/extensions/reference/hooks) |
+
+```yaml title="actions/create-shipment/action.yaml"
+input:
+  order_id: { type: text, label: Order number, required: true, help: As shown on the order. }
+  priority:
+    type: select
+    label: Priority
+    options: [low, normal, { value: high, label: High priority }]
+    default: normal
+  lines:
+    type: list
+    label: Lines
+    items:
+      type: object
+      fields:
+        sku: { type: text, label: SKU }
+        quantity: { type: integer, label: Quantity }
+```
+
+## Definicja pola [#field-definition]
+
+Każdy wpis listy pól to klucz pola i jego definicja. Klucz pola to litery, cyfry i `_`, nie zaczyna się od cyfry i ma do 63 znaków.
+
+<TypeTable
+  type={{
+    type: {
+      type: 'string',
+      description: 'Jeden z typów pól niżej.',
+      required: true,
+    },
+    label: {
+      type: 'string',
+      description: 'Widoczna w formularzach, od 1 do 200 znaków. Do tłumaczenia. Niedozwolona w elementach listy.',
+    },
+    help: {
+      type: 'string',
+      description: 'Widoczna pod polem, od 1 do 1000 znaków. Do tłumaczenia.',
+    },
+    required: {
+      type: 'boolean',
+      description: 'Wartość musi być podana. Wymagany tekst nie może być pusty. Niedozwolone w elementach listy.',
+      default: 'false',
+    },
+    default: {
+      type: 'value',
+      description: 'Poprawna wartość pola, sprawdzana z jego typem i opcjami.',
+    },
+    nullable: {
+      type: 'boolean',
+      description: 'Wartość może też być null. Tylko w listach, które wymienia tabela niżej.',
+      default: 'false',
+    },
+    options: {
+      type: '(string | option)[]',
+      description: 'Tylko dla select, i tam wymagane: od 1 do 200 różnych wartości. Zobacz Opcje.',
+    },
+    items: {
+      type: 'field definition',
+      description: 'Tylko dla list, i tam wymagane: definicja każdego elementu. Może mieć help, default i nullable, ale nie label ani required.',
+    },
+    fields: {
+      type: 'field list',
+      description: 'Tylko dla object, i tam wymagane: zagnieżdżona lista pól. {} nie wymienia żadnego pola.',
+    },
+    secret: {
+      type: 'boolean',
+      description: 'Tylko pola danych uwierzytelniających, na najwyższym poziomie listy. false pokazuje wartość po zapisaniu.',
+      default: 'true',
+    },
+    hint: {
+      type: 'boolean',
+      description: 'Tylko pola danych uwierzytelniających, na najwyższym poziomie listy. true pokazuje ostatnie cztery znaki sekretu.',
+      default: 'false',
+    },
+  }}
+/>
+
+## Typy pól [#field-types]
+
+| Typ | Wartość |
+| --- | --- |
+| `text` | Tekst. |
+| `number` | Liczba. |
+| `integer` | Liczba całkowita. |
+| `boolean` | `true` albo `false`. |
+| `date` | Tekst z datą, np. `2026-11-12`. |
+| `datetime` | Tekst z datą i godziną w ISO 8601. |
+| `select` | Jedna z `options`. |
+| `list` | Lista `items`. |
+| `object` | Obiekt z `fields`. |
+| `company` | Jedna z firm członka. Tylko na najwyższym poziomie `config` [połączenia członka](/docs/pl/developer/extensions/reference/member-connections), najwyżej raz. |
+
+Wejście i wyjście akcji sprawdzają tylko, czy wartość `date` albo `datetime` jest tekstem. Format nie jest sprawdzany.
+
+## Opcje [#options]
+
+Wpis `options` to sama wartość albo wartość z etykietą. Sama wartość ma od 1 do 255 znaków i pokazuje się tak, jak ją zapisano.
+
+<TypeTable
+  type={{
+    value: {
+      type: 'string',
+      description: 'Zapisywana wartość, od 1 do 255 znaków. Unikalna na liście.',
+      required: true,
+    },
+    label: {
+      type: 'string',
+      description: 'Pokazywana zamiast wartości, od 1 do 200 znaków. Do tłumaczenia.',
+      required: true,
+    },
+  }}
+/>
+
+Opcja z jakimkolwiek innym kluczem jest odrzucana.
+
+## Gdzie każdy klucz jest dozwolony [#where-each-key-is-allowed]
+
+Każda lista przyjmuje `type`, `label`, `help`, `required`, `default`, `options`, `items` i `fields`. Reszta zależy od listy.
+
+| Lista | Pole, którego lista nie wymienia | `nullable` | `secret`, `hint` | Typ `company` | Plik schematu |
+| --- | --- | --- | --- | --- | --- |
+| `input` akcji | Odrzucane | Tak | Nie | Nie | Tak |
+| `output` akcji | Przyjmowane | Tak | Nie | Nie | Tak |
+| `fields` ustawień | Odrzucane | Nie | Nie | Nie | Nie |
+| `fields` metody połączenia | Odrzucane | Nie | Tylko najwyższy poziom | Nie | Tak |
+| `config` członka | Odrzucane | Nie | Nie | Najwyższy poziom, raz | Nie |
+| `data` wyzwalacza | Odrzucane | Tak | Nie | Nie | Tak |
+| `config` wyzwalacza | Odrzucane | Nie | Nie | Nie | Nie |
+| `body` webhooka | Przyjmowane | Tak | Nie | Nie | Nie |
+
+Lista, która odrzuca niewymienione pola, odrzuca je na każdym poziomie. Lista, która je przyjmuje, przyjmuje je na każdym poziomie.
+
+Dwie listy dodają własne zasady:
+
+- Pole `config` wyzwalacza ma też `match`, a jego typ to `text`, `number`, `boolean` albo `select`. Zobacz [Wyzwalacze](/docs/pl/developer/extensions/reference/triggers).
+- Klucze ustawień są unikalne we wszystkich grupach `settings.yaml`. Zobacz [Ustawienia](/docs/pl/developer/extensions/reference/settings).
+
+## Limity [#limits]
+
+| Co | Limit |
+| --- | --- |
+| Klucz pola | 63 znaki |
+| Zagnieżdżenie | 5 poziomów, licząc najwyższy poziom listy jako pierwszy |
+| Pola w jednej liście, na każdym poziomie | 100 |
+| Opcje pola `select` | Od 1 do 200 |
+| Wartość opcji | 255 znaków |
+| `label`, etykieta opcji | 200 znaków |
+| `help` | 1000 znaków |
+
+## Pliki schematów [#schema-files]
+
+Plik JSON Schema może zastąpić listę pól, gdy potrzebujesz więcej, niż dają listy pól. Zamiast listy wpisz ścieżkę pliku:
+
+```yaml title="actions/create-shipment/action.yaml"
+input: input.schema.json
+```
+
+Ścieżka jest względna do folderu pliku, który ją podaje: folderu akcji, folderu wyzwalacza albo `connection/`. Plik jest w JSON albo YAML.
+
+| Schemat dla | Zasada | Kod przy złamaniu |
+| --- | --- | --- |
+| `input` akcji | `type: object` na najwyższym poziomie. | `action.schema_invalid` |
+| `output` akcji | Dowolny schemat. | `action.schema_invalid` |
+| `data` wyzwalacza | `type: object` na najwyższym poziomie. | `trigger.invalid` |
+| `fields` metody połączenia | `type: object` na najwyższym poziomie. Każda nazwa właściwości to litery, cyfry i `_`, nie zaczyna się od cyfry. | `connection.schema_invalid` |
+
+Trzy rzeczy różnią go od listy pól:
+
+- Plik jest pisany tylko po angielsku. Jego teksty nie są tłumaczone, a klucze tekstów, np. `x-titleKey`, są odrzucane.
+- Jego pola nie mają typów w skryptach.
+- Niewymienione pola podlegają `additionalProperties` samego schematu.
+
+## Tłumaczenia [#translations]
+
+`locales/<lang>.yaml` tłumaczy teksty listy pól pod kluczem samej listy. Dla pola `<field>` klucze to:
+
+| Tekst | Klucz pod listą |
+| --- | --- |
+| `label` | `<field>.label` |
+| `help` | `<field>.help` |
+| Etykieta opcji `{ value, label }` | `<field>.options.<value>` |
+| Pole obiektu `object` | `<field>.fields.<nested field>.label` i tak dalej |
+| Elementy listy `list` | `<field>.items.help` i tak dalej |
+
+| Lista | Jej klucz |
+| --- | --- |
+| `input`, `output` akcji | `actions.<action>.input`, `actions.<action>.output` |
+| Ustawienia | `settings.fields` |
+| `fields` metody połączenia | `connection.methods.<method>.fields` |
+| `config` członka | `member.config` |
+| `data`, `config` wyzwalacza | `triggers.<trigger>.data`, `triggers.<trigger>.config` |
+| `body` webhooka | `hooks.<hook>.body` |
+
+Zobacz [Tłumaczenia](/docs/pl/developer/extensions/reference/translations).
+
+## Problemy [#problems]
+
+| Kod | Przyczyna | Rozwiązanie |
+| --- | --- | --- |
+| `field.invalid` | Lista, która nie jest mapowaniem albo ma ponad 100 pól. | Zapisz `{ <key>: { type: … } }`. |
+| `field.invalid` | Klucz pola w złej postaci, definicja, która nie jest mapowaniem, albo zagnieżdżenie ponad 5 poziomów. | Sprawdź klucz i zagnieżdżenie. |
+| `field.invalid` | Nieznany `type` albo nieznany klucz. | Użyj kluczy i typów opisanych wyżej. |
+| `field.invalid` | `label` albo `help` puste lub za długie albo flaga, która nie jest `true` ani `false`. | Popraw wartość. |
+| `field.invalid` | `select` bez `options`, `list` bez `items`, `object` bez `fields` albo jeden z tych trzech kluczy przy innym typie. | Daj każdemu kontenerowi jego klucz, i tylko ten. |
+| `field.invalid` | `options` puste, ponad 200, z powtórzoną wartością albo z wpisem, który nie jest tekstem ani `{ value, label }`. | Popraw opcje. |
+| `field.invalid` | `default`, które nie jest poprawną wartością pola. | Podaj wartość typu pola, a dla `select` jedną z jego opcji. |
+| `field.invalid` | `label` albo `required` w elementach listy. | Umieść je w polu listy. |
+| `field.invalid` | `nullable`, `secret`, `hint` albo typ `company` tam, gdzie lista ich nie dopuszcza. | Zobacz [Gdzie każdy klucz jest dozwolony](#where-each-key-is-allowed). |
+| `action.schema_invalid`, `trigger.invalid`, `connection.schema_invalid` | Plik schematu, który łamie swoją zasadę z tabeli wyżej, nie kompiluje się albo używa klucza tekstu. | Popraw schemat albo użyj listy pól. |
+| `layout.invalid_path` | Ścieżka pliku schematu, która wychodzi poza folder, ma ponad 200 znaków albo inne znaki. | Wskaż plik w folderze, względem niego. |
+| `manifest.missing_file` | Pliku schematu nie ma w paczce. | Dodaj plik albo popraw nazwę. |
+| `file.invalid_yaml` | Pliku schematu nie da się odczytać jako JSON ani YAML. | Popraw plik. |

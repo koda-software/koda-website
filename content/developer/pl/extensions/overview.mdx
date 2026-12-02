@@ -1,6 +1,6 @@
 ---
 title: Przegląd rozszerzeń
-description: "Rozszerzenia dodają do organizacji Opero kroki reguł, wyzwalacze, dane i ekrany z przesłanej paczki, bez wdrażania kodu."
+description: "Zobacz, czym jest rozszerzenie Opero, co paczka może wnieść do organizacji i w jakiej kolejności czytać tę dokumentację."
 ---
 
 Rozszerzenie to paczka, która dodaje do organizacji Opero gotową konfigurację: kroki reguł wywołujące usługę zewnętrzną, wyzwalacze, własne dane oraz ekrany i przyciski dla członków. Administratorzy instalują rozszerzenia i nimi zarządzają, a autorzy budują je jako folder plików YAML i skryptów.
@@ -12,83 +12,64 @@ Rozszerzenie to paczka, która dodaje do organizacji Opero gotową konfigurację
     Masz zainstalować rozszerzenie albo już z niego korzystasz: instalacja, konfiguracja, aktualizacja i usunięcie.
   </Card>
   <Card title="Tworzenie rozszerzeń" href="/docs/pl/developer/extensions/before-you-start">
-    Chcesz napisać paczkę: czego potrzebujesz, samouczek w czterech częściach, przewodniki i dokumentacja techniczna.
+    Chcesz napisać paczkę: czego potrzebujesz, samouczek w czterech częściach, pojęcia, przewodniki i dokumentacja techniczna.
   </Card>
 </Cards>
+
+## Cała idea na jednym rysunku [#the-idea-in-one-picture]
+
+Akcja to jedyna część paczki, która wykonuje pracę. Może ją uruchomić sześć rzeczy, a ona może zgłaszać zdarzenia, które uruchamiają własne reguły organizacji.
+
+```text
+ reguła organizacji, jako krok ──────┐
+ przycisk członka, polecenie rekordu ┤
+ harmonogram ────────────────────────┤           ┌─▶ usługa zewnętrzna
+ webhook z systemu zewnętrznego ─────┼─▶ AKCJA ─┤
+ Sprawdź połączenie ─────────────────┤           └─▶ rekordy paczki
+ zaczep połączenia członka ──────────┘    │
+                                          │ EMIT_EVENT
+                                          ▼
+                       zdarzenie jednego z wyzwalaczy paczki
+                                          │
+                                          ▼
+                             własne reguły organizacji
+```
+
+Każda inna część albo uruchamia akcję, albo jest danymi i ekranami, z którymi pracują akcje i członkowie. Lewą stronę rysunku wyjaśnia strona [Akcje](/docs/pl/developer/extensions/concepts/actions), a drogę w dół strona [Zdarzenia](/docs/pl/developer/extensions/concepts/events).
 
 ## Co może zawierać paczka [#what-a-package-can-bring]
 
 Każda część jest opcjonalna. Paczka przynosi tylko to, co wymienia jej `extension.yaml`.
 
-| Część | Plik | Co dostaje organizacja |
+| Część | Co dostaje organizacja | Pojęcie | Dokumentacja techniczna |
+| --- | --- | --- | --- |
+| Akcje i kroki reguł | Krok `x-<key>.<name>` w edytorze reguł z formularzem utworzonym na podstawie wejścia akcji. | [Akcje](/docs/pl/developer/extensions/concepts/actions) | [`action.yaml`](/docs/pl/developer/extensions/reference/actions) |
+| Filtry szablonów | Filtr `x_<key>_<name>`, którego można użyć w każdym szablonie. | [Akcje](/docs/pl/developer/extensions/concepts/actions) | [`filter.yaml`](/docs/pl/developer/extensions/reference/filters) |
+| Połączenie | Formularz na dane uwierzytelniające usługi, na przykład token API. Sekret jest przechowywany w postaci zaszyfrowanej i nigdy więcej nie jest pokazywany. | [Połączenia i sekrety](/docs/pl/developer/extensions/concepts/connections) | [`connection.yaml`](/docs/pl/developer/extensions/reference/connection-and-secrets) |
+| Ustawienia | Wartości, które nie są sekretne, na przykład język albo region, wybierane przez administratora. | [Połączenia i sekrety](/docs/pl/developer/extensions/concepts/connections) | [`settings.yaml`](/docs/pl/developer/extensions/reference/settings) |
+| Połączenie członka | Każdy członek łączy własne konto w usłudze. | [Połączenia i sekrety](/docs/pl/developer/extensions/concepts/connections) | [`member.yaml`](/docs/pl/developer/extensions/reference/member-connections) |
+| Obiekty, słowniki i zapytania | Własne tabele rekordów, listy wartości i zapisane zapytania SQL paczki, w module `x-<key>`. | [Dane i uprawnienia](/docs/pl/developer/extensions/concepts/data) | [`object.yaml`](/docs/pl/developer/extensions/reference/objects), [`dictionary.yaml`](/docs/pl/developer/extensions/reference/dictionaries), [`query.yaml`](/docs/pl/developer/extensions/reference/queries) |
+| Uprawnienia do danych | Kroki, które odczytują i zapisują rekordy paczki, aktualizują kontrahentów, wysyłają e-maile i powiadomienia albo tworzą dokumenty. | [Dane i uprawnienia](/docs/pl/developer/extensions/concepts/data) | [`permissions.data`](/docs/pl/developer/extensions/reference/data-permissions) |
+| Wyzwalacze | Wyzwalacze reguł `x-<key>.<name>`, od których zaczynają się własne reguły organizacji. | [Zdarzenia](/docs/pl/developer/extensions/concepts/events) | [`trigger.yaml`](/docs/pl/developer/extensions/reference/triggers) |
+| Harmonogramy | Akcja, która uruchamia się sama, od co 15 minut do raz dziennie. | [Zdarzenia](/docs/pl/developer/extensions/concepts/events) | [`schedule.yaml`](/docs/pl/developer/extensions/reference/schedules) |
+| Webhooki | Adres, który daje Opero, dla organizacji albo dla każdej firmy. System zewnętrzny go wywołuje, a wywołanie uruchamia akcję paczki. | [Zdarzenia](/docs/pl/developer/extensions/concepts/events) | [`hook.yaml`](/docs/pl/developer/extensions/reference/hooks) |
+| Bloki | Bloki stron, które pokazują dane paczki, z przyciskami uruchamiającymi jej akcje. | [Z czego korzystają członkowie](/docs/pl/developer/extensions/concepts/member-features) | [`block.yaml`](/docs/pl/developer/extensions/reference/blocks) |
+| Formularze, listy i strony | Ekrany do pracy z obiektami paczki. | [Z czego korzystają członkowie](/docs/pl/developer/extensions/concepts/member-features) | [`form.yaml`](/docs/pl/developer/extensions/reference/forms), [`list.yaml`](/docs/pl/developer/extensions/reference/lists), [`page.yaml`](/docs/pl/developer/extensions/reference/pages) |
+| Akcje bloków i polecenia rekordów | Akcje, które członkowie uruchamiają sami, z przycisku w bloku albo z akcji rekordu. | [Z czego korzystają członkowie](/docs/pl/developer/extensions/concepts/member-features) | [`expose`](/docs/pl/developer/extensions/reference/member-actions) |
+| Linki rekordów | Akcja rekordu, która otwiera stronę usługi dla tego rekordu. | [Z czego korzystają członkowie](/docs/pl/developer/extensions/concepts/member-features) | [`link.yaml`](/docs/pl/developer/extensions/reference/record-links) |
+| Uprawnienia paczki | Uprawnienia firmowe nadawane w rolach, które decydują, kto może używać akcji bloków, poleceń i linków. | [Z czego korzystają członkowie](/docs/pl/developer/extensions/concepts/member-features) | [`permissions.company`](/docs/pl/developer/extensions/reference/package-permissions) |
+
+## Jak czytać tę dokumentację [#how-to-read-these-docs]
+
+Za pierwszym razem czytaj w tej kolejności. Później sięgaj od razu do dokumentacji technicznej.
+
+| # | Strona | Co z niej wyniesiesz |
 | --- | --- | --- |
-| [Połączenie](/docs/pl/developer/extensions/reference/connection-and-secrets) | `connection/connection.yaml` | Formularz na dane uwierzytelniające usługi, na przykład token API. Sekret jest przechowywany w postaci zaszyfrowanej i nigdy więcej nie jest pokazywany. |
-| [Ustawienia](/docs/pl/developer/extensions/reference/settings) | `settings.yaml` | Wartości, które nie są sekretne, na przykład język albo region, wybierane przez administratora. |
-| [Akcje i kroki reguł](/docs/pl/developer/extensions/reference/actions) | `actions/<name>/action.yaml` | Krok `x-<key>.<name>` w edytorze reguł z formularzem utworzonym na podstawie wejścia akcji. |
-| [Filtry szablonów](/docs/pl/developer/extensions/reference/filters) | `filters/<name>/filter.yaml` | Filtr `x_<key>_<name>`, którego można użyć w każdym szablonie. |
-| [Obiekty, słowniki i zapytania](/docs/pl/developer/extensions/reference/objects) | `objects/`, `dictionaries/`, `queries/` | Własne tabele rekordów, listy wartości i zapisane zapytania SQL paczki, w module `x-<key>`. |
-| [Uprawnienia do danych](/docs/pl/developer/extensions/reference/data-permissions) | `permissions.data` w `extension.yaml` | Kroki, które odczytują i zapisują rekordy paczki, aktualizują kontrahentów, wysyłają e-maile i powiadomienia albo tworzą dokumenty. |
-| [Wyzwalacze](/docs/pl/developer/extensions/reference/triggers) | `triggers/<name>/trigger.yaml` | Wyzwalacze reguł `x-<key>.<name>`, od których zaczynają się własne reguły organizacji. |
-| [Harmonogramy](/docs/pl/developer/extensions/reference/schedules) | `schedules/<name>/schedule.yaml` | Akcja, która uruchamia się sama, od co 15 minut do raz dziennie. |
-| [Połączenie członka](/docs/pl/developer/extensions/reference/member-connections) | `connection/member.yaml` | Każdy członek łączy własne konto w usłudze. |
-| [Bloki](/docs/pl/developer/extensions/reference/blocks) | `blocks/<name>/block.yaml` | Bloki stron, które pokazują dane paczki, z przyciskami uruchamiającymi jej akcje. |
-| [Formularze, listy i strony](/docs/pl/developer/extensions/reference/screens) | `forms/`, `lists/`, `pages/` | Ekrany do pracy z obiektami paczki. |
-| [Akcje bloków i polecenia rekordów](/docs/pl/developer/extensions/reference/member-actions) | `expose` w `action.yaml` | Akcje, które członkowie uruchamiają sami, z przycisku w bloku albo z akcji rekordu. |
-| [Linki rekordów](/docs/pl/developer/extensions/reference/record-links) | `links/<name>/link.yaml` | Akcja rekordu, która otwiera stronę usługi dla tego rekordu. |
-| [Uprawnienia paczki](/docs/pl/developer/extensions/reference/package-permissions) | `permissions.company` w `extension.yaml` | Uprawnienia firmowe nadawane w rolach, które decydują, kto może używać akcji bloków, poleceń i linków. |
+| 1 | Przegląd | Ta strona: czym jest rozszerzenie i co może zawierać paczka. |
+| 2 | [Zanim zaczniesz](/docs/pl/developer/extensions/before-you-start) | Czego potrzebujesz, narzędzie wiersza poleceń i to, czy rozszerzenie jest właściwym narzędziem. |
+| 3 | [Samouczek: rozszerzenie Hello](/docs/pl/developer/extensions/tutorial/start-the-package) | Działająca paczka w czterech częściach, od pustego folderu do kroku w regule. |
+| 4 | [Pojęcia](/docs/pl/developer/extensions/concepts/packages) | Siedem stron, które wyjaśniają, jak działają paczki, akcje, połączenia, dane, zdarzenia, funkcje dla członków i cykl życia. |
+| 5 | [Przewodniki](/docs/pl/developer/extensions/recipes) | Krótkie przepisy do skopiowania, a potem po jednej kompletnej paczce na każdy rodzaj zadania, budowanej krok po kroku. |
+| 6 | [Dokumentacja techniczna](/docs/pl/developer/extensions/reference/package-folder) | Każdy plik i klucz, limity i narzędzie. [Kody błędów](/docs/pl/developer/extensions/error-codes) wymieniają każdy kod. |
 
-Każdy plik ma stały zestaw kluczy, a klucz, którego format nie zna, jest odrzucany. Paczka, która przechodzi walidację dziś, nie straci później po cichu żadnej części.
-
-## Jak to działa [#how-it-works]
-
-<Steps>
-<Step>
-### Napisz [#write]
-
-Autor pisze folder z `extension.yaml`, osobnym folderem na każdą część, testami, tłumaczeniami i opcjonalnie [wizytówką](/docs/pl/developer/extensions/reference/listing) dla katalogu.
-</Step>
-<Step>
-### Zwaliduj i spakuj [#validate-and-pack]
-
-[Narzędzie wiersza poleceń](/docs/pl/developer/extensions/reference/cli) sprawdza folder i pakuje do zip to, co wymienia `extension.yaml`.
-</Step>
-<Step>
-### Prześlij [#upload]
-
-Opero ponownie sprawdza paczkę i uruchamia jej testy. Zobacz [Instalacja rozszerzenia](/docs/pl/extensions/install).
-</Step>
-<Step>
-### Zainstaluj [#install]
-
-Administrator przegląda, co paczka dodaje i do czego ma dostęp, a potem ją instaluje. Paczkę, która prosi o zakresy danych, instaluje tylko właściciel organizacji.
-</Step>
-<Step>
-### Skonfiguruj [#set-up]
-
-Administrator uzupełnia ustawienia i łączy usługę. Zobacz [Działanie zainstalowanego rozszerzenia](/docs/pl/extensions/after-install).
-</Step>
-<Step>
-### Używaj [#use]
-
-Autorzy reguł korzystają z kroków, filtrów i wyzwalaczy. Harmonogramy zaczynają działać, a członkowie łączą swoje konta i używają bloków, poleceń i linków, które udostępnia im organizacja.
-</Step>
-</Steps>
-
-Co się dzieje za każdym razem, gdy reguła uruchamia krok rozszerzenia:
-
-| # | Etap | Co się dzieje |
-| --- | --- | --- |
-| 1 | Reguła dochodzi do kroku | Na przykład `x-hello-ext.greet`. |
-| 2 | Sprawdzenie wejścia | Wartości, które reguła podaje krokowi, są sprawdzane względem pól wejściowych akcji. |
-| 3 | Uruchamia się akcja | Jej plik reguły albo skrypt działa na danych wejściowych i ustawieniach rozszerzenia. |
-| 4 | Dodanie sekretu | Dane uwierzytelniające są wstawiane w chwili wysyłki i tylko dla zadeklarowanych hostów. |
-| 5 | Usługa odpowiada | Odpowiedź wraca do akcji. |
-| 6 | Sprawdzenie wyjścia | Wynik jest sprawdzany względem pól wyjściowych, a potem oddawany regule. |
-
-## Czego jeszcze nie potrafi [#what-it-cannot-do-yet]
-
-Ograniczenia obecnego formatu opisuje sekcja [Czego rozszerzenie jeszcze nie potrafi](/docs/pl/developer/extensions/before-you-start#what-an-extension-cannot-do-yet).
-
-## Słownik tych stron [#words-used-in-these-pages]
-
-Pojęcia używane na tych stronach i nazwy, które Opero nadaje temu, co instaluje rozszerzenie, zebrano w [Słowniku pojęć](/docs/pl/developer/extensions/reference/glossary).
+Ograniczenia obecnego formatu opisuje sekcja [Czego rozszerzenie jeszcze nie potrafi](/docs/pl/developer/extensions/before-you-start#what-an-extension-cannot-do-yet), a pojęcia używane na tych stronach zawiera [Słownik pojęć](/docs/pl/developer/extensions/reference/glossary).

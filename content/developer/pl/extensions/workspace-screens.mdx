@@ -1,9 +1,9 @@
 ---
 title: Formularze, listy i strony
-description: "Zbuduj rozszerzenie Opero, które przynosi ekrany do pracy dla członków: formularze na własnych obiektach, listy własne i stronę obszaru roboczego."
+description: "Zbuduj rozszerzenie Opero z ekranami do pracy dla członków: formularzami na własnych obiektach, listami własnymi i stroną obszaru roboczego."
 ---
 
-Obiekt jest przydatny dopiero wtedy, gdy członkowie mogą otwierać, przeglądać i tworzyć jego rekordy. Ten przewodnik buduje paczkę **Sklep**, która przechowuje zamówienia z ich pozycjami i przynosi do nich ekrany: formularz **Order** z pozycjami zamówienia, listę **Open orders** i stronę obszaru roboczego **Zamówienia**, która łączy licznik, listę, blok i formularz.
+Obiekt jest przydatny dopiero wtedy, gdy członkowie mogą otwierać, przeglądać i tworzyć jego rekordy. Ten przewodnik buduje paczkę **Sklep**, która przechowuje zamówienia z ich pozycjami i przynosi do nich ekrany: formularz **Order** z pozycjami zamówienia, listę **Open orders** i stronę obszaru roboczego **Zamówienia**, która łączy licznik, listę, blok i formularz. Strona [Z czego korzystają członkowie](/docs/pl/developer/extensions/concepts/member-features) wyjaśnia, jak ekrany trafiają do członków.
 
 ![Strona Shop w obszarze roboczym: licznik otwartych zamówień, lista, blok podsumowania i formularz nowego zamówienia](/docs/developer/_assets/extensions/workspace-screens/shop-page.webp)
 
@@ -36,8 +36,6 @@ Obiekt jest przydatny dopiero wtedy, gdy członkowie mogą otwierać, przegląda
     </Folder>
   </Folder>
 </Files>
-
-Ekrany wskazują się nawzajem odwołaniami, takimi jak `{ $ref: "list:open-orders" }`, nigdy identyfikatorem, bo identyfikatory są w każdej organizacji inne. Opero zamienia każde odwołanie na zainstalowany identyfikator. Zobacz [Odwołania](/docs/pl/developer/extensions/reference/screens#references).
 
 <Steps>
 <Step>
@@ -112,7 +110,7 @@ Każda pozycja wskazuje swoje zamówienie. Zobacz [Obiekty](/docs/pl/developer/e
 <Step>
 ### Dodaj zapytanie licznika i blok [#add-the-counters-query-and-the-block]
 
-Strona liczy otwarte zamówienia zapytaniem, a strona i formularz pokazują mały blok.
+Strona liczy otwarte zamówienia [zapytaniem](/docs/pl/developer/extensions/reference/queries), a strona i formularz pokazują mały [blok](/docs/pl/developer/extensions/reference/blocks).
 
 ```yaml title="queries/open-count/query.yaml"
 query: open_count
@@ -152,7 +150,7 @@ tests: tests.yaml
 <Step>
 ### Dodaj formularz zamówienia [#add-the-order-form]
 
-`form.yaml` opisuje formularz, a `layout.yaml` to jego [układ widoku](/docs/pl/developer/extensions/reference/screens#formyaml). `default` sprawia, że zamówienie otwiera się w tym formularzu, gdy obiekt nie ma jeszcze żadnego.
+`form.yaml` opisuje formularz, a `layout.yaml` to jego [układ](/docs/pl/developer/extensions/reference/screens#layout-files). `default` sprawia, że zamówienie otwiera się w tym formularzu, gdy obiekt nie ma jeszcze żadnego.
 
 ```yaml title="forms/order/form.yaml"
 form: order
@@ -189,7 +187,7 @@ regions:
         params: { order: "{{ record.id }}" }
 ```
 
-Ostatni komponent osadza listę pozycji i przekazuje jej identyfikator zamówienia jako parametr `order`.
+Ekrany wskazują się nawzajem [odwołaniami](/docs/pl/developer/extensions/reference/screens#references), takimi jak `{ $ref: "list:order-lines" }`, nigdy identyfikatorem, bo identyfikatory są w każdej organizacji inne. Ostatni komponent osadza listę pozycji i przekazuje jej identyfikator zamówienia jako parametr `order`. Zobacz [form.yaml](/docs/pl/developer/extensions/reference/forms#formyaml).
 </Step>
 
 <Step>
@@ -256,7 +254,7 @@ config:
   create: { formId: { $ref: "form:order-lines.line" } }
 ```
 
-Formularz wskazuje się jako `<obiekt>.<formularz>`. Lista pozycji przyjmuje parametr `order` i pokazuje tylko pozycje tego zamówienia. Lista może też czytać wbudowane źródło, na przykład kontrahentów, przez `source: { builtIn: contractors }`. Zobacz [list.yaml](/docs/pl/developer/extensions/reference/screens#listyaml).
+Odwołanie wskazuje formularz jako `<obiekt>.<formularz>`. Lista pozycji przyjmuje parametr `order` i pokazuje tylko pozycje tego zamówienia. Lista może też czytać wbudowane źródło, na przykład kontrahentów, przez `source: { builtIn: contractors }`. Zobacz [list.yaml](/docs/pl/developer/extensions/reference/lists#listyaml).
 </Step>
 
 <Step>
@@ -306,7 +304,7 @@ regions:
         url: "https://shop.example.test/admin"
 ```
 
-Strona zostaje zainstalowana z adresem `x-shop-orders`. Zobacz [page.yaml](/docs/pl/developer/extensions/reference/screens#pageyaml).
+Strona zostaje zainstalowana z adresem `x-shop-orders`. Zobacz [page.yaml](/docs/pl/developer/extensions/reference/pages#pageyaml).
 </Step>
 
 <Step>
@@ -335,7 +333,7 @@ pages:
     description: Otwarte zamówienia i ich liczba.
 ```
 
-Nazwy formularzy i list, etykiety kolumn i etykiety akcji są tylko po angielsku. Zobacz [Tłumaczenia](/docs/pl/developer/extensions/reference/screens#translations).
+Nazwy formularzy i list, etykiety kolumn i etykiety akcji są tylko po angielsku. Zobacz [Tłumaczenia](/docs/pl/developer/extensions/reference/translations).
 </Step>
 
 <Step>
@@ -372,13 +370,16 @@ Zamówienie otwiera się teraz w formularzu z paczki, z pozycjami poniżej:
 
 ![Zamówienie otwarte w formularzu z paczki, z blokiem podsumowania i pozycjami zamówienia](/docs/developer/_assets/extensions/workspace-screens/shop-form.webp)
 
-Formularze, listy i strona są tylko do odczytu i zmieniają się wyłącznie przy aktualizacji. Zobacz [Co organizacja robi dalej](/docs/pl/extensions/after-install#what-the-organization-does-next).
+Formularze, listy i strona są tylko do odczytu i zmieniają się wyłącznie przy [aktualizacji](/docs/pl/extensions/upgrade-and-uninstall). Zobacz [Co organizacja robi dalej](/docs/pl/extensions/after-install#what-the-organization-does-next).
 
 ## Dalej [#next]
 
 <Cards>
-  <Card title="Formularze, listy i strony: dokumentacja" href="/docs/pl/developer/extensions/reference/screens">
-    Wszystkie klucze form.yaml, list.yaml i page.yaml oraz to, co z ekranami robią aktualizacje.
+  <Card title="Z czego korzystają członkowie" href="/docs/pl/developer/extensions/concepts/member-features">
+    Jak bloki, ekrany, polecenia i linki trafiają do członków.
+  </Card>
+  <Card title="Układy, odwołania i adresy URL" href="/docs/pl/developer/extensions/reference/screens">
+    Zasady wspólne dla formularzy, list i stron oraz to, co z ekranami robią aktualizacje.
   </Card>
   <Card title="Zdarzenia z usługi" href="/docs/pl/developer/extensions/scheduled-events">
     Przenieś zmiany z usługi do Opero jako zdarzenia, od których zaczynają się reguły.

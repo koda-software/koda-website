@@ -1,0 +1,205 @@
+---
+title: Wartości
+description: Sprawdź każdą wartość, którą może odczytać szablon pliku reguły i skrypt, gdzie może stać sekret i jakie wejście przekazuje harmonogram albo webhook.
+---
+
+Akcja czyta wartości na dwa sposoby. [Plik reguły](/docs/pl/developer/extensions/reference/rule-files) czyta je szablonami, na przykład `{{ trigger.data.email }}`. [Skrypt](/docs/pl/developer/extensions/reference/scripts) czyta je ze swojego jedynego argumentu, na przykład `input.email`. Ta strona to jedyna lista tych wartości, w obu postaciach.
+
+## Obok siebie [#side-by-side]
+
+| Wartość | W szablonie pliku reguły | W skrypcie |
+| --- | --- | --- |
+| Wejście akcji | `{{ trigger.data.<field> }}` | `input.<field>` |
+| [Ustawienia](/docs/pl/developer/extensions/reference/settings) rozszerzenia, z wartościami domyślnymi | `{{ trigger.settings.<field> }}` | `settings.<field>` |
+| Wynik wcześniejszego kroku | `{{ <contextKey>.… }}` | `context.<contextKey>.…` |
+| [Rekord](#record-company-user-and-organization), dla którego działa akcja członka | `{{ trigger.record.id }}` | `record.id` |
+| [Firma](#record-company-user-and-organization) | `{{ company.id }}` | `company.id` |
+| [Użytkownik](#record-company-user-and-organization), w imieniu którego działa uruchomienie | `{{ trigger.user.email }}` | `user.email` |
+| [Organizacja](#record-company-user-and-organization) | `{{ organization.name }}` | `context.organization.name` |
+| [Sekret połączenia](#secrets) | `{{ connection.<field> }}` | Niedostępne |
+| [Token albo sekret członka](#secrets) | `{{ userConnection.<field> }}` | Niedostępne |
+| Wynik akcji | To, co reguła zostawia pod kluczem kontekstu `output` | Wartość zwrócona przez skrypt akcji |
+
+Wejście akcji uruchamianej przez harmonogram albo webhook wypełnia Opero. Zobacz [Wejście harmonogramu](#schedule-input) i [Wejście webhooka](#webhook-input).
+
+Ustawienia nigdy nie są sekretem, więc mogą stać wszędzie. W paczce bez `settings.yaml` `settings` to `{}`.
+
+Wewnątrz akcji szablony mają tylko wbudowane filtry Opero. Filtry tej paczki, innych rozszerzeń i własnych skryptów organizacji nie są dostępne.
+
+## Rekord, firma, użytkownik i organizacja [#record-company-user-and-organization]
+
+| Szablon | Skrypt | Typ | Zawiera |
+| --- | --- | --- | --- |
+| `trigger.record.type` | `record.type` | tekst | `custom_record` albo typ wbudowany, np. `contractor`. |
+| `trigger.record.id` | `record.id` | tekst | Id rekordu. |
+| `trigger.record.moduleKey`, `trigger.record.objectKey` | `record.moduleKey`, `record.objectKey` | tekst | Moduł i obiekt rekordu własnego obiektu. Brak przy typie wbudowanym. |
+| `company.id` | `company.id` | tekst | Firma, dla której działa uruchomienie. |
+| `trigger.user.id` | `user.id` | tekst | Użytkownik, w imieniu którego działa uruchomienie. Uruchomienie systemowe ma użytkownika systemowego. |
+| `trigger.user.email` | `user.email` | tekst | Adres e-mail użytkownika. |
+| `trigger.user.firstName`, `trigger.user.lastName` | `user.firstName`, `user.lastName` | tekst albo null | Imię i nazwisko użytkownika. |
+| `organization.id`, `organization.name`, `organization.slug` | `context.organization.id`, `.name`, `.slug` | tekst | Organizacja, w której zainstalowano rozszerzenie. |
+
+Rekord jest ustawiony tylko w uruchomieniu, które zaczyna [akcja bloku albo polecenie rekordu](/docs/pl/developer/extensions/reference/member-actions). W każdym innym uruchomieniu szablon jest pusty, a `record` to `null`. Rekord przychodzi przez odwołanie: jego id i typ, nigdy pola. Pola odczytaj najpierw [krokiem danych](/docs/pl/developer/extensions/reference/data-steps).
+
+W uruchomieniu bez firmy `{{ company.id }}` jest puste, a `company` to `undefined`.
+
+## Sekrety [#secrets]
+
+Sekret trafia do żądania kroku **Wywołaj webhook** w chwili jego wysłania i nigdzie indziej. `{{ connection.<field> }}` wskazuje pole danych uwierzytelniających [połączenia](/docs/pl/developer/extensions/reference/connection-and-secrets). `{{ userConnection.<field> }}` wskazuje wartość [własnego połączenia członka](/docs/pl/developer/extensions/reference/member-connections): `accessToken`, `refreshToken` albo wyjście `secret` z `afterConnect`. Akcja, która używa `userConnection`, jest akcją członka.
+
+Oba symbole zastępcze podlegają tym samym zasadom.
+
+| Miejsce w kroku **Wywołaj webhook** | Dozwolone |
+| --- | --- |
+| Wartość nagłówka, `headers.<name>` | Tak |
+| Parametry zapytania w URL, jako wartość parametru: `?key={{ connection.key }}` | Tak |
+| Parametry zapytania w URL, jako nazwa parametru albo bez `=` przed nim | Nie |
+| URL po znaku `#` | Nie |
+| Ścieżka URL | Tylko z `secretsInBody: true` w `connection.yaml` |
+| Treść, na dowolnej głębokości | Tylko z `secretsInBody: true` w `connection.yaml` |
+| Klucz konfiguracji, np. nazwa nagłówka | Nie |
+| Każdy inny krok, `name` albo `contextKey` kroku | Nie |
+
+Symbol zastępczy musi stać sam:
+
+| Zapis | Wynik |
+| --- | --- |
+| `{{ connection.token }}`, `{{- connection.token -}}` | Przyjęty. |
+| `Bearer {{ connection.token }}` | Przyjęty: tekst wokół symbolu jest w porządku. |
+| `{{ connection.token \| upcase }}` | Odrzucony: bez filtra. |
+| `{% if connection.token %}`, `{% assign t = connection.token %}` | Odrzucony: żaden tag nie może go wskazywać. |
+| Wewnątrz `{% capture %}`, `{% raw %}` albo `{% comment %}` | Odrzucony. |
+| `{{ connection.unknown }}` | Odrzucony: to nie jest pole żadnej metody połączenia. |
+| `{{ userConnection.expiresAt }}` | Odrzucony: wartość istnieje w trakcie działania, ale reguła nie może jej wskazać. |
+
+Symbol w złym miejscu to `connection.placeholder_position`, symbol, który nie stoi sam, to `connection.placeholder_not_bare`, a nieznane pole to `connection.unknown_field`. Te same kody zgłaszają błędne użycie `userConnection`. Bez połączenia `connection.*` to `connection.undeclared`. Bez połączenia członka `userConnection.*` to `rule.connection_unsupported`.
+
+Skrypt nigdy nie widzi sekretu, także w `context`. Skrypt, który potrzebuje odpowiedzi usługi, czyta ją z kontekstu, pod kluczem kontekstu kroku **Wywołaj webhook**, który wywołał usługę.
+
+Żeby wysłać połączenie jako HTTP Basic bez symbolu zastępczego, zobacz [`auth`](/docs/pl/developer/extensions/reference/rule-files#call-webhook-urls). W teście symbole przyjmują wartości, które przypadek podaje w `connection` i `userConnection`.
+
+## Wejście harmonogramu [#schedule-input]
+
+Akcja uruchamiana przez [harmonogram](/docs/pl/developer/extensions/reference/schedules) dostaje to wejście. Czytaj je jako `{{ trigger.data.<path> }}` albo `input.<path>`.
+
+| Ścieżka | Typ | Zawiera |
+| --- | --- | --- |
+| `subject.kind` | tekst | `installation`, `company` albo `userConnection`: dla czego jest to uruchomienie. |
+| `subject.companyId` | tekst albo null | Firma uruchomienia. `null` dla `installation` oraz dla członka, którego połączenie nie ma pola firmy. |
+| `subject.userId` | tekst | Tylko `userConnection`: członek. |
+| `subject.credentialId` | tekst | Tylko `userConnection`: połączenie członka. |
+| `subject.config` | obiekt | Tylko `userConnection`: to, co wypełnił członek, czyli `config` z `member.yaml`. |
+| `subject.meta` | obiekt | Tylko `userConnection`: to, co `afterConnect` zapisał jako `meta`. Nigdy sekret. |
+| `lastSucceededAt` | tekst albo null | Czas ISO ostatniego udanego uruchomienia dla tego podmiotu. `null` przed pierwszym. |
+| `firstRun` | boolean | `true` do pierwszego udanego uruchomienia dla tego podmiotu. |
+
+## Wejście webhooka [#webhook-input]
+
+Akcja uruchamiana przez [webhook](/docs/pl/developer/extensions/reference/hooks) nie deklaruje `input`. Dostaje to wejście, czytane jako `{{ trigger.data.<path> }}` albo `input.<path>`.
+
+| Ścieżka | Typ | Zawiera |
+| --- | --- | --- |
+| `hook` | tekst | Nazwa webhooka, który odebrał żądanie. |
+| `request.method` | tekst | Jedna z `methods` webhooka. |
+| `request.headers` | obiekt tekstów | Nagłówki żądania, które Opero przepuszcza, z nazwami małymi literami. Nigdy `authorization`, ciasteczka ani wspólny sekret. |
+| `request.query` | obiekt | Parametry zapytania. Każdy to tekst albo lista tekstów, gdy się powtarza. |
+| `request.body` | dowolny albo null | Sparsowana treść JSON. `null`, gdy treści nie ma albo nie jest JSON-em. |
+| `request.rawBody` | tekst albo null | Treść jako tekst, gdy nie została sparsowana jako JSON. |
+| `subject.kind` | tekst | `installation` albo `company`: dla czego jest wywołany URL. |
+| `subject.companyId` | tekst albo null | Firma tego URL. `null` dla `installation`. |
+| `deliveryId` | tekst | Id tej dostawy. |
+
+Lista pól `body` webhooka nadaje typ `request.body` w skryptach. Sama treść nigdy nie jest z nią sprawdzana.
+
+## Skrypty akcji i skrypty kroków [#action-scripts-and-step-scripts]
+
+Oba dostają ten sam argument, `{ input, settings, company, user, record, context }`. Klucze opisuje strona [Skrypty](/docs/pl/developer/extensions/reference/scripts#the-argument).
+
+| Skrypt | Co zawiera `context` | Co zwraca |
+| --- | --- | --- |
+| Skrypt akcji, `run: run.js` | Kontekst uruchomienia, bez wcześniejszych kroków | Wynik akcji |
+| Skrypt kroku, `code: { $file: step.js }` | Wyniki kroków przed nim, pod ich kluczami kontekstu | Wynik kroku, pod jego `contextKey` |
+
+Skrypt paczki nie dostaje pomocników danych. Nie może odczytywać ani zapisywać rekordów, uruchamiać zapytań ani wysyłać powiadomień.
+
+## Argumenty filtra [#filter-arguments]
+
+[Filtr szablonów](/docs/pl/developer/extensions/reference/filters) to też skrypt, ale nie dostaje argumentu opisanego wyżej. Dostaje trzy:
+
+| Argument | Zawiera |
+| --- | --- |
+| `value` | Wartość przekazaną do filtra. |
+| `args` | Argumenty filtra, jako tablicę. |
+| `context` | Wartości szablonu, który używa filtra. |
+
+Szablon `{{ order.number | x_shipping_ext_trackingurl: "ups" }}` wywołuje więc filtr z numerem zamówienia w `value` i `["ups"]` w `args`.
+
+## Ta sama akcja dwa razy [#the-same-action-twice]
+
+Ta akcja przycina adres e-mail, zamienia go na małe litery i wita osobę powitaniem z ustawienia `greeting`. Obie wersje mają to samo wejście, dają ten sam wynik i korzystają z jednego pliku testów.
+
+```yaml title="settings.yaml"
+groups:
+  - group: texts
+    label: Texts
+    fields:
+      greeting: { type: text, label: Greeting, default: Hello }
+```
+
+```yaml title="actions/tidy/action.yaml"
+action: tidy
+label: Tidy
+description: Lower-cases an email address and greets the person.
+input:
+  email: { type: text, label: Email, required: true }
+  name: { type: text, label: Name, required: true }
+output:
+  email: { type: text, label: Email }
+  greeting: { type: text, label: Greeting }
+run: rule.yaml   # or run.js
+tests: tests.yaml
+```
+
+<Tabs items={['Plik reguły', 'Skrypt']}>
+<Tab value="Plik reguły">
+
+```yaml title="actions/tidy/rule.yaml"
+entryStepId: tidy
+steps:
+  - id: tidy
+    type: SAVE_TO_CONTEXT
+    name: Tidy
+    contextKey: output
+    config:
+      value:
+        email: "{{ trigger.data.email | trim | lowercase }}"
+        greeting: "{{ trigger.settings.greeting }}, {{ trigger.data.name }}!"
+edges: []
+```
+
+</Tab>
+<Tab value="Skrypt">
+
+```js title="actions/tidy/run.js"
+export default function tidy({ input, settings }) {
+  return {
+    email: input.email.trim().toLowerCase(),
+    greeting: settings.greeting + ', ' + input.name + '!',
+  };
+}
+```
+
+</Tab>
+</Tabs>
+
+```yaml title="actions/tidy/tests.yaml"
+- name: the email is trimmed and lower-cased
+  input: { email: "  Ada@Example.COM ", name: Ada }
+  returns: { email: ada@example.com, greeting: "Hello, Ada!" }
+- name: the greeting setting is used
+  input: { email: ada@example.com, name: Ada }
+  settings: { greeting: Hi }
+  returns: { email: ada@example.com, greeting: "Hi, Ada!" }
+```
+
+Plik reguły zostawia wynik pod kluczem kontekstu `output`, a skrypt go zwraca. Do takiej wartości wystarczy szablon. Skrypt napisz wtedy, gdy praca wykracza poza to, co wyrazi szablon, na przykład przy obliczeniach albo przekształcaniu listy.

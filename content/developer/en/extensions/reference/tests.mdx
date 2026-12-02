@@ -1,9 +1,9 @@
 ---
 title: Tests
-description: Write the test cases every action needs. They script the calls and data steps an action makes, and Opero runs them offline at every upload.
+description: Write the test cases every action needs, and look up every key of a case, of an HTTP exchange, an effect and an event, and how a case ends.
 ---
 
-Every action has at least one test case. A case gives an input, scripts the HTTP calls and data steps the action is expected to make, and says how it ends. Opero runs every case at upload, and on demand through `opero-ext test`, without sending anything over the network, reading or writing any data, or starting any rule. [Part 3 of the tutorial](/docs/en/developer/extensions/tutorial/check-and-pack) runs them.
+Every action has at least one test case. A case gives an input, scripts the HTTP calls and data steps the action is expected to make, and says how it ends. `tests` in [action.yaml](/docs/en/developer/extensions/reference/actions) names the test file. Opero runs every case at upload, and on demand through `opero-ext test`. Nothing is sent over the network, no data is read or written, and no rule starts. [Part 3 of the tutorial](/docs/en/developer/extensions/tutorial/check-and-pack) runs them.
 
 ```yaml title="actions/greet/tests.yaml"
 - name: the greeting is sent
@@ -28,18 +28,19 @@ Every action has at least one test case. A case gives an input, scripts the HTTP
 
 ## A test case
 
-A test file is a list of cases. Each case has a name, what the action runs with, and exactly one [outcome](#how-a-case-ends).
+A test file is a list of cases. Each case has a name, what the action runs with, and exactly one [outcome](#how-a-case-ends). Any other key is refused.
 
 <TypeTable
   type={{
     name: {
       type: 'string',
-      description: 'Shown in results, up to 200 characters.',
+      description: 'Shown in results, 1 to 200 characters.',
       required: true,
     },
     input: {
       type: 'object',
-      description: 'The action\'s input. Must match the input fields. Leave it out for no input.',
+      description: 'The action\'s input. Must match the input fields.',
+      default: '{}',
     },
     settings: {
       type: 'object',
@@ -47,61 +48,119 @@ A test file is a list of cases. Each case has a name, what the action runs with,
     },
     connection: {
       type: 'object',
-      description: 'The credential fields, for a package with a connection.',
+      description: 'The values of the connection\'s credential fields. {{ connection.<field> }} reads them. No config key.',
     },
     companyId: {
       type: 'string | null',
       description: 'The company the case runs for, for packages with company credentials.',
+      default: 'null',
     },
     http: {
       type: 'exchange[]',
       description: 'The HTTP calls the action makes, in order, up to 50. See HTTP exchanges.',
+      default: '[]',
     },
     effects: {
       type: 'effect[]',
-      description: 'The data and messaging steps the action takes, in order, up to 50. Only in a package with data scopes.',
+      description: 'The data and messaging steps the action takes, in order, up to 50. Only in a package with data scopes. See Data and messaging steps.',
+      default: '[]',
     },
     events: {
-      type: '{ event, key?, data? }[]',
-      description: 'The events the action must raise, in order, up to 500. Only for an action that raises events.',
+      type: 'event[]',
+      description: 'The events the action must raise, in order, up to 500. A non-empty list only for an action that raises events. See Events.',
+      default: 'not checked',
     },
     seen: {
-      type: '{ event, key, data }[]',
-      description: 'What Opero already remembers for dedupe when the case starts, up to 500.',
+      type: 'seen[]',
+      description: 'What Opero already remembers for dedupe when the case starts, up to 500. See Events.',
+      default: '[]',
     },
     userConnection: {
-      type: 'object',
-      description: 'The member\'s values, as texts. Only for a member action.',
+      type: 'object of texts',
+      description: 'The member\'s values. Only for a member action. See Member actions.',
     },
     record: {
       type: '{ type, id, object? }',
-      description: 'The record a block action or record command runs for, read as trigger.record. type is custom_record, contractor, sales_invoice, cost_invoice, budget or helpdesk_ticket; object names a package object.',
+      description: 'The record a block action or record command runs for. See The record.',
     },
   }}
 />
 
 ## HTTP exchanges
 
-Each entry of `http` is a `request` the action must send next and the `response` it gets back.
+Each entry of `http` is a request the action must send next and the response it gets back.
 
-| Key | Meaning |
-| --- | --- |
-| `request.method` | `GET`, `POST`, `PUT`, `PATCH` or `DELETE`. Required. |
-| `request.url` | The whole `https://` URL, query included. Required. |
-| `request.headers` | Headers that must be sent with these values. Names match in any case; headers you leave out are not compared. |
-| `request.body` | The body, compared exactly when given. A JSON body is compared as JSON. |
-| `response.status` | The status the action gets, `100` to `599`. Required. |
-| `response.headers`, `response.body` | What else the action gets back. |
+<TypeTable
+  type={{
+    request: {
+      type: 'object',
+      description: 'What the action must send.',
+      required: true,
+    },
+    response: {
+      type: 'object',
+      description: 'What the action gets back.',
+      required: true,
+    },
+  }}
+/>
 
-The values Opero puts in for secrets are in the request before it is compared, so a case checks `Bearer test-token` with the `token` it gives under `connection`.
+### request
+
+<TypeTable
+  type={{
+    method: {
+      type: 'string',
+      description: 'GET, POST, PUT, PATCH or DELETE.',
+      required: true,
+    },
+    url: {
+      type: 'string',
+      description: 'The whole URL, query included. Starts with https://.',
+      required: true,
+    },
+    headers: {
+      type: 'object of texts',
+      description: 'Headers that must be sent with these values. Names match in any case. Headers you leave out are not compared.',
+    },
+    body: {
+      type: 'any',
+      description: 'The body, compared exactly when given. A body the action sends as JSON is compared as JSON.',
+    },
+  }}
+/>
+
+### response
+
+<TypeTable
+  type={{
+    status: {
+      type: 'integer',
+      description: 'The status the action gets, 100 to 599.',
+      required: true,
+    },
+    headers: {
+      type: 'object of texts',
+      description: 'The response headers.',
+    },
+    body: {
+      type: 'any',
+      description: 'The response body.',
+    },
+  }}
+/>
+
+A header value is a text. Quote a number: `retry-after: "30"`.
+
+The values Opero puts in for secrets are in the request before it is compared. A case therefore checks `Bearer test-token` with the `token` it gives under `connection`.
 
 ## Settings in a case
 
-The settings of a case, with the defaults applied, must match `settings.yaml`. A required setting without a default is therefore given in every case, also in the cases of actions that do not read it. See [Settings in tests](/docs/en/developer/extensions/reference/settings#settings-in-tests).
+The settings of a case, with the defaults applied, must match `settings.yaml`. A required setting without a default is therefore given in every case, also in the cases of actions that do not read it. See [Settings](/docs/en/developer/extensions/reference/settings#settings-in-tests).
 
 ## Data and messaging steps
 
-When the action's rule uses [data steps](/docs/en/developer/extensions/reference/data-steps), the case scripts them in `effects`, the way `http` scripts the calls. No record is read or written and nothing is sent: each step is compared with its effect and returns the effect's `response`.
+When the action's rule uses [data steps](/docs/en/developer/extensions/reference/data-steps), the case scripts them in `effects`, the way `http` scripts the calls. No record is read or written and nothing is sent. Each step is compared with its effect and returns the effect's `response`.
 
 ```yaml title="actions/sync-order/tests.yaml"
 - name: the open order gets the status the carrier answers
@@ -125,17 +184,37 @@ When the action's rule uses [data steps](/docs/en/developer/extensions/reference
   succeeds: true
 ```
 
-| Key | Meaning |
-| --- | --- |
-| `request.step` | The step type: `FETCH_RECORDS`, `CREATE_RECORD`, `UPDATE_RECORD`, `RUN_QUERY`, `UPDATE_CONTRACTOR`, `SEND_EMAIL`, `SEND_NOTIFICATION` or `GENERATE_DOCUMENT`. Required. |
-| Other `request` keys | Keys of the step's settings, compared with what the step was given after its templates were filled in. Keys you leave out are not compared. |
-| `response` | What the step returns, in the shape the real step returns. Leave it out for `UPDATE_RECORD`, `UPDATE_CONTRACTOR` and `SEND_EMAIL`, which return nothing. |
+<TypeTable
+  type={{
+    request: {
+      type: 'object',
+      description: 'The step the action must take next.',
+      required: true,
+    },
+    'request.step': {
+      type: 'string',
+      description: 'The step type: FETCH_RECORDS, CREATE_RECORD, UPDATE_RECORD, RUN_QUERY, UPDATE_CONTRACTOR, SEND_EMAIL, SEND_NOTIFICATION or GENERATE_DOCUMENT.',
+      required: true,
+    },
+    'request.<config key>': {
+      type: 'any',
+      description: 'A key of the step\'s config, compared with what the step was given after its templates were filled in. Keys you leave out are not compared.',
+    },
+    response: {
+      type: 'any',
+      description: 'What the step returns, in the shape the real step returns. Leave it out for UPDATE_RECORD, UPDATE_CONTRACTOR and SEND_EMAIL, which return nothing.',
+      default: 'null',
+    },
+  }}
+/>
 
 `effects` and `http` are two separate lists, each in the order the action uses them. A `RUN_QUERY` effect names the query by its installed key, as the rule does: `queryKey: x_orders_ext_orders_by_day`. Each step is checked against the package's data scopes before it takes its effect, so a test cannot pass with a step the scopes do not allow.
 
+The config keys and the result of each step are in the [Step reference](/docs/en/developer/extensions/reference/steps).
+
 ## Events
 
-For an action whose rule uses [`EMIT_EVENT`](/docs/en/developer/extensions/reference/raising-events), `events` lists the events the run must raise, and `seen` says what Opero already remembers when the case starts, to test dedupe.
+For an action whose rule uses [`EMIT_EVENT`](/docs/en/developer/extensions/reference/raising-events), `events` lists the events the run must raise. `seen` says what Opero already remembers when the case starts, to test dedupe.
 
 ```yaml title="actions/sync-orders/tests.yaml"
 - name: an order seen before, unchanged, raises nothing
@@ -153,18 +232,59 @@ For an action whose rule uses [`EMIT_EVENT`](/docs/en/developer/extensions/refer
   returns: { emitted: 0, unchanged: 1 }
 ```
 
-| Key | Meaning |
-| --- | --- |
-| `events[].event` | The trigger's name. Required. |
-| `events[].key` | The item's key. Compared when given. |
-| `events[].data` | The event's data. Compared exactly when given. |
-| `seen[]` | `event`, `key` and `data` of an item as it was last raised. An item with the same key and the same data is unchanged. |
+An entry of `events`:
 
-`events` is compared in order. `events: []` says the run raises nothing; a case without `events` does not check events at all. Each raised event is checked against the trigger's data, as in a real run. Nothing is queued and no rule starts. An action that raises events needs at least one case whose `events` is not empty.
+<TypeTable
+  type={{
+    event: {
+      type: 'string',
+      description: 'The name of a trigger of the package.',
+      required: true,
+    },
+    key: {
+      type: 'string | number',
+      description: 'The item\'s key. Compared as text when given.',
+    },
+    data: {
+      type: 'object',
+      description: 'The event\'s data. Compared exactly when given.',
+    },
+  }}
+/>
+
+An entry of `seen`:
+
+<TypeTable
+  type={{
+    event: {
+      type: 'string',
+      description: 'The name of a trigger of the package.',
+      required: true,
+    },
+    key: {
+      type: 'string | number',
+      description: 'The key of an item raised before.',
+      required: true,
+    },
+    data: {
+      type: 'object',
+      description: 'The item as it was last raised. An item with the same key and the same data is unchanged.',
+      required: true,
+    },
+  }}
+/>
+
+| A case with | Checks |
+| --- | --- |
+| `events: [ … ]` | The run raises exactly these events, in this order. |
+| `events: []` | The run raises nothing. |
+| No `events` | Nothing about events. |
+
+Each raised event is checked against the trigger's data, as in a real run. Nothing is queued and no rule starts. An action that raises events needs at least one case whose `events` is not empty.
 
 ## Member actions
 
-A [member action](/docs/en/developer/extensions/reference/member-connections#the-members-values-in-rules) uses `{{ userConnection.<field> }}`. Its case gives those values under `userConnection`, and the `input` the hook or the schedule passes.
+A [member action](/docs/en/developer/extensions/reference/member-connections) uses `{{ userConnection.<field> }}`. Its case gives those values under `userConnection`, and the `input` the hook or the schedule passes.
 
 ```yaml title="actions/sync-member/tests.yaml"
 - name: a revoked token
@@ -182,25 +302,71 @@ A [member action](/docs/en/developer/extensions/reference/member-connections#the
   credentialRevoked: true
 ```
 
-`userConnection` takes `accessToken`, `refreshToken` and the `secret` outputs of `afterConnect`. `credentialRevoked: true` is the outcome when a request that carried the member's token was answered `401`; in a real run, that member is then [parked](/docs/en/developer/extensions/reference/member-connections#a-refused-token). A `401` to a request without the member's token is an ordinary failure: expect `fails: { status: 401 }`.
+| Key of `userConnection` | Holds |
+| --- | --- |
+| `accessToken` | The member's access token, as a text. |
+| `refreshToken` | The member's refresh token, as a text. |
+| A `secret` output of `afterConnect` | That value, as a text. |
+
+Any other key is refused. `credentialRevoked: true` is the outcome when a request that carried the member's token was answered `401`. In a real run, that member is then [parked](/docs/en/developer/extensions/reference/member-connections#a-refused-token). A `401` to a request without the member's token is an ordinary failure: expect `fails: { status: 401 }`.
+
+## The record
+
+`record` is the record a [block action or record command](/docs/en/developer/extensions/reference/member-actions) runs for. The rule reads it as [`trigger.record`](/docs/en/developer/extensions/reference/values#record-company-user-and-organization).
+
+<TypeTable
+  type={{
+    type: {
+      type: 'string',
+      description: 'custom_record, contractor, sales_invoice, cost_invoice, budget or helpdesk_ticket.',
+      required: true,
+    },
+    id: {
+      type: 'string',
+      description: 'The record\'s id. Not empty.',
+      required: true,
+    },
+    object: {
+      type: 'string',
+      description: 'For custom_record: the name of an object of the package.',
+    },
+  }}
+/>
 
 ## Block render cases
 
-Each [block](/docs/en/developer/extensions/reference/blocks#render-tests) has its own `tests.yaml` of render cases: the inputs and rows to render with, and texts the HTML must or must not contain. Opero renders them at upload, after the action cases, within the same limits.
+Each [block](/docs/en/developer/extensions/reference/blocks#render-tests) has its own `tests.yaml` of render cases: the inputs and rows to render with, and texts the HTML must or must not contain. Opero renders them at upload, after the action cases, within the same limits. Their keys are under [Blocks](/docs/en/developer/extensions/reference/blocks#render-tests).
 
 ## How a case ends
 
-Each case has exactly one outcome:
+Each case has exactly one of these keys.
 
-| Outcome | Passes when |
-| --- | --- |
-| `returns: <output>` | The action returns exactly this output. |
-| `succeeds: true` | The action ends without an error, whatever it returns. |
-| `fails: true` | The action fails. |
-| `fails: { status: 409 }` | The action fails because the service answered with that status. |
-| `rateLimited: true` | The service answered `429`. |
-| `rateLimited: { status: 429 }` | The same, with the status written out. |
-| `credentialRevoked: true` | A member action: a request that carried the member's token was answered `401`. |
+<TypeTable
+  type={{
+    returns: {
+      type: 'any',
+      description: 'Passes when the action returns exactly this output.',
+    },
+    succeeds: {
+      type: 'true',
+      description: 'Passes when the action ends without an error, whatever it returns.',
+    },
+    fails: {
+      type: 'true | { status }',
+      description: 'Passes when the action fails. With { status: 409 }, only when the failed call was answered with that status.',
+    },
+    rateLimited: {
+      type: 'true | { status }',
+      description: 'Passes when the service answered 429. { status: 429 } writes the status out.',
+    },
+    credentialRevoked: {
+      type: 'true',
+      description: 'A member action only. Passes when a request that carried the member\'s token was answered 401.',
+    },
+  }}
+/>
+
+`status` is a whole number from 100 to 599.
 
 <Tabs items={['Success', 'Failure', 'Rate limit', 'No network']}>
 <Tab value="Success">
@@ -258,14 +424,15 @@ A script that calls nothing needs no `http` list:
 
 ## When a case fails
 
-A failing case is named by its file and position, for example `actions/greet/tests.yaml#/0`, and for an exchange or an effect by the place inside it, such as `…#/0/http/1`. Every failing case of the package is reported in one run. The codes are listed under [Problems](#problems).
+A failing case is named by its file and position, for example `actions/greet/tests.yaml#/0`. An exchange or an effect is named by the place inside the case, such as `…#/0/http/1`. Every failing case of the package is reported in one run. When the package is read, only the first problem of each case is reported. The codes are listed under [Problems](#problems).
 
 ## Limits
 
 | What | Limit |
 | --- | --- |
-| Cases per action | 1 to 50 |
+| Cases per action | 1 to 50, over all its test files |
 | Cases per package | 200, action cases and block render cases together |
+| Case name | 200 characters |
 | Exchanges and effects per case | 50 each |
 | `events` and `seen` per case | 500 each |
 | Time per case | 10 seconds |
@@ -273,7 +440,7 @@ A failing case is named by its file and position, for example `actions/greet/tes
 
 ## Several test files
 
-`tests` in `action.yaml` may name a folder instead of a file. Every `.yaml` file directly in that folder is then a test file:
+`tests` in `action.yaml` names a file when it ends in `.yaml`. Any other value names a folder:
 
 <Files>
   <Folder name="actions" defaultOpen>
@@ -292,16 +459,28 @@ A failing case is named by its file and position, for example `actions/greet/tes
 tests: tests/
 ```
 
+Every `.yaml` file directly in that folder is a test file, read in the order of the file names. A `.yml` file and a file in a sub-folder are not read.
+
 ## Problems
 
 When the package is read, by `opero-ext validate` and at upload:
 
 | Code | Cause | Fix |
 | --- | --- | --- |
-| `test.invalid` | A case of the wrong shape, no outcome or two, an input that does not match the input fields, settings that do not match `settings.yaml` or given without it or under `connection.config`, `effects` without data scopes, `events` or `seen` on an action that raises none, `userConnection` or `credentialRevoked` on an action that is not a member action, or more than 50 cases. | Fix the case as the message says. |
-| `action.missing_test` | An action without a case. | Write one. |
+| `test.invalid` | A case of the wrong shape: an unknown key, a missing `name`, a URL that is not `https://`, a header value that is not a text, a status outside 100 to 599. | Check the case against the tables above. |
+| `test.invalid` | No outcome, or more than one. | Give exactly one. |
+| `test.invalid` | An `input` that does not match the input fields. | Fix the input. |
+| `test.invalid` | Settings that do not match `settings.yaml`, are given without it, or are given under `connection.config`. | Give every required setting under `settings`. |
+| `test.invalid` | `effects` in a package without data scopes. | Declare the scope, or remove the effects. |
+| `test.invalid` | A non-empty `events` or `seen` on an action that raises no events. | Remove them. |
+| `test.invalid` | `userConnection` or `credentialRevoked` on an action that is not a member action, or a `userConnection` key that is not a member value. | Use `accessToken`, `refreshToken` or a `secret` output of `afterConnect`. |
+| `test.invalid` | More than 50 cases for one action. | Remove cases. |
+| `action.missing_test` | An action without a case, or a `tests` folder with no `.yaml` file. | Write one. |
 | `event.unknown` | `events` or `seen` names no trigger of the package. | Fix the name. |
 | `test.event_untested` | No case of an action that raises events lists the events it expects. | Add a case with a non-empty `events`. |
+| `file.invalid_yaml` | A test file that cannot be read as YAML, or is not a list at the top. | Write the cases as a list. |
+| `layout.invalid_path` | `tests` leaves the action's folder, is longer than 200 characters or has other characters. | Name a file or folder in the action's folder. |
+| `manifest.missing_file` | `tests` names a `.yaml` file that is not in the package. | Add the file, or fix the name. |
 
 When the cases run, at upload and in `opero-ext test`:
 

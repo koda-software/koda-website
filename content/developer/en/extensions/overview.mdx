@@ -1,6 +1,6 @@
 ---
 title: Extensions overview
-description: "Extensions add rule steps, triggers, data and screens to an Opero organization from an uploaded package, without deploying code."
+description: "See what an Opero extension is, what a package can bring to an organization, and the order in which to read these docs."
 ---
 
 An extension is a package that adds ready-made configuration to an Opero organization: rule steps that call an outside service, triggers, its own data, and screens and buttons for members. Administrators install and run extensions; authors build them as a folder of YAML files and scripts.
@@ -12,83 +12,64 @@ An extension is a package that adds ready-made configuration to an Opero organiz
     You were asked to install an extension, or you run one: install it, set it up, upgrade it and remove it.
   </Card>
   <Card title="Build extensions" href="/docs/en/developer/extensions/before-you-start">
-    You want to write a package: what you need, a four-part tutorial, guides and the reference.
+    You want to write a package: what you need, a four-part tutorial, the concepts, guides and the reference.
   </Card>
 </Cards>
+
+## The idea in one picture
+
+An action is the only part of a package that does work. Six things can run it, and it can raise events that start the organization's own rules.
+
+```text
+ a rule of the organization, as a step ─┐
+ a member's button or record command ───┤
+ a schedule ────────────────────────────┤           ┌─▶ the outside service
+ a webhook from an outside system ──────┼─▶ ACTION ┤
+ Test connection ───────────────────────┤           └─▶ the package's records
+ a member connection hook ──────────────┘    │
+                                             │ EMIT_EVENT
+                                             ▼
+                          an event of one of the package's triggers
+                                             │
+                                             ▼
+                                the organization's own rules
+```
+
+Every other part either runs an action, or is data and screens that actions and members work with. [Actions](/docs/en/developer/extensions/concepts/actions) explains the left side of the picture, and [Events](/docs/en/developer/extensions/concepts/events) the way down.
 
 ## What a package can bring
 
 Each part is optional. A package brings only what its `extension.yaml` lists.
 
-| Part | File | What the organization gets |
+| Part | What the organization gets | Concept | Reference |
+| --- | --- | --- | --- |
+| Actions and rule steps | A step `x-<key>.<name>` in the rule builder, with a form generated from the action's input. | [Actions](/docs/en/developer/extensions/concepts/actions) | [`action.yaml`](/docs/en/developer/extensions/reference/actions) |
+| Template filters | A filter `x_<key>_<name>` usable in any template. | [Actions](/docs/en/developer/extensions/concepts/actions) | [`filter.yaml`](/docs/en/developer/extensions/reference/filters) |
+| Connection | A form for the service's credentials, such as an API token. The secret is stored encrypted and never shown again. | [Connections and secrets](/docs/en/developer/extensions/concepts/connections) | [`connection.yaml`](/docs/en/developer/extensions/reference/connection-and-secrets) |
+| Settings | Values that are not secret, such as a language or a region, chosen by the administrator. | [Connections and secrets](/docs/en/developer/extensions/concepts/connections) | [`settings.yaml`](/docs/en/developer/extensions/reference/settings) |
+| Member connection | Each member connects their own account at the service. | [Connections and secrets](/docs/en/developer/extensions/concepts/connections) | [`member.yaml`](/docs/en/developer/extensions/reference/member-connections) |
+| Objects, dictionaries and queries | The package's own tables of records, lists of values and saved SQL queries, in the module `x-<key>`. | [Data and permissions](/docs/en/developer/extensions/concepts/data) | [`object.yaml`](/docs/en/developer/extensions/reference/objects), [`dictionary.yaml`](/docs/en/developer/extensions/reference/dictionaries), [`query.yaml`](/docs/en/developer/extensions/reference/queries) |
+| Data permissions | Steps that read and write the package's records, update contractors, send email and notifications, or generate documents. | [Data and permissions](/docs/en/developer/extensions/concepts/data) | [`permissions.data`](/docs/en/developer/extensions/reference/data-permissions) |
+| Triggers | Rule triggers `x-<key>.<name>` that start the organization's own rules. | [Events](/docs/en/developer/extensions/concepts/events) | [`trigger.yaml`](/docs/en/developer/extensions/reference/triggers) |
+| Schedules | An action that runs on its own, from every 15 minutes to once a day. | [Events](/docs/en/developer/extensions/concepts/events) | [`schedule.yaml`](/docs/en/developer/extensions/reference/schedules) |
+| Webhooks | A URL Opero gives, for the organization or for each company. An outside system calls it, and the call runs an action of the package. | [Events](/docs/en/developer/extensions/concepts/events) | [`hook.yaml`](/docs/en/developer/extensions/reference/hooks) |
+| Blocks | Page blocks that show the package's data, with buttons that run its actions. | [What members use](/docs/en/developer/extensions/concepts/member-features) | [`block.yaml`](/docs/en/developer/extensions/reference/blocks) |
+| Forms, lists and pages | Screens to work with the package's objects. | [What members use](/docs/en/developer/extensions/concepts/member-features) | [`form.yaml`](/docs/en/developer/extensions/reference/forms), [`list.yaml`](/docs/en/developer/extensions/reference/lists), [`page.yaml`](/docs/en/developer/extensions/reference/pages) |
+| Block actions and record commands | Actions members run themselves, from a block's button or a record's actions. | [What members use](/docs/en/developer/extensions/concepts/member-features) | [`expose`](/docs/en/developer/extensions/reference/member-actions) |
+| Record links | A record action that opens the service's page for the record. | [What members use](/docs/en/developer/extensions/concepts/member-features) | [`link.yaml`](/docs/en/developer/extensions/reference/record-links) |
+| Package permissions | Company permissions, granted in roles, that decide who may use the block actions, commands and links. | [What members use](/docs/en/developer/extensions/concepts/member-features) | [`permissions.company`](/docs/en/developer/extensions/reference/package-permissions) |
+
+## How to read these docs
+
+Read in this order the first time. Later, go straight to the reference.
+
+| # | Page | What you get from it |
 | --- | --- | --- |
-| [Connection](/docs/en/developer/extensions/reference/connection-and-secrets) | `connection/connection.yaml` | A form for the service's credentials, such as an API token. The secret is stored encrypted and never shown again. |
-| [Settings](/docs/en/developer/extensions/reference/settings) | `settings.yaml` | Values that are not secret, such as a language or a region, chosen by the administrator. |
-| [Actions and rule steps](/docs/en/developer/extensions/reference/actions) | `actions/<name>/action.yaml` | A step `x-<key>.<name>` in the rule builder, with a form generated from the action's input. |
-| [Template filters](/docs/en/developer/extensions/reference/filters) | `filters/<name>/filter.yaml` | A filter `x_<key>_<name>` usable in any template. |
-| [Objects, dictionaries and queries](/docs/en/developer/extensions/reference/objects) | `objects/`, `dictionaries/`, `queries/` | The package's own tables of records, lists of values and saved SQL queries, in the module `x-<key>`. |
-| [Data permissions](/docs/en/developer/extensions/reference/data-permissions) | `permissions.data` in `extension.yaml` | Steps that read and write the package's records, update contractors, send email and notifications, or generate documents. |
-| [Triggers](/docs/en/developer/extensions/reference/triggers) | `triggers/<name>/trigger.yaml` | Rule triggers `x-<key>.<name>` that start the organization's own rules. |
-| [Schedules](/docs/en/developer/extensions/reference/schedules) | `schedules/<name>/schedule.yaml` | An action that runs on its own, from every 15 minutes to once a day. |
-| [Member connection](/docs/en/developer/extensions/reference/member-connections) | `connection/member.yaml` | Each member connects their own account at the service. |
-| [Blocks](/docs/en/developer/extensions/reference/blocks) | `blocks/<name>/block.yaml` | Page blocks that show the package's data, with buttons that run its actions. |
-| [Forms, lists and pages](/docs/en/developer/extensions/reference/screens) | `forms/`, `lists/`, `pages/` | Screens to work with the package's objects. |
-| [Block actions and record commands](/docs/en/developer/extensions/reference/member-actions) | `expose` in `action.yaml` | Actions members run themselves, from a block's button or a record's actions. |
-| [Record links](/docs/en/developer/extensions/reference/record-links) | `links/<name>/link.yaml` | A record action that opens the service's page for the record. |
-| [Package permissions](/docs/en/developer/extensions/reference/package-permissions) | `permissions.company` in `extension.yaml` | Company permissions, granted in roles, that decide who may use the block actions, commands and links. |
+| 1 | Overview | This page: what an extension is and what a package can bring. |
+| 2 | [Before you start](/docs/en/developer/extensions/before-you-start) | What you need, the command-line tool, and whether an extension is the right tool. |
+| 3 | [Tutorial: build Hello](/docs/en/developer/extensions/tutorial/start-the-package) | A working package in four parts, from an empty folder to a step in a rule. |
+| 4 | [Concepts](/docs/en/developer/extensions/concepts/packages) | Seven pages that explain how packages, actions, connections, data, events, member features and the lifecycle work. |
+| 5 | [Guides](/docs/en/developer/extensions/recipes) | Short recipes to copy, then one complete package for each kind of task, built step by step. |
+| 6 | [Reference](/docs/en/developer/extensions/reference/package-folder) | Every file and key, the limits and the tool. [Error codes](/docs/en/developer/extensions/error-codes) lists every code. |
 
-Every file has a fixed set of keys, and a key the format does not know is refused. A package that validates today does not silently lose a part later.
-
-## How it works
-
-<Steps>
-<Step>
-### Write
-
-The author writes a folder with `extension.yaml`, one folder per part, tests, translations and, optionally, a [listing](/docs/en/developer/extensions/reference/listing) for the catalog.
-</Step>
-<Step>
-### Validate and pack
-
-The [command-line tool](/docs/en/developer/extensions/reference/cli) checks the folder and zips what `extension.yaml` lists.
-</Step>
-<Step>
-### Upload
-
-Opero checks the package again and runs its tests. See [Install an extension](/docs/en/extensions/install).
-</Step>
-<Step>
-### Install
-
-An administrator reviews what the package adds and what it can reach, then installs it. A package that asks for data scopes is installed only by an organization owner.
-</Step>
-<Step>
-### Set up
-
-The administrator completes the settings and connects the service. See [Run an installed extension](/docs/en/extensions/after-install).
-</Step>
-<Step>
-### Use
-
-Rule authors use the steps, filters and triggers. Schedules start, members connect their accounts and use the blocks, commands and links the organization offers them.
-</Step>
-</Steps>
-
-What happens each time a rule runs a step of an extension:
-
-| # | Stage | What happens |
-| --- | --- | --- |
-| 1 | A rule reaches the step | For example `x-hello-ext.greet`. |
-| 2 | Input check | The values the rule gives the step are checked against the action's input fields. |
-| 3 | The action runs | Its rule file or script runs with the input and the extension's settings. |
-| 4 | Secret added | The credential is inserted at the moment of sending, and only for declared hosts. |
-| 5 | The service answers | The response goes back to the action. |
-| 6 | Output check | The result is checked against the output fields, then handed back to the rule. |
-
-## What it cannot do yet
-
-The limits of the current format are in [What an extension cannot do yet](/docs/en/developer/extensions/before-you-start#what-an-extension-cannot-do-yet).
-
-## Words used in these pages
-
-The words these pages use, and the names Opero gives to what an extension installs, are in the [Glossary](/docs/en/developer/extensions/reference/glossary).
+The limits of the current format are in [What an extension cannot do yet](/docs/en/developer/extensions/before-you-start#what-an-extension-cannot-do-yet), and the words these pages use in the [Glossary](/docs/en/developer/extensions/reference/glossary).

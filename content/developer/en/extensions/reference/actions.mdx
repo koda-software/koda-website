@@ -1,9 +1,9 @@
 ---
-title: Actions and field lists
-description: Reference for action.yaml, the folder that holds one action of an extension, and for the field lists that describe its input and output.
+title: Actions
+description: Look up every key of action.yaml, what may run an action, how it can be exposed and the codes a failed step carries.
 ---
 
-An action is one piece of logic of the package: a folder with an `action.yaml`, its logic (a [rule file](/docs/en/developer/extensions/reference/rule-files) or a [script](/docs/en/developer/extensions/reference/scripts)) and its [tests](/docs/en/developer/extensions/reference/tests). Published as a rule step, it is what the organization's rule authors use. [Part 2 of the tutorial](/docs/en/developer/extensions/tutorial/call-a-service) builds three.
+An action is one piece of logic of the package. It is a folder under `actions/` with an `action.yaml`, its logic and its tests. `extension.yaml` or a `module.yaml` names the folder in its `actions` list. [Actions](/docs/en/developer/extensions/concepts/actions) explains the idea, and [Part 2 of the tutorial](/docs/en/developer/extensions/tutorial/call-a-service) builds three.
 
 ```yaml title="actions/greet/action.yaml"
 action: greet
@@ -34,51 +34,99 @@ expose:
     },
     label: {
       type: 'string',
-      description: 'The step\'s name in the rule builder, up to 120 characters. Translatable.',
+      description: 'The step\'s name in the rule builder, 1 to 120 characters. Translatable.',
       required: true,
     },
     description: {
       type: 'string',
-      description: 'Shown in the step list and the install review, up to 2,000 characters. Required when the action is exposed. Translatable.',
+      description: 'Shown in the step list and the install review, 1 to 2,000 characters. Required when the action is exposed. Translatable.',
     },
     input: {
-      type: 'field list | schema file',
-      description: 'What the action takes. A field the list does not name is refused. Without input the action takes nothing.',
+      type: 'field list | string',
+      description: 'What the action takes: a field list, or the path of a schema file. See Field lists. Not allowed in an action a webhook runs.',
+      default: 'no input',
     },
     output: {
-      type: 'field list | schema file',
-      description: 'What the action returns. A field the list does not name is accepted. Without output any result is accepted.',
+      type: 'field list | string',
+      description: 'What the action returns: a field list, or the path of a schema file. See Field lists.',
+      default: 'any result',
     },
     run: {
       type: 'string',
-      description: 'A rule file (.yaml) or a script (.js or .ts) in the action\'s folder.',
+      description: 'The path of a rule file (.yaml) or a script (.js or .ts) in the action\'s folder, up to 200 characters.',
       required: true,
     },
     tests: {
       type: 'string',
-      description: 'A test file (.yaml), or a folder whose .yaml files are all test files.',
+      description: 'The path of a test file (.yaml), or of a folder whose .yaml files are all test files, up to 200 characters.',
       required: true,
     },
-    'expose.ruleStep': {
-      type: '{ category?, branches? }',
-      description: 'Publishes the action as the rule step x-<key>.<action>.',
+    expose: {
+      type: 'object',
+      description: 'How the action is offered outside the package. See expose.',
+      default: 'not exposed',
     },
-    'expose.ruleStep.category': {
+  }}
+/>
+
+A path is relative to the action's folder and may name a sub-folder. Each part is lower-case letters, digits, `.`, `_` and `-`, starting with a letter or digit.
+
+The logic is described under [Rule files](/docs/en/developer/extensions/reference/rule-files) and [Scripts](/docs/en/developer/extensions/reference/scripts), the cases under [Tests](/docs/en/developer/extensions/reference/tests).
+
+## Input and output
+
+`input` and `output` are [field lists](/docs/en/developer/extensions/reference/fields) or [schema files](/docs/en/developer/extensions/reference/fields#schema-files).
+
+| | `input` | `output` |
+| --- | --- | --- |
+| Without the key | The action takes nothing. Any field is refused. | Any result is accepted. |
+| A field the list does not name | Refused, at every level. | Accepted. |
+| With a schema file | The schema's own `additionalProperties` decides. | The schema decides. |
+
+An action a [webhook](/docs/en/developer/extensions/reference/hooks) runs declares no `input`. Its input is the [webhook input](/docs/en/developer/extensions/reference/values#webhook-input).
+
+<Callout type="warn" title="Number and boolean inputs take fixed values">
+The values a rule gives a step are checked against its input fields when the rule is saved. A `number`, `integer` or `boolean` input therefore accepts only a fixed value, not a template such as `{{ record.price }}`. Declare such inputs as `text` and convert them in a script. [A step that only calculates](/docs/en/developer/extensions/calculating-step) shows how.
+</Callout>
+
+## expose
+
+`expose` says who outside the package may run the action. Without it the action is installed, but only the package itself runs it.
+
+<TypeTable
+  type={{
+    ruleStep: {
+      type: 'object',
+      description: 'Publishes the action as the rule step x-<key>.<action>. See ruleStep below.',
+    },
+    blockAction: {
+      type: '{ permission }',
+      description: 'Lets a button in one of the package\'s blocks run the action. Keys: Block actions and record commands.',
+    },
+    recordCommand: {
+      type: '{ permission, targets, … }',
+      description: 'Offers the action as a command on the records it targets. Keys: Block actions and record commands.',
+    },
+  }}
+/>
+
+The keys of `blockAction` and `recordCommand` are under [Block actions and record commands](/docs/en/developer/extensions/reference/member-actions).
+
+### ruleStep
+
+`ruleStep: {}` is enough to publish the step.
+
+<TypeTable
+  type={{
+    category: {
       type: 'string',
-      description: 'The step list group: data, logic, notifications, integrations, files or flow.',
+      description: 'The group of the step list: data, logic, notifications, integrations, files or flow.',
       default: 'integrations',
     },
-    'expose.ruleStep.branches': {
+    branches: {
       type: 'string[]',
-      description: 'Up to 20 extra outcome ports, each a unique name other than error.',
-    },
-    'expose.blockAction': {
-      type: '{ permission }',
-      description: 'Lets a button in one of the package\'s blocks run the action. See Block actions and record commands.',
-    },
-    'expose.recordCommand': {
-      type: '{ permission, targets, … }',
-      description: 'Offers the action as a command on the records it targets. See Block actions and record commands.',
+      description: 'Up to 20 extra outcome ports. Each is a unique name other than error: a lower-case letter, then lower-case letters, digits and _, up to 41 characters.',
+      default: '[]',
     },
   }}
 />
@@ -86,12 +134,12 @@ expose:
 The step is listed in the rule builder under its category. Under **Integrations**, it is grouped under the extension's name.
 
 <Callout type="warn" title="Extra outcome ports">
-`expose.ruleStep.branches` adds ports to the step, but today only the default and error ports are ever taken.
+`branches` adds ports to the step, but today only the default and error ports are ever taken.
 </Callout>
 
 ## What runs an action
 
-An action runs only when something runs it. Without `expose`, it is installed but rule authors do not see it.
+An action runs only when something runs it.
 
 | Run by | Declared in | Reference |
 | --- | --- | --- |
@@ -99,10 +147,11 @@ An action runs only when something runs it. Without `expose`, it is installed bu
 | A button in a block, or a record's actions, as the member | `expose.blockAction`, `expose.recordCommand` | [Block actions and record commands](/docs/en/developer/extensions/reference/member-actions) |
 | **Test connection** on the connection | `verify` in `connection.yaml` | [Connection and secrets](/docs/en/developer/extensions/reference/connection-and-secrets) |
 | A schedule | `action` in `schedule.yaml` | [Schedules](/docs/en/developer/extensions/reference/schedules) |
+| A call from an outside system | `action` in `hook.yaml` | [Webhooks](/docs/en/developer/extensions/reference/hooks) |
 | A member connection hook | `afterConnect`, `beforeDisconnect` in `member.yaml` | [Member connections](/docs/en/developer/extensions/reference/member-connections) |
 | Another action of the package | a step `x-<key>.<action>` in its rule file | [Rule files](/docs/en/developer/extensions/reference/rule-files#steps-a-rule-file-may-use) |
 
-The rule behind an action is installed as `<package name>: <label>` and runs only this way. Running, testing or replaying it by hand, or calling it with **Call Rule**, is refused with `EXTENSION_MANAGED_RULE_RUN`. To try an action, use its step in a rule of the organization, or run its tests.
+The rule behind an action is installed as `<extension name>: <label>` and runs only this way. Running, testing or replaying it by hand, or calling it with **Call Rule**, is refused with `EXTENSION_MANAGED_RULE_RUN`. To try an action, use its step in a rule of the organization, or run its tests.
 
 ### Actions that are not steps
 
@@ -111,6 +160,7 @@ Some actions run only from inside the package, so they cannot be exposed.
 | Action | May not be | Code |
 | --- | --- | --- |
 | One a schedule or a member connection hook runs | A rule step, block action or record command | `schedule.action_exposed`, `member.invalid` |
+| One a [webhook](/docs/en/developer/extensions/reference/hooks) runs | Exposed in any way, a member action, or also run by a schedule, the connection check or a member connection hook | `hook.action_exposed`, `hook.action_member`, `hook.action_shared` |
 | One that raises events with [`EMIT_EVENT`](/docs/en/developer/extensions/reference/raising-events) | Exposed in any way, or the verify action | `event.emitted_from_step` |
 | A member action, one whose rule uses `{{ userConnection.<field> }}` | Exposed in any way, the verify action, or run by a schedule that is not over members | `action.member_outside_member_run` |
 | The verify action | One that uses a data step | `action.verify_uses_data` |
@@ -119,124 +169,19 @@ Some actions run only from inside the package, so they cannot be exposed.
 A *member action* on this page uses a member's own connection. The actions members run themselves from blocks and records are [block actions and record commands](/docs/en/developer/extensions/reference/member-actions).
 </Callout>
 
-## Field lists
-
-A field list maps field keys to definitions. An action's input and output, a connection's credentials, the extension's [settings](/docs/en/developer/extensions/reference/settings), a [trigger](/docs/en/developer/extensions/reference/triggers)'s data and filters, and a [member connection](/docs/en/developer/extensions/reference/member-connections)'s form are all field lists.
-
-```yaml title="actions/create-shipment/action.yaml"
-input:
-  order_id: { type: text, label: Order number, required: true, help: As shown on the order. }
-  priority:
-    type: select
-    label: Priority
-    options: [low, normal, { value: high, label: High priority }]
-    default: normal
-  lines:
-    type: list
-    label: Lines
-    items:
-      type: object
-      fields:
-        sku: { type: text, label: SKU }
-        quantity: { type: integer, label: Quantity }
-```
-
-A field key is letters, digits and `_`, not starting with a digit, up to 63 characters.
-
-<TypeTable
-  type={{
-    type: {
-      type: 'string',
-      description: 'One of the field types below.',
-      required: true,
-    },
-    label: {
-      type: 'string',
-      description: 'Shown in forms, up to 200 characters. Translatable.',
-    },
-    help: {
-      type: 'string',
-      description: 'Shown under the field, up to 1,000 characters. Translatable.',
-    },
-    required: {
-      type: 'boolean',
-      description: 'The value must be given; a required text may not be empty.',
-      default: 'false',
-    },
-    nullable: {
-      type: 'boolean',
-      description: 'The value may also be null. Only in an action\'s input and output and a trigger\'s data.',
-      default: 'false',
-    },
-    default: {
-      type: 'value',
-      description: 'A valid value of the field.',
-    },
-    options: {
-      type: '(string | { value, label })[]',
-      description: 'For select, and required there: 1 to 200 different values of up to 255 characters. A { value, label } option shows its label; a bare value shows as written.',
-    },
-    items: {
-      type: 'field definition',
-      description: 'For list, and required there: the definition of each item, without label or required.',
-    },
-    fields: {
-      type: 'field list',
-      description: 'For object, and required there: a nested field list. In an output, {} leaves the object\'s fields open.',
-    },
-    secret: {
-      type: 'boolean',
-      description: 'Credential fields of a connection method only: false shows the value once saved. A credential is secret unless it says secret: false.',
-    },
-    hint: {
-      type: 'boolean',
-      description: 'Credential fields of a connection method only: true shows the last four characters of a secret.',
-      default: 'false',
-    },
-  }}
-/>
-
-A list nests up to five levels and holds up to 100 fields at each level. An input is closed at every level: a nested field the list does not name is refused too.
-
-### Field types
-
-| Type | Value |
-| --- | --- |
-| `text` | A text. |
-| `number` | A number. |
-| `integer` | A whole number. |
-| `boolean` | `true` or `false`. |
-| `date` | A date, such as `2026-11-12`. |
-| `datetime` | An ISO 8601 date and time. |
-| `select` | One of `options`. |
-| `list` | A list of `items`. |
-| `object` | An object with `fields`. |
-| `company` | One of the member's companies. Only at the top of a [member connection](/docs/en/developer/extensions/reference/member-connections#the-members-form)'s `config`, at most once. |
-
-<Callout type="warn" title="Number and boolean inputs take fixed values">
-The values a rule gives a step are checked against its input fields when the rule is saved, so a `number` or `boolean` input accepts only a fixed value, not a template such as `{{ record.price }}`. Declare such inputs as `text` and convert them in a script. [A step that only calculates](/docs/en/developer/extensions/calculating-step) shows how.
-</Callout>
-
-### Schema files
-
-A JSON Schema file in the action's folder can stand in for a field list when you need more than field lists offer:
-
-```yaml title="actions/create-shipment/action.yaml"
-input: input.schema.json
-```
-
-The file is JSON or YAML, an object schema, and written in English only: its texts are not translated, and its fields are not typed in scripts.
-
 ## When a step fails
 
-A failed step carries one of these codes on its error port. Connect the error port to handle them in the rule.
+A failed action carries one of these codes. On a rule step the code is on the step's error port: connect the port to handle it in the rule.
 
-| Code on the step | Cause | Carries |
+| Code | Cause | Carries |
 | --- | --- | --- |
 | `EXTENSION_ACTION_FAILED` | The action failed, usually because the service answered with an error. | `httpStatus`, when a call failed |
 | `EXTENSION_ACTION_RATE_LIMITED` | The service answered `429`. | `httpStatus`, and `retryAfterSeconds` when the service sent it |
-| `EXTENSION_ACTION_INPUT_INVALID` | The step's input did not match the input fields. | |
+| `EXTENSION_ACTION_CREDENTIAL_REVOKED` | The service answered `401` to a request that carried a member's own token or secret. | `httpStatus` |
+| `EXTENSION_ACTION_INPUT_INVALID` | The input did not match the input fields. | |
 | `EXTENSION_ACTION_OUTPUT_INVALID` | The result did not match the output fields. | |
+
+`EXTENSION_ACTION_CREDENTIAL_REVOKED` comes only from a member action, which is never a rule step. You meet it as the last error of a schedule over members, where that member is then [parked](/docs/en/developer/extensions/reference/member-connections#a-refused-token). A `401` to a request that carried only the organization's connection is `EXTENSION_ACTION_FAILED`.
 
 When a data step of the extension is refused while it runs, the extension's own rule shows `EXTENSION_SCOPE_DENIED` on its run, and your rule's step fails with `EXTENSION_ACTION_FAILED`. The message never quotes what the service sent back, because an error body could repeat a secret.
 
@@ -244,21 +189,29 @@ When a data step of the extension is refused while it runs, the extension's own 
 `EXTENSION_ACTION_RATE_LIMITED` means the service is busy, not that the request was wrong. Handle it apart from other failures, and use `retryAfterSeconds` to decide when to try again.
 </Callout>
 
+## Translations
+
+`locales/<lang>.yaml` translates `actions.<action>.label` and `actions.<action>.description`. The texts of the input and output fields are under `actions.<action>.input` and `actions.<action>.output`, as [Field lists](/docs/en/developer/extensions/reference/fields#translations) describes. See [Translations](/docs/en/developer/extensions/reference/translations).
+
 ## Problems
 
 | Code | Cause | Fix |
 | --- | --- | --- |
-| `action.invalid` | An unknown key, a bad name or label, or an exposed action without a `description`. | Check the key against the table above. |
+| `action.invalid` | An unknown key, a missing `action`, `label`, `run` or `tests`, a bad name, a text that is empty or too long, a `category` that is not a lower-case name, more than 20 branches, or an exposed action without a `description`. | Check the key against the tables above. |
 | `action.run_invalid` | `run` names something that is neither `.yaml`, `.js` nor `.ts`. | Name a rule file or a script. |
+| `layout.invalid_path` | `run`, `tests` or a schema file path leaves the action's folder, is longer than 200 characters or has other characters. | Name a file in the action's folder, relative to it. |
+| `manifest.missing_file` | `run`, `tests` or a schema file names a file that is not in the package. | Add the file, or fix the name. |
+| `script.invalid`, `script.not_built` | The script `run` names is not a module, or is a `.ts` without its `.js`. | See [Scripts](/docs/en/developer/extensions/reference/scripts#problems). |
 | `action.missing_test` | An action without a test case, or a `tests` folder with no `.yaml` file. | Write a case. |
 | `action.cycle` | Actions call each other's steps in a circle. | Break the circle. |
-| `action.schema_invalid` | A schema file that is not an object schema, does not compile, or uses text keys such as `x-titleKey`. | Fix the schema, or use a field list. |
+| `action.schema_invalid` | An input schema file that is not `type: object`, or a schema file that does not compile or uses text keys such as `x-titleKey`. | Fix the schema, or use a field list. |
+| `field.invalid` | A field of `input` or `output` is wrong. | See [Field lists](/docs/en/developer/extensions/reference/fields#problems). |
+| `hook.input_declared` | An action a webhook runs declares `input`. | Remove `input`; type the body with `body` in `hook.yaml`. |
 | `action.verify_uses_data` | The verify action uses a data step. | Keep the verify action to calls and logic. |
 | `action.member_outside_member_run` | A member action is exposed, is the verify action, or is run by a schedule that is not over members. | Run it from a member connection hook or a schedule over members. |
-| `field.invalid` | A field list with an unknown type or key, a field key of the wrong form, a container without `options`, `items` or `fields`, an invalid default, or a key used where its list does not allow it. | Check the field against the table above. |
 | `step.invalid` | A branch named `error`, written twice, or not a lower-case name. | Use unique branch names other than `error`. |
-| `step.unknown_category` | `category` is not one of the six. | Use `data`, `logic`, `notifications`, `integrations`, `files` or `flow`. |
+| `step.unknown_category` | `category` is not one of the six. Reported at upload and by the command-line tool. | Use `data`, `logic`, `notifications`, `integrations`, `files` or `flow`. |
 | `name.duplicate` | Two actions with the same name. | Rename one. |
 | `EXTENSION_MANAGED_RULE_RUN` | Someone ran, tested or replayed the extension's rule directly, or called it with **Call Rule**. | Use the step in a rule. |
 
-The codes about block actions and record commands are under [Block actions and record commands](/docs/en/developer/extensions/reference/member-actions), and the ones about the rule file under [Rule files](/docs/en/developer/extensions/reference/rule-files#problems).
+The codes about block actions and record commands are under [Block actions and record commands](/docs/en/developer/extensions/reference/member-actions). The ones about the rule file are under [Rule files](/docs/en/developer/extensions/reference/rule-files#problems), and the ones about test cases under [Tests](/docs/en/developer/extensions/reference/tests#problems).

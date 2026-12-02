@@ -23,7 +23,7 @@ hello-ext 0.1.0 is valid.
 <Step>
 ### Przeczytaj raport problemów [#read-a-problem-report]
 
-Gdy coś jest nie tak, każdy problem w każdym pliku jest wymieniony z kodem, plikiem, wierszem i miejscem. Tak wygląda raport dla literówki w `label` akcji hello i hosta `api.httpbin.org` w regule greet:
+Gdy coś jest nie tak, `validate` wymienia każdy problem w każdym pliku z kodem, plikiem, wierszem i miejscem. Tak wygląda raport dla literówki w `label` akcji hello i hosta `api.httpbin.org` w regule greet:
 
 ```txt title="Wynik"
   action.invalid  actions/hello/action.yaml:1
@@ -77,7 +77,7 @@ PASS    greet   actions/greet/tests.yaml#/1   a 429 is reported as rate limited
 5 of 5 tests passed.
 ```
 
-Dodaj `--org <organizationId>`, jeśli należysz do więcej niż jednej organizacji. `test` wymaga modułu **Tworzenie rozszerzeń** i bez niego kończy się kodem 4.
+Dodaj `--org <organizationId>`, jeśli należysz do więcej niż jednej organizacji. `test` wymaga modułu **Tworzenie rozszerzeń** i bez niego kończy się kodem 4. Wszystkie polecenia opisuje strona [Narzędzie wiersza poleceń](/docs/pl/developer/extensions/reference/cli).
 </Step>
 </Steps>
 

@@ -1,9 +1,9 @@
 ---
 title: extension.yaml
-description: Dokumentacja extension.yaml, manifestu paczki rozszerzenia. Jego tożsamość, wymagania, uprawnienia i listy części.
+description: Sprawdź każdy klucz extension.yaml, manifestu paczki rozszerzenia, wraz z ograniczeniami, uprawnieniami, listami części i kodami problemów.
 ---
 
-`extension.yaml` to manifest na górze folderu paczki. Mówi, czym jest rozszerzenie, czego potrzebuje, do czego może sięgać i jakie części instaluje. [Część 1 samouczka](/docs/pl/developer/extensions/tutorial/start-the-package) pisze taki plik.
+`extension.yaml` to manifest na górze folderu paczki. Mówi, czym jest rozszerzenie, czego potrzebuje, do czego może sięgać i jakie części instaluje. Ideę wyjaśnia strona [Paczki i części](/docs/pl/developer/extensions/concepts/packages), a [Część 1 samouczka](/docs/pl/developer/extensions/tutorial/start-the-package) pisze taki plik.
 
 ```yaml title="extension.yaml"
 manifestVersion: 2
@@ -42,40 +42,36 @@ locales: [pl]
     },
     extension: {
       type: 'string',
-      description: 'Klucz: mała litera, potem małe litery, cyfry i myślniki, od 2 do 31 znaków, bez przedrostka x-. Od niego biorą nazwy wszystkie elementy dodawane przez rozszerzenie.',
+      description: 'Klucz: mała litera, potem małe litery, cyfry i myślniki, od 2 do 31 znaków, bez przedrostka x-. Zobacz Klucz i wersja.',
       required: true,
     },
     version: {
       type: 'string',
-      description: 'Trzy liczby całkowite, np. 1.4.0, bez przyrostka.',
+      description: 'Trzy liczby całkowite połączone kropkami, np. 1.4.0. Zobacz Klucz i wersja.',
       required: true,
     },
     name: {
       type: 'string',
-      description: 'Widoczna na listach i na stronie rozszerzenia, do 120 znaków. Do tłumaczenia.',
+      description: 'Widoczna na listach i na stronie rozszerzenia, od 1 do 120 znaków. Do tłumaczenia.',
       required: true,
     },
     description: {
       type: 'string',
-      description: 'Jedno lub dwa zdania, do 2000 znaków, widoczne na karcie w katalogu. Do tłumaczenia.',
+      description: 'Jedno lub dwa zdania, od 1 do 2000 znaków, widoczne na karcie w katalogu. Do tłumaczenia.',
       required: true,
     },
     publisher: {
       type: 'string',
-      description: 'Kto je przygotował, do 120 znaków.',
+      description: 'Kto je przygotował, od 1 do 120 znaków.',
       required: true,
     },
-    'requires.opero': {
-      type: 'string',
-      description: 'Najstarsze wydanie Opero, na którym działa, zapisane jako minimum w cudzysłowie: ">=2026.22.0".',
-    },
-    'requires.modules': {
-      type: 'string[]',
-      description: 'Klucze modułów, które muszą być dostępne w organizacji, np. rules. Do 50.',
+    requires: {
+      type: 'object',
+      description: 'Co musi mieć organizacja: opero i modules. Zobacz Wymagania.',
     },
     permissions: {
       type: 'object',
-      description: 'Do czego paczka może sięgać: network, data, links, pageScript i company. Zobacz Uprawnienia niżej.',
+      description: 'Do czego paczka może sięgać: network, data, links, pageScript i company. Zobacz Uprawnienia.',
     },
     connection: {
       type: '"connection"',
@@ -85,45 +81,127 @@ locales: [pl]
       type: '"settings.yaml"',
       description: 'Zawsze settings.yaml: plik, który deklaruje ustawienia rozszerzenia.',
     },
-    'actions, filters, objects, …': {
+    actions: {
       type: 'string[]',
-      description: 'Foldery części, które paczka instaluje, każdy zapisany jako <folder rodzaju>/<folder>. Zobacz Listy części niżej.',
+      default: '[]',
+      description: 'Foldery akcji. Zobacz Listy części.',
+    },
+    filters: {
+      type: 'string[]',
+      default: '[]',
+      description: 'Foldery filtrów szablonów. Zobacz Listy części.',
+    },
+    objects: {
+      type: 'string[]',
+      default: '[]',
+      description: 'Foldery obiektów. Zobacz Listy części.',
+    },
+    dictionaries: {
+      type: 'string[]',
+      default: '[]',
+      description: 'Foldery słowników. Zobacz Listy części.',
+    },
+    queries: {
+      type: 'string[]',
+      default: '[]',
+      description: 'Foldery zapytań. Zobacz Listy części.',
+    },
+    triggers: {
+      type: 'string[]',
+      default: '[]',
+      description: 'Foldery wyzwalaczy. Zobacz Listy części.',
+    },
+    schedules: {
+      type: 'string[]',
+      default: '[]',
+      description: 'Foldery harmonogramów. Zobacz Listy części.',
+    },
+    hooks: {
+      type: 'string[]',
+      default: '[]',
+      description: 'Foldery webhooków. Zobacz Listy części.',
+    },
+    blocks: {
+      type: 'string[]',
+      default: '[]',
+      description: 'Foldery bloków. Zobacz Listy części.',
+    },
+    links: {
+      type: 'string[]',
+      default: '[]',
+      description: 'Foldery linków rekordów. Zobacz Listy części.',
+    },
+    forms: {
+      type: 'string[]',
+      default: '[]',
+      description: 'Foldery formularzy. Zobacz Listy części.',
+    },
+    lists: {
+      type: 'string[]',
+      default: '[]',
+      description: 'Foldery list. Zobacz Listy części.',
+    },
+    pages: {
+      type: 'string[]',
+      default: '[]',
+      description: 'Foldery stron. Zobacz Listy części.',
     },
     include: {
       type: 'string[]',
-      description: 'Foldery modułów, każdy z plikiem module.yaml. Do 50.',
+      default: '[]',
+      description: 'Foldery modułów, każdy z plikiem module.yaml. Do 50, każdy raz.',
     },
     locales: {
       type: 'string[]',
-      description: 'Języki tłumaczeń, np. [pl, de]. Bez en: angielski jest zapisany w deskryptorach. Do 40.',
+      default: '[]',
+      description: 'Języki tłumaczeń, np. [pl, de]: dwie małe litery, opcjonalnie myślnik i dwie wielkie litery. Bez en. Do 40, każdy raz.',
     },
-    'listing.screenshots': {
-      type: '{ file, caption }[]',
-      description: 'Do 8 zrzutów ekranu do katalogu, w kolejności wyświetlania. Zobacz Wizytówka w katalogu.',
+    listing: {
+      type: 'object',
+      description: 'Zrzuty ekranu wizytówki w katalogu. Zobacz Wizytówka.',
     },
   }}
 />
 
-Każdy inny klucz zostaje odrzucony z kodem `manifest.invalid`.
+Każdy inny klucz zostaje odrzucony z kodem `manifest.invalid`. Dopóki `manifestVersion` nie jest równe `2`, nic innego w pliku nie jest sprawdzane.
+
+`connection: connection` wymaga pliku `connection/connection.yaml`, a `settings: settings.yaml` wymaga tego pliku na górze paczki. Zobacz [Połączenie i sekrety](/docs/pl/developer/extensions/reference/connection-and-secrets), [Ustawienia](/docs/pl/developer/extensions/reference/settings), [Moduły](/docs/pl/developer/extensions/reference/modules) dla `include` i [Tłumaczenia](/docs/pl/developer/extensions/reference/translations) dla `locales`.
 
 ## Klucz i wersja [#key-and-version]
 
-Klucz nazywa rozszerzenie wszędzie i nigdy się nie zmienia; wersja nazywa jedno przesłanie.
+Klucz nazywa rozszerzenie wszędzie i nigdy się nie zmienia. Wersja nazywa jedno przesłanie.
 
 - Opero samo dodaje przedrostek `x-`, więc klucz nie może się od niego zaczynać (`manifest.reserved_key`).
 - Dwa zainstalowane rozszerzenia nie mogą mieć nakładających się kluczy, czyli takich, z których jeden to drugi z `-` i dalszym ciągiem, jak `order` i `order-sync`. Przegląd instalacji odrzuca drugie z kodem `key.overlaps_installed`.
+- Każda liczba wersji to od 0 do 999999, zapisana bez zer wiodących. Przyrostek taki jak `-beta.1` zostaje odrzucony.
 - Przesłana wersja zachowuje swoją zawartość. Zmianę prześlij jako nową, wyższą wersję.
+
+[Nazwy po instalacji](/docs/pl/developer/extensions/reference/glossary#names-after-install) wymieniają to, czemu Opero nadaje nazwę od klucza.
 
 ## Wymagania [#requirements]
 
 `requires` wymienia to, co organizacja musi mieć, żeby przegląd instalacji mógł pójść dalej.
 
-- `requires.opero` to tylko minimum, `">=<rok>.<wydanie>.<poprawka>"`. Starsze Opero odmawia instalacji (`requires.release`).
-- `requires.modules` musi zawierać `objects`, gdy paczka ma obiekty, `queries`, gdy ma zapytania, i `documents`, gdy używa zakresu danych `documents:generate` (`requires.module_undeclared`).
+<TypeTable
+  type={{
+    opero: {
+      type: 'string',
+      description: 'Najstarsze wydanie Opero, na którym paczka działa, jako minimum w cudzysłowie: ">=2026.22.0". Do 40 znaków.',
+    },
+    modules: {
+      type: 'string[]',
+      default: '[]',
+      description: 'Klucze modułów, które muszą być dostępne w organizacji, np. rules. Każdy to mała litera, potem małe litery, cyfry i myślniki, do 63 znaków. Do 50, każdy raz.',
+    },
+  }}
+/>
+
+- `opero` to tylko minimum, `">=<rok>.<wydanie>.<poprawka>"`. Każda inna postać zostaje odrzucona z kodem `requires.invalid_release`, a starsze Opero odmawia instalacji (`requires.release`).
+- `modules` musi zawierać `objects`, gdy paczka ma obiekty, `queries`, gdy ma zapytania, i `documents`, gdy używa zakresu danych `documents:generate` (`requires.module_undeclared`).
 
 ## Uprawnienia [#permissions]
 
-Każde uprawnienie wskazuje, do czego paczka sięga, i podaje powód. Administrator czyta każdy powód w [przeglądzie instalacji](/docs/pl/extensions/install#the-install-review), zanim się zgodzi. Brak powodu jest odrzucany z kodem `permissions.reason_required`.
+Każde uprawnienie wskazuje, do czego paczka sięga, i podaje powód. Administrator czyta każdy powód w [przeglądzie instalacji](/docs/pl/extensions/install#the-install-review), zanim się zgodzi. Co obejmuje zgoda, wyjaśnia strona [Dane i uprawnienia](/docs/pl/developer/extensions/concepts/data).
 
 ```yaml title="extension.yaml"
 permissions:
@@ -133,64 +211,238 @@ permissions:
   data:
     - scope: records:write
       reason: Stores the status the carrier answers.
+  links:
+    - host: app.example.com
+      reason: Opens the shipment in the carrier's panel.
+  pageScript:
+    reason: Draws the delivery map in the tracking block.
+  company:
+    createShipment:
+      label: Create shipments
+      description: Lets a member send a parcel from an order.
+      reason: Sending a parcel costs money at the carrier.
 ```
 
-| Klucz | Typ | Deklaruje | Dokumentacja |
-| --- | --- | --- | --- |
-| `network` | `{ host, reason }[]` | Do 50 dokładnych nazw hostów, które wywołują reguły paczki. Bez symboli wieloznacznych, portów i ścieżek. | [Hosty sieciowe](#network-hosts) |
-| `data` | `{ scope, reason }[]` | Zakresy danych, których używają reguły paczki. | [Uprawnienia do danych](/docs/pl/developer/extensions/reference/data-permissions) |
-| `links` | `{ host, reason }[]` | Do 20 hostów, które linki rekordów, formularze, listy i strony paczki otwierają w przeglądarkach członków. | [Linki rekordów](/docs/pl/developer/extensions/reference/record-links) |
-| `pageScript` | `{ reason }` | Że blok paczki uruchamia skrypt w przeglądarkach oglądających. | [Bloki](/docs/pl/developer/extensions/reference/blocks#the-script) |
-| `company` | mapa `{ label, description?, reason }` | Do 30 uprawnień paczki, których członkowie potrzebują do jej akcji bloków, poleceń rekordów i linków. | [Uprawnienia paczki](/docs/pl/developer/extensions/reference/package-permissions) |
+<TypeTable
+  type={{
+    network: {
+      type: '{ host, reason }[]',
+      default: '[]',
+      description: 'Hosty, które wywołują reguły paczki. Do 50.',
+    },
+    data: {
+      type: '{ scope, reason }[]',
+      default: '[]',
+      description: 'Zakresy danych, których używają reguły paczki.',
+    },
+    links: {
+      type: '{ host, reason }[]',
+      default: '[]',
+      description: 'Hosty, które linki rekordów, formularze, listy i strony paczki otwierają w przeglądarkach członków. Do 20.',
+    },
+    pageScript: {
+      type: '{ reason }',
+      description: 'Że blok paczki uruchamia skrypt w przeglądarkach oglądających.',
+    },
+    company: {
+      type: 'mapa nazwy na { label, description, reason }',
+      description: 'Uprawnienia paczki, których członkowie potrzebują do jej akcji bloków, poleceń rekordów i linków. Do 30.',
+    },
+  }}
+/>
+
+Każde uprawnienie ma `reason` o długości od 1 do 500 znaków, a każdy powód można przetłumaczyć. Brak powodu, powód z samych odstępów albo wpis zapisany jako sam host lub zakres zostaje odrzucony z kodem `permissions.reason_required`.
 
 Przy aktualizacji przegląd oznacza każde uprawnienie, o które nie prosiła zainstalowana wersja, jako **Nowe w tej wersji**.
 
 ### Hosty sieciowe [#network-hosts]
 
-Paczka może wywoływać tylko hosty, które wymienia, zarówno przy sprawdzaniu, jak i w działaniu.
+Paczka może wywoływać tylko hosty wymienione w `permissions.network`, zarówno przy sprawdzaniu, jak i w działaniu.
 
+<TypeTable
+  type={{
+    host: {
+      type: 'string',
+      description: 'Dokładna nazwa hosta, np. api.example.com.',
+      required: true,
+    },
+    reason: {
+      type: 'string',
+      description: 'Dlaczego paczka wywołuje ten host, od 1 do 500 znaków.',
+      required: true,
+    },
+  }}
+/>
+
+- Host jest pisany małymi literami i ma do 253 znaków: człony z liter, cyfr i myślników połączone kropkami, zakończone domeną najwyższego poziomu z 2 do 63 liter.
+- Dlatego adres IP, `localhost`, symbol wieloznaczny, port i ścieżka są odrzucane (`manifest.invalid`).
+- Każdy host występuje raz.
 - Paczka z połączeniem wymienia co najmniej jeden host (`connection.hosts_required`).
 - Paczka z [połączeniem członka](/docs/pl/developer/extensions/reference/member-connections) wymienia też host, na którym członkowie się logują, i host, na którym Opero wymienia ich logowanie.
-- Każdy host występuje raz.
 
-### Hosty linków, skrypty stron i uprawnienia firmowe [#link-hosts-page-scripts-and-company-permissions]
+### Zakresy danych [#data-scopes]
 
-`links`, `pageScript` i `company` dotyczą tego, czego używają członkowie, a nie tego, co robią reguły paczki. Każde z nich, którego nic w paczce nie używa, zostaje odrzucone, więc przegląd nigdy nie prosi o więcej, niż paczka potrzebuje. Kody opisują strony z tabeli wyżej.
+Każdy wpis `permissions.data` prosi o jeden zakres danych. Zakresy i to, na co każdy pozwala, opisuje strona [Uprawnienia do danych](/docs/pl/developer/extensions/reference/data-permissions).
+
+<TypeTable
+  type={{
+    scope: {
+      type: 'string',
+      description: 'Jeden z: records:read, records:write, queries:run, queries:mutate, contractors:write, email:send, notifications:send i documents:generate.',
+      required: true,
+    },
+    reason: {
+      type: 'string',
+      description: 'Dlaczego paczka potrzebuje tego zakresu, od 1 do 500 znaków.',
+      required: true,
+    },
+  }}
+/>
+
+Każdy zakres występuje raz. Zakres, którego nie używa żadna reguła paczki, zostaje odrzucony z kodem `permissions.unused_scope`.
+
+### Hosty linków [#link-hosts]
+
+Każdy wpis `permissions.links` wskazuje host, który otwierają przeglądarki członków. To nie jest host sieciowy: reguły paczki nie mogą go wywoływać.
+
+<TypeTable
+  type={{
+    host: {
+      type: 'string',
+      description: 'Dokładna nazwa hosta, w tej samej postaci co host sieciowy.',
+      required: true,
+    },
+    reason: {
+      type: 'string',
+      description: 'Dlaczego paczka otwiera ten host, od 1 do 500 znaków.',
+      required: true,
+    },
+  }}
+/>
+
+Każdy host występuje raz. Host, którego nie otwiera żaden link rekordu, formularz, lista ani strona paczki, zostaje odrzucony z kodem `permissions.unused_link_host`. Zobacz [Linki rekordów](/docs/pl/developer/extensions/reference/record-links) oraz [Układy, odwołania i adresy URL](/docs/pl/developer/extensions/reference/screens#urls).
+
+### Skrypt strony [#page-script]
+
+`permissions.pageScript` deklaruje, że blok paczki uruchamia skrypt w przeglądarkach oglądających. Zobacz [Bloki](/docs/pl/developer/extensions/reference/blocks#the-script).
+
+<TypeTable
+  type={{
+    reason: {
+      type: 'string',
+      description: 'Dlaczego paczka uruchamia skrypt, od 1 do 500 znaków.',
+      required: true,
+    },
+  }}
+/>
+
+Bez bloku ze skryptem zostaje odrzucone z kodem `permissions.unused_page_script`.
+
+### Uprawnienia firmowe [#company-permissions]
+
+`permissions.company` mapuje nazwę na jedno uprawnienie paczki. Nazwa to mała litera, potem litery i cyfry, do 41 znaków, np. `createShipment`. Jak członkowie je dostają i czego strzeże, opisuje strona [Uprawnienia paczki](/docs/pl/developer/extensions/reference/package-permissions).
+
+<TypeTable
+  type={{
+    label: {
+      type: 'string',
+      description: 'Nazwa uprawnienia, od 1 do 120 znaków. Do tłumaczenia.',
+      required: true,
+    },
+    description: {
+      type: 'string',
+      description: 'Na co uprawnienie pozwala, od 1 do 2000 znaków. Do tłumaczenia.',
+    },
+    reason: {
+      type: 'string',
+      description: 'Dlaczego paczka o nie prosi, od 1 do 500 znaków.',
+      required: true,
+    },
+  }}
+/>
+
+Uprawnienie, którego nie wskazuje żadna akcja bloku, polecenie rekordu ani link, zostaje odrzucone z kodem `permissions.unused_company_permission`.
+
+## Wizytówka [#listing]
+
+`listing` ma jeden klucz, `screenshots`: do 8 wpisów, wyświetlanych w zapisanej kolejności. Każdą inną część wizytówki Opero znajduje po ścieżce w `listing/`. Zasady dla obrazów opisuje strona [Wizytówka w katalogu](/docs/pl/developer/extensions/reference/listing#screenshots).
+
+<TypeTable
+  type={{
+    file: {
+      type: 'string',
+      description: 'listing/screenshots/<name>.png, .jpg, .jpeg albo .webp. Nazwa to mała litera albo cyfra, potem małe litery, cyfry, _ i -, do 64 znaków.',
+      required: true,
+    },
+    caption: {
+      type: 'string',
+      description: 'Widoczny pod zrzutem, od 1 do 200 znaków. Do tłumaczenia.',
+      required: true,
+    },
+  }}
+/>
 
 ## Listy części [#part-lists]
 
-Każda lista wymienia foldery części zapisane jako `<folder rodzaju>/<folder>`, każdy wpis raz.
+Każda lista wymienia foldery części zapisane jako `<folder rodzaju>/<folder>`. Wpis ma do 200 znaków i występuje na swojej liście raz.
 
-| Lista | Postać folderu | Najwyżej |
-| --- | --- | --- |
-| `actions` | `actions/<folder>` | 200 |
-| `filters` | `filters/<folder>` | 200 |
-| `objects` | `objects/<folder>` | 50 |
-| `dictionaries` | `dictionaries/<folder>` | 50 |
-| `queries` | `queries/<folder>` | 100 |
-| `triggers` | `triggers/<folder>` | 50 |
-| `schedules` | `schedules/<folder>` | 10 |
-| `hooks` | `hooks/<folder>` | 20 |
-| `blocks` | `blocks/<folder>` | 50 |
-| `links` | `links/<folder>` | 20 |
-| `forms` | `forms/<folder>` | 100 |
-| `lists` | `lists/<folder>` | 50 |
-| `pages` | `pages/<folder>` | 50 |
+| Lista | Postać folderu | Najwyżej | Dokumentacja |
+| --- | --- | --- | --- |
+| `actions` | `actions/<folder>` | 200 | [Akcje](/docs/pl/developer/extensions/reference/actions) |
+| `filters` | `filters/<folder>` | 200 | [Filtry szablonów](/docs/pl/developer/extensions/reference/filters) |
+| `objects` | `objects/<folder>` | 50 | [Obiekty](/docs/pl/developer/extensions/reference/objects) |
+| `dictionaries` | `dictionaries/<folder>` | 50 | [Słowniki](/docs/pl/developer/extensions/reference/dictionaries) |
+| `queries` | `queries/<folder>` | 100 | [Zapytania](/docs/pl/developer/extensions/reference/queries) |
+| `triggers` | `triggers/<folder>` | 50 | [Wyzwalacze](/docs/pl/developer/extensions/reference/triggers) |
+| `schedules` | `schedules/<folder>` | 10 | [Harmonogramy](/docs/pl/developer/extensions/reference/schedules) |
+| `hooks` | `hooks/<folder>` | 20 | [Webhooki](/docs/pl/developer/extensions/reference/hooks) |
+| `blocks` | `blocks/<folder>` | 50 | [Bloki](/docs/pl/developer/extensions/reference/blocks) |
+| `links` | `links/<folder>` | 20 | [Linki rekordów](/docs/pl/developer/extensions/reference/record-links) |
+| `forms` | `forms/<folder>` | 100 | [Formularze](/docs/pl/developer/extensions/reference/forms) |
+| `lists` | `lists/<folder>` | 50 | [Listy](/docs/pl/developer/extensions/reference/lists) |
+| `pages` | `pages/<folder>` | 50 | [Strony](/docs/pl/developer/extensions/reference/pages) |
 
-Limit liczy całą paczkę razem z [modułami](/docs/pl/developer/extensions/reference/package-folder#modules), z wyjątkiem `actions` i `filters`, których limit dotyczy jednej listy. Nazwa listy `components` jest zarezerwowana dla przyszłej wersji.
+Limit liczy całą paczkę razem z [modułami](/docs/pl/developer/extensions/reference/modules), z wyjątkiem `actions` i `filters`, których limit dotyczy jednej listy. Nazwa listy `components` jest zarezerwowana dla przyszłej wersji. Zasady nazw folderu opisuje strona [Folder paczki](/docs/pl/developer/extensions/reference/package-folder#naming).
+
+## Aktualizacje [#upgrades]
+
+| Zmiana | Co się dzieje |
+| --- | --- |
+| Wyższa `version` | Paczka instaluje się jako aktualizacja zainstalowanej. |
+| Ta sama albo niższa `version` | Przegląd odrzuca aktualizację z kodem `version.not_newer`. |
+| Inny klucz `extension` | To inne rozszerzenie. Nic z zainstalowanego nie jest aktualizowane. |
+| Uprawnienie, o które nie prosiła zainstalowana wersja | Przegląd oznacza je jako **Nowe w tej wersji**, a administrator zgadza się ponownie. |
+
+Co widzi administrator, pokazuje strona [Aktualizacja i odinstalowanie](/docs/pl/extensions/upgrade-and-uninstall).
+
+## Tłumaczenia [#translations]
+
+Te teksty `extension.yaml` mają klucze w `locales/<lang>.yaml`. Zobacz [Tłumaczenia](/docs/pl/developer/extensions/reference/translations).
+
+| Klucz | Tłumaczy |
+| --- | --- |
+| `extension.name`, `extension.description` | `name` i `description`. |
+| `permissions.network.<host>.reason`, `permissions.data.<scope>.reason`, `permissions.links.<host>.reason` | Powód hosta albo zakresu. |
+| `permissions.pageScript.reason` | Powód skryptów stron. |
+| `permissions.company.<name>.label`, `description`, `reason` | Teksty uprawnienia paczki. |
+| `listing.screenshots.<name>.caption` | Podpis zrzutu ekranu, po nazwie pliku bez rozszerzenia. |
 
 ## Problemy [#problems]
 
 | Kod | Przyczyna | Rozwiązanie |
 | --- | --- | --- |
-| `manifest.invalid` | Nieznany klucz, wartość w złej postaci, dwa razy ten sam wpis listy albo `en` w `locales`. | Sprawdź klucz z tabelą wyżej. |
-| `manifest.unsupported_version` | `manifestVersion` jest inne niż 2 albo paczka ma stary format `manifest.json`. | Napisz `extension.yaml` z `manifestVersion: 2`. |
+| `manifest.invalid` | Nieznany klucz, brak wymaganego klucza, wartość w złej postaci lub o złej długości, dwa razy ten sam wpis, host lub zakres albo `en` w `locales`. | Sprawdź klucz z tabelami wyżej. |
+| `manifest.unsupported_version` | Brak `manifestVersion`, wartość inna niż 2 albo paczka w starym formacie `manifest.json`. | Napisz `extension.yaml` z `manifestVersion: 2`. |
 | `manifest.unsupported_section` | Zarezerwowana lista `components`. | Usuń ją. |
 | `manifest.reserved_key` | `extension` zaczyna się od `x-`. | Pomiń przedrostek; Opero dodaje go samo. |
 | `requires.invalid_release` | `requires.opero` nie jest minimum w postaci `">=2026.22.0"`. | Zapisz je w tej postaci, w cudzysłowie. |
 | `requires.module_undeclared` | Obiekty, zapytania albo zakres `documents:generate` bez `objects`, `queries` lub `documents` w `requires.modules`. | Dodaj moduł. |
-| `permissions.reason_required` | Uprawnienie bez powodu albo zapisane jako sam host lub zakres. | Zapisz `{ host, reason }`, `{ scope, reason }` albo `{ reason }`. |
+| `permissions.reason_required` | Uprawnienie bez powodu albo zapisane jako sam host lub zakres. | Zapisz `{ host, reason }`, `{ scope, reason }`, `{ reason }` albo `{ label, reason }`. |
+| `permissions.invalid_scope` | `scope`, który nie jest jednym z ośmiu zakresów danych. | Użyj zakresu ze strony [Uprawnienia do danych](/docs/pl/developer/extensions/reference/data-permissions). |
 | `permissions.unused_scope`, `permissions.unused_link_host`, `permissions.unused_page_script`, `permissions.unused_company_permission` | Zakres danych, host linków, `pageScript` albo uprawnienie paczki, którego nie używa żadna część paczki. Administrator zgadza się tylko na to, czego paczka używa. | Usuń je albo dodaj część, która go używa. |
+| `layout.invalid_path`, `layout.missing_descriptor` | Wpis listy w złej postaci albo taki, którego folder nie ma deskryptora. Także `connection` lub `settings` bez swojego pliku. | Zobacz [Folder paczki](/docs/pl/developer/extensions/reference/package-folder#problems). |
+| `include.invalid` | Wpis `include`, który nie wskazuje folderu modułu. | Zobacz [Moduły](/docs/pl/developer/extensions/reference/modules#problems). |
+| `locale.missing_file` | Język z `locales` bez swojego pliku. | Zobacz [Tłumaczenia](/docs/pl/developer/extensions/reference/translations#problems). |
 | `manifest.unsupported_by_server` | Przy przesyłaniu: to Opero nie instaluje jeszcze części albo nie obsługuje zakresu danych, którego używa paczka. | Pomiń tę część albo poczekaj na Opero, które ją obsługuje. |
 | `requires.release` | W przeglądzie instalacji: to Opero jest starsze niż `requires.opero`. | Zaktualizuj Opero albo obniż wymaganie, jeśli paczka naprawdę działa na starszych wydaniach. |
 | `requires.release_unknown` | W przeglądzie instalacji: instalacja nie zna swojego wydania, więc `requires.opero` nie zostało sprawdzone. Nie blokuje. | Brak. |

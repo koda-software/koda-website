@@ -3,7 +3,7 @@ title: Package permissions
 description: Decide who may use the package's block actions, record commands and links with company permissions declared in permissions.company.
 ---
 
-A package decides who may use its block actions, record commands and record links by asking for its own **company permissions**. Each one becomes an ordinary company permission, `company.x-<key>.<name>`, that the organization grants in its [roles](/docs/en/opero/11-konto-i-dostep/role-i-uprawnienia) like any other. The guide [A block, a button and a link](/docs/en/developer/extensions/blocks-and-actions) declares two.
+A package permission is a company permission the package brings, to decide who may use its block actions, record commands and record links. It is declared under `permissions.company` in `extension.yaml` and becomes `company.x-<key>.<name>`. The organization grants it in its [roles](/docs/en/opero/11-konto-i-dostep/role-i-uprawnienia) like any other. [What members use](/docs/en/developer/extensions/concepts/member-features) explains the idea, and the guide [A block, a button and a link](/docs/en/developer/extensions/blocks-and-actions) declares two.
 
 ```yaml title="extension.yaml"
 permissions:
@@ -20,33 +20,28 @@ permissions:
 
 ## permissions.company
 
-A map from the permission's name to its texts, with up to 30 permissions.
+A map of up to 30 permissions. Each key is the permission's name: a lower-case letter, then letters and digits, up to 41 characters, such as `track` or `openTracking`. It has no `_` or `-`.
 
 <TypeTable
   type={{
-    '<name>': {
-      type: 'string',
-      description: 'A lower-case letter, then letters and digits, up to 41 characters: track, openTracking. No _ or -.',
-      required: true,
-    },
     label: {
       type: 'string',
-      description: 'The permission\'s name in the role editor, up to 120 characters. Translatable.',
+      description: 'The permission\'s name in the role editor, 1 to 120 characters. Translatable.',
       required: true,
     },
     description: {
       type: 'string',
-      description: 'What holding it lets a member do, up to 2,000 characters. Translatable.',
+      description: 'What holding it lets a member do, 1 to 2,000 characters. Translatable.',
     },
     reason: {
       type: 'string',
-      description: 'Why the package asks for it, shown in the install review. Translatable.',
+      description: 'Why the package asks for it, up to 500 characters. Shown in the install review. Translatable.',
       required: true,
     },
   }}
 />
 
-Each permission is named by at least one `expose.blockAction`, `expose.recordCommand` or link `permission`.
+Each permission is named by at least one [`expose.blockAction`, `expose.recordCommand`](/docs/en/developer/extensions/reference/member-actions) or [link](/docs/en/developer/extensions/reference/record-links) `permission`.
 
 ## In the organization
 
@@ -81,4 +76,4 @@ The texts go under `permissions.company.<name>`: `label`, `description` and `rea
 | `permissions.reason_required` | A permission without a reason. | Add one sentence. |
 | `permissions.unused_company_permission` | A permission no block action, record command or link names. | Name it in an exposure, or remove it. |
 | `action.permission_undeclared` | An exposure or a link names a permission `permissions.company` does not declare. | Declare it, or fix the name. |
-| `manifest.invalid` | A name of the wrong form, a missing `label`, or more than 30 permissions. | Fix the entry the message names. |
+| `manifest.invalid` | A name of the wrong form, a missing `label`, a text over its limit, an unknown key in an entry, or more than 30 permissions. | Fix the entry the message names. |

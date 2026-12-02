@@ -1,0 +1,116 @@
+---
+title: What members use
+description: "Understand what a package gives members: blocks, screens for its objects, actions they run themselves, record links, and the permissions that guard them."
+---
+
+Besides rule steps, a package can bring what members see and press: blocks, screens for its objects, actions they run themselves and links to the service. This page explains each of them, how access is decided, and what stays with the administrator.
+
+```text
+ A page                                   A record's actions
+ ┌─────────────────────────────────┐      ┌───────────────────────────────┐
+ │ block: HTML with Liquid         │      │ Track parcel        (command) │──▶ ACTION
+ │   queries and record reads      │      │ Open tracking page     (link) │──▶ the service's page
+ │   [ Track now ]  (block action) │──▶ ACTION                             in the browser
+ └─────────────────────────────────┘      └───────────────────────────────┘
+```
+
+## Blocks
+
+A block is a piece of a page: HTML written with Liquid, its own CSS and, when the package declares it, a script that runs in the viewer's browser. It is installed as a managed Custom Block. The organization places it on record pages and custom pages, like its own blocks.
+
+Opero renders the HTML on the server each time the page shows the block. The HTML gets its data from four places.
+
+| Source | Gives |
+| --- | --- |
+| Inputs | Values each placement of the block chooses, such as a title or a status. |
+| Queries | The rows of the package's own reading queries. |
+| Record reads | Records of the package's own objects, read as the viewer. A member sees only the records they may see. |
+| The page | The record the page shows, the company and the viewer's language. |
+
+A button in the block runs a block action of the package. A block that runs a script needs the `pageScript` permission, with a reason the administrator reads in the install review.
+
+The keys are in [Blocks](/docs/en/developer/extensions/reference/blocks).
+
+## Forms, lists and pages
+
+An object comes with no screen. A package brings the screens for its own objects as three kinds of part.
+
+| Part | What members get |
+| --- | --- |
+| Form | The screen that opens, edits or creates a record of one of the package's objects. |
+| List | A Custom List of records, shown where a page or a form embeds it. |
+| Page | A workspace page that puts lists, forms, blocks and counters together. |
+
+Screens name each other, and the package's blocks and queries, by name, never by id. Ids differ in every organization, so Opero writes the installed ids in at install.
+
+The keys are in [Forms](/docs/en/developer/extensions/reference/forms), [Lists](/docs/en/developer/extensions/reference/lists) and [Pages](/docs/en/developer/extensions/reference/pages). The rules all three share are in [Layouts, references and URLs](/docs/en/developer/extensions/reference/screens).
+
+## Block actions and record commands
+
+A rule step is used by the people who build rules. An action can also be offered to members, who run it themselves.
+
+| Exposure | Members run it from | Runs for |
+| --- | --- | --- |
+| `expose.blockAction` | A button in one of the package's blocks. | The record the page shows, or no record on a custom page. |
+| `expose.recordCommand` | The actions of a record it targets. | That record. |
+
+Either way the action runs as the member who pressed it, while the member waits. It gets the record by reference: its id and type, not its fields. On success the member sees a message from the action's output.
+
+These runs are the member's, not the extension's. They cannot raise events, use a member's connection or work in the background. Use a schedule for background work.
+
+The keys are in [Block actions and record commands](/docs/en/developer/extensions/reference/member-actions).
+
+## Record links
+
+A record link opens a page of the outside service for the record a member is looking at, such as a parcel's tracking page. It runs nothing on Opero's server. The member's browser opens an `https` address built from the record's id and the fields the link declares.
+
+The address's host is declared under `permissions.links`, with a reason. A link is hidden when one of its fields has no value, so a member never gets a broken address.
+
+The keys are in [Record links](/docs/en/developer/extensions/reference/record-links).
+
+## Package permissions
+
+A package decides who may use its block actions, record commands and links with its own company permissions. It declares them under `permissions.company`, and each exposure and link names one.
+
+Each becomes an ordinary company permission, `company.x-<key>.<name>`, that the organization grants in its roles. Installing grants them to no one.
+
+A block action, a command or a link passes four checks, each time it is shown and again when it is used:
+
+1. The extension is running.
+2. It is offered to the member's company.
+3. The member is in its audience.
+4. The member holds its package permission.
+
+A command or a link that fails the check is not shown at all.
+
+The keys are in [Package permissions](/docs/en/developer/extensions/reference/package-permissions).
+
+## What the administrator still does
+
+The package brings the parts. The organization decides where members meet them.
+
+| The package cannot | So the administrator |
+| --- | --- |
+| Place a page in a menu | Adds the package's pages to a menu. |
+| Place a block on a page | Places the blocks in the page editor and fills in their inputs. |
+| Grant a permission | Gives the package permissions to company roles. |
+| Choose who sees what | Narrows the companies and the audience of each action, link and page, when needed. |
+
+The install review lists these tasks under **After you install**. The administrator's side is in [What the organization does next](/docs/en/extensions/after-install#what-the-organization-does-next).
+
+## Next
+
+<Cards>
+  <Card title="A block, a button and a link" href="/docs/en/developer/extensions/blocks-and-actions">
+    Build a block with a button, a record command and a link.
+  </Card>
+  <Card title="Forms, lists and pages" href="/docs/en/developer/extensions/workspace-screens">
+    Build the screens for a package's objects.
+  </Card>
+  <Card title="Blocks" href="/docs/en/developer/extensions/reference/blocks">
+    Every key of block.yaml.
+  </Card>
+  <Card title="Block actions and record commands" href="/docs/en/developer/extensions/reference/member-actions">
+    The exposures, the record and who may use them.
+  </Card>
+</Cards>

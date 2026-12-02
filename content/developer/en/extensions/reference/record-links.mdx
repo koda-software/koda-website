@@ -1,9 +1,11 @@
 ---
 title: Record links
-description: Add a record action that opens your service's page for the record, an https address built from the record's id and fields, with link.yaml.
+description: Look up every key of link.yaml, the rules of a link's address, the fields it may use and the problem codes of a record link.
 ---
 
-A record link opens a page of the outside service for the record a member is looking at, for example a parcel's tracking page at the carrier. It appears among the record's actions and runs nothing on Opero's server: the member's browser opens an https address built from the record's id and the fields the link declares. The guide [A block, a button and a link](/docs/en/developer/extensions/blocks-and-actions) adds one.
+A record link is a record action that opens a page of an outside service for the record a member is looking at. It runs nothing on Opero's server: the member's browser opens an https address built from the record's id and the fields the link declares. Each link is a folder with a `link.yaml`, listed under `links` in `extension.yaml` or a `module.yaml`. A package has at most 20 links.
+
+The concept is in [What members use](/docs/en/developer/extensions/concepts/member-features). The guide [A block, a button and a link](/docs/en/developer/extensions/blocks-and-actions) adds one.
 
 ```yaml title="links/open-tracking/link.yaml"
 link: open_tracking
@@ -16,7 +18,7 @@ fields:
 url: "https://track.example.com/parcels/{fields.number}?ref={record.id}"
 ```
 
-List the folder under `links` in `extension.yaml` or an included module's `module.yaml`. `opero-ext add link <name>` writes one to point at your own host and permission. A package has at most 20 links.
+`opero-ext add link <name>` writes one to point at your own host and permission.
 
 ![A parcel's details panel with the Track parcel command and the Open tracking page link](/docs/developer/_assets/extensions/blocks-and-actions/record-actions.webp)
 
@@ -31,30 +33,31 @@ List the folder under `links` in `extension.yaml` or an included module's `modul
     },
     label: {
       type: 'string',
-      description: 'The action\'s label on the record, up to 120 characters. Translatable.',
+      description: 'The action\'s label on the record, 1 to 120 characters. Translatable.',
       required: true,
     },
     description: {
       type: 'string',
-      description: 'Up to 2,000 characters. Translatable.',
+      description: '1 to 2,000 characters. Translatable.',
     },
     permission: {
       type: 'string',
-      description: 'A name in permissions.company of extension.yaml that members must hold.',
+      description: 'A name in permissions.company of extension.yaml that the member must hold.',
       required: true,
     },
     targets: {
-      type: '{ object } | { entity }[]',
-      description: '1 to 20 objects of the package, { object: <key> }, or exactly one built-in type, { entity: <type> }. Never both.',
+      type: 'object[]',
+      description: '1 to 20 record types the link appears on. See targets.',
       required: true,
     },
     fields: {
       type: 'map',
-      description: 'Up to 50 fields the address may use, each { label } of up to 120 characters, shown for consent. Translatable.',
+      description: 'Up to 50 fields the address may use, by field name. See fields.',
+      default: '{}',
     },
     url: {
       type: 'string',
-      description: 'The address, up to 2,000 characters. See The address.',
+      description: 'The address, 1 to 2,000 characters. See The address.',
       required: true,
     },
   }}
@@ -62,11 +65,57 @@ List the folder under `links` in `extension.yaml` or an included module's `modul
 
 A link named like a record command of the package is left out: the command keeps the name.
 
+### targets
+
+Each target has exactly one of these keys. A link names objects of the package, or exactly one built-in type, never both.
+
+<TypeTable
+  type={{
+    object: {
+      type: 'string',
+      description: 'An object of the package, by its key.',
+    },
+    entity: {
+      type: 'string',
+      description: 'A built-in record type: contractor, sales_invoice, cost_invoice, budget or helpdesk_ticket.',
+    },
+  }}
+/>
+
+### fields
+
+The key of each entry is a field name: a lower-case letter, then letters, digits and `_`, up to 63 characters. It may end in a `.` and a system name of 1 to 64 lower-case letters, digits, `_` and `-`, as in `externalId.shop`.
+
+<TypeTable
+  type={{
+    label: {
+      type: 'string',
+      description: 'The field\'s name in the install review, where the administrator agrees to it. 1 to 120 characters. Translatable.',
+      required: true,
+    },
+  }}
+/>
+
 ## The address
 
-The address starts with `https://`, and its host is written out, with no placeholder, user name or password. `{record.id}` is the record's id, and `{fields.<field>}` the value of a field the link declares; both may stand in the path or the query. Each value is encoded where it stands, as one path segment or a query value, so `A/1 B` in the path becomes `A%2F1%20B`.
+The address is a template: a fixed https host, then a path and a query that may hold placeholders.
 
-The host is listed in `permissions.links` of `extension.yaml`, with a reason. A link host is not a host the package calls, so it does not go in `permissions.network`.
+| Rule | Otherwise |
+| --- | --- |
+| It starts with `https://`. | `link.not_https` |
+| The host is written out: no placeholder, user name or password. A port is allowed and is ignored when the host is compared. | `link.template_invalid` |
+| The host is listed in `permissions.links`. | `link.host_not_declared` |
+| A placeholder is `{record.id}` or `{fields.<field>}`, after the host. Every `{` is closed and every `}` closes a placeholder. | `link.template_invalid` |
+| Each `{fields.<field>}` names a field under `fields`. | `link.field_undeclared` |
+
+`{record.id}` is the record's id, and `{fields.<field>}` the value of a declared field. Each value is encoded where it stands:
+
+| Position | Encoding | `A/1 B` becomes |
+| --- | --- | --- |
+| Before the first `?` or `#` | One path segment. | `A%2F1%20B` |
+| After the first `?` or `#` | A query value, with a space as `+`. | `A%2F1+B` |
+
+The host goes in `permissions.links` of `extension.yaml`, with a reason. A link host is not a host the package calls, so it does not go in `permissions.network`. See [extension.yaml](/docs/en/developer/extensions/reference/manifest#permissions).
 
 ```yaml title="extension.yaml"
 permissions:
@@ -79,7 +128,7 @@ A package lists up to 20 link hosts, each opened by a link or a [screen](/docs/e
 
 ## Links on the package's objects
 
-With `{ object: <key> }` targets, each declared field is a field of every target object. The link appears on a record of those objects only when all of these hold; otherwise it is absent, so a member never gets an address with a value missing:
+With `{ object: <key> }` targets, each declared field is a field of every target object. The link appears on a record of those objects only when all of these hold. Otherwise it is absent, so a member never gets an address with a value missing.
 
 | Condition | Detail |
 | --- | --- |
@@ -111,27 +160,40 @@ url: "https://registry.example.com/companies/{fields.vatId}"
 
 Dates are written `YYYY-MM-DD` and amounts as plain decimals, such as `1230.5`. Fields may be added to these sets later; none will be removed. Personal data such as PESEL, email addresses and phone numbers is left out on purpose.
 
-On a built-in record the link appears when the member passes the same check, may read that record (its read permission; for a ticket, access to its desk) and every field has a value. The fields need not be on the page. For consent, the install review shows Opero's own labels for these fields; the labels you write are still required.
+On a built-in record the link appears when the member passes the same check, may read that record and every field has a value. Reading a ticket means access to its desk. The fields need not be on the page. For consent, the install review shows Opero's own labels for these fields. The labels you write are still required.
+
+`validate` checks only the form of a built-in field name. Opero checks the name against the type's set at upload.
 
 ## Upgrades
 
 | Change in a new version | What happens | Code |
 | --- | --- | --- |
+| A link is kept | It keeps the companies and the audience the organization set. | |
+| A link is new | It is exposed to all companies and every member. | |
 | A link host is added, or a link's address or fields change | It is shown as new in the review, for the administrator to agree to. | |
+| A link is removed | It disappears from records, with the companies and the audience set for it. A later version that has it again starts as new. | |
 
 Each link is exposed and given an audience on its own, separately from the package's block actions and record commands. What the administrator sees is in [What members can use](/docs/en/extensions/after-install#what-members-can-use).
 
 ## Translations
 
-The texts go under `links.<link>`: `label`, `description` and `fields.<field>.label`. See [Translations](/docs/en/developer/extensions/reference/translations#translatable-keys).
+| Key in `locales/<language>.yaml` | Text |
+| --- | --- |
+| `links.<link>.label` | `label` |
+| `links.<link>.description` | `description` |
+| `links.<link>.fields.<field>.label` | The label of a field |
+| `permissions.links.<host>.reason` | The reason of a link host in `extension.yaml` |
+
+See [Translations](/docs/en/developer/extensions/reference/translations).
 
 ## Problems
 
 | Code | Cause | Fix |
 | --- | --- | --- |
-| `link.invalid` | An unknown key, a key of the wrong shape, or more than 20 links. | Fix the key the message names. |
+| `link.invalid` | An unknown key, a key of the wrong shape, a field name of the wrong form, or more than 20 links. | Fix the key the message names. |
+| `name.duplicate` | Two links of the package have the same `link` name. | Rename one. |
 | `link.not_https` | The address does not start with `https://`. | Use an https address. |
-| `link.template_invalid` | A placeholder in the host, a user name or password, or a placeholder of another form. | Write the host out; use only `{record.id}` and `{fields.<field>}`. |
+| `link.template_invalid` | No host, a placeholder in the host, a user name or password, a `{` that is not closed, a `}` that closes nothing, or a placeholder of another form. | Write the host out; use only `{record.id}` and `{fields.<field>}`. |
 | `link.host_not_declared` | The host is not in `permissions.links`. | Add it with a reason. |
 | `link.field_undeclared` | `{fields.<field>}` names a field the link does not declare. | Add it under `fields`. |
 | `link.unknown_target` | An object target that is not an object of the package. | Fix the key, or add the object. |

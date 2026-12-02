@@ -1,0 +1,477 @@
+---
+title: Recipes
+description: "Copy working snippets for common extension jobs: calling an API, handling failures, own records, webhooks, record buttons and events."
+---
+
+Each recipe is the smallest set of files that does one job. It says when to use it, shows the files, names what matters and links to the full story. Copy one and adapt the names.
+
+The snippets come from one package with the key `crm-ext`, so its module is `x-crm-ext`, and a second package, `fit-ext`, for member accounts. Both pass `opero-ext validate`. Files and keys that a recipe does not change are left out; `(part)` in a title means the file has more in it.
+
+## Call an API with the organization's token
+
+Use this when an administrator enters one token for the whole organization, and your step sends it with every call.
+
+```yaml title="extension.yaml (part)"
+permissions:
+  network:
+    - host: api.example.com
+      reason: Reads customers from the CRM.
+
+connection: connection
+```
+
+```yaml title="connection/connection.yaml"
+methods:
+  - method: token
+    kind: api_token
+    label: API token
+    fields:
+      token: { type: text, label: API token, required: true }
+scopes: { supported: [organization], active: organization }
+```
+
+```yaml title="actions/find-customer/action.yaml"
+action: find_customer
+label: Find customer
+description: Looks a customer up in the CRM by email.
+input:
+  email: { type: text, label: Email, required: true }
+output: output.yaml   # one line: type: object
+run: rule.yaml
+tests: tests.yaml
+expose:
+  ruleStep: { category: integrations }
+```
+
+```yaml title="actions/find-customer/rule.yaml"
+entryStepId: call
+steps:
+  - id: call
+    type: CALL_WEBHOOK
+    name: Find customer
+    contextKey: output
+    config:
+      url: "https://api.example.com/v1/customers?email={{ trigger.data.email }}"
+      method: GET
+      headers: { Authorization: "Bearer {{ connection.token }}" }
+edges: []
+```
+
+```yaml title="actions/find-customer/tests.yaml"
+- name: the customer comes back
+  input: { email: ada@example.com }
+  connection: { token: test-token }
+  http:
+    - request:
+        method: GET
+        url: https://api.example.com/v1/customers?email=ada@example.com
+        headers: { authorization: Bearer test-token }
+      response:
+        status: 200
+        body: { items: [{ id: c-1, name: Ada }] }
+  succeeds: true
+```
+
+`contextKey: output` makes the answer, `{ status, headers, body }`, the action's result. The host must be listed in `permissions.network`, and `{{ connection.<field> }}` works only in a header value or a URL query value, unless `connection.yaml` sets `secretsInBody`. Every action needs a test: the case scripts the HTTP exchange, no request leaves Opero, and headers you leave out are not compared.
+
+Full story: [Part 2: Call a service](/docs/en/developer/extensions/tutorial/call-a-service), [Connection and secrets](/docs/en/developer/extensions/reference/connection-and-secrets), [Tests](/docs/en/developer/extensions/reference/tests).
+
+## Call it with a member's own token
+
+Use this when each member signs in to the service with their own account, and their data should be read with their token.
+
+```yaml title="connection/connection.yaml"
+methods:
+  - method: client
+    kind: custom
+    label: API client
+    fields:
+      clientId: { type: text, label: Client ID, required: true, secret: false }
+      clientSecret: { type: text, label: Client secret, required: true }
+    scheme: { kind: basic, username: clientId, password: clientSecret }
+member: member.yaml
+```
+
+```yaml title="connection/member.yaml"
+label: Fitness account
+description: Sends your activities to your company's rules.
+oauth:
+  authorize: https://auth.example.com/oauth2/authorize
+  token: https://api.example.com/oauth2/token
+  scopes: [activities.read]
+  client: { id: clientId, secret: clientSecret }
+config:
+  companyId: { type: company, label: Company receiving your data, required: true }
+afterConnect:
+  action: register_member
+  output:
+    userId: meta
+```
+
+```yaml title="schedules/sync-members/schedule.yaml"
+schedule: sync_members
+label: Sync connected members
+description: Reads each connected member's new activities every hour.
+every: 1h
+forEach: userConnection
+action: sync_member
+```
+
+```yaml title="actions/sync-member/rule.yaml (part)"
+  - id: fetch
+    type: CALL_WEBHOOK
+    name: New activities
+    contextKey: activities
+    config:
+      method: GET
+      url: "https://api.example.com/v1/activities?user={{ trigger.data.subject.meta.userId }}"
+      headers: { Authorization: "Bearer {{ userConnection.accessToken }}" }
+```
+
+The organization's connection holds the OAuth client, `member.yaml` describes how members connect, and both sign-in hosts go in `permissions.network`. `afterConnect` is required: its action runs when a member connects, and its `meta` output is what the schedule later reads as `trigger.data.subject.meta.userId`. `{{ userConnection.accessToken }}` works only in an action that `afterConnect`, `beforeDisconnect` or a schedule with `forEach: userConnection` runs, never in a rule step, a block action or a record command.
+
+Full story: [Data from each member's account](/docs/en/developer/extensions/member-accounts), [Member connections](/docs/en/developer/extensions/reference/member-connections), [Tests](/docs/en/developer/extensions/reference/tests) for `userConnection` and `credentialRevoked` cases.
+
+## Handle a failed call
+
+Use this when one error status is a normal answer, such as `404` for a customer the CRM does not know.
+
+```yaml title="actions/find-customer-safe/rule.yaml"
+entryStepId: call
+steps:
+  - id: call
+    type: CALL_WEBHOOK
+    name: Find customer
+    contextKey: answer
+    config:
+      url: "https://api.example.com/v1/customers/by-email?email={{ trigger.data.email }}"
+      method: GET
+      headers: { Authorization: "Bearer {{ connection.token }}" }
+  - id: shape
+    type: RUN_SCRIPT
+    name: Keep the name
+    contextKey: output
+    config:
+      code: { $file: shape.js }
+  - id: is_404
+    type: CONDITION
+    name: Unknown customer (404)?
+    config:
+      value1: "{{ error.httpStatus }}"
+      operator: EQUALS
+      value2: 404
+  - id: not_found
+    type: SAVE_TO_CONTEXT
+    name: Nothing found
+    contextKey: output
+    config:
+      value: { found: false, name: null }
+  - id: refused
+    type: STOP
+    name: The CRM refused
+    config:
+      outcome: failed
+      message: "The CRM answered HTTP {{ error.httpStatus }}."
+edges:
+  - { fromStepId: call, toStepId: shape }
+  - { fromStepId: call, toStepId: is_404, branchKey: error }
+  - { fromStepId: is_404, toStepId: not_found, branchKey: "true" }
+  - { fromStepId: is_404, toStepId: refused, branchKey: "false" }
+```
+
+```yaml title="actions/find-customer/tests.yaml (part)"
+- name: a refused token fails
+  input: { email: ada@example.com }
+  connection: { token: wrong-token }
+  http:
+    - request: { method: GET, url: https://api.example.com/v1/customers?email=ada@example.com }
+      response: { status: 401 }
+  fails: { status: 401 }
+
+- name: a 429 is reported as rate limited
+  input: { email: ada@example.com }
+  connection: { token: test-token }
+  http:
+    - request: { method: GET, url: https://api.example.com/v1/customers?email=ada@example.com }
+      response: { status: 429, headers: { retry-after: "30" } }
+  rateLimited: { status: 429 }
+```
+
+Connect the call's error port (`branchKey: error`) and read `{{ error.httpStatus }}` there. A failure caught there no longer carries its status out of the action, so a status that ends at `STOP` is tested with `fails: true`, not `fails: { status: 500 }`. A call you do not catch fails the action, as the second file tests; the organization's rule then sees `EXTENSION_ACTION_FAILED` or `EXTENSION_ACTION_RATE_LIMITED` on its error port.
+
+Full story: [When a step fails](/docs/en/developer/extensions/reference/actions#when-a-step-fails), [Edges](/docs/en/developer/extensions/reference/rule-files#edges), [Tests](/docs/en/developer/extensions/reference/tests).
+
+## Reshape an answer with a script
+
+Use this when the service's answer is not the output you want.
+
+```yaml title="actions/find-customer-safe/rule.yaml (part)"
+  - id: shape
+    type: RUN_SCRIPT
+    name: Keep the name
+    contextKey: output
+    config:
+      code: { $file: shape.js }
+```
+
+```js title="actions/find-customer-safe/shape.js"
+/** @type {import('../../.opero/types').StepScript<'find_customer_safe'>} */
+export default function shape({ context }) {
+  const customer = context.answer.body;
+  return { found: true, name: customer.name ?? null };
+}
+```
+
+```yaml title="actions/find-customer-safe/action.yaml (part)"
+output:
+  found: { type: boolean, label: Found }
+  name: { type: text, label: Name, nullable: true }
+```
+
+A **Run Script** step reads earlier results from `context.<contextKey>` and returns the step's result. With `contextKey: output`, the returned value is checked against the action's output fields. A script has no network and no database: call the service with a **Call Webhook** step before it, and read records with a data step.
+
+Full story: [Scripts](/docs/en/developer/extensions/reference/scripts), [A step that only calculates](/docs/en/developer/extensions/calculating-step).
+
+## Read the package's own records and write back
+
+Use this when the package keeps records in its own object and a step changes them.
+
+```yaml title="extension.yaml (part)"
+requires:
+  modules: [rules, objects]
+permissions:
+  data:
+    - scope: records:read
+      reason: Reads the customers the package keeps.
+    - scope: records:write
+      reason: Marks customers as synced.
+
+objects:
+  - objects/customers
+```
+
+```yaml title="actions/mark-customers/rule.yaml"
+entryStepId: fetch
+steps:
+  - id: fetch
+    type: FETCH_RECORDS
+    name: New customers
+    contextKey: customers
+    config:
+      moduleKey: x-crm-ext
+      objectKey: customers
+      filters:
+        - { field: status, operator: eq, value: new }
+      limit: 1
+  - id: mark
+    type: UPDATE_RECORD
+    name: Mark as synced
+    config:
+      target: "{{ customers.rows[0].id }}"
+      targetModuleKey: x-crm-ext
+      targetObjectKey: customers
+      fieldUpdates: { status: synced }
+  - id: done
+    type: SAVE_TO_CONTEXT
+    name: Done
+    contextKey: output
+    config:
+      value: { done: true }
+edges:
+  - { fromStepId: fetch, toStepId: mark }
+  - { fromStepId: mark, toStepId: done }
+```
+
+```yaml title="actions/mark-customers/tests.yaml"
+- name: the new customer is marked
+  effects:
+    - request: { step: FETCH_RECORDS, objectKey: customers }
+      response:
+        rows: [{ id: 7d1c2a34-0000-4000-8000-000000000001, email: ada@example.com, status: new }]
+        rowCount: 1
+        truncated: false
+    - request:
+        step: UPDATE_RECORD
+        targetObjectKey: customers
+        fieldUpdates: { status: synced }
+  returns: { done: true }
+```
+
+Each data step needs its scope in `permissions.data`, and names the module and object literally. Data steps run in the company of the rule that uses your step. A package with any data scope is installed by the organization's owner.
+
+Full story: [A package with its own data](/docs/en/developer/extensions/own-data), [Data steps](/docs/en/developer/extensions/reference/data-steps), [Data permissions](/docs/en/developer/extensions/reference/data-permissions).
+
+## Turn a webhook into a record
+
+Use this when the service calls Opero when something changes, and each call should become a record.
+
+```yaml title="connection/connection.yaml (part)"
+    fields:
+      token: { type: text, label: API token, required: true }
+      webhookSecret: { type: text, label: Webhook secret, required: true }
+```
+
+```yaml title="hooks/customer-updates/hook.yaml"
+hook: customer_updates
+label: Customer updates
+description: The CRM calls this URL when a customer changes.
+action: receive_customer
+forEach: company
+verify:
+  kind: hmac_sha256
+  header: X-Crm-Signature
+  secret: webhookSecret
+  prefix: "sha256="
+dedupe: { header: X-Crm-Delivery }
+respond: 202
+body:
+  email: { type: text, required: true }
+  name: { type: text }
+```
+
+```yaml title="actions/receive-customer/action.yaml"
+action: receive_customer
+label: Receive a customer
+description: Stores the customer the CRM sends.
+run: rule.yaml
+tests: tests.yaml
+```
+
+```yaml title="actions/receive-customer/rule.yaml"
+entryStepId: create
+steps:
+  - id: create
+    type: CREATE_RECORD
+    name: Store the customer
+    contextKey: output
+    config:
+      targetModuleKey: x-crm-ext
+      targetObjectKey: customers
+      fieldMapping:
+        email: "{{ trigger.data.request.body.email }}"
+        name: "{{ trigger.data.request.body.name }}"
+        status: new
+edges: []
+```
+
+```yaml title="extension.yaml (part)"
+# permissions.data lists records:write, as in the previous recipe.
+hooks:
+  - hooks/customer-updates
+```
+
+The webhook checks the signature with a secret from the connection. Its action declares no input: it gets the [webhook input](/docs/en/developer/extensions/reference/values#webhook-input) (`hook`, `request`, `subject`, `deliveryId`), and its test passes that input with a `CREATE_RECORD` effect. `forEach: company` gives each company its own URL, and the record lands in that company; a data step fails in a run without a company.
+
+Full story: [A webhook from a service](/docs/en/developer/extensions/webhook-from-a-service), [Webhooks](/docs/en/developer/extensions/reference/hooks).
+
+## Put a button on a record
+
+Use this when members should run an action from a record's page.
+
+```yaml title="extension.yaml (part)"
+permissions:
+  company:
+    send:
+      label: Send customers to the CRM
+      description: Send a customer to the CRM from its page.
+      reason: Only people allowed to change the CRM should press Send.
+```
+
+```yaml title="actions/send-customer/action.yaml"
+action: send_customer
+label: Send to the CRM
+description: Sends one customer to the CRM.
+output:
+  message: { type: text, label: Message }
+run: rule.yaml
+tests: tests.yaml
+expose:
+  recordCommand:
+    permission: send
+    targets: [{ object: customers }]
+    icon: send
+    confirm: { title: Send to the CRM, message: Send this customer to the CRM? }
+    result: { message: message }
+```
+
+```yaml title="actions/send-customer/rule.yaml (part)"
+    config:
+      url: https://api.example.com/v1/customers
+      method: POST
+      headers: { Authorization: "Bearer {{ connection.token }}" }
+      body: { reference: "{{ trigger.record.id }}" }
+```
+
+The command names a package permission, which the organization grants through roles, and cannot raise events or use a member's token. The record comes by reference, as `{{ trigger.record.id }}`; fetch it with `FETCH_RECORDS` to read its values. A test case gives it as `record: { type: custom_record, id: rec-1, object: customers }`.
+
+Full story: [A block, a button and a link](/docs/en/developer/extensions/blocks-and-actions), [Block actions and record commands](/docs/en/developer/extensions/reference/member-actions), [Package permissions](/docs/en/developer/extensions/reference/package-permissions).
+
+## Raise an event for the organization's rules
+
+Use this when the organization's rules should start when something happens in the service.
+
+```yaml title="triggers/customer-changed/trigger.yaml"
+trigger: customer_changed
+label: Customer changed
+description: A customer is new or changed in the CRM.
+data:
+  id: { type: text, label: Customer, required: true }
+  name: { type: text, label: Name, required: true }
+  status: { type: select, label: Status, options: [lead, active, lost], required: true }
+config:
+  status: { type: select, label: Only this status, options: [lead, active, lost], match: status }
+example: { id: c-1, name: Ada, status: active }
+```
+
+```yaml title="schedules/sync-customers/schedule.yaml"
+schedule: sync_customers
+label: Sync customers
+description: Reads the changed customers every hour.
+every: 1h
+forEach: company
+action: sync_customers
+```
+
+```yaml title="actions/sync-customers/rule.yaml"
+entryStepId: fetch
+steps:
+  - id: fetch
+    type: CALL_WEBHOOK
+    name: Customers
+    contextKey: customers
+    config:
+      url: "https://api.example.com/v1/customers?company={{ trigger.data.subject.companyId }}"
+      method: GET
+      headers: { Authorization: "Bearer {{ connection.token }}" }
+  - id: emit
+    type: EMIT_EVENT
+    name: Raise customer events
+    contextKey: output
+    config:
+      event: customer_changed
+      items: "{{ customers.body.items }}"
+      key: id
+      dedupe: true
+edges:
+  - { fromStepId: fetch, toStepId: emit }
+```
+
+```yaml title="actions/sync-customers/tests.yaml"
+- name: a new customer raises an event
+  input: { subject: { kind: company, companyId: co_1 }, lastSucceededAt: null, firstRun: true }
+  connection: { token: test-token }
+  http:
+    - request:
+        method: GET
+        url: https://api.example.com/v1/customers?company=co_1
+      response:
+        status: 200
+        body: { items: [{ id: c-1, name: Ada, status: active }] }
+  events:
+    - { event: customer_changed, key: c-1, data: { id: c-1, name: Ada, status: active } }
+  returns: { emitted: 1, unchanged: 0 }
+```
+
+The schedule's action raises the trigger's events with `EMIT_EVENT`, and declares the [schedule input](/docs/en/developer/extensions/reference/values#schedule-input) (`subject`, `lastSucceededAt`, `firstRun`) in `input.yaml`. `EMIT_EVENT` returns `{ emitted, unchanged }`; with `key: id` and `dedupe: true`, an item raised before with the same data is not raised again. A webhook's action raises events the same way, from `trigger.data.request.body`; rule steps, connection checks, block actions and record commands cannot raise events.
+
+Full story: [Events from a service](/docs/en/developer/extensions/scheduled-events), [Triggers](/docs/en/developer/extensions/reference/triggers), [Raising events](/docs/en/developer/extensions/reference/raising-events), [Schedules](/docs/en/developer/extensions/reference/schedules).

@@ -3,7 +3,7 @@ title: Zdarzenia z usługi
 description: "Zbuduj rozszerzenie Opero, które co godzinę odczytuje usługę dla każdej firmy i zgłasza zdarzenie wyzwalacza, od którego zaczynają się reguły organizacji."
 ---
 
-Ten przewodnik buduje paczkę **Zdarzenia zamówień**, która obserwuje otwarte zamówienia w usłudze zewnętrznej. Co godzinę harmonogram uruchamia jedną akcję dla każdej firmy. Akcja odczytuje otwarte zamówienia firmy i zgłasza wyzwalacz **Zmiana zamówienia** (`x-order-events.order_changed`) raz dla każdego zamówienia, które jest nowe albo zmieniło się od ostatniego uruchomienia. Organizacja buduje potem na tym wyzwalaczu własne reguły.
+Ten przewodnik buduje paczkę **Zdarzenia zamówień**, która obserwuje otwarte zamówienia w usłudze zewnętrznej. Co godzinę harmonogram uruchamia jedną akcję dla każdej firmy. Akcja odczytuje otwarte zamówienia firmy i zgłasza wyzwalacz **Zmiana zamówienia** (`x-order-events.order_changed`) raz dla każdego zamówienia, które jest nowe albo zmieniło się od ostatniego uruchomienia. Organizacja buduje potem na tym wyzwalaczu własne reguły. Strona [Zdarzenia](/docs/pl/developer/extensions/concepts/events) wyjaśnia wyzwalacze, harmonogramy i deduplikację.
 
 ![Wyzwalacz Order changed na liście wyzwalaczy w edytorze reguł, w sekcji Integracje](/docs/developer/_assets/extensions/scheduled-events/trigger-picker.webp)
 
@@ -32,8 +32,6 @@ Ten przewodnik buduje paczkę **Zdarzenia zamówień**, która obserwuje otwarte
     </Folder>
   </Folder>
 </Files>
-
-Usługa w tym przewodniku, `api.example.com`, nie wymaga klucza, więc paczka nie ma połączenia. Przy prawdziwej usłudze dodaj je tak jak w [samouczku](/docs/pl/developer/extensions/tutorial/call-a-service).
 
 <Steps>
 <Step>
@@ -64,7 +62,7 @@ schedules:
 locales: [pl]
 ```
 
-Jeśli zaczynasz od `opero-ext init order-events`, polecenie `opero-ext add trigger order_changed` zapisze folder wyzwalacza i jego wpis tutaj. Harmonogram dodaj, gdy akcja już istnieje.
+Usługa w tym przewodniku, `api.example.com`, nie wymaga klucza, więc paczka nie ma połączenia. Przy prawdziwej usłudze dodaj je tak jak w [samouczku](/docs/pl/developer/extensions/tutorial/call-a-service). Jeśli zaczynasz od `opero-ext init order-events`, polecenie `opero-ext add trigger order_changed` zapisze folder wyzwalacza i jego wpis tutaj. Harmonogram dodaj, gdy akcja już istnieje.
 </Step>
 
 <Step>
@@ -121,13 +119,11 @@ run: rule.yaml
 tests: tests.yaml
 ```
 
-Wejście to to, co harmonogram przekazuje przy każdym uruchomieniu: podmiot (tutaj firmę), czas ostatniego udanego uruchomienia i informację, czy to pierwsze uruchomienie. Nie ma `expose`: akcja, która zgłasza zdarzenia, nigdy nie jest krokiem reguły. Zobacz [Wejście każdego uruchomienia](/docs/pl/developer/extensions/reference/schedules#the-input-each-run-receives).
+Wejście to to, co harmonogram przekazuje przy każdym uruchomieniu: podmiot (tutaj firmę), czas ostatniego udanego uruchomienia i informację, czy to pierwsze uruchomienie. Nie ma `expose`: akcja, która zgłasza zdarzenia, nigdy nie jest krokiem reguły. Zobacz [wejście harmonogramu](/docs/pl/developer/extensions/reference/values#schedule-input).
 </Step>
 
 <Step>
 ### Napisz regułę [#write-the-rule]
-
-Reguła odczytuje, a potem zgłasza:
 
 ```yaml title="actions/sync-orders/rule.yaml"
 entryStepId: fetch
@@ -152,7 +148,7 @@ edges:
   - { fromStepId: fetch, toStepId: emit }
 ```
 
-Każdy element `items` staje się jednym zdarzeniem i musi pasować do `data` wyzwalacza. Dzięki `key: number` i `dedupe: true` zamówienie jest zgłaszane tylko wtedy, gdy jest nowe albo coś się w nim zmieniło od ostatniego zgłoszenia w tej firmie. Wynik kroku, `{ emitted, unchanged }`, jest wynikiem akcji. Zobacz [Zgłaszanie zdarzeń](/docs/pl/developer/extensions/reference/raising-events).
+Każdy element `items` staje się jednym zdarzeniem i musi pasować do `data` wyzwalacza. Dzięki `key: number` i `dedupe: true` zamówienie jest zgłaszane tylko wtedy, gdy jest nowe albo zmieniło się od ostatniego zgłoszenia w tej firmie. Wynik kroku, `{ emitted, unchanged }`, jest wynikiem akcji. Zobacz [Zgłaszanie zdarzeń](/docs/pl/developer/extensions/reference/raising-events).
 </Step>
 
 <Step>
@@ -225,7 +221,7 @@ Trzy przypadki: nowe zamówienie zgłasza zdarzenie, to samo zamówienie bez zmi
   returns: { emitted: 1, unchanged: 0 }
 ```
 
-`events` wymienia zdarzenia, które uruchomienie musi zgłosić, w kolejności, a `events: []` oznacza, że nie zgłasza żadnego. `seen` to to, co Opero już pamięta na początku przypadku: tutaj zamówienie `A-1` w postaci z ostatniego zgłoszenia. Podczas testów żadne zdarzenie nie trafia do kolejki i żadna reguła się nie uruchamia. Zobacz [Testy](/docs/pl/developer/extensions/reference/tests#events).
+`events` wymienia zdarzenia, które uruchomienie musi zgłosić, w kolejności, a `events: []` oznacza, że nie zgłasza żadnego. `seen` to to, co Opero już pamięta na początku przypadku: tutaj zamówienie `A-1` w postaci z ostatniego zgłoszenia. Podczas testów żadne zdarzenie nie trafia do kolejki i żadna reguła się nie uruchamia. Zobacz [Testy](/docs/pl/developer/extensions/reference/tests).
 </Step>
 
 <Step>
@@ -301,18 +297,22 @@ W edytorze reguł otwórz wyzwalacz, kliknij **Zmień wyzwalacz** i wybierz **Zm
 }
 ```
 
-Reguła zaczyna się wtedy dla każdego spakowanego zamówienia, które cogodzinne uruchomienie uzna za nowe albo zmienione, w firmie tego zamówienia, i odczytuje je jako `{{ trigger.data.number }}`, `{{ trigger.data.total }}` i tak dalej. Gdy reguła nie ma wcześniejszych uruchomień, przy testowaniu dostaje jako dane przykładowe `example` wyzwalacza.
+Reguła zaczyna się wtedy dla każdego spakowanego zamówienia, które cogodzinne uruchomienie uzna za nowe albo zmienione, w firmie tego zamówienia. Odczytuje je jako `{{ trigger.data.number }}`, `{{ trigger.data.total }}` i tak dalej. Gdy reguła nie ma wcześniejszych uruchomień, przy testowaniu dostaje jako dane przykładowe `example` wyzwalacza.
 
 <Callout type="idea" title="Reguła odporna na dwa uruchomienia">
 To samo zamówienie może czasem dotrzeć dwa razy. Zbuduj regułę tak, żeby drugie uruchomienie niczego nie zmieniało: znajdź rekord po `{{ trigger.data.number }}` i zaktualizuj go albo utwórz, gdy go brakuje.
 </Callout>
 
-## To samo dla każdego członka [#the-same-for-each-member]
-
-Gdy dane należą do ludzi, a nie do firm, każdy członek łączy własne konto, a harmonogram uruchamia się raz na członka, z jego tokenem. Taką paczkę buduje przewodnik [Dane z konta każdego członka](/docs/pl/developer/extensions/member-accounts).
+## Dalej [#next]
 
 <Cards>
   <Card title="Dane z konta każdego członka" href="/docs/pl/developer/extensions/member-accounts">
-    Połączenie członka, wyzwalacz wskazujący członka i harmonogram dla każdego połączonego członka.
+    Gdy dane należą do ludzi: połączenie członka i harmonogram uruchamiany dla każdego połączonego członka.
+  </Card>
+  <Card title="Webhook z usługi" href="/docs/pl/developer/extensions/webhook-from-a-service">
+    Gdy usługa może sama wywołać adres, zamiast być odczytywana co godzinę.
+  </Card>
+  <Card title="Zdarzenia" href="/docs/pl/developer/extensions/concepts/events">
+    Jak łączą się wyzwalacze, harmonogramy, webhooki i deduplikacja.
   </Card>
 </Cards>

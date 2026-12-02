@@ -3,7 +3,7 @@ title: Events from a service
 description: "Build an Opero extension that reads a service every hour for each company and raises a trigger event that the organization's rules start on."
 ---
 
-This guide builds **Order events**, a package that watches open orders at an outside service. Every hour, a schedule runs one action for each company. The action reads the company's open orders and raises the trigger **Order changed** (`x-order-events.order_changed`) once for each order that is new or changed since the last run. The organization then builds its own rules on that trigger.
+This guide builds **Order events**, a package that watches open orders at an outside service. Every hour, a schedule runs one action for each company. The action reads the company's open orders and raises the trigger **Order changed** (`x-order-events.order_changed`) once for each order that is new or changed since the last run. The organization then builds its own rules on that trigger. [Events](/docs/en/developer/extensions/concepts/events) explains triggers, schedules and dedupe.
 
 ![The Order changed trigger in the rule builder's trigger list, under Integrations](/docs/developer/_assets/extensions/scheduled-events/trigger-picker.webp)
 
@@ -32,8 +32,6 @@ This guide builds **Order events**, a package that watches open orders at an out
     </Folder>
   </Folder>
 </Files>
-
-The service in this guide, `api.example.com`, needs no key, so the package has no connection. With a real service, add one as in the [tutorial](/docs/en/developer/extensions/tutorial/call-a-service).
 
 <Steps>
 <Step>
@@ -64,7 +62,7 @@ schedules:
 locales: [pl]
 ```
 
-Starting from `opero-ext init order-events`, `opero-ext add trigger order_changed` writes the trigger's folder and its entry here. Add the schedule once the action exists.
+The service in this guide, `api.example.com`, needs no key, so the package has no connection. With a real service, add one as in the [tutorial](/docs/en/developer/extensions/tutorial/call-a-service). Starting from `opero-ext init order-events`, `opero-ext add trigger order_changed` writes the trigger's folder and its entry here. Add the schedule once the action exists.
 </Step>
 
 <Step>
@@ -121,13 +119,11 @@ run: rule.yaml
 tests: tests.yaml
 ```
 
-The input is what a schedule passes each run: the subject (here, the company), when the last run succeeded, and whether this is the first. There is no `expose`: an action that raises events is never a rule step. See [The input each run receives](/docs/en/developer/extensions/reference/schedules#the-input-each-run-receives).
+The input is what a schedule passes each run: the subject (here, the company), when the last run succeeded, and whether this is the first. There is no `expose`: an action that raises events is never a rule step. See [the schedule input](/docs/en/developer/extensions/reference/values#schedule-input).
 </Step>
 
 <Step>
 ### Write the rule
-
-The rule reads, then raises:
 
 ```yaml title="actions/sync-orders/rule.yaml"
 entryStepId: fetch
@@ -152,7 +148,7 @@ edges:
   - { fromStepId: fetch, toStepId: emit }
 ```
 
-Each item of `items` becomes one event and must match the trigger's `data`. With `key: number` and `dedupe: true`, an order is raised only when it is new, or when anything in it changed since it was last raised for this company. The step's result, `{ emitted, unchanged }`, is the action's result. See [Raising events](/docs/en/developer/extensions/reference/raising-events).
+Each item of `items` becomes one event and must match the trigger's `data`. With `key: number` and `dedupe: true`, an order is raised only when it is new or changed since it was last raised for this company. The step's result, `{ emitted, unchanged }`, is the action's result. See [Raising events](/docs/en/developer/extensions/reference/raising-events).
 </Step>
 
 <Step>
@@ -225,7 +221,7 @@ Three cases: a new order raises an event, the same order unchanged raises nothin
   returns: { emitted: 1, unchanged: 0 }
 ```
 
-`events` lists the events the run must raise, in order, and `events: []` says it raises none. `seen` is what Opero already remembers when the case starts: here, order `A-1` as it was last raised. No event is queued and no rule runs while the tests run. See [Tests](/docs/en/developer/extensions/reference/tests#events).
+`events` lists the events the run must raise, in order, and `events: []` says it raises none. `seen` is what Opero already remembers when the case starts: here, order `A-1` as it was last raised. No event is queued and no rule runs while the tests run. See [Tests](/docs/en/developer/extensions/reference/tests).
 </Step>
 
 <Step>
@@ -301,18 +297,22 @@ In the rule builder, open the trigger, press **Change trigger** and pick **Order
 }
 ```
 
-The rule then starts for each packed order the hourly run finds new or changed, in that order's company, and reads it as `{{ trigger.data.number }}`, `{{ trigger.data.total }}` and so on. With no past run, testing the rule offers the trigger's `example` as sample data.
+The rule then starts for each packed order the hourly run finds new or changed, in that order's company. It reads the order as `{{ trigger.data.number }}`, `{{ trigger.data.total }}` and so on. With no past run, testing the rule offers the trigger's `example` as sample data.
 
 <Callout type="idea" title="Make the rule safe to run twice">
 The same order may occasionally arrive twice. Build the rule so that a second run changes nothing: look the record up by `{{ trigger.data.number }}` and update it, or create it when it is missing.
 </Callout>
 
-## The same for each member
-
-When the data belongs to people rather than companies, each member connects their own account and the schedule runs once per member, with that member's token. [Data from each member's account](/docs/en/developer/extensions/member-accounts) builds that package.
+## Next
 
 <Cards>
   <Card title="Data from each member's account" href="/docs/en/developer/extensions/member-accounts">
-    A member connection, a trigger that names the member, and a schedule for each connected member.
+    When the data belongs to people: a member connection and a schedule that runs for each connected member.
+  </Card>
+  <Card title="A webhook from a service" href="/docs/en/developer/extensions/webhook-from-a-service">
+    When the service can call a URL itself instead of being read every hour.
+  </Card>
+  <Card title="Events" href="/docs/en/developer/extensions/concepts/events">
+    How triggers, schedules, webhooks and dedupe fit together.
   </Card>
 </Cards>

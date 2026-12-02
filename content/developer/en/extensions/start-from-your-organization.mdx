@@ -1,14 +1,14 @@
 ---
 title: Start from your organization
-description: "Turn configuration your organization already built into an extension package with opero-ext pull, finish it, and install it in another organization."
+description: "Turn configuration your organization already built into an extension package with opero-ext pull, then install it in another organization."
 ---
 
-When your organization already has what a package should bring, you do not have to write it again. `opero-ext pull` exports the organization's own configuration into a new package folder. You then write what only you can write (the description, tests, the reasons of permissions), check it, and install the package in another organization.
+When your organization already has what a package should bring, you do not have to write it again. `opero-ext pull` exports the organization's own configuration into a new package folder. You then add what only you can write (the description, tests and permission reasons) and install the package in another organization.
 
 ## What you need
 
 - The organization's **Extension authoring** module switched on. Without it `pull` stops with exit 4.
-- The `org.extensions.create` permission, and the read permission of each kind you export: dictionaries, custom modules (for objects and forms), saved queries, custom scripts (for filters), Custom Blocks, Custom Lists or pages. A missing one is refused with `EXTENSION_PERMISSION_MISSING`, which names it.
+- The `org.extensions.create` permission, and the read permission of each kind you export: dictionaries, custom modules (for objects and forms), saved queries, custom scripts (for filters), Custom Blocks, Custom Lists or pages. A missing one is refused with `EXTENSION_PERMISSION_MISSING` (exit 1), which names it.
 - `opero-ext` signed in to your Opero. See [Command-line tool](/docs/en/developer/extensions/reference/cli#signing-in).
 
 ## What can be exported
@@ -20,11 +20,11 @@ When your organization already has what a package should bring, you do not have 
 | `query:<key>` | `queries/<name>/query.yaml` and `query.sql` | The SQL's table names become `{{object.<name>}}` placeholders. |
 | `filter:<key>` | `filters/<name>/filter.yaml` and its script | The template filter's script key. The script's name stands in for a missing description. |
 | `block:<key>` | `blocks/<name>/` with `block.yaml`, its HTML, CSS and script | A block with a script gets `permissions.pageScript` without a reason. |
-| `form:<id>` | `forms/<name>/form.yaml` and `layout.yaml` | The form by its id, with its published layout, its types and the default slots it holds. Public forms are not exported. |
-| `list:<key>` | `lists/<name>/list.yaml` | Its configuration and its `OPEN_LINK` actions. |
-| `page:<slug>` | `pages/<name>/page.yaml` and `layout.yaml` | Workspace pages only. The title and description keep their translations, written to `locales/`. |
+| `form:<id>` | `forms/<name>/form.yaml` and `layout.yaml` | The [form](/docs/en/developer/extensions/reference/forms) by its id, with its published layout, its types and the default slots it holds. Public forms are not exported. |
+| `list:<key>` | `lists/<name>/list.yaml` | The [list](/docs/en/developer/extensions/reference/lists)'s configuration and its `OPEN_LINK` actions. |
+| `page:<slug>` | `pages/<name>/page.yaml` and `layout.yaml` | Workspace [pages](/docs/en/developer/extensions/reference/pages) only. The title and description keep their translations, written to `locales/`. |
 
-Only what the organization made itself is exported: an asset an installed extension manages is left out. Rules are not exported yet. Labels are exported in the language they were written in, except page titles and descriptions; add other [translations](/docs/en/developer/extensions/reference/translations) yourself.
+Only what the organization made itself is exported: an asset an installed extension manages is left out. Rules are not exported yet: `--select rule:<id>` is accepted and reported as left out. Labels are exported in the language they were written in, except page titles and descriptions; add other [translations](/docs/en/developer/extensions/reference/translations) yourself.
 
 Names are made from the organization's keys in the form each file needs, for example `order_summary` becomes the folder `blocks/order-summary`. When two assets would get the same name, one gets a number and the report says so (`export.name_collision`).
 
@@ -116,7 +116,7 @@ opero-ext test ./contacts-kit --server https://opero.example.com/mcp --org <orga
 <Step>
 ### Install it elsewhere
 
-Plan and install the package in the organization that should get it, as for any package:
+Install the package in the organization that should get it, as for any package:
 
 ```bash title="Terminal"
 opero-ext install ./contacts-kit --server https://opero.example.com/mcp --org <otherOrganizationId>
@@ -140,7 +140,7 @@ The export is also the MCP tool `extensions_export` and the API route `POST /v1/
   <Card title="Command-line tool" href="/docs/en/developer/extensions/reference/cli">
     Every command and option of opero-ext, pull included.
   </Card>
-  <Card title="Error codes" href="/docs/en/developer/extensions/error-codes#when-an-export-leaves-something-out">
+  <Card title="Error codes" href="/docs/en/developer/extensions/error-codes/tools#when-an-export-leaves-something-out">
     Why an export left an asset out.
   </Card>
 </Cards>

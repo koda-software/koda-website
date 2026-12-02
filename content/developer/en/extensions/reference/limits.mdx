@@ -1,96 +1,125 @@
 ---
 title: Limits
-description: The size, count and length limits an extension package must stay within, grouped by the part of the package they apply to.
+description: Look up every size, count and length limit of an extension package, grouped by the object it applies to, with a link to the page that owns it.
 ---
 
-A package that crosses one of these limits is refused at upload, with the code of the file that crosses it. The codes are in the **Problems** section of each part's reference.
+A package that crosses one of these limits is refused at upload, with the code of the file that crosses it. Each row links to the page that owns the limit, and the codes are in that page's **Problems** section.
 
 ## The zip and its files
 
-| What | Limit |
-| --- | --- |
-| Zip size | 10 MB |
-| Files in a package | 500, each up to 2 MB, 30 MB unpacked |
-| Modules | 50 includes, one level deep |
-| Languages | 40 |
-| Hosts in `permissions.network` | 50 |
-| Data scopes | Each of the 8 at most once |
-| Package permissions | 30 |
-| Link hosts | 20, shared by record links and the URLs of forms, lists and pages |
+| What | Limit | Reference |
+| --- | --- | --- |
+| Zip size | 10 MB | [The package folder](/docs/en/developer/extensions/reference/package-folder#problems) |
+| Files in a package | 500, each up to 2 MB, 30 MB unpacked | [The package folder](/docs/en/developer/extensions/reference/package-folder#problems) |
+| Part folder name | 81 characters | [The package folder](/docs/en/developer/extensions/reference/package-folder#naming) |
+| Module folder name | 41 characters | [Modules](/docs/en/developer/extensions/reference/modules#folder-names) |
+| List entry, and a path a descriptor names | 200 characters | [The package folder](/docs/en/developer/extensions/reference/package-folder#naming) |
+
+## The manifest
+
+| What | Limit | Reference |
+| --- | --- | --- |
+| Modules | 50 includes, one level deep | [Modules](/docs/en/developer/extensions/reference/modules) |
+| Languages | 40 | [Translations](/docs/en/developer/extensions/reference/translations#the-file) |
+| Required modules (`requires.modules`) | 50 | [extension.yaml](/docs/en/developer/extensions/reference/manifest#requirements) |
+| Hosts in `permissions.network` | 50, each up to 253 characters | [extension.yaml](/docs/en/developer/extensions/reference/manifest#network-hosts) |
+| Data scopes | Each of the 8 at most once | [Data permissions](/docs/en/developer/extensions/reference/data-permissions) |
+| Link hosts | 20, shared by record links and the URLs of forms, lists and pages | [extension.yaml](/docs/en/developer/extensions/reference/manifest#link-hosts) |
+| Package permissions | 30 | [Package permissions](/docs/en/developer/extensions/reference/package-permissions) |
 
 ## Parts of a package
 
-| Part | Per package | Each |
-| --- | --- | --- |
-| Actions | 200 per list | |
-| Filters | 200 per list | |
-| Objects | 50 | 200 fields |
-| Dictionaries | 50 | 1,000 entries |
-| Queries | 100 | 10,000 characters of SQL, 50 parameters |
-| Triggers | 50 | |
-| Schedules | 10 | Every 15m, 30m, 1h, 2h, 6h, 12h or 24h |
-| Webhooks | 20 | A body of up to 256 KB; methods POST, PUT, PATCH and GET |
-| Blocks | 50 | 256,000 characters of HTML, 64,000 of CSS and 64,000 of script; 20 inputs, 5 queries of up to 500 rows, 5 record reads of up to 50 rows and 50 fields; rendered 3 levels deep at most |
-| Record links | 20 | 1 to 20 targets, 50 fields |
-| Record commands | | 1 to 20 targets, 20 result details |
-| Forms | 100 | |
-| Lists | 50 | 50 actions, `OPEN_LINK` only |
-| Pages | 50 | |
+| Part | Per package | Each | Reference |
+| --- | --- | --- | --- |
+| Actions | 200 per list | 20 branches of a rule step | [Actions](/docs/en/developer/extensions/reference/actions) |
+| Filters | 200 per list | | [Template filters](/docs/en/developer/extensions/reference/filters) |
+| Objects | 50 | 200 fields | [Objects](/docs/en/developer/extensions/reference/objects) |
+| Dictionaries | 50 | 1,000 entries | [Dictionaries](/docs/en/developer/extensions/reference/dictionaries) |
+| Queries | 100 | 10,000 characters of SQL, 50 parameters | [Queries](/docs/en/developer/extensions/reference/queries) |
+| Triggers | 50 | | [Triggers](/docs/en/developer/extensions/reference/triggers) |
+| Schedules | 10 | Every 15m, 30m, 1h, 2h, 6h, 12h or 24h | [Schedules](/docs/en/developer/extensions/reference/schedules) |
+| Webhooks | 20 | A body of up to 256 KB; methods POST, PUT, PATCH and GET | [Webhooks](/docs/en/developer/extensions/reference/hooks) |
+| Blocks | 50 | 256,000 characters of HTML, 64,000 of CSS and 64,000 of script; 20 inputs, 5 queries of up to 500 rows, 5 record reads of up to 50 rows and 50 fields; rendered 3 levels deep at most | [Blocks](/docs/en/developer/extensions/reference/blocks) |
+| Record links | 20 | 1 to 20 targets, 50 fields | [Record links](/docs/en/developer/extensions/reference/record-links) |
+| Record commands | | 1 to 20 targets, 20 result details | [Block actions and record commands](/docs/en/developer/extensions/reference/member-actions) |
+| Forms | 100 | | [Forms](/docs/en/developer/extensions/reference/forms) |
+| Lists | 50 | 50 actions, `OPEN_LINK` only | [Lists](/docs/en/developer/extensions/reference/lists) |
+| Pages | 50 | | [Pages](/docs/en/developer/extensions/reference/pages) |
 
 ## Fields and settings
 
-| What | Limit |
-| --- | --- |
-| Field lists | 100 fields in a list, 5 levels, 200 options in a `select` |
-| Settings | 1 to 20 groups, 100 fields in all |
-| Connection methods | 10 |
-| Member connection | 1 per package; 50 OAuth scopes, 20 data texts, 50 stored outputs, 50 failures |
+| What | Limit | Reference |
+| --- | --- | --- |
+| Field lists | 100 fields in a list, 5 levels | [Field lists](/docs/en/developer/extensions/reference/fields) |
+| Options of a `select` | 1 to 200; a value up to 255 characters, a label up to 200 | [Field lists](/docs/en/developer/extensions/reference/fields#options) |
+| Settings | 1 to 20 groups, 100 fields in all | [Settings](/docs/en/developer/extensions/reference/settings) |
+| Connection methods | 10 | [Connection and secrets](/docs/en/developer/extensions/reference/connection-and-secrets) |
+| Member connection | 1 per package; 50 OAuth scopes, 20 data texts, 50 stored outputs, 50 failures | [Member connections](/docs/en/developer/extensions/reference/member-connections) |
+
+## Rule files
+
+| What | Limit | Reference |
+| --- | --- | --- |
+| Step `id` | 63 characters | [Rule files](/docs/en/developer/extensions/reference/rule-files#steps) |
 
 ## Tests
 
-| What | Limit |
-| --- | --- |
-| Test cases | 1 to 50 per action; 200 per package, block render cases included |
-| Block render cases | 1 to 20 per block |
-| HTTP exchanges | 50 per case |
-| Effects | 50 per case |
-| Expected events (`events`) and remembered items (`seen`) | 500 each per case |
-| Test time | 10 seconds per case, 60 seconds for the package |
+| What | Limit | Reference |
+| --- | --- | --- |
+| Test cases | 1 to 50 per action; 200 per package, block render cases included | [Tests](/docs/en/developer/extensions/reference/tests) |
+| Block render cases | 1 to 20 per block | [Blocks](/docs/en/developer/extensions/reference/blocks#render-tests) |
+| Test case `name` | 200 characters | [Tests](/docs/en/developer/extensions/reference/tests) |
+| HTTP exchanges | 50 per case | [Tests](/docs/en/developer/extensions/reference/tests) |
+| Effects | 50 per case | [Tests](/docs/en/developer/extensions/reference/tests) |
+| Expected events (`events`) and remembered items (`seen`) | 500 each per case | [Tests](/docs/en/developer/extensions/reference/tests) |
+| Test time | 10 seconds per case, 60 seconds for the package | [Tests](/docs/en/developer/extensions/reference/tests) |
 
 ## Events
 
-| What | Limit |
-| --- | --- |
-| Items per `EMIT_EVENT` step | 500 |
-| Events per run | 2,000 |
-| Size of an event, and of a trigger's `example` | 32 KB |
-| Dedupe retention | 1 to 365 days, 90 by default |
+| What | Limit | Reference |
+| --- | --- | --- |
+| Items per `EMIT_EVENT` step | 500 | [Raising events](/docs/en/developer/extensions/reference/raising-events) |
+| Events per run | 2,000 | [Raising events](/docs/en/developer/extensions/reference/raising-events) |
+| Size of an event, and of a trigger's `example` | 32 KB | [Triggers](/docs/en/developer/extensions/reference/triggers) |
+| Item key of an event | 200 characters | [Raising events](/docs/en/developer/extensions/reference/raising-events) |
+| Dedupe retention | 1 to 365 days, 90 by default | [Triggers](/docs/en/developer/extensions/reference/triggers) |
 
 ## The listing
 
-| What | Limit |
-| --- | --- |
-| Icon | Square, 128 to 1024 px a side, 256 KB |
-| Screenshots | 8; short side from 320 px, long side up to 3840 px, ratio 1:2 to 3:1, 1.5 MB each |
-| Images in all | 16, the icon included |
-| Description | 50 KB per language |
-| Changelog | 100 KB |
+| What | Limit | Reference |
+| --- | --- | --- |
+| Icon | Square, 128 to 1024 px a side, 256 KB | [The listing](/docs/en/developer/extensions/reference/listing#the-icon) |
+| Screenshots | 8; short side from 320 px, long side up to 3840 px, ratio 1:2 to 3:1, 1.5 MB each | [The listing](/docs/en/developer/extensions/reference/listing#screenshots) |
+| Screenshot file name | 64 characters, without the extension | [The listing](/docs/en/developer/extensions/reference/listing#screenshots) |
+| Images in all | 16, the icon included | [The listing](/docs/en/developer/extensions/reference/listing#image-rules) |
+| Description | 50 KB per language | [The listing](/docs/en/developer/extensions/reference/listing#the-long-description) |
+| Changelog | 100 KB | [The listing](/docs/en/developer/extensions/reference/listing#the-changelog) |
+
+## Names
+
+| Name | Up to | Reference |
+| --- | --- | --- |
+| Extension key | 2 to 31 characters | [extension.yaml](/docs/en/developer/extensions/reference/manifest#key-and-version) |
+| Action, filter, query, trigger, schedule, webhook, block, link, list, page and package permission names | 41 characters | The part's reference page |
+| Settings group and rule step category names | 41 characters | [Settings](/docs/en/developer/extensions/reference/settings), [Actions](/docs/en/developer/extensions/reference/actions#expose) |
+| Module names | 41 characters | [Modules](/docs/en/developer/extensions/reference/modules#moduleyaml) |
+| Form names | 63 characters | [Forms](/docs/en/developer/extensions/reference/forms#formyaml) |
+| Field keys of a field list | 63 characters | [Field lists](/docs/en/developer/extensions/reference/fields#field-definition) |
+| Object keys, and the field keys of an object | 50 characters | [Objects](/docs/en/developer/extensions/reference/objects) |
+| Dictionary names | 40 characters | [Dictionaries](/docs/en/developer/extensions/reference/dictionaries) |
+| Installed list key `x-<key>-<list>`, installed block key `x_<key>_<block>` | 64 characters | [Lists](/docs/en/developer/extensions/reference/lists#listyaml), [Blocks](/docs/en/developer/extensions/reference/blocks) |
+| Installed page slug `x-<key>-<page>` | 120 characters | [Pages](/docs/en/developer/extensions/reference/pages#pageyaml) |
 
 ## Text lengths
 
+Each text is described on the reference page of its part.
+
 | Text | Up to |
 | --- | --- |
-| Extension key | 2 to 31 characters |
-| Action, filter, query, trigger, schedule, block, link, list, page and package permission names | 41 characters |
-| Module names | 41 characters |
-| Form names | 63 characters |
-| Object and field keys | 50 characters |
-| Dictionary names | 40 characters |
-| Installed list key `x-<key>-<list>`, installed block key `x_<key>_<block>` | 64 characters |
-| Package `name` and `publisher`; action, trigger, schedule, block, link, package permission and member connection `label`; list `name` | 120 characters |
+| Package `name` and `publisher`; module `name`; action, trigger, schedule, webhook, block, link, connection method, package permission and member connection `label`; record link field `label`; list `name`; record command confirm `title` | 120 characters |
 | List action `label` | 160 characters |
 | Field `label`, settings group `label`, form `name`, form `config.title`, page `title`, screenshot `caption` | 200 characters |
-| Item key of an event, member connection `data` text | 200 characters |
-| Connect failure `message`, permission `reason` | 500 characters |
+| Member connection `data` text | 200 characters |
+| Connect failure `message`, permission `reason`, record command confirm `message` | 500 characters |
 | Field `help`, settings group `description`, block and list `description` | 1,000 characters |
-| Package, action, filter, trigger, schedule, member connection and page `description`; form `config.description` and `successMessage`; each translation | 2,000 characters |
+| Package, module, action, filter, trigger, schedule, webhook, record link, package permission, member connection and page `description`; form `config.description` and `successMessage`; each translation | 2,000 characters |

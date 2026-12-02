@@ -1,9 +1,9 @@
 ---
 title: Tłumaczenia
-description: Przetłumacz teksty paczki rozszerzenia na inne języki, po jednym pliku na język. Tekst, który pominiesz, pokazuje się po angielsku.
+description: Przetłumacz teksty paczki rozszerzenia, po jednym pliku locales na język, i sprawdź klucz każdego tekstu, który da się przetłumaczyć.
 ---
 
-Angielski jest zapisany w deskryptorach. Każdy inny język to jeden plik, `locales/<lang>.yaml`, którego klucze odwzorowują paczkę. Członkowie i administratorzy widzą teksty w swoim języku, a tekst, który pominiesz, pokazuje się po angielsku.
+Angielski jest zapisany w deskryptorach. Każdy inny język to jeden plik, `locales/<lang>.yaml`, którego klucze odwzorowują paczkę. Członkowie i administratorzy widzą teksty w swoim języku, a tekst, który pominiesz, pokazuje się po angielsku. Paczkę tłumaczy [Część 2 samouczka](/docs/pl/developer/extensions/tutorial/call-a-service).
 
 ```yaml title="extension.yaml"
 locales: [pl]
@@ -41,47 +41,62 @@ filters:
 
 `locales` w `extension.yaml` wymienia języki, a każdy z nich potrzebuje swojego pliku.
 
-- Język to dwie małe litery, opcjonalnie z regionem: `pl`, `de`, `pt-BR`. Nie wpisuj `en`.
+- Język to dwie małe litery, opcjonalnie z regionem: `pl`, `de`, `pt-BR`. Nie wpisuj `en`. Paczka ma do 40 języków.
 - Klucze zagnieżdżają się tak jak paczka. Klucz z kropkami znaczy to samo co klucze zagnieżdżone, więc `httpbin.org: { reason: … }` wskazuje host `httpbin.org`.
-- Każde tłumaczenie to tekst od 1 do 2000 znaków. Paczka ma do 40 języków.
+- Każde tłumaczenie to tekst od 1 do 2000 znaków.
 - Każdy klucz musi wskazywać tekst paczki. Klucz, który niczego nie wskazuje, zostaje odrzucony, więc literówka się nie ukryje.
+- Klucz, który wygląda jak liczba albo wartość logiczna, ujmij w cudzysłów, jak w każdym pliku YAML paczki: `"0":`, `"200":`, `"true":`.
+- Plik podlega [zasadom YAML](/docs/pl/developer/extensions/reference/package-folder#yaml-rules), więc nie może być pusty. Nie wpisuj języka do `locales`, dopóki nie ma żadnego tekstu.
+- Opero nie czyta pliku `locales/<lang>.yaml`, którego języka nie ma w `locales`.
 
 ## Klucze do tłumaczenia [#translatable-keys]
+
+To wszystkie teksty, które paczka może przetłumaczyć.
 
 | Klucz | Tłumaczy |
 | --- | --- |
 | `extension.name`, `extension.description` | Nazwę i opis paczki. |
-| `permissions.network.<host>.reason` | Powód hosta. Także `permissions.data.<scope>.reason` i `permissions.links.<host>.reason`. |
+| `permissions.network.<host>.reason` | Powód hosta sieciowego. |
+| `permissions.data.<scope>.reason` | Powód zakresu danych. |
+| `permissions.links.<host>.reason` | Powód hosta linków. |
 | `permissions.pageScript.reason` | Powód skryptów stron. |
 | `permissions.company.<name>.label`, `description`, `reason` | Teksty uprawnienia paczki. |
-| `connection.methods.<method>.label` | Etykietę metody połączenia; jej pola w `fields.<field>.label` i `help`. |
+| `connection.methods.<method>.label` | Etykietę metody połączenia. |
+| `connection.methods.<method>.fields.<field>.label`, `help` | Pole danych uwierzytelniających tej metody. |
 | `settings.groups.<group>.label`, `description` | Tytuł i opis grupy ustawień. |
 | `settings.fields.<field>.label`, `help` | Ustawienie, po kluczu pola bez nazwy grupy. |
 | `actions.<action>.label`, `description` | Akcję i jej krok. |
-| `actions.<action>.input.<field>.label`, `help` | Pole wejścia; `output.<field>` tak samo dla pola wyjścia. |
+| `actions.<action>.input.<field>.label`, `help` | Pole wejścia. |
+| `actions.<action>.output.<field>.label`, `help` | Pole wyjścia. Etykieta nazywa też to pole w wyniku polecenia rekordu. |
 | `actions.<action>.confirm.title`, `message` | Potwierdzenie polecenia rekordu. |
 | `filters.<filter>.description` | Opis filtra. |
 | `dictionaries.<dictionary>.entries.<key>.label` | Etykietę wpisu słownika. |
-| `triggers.<trigger>.label`, `description` | Nazwę i opis wyzwalacza; jego pola danych w `data.<field>`, a filtry w `config.<field>`, każde z `label` i `help`. |
+| `triggers.<trigger>.label`, `description` | Nazwę i opis wyzwalacza. |
+| `triggers.<trigger>.data.<field>.label`, `help` | Pole danych wyzwalacza. |
+| `triggers.<trigger>.config.<field>.label`, `help` | Pole filtra wyzwalacza. |
 | `schedules.<schedule>.label`, `description` | Nazwę i opis harmonogramu. |
+| `hooks.<hook>.label`, `description` | Nazwę i opis webhooka. |
+| `hooks.<hook>.body.<field>.label`, `help` | Pole treści webhooka. |
 | `member.label`, `member.description` | Nazwę i opis połączenia członka. |
 | `member.data."<i>"` | Jeden z tekstów `data` połączenia członka, po jego pozycji od 0, w cudzysłowie. |
 | `member.failures.<name>` | Komunikat nieudanego połączenia. |
 | `member.config.<field>.label`, `help` | Pole formularza członka. |
 | `blocks.<block>.label`, `description` | Nazwę i opis bloku. Jego HTML nie jest tłumaczony. |
-| `links.<link>.label`, `description` | Etykietę i opis linku rekordu; jego pola w `fields.<field>.label`. |
+| `links.<link>.label`, `description` | Etykietę i opis linku rekordu. |
+| `links.<link>.fields.<field>.label` | Pole linku rekordu. |
 | `pages.<page>.title`, `description` | Tytuł i opis strony. |
 | `forms.<object>.<form>.config.title`, `successMessage` | Tytuł i komunikat powodzenia formularza. Sprawdzane, ale formularz jest instalowany z angielskimi tekstami. |
 | `listing.screenshots.<name>.caption` | Podpis zrzutu ekranu, po nazwie pliku bez rozszerzenia. Długi opis ma własny plik dla każdego języka: zobacz [Wizytówka w katalogu](/docs/pl/developer/extensions/reference/listing#translations). |
 
 ### Pola zagnieżdżone i opcje wyboru [#nested-fields-and-select-options]
 
-Klucze pól z tabeli wyżej działają na każdym poziomie listy pól:
+Klucze pól z tabeli wyżej działają na każdym poziomie [listy pól](/docs/pl/developer/extensions/reference/fields):
 
 | Klucz | Tłumaczy |
 | --- | --- |
-| `….<field>.fields.<inner>.label` | Pole wewnątrz pola `object`. |
-| `….<field>.items.fields.<inner>.label` | Pole wewnątrz elementów pola `list`. |
+| `….<field>.fields.<inner>.label`, `help` | Pole wewnątrz pola `object`. |
+| `….<field>.items.help` | Pomoc elementów pola `list`. |
+| `….<field>.items.fields.<inner>.label`, `help` | Pole wewnątrz elementów pola `list`. |
 | `….<field>.options.<value>` | Etykietę opcji pola `select` zapisanej jako `{ value, label }`. |
 
 ```yaml title="locales/pl.yaml"
@@ -98,6 +113,7 @@ Opero nie przechowuje dla nich tłumaczeń, więc klucz, który wskazuje jeden z
 
 - nazwy obiektów i ich pól, słowników i zapytań;
 - nazwy formularzy i list, opisy list, etykiety kolumn i etykiety akcji list;
+- `name` i `description` modułu oraz `publisher`;
 - teksty pliku JSON Schema użytego zamiast listy pól.
 
 W słowniku tłumaczy się tylko etykiety wpisów.
@@ -107,6 +123,8 @@ W słowniku tłumaczy się tylko etykiety wpisów.
 | Kod | Przyczyna | Rozwiązanie |
 | --- | --- | --- |
 | `locale.missing_file` | Język z `locales` bez swojego `locales/<lang>.yaml`. | Dodaj plik albo usuń język. |
-| `locale.invalid` | Tekst tam, gdzie powinna być grupa tekstów, albo tekst pusty lub dłuższy niż 2000 znaków. | Odwzoruj strukturę paczki. |
+| `locale.invalid` | Tekst tam, gdzie powinna być grupa tekstów, albo tłumaczenie, które nie jest tekstem od 1 do 2000 znaków. | Odwzoruj strukturę paczki. |
 | `locale.unknown_text` | Klucz, który nie wskazuje żadnego tekstu paczki albo wskazuje tekst, którego się nie tłumaczy. | Popraw klucz albo go usuń. |
+| `file.invalid_yaml` | Plik jest pusty, nie jest YAML-em albo powtarza klucz. | Popraw wskazany wiersz albo usuń język z `locales`. |
+| `file.yaml_feature_not_allowed` | Klucz, który nie jest tekstem, np. `0:`, albo kotwica, alias lub tag. | Ujmij klucz w cudzysłów: `"0":`. |
 | `manifest.invalid` | `en`, dwa razy ten sam język albo język w złej postaci w `locales`. | Wymień każdy język tłumaczenia raz. |

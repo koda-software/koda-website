@@ -1,0 +1,116 @@
+---
+title: Z czego korzystają członkowie
+description: "Zrozum, co paczka daje członkom: bloki, ekrany dla jej obiektów, akcje uruchamiane samodzielnie, linki rekordów i uprawnienia, które ich strzegą."
+---
+
+Poza krokami reguł paczka może przynieść to, co członkowie widzą i klikają: bloki, ekrany dla swoich obiektów, akcje uruchamiane samodzielnie i linki do usługi. Ta strona wyjaśnia każdą z tych rzeczy, sposób ustalania dostępu i to, co zostaje po stronie administratora.
+
+```text
+ Strona                                   Akcje rekordu
+ ┌─────────────────────────────────┐      ┌───────────────────────────────┐
+ │ blok: HTML z Liquid             │      │ Track parcel      (polecenie) │──▶ AKCJA
+ │   zapytania i odczyty rekordów  │      │ Open tracking page     (link) │──▶ strona usługi
+ │   [ Track now ]  (akcja bloku)  │──▶ AKCJA                              w przeglądarce
+ └─────────────────────────────────┘      └───────────────────────────────┘
+```
+
+## Bloki [#blocks]
+
+Blok to fragment strony: HTML napisany z Liquid, własny CSS i, jeśli paczka to zadeklaruje, skrypt działający w przeglądarce oglądającego. Jest instalowany jako zarządzany blok własny. Organizacja umieszcza go na stronach rekordów i stronach własnych, tak jak swoje bloki.
+
+Opero renderuje HTML na serwerze za każdym razem, gdy strona pokazuje blok. HTML bierze dane z czterech miejsc.
+
+| Źródło | Co daje |
+| --- | --- |
+| Wejścia | Wartości wybierane przez każde umieszczenie bloku, na przykład tytuł albo status. |
+| Zapytania | Wiersze własnych zapytań odczytujących paczki. |
+| Odczyty rekordów | Rekordy własnych obiektów paczki, odczytane jako oglądający. Członek widzi tylko rekordy, które może zobaczyć. |
+| Strona | Rekord, który pokazuje strona, firmę i język oglądającego. |
+
+Przycisk w bloku uruchamia akcję bloku paczki. Blok ze skryptem potrzebuje uprawnienia `pageScript` z uzasadnieniem, które administrator czyta w przeglądzie instalacji.
+
+Klucze opisuje strona [Bloki](/docs/pl/developer/extensions/reference/blocks).
+
+## Formularze, listy i strony [#forms-lists-and-pages]
+
+Obiekt przychodzi bez żadnego ekranu. Paczka przynosi ekrany dla własnych obiektów jako trzy rodzaje części.
+
+| Część | Co dostają członkowie |
+| --- | --- |
+| Formularz | Ekran, który otwiera, edytuje albo tworzy rekord jednego z obiektów paczki. |
+| Lista | Lista własna rekordów, pokazywana tam, gdzie osadza ją strona albo formularz. |
+| Strona | Strona obszaru roboczego, która łączy listy, formularze, bloki i liczniki. |
+
+Ekrany wskazują siebie nawzajem, a także bloki i zapytania paczki, nazwą, nigdy identyfikatorem. Identyfikatory są inne w każdej organizacji, więc Opero wpisuje zainstalowane identyfikatory przy instalacji.
+
+Klucze opisują strony [Formularze](/docs/pl/developer/extensions/reference/forms), [Listy](/docs/pl/developer/extensions/reference/lists) i [Strony](/docs/pl/developer/extensions/reference/pages). Zasady wspólne dla wszystkich trzech opisuje strona [Układy, odwołania i adresy URL](/docs/pl/developer/extensions/reference/screens).
+
+## Akcje bloków i polecenia rekordów [#block-actions-and-record-commands]
+
+Kroku reguły używają osoby, które budują reguły. Akcję można też zaoferować członkom, którzy uruchamiają ją sami.
+
+| Udostępnienie | Skąd członkowie ją uruchamiają | Dla czego działa |
+| --- | --- | --- |
+| `expose.blockAction` | Z przycisku w jednym z bloków paczki. | Dla rekordu, który pokazuje strona, albo bez rekordu na stronie własnej. |
+| `expose.recordCommand` | Z akcji rekordu, który jest jej celem. | Dla tego rekordu. |
+
+W obu przypadkach akcja działa jako członek, który ją uruchomił, a członek czeka na wynik. Akcja dostaje rekord jako odwołanie: jego identyfikator i typ, bez pól. Po powodzeniu członek widzi komunikat z wyjścia akcji.
+
+To uruchomienia członka, nie rozszerzenia. Nie mogą zgłaszać zdarzeń, używać połączenia członka ani działać w tle. Do pracy w tle użyj harmonogramu.
+
+Klucze opisuje strona [Akcje bloków i polecenia rekordów](/docs/pl/developer/extensions/reference/member-actions).
+
+## Linki rekordów [#record-links]
+
+Link rekordu otwiera stronę usługi zewnętrznej dla rekordu, który ogląda członek, na przykład stronę śledzenia przesyłki. Niczego nie uruchamia na serwerze Opero. Przeglądarka członka otwiera adres `https` zbudowany z identyfikatora rekordu i pól, które deklaruje link.
+
+Host adresu jest zadeklarowany w `permissions.links`, z uzasadnieniem. Link jest ukrywany, gdy któreś z jego pól nie ma wartości, więc członek nigdy nie dostaje niepełnego adresu.
+
+Klucze opisuje strona [Linki rekordów](/docs/pl/developer/extensions/reference/record-links).
+
+## Uprawnienia paczki [#package-permissions]
+
+O tym, kto może używać akcji bloków, poleceń rekordów i linków, paczka decyduje własnymi uprawnieniami firmowymi. Deklaruje je w `permissions.company`, a każde udostępnienie i każdy link wskazuje jedno z nich.
+
+Każde staje się zwykłym uprawnieniem firmowym `company.x-<key>.<name>`, które organizacja nadaje w swoich rolach. Instalacja nikomu ich nie nadaje.
+
+Akcja bloku, polecenie albo link przechodzi cztery sprawdzenia, za każdym razem, gdy jest pokazywane, i ponownie, gdy jest używane:
+
+1. Rozszerzenie działa.
+2. Jest udostępnione firmie członka.
+3. Członek należy do jego grupy odbiorców.
+4. Członek ma jego uprawnienie paczki.
+
+Polecenie albo link, które nie przejdą sprawdzenia, w ogóle się nie pokazują.
+
+Klucze opisuje strona [Uprawnienia paczki](/docs/pl/developer/extensions/reference/package-permissions).
+
+## Co nadal robi administrator [#what-the-administrator-still-does]
+
+Paczka przynosi części. Organizacja decyduje, gdzie członkowie je spotkają.
+
+| Paczka nie może | Dlatego administrator |
+| --- | --- |
+| Umieścić strony w menu | Dodaje strony paczki do menu. |
+| Umieścić bloku na stronie | Umieszcza bloki w edytorze stron i wypełnia ich wejścia. |
+| Nadać uprawnienia | Przypisuje uprawnienia paczki rolom w firmach. |
+| Wybrać, kto co widzi | W razie potrzeby zawęża firmy i grupę odbiorców każdej akcji, linku i strony. |
+
+Przegląd instalacji wymienia te zadania w części **Po instalacji**. Stronę administratora opisuje sekcja [Co organizacja robi dalej](/docs/pl/extensions/after-install#what-the-organization-does-next).
+
+## Dalej [#next]
+
+<Cards>
+  <Card title="Blok, przycisk i link" href="/docs/pl/developer/extensions/blocks-and-actions">
+    Zbuduj blok z przyciskiem, polecenie rekordu i link.
+  </Card>
+  <Card title="Formularze, listy i strony" href="/docs/pl/developer/extensions/workspace-screens">
+    Zbuduj ekrany dla obiektów paczki.
+  </Card>
+  <Card title="Bloki" href="/docs/pl/developer/extensions/reference/blocks">
+    Każdy klucz pliku block.yaml.
+  </Card>
+  <Card title="Akcje bloków i polecenia rekordów" href="/docs/pl/developer/extensions/reference/member-actions">
+    Udostępnienia, rekord i to, kto może z nich korzystać.
+  </Card>
+</Cards>

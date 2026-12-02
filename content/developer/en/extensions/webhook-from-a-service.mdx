@@ -1,9 +1,9 @@
 ---
 title: A webhook from a service
-description: "Build an Opero extension that gives a service a webhook URL, checks the signature of every call and raises a trigger event that the organization's rules start on."
+description: "Build an Opero extension that gives a service a webhook URL, checks each call's signature and raises a trigger event for the organization's rules."
 ---
 
-This guide builds **Shop orders**. Instead of reading the shop every hour, as in [Events from a service](/docs/en/developer/extensions/scheduled-events), the package gives the shop a URL that the shop calls itself when orders change. Each signed call runs an action that raises the trigger **Order changed** (`x-shop-orders.order_changed`) once for each order that is new or changed. The organization then builds its own rules on that trigger.
+This guide builds **Shop orders**. Instead of reading the shop every hour, as in [Events from a service](/docs/en/developer/extensions/scheduled-events), the package gives the shop a URL that the shop calls itself when orders change. Each signed call runs an action that raises the trigger **Order changed** (`x-shop-orders.order_changed`) once for each order that is new or changed. The organization then builds its own rules on that trigger. [Events](/docs/en/developer/extensions/concepts/events) explains webhooks, triggers and dedupe.
 
 <Files>
   <Folder name="shop-orders" defaultOpen>
@@ -33,8 +33,6 @@ This guide builds **Shop orders**. Instead of reading the shop every hour, as in
     </Folder>
   </Folder>
 </Files>
-
-The shop in this guide, `shop.example.com`, signs each call with an HMAC-SHA256 of its secret in the `X-Shop-Signature` header, and sends a delivery id in the `X-Shop-Delivery` header. The package's connection holds the secret.
 
 <Steps>
 <Step>
@@ -72,6 +70,8 @@ A package with a connection lists at least one host, so it lists the shop. Start
 <Step>
 ### Add a connection with the secret
 
+The shop in this guide, `shop.example.com`, signs each call with its secret. The package's connection holds that secret.
+
 ```yaml title="connection/connection.yaml"
 methods:
   - method: secret
@@ -82,7 +82,7 @@ methods:
 scopes: { supported: [organization, company], active: selectable }
 ```
 
-The webhook reads its secret from the `webhookSecret` field, which every method of the connection must have. With `scopes`, each company may have its own secret; a company's URL then checks that company's value. See [Connection and secrets](/docs/en/developer/extensions/reference/connection-and-secrets).
+The webhook reads its secret from the `webhookSecret` field, which every method of the connection must have. With `scopes`, each company may have its own secret, and a company's URL then checks that company's value. See [Connection and secrets](/docs/en/developer/extensions/reference/connection-and-secrets).
 </Step>
 
 <Step>
@@ -105,6 +105,8 @@ Each event carries the order's number and status, and rule authors may choose **
 
 <Step>
 ### Add the webhook
+
+The shop sends an HMAC-SHA256 signature in the `X-Shop-Signature` header and a delivery id in the `X-Shop-Delivery` header.
 
 ```yaml title="hooks/order-updates/hook.yaml"
 hook: order_updates
@@ -138,7 +140,7 @@ body:
 | `respond: 202` | The shop gets 202 at once, and the action runs in the background. |
 | `body` | Describes the shop's body for the script types. It is not checked, so new fields from the shop break nothing. |
 
-`opero-ext add hook order_updates --for-each company` writes such a file together with an `order_updates` action that has a script; in this guide the action has its own name and a rule file. See [Webhooks](/docs/en/developer/extensions/reference/hooks).
+`opero-ext add hook order_updates --for-each company` writes such a file together with an `order_updates` action that has a script. In this guide the action has its own name and a rule file. See [Webhooks](/docs/en/developer/extensions/reference/hooks).
 </Step>
 
 <Step>
@@ -155,7 +157,7 @@ run: rule.yaml
 tests: tests.yaml
 ```
 
-The action has no `input`: it gets the [webhook input](/docs/en/developer/extensions/reference/hooks#the-actions-input), that is `hook`, `request`, `subject` and `deliveryId`. It has no `expose` either: nothing else runs a webhook's action.
+The action has no `input`: it gets the [webhook input](/docs/en/developer/extensions/reference/values#webhook-input), that is `hook`, `request`, `subject` and `deliveryId`. It has no `expose` either: nothing else runs a webhook's action. Like a schedule's action, it may raise events.
 </Step>
 
 <Step>
@@ -274,9 +276,9 @@ Wrote …/shop-orders-1.0.0.zip (3159 bytes)
 </Step>
 </Steps>
 
-## After installing
+## After install
 
-[Install the zip](/docs/en/extensions/install) as usual. The review shows the webhook under **Called from outside**: whom its URLs are for, the methods, how calls are checked and which action they run. After installing, enter the secret in the connection, then on the extension's **Configuration** tab, in the **Webhooks** section, create a URL for each company the shop serves and paste it into the shop's webhook settings together with the secret.
+[Install the zip](/docs/en/extensions/install) as usual. The review shows the webhook under **Called from outside**: whom its URLs are for, the methods, how calls are checked and which action they run. After installing, enter the secret in the connection. Then, on the extension's [**Configuration**](/docs/en/extensions/after-install#configuration) tab, in the **Webhooks** section, create a URL for each company the shop serves. Paste it into the shop's webhook settings together with the secret.
 
 <Callout type="warn" title="The URL is a secret">
 Whoever knows the URL can call it; only the signature keeps out forged calls. If a URL leaks, rotate it: the old one stops working at once.
@@ -284,7 +286,7 @@ Whoever knows the URL can call it; only the signature keeps out forged calls. If
 
 ## A rule that listens
 
-In the rule editor, open the trigger, click **Change trigger** and pick **Order changed** in the extension's group under **Integrations**. Optionally set **Only this status**. Once saved, the rule's trigger looks like this:
+In the rule builder, open the trigger, press **Change trigger** and pick **Order changed** in the extension's group under **Integrations**. Optionally set **Only this status**. Saved, the rule's trigger is:
 
 ```json title="The trigger of one of the organization's rules"
 {
@@ -325,7 +327,7 @@ steps:
 edges: []
 ```
 
-The action has 10 seconds for this. Only an action that a webhook with `respond: action` runs may use `HTTP_RESPONSE`. See [HTTP_RESPONSE](/docs/en/developer/extensions/reference/hooks#http_response).
+The action has 10 seconds for this. Only an action that a webhook with `respond: action` runs may use `HTTP_RESPONSE`. See [Webhooks](/docs/en/developer/extensions/reference/hooks).
 
 ## Next
 
@@ -335,5 +337,8 @@ The action has 10 seconds for this. Only an action that a webhook with `respond:
   </Card>
   <Card title="Events from a service" href="/docs/en/developer/extensions/scheduled-events">
     When the service calls no URLs: reading it every hour.
+  </Card>
+  <Card title="Events" href="/docs/en/developer/extensions/concepts/events">
+    How triggers, schedules, webhooks and dedupe fit together.
   </Card>
 </Cards>

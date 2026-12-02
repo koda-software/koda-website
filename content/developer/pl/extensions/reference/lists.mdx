@@ -1,0 +1,462 @@
+---
+title: Listy
+description: Sprawdź każdy klucz list.yaml, config listy z kolumnami, filtrem, widokami i parametrami, akcje wiersza i kody problemów.
+---
+
+Lista pokazuje rekordy jednego z obiektów paczki albo wbudowanego źródła list. Każda lista to folder z plikiem `list.yaml`, wymieniony w `lists` w `extension.yaml` albo w `module.yaml`. Paczka ma najwyżej 50 list. Członkowie widzą listę tam, gdzie osadza ją strona albo formularz.
+
+Pojęcie wyjaśnia strona [Z czego korzystają członkowie](/docs/pl/developer/extensions/concepts/member-features). Dwie listy buduje przewodnik [Formularze, listy i strony](/docs/pl/developer/extensions/workspace-screens).
+
+<Files>
+  <Folder name="lists" defaultOpen>
+    <Folder name="open-orders" defaultOpen>
+      <File name="list.yaml" />
+    </Folder>
+  </Folder>
+</Files>
+
+```yaml title="lists/open-orders/list.yaml"
+list: open-orders                # installed as x-shop-open-orders
+name: Open orders
+description: Orders that are not closed yet.
+source: { object: orders }
+config:
+  columns: [{ field: title }, { field: status }]
+  baseFilter:
+    op: AND
+    items: [{ field: status, operator: neq, value: closed }]
+  modes: [table]
+  views: [{ id: default, name: Default, default: true, config: { schemaVersion: 2 } }]
+  builtInActions: [create, open]
+  create: { formId: { $ref: "form:orders.order" } }
+actions:
+  - key: open_in_shop
+    type: OPEN_LINK
+    label: Open in shop
+    config: { url: "https://shop.example.test/orders/{{ row.external_id }}" }
+```
+
+`opero-ext add list <name> [--object <object>]` zapisuje folder startowy i dopisuje go do listy.
+
+## list.yaml [#listyaml]
+
+<TypeTable
+  type={{
+    list: {
+      type: 'string',
+      description: 'Nazwa: słowa z małych liter i cyfr połączone pojedynczym -, zaczyna się od litery, do 41 znaków. Unikalna w paczce. Lista jest instalowana jako x-<key>-<list>, najwyżej 64 znaki.',
+      required: true,
+    },
+    name: {
+      type: 'string',
+      description: 'Nazwa listy, od 1 do 120 znaków. Tylko po angielsku.',
+      required: true,
+    },
+    description: {
+      type: 'string',
+      description: 'Od 1 do 1000 znaków. Tylko po angielsku.',
+    },
+    source: {
+      type: '{ object } | { builtIn }',
+      description: 'Co lista czyta. Zobacz source.',
+      required: true,
+    },
+    config: {
+      type: 'object',
+      description: 'Kolumny, filtr, tryby, widoki, wbudowane akcje i parametry. Zobacz config.',
+      required: true,
+    },
+    actions: {
+      type: 'object[]',
+      description: 'Do 50 akcji wiersza, które otwierają link. Zobacz Akcje.',
+      default: '[]',
+    },
+  }}
+/>
+
+### source [#source]
+
+`source` ma dokładnie jeden z tych kluczy.
+
+<TypeTable
+  type={{
+    object: {
+      type: 'string',
+      description: 'Obiekt paczki, wskazany kluczem.',
+    },
+    builtIn: {
+      type: 'string',
+      description: 'Klucz wbudowanego źródła list, na przykład contractors: mała litera, potem litery i cyfry, do 64 znaków. To, czy źródło istnieje, sprawdza przegląd instalacji.',
+    },
+  }}
+/>
+
+```yaml title="lists/suppliers/list.yaml"
+list: suppliers
+name: Suppliers
+source: { builtIn: contractors }
+config:
+  columns: [{ field: fullName }]
+  modes: [table]
+  views: [{ id: default, name: Default, default: true, config: { schemaVersion: 2 } }]
+```
+
+## config [#config]
+
+`config` to konfiguracja listy własnej (Custom List), w formacie, który zapisuje edytor list Opero. Paczka i przegląd instalacji sprawdzają różne rzeczy.
+
+| Kiedy sprawdzane | Co |
+| --- | --- |
+| Przy `validate` i przesłaniu | `config` jest mapowaniem. |
+| Przy `validate` i przesłaniu | `create.formId` jest [odwołaniem](/docs/pl/developer/extensions/reference/screens#references) do formularza, a żaden inny klucz nie zawiera identyfikatora ani odwołania. |
+| Przy `validate` i przesłaniu | Każdy klucz `url` i `redirectUrl` spełnia [zasadę adresów URL](/docs/pl/developer/extensions/reference/screens#urls). |
+| W przeglądzie instalacji | Opero sprawdza konfigurację względem źródła, tak jak zapis samej listy. Niepowodzenie to `list.save_validation`. |
+| Przy instalowaniu listy | To samo sprawdzenie, dla listy na obiekcie, który tworzy ta sama instalacja. |
+
+Każdy inny klucz przechodzi bez sprawdzenia do przeglądu instalacji. Oto klucze, które przyjmuje zapis listy:
+
+<TypeTable
+  type={{
+    columns: {
+      type: 'object[]',
+      description: 'Pola, które mogą widzieć oglądający. Zobacz columns.',
+      required: true,
+    },
+    modes: {
+      type: 'string[]',
+      description: 'Tryby, których mogą używać oglądający: table, split, board, workflowBoard albo calendar. Każdy raz i każdy spośród oferowanych przez źródło. Obiekt paczki oferuje table i calendar.',
+      required: true,
+    },
+    views: {
+      type: 'object[]',
+      description: 'Widoki, które dostaje każdy oglądający, jako karty w tej kolejności. Zobacz views.',
+      required: true,
+    },
+    baseFilter: {
+      type: 'object',
+      description: 'Filtr, który działa zawsze i nigdy nie jest wysyłany oglądającym. Zobacz baseFilter.',
+      default: 'bez filtra',
+    },
+    parameters: {
+      type: 'object[]',
+      description: 'Do 20 wartości, które przekazuje liście osadzająca ją strona albo formularz. Zobacz parameters.',
+      default: '[]',
+    },
+    builtInActions: {
+      type: 'string[]',
+      description: 'Wbudowane akcje, które oferuje lista, w kolejności wyświetlania. Zobacz builtInActions i create.',
+      default: 'żadne',
+    },
+    create: {
+      type: '{ formId? }',
+      description: 'Który formularz otwiera akcja create. Zobacz builtInActions i create.',
+    },
+  }}
+/>
+
+### columns [#columns]
+
+<TypeTable
+  type={{
+    field: {
+      type: 'string',
+      description: 'Pole, które ma źródło: klucz pola obiektu albo pole wbudowanego źródła. Każde pole raz.',
+      required: true,
+    },
+    label: {
+      type: 'string',
+      description: 'Nagłówek kolumny, który zastępuje nazwę pola. Tylko po angielsku.',
+    },
+  }}
+/>
+
+### baseFilter [#basefilter]
+
+`baseFilter` to grupa. Grupa zawiera warunki i inne grupy, najwyżej na trzech poziomach i łącznie 25 warunków.
+
+<TypeTable
+  type={{
+    op: {
+      type: '"AND" | "OR"',
+      description: 'Jak łączą się elementy.',
+      required: true,
+    },
+    items: {
+      type: 'object[]',
+      description: 'Co najmniej jeden warunek albo grupa.',
+      required: true,
+    },
+  }}
+/>
+
+Warunek porównuje pole źródła:
+
+<TypeTable
+  type={{
+    field: {
+      type: 'string',
+      description: 'Pole, które ma źródło.',
+      required: true,
+    },
+    operator: {
+      type: 'string',
+      description: 'Jeden z operatorów poniżej, który obsługuje pole.',
+      required: true,
+    },
+    value: {
+      type: 'any',
+      description: 'Z czym porównać: stała albo Liquid, na przykład "{{ params.order }}". Lista wartości dla in, notIn, hasAny, hasAll i hasNone. Pomijane dla isNull, isNotNull, isEmpty i isNotEmpty.',
+    },
+    enabledIf: {
+      type: 'string',
+      description: 'Liquid. Gdy renderuje się jako fałsz, warunek jest pomijany.',
+    },
+  }}
+/>
+
+Operatory to `eq`, `neq`, `contains`, `startsWith`, `endsWith`, `in`, `notIn`, `gt`, `gte`, `lt`, `lte`, `between`, `isNull`, `isNotNull`, `isEmpty`, `isNotEmpty`, `hasAny`, `hasAll`, `hasNone` i `near`. Każde pole obsługuje część z nich.
+
+Warunek może porównywać szablon Liquid zamiast pola. Napisz `template` w miejscu `field`. Jego operatory to `eq`, `neq`, `contains`, `gt`, `gte`, `lt`, `lte`, `isEmpty` i `isNotEmpty`. Jest rozstrzygany, zanim lista się wykona.
+
+Pominięty warunek poszerza wynik. Warunek jest pomijany także wtedy, gdy jego wartość czyta opcjonalny parametr, który nie ma wartości.
+
+### parameters [#parameters]
+
+Parametr to wartość, którą przekazuje liście osadzająca ją strona albo formularz. Lista czyta go jako `params.<key>` w `baseFilter`. Osadzający komponent wypełnia go we własnym [`params`](/docs/pl/developer/extensions/reference/screens#layoutcustomlist).
+
+```yaml title="lists/order-lines/list.yaml"
+list: order-lines
+name: Order lines
+source: { object: order-lines }
+config:
+  columns: [{ field: product }, { field: quantity }]
+  parameters: [{ key: order, label: Order, required: true }]
+  baseFilter:
+    op: AND
+    items: [{ field: order, operator: eq, value: "{{ params.order }}" }]
+  modes: [table]
+  views: [{ id: default, name: Default, default: true, config: { schemaVersion: 2 } }]
+  builtInActions: [create, edit]
+  create: { formId: { $ref: "form:order-lines.line" } }
+```
+
+<TypeTable
+  type={{
+    key: {
+      type: 'string',
+      description: 'Litera albo _, potem litery, cyfry i _. Unikalny w liście.',
+      required: true,
+    },
+    label: {
+      type: 'string',
+      description: 'Etykieta parametru. Niepusta.',
+      required: true,
+    },
+    required: {
+      type: 'boolean',
+      description: 'Osadzenie, które zostawia go pustym, nie pokazuje wierszy.',
+      default: 'false',
+    },
+  }}
+/>
+
+### views [#views]
+
+Dokładnie jeden widok ma `default: true`.
+
+<TypeTable
+  type={{
+    id: {
+      type: 'string',
+      description: 'Identyfikator widoku, stały przez cały jego czas. Unikalny w liście.',
+      required: true,
+    },
+    name: {
+      type: 'string',
+      description: 'Nazwa karty. Unikalna w liście, bez względu na wielkość liter.',
+      required: true,
+    },
+    default: {
+      type: 'boolean',
+      description: 'true na jednym widoku, z którym lista się otwiera.',
+      required: true,
+    },
+    config: {
+      type: 'object',
+      description: 'Ustawienia widoku. Zobacz poniżej.',
+      required: true,
+    },
+  }}
+/>
+
+`config` widoku przyjmuje te klucze. Nieznany klucz albo wartość o złej strukturze nie przechodzi przeglądu instalacji.
+
+<TypeTable
+  type={{
+    schemaVersion: {
+      type: '2',
+      description: 'Wersja formatu widoku.',
+    },
+    view: {
+      type: '"table" | "split" | "kanban" | "calendar"',
+      description: 'Jak renderuje się widok. Musi to być tryb z modes.',
+      default: 'table',
+    },
+    limit: {
+      type: 'integer',
+      description: 'Wierszy na stronę, powyżej 0.',
+      default: '25',
+    },
+    columns: {
+      type: 'string[]',
+      description: 'Widoczne kolumny, każda to pole z columns listy.',
+    },
+    columnWidths: {
+      type: '{ <field>: number }',
+      description: 'Szerokość powyżej 0 dla każdej kolumny.',
+    },
+    columnDisplayModes: {
+      type: '{ <field>: string }',
+      description: 'ellipsis, wrap albo full dla każdej kolumny.',
+    },
+    pinnedColumns: {
+      type: 'string[]',
+      description: 'Kolumny przypięte z lewej.',
+    },
+    pinnedRightColumns: {
+      type: 'string[]',
+      description: 'Kolumny przypięte z prawej.',
+    },
+    showFilters: {
+      type: 'boolean',
+      description: 'Pokazuje pasek filtrów.',
+    },
+    showRowActions: {
+      type: 'boolean',
+      description: 'Pokazuje akcje wiersza.',
+    },
+    sort: {
+      type: 'object[]',
+      description: 'Reguły sortowania, każda { field, direction } z asc albo desc.',
+    },
+    filters: {
+      type: 'object',
+      description: 'Własna grupa filtrów widoku, nad kolumnami listy.',
+    },
+  }}
+/>
+
+Format widoku ma więcej kluczy, sprawdzanych tylko co do rodzaju wartości: `appearance`, `groupBy`, `groupSort`, `expandedGroups`, `rememberExpandedGroups`, `fillEmptyPeriods`, `calendar`, `kanban`, `board` i `split`. Zapisuj je tak, jak zapisuje je edytor list. Tablicy procesu nie da się dostarczyć: jej `kanban.workflowId` zawiera identyfikator.
+
+### builtInActions i create [#builtinactions-and-create]
+
+`builtInActions` wymienia akcje źródła, każdą raz. Dla obiektu paczki są to:
+
+| Klucz | Co robi |
+| --- | --- |
+| `create` | Przycisk na pasku narzędzi, który otwiera formularz tworzenia. |
+| `open` | Otwiera rekord wiersza. |
+| `edit` | Otwiera rekord wiersza w formularzu edycji. |
+| `delete` | Usuwa rekord wiersza. Oferowana tylko właścicielom organizacji. |
+| `bulkDelete` | Usuwa zaznaczone rekordy. Oferowana tylko właścicielom organizacji. |
+
+Wbudowane źródło ma własny zestaw, który sprawdza przegląd instalacji.
+
+`create` jest dozwolone tylko wtedy, gdy `builtInActions` zawiera `create`.
+
+<TypeTable
+  type={{
+    formId: {
+      type: 'reference',
+      description: 'Odwołanie do formularza, { $ref: "form:<object>.<form>" }, do aktywnego formularza obiektu listy, który może tworzyć rekordy. Tylko dla listy na obiekcie.',
+      default: 'własny wybór formularza obiektu',
+    },
+  }}
+/>
+
+## Akcje [#actions]
+
+Akcja listy otwiera adres dla jednego wiersza. Lista z paczki ma tylko akcje `OPEN_LINK`: akcja reguły albo skryptu wskazuje identyfikator, który nie może podróżować z paczką.
+
+<TypeTable
+  type={{
+    key: {
+      type: 'string',
+      description: 'Mała litera, potem małe litery, cyfry i _, do 80 znaków. Unikalny w liście.',
+      required: true,
+    },
+    label: {
+      type: 'string',
+      description: 'Tekst akcji, od 1 do 160 znaków. Tylko po angielsku.',
+      required: true,
+    },
+    type: {
+      type: '"OPEN_LINK"',
+      description: 'Jedyny typ.',
+      required: true,
+    },
+    isActive: {
+      type: 'boolean',
+      description: 'Czy akcja jest oferowana.',
+      default: 'true',
+    },
+    config: {
+      type: 'object',
+      description: 'Adres i sposób jego otwarcia. Zobacz poniżej.',
+      required: true,
+    },
+  }}
+/>
+
+### Config akcji [#action-config]
+
+<TypeTable
+  type={{
+    url: {
+      type: 'string',
+      description: 'Adres, od 1 do 2000 znaków, z Liquid nad row: ścieżka albo adres https na hoście z permissions.links.',
+      required: true,
+    },
+    openIn: {
+      type: '"same_tab" | "new_tab"',
+      description: 'Gdzie otwiera się adres.',
+      default: 'new_tab',
+    },
+    isDefault: {
+      type: 'boolean',
+      description: 'Pokazuje akcję jako skrót wiersza obok menu jego akcji.',
+    },
+  }}
+/>
+
+`url` spełnia [zasadę adresów URL](/docs/pl/developer/extensions/reference/screens#urls). Akcje są pokazywane w kolejności z pliku.
+
+## Zainstalowana lista [#the-installed-list]
+
+Lista jest instalowana jako zarządzana lista własna organizacji, z kluczem `x-<key>-<list>`. Jest tylko do odczytu i zmienia się tylko przy aktualizacji. Organizacja nie może utworzyć listy z kluczem zaczynającym się od `x-`. Zobacz [Zasoby zarządzane](/docs/pl/extensions/after-install#managed-assets).
+
+## Aktualizacje [#upgrades]
+
+| Zmiana w nowej wersji | Co się dzieje | Kod |
+| --- | --- | --- |
+| Zmieniła się lista | Jest zapisywana w miejsce poprzedniej. | |
+| Usunięto listę, którą osadzają układy organizacji | Jest archiwizowana, a osadzenia pokazują, że rozszerzenie ją usunęło. Ostrzeżenie. | `list.in_use` |
+
+Odinstalowanie archiwizuje listy. Ponowna instalacja przywraca je pod tymi samymi identyfikatorami. Co widzi administrator, opisuje strona [Aktualizacja i odinstalowanie](/docs/pl/extensions/upgrade-and-uninstall#what-a-new-version-can-change).
+
+## Tłumaczenia [#translations]
+
+Lista nie ma kluczy w `locales/`. Jej `name`, `description`, etykiety kolumn, etykiety parametrów, nazwy widoków i etykiety akcji są tylko po angielsku. Zobacz [Tłumaczenia](/docs/pl/developer/extensions/reference/translations).
+
+## Problemy [#problems]
+
+| Kod | Przyczyna | Rozwiązanie |
+| --- | --- | --- |
+| `list.invalid` | Nieznany klucz, klucz o złej strukturze, źródło `builtIn: dynamicObject`, dwie akcje z tym samym `key`, więcej niż 50 akcji albo więcej niż 50 list. | Popraw klucz wskazany w komunikacie. Dla obiektu napisz `source: { object: <key> }`. |
+| `list.unknown_object` | `source.object` nie wskazuje żadnego obiektu paczki. | Popraw klucz albo dodaj obiekt. |
+| `list.name_too_long` | Klucz po instalacji `x-<key>-<list>` ma ponad 64 znaki. | Skróć nazwę listy. |
+| `list.action_unsupported` | Akcja, której `type` nie jest `OPEN_LINK`. | Otwieraj link albo przenieś pracę do [akcji bloku](/docs/pl/developer/extensions/reference/member-actions). |
+| `name.duplicate` | Dwie listy paczki mają tę samą nazwę `list`. | Zmień nazwę jednej. |
+| `layout.host_not_declared` | `config.url` akcji albo `url` lub `redirectUrl` w `config` nie jest ani ścieżką Opero, ani adresem https na hoście z `permissions.links`. | Dodaj host z powodem albo użyj ścieżki. |
+| `layout.ref_invalid`, `layout.ref_position`, `layout.ref_unknown`, `layout.reference_unsupported` | Odwołanie albo identyfikator w `config` łamie zasadę. | Zobacz [Układy, odwołania i adresy URL](/docs/pl/developer/extensions/reference/screens#problems). |
+| `list.save_validation` | W przeglądzie instalacji: konfiguracja nie pasuje do źródła, na przykład kolumna, której źródło nie ma, brak domyślnego widoku albo `create` bez akcji `create`. Blokuje instalację. | Popraw konfigurację w ścieżce wskazanej w komunikacie. |

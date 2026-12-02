@@ -23,7 +23,7 @@ hello-ext 0.1.0 is valid.
 <Step>
 ### Read a problem report
 
-When something is wrong, every problem in every file is listed with its code, file, line and place. This is the report for a misspelt `label` in the hello action and the host `api.httpbin.org` in the greet rule:
+When something is wrong, `validate` lists every problem in every file with its code, file, line and place. This is the report for a misspelt `label` in the hello action and the host `api.httpbin.org` in the greet rule:
 
 ```txt title="Output"
   action.invalid  actions/hello/action.yaml:1
@@ -77,7 +77,7 @@ PASS    greet   actions/greet/tests.yaml#/1   a 429 is reported as rate limited
 5 of 5 tests passed.
 ```
 
-Add `--org <organizationId>` when you belong to more than one organization. `test` needs the **Extension authoring** module and stops with exit 4 without it.
+Add `--org <organizationId>` when you belong to more than one organization. `test` needs the **Extension authoring** module and stops with exit 4 without it. Every command is in [Command-line tool](/docs/en/developer/extensions/reference/cli).
 </Step>
 </Steps>
 

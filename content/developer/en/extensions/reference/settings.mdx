@@ -3,7 +3,7 @@ title: Settings
 description: Give an extension values the administrator chooses, such as a region or a batch size, and read them in rule files, scripts and tests.
 ---
 
-Settings are values the administrator chooses for an installed extension, such as a region, a language or how many records to send in one call. They are not secret: a secret belongs in the [connection](/docs/en/developer/extensions/reference/connection-and-secrets). The administrator fills them in on the extension's [Configuration](/docs/en/extensions/after-install#configuration) tab.
+Settings are values the administrator chooses for an installed extension, such as a region or a batch size. They are not secret: a secret belongs in the [connection](/docs/en/developer/extensions/reference/connection-and-secrets). The file is `settings.yaml` at the top of the package, and `extension.yaml` names it with `settings: settings.yaml`, the only accepted value. The administrator fills the settings in on the [Configuration](/docs/en/extensions/after-install#configuration) tab.
 
 ![The Configuration tab with a settings section and the connection](/docs/_assets/extensions/after-install/configuration.webp)
 
@@ -22,11 +22,19 @@ groups:
       owner: { type: text, label: Owner e-mail, required: true }
 ```
 
-The file sits at the top of the package, next to `extension.yaml`, which names it with `settings: settings.yaml`. That is the only accepted value.
-
 ## settings.yaml
 
-The file holds one key, `groups`: a list of 1 to 20 groups. Each group is one section of the settings form.
+<TypeTable
+  type={{
+    groups: {
+      type: 'group[]',
+      description: '1 to 20 groups. Each group is one section of the settings form.',
+      required: true,
+    },
+  }}
+/>
+
+### A group
 
 <TypeTable
   type={{
@@ -37,34 +45,46 @@ The file holds one key, `groups`: a list of 1 to 20 groups. Each group is one se
     },
     label: {
       type: 'string',
-      description: 'The section\'s title, up to 200 characters. Translatable.',
+      description: 'The section\'s title, 1 to 200 characters. Translatable.',
       required: true,
     },
     description: {
       type: 'string',
-      description: 'Shown under the title, up to 1,000 characters. Translatable.',
+      description: 'Shown under the title, 1 to 1,000 characters. Translatable.',
     },
     fields: {
       type: 'field list',
-      description: 'At least one field, as in an action\'s input, without secret and hint. No schema file.',
+      description: 'At least one field. A mapping only: settings take no schema file.',
       required: true,
     },
   }}
 />
 
-`fields` is a [field list](/docs/en/developer/extensions/reference/actions#field-lists). A value that must stay secret is a credential field of the connection, so `secret` and `hint` are refused here.
+### A setting field
+
+`fields` is a [field list](/docs/en/developer/extensions/reference/fields#field-definition). A setting takes the keys `type`, `label`, `help`, `required` and `default`, plus `options`, `items` or `fields` for its type. It takes every [field type](/docs/en/developer/extensions/reference/fields#field-types) except `company`, and it refuses `nullable`, `secret` and `hint`. See [Where each key is allowed](/docs/en/developer/extensions/reference/fields#where-each-key-is-allowed).
 
 ## Field keys are unique in the file
 
-A group only arranges the form. The values are one flat set of at most 100 fields, so two groups cannot declare the same field key, and moving a field to another group changes nothing for the actions that read it.
+A group only arranges the form. The values are one flat set of at most 100 fields, so two groups cannot declare the same field key. Moving a field to another group changes nothing for the actions that read it.
 
 ## Defaults
 
-A field without a stored value reads as its `default`. Opero stores only what the administrator sets, so a default changed by a new version applies at once to every setting the administrator has not set. A field with neither a stored value nor a default is missing from what actions read.
+A field without a stored value reads as its `default`. Opero stores only what the administrator sets. A default changed by a new version therefore applies at once to every setting the administrator has not set. A field with neither a stored value nor a default is missing from what actions read.
+
+## Stored values
+
+Opero checks what the administrator saves against the fields of the file.
+
+| Saved | Result |
+| --- | --- |
+| A key no field declares | Refused. |
+| A value that does not fit its field | Refused. |
+| A required field left empty | Accepted. The extension stops until it has a value. |
 
 ## Required settings
 
-While a field with `required: true` has no value, stored or default, the extension does not run: its steps are missing from the rule builder, and a saved rule that reaches one fails with `extension_inactive`. It runs again as soon as the value is saved. See [States](/docs/en/extensions/after-install#states).
+While a field with `required: true` has no value, stored or default, the extension does not run. Its steps are missing from the rule builder, and a saved rule that reaches one fails with `extension_inactive`. It runs again as soon as the value is saved. See [States](/docs/en/extensions/after-install#states).
 
 <Callout type="idea" title="Give a default when one makes sense">
 A required field with a default never stops the extension. Leave the default out only for a value nobody can guess, such as an account number or an e-mail address.
@@ -72,7 +92,7 @@ A required field with a default never stops the extension. Leave the default out
 
 ## Reading settings
 
-Actions read the values with the defaults applied. Settings are not secret, so they can be used anywhere a template or a script can.
+Actions read the values with the defaults applied. Settings are not secret, so a template or a script can use them anywhere. [Values](/docs/en/developer/extensions/reference/values#side-by-side) lists every value an action reads.
 
 <Tabs items={['Rule file', 'Script']}>
 <Tab value="Rule file">
@@ -113,11 +133,11 @@ export default run;
 </Tab>
 </Tabs>
 
-A package without `settings.yaml` gets an empty object. The connection's verify action gets the settings too. The generated `Settings` type in `.opero/types/index.d.ts` makes a field with a default never optional, because it always has a value.
+A package without `settings.yaml` gets an empty object. The connection's verify action gets the settings too. In the generated `Settings` type in `.opero/types/index.d.ts`, a field with a default is never optional.
 
 ## Settings in tests
 
-A test case gives settings under `settings:`, at the top level of the case. Defaults apply to the fields the case leaves out, and the result must match `settings.yaml`, so a required setting without a default is given in every case.
+A test case gives settings under `settings:`, at the top level of the case. Defaults apply to the fields the case leaves out, and the result must match `settings.yaml`. A required setting without a default is therefore given in every case.
 
 ```yaml title="actions/quote/tests.yaml"
 - name: the region and the owner come from the settings
@@ -137,6 +157,7 @@ A test case gives settings under `settings:`, at the top level of the case. Defa
 | Change in a new version | What happens | Code |
 | --- | --- | --- |
 | A field with a stored value is removed | The value is dropped. A warning. | `settings.value_dropped` |
+| `settings.yaml` is removed | Every stored value is dropped. A warning. | `settings.value_dropped` |
 | A field changes so that its stored value no longer fits | The value is dropped. A warning. | `settings.value_dropped` |
 | A required field without a default is added | The extension stops after the upgrade until the administrator fills it in. A warning. | `settings.incomplete_after_upgrade` |
 | A default changes | The new default applies to every setting the administrator has not set. | |
@@ -145,15 +166,15 @@ Changing settings never switches the connection off. Uninstalling removes the st
 
 ## Translations
 
-Group texts go under `settings.groups.<group>`, field texts under `settings.fields.<field>`, by the field's key without its group. See [Translations](/docs/en/developer/extensions/reference/translations#translatable-keys).
+Group texts go under `settings.groups.<group>`: `label` and `description`. Field texts go under `settings.fields.<field>`, by the field's key without its group. See [Translations](/docs/en/developer/extensions/reference/translations#translatable-keys).
 
 ## Problems
 
 | Code | Cause | Fix |
 | --- | --- | --- |
-| `settings.invalid` | An unknown key, no groups or more than 20, a group without `label` or `fields`, or more than 100 fields. | Keep to the keys and limits above. |
+| `settings.invalid` | An unknown key, no groups or more than 20, a group key of the wrong form, a group without `label` or `fields`, a `fields` that is empty or names a schema file, or more than 100 fields. | Keep to the keys and limits above. |
 | `name.duplicate` | Two groups, or two fields anywhere in the file, with the same key. | Rename one. |
-| `field.invalid` | A field of the wrong shape, including `secret` or `hint` on a setting. | Move a secret value to the connection. |
+| `field.invalid` | A field of the wrong shape: `secret`, `hint` or `nullable` on a setting, the type `company`, or a `default` that is not a valid value of the field. | Move a secret value to the connection. Fix the field the message names. |
 | `layout.unlisted_feature` | A `settings.yaml` that `extension.yaml` does not name. | Add `settings: settings.yaml`. |
 | `layout.missing_descriptor` | `extension.yaml` says `settings: settings.yaml`, but the file is missing. | Add the file, or remove the key. |
 | `connection.invalid` | `connection.yaml` still has a `settings` block. | Move it to `settings.yaml`. |

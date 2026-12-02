@@ -3,7 +3,7 @@ title: A step that only calculates
 description: "Build a small Opero extension with a Margin rule step written as a script, with no connection and no network access."
 ---
 
-A step does not have to call anything. This package adds a **Margin** step (`x-calc-ext.margin`) that takes a price and a cost and returns the margin and its percentage. It has no connection and no network access, so it runs as soon as it is installed.
+Rules often need a calculation that no built-in step does. This package adds a **Margin** step (`x-calc-ext.margin`) that takes a price and a cost and returns the margin and its percentage. It has no connection and no network access, so it runs as soon as it is installed.
 
 ![The Margin step's form in the rule builder](/docs/developer/_assets/extensions/calculating-step/margin-step.webp)
 
@@ -58,7 +58,7 @@ actions:
 <Step>
 ### Describe the action
 
-The input fields become the step's form; `help` opens from a question mark next to the label.
+The input fields become the step's form; `help` opens from a question mark next to the label. Every key of a field is in [Field lists](/docs/en/developer/extensions/reference/fields).
 
 ```yaml title="actions/margin/action.yaml"
 action: margin
@@ -87,7 +87,7 @@ The values a rule gives a step are checked against its input fields when the rul
 <Step>
 ### Write the script
 
-Throwing an error fails the step.
+The script gets the input and returns the output; throwing an error fails the step. See [Scripts](/docs/en/developer/extensions/reference/scripts).
 
 ```js title="actions/margin/run.js"
 /** @type {import('../../.opero/types').Action<'margin'>} */
@@ -161,5 +161,8 @@ If the calculation converts a single value, a [template filter](/docs/en/develop
 <Cards>
   <Card title="A package with its own data" href="/docs/en/developer/extensions/own-data">
     Bring an object, a dictionary and a query, and a step that works with their records.
+  </Card>
+  <Card title="Actions" href="/docs/en/developer/extensions/concepts/actions">
+    What an action is, and what can run one.
   </Card>
 </Cards>

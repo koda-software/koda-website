@@ -3,7 +3,9 @@ title: Zanim zaczniesz
 description: "Czego potrzebujesz, by zbudować rozszerzenie Opero i je zainstalować, jak zdobyć narzędzie opero-ext i czego rozszerzenie jeszcze nie potrafi."
 ---
 
-Rozszerzenie to folder plików YAML i skryptów, który sprawdzasz i pakujesz narzędziem wiersza poleceń, a potem przesyłasz do organizacji. Ta strona wymienia, czego potrzebujesz do każdej z tych dwóch części pracy.
+Rozszerzenie to folder plików YAML i skryptów, który sprawdzasz i pakujesz narzędziem wiersza poleceń, a potem przesyłasz do organizacji. Ta strona wymienia, czego potrzebujesz, by je zbudować i zainstalować, i mówi, kiedy rozszerzenie nie jest właściwym narzędziem.
+
+Jak części paczki działają razem, wyjaśniają [pojęcia](/docs/pl/developer/extensions/concepts/packages), które następują po samouczku.
 
 ## Do budowania [#to-build]
 
@@ -13,7 +15,7 @@ Rozszerzenie to folder plików YAML i skryptów, który sprawdzasz i pakujesz na
 | Edytora z obsługą YAML | Opcjonalnie. Folder utworzony przez `init` podpowiada VS Code (z rozszerzeniem YAML), jakiego schematu używa każdy plik, więc klucze uzupełniają się w trakcie pisania. |
 | Dokumentacji API usługi | Dokładnych adresów URL, sposobu uwierzytelniania i tego, co usługa zwraca. |
 | Testowych danych uwierzytelniających do tej usługi | Tylko do końcowego sprawdzenia na żywo. Własne testy paczki ich nie potrzebują. |
-| Modułu **Tworzenie rozszerzeń** | Tylko dla `opero-ext test` (testy w Opero) i `opero-ext pull` (eksport). Przesyłanie i instalacja go nie wymagają. |
+| Modułu **Tworzenie rozszerzeń** | Tylko dla `opero-ext test` (testy w Opero), `opero-ext pull` (eksport) i `opero-ext docs` (te strony). Przesyłanie i instalacja go nie wymagają. |
 
 ## Do instalacji [#to-install]
 
@@ -47,16 +49,16 @@ irm https://hub.kodasoft.pl/extension-cli/install.ps1 | iex
 Sprawdź je poleceniem `opero-ext version`, które wypisuje wersję i platformę. Aktualizuj je poleceniem `opero-ext update`, które sprawdza podpis wydania. [Narzędzie wiersza poleceń](/docs/pl/developer/extensions/reference/cli#install) wymienia platformy i podpowiada, co zrobić, gdy przeglądarka zablokuje pobieranie.
 
 <Callout title="Licencja">
-**Tworzenie rozszerzeń** to osobny, licencjonowany moduł, domyślnie wyłączony. Bez niego `opero-ext test` i `opero-ext pull` kończą się kodem 4, a cała reszta działa. Administrator włącza go w modułach organizacji, gdy obejmuje go licencja.
+**Tworzenie rozszerzeń** to osobny, licencjonowany moduł, domyślnie wyłączony. Bez niego `opero-ext test`, `opero-ext pull` i `opero-ext docs` kończą się kodem 4. Cała reszta działa. Administrator włącza go w modułach organizacji, gdy obejmuje go licencja.
 </Callout>
 
 ## Najpierw poznaj edytor reguł [#know-the-rule-builder-first]
 
-Plik reguły to reguła zapisana jako tekst, więc warto zbudować w Opero choć jedną regułę z krokiem **Wywołaj webhook**. Jeśli jeszcze tego nie znasz, przeczytaj [Reguły](/docs/pl/opero/07-automatyzacja/reguly-wprowadzenie) i [Akcje](/docs/pl/opero/07-automatyzacja/akcje).
+Plik reguły to reguła zapisana jako tekst. Zanim go napiszesz, zbuduj w Opero jedną regułę z krokiem **Wywołaj webhook**. Pokazują to strony [Reguły](/docs/pl/opero/07-automatyzacja/reguly-wprowadzenie) i [Akcje](/docs/pl/opero/07-automatyzacja/akcje).
 
 ## Wybierz właściwe narzędzie [#choose-the-right-tool-for-the-job]
 
-Rozszerzenie nie zawsze jest najlżejszym rozwiązaniem.
+Rozszerzenie nie zawsze jest najlżejszym rozwiązaniem. Każdy rodzaj części wyjaśniają [pojęcia](/docs/pl/developer/extensions/concepts/packages).
 
 | Chcesz | Użyj |
 | --- | --- |
@@ -71,11 +73,11 @@ Rozszerzenie nie zawsze jest najlżejszym rozwiązaniem.
 
 | Nie możesz | Zamiast tego |
 | --- | --- |
+| Wywoływać usługi zewnętrznej ani odczytywać danych ze skryptu | Skrypt nie ma dostępu do sieci ani pomocników danych. Wywołaj usługę krokiem **Wywołaj webhook** (`CALL_WEBHOOK`), a dane odczytaj krokiem danych, potem przekształć wynik w skrypcie, który czyta go z `context`. Zobacz [Pliki reguł](/docs/pl/developer/extensions/reference/rule-files) i [Skrypty](/docs/pl/developer/extensions/reference/scripts). |
 | Sięgać do własnych obiektów organizacji | Paczka odczytuje i zapisuje tylko swoje obiekty i kontrahentów. Pozostałą pracę na rekordach wykonuje z wynikiem reguła, która używa twojego kroku. |
 | Umieszczać czegokolwiek w menu | Administrator dodaje strony paczki do menu. |
 | Dostarczać formularzy dla obcych obiektów, formularzy publicznych, stron portalu ani akcji list, które uruchamiają regułę albo skrypt | Zbuduj je w organizacji. |
 | Wysyłać ze skrzynki pocztowej ani przynosić szablonów e-maili i dokumentów | E-maile idą przez usługę e-mail instalacji, a dokumenty korzystają z szablonu, który wybiera organizacja. |
-| Odbierać webhooków | Odczytuj usługę według [harmonogramu](/docs/pl/developer/extensions/reference/schedules). Przychodzące webhooki są zaplanowane. |
 | Zgłaszać zdarzeń z kroku | Zgłaszaj je z uruchomienia harmonogramu, z akcji połączenia członka albo z akcji webhooka. |
 | Uruchamiać się według wyrażenia cron albo w odstępie wybranym przez administratora | Wybierz jeden z siedmiu stałych odstępów harmonogramu. |
 | Odnawiać tokenu członka | Członek łączy się ponownie, gdy usługa przestanie go przyjmować. |
@@ -90,5 +92,8 @@ Rozszerzenie nie zawsze jest najlżejszym rozwiązaniem.
 <Cards>
   <Card title="Samouczek: rozszerzenie Hello" href="/docs/pl/developer/extensions/tutorial/start-the-package">
     Zbuduj, sprawdź, zainstaluj i wykorzystaj kompletne rozszerzenie w czterech częściach.
+  </Card>
+  <Card title="Pojęcia" href="/docs/pl/developer/extensions/concepts/packages">
+    Jak działają paczki, akcje, połączenia, dane, zdarzenia i funkcje dla członków.
   </Card>
 </Cards>

@@ -1,9 +1,11 @@
 ---
 title: Bloki
-description: Pokazuj dane paczki na stronach rekordów i stronach własnych przez block.yaml, HTML w Liquid, CSS, skrypt, przyciski akcji i testy renderowania.
+description: Sprawdź każdy klucz block.yaml, zasady HTML w Liquid, przyciski, skrypt, testy renderowania i kody problemów bloku.
 ---
 
-Blok to fragment strony: HTML napisany w Liquid, z własnym CSS i, jeśli paczka to deklaruje, ze skryptem działającym w przeglądarce oglądającego. Zainstalowany blok jest blokiem własnym (Custom Block) organizacji, umieszczanym na stronach rekordów i stronach własnych tak jak jej bloki, który pokazuje dane paczki i uruchamia jej akcje. Taki blok buduje przewodnik [Blok, przycisk i link](/docs/pl/developer/extensions/blocks-and-actions).
+Blok to fragment strony: HTML w Liquid z własnym CSS i, jeśli paczka to deklaruje, ze skryptem w przeglądarce oglądającego. Każdy blok to folder z plikiem `block.yaml`, wymieniony w `blocks` w `extension.yaml` albo w `module.yaml`. Paczka ma najwyżej 50 bloków.
+
+Pojęcie wyjaśnia strona [Z czego korzystają członkowie](/docs/pl/developer/extensions/concepts/member-features). Blok buduje przewodnik [Blok, przycisk i link](/docs/pl/developer/extensions/blocks-and-actions).
 
 ![Karta przesyłki na stronie przesyłki, z plakietką statusu i przyciskiem Track now](/docs/developer/_assets/extensions/blocks-and-actions/parcel-card.webp)
 
@@ -46,7 +48,7 @@ refresh: { intervalSeconds: 300 }
 tests: tests.yaml
 ```
 
-Wymień folder w `blocks` w `extension.yaml` albo w `module.yaml` dołączonego modułu. `opero-ext add block <name>` zapisuje blok z HTML, CSS i jednym testem renderowania i dopisuje go do listy. Paczka ma najwyżej 50 bloków.
+`opero-ext add block <name>` zapisuje blok z HTML, CSS i jednym testem renderowania i dopisuje go do listy.
 
 ## block.yaml [#blockyaml]
 
@@ -54,17 +56,17 @@ Wymień folder w `blocks` w `extension.yaml` albo w `module.yaml` dołączonego 
   type={{
     block: {
       type: 'string',
-      description: 'Nazwa: małe litery, cyfry i _, zaczyna się od litery, do 41 znaków. Unikalna w paczce. Blok jest instalowany jako x_<klucz z _>_<block>, który może mieć najwyżej 64 znaki (block.name_too_long).',
+      description: 'Nazwa: mała litera, potem małe litery, cyfry i _, do 41 znaków. Unikalna w paczce. Blok jest instalowany jako x_<klucz z _>_<block>, najwyżej 64 znaki.',
       required: true,
     },
     label: {
       type: 'string',
-      description: 'Nazwa bloku w bibliotece bloków, do 120 znaków. Do przetłumaczenia.',
+      description: 'Nazwa w bibliotece bloków, od 1 do 120 znaków. Do przetłumaczenia.',
       required: true,
     },
     description: {
       type: 'string',
-      description: 'Co blok pokazuje, do 1000 znaków. Do przetłumaczenia.',
+      description: 'Co blok pokazuje, od 1 do 1000 znaków. Do przetłumaczenia.',
     },
     html: {
       type: 'string',
@@ -77,31 +79,28 @@ Wymień folder w `blocks` w `extension.yaml` albo w `module.yaml` dołączonego 
     },
     script: {
       type: 'string',
-      description: 'Moduł skryptu (.js albo .ts) w folderze, do 64 000 znaków. Wymaga permissions.pageScript w extension.yaml (block.script_undeclared).',
+      description: 'Moduł skryptu (.js albo .ts) w folderze, do 64 000 znaków. Wymaga permissions.pageScript w extension.yaml.',
     },
     inputs: {
       type: 'map',
-      description: 'Do 20 wartości, które wypełnia strona umieszczająca blok. Zobacz Dane wejściowe.',
+      description: 'Do 20 wartości, które wypełnia umieszczenie, według klucza. Zobacz Dane wejściowe.',
     },
     queries: {
       type: 'map',
-      description: 'Do 5 własnych zapytań paczki, które blok uruchamia. Zobacz Zapytania.',
+      description: 'Do 5 zapytań paczki, które blok uruchamia, według klucza. Zobacz Zapytania.',
     },
     records: {
       type: 'map',
-      description: 'Do 5 odczytów własnych obiektów paczki. Zobacz Odczyty rekordów.',
+      description: 'Do 5 odczytów obiektów paczki, według klucza. Zobacz Odczyty rekordów.',
     },
-    'refresh.intervalSeconds': {
-      type: 'integer',
-      description: 'Odświeżaj blok co tyle sekund, od 30 do 86 400.',
-    },
-    'refresh.live': {
-      type: 'boolean',
-      description: 'Odświeżaj blok, gdy zmieniają się rekordy obiektów, które czytają jego zapytania.',
+    refresh: {
+      type: 'object',
+      description: 'Kiedy blok sam się odświeża. Zobacz refresh.',
+      default: 'bez odświeżania',
     },
     tests: {
       type: 'string',
-      description: 'Plik testów renderowania (.yaml). Każdy blok ma co najmniej jeden przypadek (block.test_missing). Zobacz Testy renderowania.',
+      description: 'Plik testów renderowania, plik .yaml w folderze z co najmniej jednym przypadkiem. Zobacz Testy renderowania.',
       required: true,
     },
   }}
@@ -109,7 +108,7 @@ Wymień folder w `blocks` w `extension.yaml` albo w `module.yaml` dołączonego 
 
 ## Dane wejściowe [#inputs]
 
-Dane wejściowe to wartość, którą wybiera każde umieszczenie bloku: tytuł, status, rekord. Klucz to mała litera, a po niej litery, cyfry i `_`, do 64 znaków.
+Dane wejściowe to wartość, którą wybiera każde umieszczenie bloku: tytuł, status, rekord. Klucz to mała litera, potem litery, cyfry i `_`, do 64 znaków.
 
 ```yaml
 inputs:
@@ -127,20 +126,21 @@ inputs:
     },
     label: {
       type: 'string',
-      description: 'Do 120 znaków.',
+      description: 'Od 1 do 120 znaków.',
       required: true,
     },
     required: {
       type: 'boolean',
       description: 'Umieszczenie musi je wypełnić, chyba że mają wartość domyślną.',
+      default: 'false',
     },
     default: {
-      type: 'value',
+      type: 'any',
       description: 'Używana, gdy umieszczenie ich nie wypełnia.',
     },
     object: {
       type: 'string',
-      description: 'Dla record: obiekt paczki, wskazany kluczem. Dane typu record przechowują identyfikator jednego z jego rekordów.',
+      description: 'Dla record: obiekt paczki, wskazany kluczem. Dane przechowują identyfikator jednego z jego rekordów.',
     },
     options: {
       type: 'string[]',
@@ -157,7 +157,7 @@ Wartość złego typu jest zastępowana wartością domyślną. Dane typu `rows`
 
 ## Zapytania [#queries]
 
-Blok uruchamia do pięciu własnych [zapytań](/docs/pl/developer/extensions/reference/queries) paczki, wskazanych nazwą z `query.yaml`. Pokazać można tylko zapytania FETCH.
+Blok pokazuje wiersze własnych [zapytań](/docs/pl/developer/extensions/reference/queries) paczki. Pokazać można tylko zapytania FETCH. Klucz wpisu to mała litera, potem litery, cyfry i `_`, do 64 znaków.
 
 ```yaml
 queries:
@@ -167,21 +167,35 @@ queries:
     rowLimit: 50
 ```
 
-| Klucz | Znaczenie |
-| --- | --- |
-| `query` | Nazwa zapytania paczki (w przeciwnym razie `block.unknown_query`). Jest ono instalowane jako `x_<key>_<name>` i blok uruchamia właśnie je. |
-| `params` | Wartość dla każdego parametru zapytania: stała albo Liquid, na przykład `"{{ inputs.status }}"`. Teksty są zamieniane na typ parametru. |
-| `rowLimit` | Od 1 do 500 wierszy. 100, gdy pominięte. |
+<TypeTable
+  type={{
+    query: {
+      type: 'string',
+      description: 'Nazwa zapytania paczki, tak jak zapisuje ją jego query.yaml. Blok uruchamia zainstalowane zapytanie.',
+      required: true,
+    },
+    params: {
+      type: 'map',
+      description: 'Wartość dla każdego parametru zapytania: stała albo Liquid, na przykład "{{ inputs.status }}". Teksty są zamieniane na typ parametru.',
+      default: '{}',
+    },
+    rowLimit: {
+      type: 'integer',
+      description: 'Od 1 do 500 wierszy.',
+      default: '100',
+    },
+  }}
+/>
 
-Wynik to `queries.<key>` w HTML: `rows`, `first`, `rowCount`, `hasMore` i `state` (`ready` albo `error` lub `unavailable`, gdy zapytanie nie mogło się wykonać, bez wierszy). Jedno nieudane zapytanie nigdy nie psuje bloku. Na stronie firmy zapytanie działa w tej firmie. Jak każde zapisane zapytanie nie stosuje widoczności własnych rekordów.
+Wynik to `queries.<key>` w HTML: `rows`, `first`, `rowCount`, `hasMore` i `state`. `state` ma wartość `ready` albo `error` lub `unavailable`, gdy zapytanie nie mogło się wykonać; wtedy nie ma wierszy. Jedno nieudane zapytanie nigdy nie psuje bloku. Na stronie firmy zapytanie działa w tej firmie. Jak każde zapisane zapytanie nie stosuje widoczności własnych rekordów.
 
-Przegląd instalacji sprawdza parametry względem zapytania. Blok może też wskazać zapytanie, które tworzy ta sama instalacja.
+Przegląd instalacji sprawdza `params` względem zapytania. Blok może wskazać zapytanie, które tworzy ta sama instalacja.
 
 ## Odczyty rekordów [#record-reads]
 
-Odczyt rekordów listuje rekordy jednego z własnych [obiektów](/docs/pl/developer/extensions/reference/objects) paczki przez mechanizm dostępu do rekordów Opero, jako oglądający: członek widzi tylko rekordy, które może widzieć, w firmie danej strony.
+Odczyt rekordów listuje rekordy jednego z własnych [obiektów](/docs/pl/developer/extensions/reference/objects) paczki jako oglądający. Członek widzi tylko rekordy, które może widzieć, w firmie danej strony. Klucz wpisu ma taką samą postać jak klucz zapytania.
 
-Blok, który pokazuje jeden rekord, na przykład „tę przesyłkę”, musi filtrować swój odczyt. Bez filtra odczyt listuje rekordy obiektu od najnowszych i blok pokazałby najnowszą przesyłkę zamiast wybranej. Tutaj umieszczenie wybiera przesyłkę w danych wejściowych typu rekord, a odczyt filtruje po niej:
+Blok, który pokazuje jeden rekord, musi filtrować swój odczyt. Bez filtra odczyt listuje rekordy obiektu od najnowszych. Tutaj umieszczenie wybiera przesyłkę w danych wejściowych typu rekord, a odczyt filtruje po niej:
 
 ```yaml
 inputs:
@@ -194,19 +208,75 @@ records:
     filter: { op: AND, items: [{ field: id, operator: eq, value: "{{ inputs.parcel }}" }] }
 ```
 
-| Klucz | Znaczenie |
-| --- | --- |
-| `object` | Obiekt paczki, wskazany kluczem (w przeciwnym razie `block.unknown_object`). |
-| `fields` | Od 1 do 50 kluczy pól, które niesie każdy wiersz, oprócz `id`, `created_at` i `updated_at`. |
-| `filter` | Grupa filtrów zapisana jak filtr bazowy listy własnej: `{ op: AND, items: [{ field, operator, value }] }`. `value` może być Liquidem renderowanym w kontekście bloku: `inputs` oraz `record`, `company` i reszta tego, co widzi HTML. Sprawdza ją przegląd instalacji. |
-| `sort` | Do 5 wpisów `{ field, direction }`. Od najnowszych, gdy pominięte. |
-| `limit` | Od 1 do 50 wierszy. 10, gdy pominięte. |
+<TypeTable
+  type={{
+    object: {
+      type: 'string',
+      description: 'Obiekt paczki, wskazany kluczem.',
+      required: true,
+    },
+    fields: {
+      type: 'string[]',
+      description: 'Od 1 do 50 kluczy pól, każdy raz. Każdy wiersz niesie je oprócz id, created_at i updated_at.',
+      required: true,
+    },
+    filter: {
+      type: 'object',
+      description: 'Grupa filtrów zapisana jak baseFilter listy: { op, items: [{ field, operator, value }] }. value może być Liquidem nad tym, co widzi HTML. Sprawdza ją przegląd instalacji.',
+      default: 'bez filtra',
+    },
+    sort: {
+      type: 'object[]',
+      description: 'Do 5 wpisów sortowania, stosowanych po kolei.',
+      default: 'od najnowszych',
+    },
+    limit: {
+      type: 'integer',
+      description: 'Od 1 do 50 wierszy.',
+      default: '10',
+    },
+  }}
+/>
+
+Format filtra opisuje sekcja [`baseFilter`](/docs/pl/developer/extensions/reference/lists#basefilter).
+
+### Wpis sortowania [#a-sort-entry]
+
+<TypeTable
+  type={{
+    field: {
+      type: 'string',
+      description: 'Klucz pola obiektu.',
+      required: true,
+    },
+    direction: {
+      type: 'string',
+      description: 'asc albo desc. Paczka sprawdza tylko, czy nie jest pusty; wartość sprawdza przegląd instalacji.',
+      required: true,
+    },
+  }}
+/>
 
 Wynik to `records.<key>`: `rows`, `first`, `total` (wszystkie pasujące, nie tylko pokazane wiersze) i `state`. Odczyt, którego oglądający nie może wykonać, ma stan `unavailable` i nie ma wierszy. Bloku, który odczytuje rekordy, nie może renderować inny blok.
 
+## refresh [#refresh]
+
+<TypeTable
+  type={{
+    intervalSeconds: {
+      type: 'integer',
+      description: 'Odświeżaj blok co tyle sekund, od 30 do 86 400.',
+    },
+    live: {
+      type: 'boolean',
+      description: 'Odświeżaj blok, gdy zmieniają się rekordy obiektów, które czytają jego zapytania.',
+    },
+  }}
+/>
+
 ## HTML [#the-html]
 
-HTML to Liquid renderowany na serwerze za każdym razem, gdy strona pokazuje blok. Może używać:
+HTML to Liquid renderowany na serwerze za każdym razem, gdy strona pokazuje blok.
 
 | Napisz | Aby dostać |
 | --- | --- |
@@ -230,14 +300,19 @@ HTML to Liquid renderowany na serwerze za każdym razem, gdy strona pokazuje blo
 </section>
 ```
 
-- **Tylko wbudowane filtry Opero.** Blok paczki jest renderowany z filtrami, które ma każda instalacja. Własne filtry szablonów organizacji i filtry rozszerzeń, także twojej paczki, nie są dostępne.
-- **Renderuj inny blok paczki** przez `{% render 'x_<key>_<block>', name: value %}`, jego zainstalowanym kluczem. Renderowany blok odczytuje każdy argument jako `inputs.<name>`, nie uruchamia zapytań, a bloki renderują się nawzajem najwyżej na trzech poziomach, bez cyklu. Renderować można tylko własne bloki paczki (`block.render_not_own`), a klucz musi być wypisany wprost (`block.reference_not_literal`).
-- **Jeden język.** HTML nie jest tłumaczony. Użyj `actor.locale`, żeby wybrać tekst.
-- Nazwa, która nie istnieje, renderuje się jako pusta, bez błędu.
+| Zasada | Szczegóły |
+| --- | --- |
+| Tylko wbudowane filtry Opero | Filtry szablonów organizacji i filtry rozszerzeń, także twojej paczki, nie są dostępne. |
+| `{% render %}` wskazuje blok paczki | Wpisz jego zainstalowany klucz jako tekst w cudzysłowie: `{% render 'x_<key>_<block>', name: value %}`. Klucz innego bloku daje `block.render_not_own`; klucz, który nie jest tekstem w cudzysłowie, daje `block.reference_not_literal`. |
+| `{% include %}` jest traktowane jak `{% render %}` | Obowiązują te same dwa sprawdzenia. |
+| Renderowany blok czyta argumenty jako dane wejściowe | Każdy argument to `inputs.<name>`. Renderowany blok nie uruchamia zapytań. |
+| Bloki renderują się nawzajem na trzech poziomach | Głębiej daje `block.invalid`; cykl daje `block.render_cycle`. |
+| Jeden język | HTML nie jest tłumaczony. Wybieraj teksty według `actor.locale`. |
+| Nazwa, która nie istnieje, renderuje się jako pusta | Nie ma błędu. |
 
 ## Przyciski, które uruchamiają akcje [#buttons-that-run-actions]
 
-Przycisk z `data-opero-action="run-action"` uruchamia akcję paczki udostępnioną blokom (`expose.blockAction`) dla rekordu, który pokazuje strona, albo bez rekordu na stronie własnej. `data-action` podaje jej końcowy klucz, `x-<key>.<action>`:
+Przycisk z `data-opero-action="run-action"` uruchamia akcję paczki, która ma [`expose.blockAction`](/docs/pl/developer/extensions/reference/member-actions#exposeblockaction). Akcja działa dla rekordu, który pokazuje strona, albo bez rekordu na stronie własnej.
 
 ```html title="blocks/parcel-card/block.html"
 {% if extension_actions['x-parcels.track_parcel'] %}
@@ -246,25 +321,26 @@ Przycisk z `data-opero-action="run-action"` uruchamia akcję paczki udostępnion
 {% endif %}
 ```
 
-| Atrybut | Znaczenie |
-| --- | --- |
-| `data-action` | `x-<key>.<action>`, wypisany wprost. Musi wskazywać akcję tej paczki z `expose.blockAction` (`block.unknown_action`). |
-| `data-input` | Opcjonalny. Dane wejściowe akcji jako obiekt JSON: `data-input='{"note": "{{ inputs.note }}"}'`. Sprawdzane względem pól wejściowych akcji w chwili naciśnięcia przycisku. |
-| `data-confirm` | Opcjonalny. Pytanie, na które członek odpowiada przed uruchomieniem akcji. |
+| Atrybut | Wymagany | Znaczenie |
+| --- | --- | --- |
+| `data-opero-action` | Tak | `run-action`, wpisane wprost. |
+| `data-action` | Tak | Końcowy klucz akcji, `x-<key>.<action>`, wpisany wprost, bez Liquid. Musi wskazywać akcję tej paczki z `expose.blockAction`. |
+| `data-input` | Nie | Dane wejściowe akcji jako obiekt JSON: `data-input='{"note": "{{ inputs.note }}"}'`. Sprawdzane względem pól wejściowych akcji w chwili naciśnięcia przycisku. |
+| `data-confirm` | Nie | Pytanie, na które członek odpowiada przed uruchomieniem akcji. |
 
-`extension_actions['<key>']` ma wartość `true`, gdy oglądający może uruchomić akcję, a `false` w przeciwnym razie, więc blok może dla niego pominąć przycisk. Opero sprawdza to ponownie po naciśnięciu przycisku. Kto może uruchomić akcję, opisuje strona [Akcje bloków i polecenia rekordów](/docs/pl/developer/extensions/reference/member-actions#who-may-use-them).
+`extension_actions['<key>']` ma wartość `true`, gdy oglądający może uruchomić akcję, a `false` w przeciwnym razie, więc blok może pominąć przycisk. Opero sprawdza to ponownie po naciśnięciu przycisku. Zobacz [Kto może ich używać](/docs/pl/developer/extensions/reference/member-actions#who-may-use-them).
 
-Gdy akcja się zakończy, jej wynik trafia do bloku:
+Gdy akcja się zakończy:
 
 - główny element bloku dostaje zdarzenie `opero:action-done`, a `event.detail` zawiera `{ action, output, message }`;
 - tekst `message` w wyniku jest pokazywany członkowi;
-- potem blok jest odświeżany.
+- blok jest odświeżany.
 
-Przy niepowodzeniu członek widzi jego komunikat. Blok paczki może uruchamiać tylko akcje swojej paczki: pozostałe akcje bloków własnych są odrzucane. `run-rule` daje `block.rule_unsupported`, a `open-form`, `set-field` i `<opero-rating>` dają `block.form_unsupported`.
+Przy niepowodzeniu członek widzi jego komunikat. Blok paczki uruchamia tylko akcje swojej paczki. `run-rule` daje `block.rule_unsupported`. `open-form`, `set-field` i `<opero-rating>` dają `block.form_unsupported`.
 
 ## Skrypt [#the-script]
 
-Skrypt bloku działa w przeglądarce oglądającego po każdym renderowaniu bloku. Wymaga `permissions.pageScript` w `extension.yaml`, z uzasadnieniem, które administrator czyta przed instalacją:
+Skrypt bloku działa w przeglądarce oglądającego po każdym renderowaniu bloku. Wymaga `permissions.pageScript` w `extension.yaml`, z powodem, który administrator czyta przed instalacją:
 
 ```yaml title="extension.yaml"
 permissions:
@@ -272,7 +348,7 @@ permissions:
     reason: The parcel card keeps the carrier's last answer on screen while the page is open.
 ```
 
-Jak każdy skrypt paczki jest modułem z jedną funkcją `export default`. Funkcja dostaje `ctx`, kontekst bloku:
+Skrypt jest modułem z jedną funkcją `export default`, bez `import` i bez innego `export`. Zasady modułu opisuje strona [Skrypty](/docs/pl/developer/extensions/reference/scripts). Funkcja dostaje `ctx`, kontekst bloku:
 
 ```js title="blocks/parcel-card/block.js"
 /** @type {import('../../.opero/types').Block} */
@@ -294,15 +370,30 @@ export default function parcelCard(ctx) {
 | `ctx.dom.root`, `ctx.dom.querySelector(…)` | Znaczniki bloku i wyszukiwanie w nich. Po każdym odświeżeniu znaczniki są nowe. |
 | `ctx.inputs`, `ctx.data.queries` | Dane wejściowe i wyniki zapytań użyte przy renderowaniu na serwerze. |
 | `ctx.state` | `get`, `set`, `has`, `delete`, `keys`: wartości zachowywane między odświeżeniami bloku, dopóki strona jest otwarta. |
-| `ctx.actions.run('run-action', { action, input })` | Uruchamia akcję bloku ze skryptu. Zwraca `{ outcome, output, message }`, a przy niepowodzeniu jest odrzucane z jego komunikatem. Klucz musi być wypisany w skrypcie jako cały tekst. |
+| `ctx.actions.run('run-action', { action, input })` | Uruchamia akcję bloku. Zwraca `{ outcome, output, message }`, a przy niepowodzeniu jest odrzucane z jego komunikatem. |
 | `ctx.record`, `ctx.user` | Rekord strony (zapisane wartości) i oglądającego. |
 | `ctx.notifications` | `success`, `warning`, `error`: komunikat dla oglądającego. |
 
 Funkcja może zwrócić funkcję, która sprząta przed kolejnym uruchomieniem. Skrypt nie ma dostępu do `document`, `window`, timerów ani sieci. `.opero/types` deklaruje `Block`, typ tej funkcji.
 
+### Akcje uruchamiane przez skrypt [#actions-a-script-runs]
+
+Opero znajduje `actions.run(…)` w skrypcie jako tekst, nie przez jego uruchomienie. Zapisz wywołanie tak, żeby tekst wskazywał akcję:
+
+| Zasada | W przeciwnym razie |
+| --- | --- |
+| Pierwszy argument to tekst w cudzysłowie, `'run-action'`. | `block.reference_not_literal` |
+| Drugi argument to literał obiektu zapisany w wywołaniu. | `block.unknown_action` |
+| `action:` to tekst w cudzysłowie, `'x-<key>.<action>'`, a nie zmienna. | `block.unknown_action` |
+| `action:` stoi przed każdym zagnieżdżonym obiektem, takim jak `input: { … }`. | `block.unknown_action` |
+
+```js
+await ctx.actions.run('run-action', { action: 'x-parcels.track_parcel', input: { note } });
+```
+
 ## Testy renderowania [#render-tests]
 
-Każdy blok ma `tests.yaml` z 1 do 20 przypadkami renderowania. Opero renderuje każdy przypadek przy przesłaniu, a `opero-ext test` robi to na serwerze, po testach akcji. `opero-ext validate` sprawdza tylko ich kształt.
+Test renderowania renderuje blok z danych wejściowych i wierszy podanych w przypadku i sprawdza teksty w HTML. Każdy blok ma plik testów z 1 do 20 przypadkami. Opero renderuje każdy przypadek przy przesłaniu, a `opero-ext test` robi to na serwerze, po testach akcji. `opero-ext validate` sprawdza tylko ich kształt.
 
 ```yaml title="blocks/parcel-list/tests.yaml"
 - name: lists the parcels of the chosen status
@@ -320,45 +411,71 @@ Każdy blok ma `tests.yaml` z 1 do 20 przypadkami renderowania. Opero renderuje 
   type={{
     name: {
       type: 'string',
-      description: 'Pokazywana w wynikach.',
+      description: 'Pokazywana w wynikach, od 1 do 200 znaków.',
       required: true,
     },
     inputs: {
-      type: 'object',
-      description: 'Wartości, które wypełnia umieszczenie. Typowane i uzupełniane wartościami domyślnymi jak na stronie.',
+      type: 'map',
+      description: 'Wartości, które wypełnia umieszczenie, według klucza danych wejściowych. Typowane i uzupełniane wartościami domyślnymi jak na stronie. Każdy klucz to dane wejściowe bloku.',
+      default: '{}',
     },
     queries: {
-      type: '{ <key>: rows }',
-      description: 'Wiersze zwracane przez każde zapytanie. Zapytanie pominięte w przypadku nie zwraca wierszy.',
+      type: '{ <key>: object[] }',
+      description: 'Wiersze zwracane przez każde zapytanie. Każdy klucz to klucz z queries bloku. Zapytanie pominięte w przypadku nie zwraca wierszy.',
+      default: '{}',
     },
     records: {
-      type: '{ <key>: rows }',
-      description: 'Wiersze zwracane przez każdy odczyt rekordów. Odczyt pominięty w przypadku nie zwraca wierszy.',
+      type: '{ <key>: object[] }',
+      description: 'Wiersze zwracane przez każdy odczyt rekordów. Każdy klucz to klucz z records bloku. Odczyt pominięty w przypadku nie zwraca wierszy.',
+      default: '{}',
     },
     record: {
       type: '{ type, id, object? }',
-      description: 'Rekord, który pokazuje strona: record.id w Liquid. type to custom_record, contractor, sales_invoice, cost_invoice, budget albo helpdesk_ticket; object wskazuje obiekt paczki.',
+      description: 'Rekord, który pokazuje strona: record.id w Liquid. Zobacz Rekord przypadku.',
+      default: 'bez rekordu',
     },
     extensionActions: {
       type: '{ <klucz akcji>: boolean }',
-      description: 'Czy oglądający może uruchomić każdą akcję bloku, którą blok wskazuje. false, gdy pominięte.',
+      description: 'Czy oglądający może uruchomić każdą akcję bloku. Każdy klucz to x-<key>.<action>, które wskazuje przycisk run-action albo wywołanie w skrypcie bloku.',
+      default: 'false dla każdej',
     },
     contains: {
       type: 'string[]',
-      description: 'Teksty, które musi zawierać wyrenderowany HTML.',
+      description: 'Do 50 niepustych tekstów, które musi zawierać wyrenderowany HTML.',
     },
     notContains: {
       type: 'string[]',
-      description: 'Teksty, których nie może zawierać. Przypadek ma contains, notContains albo oba.',
+      description: 'Do 50 niepustych tekstów, których nie może zawierać. Przypadek ma contains, notContains albo oba.',
     },
   }}
 />
 
-Nic nie jest odczytywane ani uruchamiane: żadne zapytanie, odczyt rekordów ani skrypt. Bloki paczki renderowane przez `{% render %}` działają. Przypadek kończy się błędem `test.render_mismatch` przy tekście, który się nie zgadza, albo `test.render_failed`, gdy szablonu nie da się wyrenderować, na przykład bo używa filtra spoza wbudowanych filtrów Opero. Przypadki renderowania wliczają się do 200 testów paczki i dzielą jej 60 sekund.
+### Rekord przypadku [#the-record-of-a-case]
+
+<TypeTable
+  type={{
+    type: {
+      type: 'string',
+      description: 'custom_record, contractor, sales_invoice, cost_invoice, budget albo helpdesk_ticket.',
+      required: true,
+    },
+    id: {
+      type: 'string',
+      description: 'Identyfikator rekordu, niepusty.',
+      required: true,
+    },
+    object: {
+      type: 'string',
+      description: 'Dla custom_record: obiekt paczki, wskazany kluczem.',
+    },
+  }}
+/>
+
+Nic nie jest odczytywane ani uruchamiane: żadne zapytanie, odczyt rekordów ani skrypt. Bloki paczki renderowane przez `{% render %}` działają. Przypadki renderowania wliczają się do 200 testów paczki i dzielą jej 60 sekund; zobacz [Testy](/docs/pl/developer/extensions/reference/tests).
 
 ## Zainstalowany blok [#the-installed-block]
 
-Blok jest instalowany jako zarządzany blok własny z kluczem `x_<key z _>_<block>`. Organizacja umieszcza go i wypełnia jego dane wejściowe, ale nie może go zmienić ani zarchiwizować, a jej własne bloki nie mogą używać kluczy zaczynających się od `x_`. Gdy rozszerzenie jest wyłączone, blok pokazuje komunikat zamiast swojego HTML i nie uruchamia zapytań. Zobacz [Zasoby zarządzane](/docs/pl/extensions/after-install#managed-assets).
+Blok jest instalowany jako zarządzany blok własny (Custom Block) organizacji, z kluczem `x_<key z _>_<block>`. Organizacja umieszcza go i wypełnia jego dane wejściowe. Nie może go zmienić ani zarchiwizować, a jej własne bloki nie mogą używać kluczy zaczynających się od `x_`. Gdy rozszerzenie jest wyłączone, blok pokazuje komunikat zamiast swojego HTML i nie uruchamia zapytań. Zobacz [Zasoby zarządzane](/docs/pl/extensions/after-install#managed-assets).
 
 ## Aktualizacje [#upgrades]
 
@@ -370,29 +487,40 @@ Blok jest instalowany jako zarządzany blok własny z kluczem `x_<key z _>_<bloc
 | Usunięto akcję bloku, którą wskazuje jeden z własnych bloków organizacji | Zablokowane, dopóki ten blok się nie zmieni. | `block_action.in_use` |
 | Blok po raz pierwszy prosi o skrypty na stronach | Przegląd pokazuje to jako nowe, do akceptacji przez administratora. | |
 
-Odinstalowanie archiwizuje bloki; ich umieszczenia zostają i pokazują, że rozszerzenie usunięto, a ponowna instalacja przywraca te same bloki. Co widzi administrator, opisuje strona [Aktualizacja i odinstalowanie](/docs/pl/extensions/upgrade-and-uninstall#what-a-new-version-can-change).
+Odinstalowanie archiwizuje bloki. Ich umieszczenia zostają i pokazują, że rozszerzenie usunięto. Ponowna instalacja przywraca te same bloki. Co widzi administrator, opisuje strona [Aktualizacja i odinstalowanie](/docs/pl/extensions/upgrade-and-uninstall#what-a-new-version-can-change).
 
 ## Tłumaczenia [#translations]
 
-`label` i `description` bloku trafiają do `blocks.<block>`. Jego HTML nie jest tłumaczony: wybieraj teksty według `actor.locale`. Zobacz [Tłumaczenia](/docs/pl/developer/extensions/reference/translations#translatable-keys).
+| Klucz w `locales/<język>.yaml` | Tekst |
+| --- | --- |
+| `blocks.<block>.label` | `label` |
+| `blocks.<block>.description` | `description` |
+
+Etykiety danych wejściowych i HTML nie są tłumaczone. Zobacz [Tłumaczenia](/docs/pl/developer/extensions/reference/translations).
 
 ## Problemy [#problems]
 
 | Kod | Przyczyna | Rozwiązanie |
 | --- | --- | --- |
-| `block.invalid` | Nieznany klucz, klucz o złej strukturze, plik spoza folderu bloku albo przekraczający swój rozmiar, bloki renderujące się nawzajem głębiej niż na trzech poziomach albo więcej niż 50 bloków. | Popraw klucz albo plik wskazany w komunikacie. |
+| `block.invalid` | Nieznany klucz, klucz o złej strukturze, nazwa pliku, która nie wskazuje pliku w folderze bloku, plik skryptu, którego nie ma w paczce, plik przekraczający swój rozmiar, bloki renderujące się nawzajem głębiej niż na trzech poziomach albo więcej niż 50 bloków. | Popraw klucz albo plik wskazany w komunikacie. |
+| `manifest.missing_file` | Pliku `html`, `css` albo `tests` nie ma w paczce. | Dodaj plik albo popraw jego nazwę. |
+| `name.duplicate` | Dwa bloki paczki mają tę samą nazwę `block`. | Zmień nazwę jednego. |
 | `block.name_too_long` | Klucz po instalacji `x_<key z _>_<block>` ma ponad 64 znaki. | Skróć nazwę bloku. |
-| `block.test_missing` | Blok bez przypadku renderowania. | Dodaj przypadek do jego `tests.yaml`. |
-| `block.unknown_query` | Zapytanie, którego paczka nie ma. | Popraw nazwę albo dodaj zapytanie. |
+| `block.unknown_query` | `queries.<key>.query` wskazuje zapytanie, którego paczka nie ma. | Popraw nazwę albo dodaj zapytanie. |
 | `block.unknown_object` | Odczyt rekordów albo dane wejściowe typu rekord wskazują obiekt, którego paczka nie ma. | Popraw klucz albo dodaj obiekt. |
-| `block.unknown_action` | `data-action` nie wskazuje żadnej akcji paczki udostępnionej blokom. | Dodaj do akcji `expose.blockAction` albo popraw klucz. |
-| `block.reference_not_literal` | Klucz akcji albo renderowanego bloku zbudowany z szablonu. | Wpisz klucz wprost. |
-| `block.render_not_own` | `{% render %}` wskazuje blok, który nie należy do paczki. | Renderuj tylko klucze `x_<key z _>_<block>` paczki. |
+| `block.unknown_action` | Przycisk `run-action` albo wywołanie w skrypcie nie wskazuje żadnej akcji paczki z `expose.blockAction` albo nie wskazuje żadnej akcji. | Dodaj do akcji `expose.blockAction` albo popraw klucz. |
+| `block.reference_not_literal` | Nazwa akcji, klucz akcji albo klucz renderowanego bloku jest zbudowany przez Liquid albo nie jest tekstem w cudzysłowie. | Wpisz go wprost. |
+| `block.render_not_own` | `{% render %}` albo `{% include %}` wskazuje blok, który nie należy do paczki. | Renderuj tylko klucze `x_<key z _>_<block>` paczki. |
 | `block.render_cycle` | Bloki paczki renderują się nawzajem w kółko. | Przerwij cykl. |
-| `block.rule_unsupported` | Przycisk `run-rule`. | Uruchom akcję paczki przez `run-action`. |
+| `block.rule_unsupported` | Przycisk albo wywołanie w skrypcie z `run-rule`. | Uruchom akcję paczki przez `run-action`. |
 | `block.form_unsupported` | `open-form`, `set-field` albo `<opero-rating>`. | Zmieniaj rekord akcją bloku. |
 | `block.script_undeclared` | Blok ze skryptem w paczce bez `permissions.pageScript`. | Zadeklaruj je, z powodem. |
 | `permissions.unused_page_script` | `permissions.pageScript` w paczce, której bloki nie mają skryptu. | Usuń je. |
+| `script.invalid` | Skrypt jest pusty, nie ma wiersza zaczynającego się od `export default` albo ma ich kilka, albo ma `import` lub inny `export`. | Napisz jedną funkcję `export default`. |
+| `script.not_built` | `script` wskazuje plik `.ts`, a jego `.js` nie ma w paczce. | Spakuj paczkę przez `opero-ext pack`, które zapisuje `.js`. |
+| `block.test_missing` | Plik testów nie ma żadnego przypadku. | Dodaj przypadek. |
+| `test.invalid` | Przypadek z nieznanym kluczem albo kluczem o złej strukturze, bez `contains` i bez `notContains`, z kluczem danych wejściowych, zapytania, odczytu albo akcji, którego blok nie ma, albo więcej niż 20 przypadków. | Popraw przypadek wskazany w komunikacie. |
+| `test.render_mismatch` | Wyrenderowany przypadek nie ma tekstu z `contains` albo ma tekst z `notContains`. | Popraw blok albo przypadek. |
+| `test.render_failed` | Szablonu przypadku nie udało się wyrenderować, na przykład bo używa filtra spoza wbudowanych filtrów Opero. | Popraw szablon. |
 | `block.adopts_existing` | W przeglądzie instalacji: istnieje blok o tym kluczu, który nie należy do rozszerzenia. Blokuje instalację. | Zmień nazwę bloku albo poproś organizację o zmianę nazwy jej bloku. |
 | `block.save_validation` | W przeglądzie instalacji: bloku nie da się zapisać jako bloku własnego. Blokuje instalację. | Popraw blok zgodnie z komunikatem. |
-| `test.render_mismatch`, `test.render_failed` | Przypadek renderowania znalazł niepasujący tekst albo szablon się nie wyrenderował. | Zobacz [Testy renderowania](#render-tests). |

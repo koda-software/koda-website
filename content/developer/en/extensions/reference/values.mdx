@@ -1,0 +1,205 @@
+---
+title: Values
+description: Look up every value a rule file template and a script can read, where a secret may stand, and the input a schedule or a webhook passes.
+---
+
+An action reads values in two ways. A [rule file](/docs/en/developer/extensions/reference/rule-files) reads them with templates, such as `{{ trigger.data.email }}`. A [script](/docs/en/developer/extensions/reference/scripts) reads them from its one argument, such as `input.email`. This page is the one list of those values, in both forms.
+
+## Side by side
+
+| Value | In a rule file template | In a script |
+| --- | --- | --- |
+| The action's input | `{{ trigger.data.<field> }}` | `input.<field>` |
+| The extension's [settings](/docs/en/developer/extensions/reference/settings), defaults applied | `{{ trigger.settings.<field> }}` | `settings.<field>` |
+| An earlier step's result | `{{ <contextKey>.… }}` | `context.<contextKey>.…` |
+| The [record](#record-company-user-and-organization) a member's action runs for | `{{ trigger.record.id }}` | `record.id` |
+| The [company](#record-company-user-and-organization) | `{{ company.id }}` | `company.id` |
+| The [user](#record-company-user-and-organization) the run acts for | `{{ trigger.user.email }}` | `user.email` |
+| The [organization](#record-company-user-and-organization) | `{{ organization.name }}` | `context.organization.name` |
+| A [connection secret](#secrets) | `{{ connection.<field> }}` | Not available |
+| A [member's token or secret](#secrets) | `{{ userConnection.<field> }}` | Not available |
+| The action's result | What the rule leaves under the context key `output` | The return value of the action script |
+
+The input of an action a schedule or a webhook runs is filled in by Opero. See [Schedule input](#schedule-input) and [Webhook input](#webhook-input).
+
+Settings are never secret, so they may stand anywhere. In a package without `settings.yaml`, `settings` is `{}`.
+
+Inside an action, templates get Opero's built-in filters only. Filters of this package, of other extensions and of the organization's own scripts are not available.
+
+## Record, company, user and organization
+
+| Template | Script | Type | Holds |
+| --- | --- | --- | --- |
+| `trigger.record.type` | `record.type` | text | `custom_record`, or a built-in type such as `contractor`. |
+| `trigger.record.id` | `record.id` | text | The record's id. |
+| `trigger.record.moduleKey`, `trigger.record.objectKey` | `record.moduleKey`, `record.objectKey` | text | The module and object of a custom record. Absent for a built-in type. |
+| `company.id` | `company.id` | text | The company the run is for. |
+| `trigger.user.id` | `user.id` | text | The user the run acts for. A system run has the system user. |
+| `trigger.user.email` | `user.email` | text | The user's email address. |
+| `trigger.user.firstName`, `trigger.user.lastName` | `user.firstName`, `user.lastName` | text or null | The user's name. |
+| `organization.id`, `organization.name`, `organization.slug` | `context.organization.id`, `.name`, `.slug` | text | The organization the extension is installed in. |
+
+The record is set only in a run a [block action or record command](/docs/en/developer/extensions/reference/member-actions) starts. In any other run the template is empty and `record` is `null`. The record comes by reference: its id and type, never its fields. Read the fields with a [data step](/docs/en/developer/extensions/reference/data-steps) first.
+
+In a run without a company, `{{ company.id }}` is empty and `company` is `undefined`.
+
+## Secrets
+
+A secret is put into a **Call Webhook** request as it is sent, and nowhere else. `{{ connection.<field> }}` names a credential field of the [connection](/docs/en/developer/extensions/reference/connection-and-secrets). `{{ userConnection.<field> }}` names a value of the [member's own connection](/docs/en/developer/extensions/reference/member-connections): `accessToken`, `refreshToken` or a `secret` output of `afterConnect`. An action that uses `userConnection` is a member action.
+
+Both placeholders follow the same rules.
+
+| Place in a **Call Webhook** step | Allowed |
+| --- | --- |
+| A header value, `headers.<name>` | Yes |
+| The URL query, as the value of a parameter: `?key={{ connection.key }}` | Yes |
+| The URL query, as a parameter name or without `=` before it | No |
+| The URL after `#` | No |
+| The URL path | Only with `secretsInBody: true` in `connection.yaml` |
+| The body, at any depth | Only with `secretsInBody: true` in `connection.yaml` |
+| A key of the config, such as a header name | No |
+| Any other step, a step's `name` or `contextKey` | No |
+
+The placeholder must be bare:
+
+| Written | Result |
+| --- | --- |
+| `{{ connection.token }}`, `{{- connection.token -}}` | Accepted. |
+| `Bearer {{ connection.token }}` | Accepted: text around the placeholder is fine. |
+| `{{ connection.token \| upcase }}` | Refused: no filter. |
+| `{% if connection.token %}`, `{% assign t = connection.token %}` | Refused: no tag may name it. |
+| Inside `{% capture %}`, `{% raw %}` or `{% comment %}` | Refused. |
+| `{{ connection.unknown }}` | Refused: not a field of any connection method. |
+| `{{ userConnection.expiresAt }}` | Refused: the value exists at run time, but a rule may not name it. |
+
+A placeholder in a wrong place is `connection.placeholder_position`, one that is not bare is `connection.placeholder_not_bare`, and an unknown field is `connection.unknown_field`. The same codes report a misused `userConnection`. Without a connection, `connection.*` is `connection.undeclared`. Without a member connection, `userConnection.*` is `rule.connection_unsupported`.
+
+A script never sees a secret, not even in `context`. A script that needs a service's answer reads it from the context, under the context key of the **Call Webhook** step that called the service.
+
+To send the connection as HTTP Basic without a placeholder, see [`auth`](/docs/en/developer/extensions/reference/rule-files#call-webhook-urls). In a test, the placeholders take the values the case gives under `connection` and `userConnection`.
+
+## Schedule input
+
+An action a [schedule](/docs/en/developer/extensions/reference/schedules) runs gets this input. Read it as `{{ trigger.data.<path> }}` or `input.<path>`.
+
+| Path | Type | Holds |
+| --- | --- | --- |
+| `subject.kind` | text | `installation`, `company` or `userConnection`: what this run is for. |
+| `subject.companyId` | text or null | The company of the run. `null` for `installation`, and for a member whose connection has no company field. |
+| `subject.userId` | text | `userConnection` only: the member. |
+| `subject.credentialId` | text | `userConnection` only: the member's connection. |
+| `subject.config` | object | `userConnection` only: what the member filled in, the `config` of `member.yaml`. |
+| `subject.meta` | object | `userConnection` only: what `afterConnect` stored as `meta`. Never a secret. |
+| `lastSucceededAt` | text or null | The ISO time of the subject's last successful run. `null` before the first. |
+| `firstRun` | boolean | `true` until the subject's first successful run. |
+
+## Webhook input
+
+An action a [webhook](/docs/en/developer/extensions/reference/hooks) runs declares no `input`. It gets this input, read as `{{ trigger.data.<path> }}` or `input.<path>`.
+
+| Path | Type | Holds |
+| --- | --- | --- |
+| `hook` | text | The name of the webhook that received the request. |
+| `request.method` | text | One of the webhook's `methods`. |
+| `request.headers` | object of texts | The request headers Opero lets through, names in lower case. Never `authorization`, cookies or a shared secret. |
+| `request.query` | object | The query parameters. Each is a text, or a list of texts when it is repeated. |
+| `request.body` | any or null | The parsed JSON body. `null` when there is no body or it is not JSON. |
+| `request.rawBody` | text or null | The body as text when it was not parsed as JSON. |
+| `subject.kind` | text | `installation` or `company`: what the called URL is for. |
+| `subject.companyId` | text or null | The company of the URL. `null` for `installation`. |
+| `deliveryId` | text | The id of this delivery. |
+
+A webhook's `body` field list types `request.body` in scripts. The body itself is never checked against it.
+
+## Action scripts and step scripts
+
+Both receive the same argument, `{ input, settings, company, user, record, context }`. The keys are described under [Scripts](/docs/en/developer/extensions/reference/scripts#the-argument).
+
+| Script | `context` holds | Its return value |
+| --- | --- | --- |
+| Action script, `run: run.js` | The run's context, with no earlier steps | The action's result |
+| Step script, `code: { $file: step.js }` | The results of the steps before it, under their context keys | The step's result, under its `contextKey` |
+
+A script of a package gets no data helpers. It cannot read or write records, run queries or send notifications.
+
+## Filter arguments
+
+A [template filter](/docs/en/developer/extensions/reference/filters) is a script too, but it does not receive the argument above. It gets three:
+
+| Argument | Holds |
+| --- | --- |
+| `value` | The value piped into the filter. |
+| `args` | The filter's arguments, as an array. |
+| `context` | The values of the template that uses the filter. |
+
+So `{{ order.number | x_shipping_ext_trackingurl: "ups" }}` calls the filter with `value` the order number and `args` `["ups"]`.
+
+## The same action twice
+
+This action trims and lower-cases an email address and greets the person with the `greeting` setting. Both versions take the same input, give the same result and share one test file.
+
+```yaml title="settings.yaml"
+groups:
+  - group: texts
+    label: Texts
+    fields:
+      greeting: { type: text, label: Greeting, default: Hello }
+```
+
+```yaml title="actions/tidy/action.yaml"
+action: tidy
+label: Tidy
+description: Lower-cases an email address and greets the person.
+input:
+  email: { type: text, label: Email, required: true }
+  name: { type: text, label: Name, required: true }
+output:
+  email: { type: text, label: Email }
+  greeting: { type: text, label: Greeting }
+run: rule.yaml   # or run.js
+tests: tests.yaml
+```
+
+<Tabs items={['Rule file', 'Script']}>
+<Tab value="Rule file">
+
+```yaml title="actions/tidy/rule.yaml"
+entryStepId: tidy
+steps:
+  - id: tidy
+    type: SAVE_TO_CONTEXT
+    name: Tidy
+    contextKey: output
+    config:
+      value:
+        email: "{{ trigger.data.email | trim | lowercase }}"
+        greeting: "{{ trigger.settings.greeting }}, {{ trigger.data.name }}!"
+edges: []
+```
+
+</Tab>
+<Tab value="Script">
+
+```js title="actions/tidy/run.js"
+export default function tidy({ input, settings }) {
+  return {
+    email: input.email.trim().toLowerCase(),
+    greeting: settings.greeting + ', ' + input.name + '!',
+  };
+}
+```
+
+</Tab>
+</Tabs>
+
+```yaml title="actions/tidy/tests.yaml"
+- name: the email is trimmed and lower-cased
+  input: { email: "  Ada@Example.COM ", name: Ada }
+  returns: { email: ada@example.com, greeting: "Hello, Ada!" }
+- name: the greeting setting is used
+  input: { email: ada@example.com, name: Ada }
+  settings: { greeting: Hi }
+  returns: { email: ada@example.com, greeting: "Hi, Ada!" }
+```
+
+The rule file leaves its result under the context key `output`; the script returns it. A template is enough for a value like this. Write a script when the work is more than a template can say, such as arithmetic or reshaping a list.

@@ -1,9 +1,9 @@
 ---
 title: Skrypty
-description: Pisz skrypty paczki rozszerzenia w JavaScripcie albo TypeScripcie, z kształtem modułu, argumentem każdego rodzaju skryptu i generowanymi typami.
+description: Pisz skrypty paczki w JavaScripcie albo TypeScripcie i sprawdź zasady modułu, argument każdego rodzaju skryptu oraz generowane typy.
 ---
 
-Skrypt to moduł JavaScript albo TypeScript z dokładnie jedną funkcją `export default`, bez `import` i bez innych eksportów. Działa samodzielnie w piaskownicy, bez dostępu do sieci i bazy danych. Skryptów używają akcje, kroki plików reguł, filtry szablonów i bloki; na skrypcie opiera się [Krok, który tylko liczy](/docs/pl/developer/extensions/calculating-step).
+Skrypt to moduł JavaScript albo TypeScript z dokładnie jedną funkcją `export default`, bez `import` i bez innych eksportów. Działa samodzielnie w piaskownicy, bez dostępu do sieci i bazy danych. Skryptów używają akcje, kroki plików reguł, filtry szablonów i bloki. Na skrypcie opiera się [Krok, który tylko liczy](/docs/pl/developer/extensions/calculating-step).
 
 <Tabs items={['JavaScript', 'TypeScript']}>
 <Tab value="JavaScript">
@@ -41,20 +41,20 @@ export default run;
 </Tab>
 </Tabs>
 
-Napisz `export default function name(…)` albo stałą, a po niej `export default name;`, tak jak robi to szkielet.
-
 ## Rodzaje skryptów [#kinds-of-script]
 
 | Skrypt | Wskazuje go | Dostaje | Zwraca |
 | --- | --- | --- | --- |
-| Skrypt akcji | `run: run.js` w `action.yaml` | Argument opisany niżej | Wynik akcji. Może być `async`. |
-| Skrypt kroku | `code: { $file: step.js }` w pliku reguły | Argument opisany niżej | Wynik kroku, pod jego `contextKey`. Może być `async`. |
-| Skrypt filtra | `script` w `filter.yaml` | `(value, args, context)` | Przefiltrowaną wartość, od razu: nie `async`. Zobacz [Filtry szablonów](/docs/pl/developer/extensions/reference/filters#the-function). |
-| Skrypt bloku | `script` w `block.yaml` | `ctx`, w przeglądarce oglądającego. Zobacz [Bloki](/docs/pl/developer/extensions/reference/blocks#the-script). | Nic albo funkcję, która sprząta przed kolejnym uruchomieniem bloku. |
+| Skrypt akcji | `run: run.js` w [`action.yaml`](/docs/pl/developer/extensions/reference/actions) | [Argument](#the-argument) | Wynik akcji. Może być `async`. |
+| Skrypt kroku | `code: { $file: step.js }` w [pliku reguły](/docs/pl/developer/extensions/reference/rule-files#script-files) | [Argument](#the-argument) | Wynik kroku, pod jego `contextKey`. Może być `async`. |
+| Skrypt filtra | `script` w [`filter.yaml`](/docs/pl/developer/extensions/reference/filters) | `(value, args, context)` | Przefiltrowaną wartość, od razu: nie `async`. |
+| Skrypt bloku | `script` w [`block.yaml`](/docs/pl/developer/extensions/reference/blocks) | `ctx`, w przeglądarce oglądającego | Nic albo funkcję, która sprząta przed kolejnym uruchomieniem bloku. |
+
+Akcja, której `run` wskazuje skrypt, jest instalowana jako reguła z jednym krokiem **Uruchom skrypt**.
 
 ## Argument [#the-argument]
 
-Skrypt akcji i skrypt kroku dostają jeden obiekt:
+Skrypt akcji i skrypt kroku dostają jeden obiekt. Strona [Wartości](/docs/pl/developer/extensions/reference/values) podaje każde pole w jego wnętrzu, obok jego nazwy w szablonie pliku reguły.
 
 <TypeTable
   type={{
@@ -68,11 +68,11 @@ Skrypt akcji i skrypt kroku dostają jeden obiekt:
     },
     company: {
       type: '{ id } | undefined',
-      description: 'Firma, dla której działa wywołująca reguła, albo brak.',
+      description: 'Firma, dla której działa uruchomienie, albo brak.',
     },
     user: {
       type: '{ id, email, firstName, lastName }',
-      description: 'Użytkownik, w imieniu którego działa uruchomienie. Uruchomienie systemowe ma użytkownika systemowego.',
+      description: 'Użytkownik, w imieniu którego działa uruchomienie. Uruchomienie systemowe ma użytkownika systemowego. firstName i lastName mogą być null.',
     },
     record: {
       type: '{ type, id, moduleKey?, objectKey? } | null',
@@ -85,8 +85,28 @@ Skrypt akcji i skrypt kroku dostają jeden obiekt:
   }}
 />
 
-<Callout title="Brak pomocników danych w paczce">
-Skrypt paczki nie może odczytywać ani zapisywać rekordów, uruchamiać zapytań ani wysyłać powiadomień: nie dostaje pomocników danych. To, czego potrzebuje, pobierz najpierw [krokiem danych](/docs/pl/developer/extensions/reference/data-steps) i odczytaj z `context`; jego wynik zapisz kolejnym krokiem.
+<Callout title="Bez sekretów i bez pomocników danych">
+Skrypt nigdy nie widzi sekretu połączenia ani tokenu członka. Nie może też odczytywać ani zapisywać rekordów, uruchamiać zapytań ani wysyłać powiadomień. To, czego potrzebuje, pobierz najpierw [krokiem danych](/docs/pl/developer/extensions/reference/data-steps) albo krokiem **Wywołaj webhook** i odczytaj z `context`.
+</Callout>
+
+## Zasady modułu [#module-rules]
+
+Opero czyta skrypt wiersz po wierszu. Nie parsuje JavaScriptu.
+
+| Zasada | Szczegół |
+| --- | --- |
+| Jeden domyślny eksport | Dokładnie jeden wiersz zaczyna się od `export default`, po którym stoi spacja albo koniec wiersza. |
+| Przyjmowane postacie | `export default function name(…) {`, `export default async function name(…) {`, `export default (…) => …` albo stała, a po niej `export default name;`. |
+| Odrzucane postacie | `export default(…)` i `export default{…}`: po tych słowach musi stać spacja. |
+| Żadnej innej instrukcji modułu | Żaden wiersz nie może zaczynać się od `import` ani `export`. Skrypt niczego nie importuje. |
+| Niepusty | Pusty plik jest odrzucany. Znacznik kolejności bajtów na początku jest pomijany. |
+| `await` na najwyższym poziomie | Dozwolone w skryptach akcji, kroków i bloków. Nie w skrypcie filtra. |
+| Skrypty filtrów odpowiadają od razu | W skrypcie filtra wiersz zapisany `export default async …` jest odrzucany. |
+
+Przesłanie nie sprawdza, czy domyślny eksport jest funkcją. Skrypt, który eksportuje coś innego, kończy się błędem przy uruchomieniu.
+
+<Callout type="warn" title="Kontrola modułu czyta wiersze">
+Wiersz wewnątrz literału szablonowego albo komentarza blokowego, który zaczyna się od `export` lub `import` w pierwszej kolumnie, jest odczytywany jako instrukcja modułu i odrzucany. Dodaj wcięcie do takich wierszy.
 </Callout>
 
 ## Błędy [#errors]
@@ -114,10 +134,13 @@ Gdy skrypt rzuci błąd w trakcie działania, krok zgłasza „Script execution 
 | `Action<'name'>` | Skryptu akcji. |
 | `StepScript<'name'>` | Skryptu kroku w pliku reguły tej akcji. |
 | `Filter` | Skryptu filtra. |
-| `Block` | Skryptu [bloku](/docs/pl/developer/extensions/reference/blocks#the-script), funkcji od `ctx`. Tylko w paczce z blokami. |
-| `Settings` | Ustawień rozszerzenia z `settings.yaml`. Pole z wartością domyślną nie jest opcjonalne. |
+| `Block` | Skryptu [bloku](/docs/pl/developer/extensions/reference/blocks), funkcji od `ctx`. Tylko w paczce z blokami. |
 | `ScriptArgument<'name'>` | Argumentu skryptów akcji. |
+| `Actions` | Wejścia i wyjścia każdej akcji. |
+| `Settings` | Ustawień rozszerzenia z `settings.yaml`. Pole z wartością domyślną nie jest opcjonalne. |
 | `Triggers` | Danych zdarzeń każdego wyzwalacza. |
+| `Hooks` | Każdego webhooka: jego akcji, metod, podmiotu i treści. |
+| `HookInput<'name'>` | [Wejścia](/docs/pl/developer/extensions/reference/values#webhook-input) akcji uruchamianej przez webhook. |
 
 W JavaScripcie użyj typu przez linię JSDoc, którą zapisuje szkielet, i sprawdź skrypty poleceniem:
 
@@ -125,11 +148,11 @@ W JavaScripcie użyj typu przez linię JSDoc, którą zapisuje szkielet, i spraw
 npx tsc -p jsconfig.json
 ```
 
-Pole z [pliku schematu](/docs/pl/developer/extensions/reference/actions#schema-files) nie ma typu.
+Pole z [pliku schematu](/docs/pl/developer/extensions/reference/fields#schema-files) nie ma typu.
 
 ## TypeScript [#typescript]
 
-Deskryptor może wskazywać plik `.ts`. `opero-ext` usuwa typy i pakuje obok niego plik `.js` z tymi samymi wierszami.
+Deskryptor może wskazywać plik `.ts`. `opero-ext` usuwa typy i pakuje obok niego plik `.js` z tymi samymi wierszami. Opero czyta tylko ten plik `.js`.
 
 Akceptowany jest tylko TypeScript, który staje się JavaScriptem po usunięciu typów:
 
@@ -139,16 +162,13 @@ Akceptowany jest tylko TypeScript, który staje się JavaScriptem po usunięciu 
 
 Problem z modułem, np. brak domyślnego eksportu, jest zgłaszany w pliku `.js` zbudowanym przez narzędzie. To, co odrzuca usuwanie typów, jest zgłaszane w pliku `.ts`.
 
-<Callout type="warn" title="Kontrola modułu czyta wiersze">
-Wiersz wewnątrz literału szablonowego albo komentarza blokowego, który zaczyna się od `export` lub `import` w pierwszej kolumnie, jest odczytywany jako instrukcja modułu i odrzucany. Dodaj wcięcie do takich wierszy.
-</Callout>
-
 ## Problemy [#problems]
 
 | Kod | Przyczyna | Rozwiązanie |
 | --- | --- | --- |
-| `script.invalid` | Żaden wiersz albo więcej niż jeden zaczyna się od `export default`, wiersz importuje lub eksportuje coś innego, plik jest pusty, domyślny eksport filtra jest `async` albo TypeScript nie daje się oczyścić z typów. | Zostaw jedną funkcję `export default` i żadnego innego `import` ani `export`. |
+| `script.invalid` | Żaden wiersz albo więcej niż jeden zaczyna się od `export default`, wiersz importuje lub eksportuje coś innego, plik jest pusty, skrypt filtra jest zapisany `export default async` albo TypeScript nie daje się oczyścić z typów. | Zostaw jedną funkcję `export default` i żadnego innego `import` ani `export`. |
 | `script.not_built` | Plik zip wskazuje skrypt `.ts` bez pliku `.js` obok niego. | Spakuj poleceniem `opero-ext pack`. |
 | `script.missing_file` | Skrypt `$file`, którego nie ma w paczce. | Dodaj plik albo popraw nazwę. |
 | `script.invalid_path` | Wartość `$file`, która nie jest plikiem `.js` ani `.ts` w folderze akcji. | Wskaż plik skryptu w tym folderze, względem niego. |
 | `manifest.missing_file` | `run` albo `script` filtra wskazuje plik `.js`, którego nie ma w paczce. | Dodaj plik albo popraw nazwę. |
+| `layout.invalid_path` | `run` albo `script` filtra wychodzi poza swój folder, ma ponad 200 znaków albo inne znaki. | Wskaż plik w folderze, względem niego. |

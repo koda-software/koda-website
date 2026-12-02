@@ -1,0 +1,311 @@
+---
+title: Kody błędów
+description: "Znajdź kod z opero-ext, przesłania, przeglądu instalacji, uruchomienia albo odrzuconego polecenia i stronę, która go wyjaśnia."
+---
+
+Wszystkie kody, które Opero i `opero-ext` zgłaszają dla rozszerzeń, pogrupowane według miejsca, w którym je spotkasz. Każdy wiersz na stronach poniżej mówi, co oznacza kod, i prowadzi do sekcji, która wyjaśnia przyczynę i sposób naprawy. Wszystkie problemy we wszystkich plikach są zgłaszane w jednym przebiegu. Jeśli masz już kod, znajdź go w sekcji [Wszystkie kody od A do Z](#all-codes-from-a-to-z) na tej stronie.
+
+## Gdzie szukać [#where-to-look]
+
+| Kiedy spotykasz kod | Strona |
+| --- | --- |
+| `opero-ext validate` albo przesłanie odrzuca paczkę | [Gdy paczka jest odrzucana](/docs/pl/developer/extensions/error-codes/upload#when-a-package-is-refused) |
+| Testy nie przechodzą przy przesłaniu albo w `opero-ext test` | [Gdy przy przesłaniu działają testy](/docs/pl/developer/extensions/error-codes/upload#when-the-tests-run-at-upload) |
+| Przegląd instalacji albo aktualizacji blokuje lub ostrzega | [W przeglądzie instalacji](/docs/pl/developer/extensions/error-codes/install#in-the-install-review) |
+| Krok kończy się błędem w trakcie działania | [W trakcie działania kroku](/docs/pl/developer/extensions/error-codes/runtime#while-a-step-runs) |
+| Członek uruchamia akcję bloku albo polecenie rekordu | [Gdy członek uruchamia akcję bloku albo polecenie rekordu](/docs/pl/developer/extensions/error-codes/runtime#when-a-member-runs-a-block-action-or-a-record-command) |
+| Reguła jest zapisywana | [Przy zapisie reguły](/docs/pl/developer/extensions/error-codes/runtime#when-a-rule-is-saved) |
+| Członek się łączy | [Gdy członek się łączy](/docs/pl/developer/extensions/error-codes/runtime#when-a-member-connects) |
+| Eksport coś pomija | [Gdy eksport coś pomija](/docs/pl/developer/extensions/error-codes/tools#when-an-export-leaves-something-out) |
+| Polecenie administratora jest odrzucane | [Gdy polecenie administratora jest odrzucane](/docs/pl/developer/extensions/error-codes/tools#when-an-administrators-command-is-refused) |
+| Kod zależy od tej instalacji Opero | [W tej instalacji](/docs/pl/developer/extensions/error-codes/tools#on-this-installation) |
+
+## Wszystkie kody od A do Z [#all-codes-from-a-to-z]
+
+Każdy kod prowadzi do sekcji strony, która go wymienia.
+
+| Kod | Gdzie |
+| --- | --- |
+| `action.cycle` | [Gdy paczka jest odrzucana: Logika](/docs/pl/developer/extensions/error-codes/upload#logic) |
+| `action.invalid` | [Gdy paczka jest odrzucana: Logika](/docs/pl/developer/extensions/error-codes/upload#logic) |
+| `action.member_outside_member_run` | [Gdy paczka jest odrzucana: Konfiguracja i dostęp](/docs/pl/developer/extensions/error-codes/upload#configuration-and-access) |
+| `action.missing_test` | [Gdy paczka jest odrzucana: Logika](/docs/pl/developer/extensions/error-codes/upload#logic) |
+| `action.permission_undeclared` | [Gdy paczka jest odrzucana: Z czego korzystają członkowie](/docs/pl/developer/extensions/error-codes/upload#what-members-use) |
+| `action.record_command_invalid` | [Gdy paczka jest odrzucana: Z czego korzystają członkowie](/docs/pl/developer/extensions/error-codes/upload#what-members-use) |
+| `action.record_command_unknown_field` | [Gdy paczka jest odrzucana: Z czego korzystają członkowie](/docs/pl/developer/extensions/error-codes/upload#what-members-use) |
+| `action.record_command_unknown_target` | [Gdy paczka jest odrzucana: Z czego korzystają członkowie](/docs/pl/developer/extensions/error-codes/upload#what-members-use) |
+| `action.run_invalid` | [Gdy paczka jest odrzucana: Logika](/docs/pl/developer/extensions/error-codes/upload#logic) |
+| `action.schema_invalid` | [Gdy paczka jest odrzucana: Logika](/docs/pl/developer/extensions/error-codes/upload#logic) |
+| `action.verify_uses_data` | [Gdy paczka jest odrzucana: Konfiguracja i dostęp](/docs/pl/developer/extensions/error-codes/upload#configuration-and-access) |
+| `archive.entry_too_large` | [Gdy paczka jest odrzucana: Paczka](/docs/pl/developer/extensions/error-codes/upload#the-package) |
+| `archive.invalid` | [Gdy paczka jest odrzucana: Paczka](/docs/pl/developer/extensions/error-codes/upload#the-package) |
+| `archive.invalid_path` | [Gdy paczka jest odrzucana: Paczka](/docs/pl/developer/extensions/error-codes/upload#the-package) |
+| `archive.too_large` | [Gdy paczka jest odrzucana: Paczka](/docs/pl/developer/extensions/error-codes/upload#the-package) |
+| `archive.too_many_entries` | [Gdy paczka jest odrzucana: Paczka](/docs/pl/developer/extensions/error-codes/upload#the-package) |
+| `archive.unsafe_path` | [Gdy paczka jest odrzucana: Paczka](/docs/pl/developer/extensions/error-codes/upload#the-package) |
+| `block.adopts_existing` | [W przeglądzie instalacji: Przy każdej instalacji](/docs/pl/developer/extensions/error-codes/install#on-any-install) |
+| `block.breaking_change` | [W przeglądzie instalacji: Przy aktualizacji](/docs/pl/developer/extensions/error-codes/install#on-an-upgrade) |
+| `block.form_unsupported` | [Gdy paczka jest odrzucana: Z czego korzystają członkowie](/docs/pl/developer/extensions/error-codes/upload#what-members-use) |
+| `block.invalid` | [Gdy paczka jest odrzucana: Z czego korzystają członkowie](/docs/pl/developer/extensions/error-codes/upload#what-members-use) |
+| `block.name_too_long` | [Gdy paczka jest odrzucana: Z czego korzystają członkowie](/docs/pl/developer/extensions/error-codes/upload#what-members-use) |
+| `block.reference_not_literal` | [Gdy paczka jest odrzucana: Z czego korzystają członkowie](/docs/pl/developer/extensions/error-codes/upload#what-members-use) |
+| `block.removed_placed` | [W przeglądzie instalacji: Przy aktualizacji](/docs/pl/developer/extensions/error-codes/install#on-an-upgrade) |
+| `block.render_cycle` | [Gdy paczka jest odrzucana: Z czego korzystają członkowie](/docs/pl/developer/extensions/error-codes/upload#what-members-use) |
+| `block.render_not_own` | [Gdy paczka jest odrzucana: Z czego korzystają członkowie](/docs/pl/developer/extensions/error-codes/upload#what-members-use) |
+| `block.rule_unsupported` | [Gdy paczka jest odrzucana: Z czego korzystają członkowie](/docs/pl/developer/extensions/error-codes/upload#what-members-use) |
+| `block.save_validation` | [W przeglądzie instalacji: Przy każdej instalacji](/docs/pl/developer/extensions/error-codes/install#on-any-install) |
+| `block.script_undeclared` | [Gdy paczka jest odrzucana: Z czego korzystają członkowie](/docs/pl/developer/extensions/error-codes/upload#what-members-use) |
+| `block.test_missing` | [Gdy paczka jest odrzucana: Z czego korzystają członkowie](/docs/pl/developer/extensions/error-codes/upload#what-members-use) |
+| `block.unknown_action` | [Gdy paczka jest odrzucana: Z czego korzystają członkowie](/docs/pl/developer/extensions/error-codes/upload#what-members-use) |
+| `block.unknown_object` | [Gdy paczka jest odrzucana: Z czego korzystają członkowie](/docs/pl/developer/extensions/error-codes/upload#what-members-use) |
+| `block.unknown_query` | [Gdy paczka jest odrzucana: Z czego korzystają członkowie](/docs/pl/developer/extensions/error-codes/upload#what-members-use) |
+| `block_action.in_use` | [W przeglądzie instalacji: Przy aktualizacji](/docs/pl/developer/extensions/error-codes/install#on-an-upgrade) |
+| `block_action_unavailable` | [Gdy członek uruchamia akcję bloku albo polecenie rekordu](/docs/pl/developer/extensions/error-codes/runtime#when-a-member-runs-a-block-action-or-a-record-command) |
+| `connection.hosts_required` | [Gdy paczka jest odrzucana: Konfiguracja i dostęp](/docs/pl/developer/extensions/error-codes/upload#configuration-and-access) |
+| `connection.invalid` | [Gdy paczka jest odrzucana: Konfiguracja i dostęp](/docs/pl/developer/extensions/error-codes/upload#configuration-and-access) |
+| `connection.placeholder_not_bare` | [Gdy paczka jest odrzucana: Konfiguracja i dostęp](/docs/pl/developer/extensions/error-codes/upload#configuration-and-access) |
+| `connection.placeholder_position` | [Gdy paczka jest odrzucana: Konfiguracja i dostęp](/docs/pl/developer/extensions/error-codes/upload#configuration-and-access) |
+| `connection.reverify_required` | [W przeglądzie instalacji: Przy aktualizacji](/docs/pl/developer/extensions/error-codes/install#on-an-upgrade) |
+| `connection.schema_invalid` | [Gdy paczka jest odrzucana: Konfiguracja i dostęp](/docs/pl/developer/extensions/error-codes/upload#configuration-and-access) |
+| `connection.undeclared` | [Gdy paczka jest odrzucana: Konfiguracja i dostęp](/docs/pl/developer/extensions/error-codes/upload#configuration-and-access) |
+| `connection.unknown_field` | [Gdy paczka jest odrzucana: Konfiguracja i dostęp](/docs/pl/developer/extensions/error-codes/upload#configuration-and-access) |
+| `CUSTOM_BLOCK_EXTENSION_REMOVED` | [Gdy polecenie administratora jest odrzucane](/docs/pl/developer/extensions/error-codes/tools#when-an-administrators-command-is-refused) |
+| `CUSTOM_BLOCK_KEY_RESERVED` | [Gdy polecenie administratora jest odrzucane](/docs/pl/developer/extensions/error-codes/tools#when-an-administrators-command-is-refused) |
+| `CUSTOM_LIST_EXTENSION_REMOVED` | [Gdy polecenie administratora jest odrzucane](/docs/pl/developer/extensions/error-codes/tools#when-an-administrators-command-is-refused) |
+| `CUSTOM_LIST_KEY_RESERVED` | [Gdy polecenie administratora jest odrzucane](/docs/pl/developer/extensions/error-codes/tools#when-an-administrators-command-is-refused) |
+| `CUSTOM_PAGE_SLUG_RESERVED` | [Gdy polecenie administratora jest odrzucane](/docs/pl/developer/extensions/error-codes/tools#when-an-administrators-command-is-refused) |
+| `CUSTOM_SCRIPT_KEY_RESERVED` | [Gdy polecenie administratora jest odrzucane](/docs/pl/developer/extensions/error-codes/tools#when-an-administrators-command-is-refused) |
+| `dictionary.adopts_existing` | [W przeglądzie instalacji: Przy każdej instalacji](/docs/pl/developer/extensions/error-codes/install#on-any-install) |
+| `dictionary.invalid` | [Gdy paczka jest odrzucana: Dane](/docs/pl/developer/extensions/error-codes/upload#data) |
+| `dictionary.released` | [W przeglądzie instalacji: Przy aktualizacji](/docs/pl/developer/extensions/error-codes/install#on-an-upgrade) |
+| `dictionary.save_validation` | [W przeglądzie instalacji: Przy każdej instalacji](/docs/pl/developer/extensions/error-codes/install#on-any-install) |
+| `DICTIONARY_KEY_RESERVED` | [Gdy polecenie administratora jest odrzucane](/docs/pl/developer/extensions/error-codes/tools#when-an-administrators-command-is-refused) |
+| `DYNAMIC_FORM_ACCESS_DENIED` | [Gdy polecenie administratora jest odrzucane](/docs/pl/developer/extensions/error-codes/tools#when-an-administrators-command-is-refused) |
+| `DYNAMIC_MODULE_KEY_RESERVED` | [Gdy polecenie administratora jest odrzucane](/docs/pl/developer/extensions/error-codes/tools#when-an-administrators-command-is-refused) |
+| `ENTITY_ACTION_DISABLED` | [Gdy członek uruchamia akcję bloku albo polecenie rekordu](/docs/pl/developer/extensions/error-codes/runtime#when-a-member-runs-a-block-action-or-a-record-command) |
+| `ENTITY_ACTION_NOT_FOUND` | [Gdy członek uruchamia akcję bloku albo polecenie rekordu](/docs/pl/developer/extensions/error-codes/runtime#when-a-member-runs-a-block-action-or-a-record-command) |
+| `ENTITY_ACTION_TIMEOUT` | [Gdy członek uruchamia akcję bloku albo polecenie rekordu](/docs/pl/developer/extensions/error-codes/runtime#when-a-member-runs-a-block-action-or-a-record-command) |
+| `event.emitted_from_step` | [Gdy paczka jest odrzucana: Zdarzenia](/docs/pl/developer/extensions/error-codes/upload#events) |
+| `event.key_required` | [Gdy paczka jest odrzucana: Zdarzenia](/docs/pl/developer/extensions/error-codes/upload#events) |
+| `event.not_literal` | [Gdy paczka jest odrzucana: Zdarzenia](/docs/pl/developer/extensions/error-codes/upload#events) |
+| `event.unknown` | [Gdy paczka jest odrzucana: Zdarzenia](/docs/pl/developer/extensions/error-codes/upload#events) |
+| `export.block_action` | [Gdy eksport coś pomija](/docs/pl/developer/extensions/error-codes/tools#when-an-export-leaves-something-out) |
+| `export.block_reference` | [Gdy eksport coś pomija](/docs/pl/developer/extensions/error-codes/tools#when-an-export-leaves-something-out) |
+| `export.form_object` | [Gdy eksport coś pomija](/docs/pl/developer/extensions/error-codes/tools#when-an-export-leaves-something-out) |
+| `export.form_public` | [Gdy eksport coś pomija](/docs/pl/developer/extensions/error-codes/tools#when-an-export-leaves-something-out) |
+| `export.layout_reference` | [Gdy eksport coś pomija](/docs/pl/developer/extensions/error-codes/tools#when-an-export-leaves-something-out) |
+| `export.list_action` | [Gdy eksport coś pomija](/docs/pl/developer/extensions/error-codes/tools#when-an-export-leaves-something-out) |
+| `export.list_source` | [Gdy eksport coś pomija](/docs/pl/developer/extensions/error-codes/tools#when-an-export-leaves-something-out) |
+| `export.managed` | [Gdy eksport coś pomija](/docs/pl/developer/extensions/error-codes/tools#when-an-export-leaves-something-out) |
+| `export.name_collision` | [Gdy eksport coś pomija](/docs/pl/developer/extensions/error-codes/tools#when-an-export-leaves-something-out) |
+| `export.not_found` | [Gdy eksport coś pomija](/docs/pl/developer/extensions/error-codes/tools#when-an-export-leaves-something-out) |
+| `export.object_foreign_reference` | [Gdy eksport coś pomija](/docs/pl/developer/extensions/error-codes/tools#when-an-export-leaves-something-out) |
+| `export.page_portal` | [Gdy eksport coś pomija](/docs/pl/developer/extensions/error-codes/tools#when-an-export-leaves-something-out) |
+| `export.query_foreign_table` | [Gdy eksport coś pomija](/docs/pl/developer/extensions/error-codes/tools#when-an-export-leaves-something-out) |
+| `export.unsupported_kind` | [Gdy eksport coś pomija](/docs/pl/developer/extensions/error-codes/tools#when-an-export-leaves-something-out) |
+| `EXTENSION_ACTION_CREDENTIAL_REVOKED` | [W trakcie działania kroku](/docs/pl/developer/extensions/error-codes/runtime#while-a-step-runs) |
+| `EXTENSION_ACTION_FAILED` | [W trakcie działania kroku](/docs/pl/developer/extensions/error-codes/runtime#while-a-step-runs) |
+| `EXTENSION_ACTION_FORBIDDEN` | [Gdy członek uruchamia akcję bloku albo polecenie rekordu](/docs/pl/developer/extensions/error-codes/runtime#when-a-member-runs-a-block-action-or-a-record-command) |
+| `EXTENSION_ACTION_INPUT_INVALID` | [W trakcie działania kroku](/docs/pl/developer/extensions/error-codes/runtime#while-a-step-runs) |
+| `EXTENSION_ACTION_OUTPUT_INVALID` | [W trakcie działania kroku](/docs/pl/developer/extensions/error-codes/runtime#while-a-step-runs) |
+| `EXTENSION_ACTION_RATE_LIMITED` | [W trakcie działania kroku](/docs/pl/developer/extensions/error-codes/runtime#while-a-step-runs) |
+| `EXTENSION_ALREADY_INSTALLED` | [Gdy polecenie administratora jest odrzucane](/docs/pl/developer/extensions/error-codes/tools#when-an-administrators-command-is-refused) |
+| `EXTENSION_CONFIRM_KEY_MISMATCH` | [Gdy polecenie administratora jest odrzucane](/docs/pl/developer/extensions/error-codes/tools#when-an-administrators-command-is-refused) |
+| `EXTENSION_CONSENT_REQUIRED` | [Gdy polecenie administratora jest odrzucane](/docs/pl/developer/extensions/error-codes/tools#when-an-administrators-command-is-refused) |
+| `EXTENSION_DATA_LOSS_UNCONFIRMED` | [Gdy polecenie administratora jest odrzucane](/docs/pl/developer/extensions/error-codes/tools#when-an-administrators-command-is-refused) |
+| `EXTENSION_DELETE_DATA_BLOCKED` | [Gdy polecenie administratora jest odrzucane](/docs/pl/developer/extensions/error-codes/tools#when-an-administrators-command-is-refused) |
+| `EXTENSION_EVENT_INVALID` | [W trakcie działania kroku](/docs/pl/developer/extensions/error-codes/runtime#while-a-step-runs) |
+| `EXTENSION_EVENT_LIMIT` | [W trakcie działania kroku](/docs/pl/developer/extensions/error-codes/runtime#while-a-step-runs) |
+| `EXTENSION_EVENT_NOT_ALLOWED` | [W trakcie działania kroku](/docs/pl/developer/extensions/error-codes/runtime#while-a-step-runs) |
+| `EXTENSION_EXPORT_SELECTION_INVALID` | [Gdy polecenie administratora jest odrzucane](/docs/pl/developer/extensions/error-codes/tools#when-an-administrators-command-is-refused) |
+| `EXTENSION_INACTIVE` | [Gdy członek uruchamia akcję bloku albo polecenie rekordu](/docs/pl/developer/extensions/error-codes/runtime#when-a-member-runs-a-block-action-or-a-record-command) |
+| `EXTENSION_MANAGED_ASSET` | [Gdy polecenie administratora jest odrzucane](/docs/pl/developer/extensions/error-codes/tools#when-an-administrators-command-is-refused) |
+| `EXTENSION_MANAGED_RULE_RUN` | [W trakcie działania kroku](/docs/pl/developer/extensions/error-codes/runtime#while-a-step-runs) |
+| `EXTENSION_OPERATION_IN_PROGRESS` | [Gdy polecenie administratora jest odrzucane](/docs/pl/developer/extensions/error-codes/tools#when-an-administrators-command-is-refused) |
+| `EXTENSION_PACKAGE_INVALID` | [Gdy polecenie administratora jest odrzucane](/docs/pl/developer/extensions/error-codes/tools#when-an-administrators-command-is-refused) |
+| `EXTENSION_PERMISSION_MISSING` | [Gdy polecenie administratora jest odrzucane](/docs/pl/developer/extensions/error-codes/tools#when-an-administrators-command-is-refused) |
+| `EXTENSION_PLAN_STALE` | [Gdy polecenie administratora jest odrzucane](/docs/pl/developer/extensions/error-codes/tools#when-an-administrators-command-is-refused) |
+| `EXTENSION_REQUIREMENT_UNMET` | [Gdy polecenie administratora jest odrzucane](/docs/pl/developer/extensions/error-codes/tools#when-an-administrators-command-is-refused) |
+| `EXTENSION_REVISION_CONFLICT` | [Gdy polecenie administratora jest odrzucane](/docs/pl/developer/extensions/error-codes/tools#when-an-administrators-command-is-refused) |
+| `EXTENSION_SCOPE_DENIED` | [W trakcie działania kroku](/docs/pl/developer/extensions/error-codes/runtime#while-a-step-runs) |
+| `EXTENSION_SETTINGS_INVALID` | [Gdy polecenie administratora jest odrzucane](/docs/pl/developer/extensions/error-codes/tools#when-an-administrators-command-is-refused) |
+| `EXTENSION_SETTINGS_NOT_DECLARED` | [Gdy polecenie administratora jest odrzucane](/docs/pl/developer/extensions/error-codes/tools#when-an-administrators-command-is-refused) |
+| `EXTENSION_STEP_NO_TARGET` | [W trakcie działania kroku](/docs/pl/developer/extensions/error-codes/runtime#while-a-step-runs) |
+| `EXTENSION_VERSION_EXISTS` | [Gdy polecenie administratora jest odrzucane](/docs/pl/developer/extensions/error-codes/tools#when-an-administrators-command-is-refused) |
+| `extensions.user_connection.reconsent_required` | [Gdy członek się łączy](/docs/pl/developer/extensions/error-codes/runtime#when-a-member-connects) |
+| `extensions.user_connection.revoked` | [Gdy członek się łączy](/docs/pl/developer/extensions/error-codes/runtime#when-a-member-connects) |
+| `EXTENSIONS_DISABLED` | [W tej instalacji](/docs/pl/developer/extensions/error-codes/tools#on-this-installation) |
+| `field.invalid` | [Gdy paczka jest odrzucana: Logika](/docs/pl/developer/extensions/error-codes/upload#logic) |
+| `file.invalid_yaml` | [Gdy paczka jest odrzucana: Paczka](/docs/pl/developer/extensions/error-codes/upload#the-package) |
+| `file.yaml_feature_not_allowed` | [Gdy paczka jest odrzucana: Paczka](/docs/pl/developer/extensions/error-codes/upload#the-package) |
+| `filter.in_use` | [W przeglądzie instalacji: Przy aktualizacji](/docs/pl/developer/extensions/error-codes/install#on-an-upgrade) |
+| `filter.invalid` | [Gdy paczka jest odrzucana: Logika](/docs/pl/developer/extensions/error-codes/upload#logic) |
+| `filter.not_sync` | [W przeglądzie instalacji: Przy każdej instalacji](/docs/pl/developer/extensions/error-codes/install#on-any-install) |
+| `filter.save_validation` | [W przeglądzie instalacji: Przy każdej instalacji](/docs/pl/developer/extensions/error-codes/install#on-any-install) |
+| `filter.script_invalid` | [Gdy paczka jest odrzucana: Logika](/docs/pl/developer/extensions/error-codes/upload#logic) |
+| `form.default_taken` | [W przeglądzie instalacji: Przy każdej instalacji](/docs/pl/developer/extensions/error-codes/install#on-any-install) |
+| `form.in_use` | [W przeglądzie instalacji: Przy aktualizacji](/docs/pl/developer/extensions/error-codes/install#on-an-upgrade) |
+| `form.invalid` | [Gdy paczka jest odrzucana: Z czego korzystają członkowie](/docs/pl/developer/extensions/error-codes/upload#what-members-use) |
+| `form.layout_unsupported` | [W tej instalacji](/docs/pl/developer/extensions/error-codes/tools#on-this-installation) |
+| `form.save_validation` | [W przeglądzie instalacji: Przy każdej instalacji](/docs/pl/developer/extensions/error-codes/install#on-any-install) |
+| `form.unknown_object` | [Gdy paczka jest odrzucana: Z czego korzystają członkowie](/docs/pl/developer/extensions/error-codes/upload#what-members-use) |
+| `hook.action_exposed` | [Gdy paczka jest odrzucana: Zdarzenia](/docs/pl/developer/extensions/error-codes/upload#events) |
+| `hook.action_member` | [Gdy paczka jest odrzucana: Zdarzenia](/docs/pl/developer/extensions/error-codes/upload#events) |
+| `hook.action_shared` | [Gdy paczka jest odrzucana: Zdarzenia](/docs/pl/developer/extensions/error-codes/upload#events) |
+| `hook.action_unknown` | [Gdy paczka jest odrzucana: Zdarzenia](/docs/pl/developer/extensions/error-codes/upload#events) |
+| `hook.endpoints_removed` | [W przeglądzie instalacji: Przy aktualizacji](/docs/pl/developer/extensions/error-codes/install#on-an-upgrade) |
+| `hook.input_declared` | [Gdy paczka jest odrzucana: Zdarzenia](/docs/pl/developer/extensions/error-codes/upload#events) |
+| `hook.invalid` | [Gdy paczka jest odrzucana: Zdarzenia](/docs/pl/developer/extensions/error-codes/upload#events) |
+| `hook.requires_connection` | [Gdy paczka jest odrzucana: Zdarzenia](/docs/pl/developer/extensions/error-codes/upload#events) |
+| `hook.secret_unknown_field` | [Gdy paczka jest odrzucana: Zdarzenia](/docs/pl/developer/extensions/error-codes/upload#events) |
+| `include.invalid` | [Gdy paczka jest odrzucana: Paczka](/docs/pl/developer/extensions/error-codes/upload#the-package) |
+| `include.nested` | [Gdy paczka jest odrzucana: Paczka](/docs/pl/developer/extensions/error-codes/upload#the-package) |
+| `integrations.user_credentials.company_unavailable` | [Gdy członek się łączy](/docs/pl/developer/extensions/error-codes/runtime#when-a-member-connects) |
+| `integrations.user_credentials.not_available` | [Gdy członek się łączy](/docs/pl/developer/extensions/error-codes/runtime#when-a-member-connects) |
+| `key.overlaps_installed` | [W przeglądzie instalacji: Przy każdej instalacji](/docs/pl/developer/extensions/error-codes/install#on-any-install) |
+| `layout.host_not_declared` | [Gdy paczka jest odrzucana: Z czego korzystają członkowie](/docs/pl/developer/extensions/error-codes/upload#what-members-use) |
+| `layout.invalid_path` | [Gdy paczka jest odrzucana: Paczka](/docs/pl/developer/extensions/error-codes/upload#the-package) |
+| `layout.missing_descriptor` | [Gdy paczka jest odrzucana: Paczka](/docs/pl/developer/extensions/error-codes/upload#the-package) |
+| `layout.ref_invalid` | [Gdy paczka jest odrzucana: Z czego korzystają członkowie](/docs/pl/developer/extensions/error-codes/upload#what-members-use) |
+| `layout.ref_position` | [Gdy paczka jest odrzucana: Z czego korzystają członkowie](/docs/pl/developer/extensions/error-codes/upload#what-members-use) |
+| `layout.ref_unknown` | [Gdy paczka jest odrzucana: Z czego korzystają członkowie](/docs/pl/developer/extensions/error-codes/upload#what-members-use) |
+| `layout.reference_unsupported` | [Gdy paczka jest odrzucana: Z czego korzystają członkowie](/docs/pl/developer/extensions/error-codes/upload#what-members-use) |
+| `layout.save_validation` | [W przeglądzie instalacji: Przy każdej instalacji](/docs/pl/developer/extensions/error-codes/install#on-any-install) |
+| `layout.unlisted_feature` | [Gdy paczka jest odrzucana: Paczka](/docs/pl/developer/extensions/error-codes/upload#the-package) |
+| `link.field_not_on_object` | [Gdy paczka jest odrzucana: Z czego korzystają członkowie](/docs/pl/developer/extensions/error-codes/upload#what-members-use) |
+| `link.field_undeclared` | [Gdy paczka jest odrzucana: Z czego korzystają członkowie](/docs/pl/developer/extensions/error-codes/upload#what-members-use) |
+| `link.field_unknown` | [Gdy paczka jest odrzucana: Z czego korzystają członkowie](/docs/pl/developer/extensions/error-codes/upload#what-members-use) |
+| `link.host_not_declared` | [Gdy paczka jest odrzucana: Z czego korzystają członkowie](/docs/pl/developer/extensions/error-codes/upload#what-members-use) |
+| `link.invalid` | [Gdy paczka jest odrzucana: Z czego korzystają członkowie](/docs/pl/developer/extensions/error-codes/upload#what-members-use) |
+| `link.mixed_targets` | [Gdy paczka jest odrzucana: Z czego korzystają członkowie](/docs/pl/developer/extensions/error-codes/upload#what-members-use) |
+| `link.not_https` | [Gdy paczka jest odrzucana: Z czego korzystają członkowie](/docs/pl/developer/extensions/error-codes/upload#what-members-use) |
+| `link.template_invalid` | [Gdy paczka jest odrzucana: Z czego korzystają członkowie](/docs/pl/developer/extensions/error-codes/upload#what-members-use) |
+| `link.unknown_target` | [Gdy paczka jest odrzucana: Z czego korzystają członkowie](/docs/pl/developer/extensions/error-codes/upload#what-members-use) |
+| `list.action_unsupported` | [Gdy paczka jest odrzucana: Z czego korzystają członkowie](/docs/pl/developer/extensions/error-codes/upload#what-members-use) |
+| `list.in_use` | [W przeglądzie instalacji: Przy aktualizacji](/docs/pl/developer/extensions/error-codes/install#on-an-upgrade) |
+| `list.invalid` | [Gdy paczka jest odrzucana: Z czego korzystają członkowie](/docs/pl/developer/extensions/error-codes/upload#what-members-use) |
+| `list.name_too_long` | [Gdy paczka jest odrzucana: Z czego korzystają członkowie](/docs/pl/developer/extensions/error-codes/upload#what-members-use) |
+| `list.save_validation` | [W przeglądzie instalacji: Przy każdej instalacji](/docs/pl/developer/extensions/error-codes/install#on-any-install) |
+| `list.unknown_object` | [Gdy paczka jest odrzucana: Z czego korzystają członkowie](/docs/pl/developer/extensions/error-codes/upload#what-members-use) |
+| `listing.changelog_too_large` | [Gdy paczka jest odrzucana: Paczka](/docs/pl/developer/extensions/error-codes/upload#the-package) |
+| `listing.description_html` | [Gdy paczka jest odrzucana: Paczka](/docs/pl/developer/extensions/error-codes/upload#the-package) |
+| `listing.description_too_large` | [Gdy paczka jest odrzucana: Paczka](/docs/pl/developer/extensions/error-codes/upload#the-package) |
+| `listing.image_dimensions` | [Gdy paczka jest odrzucana: Paczka](/docs/pl/developer/extensions/error-codes/upload#the-package) |
+| `listing.image_external` | [Gdy paczka jest odrzucana: Paczka](/docs/pl/developer/extensions/error-codes/upload#the-package) |
+| `listing.image_invalid` | [Gdy paczka jest odrzucana: Paczka](/docs/pl/developer/extensions/error-codes/upload#the-package) |
+| `listing.image_too_large` | [Gdy paczka jest odrzucana: Paczka](/docs/pl/developer/extensions/error-codes/upload#the-package) |
+| `listing.invalid` | [Gdy paczka jest odrzucana: Paczka](/docs/pl/developer/extensions/error-codes/upload#the-package) |
+| `listing.link_invalid` | [Gdy paczka jest odrzucana: Paczka](/docs/pl/developer/extensions/error-codes/upload#the-package) |
+| `listing.missing_file` | [Gdy paczka jest odrzucana: Paczka](/docs/pl/developer/extensions/error-codes/upload#the-package) |
+| `listing.too_many_images` | [Gdy paczka jest odrzucana: Paczka](/docs/pl/developer/extensions/error-codes/upload#the-package) |
+| `listing.unknown_locale` | [Gdy paczka jest odrzucana: Paczka](/docs/pl/developer/extensions/error-codes/upload#the-package) |
+| `listing.unused_file` | [Gdy paczka jest odrzucana: Paczka](/docs/pl/developer/extensions/error-codes/upload#the-package) |
+| `locale.invalid` | [Gdy paczka jest odrzucana: Paczka](/docs/pl/developer/extensions/error-codes/upload#the-package) |
+| `locale.missing_file` | [Gdy paczka jest odrzucana: Paczka](/docs/pl/developer/extensions/error-codes/upload#the-package) |
+| `locale.unknown_text` | [Gdy paczka jest odrzucana: Paczka](/docs/pl/developer/extensions/error-codes/upload#the-package) |
+| `manifest.invalid` | [Gdy paczka jest odrzucana: Paczka](/docs/pl/developer/extensions/error-codes/upload#the-package) |
+| `manifest.missing` | [Gdy paczka jest odrzucana: Paczka](/docs/pl/developer/extensions/error-codes/upload#the-package) |
+| `manifest.missing_file` | [Gdy paczka jest odrzucana: Paczka](/docs/pl/developer/extensions/error-codes/upload#the-package) |
+| `manifest.reserved_key` | [Gdy paczka jest odrzucana: Paczka](/docs/pl/developer/extensions/error-codes/upload#the-package) |
+| `manifest.unsupported_by_server` | [Gdy paczka jest odrzucana: Paczka](/docs/pl/developer/extensions/error-codes/upload#the-package) |
+| `manifest.unsupported_section` | [Gdy paczka jest odrzucana: Paczka](/docs/pl/developer/extensions/error-codes/upload#the-package) |
+| `manifest.unsupported_version` | [Gdy paczka jest odrzucana: Paczka](/docs/pl/developer/extensions/error-codes/upload#the-package) |
+| `member.action_unknown` | [Gdy paczka jest odrzucana: Konfiguracja i dostęp](/docs/pl/developer/extensions/error-codes/upload#configuration-and-access) |
+| `member.client_field_unknown` | [Gdy paczka jest odrzucana: Konfiguracja i dostęp](/docs/pl/developer/extensions/error-codes/upload#configuration-and-access) |
+| `member.host_not_listed` | [Gdy paczka jest odrzucana: Konfiguracja i dostęp](/docs/pl/developer/extensions/error-codes/upload#configuration-and-access) |
+| `member.invalid` | [Gdy paczka jest odrzucana: Konfiguracja i dostęp](/docs/pl/developer/extensions/error-codes/upload#configuration-and-access) |
+| `member.reconsent_required` | [W przeglądzie instalacji: Przy aktualizacji](/docs/pl/developer/extensions/error-codes/install#on-an-upgrade) |
+| `member.requires_connection` | [Gdy paczka jest odrzucana: Konfiguracja i dostęp](/docs/pl/developer/extensions/error-codes/upload#configuration-and-access) |
+| `MODULE_UNAVAILABLE` | [Gdy polecenie administratora jest odrzucane](/docs/pl/developer/extensions/error-codes/tools#when-an-administrators-command-is-refused) |
+| `name.duplicate` | [Gdy paczka jest odrzucana: Paczka](/docs/pl/developer/extensions/error-codes/upload#the-package) |
+| `object.adopts_existing` | [W przeglądzie instalacji: Przy każdej instalacji](/docs/pl/developer/extensions/error-codes/install#on-any-install) |
+| `object.formless` | [W przeglądzie instalacji: Przy aktualizacji](/docs/pl/developer/extensions/error-codes/install#on-an-upgrade) |
+| `object.invalid` | [Gdy paczka jest odrzucana: Dane](/docs/pl/developer/extensions/error-codes/upload#data) |
+| `object.save_validation` | [W przeglądzie instalacji: Przy każdej instalacji](/docs/pl/developer/extensions/error-codes/install#on-any-install) |
+| `object.unknown_reference` | [Gdy paczka jest odrzucana: Dane](/docs/pl/developer/extensions/error-codes/upload#data) |
+| `page.in_use` | [W przeglądzie instalacji: Przy aktualizacji](/docs/pl/developer/extensions/error-codes/install#on-an-upgrade) |
+| `page.invalid` | [Gdy paczka jest odrzucana: Z czego korzystają członkowie](/docs/pl/developer/extensions/error-codes/upload#what-members-use) |
+| `permission.grants_removed` | [W przeglądzie instalacji: Przy aktualizacji](/docs/pl/developer/extensions/error-codes/install#on-an-upgrade) |
+| `permission.missing` | [W przeglądzie instalacji: Przy każdej instalacji](/docs/pl/developer/extensions/error-codes/install#on-any-install) |
+| `permission.owner_required` | [W przeglądzie instalacji: Przy każdej instalacji](/docs/pl/developer/extensions/error-codes/install#on-any-install) |
+| `permissions.invalid_scope` | [Gdy paczka jest odrzucana: Dane](/docs/pl/developer/extensions/error-codes/upload#data) |
+| `permissions.reason_required` | [Gdy paczka jest odrzucana: Paczka](/docs/pl/developer/extensions/error-codes/upload#the-package) |
+| `permissions.unused_company_permission` | [Gdy paczka jest odrzucana: Paczka](/docs/pl/developer/extensions/error-codes/upload#the-package) |
+| `permissions.unused_link_host` | [Gdy paczka jest odrzucana: Paczka](/docs/pl/developer/extensions/error-codes/upload#the-package) |
+| `permissions.unused_page_script` | [Gdy paczka jest odrzucana: Paczka](/docs/pl/developer/extensions/error-codes/upload#the-package) |
+| `permissions.unused_scope` | [Gdy paczka jest odrzucana: Paczka](/docs/pl/developer/extensions/error-codes/upload#the-package) |
+| `query.adopts_existing` | [W przeglądzie instalacji: Przy każdej instalacji](/docs/pl/developer/extensions/error-codes/install#on-any-install) |
+| `query.in_use` | [W przeglądzie instalacji: Przy aktualizacji](/docs/pl/developer/extensions/error-codes/install#on-an-upgrade) |
+| `query.invalid` | [Gdy paczka jest odrzucana: Dane](/docs/pl/developer/extensions/error-codes/upload#data) |
+| `query.save_validation` | [W przeglądzie instalacji: Przy każdej instalacji](/docs/pl/developer/extensions/error-codes/install#on-any-install) |
+| `query.unknown_object` | [Gdy paczka jest odrzucana: Dane](/docs/pl/developer/extensions/error-codes/upload#data) |
+| `requires.invalid_release` | [Gdy paczka jest odrzucana: Paczka](/docs/pl/developer/extensions/error-codes/upload#the-package) |
+| `requires.module` | [W przeglądzie instalacji: Przy każdej instalacji](/docs/pl/developer/extensions/error-codes/install#on-any-install) |
+| `requires.module_undeclared` | [Gdy paczka jest odrzucana: Paczka](/docs/pl/developer/extensions/error-codes/upload#the-package) |
+| `requires.release` | [W przeglądzie instalacji: Przy każdej instalacji](/docs/pl/developer/extensions/error-codes/install#on-any-install) |
+| `requires.release_unknown` | [W przeglądzie instalacji: Przy każdej instalacji](/docs/pl/developer/extensions/error-codes/install#on-any-install) |
+| `rule.connection_unsupported` | [Gdy paczka jest odrzucana: Logika](/docs/pl/developer/extensions/error-codes/upload#logic) |
+| `rule.duplicate_step_id` | [Gdy paczka jest odrzucana: Logika](/docs/pl/developer/extensions/error-codes/upload#logic) |
+| `rule.file_reference_misplaced` | [Gdy paczka jest odrzucana: Logika](/docs/pl/developer/extensions/error-codes/upload#logic) |
+| `rule.host_not_declared` | [Gdy paczka jest odrzucana: Logika](/docs/pl/developer/extensions/error-codes/upload#logic) |
+| `rule.host_not_literal` | [Gdy paczka jest odrzucana: Logika](/docs/pl/developer/extensions/error-codes/upload#logic) |
+| `rule.invalid` | [Gdy paczka jest odrzucana: Logika](/docs/pl/developer/extensions/error-codes/upload#logic) |
+| `rule.invalid_step_id` | [Gdy paczka jest odrzucana: Logika](/docs/pl/developer/extensions/error-codes/upload#logic) |
+| `rule.own_filter_unsupported` | [Gdy paczka jest odrzucana: Logika](/docs/pl/developer/extensions/error-codes/upload#logic) |
+| `rule.save_validation` | [W przeglądzie instalacji: Przy każdej instalacji](/docs/pl/developer/extensions/error-codes/install#on-any-install) |
+| `rule.unknown_step` | [Gdy paczka jest odrzucana: Logika](/docs/pl/developer/extensions/error-codes/upload#logic) |
+| `rule_type_unavailable` | [Przy zapisie reguły](/docs/pl/developer/extensions/error-codes/runtime#when-a-rule-is-saved) |
+| `SAVED_QUERY_KEY_RESERVED` | [Gdy polecenie administratora jest odrzucane](/docs/pl/developer/extensions/error-codes/tools#when-an-administrators-command-is-refused) |
+| `schedule.action_exposed` | [Gdy paczka jest odrzucana: Zdarzenia](/docs/pl/developer/extensions/error-codes/upload#events) |
+| `schedule.action_unknown` | [Gdy paczka jest odrzucana: Zdarzenia](/docs/pl/developer/extensions/error-codes/upload#events) |
+| `schedule.changed` | [W przeglądzie instalacji: Przy aktualizacji](/docs/pl/developer/extensions/error-codes/install#on-an-upgrade) |
+| `schedule.invalid` | [Gdy paczka jest odrzucana: Zdarzenia](/docs/pl/developer/extensions/error-codes/upload#events) |
+| `schedule.removed` | [W przeglądzie instalacji: Przy aktualizacji](/docs/pl/developer/extensions/error-codes/install#on-an-upgrade) |
+| `script.invalid` | [Gdy paczka jest odrzucana: Logika](/docs/pl/developer/extensions/error-codes/upload#logic) |
+| `script.invalid_path` | [Gdy paczka jest odrzucana: Logika](/docs/pl/developer/extensions/error-codes/upload#logic) |
+| `script.missing_file` | [Gdy paczka jest odrzucana: Logika](/docs/pl/developer/extensions/error-codes/upload#logic) |
+| `script.not_built` | [Gdy paczka jest odrzucana: Logika](/docs/pl/developer/extensions/error-codes/upload#logic) |
+| `service_connection_not_configured` | [W trakcie działania kroku](/docs/pl/developer/extensions/error-codes/runtime#while-a-step-runs) |
+| `settings.incomplete_after_upgrade` | [W przeglądzie instalacji: Przy aktualizacji](/docs/pl/developer/extensions/error-codes/install#on-an-upgrade) |
+| `settings.invalid` | [Gdy paczka jest odrzucana: Konfiguracja i dostęp](/docs/pl/developer/extensions/error-codes/upload#configuration-and-access) |
+| `settings.value_dropped` | [W przeglądzie instalacji: Przy aktualizacji](/docs/pl/developer/extensions/error-codes/install#on-an-upgrade) |
+| `step.config_not_allowed` | [Gdy paczka jest odrzucana: Dane](/docs/pl/developer/extensions/error-codes/upload#data) |
+| `step.http_response_outside_hook` | [Gdy paczka jest odrzucana: Zdarzenia](/docs/pl/developer/extensions/error-codes/upload#events) |
+| `step.in_use` | [W przeglądzie instalacji: Przy aktualizacji](/docs/pl/developer/extensions/error-codes/install#on-an-upgrade) |
+| `step.invalid` | [Gdy paczka jest odrzucana: Logika](/docs/pl/developer/extensions/error-codes/upload#logic) |
+| `step.scope_missing` | [Gdy paczka jest odrzucana: Dane](/docs/pl/developer/extensions/error-codes/upload#data) |
+| `step.target_not_literal` | [Gdy paczka jest odrzucana: Dane](/docs/pl/developer/extensions/error-codes/upload#data) |
+| `step.target_not_own` | [Gdy paczka jest odrzucana: Dane](/docs/pl/developer/extensions/error-codes/upload#data) |
+| `step.type_not_allowed` | [Gdy paczka jest odrzucana: Logika](/docs/pl/developer/extensions/error-codes/upload#logic) |
+| `step.unknown_category` | [Gdy paczka jest odrzucana: Logika](/docs/pl/developer/extensions/error-codes/upload#logic) |
+| `step_type_managed_only` | [Przy zapisie reguły](/docs/pl/developer/extensions/error-codes/runtime#when-a-rule-is-saved) |
+| `test.effect_mismatch` | [Gdy przy przesłaniu działają testy](/docs/pl/developer/extensions/error-codes/upload#when-the-tests-run-at-upload) |
+| `test.event_mismatch` | [Gdy przy przesłaniu działają testy](/docs/pl/developer/extensions/error-codes/upload#when-the-tests-run-at-upload) |
+| `test.event_untested` | [Gdy paczka jest odrzucana: Logika](/docs/pl/developer/extensions/error-codes/upload#logic) |
+| `test.failed` | [Gdy przy przesłaniu działają testy](/docs/pl/developer/extensions/error-codes/upload#when-the-tests-run-at-upload) |
+| `test.invalid` | [Gdy paczka jest odrzucana: Logika](/docs/pl/developer/extensions/error-codes/upload#logic) |
+| `test.missing_event` | [Gdy przy przesłaniu działają testy](/docs/pl/developer/extensions/error-codes/upload#when-the-tests-run-at-upload) |
+| `test.outcome_mismatch` | [Gdy przy przesłaniu działają testy](/docs/pl/developer/extensions/error-codes/upload#when-the-tests-run-at-upload) |
+| `test.output_mismatch` | [Gdy przy przesłaniu działają testy](/docs/pl/developer/extensions/error-codes/upload#when-the-tests-run-at-upload) |
+| `test.output_schema` | [Gdy przy przesłaniu działają testy](/docs/pl/developer/extensions/error-codes/upload#when-the-tests-run-at-upload) |
+| `test.render_failed` | [Gdy przy przesłaniu działają testy](/docs/pl/developer/extensions/error-codes/upload#when-the-tests-run-at-upload) |
+| `test.render_mismatch` | [Gdy przy przesłaniu działają testy](/docs/pl/developer/extensions/error-codes/upload#when-the-tests-run-at-upload) |
+| `test.request_mismatch` | [Gdy przy przesłaniu działają testy](/docs/pl/developer/extensions/error-codes/upload#when-the-tests-run-at-upload) |
+| `test.unexpected_effect` | [Gdy przy przesłaniu działają testy](/docs/pl/developer/extensions/error-codes/upload#when-the-tests-run-at-upload) |
+| `test.unexpected_event` | [Gdy przy przesłaniu działają testy](/docs/pl/developer/extensions/error-codes/upload#when-the-tests-run-at-upload) |
+| `test.unexpected_request` | [Gdy przy przesłaniu działają testy](/docs/pl/developer/extensions/error-codes/upload#when-the-tests-run-at-upload) |
+| `test.unused_effect` | [Gdy przy przesłaniu działają testy](/docs/pl/developer/extensions/error-codes/upload#when-the-tests-run-at-upload) |
+| `test.unused_exchange` | [Gdy przy przesłaniu działają testy](/docs/pl/developer/extensions/error-codes/upload#when-the-tests-run-at-upload) |
+| `trigger.data_field_removed` | [W przeglądzie instalacji: Przy aktualizacji](/docs/pl/developer/extensions/error-codes/install#on-an-upgrade) |
+| `trigger.in_use` | [W przeglądzie instalacji: Przy aktualizacji](/docs/pl/developer/extensions/error-codes/install#on-an-upgrade) |
+| `trigger.invalid` | [Gdy paczka jest odrzucana: Zdarzenia](/docs/pl/developer/extensions/error-codes/upload#events) |
+| `trigger.match_unknown_field` | [Gdy paczka jest odrzucana: Zdarzenia](/docs/pl/developer/extensions/error-codes/upload#events) |
+| `version.not_newer` | [W przeglądzie instalacji: Przy każdej instalacji](/docs/pl/developer/extensions/error-codes/install#on-any-install) |
+| `x-<key>.member.<name>` | [Gdy członek się łączy](/docs/pl/developer/extensions/error-codes/runtime#when-a-member-connects) |
+
+## Dalej [#next]
+
+<Cards>
+  <Card title="Narzędzie wiersza poleceń" href="/docs/pl/developer/extensions/reference/cli#reading-a-problem" description="Jak czytać raport problemów i kody wyjścia opero-ext." />
+  <Card title="Instalacja rozszerzenia" href="/docs/pl/extensions/install" description="Co pokazuje przegląd instalacji i co blokuje." />
+</Cards>

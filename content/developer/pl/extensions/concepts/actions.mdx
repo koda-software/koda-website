@@ -1,0 +1,132 @@
+---
+title: Akcje
+description: "Zrozum, jak akcja sprawdza wejście, uruchamia plik reguły albo skrypt i zwraca wyjście, co może ją uruchomić i dlaczego każda akcja ma testy."
+---
+
+Akcja to jedyna część paczki, która wykonuje pracę: wywołuje usługę zewnętrzną, odczytuje i zapisuje dane i zgłasza zdarzenia. Ta strona wyjaśnia jej budowę, dwa sposoby zapisania logiki, to, co ją uruchamia, i to, jak jest testowana.
+
+```text
+              ┌─────────────────────── akcja ────────────────────────────┐
+ wejście ───▶ │ sprawdzenie ──▶ logika: plik reguły albo skrypt ──▶ sprawdzenie │ ───▶ wyjście
+              └──────────────────────────┬───────────────────────────────┘
+                                         │ odczytuje
+                      ustawienia, połączenie, wcześniejsze kroki
+```
+
+## Wejście, logika, wyjście [#input-logic-output]
+
+Akcja to folder z plikiem `action.yaml`. Plik deklaruje pola wejściowe, pola wyjściowe, plik z logiką (`run`) i testy.
+
+Oba końce są sprawdzane przy każdym uruchomieniu. Oto co się dzieje, gdy reguła organizacji dochodzi do kroku rozszerzenia:
+
+| # | Etap | Co się dzieje |
+| --- | --- | --- |
+| 1 | Reguła dochodzi do kroku | Na przykład `x-hello-ext.greet`. |
+| 2 | Sprawdzenie wejścia | Wartości, które reguła podaje krokowi, są sprawdzane względem pól wejściowych akcji. |
+| 3 | Uruchamia się akcja | Jej plik reguły albo skrypt działa na danych wejściowych i ustawieniach rozszerzenia. |
+| 4 | Dodanie sekretu | Dane uwierzytelniające są wstawiane w chwili wysyłki i tylko dla zadeklarowanych hostów. |
+| 5 | Usługa odpowiada | Odpowiedź wraca do akcji. |
+| 6 | Sprawdzenie wyjścia | Wynik jest sprawdzany względem pól wyjściowych, a potem oddawany regule. |
+
+Wejście jest zamknięte: pole, którego lista nie wymienia, jest odrzucane. Wyjście jest otwarte: dodatkowe pola przechodzą. Z pól wejściowych powstaje też formularz kroku w edytorze reguł.
+
+Klucze opisuje strona [Akcje](/docs/pl/developer/extensions/reference/actions), a typy pól strona [Listy pól](/docs/pl/developer/extensions/reference/fields).
+
+## Plik reguły czy skrypt [#rule-file-or-script]
+
+`run` wskazuje jeden z dwóch rodzajów logiki.
+
+**Plik reguły** to reguła zapisana jako tekst: kroki i krawędzie, które zapisuje edytor reguł. Jego kroki wywołują usługę krokiem **Wywołaj webhook**, rozgałęziają się, powtarzają, przekształcają listy, pracują z danymi paczki i zgłaszają zdarzenia.
+
+**Skrypt** to moduł JavaScript albo TypeScript z jedną funkcją domyślną. Działa sam, w piaskownicy. Nie ma dostępu do sieci, pomocników danych ani sekretów.
+
+| Akcja | Napisz |
+| --- | --- |
+| Wywołuje usługę, dotyka danych albo zgłasza zdarzenia | Plik reguły. |
+| Tylko liczy na podstawie wejścia i ustawień | Skrypt. |
+| Wywołuje usługę, a potem przekształca odpowiedź | Plik reguły z krokiem **Uruchom skrypt** między wywołaniami. |
+
+W ostatnim przypadku skrypt odczytuje wyniki wcześniejszych kroków i zwraca wartość dla następnego.
+
+Druga logika paczki to **filtr szablonów**: skrypt, który kształtuje jedną wartość i którego może użyć każdy szablon organizacji jako `x_<key>_<filter>`. Filtr nie uruchamia żadnej akcji i sam nie wykonuje pracy.
+
+Kroki, których może użyć plik reguły, opisuje strona [Pliki reguł](/docs/pl/developer/extensions/reference/rule-files#steps-a-rule-file-may-use), budowę modułu strona [Skrypty](/docs/pl/developer/extensions/reference/scripts), a filtry strona [Filtry szablonów](/docs/pl/developer/extensions/reference/filters).
+
+## Co odczytuje logika [#what-the-logic-reads]
+
+Plik reguły odczytuje wartości szablonami. Skrypt odczytuje te same wartości ze swojego jedynego argumentu.
+
+| Wartość | W pliku reguły | W skrypcie |
+| --- | --- | --- |
+| Wejście akcji | `{{ trigger.data.<field> }}` | `input.<field>` |
+| Ustawienia rozszerzenia | `{{ trigger.settings.<field> }}` | `settings.<field>` |
+| Sekret połączenia | `{{ connection.<field> }}`, tylko w żądaniu kroku **Wywołaj webhook** | Niedostępny |
+| Wynik wcześniejszego kroku | `{{ <contextKey>.… }}` | `context.<contextKey>.…` |
+
+Wynikiem pliku reguły jest to, co zostawi pod kluczem kontekstu `output`. Wynikiem skryptu jest wartość, którą zwraca.
+
+Każdą wartość wraz z ograniczeniami opisuje strona [Wartości w plikach reguł i skryptach](/docs/pl/developer/extensions/reference/values#side-by-side).
+
+## Co uruchamia akcję [#what-runs-an-action]
+
+Akcja działa tylko wtedy, gdy coś ją uruchomi. Może to zrobić sześć rzeczy.
+
+| Uruchamia | Zadeklarowane w |
+| --- | --- |
+| Reguła organizacji, jako krok | `expose.ruleStep` w `action.yaml` |
+| Członek, przyciskiem w bloku albo z akcji rekordu | `expose.blockAction`, `expose.recordCommand` w `action.yaml` |
+| Harmonogram | `action` w `schedule.yaml` |
+| Webhook wywoływany przez system zewnętrzny | `action` w `hook.yaml` |
+| **Sprawdź połączenie** w połączeniu | `verify` w `connection.yaml` |
+| Zaczep połączenia członka | `afterConnect`, `beforeDisconnect` w `member.yaml` |
+
+Akcja bez `expose` jest instalowana, ale niewidoczna: nie użyje jej żaden autor reguł ani członek. To pasuje do czterech ostatnich wierszy. Akcja harmonogramu, webhooka albo zaczepu połączenia członka służy samej paczce i nie może być udostępniona. Akcja weryfikująca zwykle też nie jest.
+
+Jedna akcja może być jednocześnie krokiem reguły, akcją bloku i poleceniem rekordu. Plik reguły może też użyć innej akcji paczki opublikowanej jako krok.
+
+Regułą stojącą za akcją zarządza rozszerzenie. Uruchamia się ona tylko na te sposoby, nigdy ręcznie ani z innej reguły organizacji.
+
+Pełne zasady opisuje sekcja [Co uruchamia akcję](/docs/pl/developer/extensions/reference/actions#what-runs-an-action).
+
+## Testy są wymagane [#tests-are-required]
+
+Każda akcja ma co najmniej jeden przypadek testowy. Przypadek podaje wejście, zapisuje wymiany HTTP i kroki danych, których oczekuje się od akcji, oraz mówi, jak akcja się kończy.
+
+```yaml title="actions/greet/tests.yaml"
+- name: the greeting is sent
+  input: { name: Ada }
+  connection: { token: test-token }
+  http:
+    - request: { method: POST, url: https://httpbin.org/anything }
+      response: { status: 200, body: { ok: true } }
+  succeeds: true
+```
+
+Opero uruchamia każdy przypadek przy przesłaniu, a na żądanie poleceniem `opero-ext test`. Przypadek niczego nie wysyła przez sieć, nie odczytuje ani nie zapisuje danych i nie uruchamia żadnej reguły. Testy nie potrzebują więc prawdziwych danych uwierzytelniających, a paczka z przypadkiem, który nie przechodzi, jest odrzucana.
+
+Format opisuje strona [Testy](/docs/pl/developer/extensions/reference/tests).
+
+## Gdy krok się nie powiedzie [#when-a-step-fails]
+
+Reguła organizacji widzi nieudaną akcję jako nieudany krok, na wyjściu błędu kroku.
+
+Krok mówi, która z czterech rzeczy się stała: akcja się nie powiodła, usługa ogranicza liczbę wywołań, wejście nie pasowało albo wyjście nie pasowało. Ograniczenie liczby wywołań niesie czas oczekiwania, jeśli usługa go podała. Komunikat nigdy nie cytuje odpowiedzi usługi, bo treść błędu mogłaby powtórzyć sekret.
+
+Kody opisuje sekcja [Gdy krok się nie powiedzie](/docs/pl/developer/extensions/reference/actions#when-a-step-fails).
+
+## Dalej [#next]
+
+<Cards>
+  <Card title="Samouczek: wywołaj usługę" href="/docs/pl/developer/extensions/tutorial/call-a-service">
+    Zbuduj trzy akcje z plikiem reguły, połączeniem i testami.
+  </Card>
+  <Card title="Krok, który tylko liczy" href="/docs/pl/developer/extensions/calculating-step">
+    Zbuduj akcję, której logiką jest jeden skrypt.
+  </Card>
+  <Card title="Akcje" href="/docs/pl/developer/extensions/reference/actions">
+    Każdy klucz pliku action.yaml.
+  </Card>
+  <Card title="Wartości" href="/docs/pl/developer/extensions/reference/values">
+    Nazwa każdej wartości w pliku reguły i w skrypcie.
+  </Card>
+</Cards>

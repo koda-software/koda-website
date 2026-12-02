@@ -1,0 +1,102 @@
+---
+title: Connections and secrets
+description: "Understand how an extension stores a service's credentials, where a secret may appear, which hosts it may call, and how members connect their accounts."
+---
+
+A connection holds the credentials of the outside service. An administrator enters them once, and Opero stores them encrypted. This page explains how a credential is declared, tested and sent, and how each member can connect their own account.
+
+```text
+ administrator ──▶ connection form ──▶ stored encrypted
+                                             │
+                                             │ put in while the request is sent
+                                             ▼
+ Call Webhook step ─────────────────▶ the request ──▶ a host in permissions.network
+   Authorization: "Bearer {{ connection.token }}"
+```
+
+## The organization's connection
+
+`connection/connection.yaml` declares one or more **methods**, the ways to authenticate at the service, such as an API token or a client id with a secret. Each method has its credential fields. A credential field is secret unless it says otherwise.
+
+After installing, the administrator picks a method, fills it in, tests it and activates the connection. Until then the extension does not run.
+
+A package also decides who a credential belongs to: the whole organization, each company, or whichever the administrator chooses. With company credentials, a step uses the credential of the company the calling rule runs for.
+
+The keys are in [Connection and secrets](/docs/en/developer/extensions/reference/connection-and-secrets).
+
+## Test connection
+
+`verify` in `connection.yaml` names an action of the package. **Test connection** runs it with the credentials being tested, and the connection cannot be activated until it succeeds. Without `verify`, a test always passes.
+
+Write the verify action as a cheap, read-only call that proves the credential works, such as reading the account's profile. It runs without a company, so it cannot use data steps, and it cannot raise events.
+
+Its limits are in [Connection and secrets](/docs/en/developer/extensions/reference/connection-and-secrets).
+
+## Where a secret may appear
+
+A rule file writes a secret as `{{ connection.<field> }}`, alone inside the braces. It may stand in two places of a **Call Webhook** step: a header value and a URL query value. A package that sets `secretsInBody` may also put it in the URL path and the body.
+
+Opero puts the real value in only while the request is sent. That one rule gives the guarantees an administrator relies on:
+
+- The value never appears in a log, a run history or a step's result.
+- A script never gets a secret, not even in `context`. A script that needs the service's answer reads it from the step that made the call.
+- A filter cannot be applied to a secret, and a condition, a log or a transform cannot read one.
+- A rule the organization writes cannot reference your connection.
+
+Some services want HTTP Basic, which needs two fields encoded together. A method then declares a `scheme`, and the step writes `auth: connection` with no placeholder.
+
+The exact places are in [Values](/docs/en/developer/extensions/reference/values#secrets).
+
+## Declared hosts
+
+The package may call only the hosts it lists under `permissions.network` in `extension.yaml`, each with a reason. A host is an exact name: no wildcard, port or path.
+
+A **Call Webhook** URL starts with `https://` and a host written out in full. The host cannot come from a template or a setting, so the check at upload already knows every host the package can reach. The check runs again each time a request is sent, and a secret goes only to those hosts.
+
+The administrator reads every host and reason in the install review before agreeing. A later version that adds a host asks for consent again.
+
+The rules are in [Network hosts](/docs/en/developer/extensions/reference/manifest#network-hosts).
+
+## Settings are not secrets
+
+Settings are values the administrator chooses for the installed extension, such as a region, a language or a batch size. They live in `settings.yaml`, not in the connection.
+
+A setting can be read anywhere: in any template of a rule file and in any script. A secret cannot. So the choice is simple: a value whose leak would matter is a credential field, and every other value is a setting.
+
+While a required setting has no value and no default, the extension does not run.
+
+The keys are in [Settings](/docs/en/developer/extensions/reference/settings).
+
+## Member connections
+
+Some services hold data per person, such as a sports account. `connection/member.yaml` lets each member connect their own account through OAuth. The OAuth client belongs to the organization: its id and secret are credential fields of the organization's connection.
+
+Opero stores each member's tokens encrypted. Two hooks run an action of the package around the connection:
+
+| Hook | Runs | Use it to |
+| --- | --- | --- |
+| `afterConnect` | When a member has connected | Register the member at the service and store values later runs need. |
+| `beforeDisconnect` | Before a member's connection is removed | Unregister the member at the service. |
+
+A rule file sends the member's token as `{{ userConnection.accessToken }}`, under the same rules as a connection secret. An action that uses `userConnection` is a *member action*. It runs for one member only, from a hook or from a schedule that runs for each connected member. It is never a rule step, a block action, a record command or the verify action.
+
+Opero does not renew a token. When the service refuses it, nothing more runs for that member until they connect again.
+
+The keys are in [Member connections](/docs/en/developer/extensions/reference/member-connections).
+
+## Next
+
+<Cards>
+  <Card title="Tutorial: call a service" href="/docs/en/developer/extensions/tutorial/call-a-service">
+    Add a connection, a verify action and an action that sends the token.
+  </Card>
+  <Card title="Data from each member's account" href="/docs/en/developer/extensions/member-accounts">
+    Build a member connection with a schedule over members.
+  </Card>
+  <Card title="Connection and secrets" href="/docs/en/developer/extensions/reference/connection-and-secrets">
+    Every key of connection.yaml.
+  </Card>
+  <Card title="Member connections" href="/docs/en/developer/extensions/reference/member-connections">
+    Every key of member.yaml.
+  </Card>
+</Cards>

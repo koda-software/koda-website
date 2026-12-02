@@ -1,0 +1,462 @@
+---
+title: Lists
+description: Look up every key of list.yaml, the list config with its columns, filter, views and parameters, row actions and the problem codes.
+---
+
+A list shows records of one of the package's objects, or of a built-in list source. Each list is a folder with a `list.yaml`, listed under `lists` in `extension.yaml` or a `module.yaml`. A package has at most 50 lists. Members see a list where a page or a form embeds it.
+
+The concept is in [What members use](/docs/en/developer/extensions/concepts/member-features). The guide [Forms, lists and pages](/docs/en/developer/extensions/workspace-screens) builds two.
+
+<Files>
+  <Folder name="lists" defaultOpen>
+    <Folder name="open-orders" defaultOpen>
+      <File name="list.yaml" />
+    </Folder>
+  </Folder>
+</Files>
+
+```yaml title="lists/open-orders/list.yaml"
+list: open-orders                # installed as x-shop-open-orders
+name: Open orders
+description: Orders that are not closed yet.
+source: { object: orders }
+config:
+  columns: [{ field: title }, { field: status }]
+  baseFilter:
+    op: AND
+    items: [{ field: status, operator: neq, value: closed }]
+  modes: [table]
+  views: [{ id: default, name: Default, default: true, config: { schemaVersion: 2 } }]
+  builtInActions: [create, open]
+  create: { formId: { $ref: "form:orders.order" } }
+actions:
+  - key: open_in_shop
+    type: OPEN_LINK
+    label: Open in shop
+    config: { url: "https://shop.example.test/orders/{{ row.external_id }}" }
+```
+
+`opero-ext add list <name> [--object <object>]` writes a starting folder and lists it.
+
+## list.yaml
+
+<TypeTable
+  type={{
+    list: {
+      type: 'string',
+      description: 'The name: lower-case words of letters and digits joined by single -, starting with a letter, up to 41 characters. Unique in the package. The list is installed as x-<key>-<list>, at most 64 characters.',
+      required: true,
+    },
+    name: {
+      type: 'string',
+      description: 'The list\'s name, 1 to 120 characters. English only.',
+      required: true,
+    },
+    description: {
+      type: 'string',
+      description: '1 to 1,000 characters. English only.',
+    },
+    source: {
+      type: '{ object } | { builtIn }',
+      description: 'What the list reads. See source.',
+      required: true,
+    },
+    config: {
+      type: 'object',
+      description: 'The columns, filter, modes, views, built-in actions and parameters. See config.',
+      required: true,
+    },
+    actions: {
+      type: 'object[]',
+      description: 'Up to 50 row actions that open a link. See Actions.',
+      default: '[]',
+    },
+  }}
+/>
+
+### source
+
+`source` has exactly one of these keys.
+
+<TypeTable
+  type={{
+    object: {
+      type: 'string',
+      description: 'An object of the package, by its key.',
+    },
+    builtIn: {
+      type: 'string',
+      description: 'The key of a built-in list source, such as contractors: a lower-case letter, then letters and digits, up to 64 characters. Whether the source exists is checked in the install review.',
+    },
+  }}
+/>
+
+```yaml title="lists/suppliers/list.yaml"
+list: suppliers
+name: Suppliers
+source: { builtIn: contractors }
+config:
+  columns: [{ field: fullName }]
+  modes: [table]
+  views: [{ id: default, name: Default, default: true, config: { schemaVersion: 2 } }]
+```
+
+## config
+
+`config` is the configuration of a Custom List, in the format Opero's list editor saves. The package and the install review check different things.
+
+| Checked when | What |
+| --- | --- |
+| At `validate` and upload | `config` is a mapping. |
+| At `validate` and upload | `create.formId` is a form [reference](/docs/en/developer/extensions/reference/screens#references), and no other key holds an id or a reference. |
+| At `validate` and upload | Every `url` and `redirectUrl` key follows the [URL rule](/docs/en/developer/extensions/reference/screens#urls). |
+| In the install review | Opero checks the config against its source, as the list's own save does. A failure is `list.save_validation`. |
+| When the list is installed | The same check, for a list over an object the same install creates. |
+
+Every other key passes through unchecked until the install review. These are the keys the list save accepts:
+
+<TypeTable
+  type={{
+    columns: {
+      type: 'object[]',
+      description: 'The fields viewers may see. See columns.',
+      required: true,
+    },
+    modes: {
+      type: 'string[]',
+      description: 'The modes viewers may use: table, split, board, workflowBoard or calendar. Each once, and each one the source offers. An object of the package offers table and calendar.',
+      required: true,
+    },
+    views: {
+      type: 'object[]',
+      description: 'The views every viewer gets, as tabs in this order. See views.',
+      required: true,
+    },
+    baseFilter: {
+      type: 'object',
+      description: 'A filter that always applies and is never sent to viewers. See baseFilter.',
+      default: 'no filter',
+    },
+    parameters: {
+      type: 'object[]',
+      description: 'Up to 20 values the page or form that embeds the list gives it. See parameters.',
+      default: '[]',
+    },
+    builtInActions: {
+      type: 'string[]',
+      description: 'The built-in actions the list offers, in display order. See builtInActions and create.',
+      default: 'none',
+    },
+    create: {
+      type: '{ formId? }',
+      description: 'Which form the create action opens. See builtInActions and create.',
+    },
+  }}
+/>
+
+### columns
+
+<TypeTable
+  type={{
+    field: {
+      type: 'string',
+      description: 'A field the source has: a field key of the object, or a field of the built-in source. Each field once.',
+      required: true,
+    },
+    label: {
+      type: 'string',
+      description: 'A column heading that replaces the field\'s name. English only.',
+    },
+  }}
+/>
+
+### baseFilter
+
+`baseFilter` is a group. A group holds conditions and other groups, at most three levels deep and 25 conditions in all.
+
+<TypeTable
+  type={{
+    op: {
+      type: '"AND" | "OR"',
+      description: 'How the items combine.',
+      required: true,
+    },
+    items: {
+      type: 'object[]',
+      description: 'At least one condition or group.',
+      required: true,
+    },
+  }}
+/>
+
+A condition compares a field of the source:
+
+<TypeTable
+  type={{
+    field: {
+      type: 'string',
+      description: 'A field the source has.',
+      required: true,
+    },
+    operator: {
+      type: 'string',
+      description: 'One of the operators below that the field supports.',
+      required: true,
+    },
+    value: {
+      type: 'any',
+      description: 'What to compare with: a literal, or Liquid such as "{{ params.order }}". A list of values for in, notIn, hasAny, hasAll and hasNone. Left out for isNull, isNotNull, isEmpty and isNotEmpty.',
+    },
+    enabledIf: {
+      type: 'string',
+      description: 'Liquid. When it renders as false, the condition is dropped.',
+    },
+  }}
+/>
+
+The operators are `eq`, `neq`, `contains`, `startsWith`, `endsWith`, `in`, `notIn`, `gt`, `gte`, `lt`, `lte`, `between`, `isNull`, `isNotNull`, `isEmpty`, `isNotEmpty`, `hasAny`, `hasAll`, `hasNone` and `near`. Each field supports some of them.
+
+A condition may compare a Liquid template instead of a field. Write `template` in place of `field`. Its operators are `eq`, `neq`, `contains`, `gt`, `gte`, `lt`, `lte`, `isEmpty` and `isNotEmpty`. It is decided before the list runs.
+
+A dropped condition widens the result. A condition is also dropped when its value reads an optional parameter that has no value.
+
+### parameters
+
+A parameter is a value the embedding page or form gives the list. The list reads it as `params.<key>` in `baseFilter`. The embedding component fills it in under its own [`params`](/docs/en/developer/extensions/reference/screens#layoutcustomlist).
+
+```yaml title="lists/order-lines/list.yaml"
+list: order-lines
+name: Order lines
+source: { object: order-lines }
+config:
+  columns: [{ field: product }, { field: quantity }]
+  parameters: [{ key: order, label: Order, required: true }]
+  baseFilter:
+    op: AND
+    items: [{ field: order, operator: eq, value: "{{ params.order }}" }]
+  modes: [table]
+  views: [{ id: default, name: Default, default: true, config: { schemaVersion: 2 } }]
+  builtInActions: [create, edit]
+  create: { formId: { $ref: "form:order-lines.line" } }
+```
+
+<TypeTable
+  type={{
+    key: {
+      type: 'string',
+      description: 'A letter or _, then letters, digits and _. Unique in the list.',
+      required: true,
+    },
+    label: {
+      type: 'string',
+      description: 'The parameter\'s label. Not empty.',
+      required: true,
+    },
+    required: {
+      type: 'boolean',
+      description: 'An embed that leaves it empty shows no rows.',
+      default: 'false',
+    },
+  }}
+/>
+
+### views
+
+Exactly one view has `default: true`.
+
+<TypeTable
+  type={{
+    id: {
+      type: 'string',
+      description: 'The view\'s id, stable for its life. Unique in the list.',
+      required: true,
+    },
+    name: {
+      type: 'string',
+      description: 'The tab\'s name. Unique in the list, ignoring case.',
+      required: true,
+    },
+    default: {
+      type: 'boolean',
+      description: 'true on the one view the list opens with.',
+      required: true,
+    },
+    config: {
+      type: 'object',
+      description: 'The view\'s settings. See below.',
+      required: true,
+    },
+  }}
+/>
+
+A view's `config` takes these keys. An unknown key, or a value of the wrong shape, fails the install review.
+
+<TypeTable
+  type={{
+    schemaVersion: {
+      type: '2',
+      description: 'The version of the view format.',
+    },
+    view: {
+      type: '"table" | "split" | "kanban" | "calendar"',
+      description: 'How the view renders. It must be a mode of modes.',
+      default: 'table',
+    },
+    limit: {
+      type: 'integer',
+      description: 'Rows per page, above 0.',
+      default: '25',
+    },
+    columns: {
+      type: 'string[]',
+      description: 'The visible columns, each a field of the list\'s columns.',
+    },
+    columnWidths: {
+      type: '{ <field>: number }',
+      description: 'A width above 0 for each column.',
+    },
+    columnDisplayModes: {
+      type: '{ <field>: string }',
+      description: 'ellipsis, wrap or full for each column.',
+    },
+    pinnedColumns: {
+      type: 'string[]',
+      description: 'Columns pinned to the left.',
+    },
+    pinnedRightColumns: {
+      type: 'string[]',
+      description: 'Columns pinned to the right.',
+    },
+    showFilters: {
+      type: 'boolean',
+      description: 'Show the filter bar.',
+    },
+    showRowActions: {
+      type: 'boolean',
+      description: 'Show the row actions.',
+    },
+    sort: {
+      type: 'object[]',
+      description: 'Sort rules, each { field, direction } with asc or desc.',
+    },
+    filters: {
+      type: 'object',
+      description: 'The view\'s own filter group, over the list\'s columns.',
+    },
+  }}
+/>
+
+The view format has more keys, which are checked only as being of the right kind: `appearance`, `groupBy`, `groupSort`, `expandedGroups`, `rememberExpandedGroups`, `fillEmptyPeriods`, `calendar`, `kanban`, `board` and `split`. Write them as the list editor saves them. A workflow board cannot be shipped: its `kanban.workflowId` holds an id.
+
+### builtInActions and create
+
+`builtInActions` names actions of the source, each once. For an object of the package they are:
+
+| Key | What it does |
+| --- | --- |
+| `create` | A toolbar button that opens the create form. |
+| `open` | Opens the row's record. |
+| `edit` | Opens the row's record in its edit form. |
+| `delete` | Deletes the row's record. Offered to organization owners only. |
+| `bulkDelete` | Deletes the selected records. Offered to organization owners only. |
+
+A built-in source has its own set, which the install review checks.
+
+`create` is allowed only when `builtInActions` holds `create`.
+
+<TypeTable
+  type={{
+    formId: {
+      type: 'reference',
+      description: 'A form reference, { $ref: "form:<object>.<form>" }, to an active form of the list\'s object that can create records. Only for a list over an object.',
+      default: 'the object\'s own form choice',
+    },
+  }}
+/>
+
+## Actions
+
+An action of a list opens an address for one row. A packaged list carries only `OPEN_LINK` actions: a rule or script action names an id, which cannot travel with a package.
+
+<TypeTable
+  type={{
+    key: {
+      type: 'string',
+      description: 'A lower-case letter, then lower-case letters, digits and _, up to 80 characters. Unique in the list.',
+      required: true,
+    },
+    label: {
+      type: 'string',
+      description: 'The action\'s text, 1 to 160 characters. English only.',
+      required: true,
+    },
+    type: {
+      type: '"OPEN_LINK"',
+      description: 'The only type.',
+      required: true,
+    },
+    isActive: {
+      type: 'boolean',
+      description: 'Whether the action is offered.',
+      default: 'true',
+    },
+    config: {
+      type: 'object',
+      description: 'The address and how it opens. See below.',
+      required: true,
+    },
+  }}
+/>
+
+### Action config
+
+<TypeTable
+  type={{
+    url: {
+      type: 'string',
+      description: 'The address, 1 to 2,000 characters, with Liquid over row: a path, or an https address on a host of permissions.links.',
+      required: true,
+    },
+    openIn: {
+      type: '"same_tab" | "new_tab"',
+      description: 'Where the address opens.',
+      default: 'new_tab',
+    },
+    isDefault: {
+      type: 'boolean',
+      description: 'Show the action as the row\'s shortcut beside its actions menu.',
+    },
+  }}
+/>
+
+`url` follows the [URL rule](/docs/en/developer/extensions/reference/screens#urls). The actions are shown in the order of the file.
+
+## The installed list
+
+A list is installed as a managed Custom List of the organization, with the key `x-<key>-<list>`. It is read-only and changes only with an upgrade. The organization cannot create a list whose key starts with `x-`. See [Managed assets](/docs/en/extensions/after-install#managed-assets).
+
+## Upgrades
+
+| Change in a new version | What happens | Code |
+| --- | --- | --- |
+| A list changes | It is saved over the old one. | |
+| A list the organization's layouts embed is dropped | It is archived, and the embeds show that the extension removed it. A warning. | `list.in_use` |
+
+An uninstall archives the lists. Installing again revives them under the same ids. What the administrator sees is in [Upgrade and uninstall](/docs/en/extensions/upgrade-and-uninstall#what-a-new-version-can-change).
+
+## Translations
+
+A list has no keys in `locales/`. Its `name`, `description`, column labels, parameter labels, view names and action labels are English only. See [Translations](/docs/en/developer/extensions/reference/translations).
+
+## Problems
+
+| Code | Cause | Fix |
+| --- | --- | --- |
+| `list.invalid` | An unknown key, a key of the wrong shape, a `builtIn: dynamicObject` source, two actions with the same `key`, more than 50 actions, or more than 50 lists. | Fix the key the message names. Write `source: { object: <key> }` for an object. |
+| `list.unknown_object` | `source.object` names no object of the package. | Fix the key, or add the object. |
+| `list.name_too_long` | The installed key `x-<key>-<list>` is over 64 characters. | Shorten the list's name. |
+| `list.action_unsupported` | An action whose `type` is not `OPEN_LINK`. | Open a link, or move the work to a [block action](/docs/en/developer/extensions/reference/member-actions). |
+| `name.duplicate` | Two lists of the package have the same `list` name. | Rename one. |
+| `layout.host_not_declared` | An action's `config.url`, or a `url` or `redirectUrl` in `config`, is neither an Opero path nor an https address on a host of `permissions.links`. | Add the host with a reason, or use a path. |
+| `layout.ref_invalid`, `layout.ref_position`, `layout.ref_unknown`, `layout.reference_unsupported` | A reference or an id in `config` breaks a rule. | See [Layouts, references and URLs](/docs/en/developer/extensions/reference/screens#problems). |
+| `list.save_validation` | In the install review: the config does not fit its source, for example a column the source does not have, no default view, or a `create` without the `create` action. Blocks the install. | Fix the config at the path the message names. |

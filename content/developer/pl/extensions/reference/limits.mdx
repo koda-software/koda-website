@@ -1,96 +1,125 @@
 ---
 title: Limity
-description: Limity rozmiaru, liczby i długości, w których musi się zmieścić paczka rozszerzenia, pogrupowane według części paczki, której dotyczą.
+description: Sprawdź każdy limit rozmiaru, liczby i długości w paczce rozszerzenia, pogrupowany według obiektu, z linkiem do strony, która go opisuje.
 ---
 
-Paczka, która przekracza któryś z tych limitów, jest odrzucana przy przesłaniu, z kodem pliku, który go przekracza. Kody opisuje sekcja **Problemy** w dokumentacji każdej części.
+Paczka, która przekracza któryś z tych limitów, jest odrzucana przy przesłaniu, z kodem pliku, który go przekracza. Każdy wiersz prowadzi do strony, do której limit należy, a kody opisuje jej sekcja **Problemy**.
 
 ## Plik zip i jego pliki [#the-zip-and-its-files]
 
-| Co | Limit |
-| --- | --- |
-| Rozmiar pliku zip | 10 MB |
-| Pliki w paczce | 500, każdy do 2 MB, 30 MB po rozpakowaniu |
-| Moduły | 50 pozycji `include`, jeden poziom |
-| Języki | 40 |
-| Hosty w `permissions.network` | 50 |
-| Zakresy danych | Każdy z 8 najwyżej raz |
-| Uprawnienia paczki | 30 |
-| Hosty linków | 20, wspólne dla linków rekordów i adresów URL formularzy, list i stron |
+| Co | Limit | Dokumentacja |
+| --- | --- | --- |
+| Rozmiar pliku zip | 10 MB | [Folder paczki](/docs/pl/developer/extensions/reference/package-folder#problems) |
+| Pliki w paczce | 500, każdy do 2 MB, 30 MB po rozpakowaniu | [Folder paczki](/docs/pl/developer/extensions/reference/package-folder#problems) |
+| Nazwa folderu części | 81 znaków | [Folder paczki](/docs/pl/developer/extensions/reference/package-folder#naming) |
+| Nazwa folderu modułu | 41 znaków | [Moduły](/docs/pl/developer/extensions/reference/modules#folder-names) |
+| Wpis listy i ścieżka wskazana w deskryptorze | 200 znaków | [Folder paczki](/docs/pl/developer/extensions/reference/package-folder#naming) |
+
+## Manifest [#the-manifest]
+
+| Co | Limit | Dokumentacja |
+| --- | --- | --- |
+| Moduły | 50 pozycji `include`, jeden poziom | [Moduły](/docs/pl/developer/extensions/reference/modules) |
+| Języki | 40 | [Tłumaczenia](/docs/pl/developer/extensions/reference/translations#the-file) |
+| Wymagane moduły (`requires.modules`) | 50 | [extension.yaml](/docs/pl/developer/extensions/reference/manifest#requirements) |
+| Hosty w `permissions.network` | 50, każdy do 253 znaków | [extension.yaml](/docs/pl/developer/extensions/reference/manifest#network-hosts) |
+| Zakresy danych | Każdy z 8 najwyżej raz | [Uprawnienia do danych](/docs/pl/developer/extensions/reference/data-permissions) |
+| Hosty linków | 20, wspólne dla linków rekordów i adresów URL formularzy, list i stron | [extension.yaml](/docs/pl/developer/extensions/reference/manifest#link-hosts) |
+| Uprawnienia paczki | 30 | [Uprawnienia paczki](/docs/pl/developer/extensions/reference/package-permissions) |
 
 ## Części paczki [#parts-of-a-package]
 
-| Część | Na paczkę | Każda |
-| --- | --- | --- |
-| Akcje | 200 na listę | |
-| Filtry | 200 na listę | |
-| Obiekty | 50 | 200 pól |
-| Słowniki | 50 | 1000 wpisów |
-| Zapytania | 100 | 10 000 znaków SQL, 50 parametrów |
-| Wyzwalacze | 50 | |
-| Harmonogramy | 10 | Co 15m, 30m, 1h, 2h, 6h, 12h albo 24h |
-| Webhooki | 20 | Treść do 256 KB; metody POST, PUT, PATCH i GET |
-| Bloki | 50 | 256 000 znaków HTML, 64 000 CSS i 64 000 skryptu; 20 danych wejściowych, 5 zapytań do 500 wierszy, 5 odczytów rekordów do 50 wierszy i 50 pól; renderowanie najwyżej na 3 poziomach |
-| Linki rekordów | 20 | Od 1 do 20 celów, 50 pól |
-| Polecenia rekordów | | Od 1 do 20 celów, 20 szczegółów wyniku |
-| Formularze | 100 | |
-| Listy | 50 | 50 akcji, tylko `OPEN_LINK` |
-| Strony | 50 | |
+| Część | Na paczkę | Każda | Dokumentacja |
+| --- | --- | --- | --- |
+| Akcje | 200 na listę | 20 gałęzi kroku reguły | [Akcje](/docs/pl/developer/extensions/reference/actions) |
+| Filtry | 200 na listę | | [Filtry szablonów](/docs/pl/developer/extensions/reference/filters) |
+| Obiekty | 50 | 200 pól | [Obiekty](/docs/pl/developer/extensions/reference/objects) |
+| Słowniki | 50 | 1000 wpisów | [Słowniki](/docs/pl/developer/extensions/reference/dictionaries) |
+| Zapytania | 100 | 10 000 znaków SQL, 50 parametrów | [Zapytania](/docs/pl/developer/extensions/reference/queries) |
+| Wyzwalacze | 50 | | [Wyzwalacze](/docs/pl/developer/extensions/reference/triggers) |
+| Harmonogramy | 10 | Co 15m, 30m, 1h, 2h, 6h, 12h albo 24h | [Harmonogramy](/docs/pl/developer/extensions/reference/schedules) |
+| Webhooki | 20 | Treść do 256 KB; metody POST, PUT, PATCH i GET | [Webhooki](/docs/pl/developer/extensions/reference/hooks) |
+| Bloki | 50 | 256 000 znaków HTML, 64 000 CSS i 64 000 skryptu; 20 danych wejściowych, 5 zapytań do 500 wierszy, 5 odczytów rekordów do 50 wierszy i 50 pól; renderowanie najwyżej na 3 poziomach | [Bloki](/docs/pl/developer/extensions/reference/blocks) |
+| Linki rekordów | 20 | Od 1 do 20 celów, 50 pól | [Linki rekordów](/docs/pl/developer/extensions/reference/record-links) |
+| Polecenia rekordów | | Od 1 do 20 celów, 20 szczegółów wyniku | [Akcje bloków i polecenia rekordów](/docs/pl/developer/extensions/reference/member-actions) |
+| Formularze | 100 | | [Formularze](/docs/pl/developer/extensions/reference/forms) |
+| Listy | 50 | 50 akcji, tylko `OPEN_LINK` | [Listy](/docs/pl/developer/extensions/reference/lists) |
+| Strony | 50 | | [Strony](/docs/pl/developer/extensions/reference/pages) |
 
 ## Pola i ustawienia [#fields-and-settings]
 
-| Co | Limit |
-| --- | --- |
-| Listy pól | 100 pól na liście, 5 poziomów, 200 opcji w polu `select` |
-| Ustawienia | Od 1 do 20 grup, łącznie 100 pól |
-| Metody połączenia | 10 |
-| Połączenie członka | 1 na paczkę; 50 zakresów OAuth, 20 tekstów `data`, 50 zapisywanych wyjść, 50 błędów łączenia |
+| Co | Limit | Dokumentacja |
+| --- | --- | --- |
+| Listy pól | 100 pól na liście, 5 poziomów | [Listy pól](/docs/pl/developer/extensions/reference/fields) |
+| Opcje pola `select` | Od 1 do 200; wartość do 255 znaków, etykieta do 200 | [Listy pól](/docs/pl/developer/extensions/reference/fields#options) |
+| Ustawienia | Od 1 do 20 grup, łącznie 100 pól | [Ustawienia](/docs/pl/developer/extensions/reference/settings) |
+| Metody połączenia | 10 | [Połączenie i sekrety](/docs/pl/developer/extensions/reference/connection-and-secrets) |
+| Połączenie członka | 1 na paczkę; 50 zakresów OAuth, 20 tekstów `data`, 50 zapisywanych wyjść, 50 błędów łączenia | [Połączenia członków](/docs/pl/developer/extensions/reference/member-connections) |
+
+## Pliki reguł [#rule-files]
+
+| Co | Limit | Dokumentacja |
+| --- | --- | --- |
+| `id` kroku | 63 znaki | [Pliki reguł](/docs/pl/developer/extensions/reference/rule-files#steps) |
 
 ## Testy [#tests]
 
-| Co | Limit |
-| --- | --- |
-| Przypadki testowe | Od 1 do 50 na akcję; 200 na paczkę razem z przypadkami renderowania bloków |
-| Przypadki renderowania bloków | Od 1 do 20 na blok |
-| Wymiany HTTP | 50 na przypadek |
-| Efekty | 50 na przypadek |
-| Oczekiwane zdarzenia (`events`) i zapamiętane elementy (`seen`) | Po 500 na przypadek |
-| Czas testów | 10 sekund na przypadek, 60 sekund na paczkę |
+| Co | Limit | Dokumentacja |
+| --- | --- | --- |
+| Przypadki testowe | Od 1 do 50 na akcję; 200 na paczkę razem z przypadkami renderowania bloków | [Testy](/docs/pl/developer/extensions/reference/tests) |
+| Przypadki renderowania bloków | Od 1 do 20 na blok | [Bloki](/docs/pl/developer/extensions/reference/blocks#render-tests) |
+| `name` przypadku testowego | 200 znaków | [Testy](/docs/pl/developer/extensions/reference/tests) |
+| Wymiany HTTP | 50 na przypadek | [Testy](/docs/pl/developer/extensions/reference/tests) |
+| Efekty | 50 na przypadek | [Testy](/docs/pl/developer/extensions/reference/tests) |
+| Oczekiwane zdarzenia (`events`) i zapamiętane elementy (`seen`) | Po 500 na przypadek | [Testy](/docs/pl/developer/extensions/reference/tests) |
+| Czas testów | 10 sekund na przypadek, 60 sekund na paczkę | [Testy](/docs/pl/developer/extensions/reference/tests) |
 
 ## Zdarzenia [#events]
 
-| Co | Limit |
-| --- | --- |
-| Elementy na krok `EMIT_EVENT` | 500 |
-| Zdarzenia na uruchomienie | 2000 |
-| Rozmiar zdarzenia i `example` wyzwalacza | 32 KB |
-| Przechowywanie deduplikacji | Od 1 do 365 dni, domyślnie 90 |
+| Co | Limit | Dokumentacja |
+| --- | --- | --- |
+| Elementy na krok `EMIT_EVENT` | 500 | [Zgłaszanie zdarzeń](/docs/pl/developer/extensions/reference/raising-events) |
+| Zdarzenia na uruchomienie | 2000 | [Zgłaszanie zdarzeń](/docs/pl/developer/extensions/reference/raising-events) |
+| Rozmiar zdarzenia i `example` wyzwalacza | 32 KB | [Wyzwalacze](/docs/pl/developer/extensions/reference/triggers) |
+| Klucz elementu zdarzenia | 200 znaków | [Zgłaszanie zdarzeń](/docs/pl/developer/extensions/reference/raising-events) |
+| Przechowywanie deduplikacji | Od 1 do 365 dni, domyślnie 90 | [Wyzwalacze](/docs/pl/developer/extensions/reference/triggers) |
 
 ## Wizytówka [#the-listing]
 
-| Co | Limit |
-| --- | --- |
-| Ikona | Kwadrat, od 128 do 1024 px boku, 256 KB |
-| Zrzuty ekranu | 8; krótszy bok od 320 px, dłuższy do 3840 px, proporcje od 1:2 do 3:1, po 1,5 MB |
-| Obrazy łącznie | 16, razem z ikoną |
-| Opis | 50 KB na język |
-| Lista zmian | 100 KB |
+| Co | Limit | Dokumentacja |
+| --- | --- | --- |
+| Ikona | Kwadrat, od 128 do 1024 px boku, 256 KB | [Wizytówka w katalogu](/docs/pl/developer/extensions/reference/listing#the-icon) |
+| Zrzuty ekranu | 8; krótszy bok od 320 px, dłuższy do 3840 px, proporcje od 1:2 do 3:1, po 1,5 MB | [Wizytówka w katalogu](/docs/pl/developer/extensions/reference/listing#screenshots) |
+| Nazwa pliku zrzutu ekranu | 64 znaki, bez rozszerzenia | [Wizytówka w katalogu](/docs/pl/developer/extensions/reference/listing#screenshots) |
+| Obrazy łącznie | 16, razem z ikoną | [Wizytówka w katalogu](/docs/pl/developer/extensions/reference/listing#image-rules) |
+| Opis | 50 KB na język | [Wizytówka w katalogu](/docs/pl/developer/extensions/reference/listing#the-long-description) |
+| Lista zmian | 100 KB | [Wizytówka w katalogu](/docs/pl/developer/extensions/reference/listing#the-changelog) |
+
+## Nazwy [#names]
+
+| Nazwa | Najwyżej | Dokumentacja |
+| --- | --- | --- |
+| Klucz rozszerzenia | Od 2 do 31 znaków | [extension.yaml](/docs/pl/developer/extensions/reference/manifest#key-and-version) |
+| Nazwy akcji, filtrów, zapytań, wyzwalaczy, harmonogramów, webhooków, bloków, linków, list, stron i uprawnień paczki | 41 znaków | Strona dokumentacji danej części |
+| Nazwy grup ustawień i kategorii kroku reguły | 41 znaków | [Ustawienia](/docs/pl/developer/extensions/reference/settings), [Akcje](/docs/pl/developer/extensions/reference/actions#expose) |
+| Nazwy modułów | 41 znaków | [Moduły](/docs/pl/developer/extensions/reference/modules#moduleyaml) |
+| Nazwy formularzy | 63 znaki | [Formularze](/docs/pl/developer/extensions/reference/forms#formyaml) |
+| Klucze pól listy pól | 63 znaki | [Listy pól](/docs/pl/developer/extensions/reference/fields#field-definition) |
+| Klucze obiektów i klucze pól obiektu | 50 znaków | [Obiekty](/docs/pl/developer/extensions/reference/objects) |
+| Nazwy słowników | 40 znaków | [Słowniki](/docs/pl/developer/extensions/reference/dictionaries) |
+| Zainstalowany klucz listy `x-<key>-<list>`, zainstalowany klucz bloku `x_<key>_<block>` | 64 znaki | [Listy](/docs/pl/developer/extensions/reference/lists#listyaml), [Bloki](/docs/pl/developer/extensions/reference/blocks) |
+| Zainstalowany adres (slug) strony `x-<key>-<page>` | 120 znaków | [Strony](/docs/pl/developer/extensions/reference/pages#pageyaml) |
 
 ## Długości tekstów [#text-lengths]
 
+Każdy tekst opisuje strona dokumentacji jego części.
+
 | Tekst | Najwyżej |
 | --- | --- |
-| Klucz rozszerzenia | Od 2 do 31 znaków |
-| Nazwy akcji, filtrów, zapytań, wyzwalaczy, harmonogramów, bloków, linków, list, stron i uprawnień paczki | 41 znaków |
-| Nazwy modułów | 41 znaków |
-| Nazwy formularzy | 63 znaki |
-| Klucze obiektów i pól | 50 znaków |
-| Nazwy słowników | 40 znaków |
-| Zainstalowany klucz listy `x-<key>-<list>`, zainstalowany klucz bloku `x_<key>_<block>` | 64 znaki |
-| `name` i `publisher` paczki; `label` akcji, wyzwalacza, harmonogramu, bloku, linku, uprawnienia paczki i połączenia członka; `name` listy | 120 znaków |
+| `name` i `publisher` paczki; `name` modułu; `label` akcji, wyzwalacza, harmonogramu, webhooka, bloku, linku, metody połączenia, uprawnienia paczki i połączenia członka; `label` pola linku rekordu; `name` listy; `title` potwierdzenia polecenia rekordu | 120 znaków |
 | `label` akcji listy | 160 znaków |
 | `label` pola, `label` grupy ustawień, `name` formularza, `config.title` formularza, `title` strony, `caption` zrzutu ekranu | 200 znaków |
-| Klucz elementu zdarzenia, tekst `data` połączenia członka | 200 znaków |
-| `message` błędu łączenia, `reason` uprawnienia | 500 znaków |
+| Tekst `data` połączenia członka | 200 znaków |
+| `message` błędu łączenia, `reason` uprawnienia, `message` potwierdzenia polecenia rekordu | 500 znaków |
 | `help` pola, `description` grupy ustawień, `description` bloku i listy | 1000 znaków |
-| `description` paczki, akcji, filtra, wyzwalacza, harmonogramu, połączenia członka i strony; `config.description` i `successMessage` formularza; każde tłumaczenie | 2000 znaków |
+| `description` paczki, modułu, akcji, filtra, wyzwalacza, harmonogramu, webhooka, linku rekordu, uprawnienia paczki, połączenia członka i strony; `config.description` i `successMessage` formularza; każde tłumaczenie | 2000 znaków |

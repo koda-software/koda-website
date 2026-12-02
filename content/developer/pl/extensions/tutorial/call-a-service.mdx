@@ -33,7 +33,7 @@ W kolejnych krokach zastąpisz te przykłady. Usuń `actions/verify/step.js` i `
 <Step>
 ### Opisz połączenie [#describe-the-connection]
 
-Połączenie to formularz, w którym administrator wpisuje dane uwierzytelniające usługi. Utwórz `connection/connection.yaml`:
+[Połączenie](/docs/pl/developer/extensions/concepts/connections) to formularz, w którym administrator wpisuje dane uwierzytelniające usługi. Utwórz `connection/connection.yaml`:
 
 ```yaml title="connection/connection.yaml"
 methods:
@@ -45,7 +45,7 @@ methods:
 verify: verify
 ```
 
-Każde pole metody jest sekretem; `hint: true` pozwala Opero pokazać ostatnie cztery znaki zapisanego tokenu. `verify` wskazuje akcję, którą uruchamia **Sprawdź połączenie**. Zobacz [Połączenie i sekrety](/docs/pl/developer/extensions/reference/connection-and-secrets).
+Pole metody jest sekretem, chyba że ma `secret: false`. `hint: true` pozwala Opero pokazać ostatnie cztery znaki zapisanego tokenu. `verify` wskazuje akcję, którą uruchamia **Sprawdź połączenie**. Wszystkie klucze opisuje strona [Połączenie i sekrety](/docs/pl/developer/extensions/reference/connection-and-secrets).
 </Step>
 
 <Step>
@@ -68,7 +68,7 @@ Każda grupa to sekcja formularza ustawień. Dzięki `default: en` rozszerzenie 
 <Step>
 ### Napisz sprawdzenie [#write-the-check]
 
-Sprawdzenie to akcja, której nic nie publikuje jako kroku. Nie przyjmuje wejścia i zwraca to, co odpowie usługa.
+Sprawdzenie to akcja bez `expose`, więc nie jest krokiem reguły. Nie przyjmuje wejścia i zwraca to, co odpowie usługa.
 
 ```yaml title="actions/verify/action.yaml"
 # The connection check: connection.yaml names it. It exposes nothing.
@@ -97,7 +97,20 @@ steps:
 edges: []
 ```
 
-`{{ connection.token }}` to sekret: Opero wstawia prawdziwą wartość dopiero podczas wysyłania żądania. To, co reguła zostawi pod `output`, jest wynikiem akcji, a status błędu kończy sprawdzenie niepowodzeniem.
+`{{ connection.token }}` to [sekret](/docs/pl/developer/extensions/reference/values#secrets): Opero wstawia prawdziwą wartość dopiero podczas wysyłania żądania. To, co reguła zostawi pod `output`, jest wynikiem akcji, a status błędu kończy sprawdzenie niepowodzeniem.
+
+<Callout title="Każdy host jest zadeklarowany">
+Wpisz host każdego adresu URL kroku **Wywołaj webhook** w całości i wymień go w `permissions.network` w `extension.yaml`. `httpbin.org` dodajesz tam na końcu tej części. `opero-ext validate` i przesłanie paczki odrzucają host spoza listy (`rule.host_not_declared`) oraz host z szablonem, portem albo danymi logowania (`rule.host_not_literal`). Sekrety trafiają tylko do wymienionych hostów; zobacz [Adresy URL kroku Wywołaj webhook](/docs/pl/developer/extensions/reference/rule-files#call-webhook-urls). Tak wygląda odmowa dla adresu `api.example.com`:
+
+```txt title="Wynik opero-ext validate"
+  rule.host_not_declared  actions/verify/rule.yaml:9 #/steps/0/config/url
+    Host "api.example.com" is not listed in permissions.network.
+
+1 problem found.
+The package is not valid.
+```
+
+</Callout>
 </Step>
 
 <Step>
@@ -124,7 +137,7 @@ Przypadek testowy wymienia żądania, które wysyła akcja, odpowiedź na każde
   fails: { status: 401 }
 ```
 
-`connection` podaje wartości danych uwierzytelniających przypadku. Porównywane są tylko nagłówki, które wymienisz, pisane małymi literami; zobacz [Testy](/docs/pl/developer/extensions/reference/tests).
+`connection` podaje wartości danych uwierzytelniających przypadku. Porównywane są tylko nagłówki, które wymienisz, a wielkość liter w ich nazwach nie ma znaczenia; zobacz [Testy](/docs/pl/developer/extensions/reference/tests).
 </Step>
 
 <Step>
@@ -171,6 +184,8 @@ edges: []
 | `{{ trigger.data.name }}` | Pole wejścia akcji. |
 | `{{ trigger.settings.language }}` | Ustawienie, z zastosowaną wartością domyślną. |
 | `{{ connection.token }}` | Pole sekretne. Tylko w wartości nagłówka albo w wartości parametru zapytania w URL kroku **Wywołaj webhook**. |
+
+Wszystko, co może odczytać plik reguły, opisuje strona [Wartości](/docs/pl/developer/extensions/reference/values).
 </Step>
 
 <Step>
@@ -213,7 +228,7 @@ Drugi przypadek nie podaje `settings`, więc językiem jest wartość domyślna,
 <Step>
 ### Napisz filtr [#write-the-filter]
 
-Funkcja filtra dostaje wartość przekazaną do filtra i od razu zwraca wynik; nie może być `async`.
+Funkcja filtra dostaje wartość przekazaną do filtra i od razu zwraca wynik. Nie może być `async`.
 
 ```yaml title="filters/shout/filter.yaml"
 filter: shout
@@ -310,7 +325,7 @@ locales: [pl] # [!code ++]
 #       caption: The main screen
 ```
 
-Przed instalacją administrator widzi każdy host wraz z powodem. Wywołanie innego hosta jest odrzucane, podobnie jak uprawnienie bez powodu.
+Przed instalacją administrator widzi każdy host wraz z powodem. Wywołanie innego hosta jest odrzucane, podobnie jak uprawnienie bez powodu; zobacz [Hosty sieciowe](/docs/pl/developer/extensions/reference/manifest#network-hosts).
 </Step>
 </Steps>
 

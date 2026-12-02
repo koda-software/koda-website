@@ -3,7 +3,7 @@ title: A block, a button and a link
 description: "Build an Opero extension that members use on record pages: a block with a button, a record command, a link, and the permissions that guard them."
 ---
 
-This guide builds **Parcels**, a package that members use on a parcel's own page. It brings an object **Parcel** and a block **Parcel card** that shows the parcel with a **Status badge** and a **Track now** button. The button runs the action **Track parcel** (`x-parcels.track_parcel`), which asks the carrier where the parcel is; the same action is offered as a command on every parcel. A link **Open tracking page** opens the parcel at the carrier. Two package permissions, **Track parcels** and **Open tracking pages**, decide who may use them.
+This guide builds **Parcels**, a package that members use on a parcel's own page. It brings an object **Parcel** and a block **Parcel card** that shows the parcel with a **Status badge** and a **Track now** button. The button runs the action **Track parcel** (`x-parcels.track_parcel`), which asks the carrier where the parcel is; the same action is offered as a command on every parcel. A link **Open tracking page** opens the parcel at the carrier. Two package permissions, **Track parcels** and **Open tracking pages**, decide who may use them. [What members use](/docs/en/developer/extensions/concepts/member-features) explains these parts.
 
 ![The Parcel card on a parcel's page, with the status badge and the Track now button](/docs/developer/_assets/extensions/blocks-and-actions/parcel-card.webp)
 
@@ -48,8 +48,6 @@ This guide builds **Parcels**, a package that members use on a parcel's own page
     </Folder>
   </Folder>
 </Files>
-
-The carrier in this guide knows each parcel by its Opero record id, which it was given when the parcel was registered.
 
 <Steps>
 <Step>
@@ -177,7 +175,7 @@ export default function answer({ context }) {
 }
 ```
 
-`trigger.record.id` is the record the member runs the action for, whether they pressed the card's button or the command.
+`trigger.record.id` is the record the member runs the action for, whether they pressed the card's button or the command. The carrier in this guide knows each parcel by that id, which it was given when the parcel was registered.
 </Step>
 
 <Step>
@@ -207,7 +205,7 @@ export default function answer({ context }) {
   fails: { status: 404 }
 ```
 
-`record` is the record the case runs for.
+`record` is the record the case runs for. See [Tests](/docs/en/developer/extensions/reference/tests).
 </Step>
 
 <Step>
@@ -400,7 +398,7 @@ Wrote …/parcels-0.1.0.zip (6181 bytes)
 
 ## After install
 
-[Install the zip](/docs/en/extensions/install) as usual, as an administrator who may also create Custom Blocks and change custom HTML. The review lists the blocks with the card's script, what members can use with the permission each needs, the link with what it sends to `track.example.com`, and the two package permissions. Then the organization does three things.
+[Install the zip](/docs/en/extensions/install) as usual, as an administrator who may also create Custom Blocks and change custom HTML. The review lists the blocks with the card's script, and what members can use with the permission each needs. It also lists the link with what it sends to `track.example.com`, and the two package permissions. Then the organization does three things.
 
 <Steps>
 <Step>
@@ -429,13 +427,13 @@ Each action and link is offered to every company and every member after install;
 ## Next
 
 <Cards>
+  <Card title="What members use" href="/docs/en/developer/extensions/concepts/member-features">
+    How blocks, commands, links and package permissions fit together.
+  </Card>
   <Card title="Blocks" href="/docs/en/developer/extensions/reference/blocks">
     Inputs, queries, record reads, buttons, scripts and render tests.
   </Card>
   <Card title="Block actions and record commands" href="/docs/en/developer/extensions/reference/member-actions">
     Every key of expose.blockAction and expose.recordCommand.
-  </Card>
-  <Card title="Record links" href="/docs/en/developer/extensions/reference/record-links">
-    Links on the package's objects and on built-in records.
   </Card>
 </Cards>

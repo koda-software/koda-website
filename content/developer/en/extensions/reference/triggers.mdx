@@ -1,9 +1,9 @@
 ---
 title: Triggers
-description: Declare a trigger with trigger.yaml so the organization's rules can start when something happens at your service, with its data, filters and dedupe.
+description: Declare a trigger with trigger.yaml so the organization's rules start on events from your service, with its data, filters and dedupe.
 ---
 
-A trigger lets the organization's own rules start when something happens at the outside service. The package declares the trigger and raises its events; the organization builds rules on it, as on any other [rule trigger](/docs/en/opero/07-automatyzacja/wyzwalacze). The guide [Events from a service](/docs/en/developer/extensions/scheduled-events) builds one.
+A trigger lets the organization's own rules start when something happens at the outside service. It is a folder `triggers/<folder>` with a `trigger.yaml`, listed under `triggers` in `extension.yaml` or a module's `module.yaml`. [Events](/docs/en/developer/extensions/concepts/events) explains the idea, and the guide [Events from a service](/docs/en/developer/extensions/scheduled-events) builds one.
 
 ```yaml title="triggers/order-changed/trigger.yaml"
 trigger: order_changed
@@ -20,10 +20,10 @@ dedupe: { retentionDays: 30 }
 example: { number: A-1, status: open, total: 120.5, updatedAt: "2026-11-01T10:00:00Z" }
 ```
 
-Each trigger is a folder `triggers/<folder>` with a `trigger.yaml`, listed under `triggers` in `extension.yaml` or a module's `module.yaml`. `opero-ext add trigger <name>` writes both.
+`opero-ext add trigger <name>` writes the folder and lists it.
 
 <Callout title="A trigger alone raises nothing">
-Only the package raises a trigger's events, with the [`EMIT_EVENT`](/docs/en/developer/extensions/reference/raising-events) step, from a [schedule](/docs/en/developer/extensions/reference/schedules) run, a [member connection](/docs/en/developer/extensions/reference/member-connections) hook or a call to a [webhook](/docs/en/developer/extensions/reference/hooks). A rule of the organization cannot raise them.
+Only the package raises a trigger's events, with the [`EMIT_EVENT`](/docs/en/developer/extensions/reference/raising-events) step. A rule of the organization cannot raise them.
 </Callout>
 
 ## trigger.yaml
@@ -46,63 +46,116 @@ Only the package raises a trigger's events, with the [`EMIT_EVENT`](/docs/en/dev
       required: true,
     },
     data: {
-      type: 'field list | schema file',
-      description: 'What each event carries, read by rules as trigger.data. See The data.',
+      type: 'field list | string',
+      description: 'What each event carries: a field list, or the name of a JSON Schema file in the folder. See The data.',
       required: true,
     },
     config: {
-      type: 'field list',
-      description: 'Filters a rule may set. See Filters.',
+      type: 'object',
+      description: 'The filters a rule may set, one key per filter. See Filters.',
     },
-    'dedupe.retentionDays': {
-      type: 'integer',
-      description: 'How many days an item is remembered for dedupe, 1 to 365.',
-      default: '90',
+    dedupe: {
+      type: 'object',
+      description: 'How long raised items are remembered. See Dedupe retention.',
     },
     example: {
       type: 'object',
-      description: 'One event\'s data, offered as sample data when a rule is tested. Must match data; up to 32 KB.',
+      description: 'One event\'s data, offered as sample data when a rule is tested. It must match data and be at most 32 KB of JSON. See The example.',
     },
   }}
 />
 
+A package has at most 50 triggers.
+
 ## The data
 
-`data` is the contract between the package and the rules built on the trigger: a rule started by an event reads `{{ trigger.data.<field> }}`, and the data of every event is kept in the rule's run history.
+`data` is the contract between the package and the rules built on the trigger. A rule started by an event reads `{{ trigger.data.<field> }}`, and the rule's run history keeps the data of every event.
 
-| Rule | Detail |
+| Written as | Rules |
 | --- | --- |
-| A [field list](/docs/en/developer/extensions/reference/actions#field-lists), or a JSON Schema file in the folder | With a field list, a field the list does not name is refused. |
-| `nullable: true` | The field's value may also be `null`. Only action inputs and outputs and trigger data accept it. |
-| Checked before it is raised | An event that does not fit fails the step that raises it, and nothing is raised. |
-| At most 32 KB | Of JSON, per event. |
+| A [field list](/docs/en/developer/extensions/reference/fields) | The list is closed: an event with a field the list does not name is refused. A field may say `nullable: true`, so its value may also be `null`. |
+| The name of a JSON Schema file in the trigger's folder, such as `data.schema.json` | The schema must say `type: object`. Its titles and descriptions are plain English: text keys (`x-titleKey`, `x-descriptionKey`) are refused. See [Schema files](/docs/en/developer/extensions/reference/fields#schema-files). |
+
+Every event is checked against `data` before it is raised, and one event is at most 32 KB of JSON. What happens to an event that does not fit is in [Raising events](/docs/en/developer/extensions/reference/raising-events#limits-and-failures).
 
 The generated `Triggers` type in `.opero/types/index.d.ts` gives a script that builds the items their shape.
 
 ## Filters
 
-`config` lists the filters a rule author may set. Each field has a `type` of `text`, `number`, `boolean` or `select`, and `match`: the top-level data field it is compared with.
+`config` lists the filters a rule author may set. Each key is a filter's name, written like a [field key](/docs/en/developer/extensions/reference/fields#field-definition), and each value is a field definition with one more key, `match`.
 
 ```yaml title="triggers/activity/trigger.yaml (part)"
 config:
   member: { type: text, label: Only this member, match: userId }
 ```
 
-A rule starts only for events whose data field equals the value set; when the data field is a list, the list must contain the value. A filter left empty does not filter, and values are compared exactly, without conversion: `10` does not match `"10"`.
+<TypeTable
+  type={{
+    type: {
+      type: '"text" | "number" | "boolean" | "select"',
+      description: 'The filter\'s type. No other field type is a filter.',
+      required: true,
+    },
+    match: {
+      type: 'string',
+      description: 'The top-level data field the filter is compared with. With a schema-file data that lists no top-level properties, the name is not checked.',
+      required: true,
+    },
+    label: {
+      type: 'string',
+      description: 'The filter\'s name in the rule builder, up to 200 characters. Translatable.',
+    },
+    help: {
+      type: 'string',
+      description: 'A hint under the filter, up to 1,000 characters. Translatable.',
+    },
+    options: {
+      type: '(string | { value, label })[]',
+      description: 'For select only, and required there: 1 to 200 different values.',
+    },
+    required: {
+      type: 'boolean',
+      description: 'As in any field list.',
+      default: 'false',
+    },
+    default: {
+      type: 'the field\'s type',
+      description: 'As in any field list.',
+    },
+  }}
+/>
+
+A filter takes no `nullable`, `secret` or `hint`.
+
+A rule starts only for events whose data field equals the value set. When the data field is a list, the list must contain the value. A filter left empty does not filter. Values are compared exactly, without conversion: `10` does not match `"10"`.
 
 ## Dedupe retention
 
-When [`EMIT_EVENT`](/docs/en/developer/extensions/reference/raising-events#dedupe) runs with `dedupe: true`, Opero remembers each item it raised so that an unchanged item is not raised again. `dedupe.retentionDays` says for how long: an item not raised for that many days is forgotten, and raised once more if the service still returns it.
+`dedupe` sets how long Opero remembers an item that [`EMIT_EVENT`](/docs/en/developer/extensions/reference/raising-events#dedupe) raised with `dedupe: true`.
 
-Choose a retention longer than the time the service keeps returning an unchanged item, or ask the service only for recent items. The memory is per installation, trigger and run subject: the same order seen in two companies is remembered twice. An upgrade keeps it; uninstalling forgets it.
+<TypeTable
+  type={{
+    retentionDays: {
+      type: 'integer',
+      description: 'How many days an item is remembered, 1 to 365.',
+      default: '90',
+    },
+  }}
+/>
+
+An item not raised for that many days is forgotten, and raised once more if the service still returns it. Choose a retention longer than the time the service keeps returning an unchanged item, or ask the service only for recent items.
+
+The memory is kept per installation, trigger and run subject: the same order seen in two companies is remembered twice. An upgrade keeps it; uninstalling forgets it.
 
 ## The example
 
-`example` is one event's data. When a rule on the trigger is tested and has no past run to replay, Opero offers it as sample data. Without one, Opero builds it from the data fields: their defaults, the first option of a select, a date for a date field, the label of a text field, `0`, `false` and empty lists.
+`example` is one event's data. When a rule on the trigger is tested and has no past run to replay, Opero offers it as sample data.
+
+Without one, Opero builds the sample from the data fields: their defaults, the first option of a select, a date for a date field, the label of a text field, `0`, `false` and empty lists.
 
 ## In the organization's rules
 
-While the extension runs, the trigger is the type `x-<key>.<trigger>` in the rule builder, under **Integrations**, with its filters as a form:
+While the extension runs, the trigger is the type `x-<key>.<trigger>` in the rule builder, under **Integrations**, with its filters as a form. It behaves like any other [rule trigger](/docs/en/opero/07-automatyzacja/wyzwalacze).
 
 ![The Order changed trigger in the rule builder's trigger list, under Integrations](/docs/developer/_assets/extensions/scheduled-events/trigger-picker.webp)
 
@@ -119,7 +172,7 @@ While the extension runs, the trigger is the type `x-<key>.<trigger>` in the rul
 | --- | --- |
 | Company | An event raised by a run for a company starts that company's rules. An event raised with no company starts only rules that are not limited to particular companies. |
 | Actor | The event comes from the extension, so the rule runs as the extension. |
-| At least once | The same event can arrive twice. Write rules that receive it so that a second run changes nothing: find the record by a key and update it, or create it when it is missing. |
+| At least once | The same event can arrive twice. See [Delivered at least once](/docs/en/developer/extensions/reference/raising-events#delivered-at-least-once). |
 | While the extension does not run | The trigger is missing from the rule builder, and no event starts a rule, not even one raised before it stopped. A rule that has the trigger keeps it. See [States](/docs/en/extensions/after-install#states). |
 
 ## Upgrades
@@ -134,13 +187,28 @@ A trigger keeps its identity while its `trigger` name stays the same, so folders
 
 ## Translations
 
-The texts go under `triggers.<trigger>`: `label`, `description`, `data.<field>` and `config.<field>`. See [Translations](/docs/en/developer/extensions/reference/translations#translatable-keys).
+The texts go under `triggers.<trigger>` in `locales/`. A schema-file `data` has no translatable texts.
+
+| Key | Text |
+| --- | --- |
+| `triggers.<trigger>.label`, `.description` | The trigger's name and description. |
+| `triggers.<trigger>.data.<field>.label`, `.help` | A data field's label and hint. |
+| `triggers.<trigger>.config.<filter>.label`, `.help` | A filter's label and hint. |
+| `….<field>.options.<value>` | The label of a select option written as `{ value, label }`. |
+
+See [Translations](/docs/en/developer/extensions/reference/translations#translatable-keys).
 
 ## Problems
 
 | Code | Cause | Fix |
 | --- | --- | --- |
-| `trigger.invalid` | An unknown key, a missing `label`, `description` or `data`, a filter without `match` or of another type, `retentionDays` outside 1 to 365, an example that does not match the data or is over 32 KB, a schema file that does not compile, or more than 50 triggers. | Fix the key the message names. |
+| `trigger.invalid` | An unknown key, a missing `trigger`, `label`, `description` or `data`, a name or text outside its pattern or length, or `retentionDays` outside 1 to 365. | Fix the key the message names. |
+| `trigger.invalid` | A filter that is not a mapping with a text `match`, or whose `type` is not `text`, `number`, `boolean` or `select`. | Give the filter one of the four types and a `match`. |
+| `trigger.invalid` | An `example` that does not match `data`, or is over 32 KB. | Fix the example. |
+| `trigger.invalid` | A schema file that is not `type: object`, uses a text key, or does not compile. | Fix the schema file. |
+| `trigger.invalid` | More than 50 triggers. | Remove triggers. |
 | `trigger.match_unknown_field` | A filter's `match` names no top-level data field. | Name a top-level data field. |
-| `field.invalid` | A data or filter field of the wrong shape, including `nullable` on a filter. | Fix the field. |
+| `field.invalid` | A data or filter field of the wrong shape, including `nullable` on a filter. | Fix the field. See [Field lists](/docs/en/developer/extensions/reference/fields). |
+| `layout.invalid_path` | The file name in `data` leaves the trigger's folder, or uses characters other than lower-case letters, digits, `.`, `_` and `-`. | Keep the file in the folder and rename it. |
+| `manifest.missing_file` | The schema file `data` names is not in the package. | Add the file, or fix the name. |
 | `name.duplicate` | Two triggers with the same name. | Rename one. |

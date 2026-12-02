@@ -3,7 +3,7 @@ title: A package with its own data
 description: "Build an Opero extension that brings its own object, dictionary and saved query, and a step that reads and updates those records."
 ---
 
-This guide builds **Orders**, a package that keeps orders in its own object. It brings a dictionary **Priority**, an object **Order** whose priority field uses it, and a saved query **Orders by day** for the organization's lists and reports. Its step **Sync order** (`x-orders-ext.sync_order`) fetches the first open order, sends it to a carrier's API and stores the status the carrier answers.
+This guide builds **Orders**, a package that keeps orders in its own object. It brings a dictionary **Priority**, an object **Order** whose priority field uses it, and a saved query **Orders by day** for the organization's lists and reports. Its step **Sync order** (`x-orders-ext.sync_order`) fetches the first open order, sends it to a carrier's API and stores the status the carrier answers. [Data and permissions](/docs/en/developer/extensions/concepts/data) explains how a package owns and reaches data.
 
 ![The package's Order object with its fields, read-only and managed by the extension](/docs/developer/_assets/extensions/own-data/object-overlay.webp)
 
@@ -76,7 +76,7 @@ actions:
 locales: [pl]
 ```
 
-The step reads orders and changes one, so the package asks for exactly those two [data scopes](/docs/en/developer/extensions/reference/data-permissions); a scope nothing uses is refused. Because it asks for data, only an organization owner can install it.
+The step reads orders and changes one, so the package asks for exactly those two [data scopes](/docs/en/developer/extensions/reference/data-permissions). A scope that nothing uses is refused. Because the package asks for data, only an organization owner can install it.
 </Step>
 
 <Step>
@@ -150,12 +150,12 @@ tests: tests.yaml
 expose:
   ruleStep: { category: data }
 ```
+
+`expose.ruleStep` offers the action as a step in the organization's rules. See [expose](/docs/en/developer/extensions/reference/actions#expose).
 </Step>
 
 <Step>
 ### Write the rule
-
-The rule fetches, calls and updates:
 
 ```yaml title="actions/sync-order/rule.yaml"
 entryStepId: fetch
@@ -194,7 +194,7 @@ edges:
   - { fromStepId: send, toStepId: mark }
 ```
 
-The module and object are written out as `x-orders-ext` and `orders`, because a template there is refused. `UPDATE_RECORD` names the record by the id of the fetched row. See [Data steps](/docs/en/developer/extensions/reference/data-steps).
+The module and object are written out as `x-orders-ext` and `orders`, because a template there is refused. `UPDATE_RECORD` must name its record in `target`; here that is the id of the fetched row. See [Data steps](/docs/en/developer/extensions/reference/data-steps).
 </Step>
 
 <Step>
@@ -224,7 +224,7 @@ The case scripts the HTTP exchange in `http` and the two data steps in `effects`
   succeeds: true
 ```
 
-The fetch effect gives the step the row it would have read. The update effect checks the object and the new status; it has no `response`, because `UPDATE_RECORD` returns nothing. No record is read or written while the test runs. See [Tests](/docs/en/developer/extensions/reference/tests#data-and-messaging-steps).
+The fetch effect gives the step the row it would have read. The update effect has no `response`, because `UPDATE_RECORD` returns nothing. No record is read or written while the test runs. See [Tests](/docs/en/developer/extensions/reference/tests).
 </Step>
 
 <Step>
@@ -252,7 +252,7 @@ dictionaries:
       high: { label: Wysoki }
 ```
 
-Dictionary entry labels are translatable. The names of the object, its fields, the dictionary and the query are English only.
+Dictionary entry labels are translatable. The names of the object, its fields, the dictionary and the query are English only. See [Translations](/docs/en/developer/extensions/reference/translations).
 </Step>
 
 <Step>
@@ -277,11 +277,11 @@ Wrote …/orders-ext-0.1.0.zip (3082 bytes)
 
 ## After install
 
-An organization owner [installs](/docs/en/extensions/install) the zip; for anyone else the review says that only an owner can install it, because of the [data scopes](/docs/en/extensions/install#access-to-data). There is no connection to set up. Under **What it adds**, the extension's page lists the object, the dictionary and the query. Opening one shows it read-only, and the query shows its SQL with the placeholder replaced by the installed table:
+An organization owner [installs](/docs/en/extensions/install) the zip; for anyone else the review says that only an owner can install it, because of the [data scopes](/docs/en/extensions/install#access-to-data). Under **What it adds**, the extension's page lists the object, the dictionary and the query, each read-only. The query shows its SQL with the placeholder replaced by the installed table:
 
 ![The installed Orders by day query with its SQL, read-only and managed by the extension](/docs/developer/_assets/extensions/own-data/query-overlay.webp)
 
-The organization builds its own forms and lists on the object and uses the query in its SQL lists and reports. Its rules get the step **Sync order**, saved like this:
+The organization builds its own forms and lists on the object and uses the query in its SQL lists and reports. Its rules get the step **Sync order**, which reads and writes only the `orders` records, in the company the rule runs for:
 
 ```json title="A step in one of the organization's rules"
 {
@@ -291,13 +291,14 @@ The organization builds its own forms and lists on the object and uses the query
 }
 ```
 
-Whoever writes that rule, the step reads and writes only the `orders` records, in the company the rule runs for.
-
 ## Next
 
 <Cards>
   <Card title="Forms, lists and pages" href="/docs/en/developer/extensions/workspace-screens">
     Give the package's objects the screens members work with.
+  </Card>
+  <Card title="Data and permissions" href="/docs/en/developer/extensions/concepts/data">
+    How a package owns objects and what its steps may reach.
   </Card>
   <Card title="Data steps" href="/docs/en/developer/extensions/reference/data-steps">
     Every data and messaging step a package rule may use.

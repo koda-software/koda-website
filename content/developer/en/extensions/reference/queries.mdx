@@ -3,7 +3,7 @@ title: Queries
 description: Bring saved SQL queries over the package's own tables with query.yaml and a .sql file, and run them from SQL lists, reports, blocks and rules.
 ---
 
-A query is a saved SQL query that the extension brings with it, reading or changing the records of the package's own [objects](/docs/en/developer/extensions/reference/objects). Once installed it is a saved query of the organization: SQL lists, reports and blocks can use it, and the package's rules run it with the [`RUN_QUERY`](/docs/en/developer/extensions/reference/data-steps#run-a-query) step.
+A query is a saved SQL query the extension brings with it. It reads or changes the records of the package's own [objects](/docs/en/developer/extensions/reference/objects). Each query has its own folder in `queries/` with a `query.yaml` and an SQL file, listed under `queries` in `extension.yaml`. A package with queries lists `queries` in `requires.modules`. [Data and permissions](/docs/en/developer/extensions/concepts/data) explains the idea.
 
 ```yaml title="queries/orders-by-day/query.yaml"
 query: orders_by_day
@@ -18,7 +18,7 @@ FROM {{object.orders}}
 GROUP BY f_ordered_on
 ```
 
-Each query has its own folder in `queries/` with its `query.yaml` and its SQL file, listed under `queries` in `extension.yaml`. A package with queries lists `queries` in `requires.modules`.
+Once installed it is a saved query of the organization. SQL lists, reports and blocks can use it, and the package's rules run it with the [`RUN_QUERY`](/docs/en/developer/extensions/reference/steps/run-query) step.
 
 ## query.yaml
 
@@ -31,12 +31,12 @@ Each query has its own folder in `queries/` with its `query.yaml` and its SQL fi
     },
     name: {
       type: 'string',
-      description: 'Shown wherever the query is picked, up to 100 characters. English only.',
+      description: 'Shown wherever the query is picked, 1 to 100 characters. English only.',
       required: true,
     },
     description: {
       type: 'string',
-      description: 'Up to 500 characters. English only.',
+      description: '1 to 500 characters. English only.',
     },
     kind: {
       type: '"FETCH" | "MUTATION"',
@@ -45,49 +45,22 @@ Each query has its own folder in `queries/` with its `query.yaml` and its SQL fi
     },
     mutationOperation: {
       type: '"INSERT" | "UPDATE" | "DELETE"',
-      description: 'For a MUTATION query only.',
+      description: 'For a MUTATION query only. The package check does not require it.',
     },
     sql: {
       type: 'string',
-      description: 'The name of a .sql file in the query\'s folder.',
+      description: 'The path of a .sql file in the query\'s folder, up to 200 characters.',
       required: true,
     },
     parameters: {
       type: 'parameter[]',
-      description: 'Up to 50 values the SQL takes. See Parameters.',
+      description: 'Up to 50 values the SQL takes. See A parameter.',
+      default: '[]',
     },
   }}
 />
 
-## The SQL file
-
-The file holds one SQL statement of up to 10,000 characters, in UTF-8.
-
-| Write | For |
-| --- | --- |
-| `{{object.<key>}}` | The table of one of the package's objects, by its `object` key. Opero writes the real table name in its place at install. Spaces inside the braces are allowed. |
-| `f_<field key>` | The column of a field. A select field holds the entry's key. |
-| `:name` | A parameter, declared under `parameters`. |
-
-A query cannot name the tables of the organization's own objects. The SQL itself is checked in the install review, the same way as a saved query an administrator writes; a query over a table the same install creates gets the full check when it is installed. It runs on the limited database roles saved queries use, in the company it runs for.
-
-## Parameters
-
-```yaml title="queries/close-old-orders/query.yaml"
-query: close_old_orders
-name: Close old orders
-kind: MUTATION
-mutationOperation: UPDATE
-sql: query.sql
-parameters:
-  - { name: before, type: date, required: true, description: Orders placed before this day are closed. }
-```
-
-```sql title="queries/close-old-orders/query.sql"
-UPDATE {{object.orders}}
-SET f_status = 'closed'
-WHERE f_ordered_on < :before
-```
+### A parameter
 
 <TypeTable
   type={{
@@ -108,14 +81,44 @@ WHERE f_ordered_on < :before
     },
     description: {
       type: 'string',
-      description: 'Up to 500 characters.',
+      description: '1 to 500 characters.',
     },
   }}
 />
 
+```yaml title="queries/close-old-orders/query.yaml"
+query: close_old_orders
+name: Close old orders
+kind: MUTATION
+mutationOperation: UPDATE
+sql: query.sql
+parameters:
+  - { name: before, type: date, required: true, description: Orders placed before this day are closed. }
+```
+
+```sql title="queries/close-old-orders/query.sql"
+UPDATE {{object.orders}}
+SET f_status = 'closed'
+WHERE f_ordered_on < :before
+```
+
+## The SQL file
+
+The file holds one SQL statement of up to 10,000 characters, in UTF-8.
+
+| Write | For |
+| --- | --- |
+| `{{object.<key>}}` | The table of one of the package's objects, by its `object` key. Opero writes the real table name in its place at install. Spaces inside the braces are allowed. |
+| `f_<field key>` | The column of a field. A select field holds the entry's key. |
+| `:name` | A parameter, declared under `parameters`. |
+
+A query cannot name the tables of the organization's own objects. It runs on the limited database roles saved queries use, in the company it runs for.
+
+The SQL itself is checked in the install review, the same way as a saved query an administrator writes. A query over a table the same install creates gets the full check when it is installed.
+
 ## The installed key
 
-A query is installed with the key `x_<key with _>_<name>`: `orders_by_day` of the extension `orders-ext` is `x_orders_ext_orders_by_day`. Rules and tests name it by that key. The organization cannot create or rename a saved query to a key that starts with `x_`.
+A query is installed with the key `x_<key with _>_<name>`. `orders_by_day` of the extension `orders-ext` is `x_orders_ext_orders_by_day`. Rules and tests name it by that key. The organization cannot create or rename a saved query to a key that starts with `x_`.
 
 A package with a MUTATION query is installed only by someone who holds `org.savedQueries.executeMutation`.
 
@@ -129,11 +132,16 @@ A package with a MUTATION query is installed only by someone who holds `org.save
 
 An uninstall deletes the queries nothing uses and keeps the others as the organization's own. What the administrator sees is in [Upgrade and uninstall](/docs/en/extensions/upgrade-and-uninstall#what-a-new-version-can-change).
 
+## Translations
+
+A query's `name`, `description` and parameter descriptions stay in English. Nothing of `query.yaml` goes into `locales/`.
+
 ## Problems
 
 | Code | Cause | Fix |
 | --- | --- | --- |
-| `query.invalid` | An unknown key, a missing `kind`, `mutationOperation` on a FETCH query, two parameters with the same name, an SQL file that is not `.sql`, not UTF-8, empty or over 10,000 characters, or more than 100 queries. | Fix the key or the file the message names. |
+| `query.invalid` | An unknown key, a name of the wrong form, a missing `kind`, `mutationOperation` on a FETCH query, two parameters with the same name, an SQL file that is not `.sql`, not UTF-8, empty or over 10,000 characters, or more than 100 queries. | Fix the key or the file the message names. |
+| `layout.invalid_path` | `sql` names a file outside the query's folder, or a path of the wrong form. | Name a file in the query's folder. |
 | `query.unknown_object` | `{{object.<key>}}` names no object of the package. The message gives the line in the SQL file. | Fix the key, or add the object. |
 | `manifest.missing_file` | The SQL file `sql` names is not there. | Add the file, or fix the name. |
 | `name.duplicate` | Two queries with the same name. | Rename one. |

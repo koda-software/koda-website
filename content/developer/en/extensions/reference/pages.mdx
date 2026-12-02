@@ -1,0 +1,138 @@
+---
+title: Pages
+description: Look up every key of page.yaml, what a page's layout may hold, and the problem codes of a workspace page.
+---
+
+A page is a screen of its own in the workspace, which members open from a menu. It puts lists, forms, blocks and counters together. Each page is a folder with a `page.yaml` and a layout file, listed under `pages` in `extension.yaml` or a `module.yaml`. A package has at most 50 pages.
+
+The concept is in [What members use](/docs/en/developer/extensions/concepts/member-features). The guide [Forms, lists and pages](/docs/en/developer/extensions/workspace-screens) builds one.
+
+![The Shop workspace page: the open orders counter, the list, a summary block and the new order form](/docs/developer/_assets/extensions/workspace-screens/shop-page.webp)
+
+<Files>
+  <Folder name="pages" defaultOpen>
+    <Folder name="orders" defaultOpen>
+      <File name="page.yaml" />
+      <File name="layout.yaml" />
+    </Folder>
+  </Folder>
+</Files>
+
+```yaml title="pages/orders/page.yaml"
+page: orders                     # installed with the slug x-shop-orders
+title: Orders
+description: Open orders and how many there are.
+surface: workspace
+layout: layout.yaml
+```
+
+`opero-ext add page <name>` writes a starting folder and lists it.
+
+## page.yaml
+
+<TypeTable
+  type={{
+    page: {
+      type: 'string',
+      description: 'The name: lower-case words of letters and digits joined by single -, starting with a letter, up to 41 characters. Unique in the package. The page\'s slug is x-<key>-<page>.',
+      required: true,
+    },
+    title: {
+      type: 'string',
+      description: '1 to 200 characters. Translatable.',
+      required: true,
+    },
+    description: {
+      type: 'string',
+      description: '1 to 2,000 characters. Translatable.',
+    },
+    surface: {
+      type: '"workspace"',
+      description: 'Where the page is shown. workspace is the only value.',
+      default: 'workspace',
+    },
+    layout: {
+      type: 'string',
+      description: 'The page\'s layout file, a .yaml file in the page\'s folder.',
+      required: true,
+    },
+  }}
+/>
+
+The slug `x-<key>-<page>` must be lower-case words of letters and digits joined by single `-`, at most 120 characters. An extension key that holds `--` or ends in `-` therefore cannot ship pages.
+
+## The layout
+
+The layout file says which components the page shows, and where. Lists, blocks, forms and queries of the package are named with references.
+
+```yaml title="pages/orders/layout.yaml"
+schemaVersion: 2
+regions:
+  main:
+    - id: open
+      kind: component
+      component: page.counter
+      config:
+        savedQueryId: { $ref: "query:open_count" }
+        valueTemplate: "{{ value }}"
+    - id: list
+      kind: component
+      component: layout.customList
+      config:
+        customListId: { $ref: "list:open-orders" }
+    - id: summary
+      kind: component
+      component: custom_block
+      config:
+        customBlockId: { $ref: "block:order_summary" }
+        inputs: { title: Today }
+    - id: new_order
+      kind: component
+      component: page.form
+      config:
+        formId: { $ref: "form:orders.order" }
+        capability: CREATE
+    - id: shop
+      kind: component
+      component: layout.button
+      config:
+        label: Open the shop
+        action: open_url
+        url: "https://shop.example.test/admin"
+```
+
+Every node, component and key is in [Layout files](/docs/en/developer/extensions/reference/screens#layout-files). The reference syntax is in [References](/docs/en/developer/extensions/reference/screens#references), and the addresses a button may open in [URLs](/docs/en/developer/extensions/reference/screens#urls). A page may also declare URL parameters; see [Page parameters](/docs/en/developer/extensions/reference/screens#page-parameters).
+
+## The installed page
+
+A page is installed as a managed Custom Page of the organization, with the slug `x-<key>-<page>`. The package places it in no menu: an administrator adds it to a company's menu. The page is read-only and changes only with an upgrade. Its exposure, its audience and the menus stay the organization's to set. The organization cannot create a page whose slug starts with `x-`, or rename one to it.
+
+See [Managed assets](/docs/en/extensions/after-install#managed-assets) and, for who sees a page after install, [After install](/docs/en/developer/extensions/workspace-screens#after-install).
+
+## Upgrades
+
+| Change in a new version | What happens | Code |
+| --- | --- | --- |
+| The layout changes | It is published as a new version. | |
+| A page the organization's menus open is dropped | It is archived, and the menu items are hidden. A warning. | `page.in_use` |
+
+An uninstall archives the pages. Installing again revives them under the same ids. What the administrator sees is in [Upgrade and uninstall](/docs/en/extensions/upgrade-and-uninstall#what-a-new-version-can-change).
+
+## Translations
+
+| Key in `locales/<language>.yaml` | Text |
+| --- | --- |
+| `pages.<page>.title` | `title` |
+| `pages.<page>.description` | `description` |
+
+Texts inside the layout file are written there, by language; see [Layouts, references and URLs](/docs/en/developer/extensions/reference/screens#translations). The file format is in [Translations](/docs/en/developer/extensions/reference/translations).
+
+## Problems
+
+| Code | Cause | Fix |
+| --- | --- | --- |
+| `page.invalid` | An unknown key, a key of the wrong shape, a slug `x-<key>-<page>` that is not a valid slug or is over 120 characters, a `layout` that is not a `.yaml` file of the page's folder, a layout file without `schemaVersion: 2` and a `regions` mapping, or more than 50 pages. | Fix the key the message names. |
+| `name.duplicate` | Two pages of the package have the same `page` name. | Rename one. |
+| `manifest.missing_file` | The layout file is not in the package. | Add the file, or fix `layout`. |
+| `layout.ref_invalid`, `layout.ref_position`, `layout.ref_unknown`, `layout.reference_unsupported`, `layout.host_not_declared` | A reference, an id or a URL in the layout file breaks a rule. | See [Layouts, references and URLs](/docs/en/developer/extensions/reference/screens#problems). |
+| `layout.save_validation` | In the install review: the layout would not save as the page editor saves it, for example a component with an unknown `config` key. Blocks the install. | Fix the layout as the message says. |
