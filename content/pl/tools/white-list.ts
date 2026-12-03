@@ -21,6 +21,12 @@ export const whiteListPage: ToolPageContent = {
       "Tych skutków unikniesz, płacąc w mechanizmie podzielonej płatności albo składając zawiadomienie ZAW-NR do urzędu skarbowego kontrahenta w ciągu 7 dni od zlecenia przelewu.",
       "Rachunki wirtualne, na przykład do płatności masowych, nie są wypisane w wykazie wprost. Wpisz numer konta w polu obok NIP, a wykaz sprawdzi go także wśród rachunków wirtualnych.",
     ],
+    guides: [
+      {
+        label: "Poradnik: biała lista podatników VAT, jak sprawdzić rachunek i co się zmienia od 2027",
+        href: "/pl/blog/biala-lista-podatnikow-vat",
+      },
+    ],
     table: {
       caption: "Co oznacza wynik",
       columns: ["Wynik", "Co to znaczy"],

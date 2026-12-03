@@ -21,6 +21,12 @@ export const whiteListPage: ToolPageContent = {
       "Both consequences are avoided by paying through the split payment mechanism (MPP), or by filing a ZAW-NR notice with the supplier's tax office within 7 days of ordering the transfer.",
       "Virtual accounts, such as those used for bulk payments, are not listed directly. Enter the account number next to the NIP and the register also checks it against virtual accounts.",
     ],
+    guides: [
+      {
+        label: "Guide: the Polish VAT White List, how to check an account and what changes in 2027",
+        href: "/en/blog/polish-vat-white-list",
+      },
+    ],
     table: {
       caption: "What the result means",
       columns: ["Result", "What it means"],
