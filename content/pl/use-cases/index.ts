@@ -126,5 +126,18 @@ export function toolUseCaseLinks(tool: ToolKey): UseCaseLink[] {
   return linksToUseCases(slugsByTool[tool] ?? []);
 }
 
-/** The footer entry, present once there is something published behind it. */
-export const useCasesFooterLinks = publishedUseCases.length ? [{ label: useCasesIndexContent.navLabel, href: useCasesBasePath }] : [];
+/**
+ * The footer's own column: each published page, then the hub. Present once there is something
+ * published behind it.
+ */
+export const useCasesFooterGroups = publishedUseCases.length
+  ? [
+      {
+        heading: useCasesIndexContent.navLabel,
+        links: [
+          ...publishedUseCases.map((page) => ({ label: page.navLabel, href: pathOfUseCase(page.slug) })),
+          { label: useCasesIndexContent.labels.allUseCases, href: useCasesBasePath },
+        ],
+      },
+    ]
+  : [];

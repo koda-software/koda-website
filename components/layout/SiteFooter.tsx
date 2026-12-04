@@ -37,6 +37,7 @@ type SiteFooterProps = {
  */
 export function SiteFooter({ locale, page, content, navItems, alternatePaths }: SiteFooterProps) {
   const { footer } = content;
+  const groups = footer.groups ?? [];
   const year = new Date().getFullYear();
   const operoHref = localizePath(locale, "opero");
   const contactHref = localizePath(locale, "contact");
@@ -60,7 +61,11 @@ export function SiteFooter({ locale, page, content, navItems, alternatePaths }: 
       />
 
       {/* Band 2 - grouped navigation. */}
-      <div className="relative mx-auto grid w-[min(100%,var(--shell-width))] gap-x-[clamp(1.5rem,4vw,3.5rem)] gap-y-10 py-[clamp(3rem,6vw,4.5rem)] grid-cols-[minmax(0,1.3fr)_repeat(3,minmax(0,1fr))] max-[980px]:grid-cols-2 max-[560px]:grid-cols-1">
+      <div
+        className={`relative mx-auto grid w-[min(100%,var(--shell-width))] gap-x-[clamp(1.5rem,4vw,3.5rem)] gap-y-10 py-[clamp(3rem,6vw,4.5rem)] ${
+          groups.length ? "grid-cols-[minmax(0,1.3fr)_repeat(4,minmax(0,1fr))] max-[1100px]:grid-cols-3" : "grid-cols-[minmax(0,1.3fr)_repeat(3,minmax(0,1fr))]"
+        } max-[980px]:grid-cols-2 max-[560px]:grid-cols-1`}
+      >
         <div>
           <Link className="inline-block" href={localizePath(locale, "home")} aria-label={content.brand}>
             <Image
@@ -114,6 +119,16 @@ export function SiteFooter({ locale, page, content, navItems, alternatePaths }: 
             </FooterLink>
           ))}
         </FooterNav>
+
+        {groups.map((group) => (
+          <FooterNav heading={group.heading} key={group.heading}>
+            {group.links.map((item) => (
+              <FooterLink href={item.href} key={item.href}>
+                {item.label}
+              </FooterLink>
+            ))}
+          </FooterNav>
+        ))}
 
         {/*
           The last column used to repeat the address and the number that the

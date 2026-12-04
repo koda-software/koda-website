@@ -104,6 +104,8 @@ export type ShellContent = {
     tagline: string;
     description: string;
     links: Array<{ label: string; href: string }>;
+    /** Extra link columns between the company column and the contact column, such as use cases. */
+    groups?: Array<{ heading: string; links: Array<{ label: string; href: string }> }>;
     languageLabel: string;
     productLine: string;
     /**
