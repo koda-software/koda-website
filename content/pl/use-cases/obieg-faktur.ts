@@ -21,7 +21,8 @@ const costInvoiceDocs = "/docs/pl/opero/09-moduly-gotowe/faktury-kosztowe";
  */
 export const invoiceWorkflowUseCase: UseCasePageContent = {
   slug: "obieg-faktur",
-  // Draft until the screenshots are approved and the approval matrix template below exists.
+  // Draft until it is approved for publishing. The approval matrix template was taken out for now;
+  // add a `download` section back once the XLSX exists.
   status: "draft",
   seo: {
     title: "Elektroniczny obieg faktur kosztowych z KSeF",
@@ -288,14 +289,6 @@ export const invoiceWorkflowUseCase: UseCasePageContent = {
       { title: "Prawdziwe dokumenty", description: "Uruchamiamy obieg na bieżących fakturach, a nie na danych testowych." },
       { title: "Kolejne procesy", description: "Dopiero potem dokładamy następne rodzaje dokumentów i integracje." },
     ],
-  },
-  download: {
-    title: "Szablon macierzy akceptacji faktur",
-    description:
-      "Zanim cokolwiek skonfigurujesz, spisz progi i osoby. Pomoże w tym szablon macierzy akceptacji faktur: tabela z progami kwot, działami i rolami, którą wypełnisz w kwadrans.",
-    cta: "Pobierz szablon",
-    brief:
-      "Plik XLSX z macierzą akceptacji: progi kwot, działy, role i zastępstwa. Do ustalenia: pobranie bezpośrednie czy formularz z adresem e-mail (plan zakłada e-mail służbowy).",
   },
   faq: {
     title: "Najczęstsze pytania o system elektronicznego obiegu faktur",
