@@ -127,7 +127,8 @@ export function toolUseCaseLinks(tool: ToolKey): UseCaseLink[] {
 }
 
 /**
- * The footer's own column: each published page, then the hub. Present once there is something
+ * The footer's own column: each published page, then the hub once it is worth a search result
+ * (a hub kept out of search is not linked from every page). Present once there is something
  * published behind it.
  */
 export const useCasesFooterGroups = publishedUseCases.length
@@ -136,7 +137,7 @@ export const useCasesFooterGroups = publishedUseCases.length
         heading: useCasesIndexContent.navLabel,
         links: [
           ...publishedUseCases.map((page) => ({ label: page.navLabel, href: pathOfUseCase(page.slug) })),
-          { label: useCasesIndexContent.labels.allUseCases, href: useCasesBasePath },
+          ...(useCasesHubIndexable ? [{ label: useCasesIndexContent.labels.allUseCases, href: useCasesBasePath }] : []),
         ],
       },
     ]
