@@ -1,9 +1,11 @@
 import { glossaryTerms } from "@/content/pl/glossary";
+import { publishedUseCases, useCasesHubIndexable } from "@/content/pl/use-cases";
 import { locales } from "@/lib/i18n/config";
 import { glossaryBasePath, glossaryPath } from "@/lib/i18n/glossary";
 import { featureKeys, getFeatureAlternatePaths, localizeFeaturePath } from "@/lib/i18n/features";
 import { getAlternatePaths, localizePath, pageKeys } from "@/lib/i18n/routes";
 import { getToolAlternatePaths, localizeToolPath, toolKeys } from "@/lib/i18n/tools";
+import { pathOfUseCase, useCasesBasePath } from "@/lib/i18n/use-cases";
 import { absoluteUrl } from "@/lib/seo/site";
 
 /**
@@ -56,7 +58,15 @@ function buildEntries(): Entry[] {
     changefreq: "monthly",
   }));
 
-  return [...pages, ...features, ...tools, ...glossary];
+  // Polish only as well. Drafts stay out, and so does the hub while it is noindex.
+  const useCases = [...(useCasesHubIndexable ? [useCasesBasePath] : []), ...publishedUseCases.map((page) => pathOfUseCase(page.slug))].map((path) => ({
+    path,
+    alternates: { pl: path, "x-default": path },
+    priority: "0.7",
+    changefreq: "monthly",
+  }));
+
+  return [...pages, ...features, ...useCases, ...tools, ...glossary];
 }
 
 function renderEntry({ path, alternates, priority, changefreq }: Entry) {

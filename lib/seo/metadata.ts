@@ -72,6 +72,21 @@ export function createGlossaryMetadata({ path, title, description }: { path: str
   });
 }
 
+/**
+ * A use-case page or the use-case hub. Polish only, like the glossary. `noIndex` carries a draft
+ * page, and the hub while it lists too few pages to be worth a search result.
+ */
+export function createUseCaseMetadata({ path, title, description, noIndex }: { path: string; title: string; description: string; noIndex?: boolean }): Metadata {
+  return buildMetadata({
+    locale: "pl",
+    path,
+    alternates: { pl: path, "x-default": path },
+    title,
+    description,
+    noIndex,
+  });
+}
+
 function buildMetadata({
   locale,
   path,

@@ -155,6 +155,11 @@ export const eDeliveryLabels: EDeliveryLabels = {
     krs: "Szukam po numerze KRS. Naciśnij Enter.",
     regon: "Szukam po numerze REGON. Naciśnij Enter.",
   },
+  next: {
+    title: "Masz adres. A co z samym pismem?",
+    body: "W Opero pismo wysłane i odpowiedź urzędu trafiają do jednego rejestru: z numerem, osobą odpowiedzialną i terminem, którego system pilnuje.",
+    cta: "Zobacz obieg pism w Opero",
+  },
   privacyNote:
     "Numery NIP, KRS i REGON sprawdzamy z Twojej przeglądarki w wykazie MF i w KRS, a CEIDG przez nasz serwer. Nazwy urzędów wyszukuje Twoja przeglądarka w liście pobranej z gov.pl. Zapytań nie zapisujemy.",
   errors: {

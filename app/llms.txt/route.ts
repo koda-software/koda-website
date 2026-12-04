@@ -5,6 +5,8 @@ import { glossaryBasePath } from "@/lib/i18n/glossary";
 import { eDeliveryStatsAnchor } from "@/content/pl/tools/e-delivery-stats";
 import { localizeToolPath } from "@/lib/i18n/tools";
 import { featurePages } from "@/content/en/features";
+import { publishedUseCases } from "@/content/pl/use-cases";
+import { pathOfUseCase } from "@/lib/i18n/use-cases";
 import { toolLinks } from "@/content/en/tools";
 import { absoluteUrl, siteConfig } from "@/lib/seo/site";
 
@@ -28,6 +30,17 @@ export function GET() {
   const toolLines = toolLinks
     .map((tool) => `- [${tool.label}](${absoluteUrl(tool.href)}): ${tool.description}`)
     .join("\n");
+
+  // Polish only, so the section appears with the first published page and keeps its Polish descriptions.
+  const useCaseSection = publishedUseCases.length
+    ? `## Use cases (in Polish)
+
+One business process per page, shown end to end in ${siteConfig.productName}, with its limits stated.
+
+${publishedUseCases.map((page) => `- [${page.navLabel}](${absoluteUrl(pathOfUseCase(page.slug))}): ${page.cardDescription}`).join("\n")}
+
+`
+    : "";
 
   const body = `# ${siteConfig.name}
 
@@ -59,7 +72,7 @@ vendor's template. Changing the configuration does not require a developer.
 
 ${featureLines}
 
-## Free tools
+${useCaseSection}## Free tools
 
 Free browser tools for business and accounting work in Poland, by ${siteConfig.name}. Nothing typed or uploaded into them reaches KodaSoft's servers; the White List check sends the NIP straight from the browser to the Ministry of Finance API.
 

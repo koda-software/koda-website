@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { commonContent, navItems } from "@/content/pl/common";
 import { toolCtas, toolLinks, toolPages, toolsIndexContent } from "@/content/pl/tools";
+import { toolUseCaseLinks, useCasesIndexContent } from "@/content/pl/use-cases";
 import { amountInWordsLabels, amountInWordsPage } from "@/content/pl/tools/amount-in-words";
 import { b2bVsEmploymentLabels, b2bVsEmploymentPage } from "@/content/pl/tools/b2b-vs-employment";
 import { counterpartyLabels } from "@/content/pl/tools/counterparty";
@@ -18,6 +19,7 @@ import { whiteListLabels } from "@/content/pl/tools/white-list";
 import { workingTimeLabels, workingTimePage } from "@/content/pl/tools/working-time";
 import { PageShell } from "@/components/layout/PageShell";
 import { ToolPage } from "@/components/layout/ToolPage";
+import { UseCaseLinksStrip } from "@/components/layout/UseCasePage";
 import { AmountExamples } from "@/components/tools/AmountExamples";
 import { AmountInWords } from "@/components/tools/AmountInWords";
 import { B2bBreakEvenTable } from "@/components/tools/B2bBreakEvenTable";
@@ -103,7 +105,12 @@ export default async function PlToolPage({ params }: PageProps<"/pl/narzedzia/[s
         <ToolPage
           content={content}
           ctas={toolCtas(tool)}
-          after={stats ? <EDeliveryStats points={stats} /> : undefined}
+          after={
+            <>
+              {stats ? <EDeliveryStats points={stats} /> : null}
+              <UseCaseLinksStrip allLabel={useCasesIndexContent.labels.allUseCases} links={toolUseCaseLinks(tool)} title={useCasesIndexContent.labels.strip} />
+            </>
+          }
           extra={await toolExtra(tool)}
           index={{ href: localizePath("pl", "tools"), label: toolsIndexContent.navLabel, breadcrumbLabel: toolsIndexContent.breadcrumbLabel }}
           locale="pl"
@@ -163,7 +170,7 @@ function toolWidget(tool: ToolKey): ReactNode {
         />
       );
     case "eDelivery":
-      return <EDeliverySearch labels={eDeliveryLabels} locale="pl" />;
+      return <EDeliverySearch labels={eDeliveryLabels} locale="pl" nextHref={toolCtas("eDelivery").secondary} />;
     case "ksefViewer":
       return <KsefViewer labels={ksefViewerLabels} locale="pl" />;
     case "jpkViewer":

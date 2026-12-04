@@ -21,6 +21,11 @@ export const ksefViewerPage: ToolPageContent = {
       "You can download the XML from the Ministry of Finance KSeF application or from your invoicing software. The downloaded file name usually contains the KSeF number, which the viewer shows.",
       "The viewer checks the basic arithmetic, the taxable bases and VAT against the amount due. It does not validate the file against the XSD schema.",
     ],
+    guides: [
+      { label: "KSeF in 2027: who it covers and what changes on 1 January", href: "/en/blog/ksef-2027-who-it-covers" },
+      { label: "How to receive an invoice from KSeF: three ways and what comes next", href: "/en/blog/what-ksef-does-not-handle" },
+      { label: "Electronic invoice workflow: description, approval and KSeF", href: "/en/blog/cost-invoice-workflow-step-by-step" },
+    ],
     table: {
       caption: "Invoice types in KSeF",
       columns: ["Code", "Type"],

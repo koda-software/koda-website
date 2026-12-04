@@ -155,6 +155,11 @@ export const eDeliveryLabels: EDeliveryLabels = {
     krs: "Searching by KRS number. Press Enter.",
     regon: "Searching by REGON. Press Enter.",
   },
+  next: {
+    title: "You have the address. What about the letter itself?",
+    body: "In Opero the letter you send and the office's reply go into one register, each with a number, an owner and a deadline the system watches.",
+    cta: "See correspondence workflow in Opero",
+  },
   privacyNote:
     "Your browser checks NIP, KRS and REGON numbers with the Ministry of Finance and KRS; CEIDG is asked through our server. Your browser searches office names in the list it downloads from gov.pl. We do not store queries.",
   errors: {

@@ -62,3 +62,16 @@ test("a record without an image or with an unsafe link", () => {
   assert.equal(systemFeaturePromo("pl", feature("x", { link: null })), null);
   assert.equal(systemFeaturePromo("pl", feature("x", { link: "https://opero.pl/x" }))?.href, "https://opero.pl/x");
 });
+
+test("a tag that names a tool puts that tool on the card, once", () => {
+  for (const [locale, tag, key] of [["pl", "ksef", "ksefViewer"], ["pl", "e-doreczenia", "eDelivery"], ["en", "e-delivery", "eDelivery"]] as const) {
+    const promos = blogPromos(locale, "/blog/x", { features: pool, tags: ["opero", tag] });
+
+    assert.equal(promos.tool?.key, key);
+    assert.equal(promos.toolList.length, 4);
+    assert.ok(!promos.toolList.some((item) => item.key === key));
+  }
+
+  const drawn = blogPromos("pl", "/blog/x", { features: pool });
+  assert.deepEqual(blogPromos("pl", "/blog/x", { features: pool, tags: ["opero"] }).tool, drawn.tool);
+});

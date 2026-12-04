@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 import type { EDeliveryLabels } from "@/content/types";
 import { todayInPoland } from "@/lib/tools/business-days";
@@ -131,7 +132,7 @@ function legalFormNote(name: string, legalForm: string | null | undefined) {
   return name.toLocaleUpperCase("pl-PL").includes(legalForm.toLocaleUpperCase("pl-PL")) ? null : legalForm.toLocaleLowerCase("pl-PL");
 }
 
-export function EDeliverySearch({ labels, locale }: { labels: EDeliveryLabels; locale: "pl" | "en" }) {
+export function EDeliverySearch({ labels, locale, nextHref }: { labels: EDeliveryLabels; locale: "pl" | "en"; nextHref: string }) {
   const id = useId();
   const [query, setQuery] = useState("");
   const [fieldError, setFieldError] = useState<string | null>(null);
@@ -427,6 +428,10 @@ export function EDeliverySearch({ labels, locale }: { labels: EDeliveryLabels; l
   const list = outcome?.institutions ?? null;
   const today = todayInPoland();
   const canShowMore = list ? list.items.length < Math.min(list.total, 60) : false;
+  // Someone who just found an address is about to send a letter: the one moment the product is on topic.
+  const foundAddress = Boolean(
+    outcome && !loading && (outcome.companies.some((entity) => entity.ade) || outcome.firms.some((firm) => firm.ade) || list?.items.length),
+  );
 
   return (
     <div className="grid gap-8">
@@ -644,6 +649,18 @@ export function EDeliverySearch({ labels, locale }: { labels: EDeliveryLabels; l
           </div>
         ) : null}
       </div>
+
+      {foundAddress ? (
+        <aside className="grid gap-2 rounded-[14px] border border-[var(--color-border-light)] bg-[var(--color-mist)] px-6 py-5">
+          <p className="m-0 font-display text-[1.15rem] font-medium text-[var(--color-ink)]">{labels.next.title}</p>
+          <p className="m-0 max-w-[46rem] text-[var(--color-muted)]">{labels.next.body}</p>
+          <p className="m-0">
+            <Link className={linkClass} href={nextHref} onClick={() => trackToolEvent("tool_cta_click")}>
+              {labels.next.cta}
+            </Link>
+          </p>
+        </aside>
+      ) : null}
 
       <PrivacyNote>{labels.privacyNote}</PrivacyNote>
     </div>

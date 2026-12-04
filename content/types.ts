@@ -1530,6 +1530,8 @@ export type EDeliveryLabels = {
   /** The muted line under the field, by what the input looks like. */
   hints: { empty: string; text: string; nip: string; krs: string; regon: string };
   privacyNote: string;
+  /** Shown under the results once an address was found: what to do with the letter next, in Opero. */
+  next: { title: string; body: string; cta: string };
   errors: {
     nip: string;
     regon: string;
@@ -2479,6 +2481,182 @@ export type GlossaryIndexContent = {
     sources: string;
     updated: string;
     allTerms: string;
+  };
+  opero: { title: string; body: string; primaryCta: string; secondaryCta: string };
+};
+
+/** Text with links in it: plain strings and links, in reading order. */
+export type RichText = Array<string | { label: string; href: string }>;
+
+/** A paragraph of use-case copy, plain or with links. */
+export type UseCaseParagraph = string | RichText;
+
+/**
+ * A product screenshot slot on a use-case page. Until the real screenshot exists the slot renders
+ * a labelled placeholder showing `brief`, which is also the brief for whoever takes the shot.
+ * A page with an empty slot cannot be published (see `content/pl/use-cases/index.ts`).
+ */
+export type UseCaseShot = {
+  /** What the screenshot has to show. */
+  brief: string;
+  /** The reviewed screenshot, compressed with tools/get-low. `width`/`height` are its intrinsic size. */
+  image?: { src: string; width: number; height: number; alt: string };
+};
+
+/** Icons a use-case section may show; the component maps each name to a drawing. */
+export type UseCaseIcon = "scan" | "plug" | "badgeCheck" | "calculator" | "pen" | "userCheck" | "briefcase" | "userX" | "mail" | "clock" | "copy";
+
+/**
+ * One line of a section's summary. `ready` works out of the box, `setup` is something the
+ * customer configures or connects, `outside` is what Opero does not do.
+ */
+export type UseCaseFact = { kind: "ready" | "setup" | "outside"; text: string };
+
+/**
+ * One use-case page under /pl/zastosowania: a process (invoices, contracts, correspondence...)
+ * shown end to end in Opero. Every page has the same sections in the same order; the optional
+ * ones are simply left out where a process has nothing to say.
+ */
+export type UseCasePageContent = {
+  slug: string;
+  /**
+   * A draft is reachable by its URL but stays out of search (noindex), the sitemap, llms.txt and
+   * every link from other pages. Publishing is this one field, and is refused while the page
+   * still has a placeholder.
+   */
+  status: "draft" | "published";
+  seo: SeoContent;
+  /** Short name for breadcrumbs, the hub card and link strips. */
+  navLabel: string;
+  /** One line under the name on the hub card and in link strips. */
+  cardDescription: string;
+  hero: {
+    title: string;
+    description: string;
+    primaryCta: string;
+    secondaryCta: string;
+    shot: UseCaseShot;
+  };
+  /** What the process looks like today, before the system. */
+  problem: {
+    title: string;
+    description: string;
+    items: Array<{ title: string; description: string; icon?: UseCaseIcon }>;
+    closing: string;
+  };
+  /** What the outside system or regulation covers, and what stays with the company. */
+  division?: {
+    title: string;
+    paragraphs: UseCaseParagraph[];
+    externalLabel: string;
+    external: string[];
+    operoLabel: string;
+    opero: string[];
+    closing?: UseCaseParagraph;
+  };
+  /** The process end to end: a diagram, then one step per screen. */
+  process: {
+    title: string;
+    description: string;
+    /** Node labels of the flow diagram, in order. */
+    diagram: string[];
+    diagramLabel: string;
+    /** `label` is the step's short name in the progress bar that follows the reader down the list. */
+    steps: Array<{ title: string; label: string; paragraphs: UseCaseParagraph[]; shot?: UseCaseShot }>;
+  };
+  /** How the rules are set and changed. */
+  rules?: {
+    title: string;
+    paragraphs: UseCaseParagraph[];
+    shot?: UseCaseShot;
+  };
+  /** What connects, what does not, and what to do instead. Each item is a section of its own. */
+  integrations?: Array<{
+    title: string;
+    icon?: UseCaseIcon;
+    paragraphs: UseCaseParagraph[];
+    /** The section at a glance: what works out of the box, what needs setting up, what Opero does not do. */
+    facts?: UseCaseFact[];
+    shot?: UseCaseShot;
+  }>;
+  /** Who takes part and what each role gets. */
+  roles?: {
+    title: string;
+    paragraphs: UseCaseParagraph[];
+    items: Array<{ title: string; description: string; icon?: UseCaseIcon }>;
+  };
+  benefits?: {
+    title: string;
+    items: string[];
+  };
+  /** How a start looks. */
+  rollout?: {
+    title: string;
+    paragraphs: UseCaseParagraph[];
+    /** The start as a numbered sequence, beside the paragraphs. */
+    steps?: Array<{ title: string; description: string }>;
+  };
+  /**
+   * The smaller conversion step: a template or checklist. Without `file` the section renders as a
+   * placeholder, and the page cannot be published until the file exists or the section is removed.
+   */
+  download?: {
+    title: string;
+    description: string;
+    cta: string;
+    /** Path under /public to the file. */
+    file?: string;
+    /** What the file should contain, shown on the placeholder. */
+    brief: string;
+  };
+  /** How this process sits in the wider product. */
+  wider?: {
+    title: string;
+    paragraphs: UseCaseParagraph[];
+  };
+  faq: {
+    title: string;
+    items: Array<{ question: string; answer: string }>;
+  };
+  related: {
+    title: string;
+    items: Array<{ label: string; href: string; description: string }>;
+  };
+  finalCta: {
+    title: string;
+    description: string;
+    primaryCta: string;
+    secondaryCta: string;
+  };
+};
+
+/** A card that leads to a use-case page: on the hub and in the strips on related pages. */
+export type UseCaseLink = { href: string; label: string; description: string };
+
+/** The hub at /pl/zastosowania and the labels shared by every use-case page. */
+export type UseCasesIndexContent = {
+  seo: SeoContent;
+  navLabel: string;
+  breadcrumbLabel: string;
+  hero: { title: string; description: string };
+  intro: string;
+  /** Pages that are planned but not written. Listed on the hub without a link. */
+  planned: Array<{ label: string; description: string }>;
+  labels: {
+    planned: string;
+    plannedBadge: string;
+    /** Heading of the strip that links to use-case pages from other pages. */
+    strip: string;
+    allUseCases: string;
+    /** Shown on a screenshot slot that has no screenshot yet. */
+    shotPlaceholder: string;
+    /** Shown on a download section that has no file yet. */
+    downloadPlaceholder: string;
+    /** Heading of a section's summary card, and the label of each kind of line in it. */
+    facts: string;
+    factReady: string;
+    factSetup: string;
+    factOutside: string;
   };
   opero: { title: string; body: string; primaryCta: string; secondaryCta: string };
 };

@@ -20,6 +20,8 @@ import { IntegrationsFeaturePage } from "@/components/layout/features/Integratio
 import { AiFeaturePage } from "@/components/layout/AiFeaturePage";
 import { NoCodeFeaturePage } from "@/components/layout/NoCodeFeaturePage";
 import { GlossaryTermsStrip } from "@/components/layout/GlossaryPages";
+import { UseCaseLinksStrip } from "@/components/layout/UseCasePage";
+import { featureUseCaseLinks, useCasesIndexContent } from "@/content/pl/use-cases";
 import { PageShell } from "@/components/layout/PageShell";
 import { BreadcrumbJsonLd, FaqJsonLd } from "@/lib/seo/json-ld";
 import { createFeaturePageMetadata } from "@/lib/seo/metadata";
@@ -123,6 +125,7 @@ export default async function PlOperoFeaturePage({ params }: PageProps<"/pl/oper
             secondaryHref={featureCtas.secondary}
           />
         )}
+        <UseCaseLinksStrip allLabel={useCasesIndexContent.labels.allUseCases} links={featureUseCaseLinks(feature)} title={useCasesIndexContent.labels.strip} />
         <GlossaryTermsStrip allLabel={glossaryIndexContent.labels.allTerms} terms={glossaryTermsForFeature(feature)} title={glossaryStripTitle} />
       </PageShell>
     </>

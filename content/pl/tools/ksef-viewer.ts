@@ -21,6 +21,11 @@ export const ksefViewerPage: ToolPageContent = {
       "Plik XML pobierzesz z aplikacji KSeF Ministerstwa Finansów albo ze swojego programu do faktur. Nazwa pobranego pliku zwykle zawiera numer KSeF, który pokazujemy w podglądzie.",
       "Podgląd sprawdza podstawowe rachunki, czyli sumę podstaw i VAT względem kwoty należności. Nie waliduje pliku ze schematem XSD.",
     ],
+    guides: [
+      { label: "KSeF od 2027: kogo obejmuje i co się zmienia od 1 stycznia", href: "/pl/blog/ksef-od-2027" },
+      { label: "Jak odebrać fakturę z KSeF: trzy sposoby i co dalej z fakturą", href: "/pl/blog/jak-odebrac-fakture-z-ksef" },
+      { label: "Elektroniczny obieg faktur: opis, akceptacja i KSeF", href: "/pl/blog/obieg-faktury-kosztowej-krok-po-kroku" },
+    ],
     table: {
       caption: "Rodzaje faktur w KSeF",
       columns: ["Kod", "Rodzaj"],

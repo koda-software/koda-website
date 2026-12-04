@@ -135,7 +135,7 @@ function toolWidget(tool: ToolKey): ReactNode {
         />
       );
     case "eDelivery":
-      return <EDeliverySearch labels={eDeliveryLabels} locale="en" />;
+      return <EDeliverySearch labels={eDeliveryLabels} locale="en" nextHref={toolCtas("eDelivery").secondary} />;
     case "ksefViewer":
       return <KsefViewer labels={ksefViewerLabels} locale="en" />;
     case "jpkViewer":

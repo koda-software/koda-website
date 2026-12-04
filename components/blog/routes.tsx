@@ -66,7 +66,7 @@ const keepReadingCount = 3;
  * What every blog page shows around its own content, plus the full listing it
  * is drawn from. `pageKey` is the page's path, so pages draw different promos.
  */
-async function blogChrome(locale: BlogLocale, pageKey: string, article?: { id: string; funkcja: SystemFeatureRow | null }) {
+async function blogChrome(locale: BlogLocale, pageKey: string, article?: { id: string; funkcja: SystemFeatureRow | null; tagi: Array<{ slug: string }> | null }) {
   const { ui, ctaHrefs, shell } = blogBundle(locale);
   const [articles, categories, features] = await Promise.all([
     getAllArticles(locale),
@@ -83,7 +83,7 @@ async function blogChrome(locale: BlogLocale, pageKey: string, article?: { id: s
     .map((category) => ({ slug: category.slug, name: category.nazwa, count: counts.get(category.slug) ?? 0 }))
     .filter((topic) => topic.count > 0);
   const picks = articles.filter((row) => row.wyrozniony === true && row.id !== article?.id).slice(0, picksCount);
-  const promos = blogPromos(locale, pageKey, { features, chosen: article?.funkcja });
+  const promos = blogPromos(locale, pageKey, { features, chosen: article?.funkcja, tags: article?.tagi?.map((tag) => tag.slug) });
   const toolsHref = localizePath(toSiteLocale(locale), "tools");
   const frame: BlogFrame = { locale, ui, shell, ctaHrefs, toolsHref, topics, picks, promos };
 
@@ -341,7 +341,7 @@ export async function BlogArticleRoute({ locale, slug }: { locale: BlogLocale; s
   const path = articlePath(locale, article.slug);
   const [settings, { articles, frame }] = await Promise.all([
     getSettings(),
-    blogChrome(locale, path, { id: article.id, funkcja: article.funkcja }),
+    blogChrome(locale, path, { id: article.id, funkcja: article.funkcja, tagi: article.tagi }),
   ]);
   const { paths } = getArticleAlternates(article, locale);
   // The editors' related articles first, then the newest from the same category, then the newest of all.

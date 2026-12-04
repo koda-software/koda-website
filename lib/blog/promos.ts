@@ -109,18 +109,33 @@ export type BlogPromos = {
   chosen: boolean;
 };
 
+/**
+ * Tags that name a tool's own subject. An article carrying one shows that tool on its card
+ * instead of a drawn one: a KSeF reader is offered the KSeF viewer, not a salary calculator.
+ */
+const toolByTag: Record<string, ToolKey> = {
+  ksef: "ksefViewer",
+  "e-doreczenia": "eDelivery",
+  "e-delivery": "eDelivery",
+};
+
 type PromoSources = {
   /** Active "Funkcja systemu" records in this locale, the rotation's pool. */
   features: SystemFeatureRow[];
   /** The article's own pick, already resolved to this locale. */
   chosen?: SystemFeatureRow | null;
+  /** The article's tag slugs; see `toolByTag`. */
+  tags?: string[];
 };
 
 /** `pageKey` is the page's own path or slug: it spreads the pool across pages. */
 export function blogPromos(locale: BlogLocale, pageKey: string, sources: PromoSources): BlogPromos {
   const allTools = toolPromos(locale);
   // One draw of five in a row gives the card its tool and the list four others.
-  const [tool, ...toolList] = deployPickMany(allTools, `tool:${pageKey}`, 5);
+  const drawn = deployPickMany(allTools, `tool:${pageKey}`, 5);
+  const matchedKey = sources.tags?.map((tag) => toolByTag[tag]).find(Boolean);
+  const matched = allTools.find((item) => item.key === matchedKey);
+  const [tool, ...toolList] = matched ? [matched, ...drawn.filter((item) => item.key !== matched.key).slice(0, 4)] : drawn;
   const toolSlots = { tool, toolList, toolCount: allTools.length };
 
   const chosen = sources.chosen ? systemFeaturePromo(locale, sources.chosen) : null;
