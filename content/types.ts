@@ -2526,6 +2526,8 @@ export type UseCasePageContent = {
    */
   status: "draft" | "published";
   seo: SeoContent;
+  /** The page's own share image (Open Graph, X), 1200 x 630; the site default when left out. */
+  shareImage?: { src: string; width: number; height: number; alt: string };
   /** Short name for breadcrumbs, the hub card and link strips. */
   navLabel: string;
   /** One line under the name on the hub card and in link strips. */
@@ -2536,6 +2538,20 @@ export type UseCasePageContent = {
     primaryCta: string;
     secondaryCta: string;
     shot: UseCaseShot;
+    /**
+     * A film shown in the hero in place of the screenshot, played like the homepage explainer.
+     * `src` is the base path under /video; `.webm`, `.mp4` and `-poster.webp` sit beside it.
+     * The rest feeds the page's VideoObject structured data.
+     */
+    video?: {
+      src: string;
+      name: string;
+      description: string;
+      /** ISO 8601 duration, e.g. "PT1M18S". */
+      duration: string;
+      /** ISO 8601 date the film was published. */
+      uploadDate: string;
+    };
   };
   /** What the process looks like today, before the system. */
   problem: {
@@ -2657,6 +2673,10 @@ export type UseCasesIndexContent = {
     factReady: string;
     factSetup: string;
     factOutside: string;
+    /** The hero film's player: play button and the sound toggle. */
+    videoPlay: string;
+    videoSoundOn: string;
+    videoSoundOff: string;
   };
   opero: { title: string; body: string; primaryCta: string; secondaryCta: string };
 };

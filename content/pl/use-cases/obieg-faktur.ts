@@ -28,6 +28,12 @@ export const invoiceWorkflowUseCase: UseCasePageContent = {
     description:
       "System obiegu faktur kosztowych: faktury z KSeF trafiają do Opero same, przechodzą opis i akceptację według kwoty, a terminy płatności pilnuje system.",
   },
+  shareImage: {
+    src: "/opero/use-cases/obieg-faktur/og.jpg",
+    width: 1200,
+    height: 630,
+    alt: "Skrzynka odbiorcza z fakturą od dostawcy i karteczka z pytaniem, kto akceptuje fakturę: pierwsza klatka filmu o obiegu faktur w Opero",
+  },
   navLabel: "Obieg faktur kosztowych",
   cardDescription: "Faktura z KSeF sama staje się rekordem z osobą odpowiedzialną, ścieżką akceptacji według kwoty i terminem płatności.",
   hero: {
@@ -39,6 +45,14 @@ export const invoiceWorkflowUseCase: UseCasePageContent = {
     shot: {
       brief: "Tablica faktur kosztowych według etapu obiegu: kwota, termin płatności i osoba przypisana.",
       image: { src: "/opero/use-cases/obieg-faktur/etapy-faktur.webp", width: 1318, height: 598, alt: "Tablica faktur kosztowych w Opero z kolumnami Opis merytoryczny, Akceptacja kierownika i Do zapłaty; na kartach numer faktury, kwota, termin płatności i osoba przypisana" },
+    },
+    video: {
+      src: "/video/obieg-faktur-pl",
+      name: "Elektroniczny obieg faktur kosztowych z KSeF w Opero",
+      description:
+        "Faktura kosztowa od wpływu z KSeF do księgowości: weryfikacja duplikatu, opis, akceptacja według kwoty, termin płatności i historia decyzji w Opero.",
+      duration: "PT1M18S",
+      uploadDate: "2026-12-04",
     },
   },
   problem: {

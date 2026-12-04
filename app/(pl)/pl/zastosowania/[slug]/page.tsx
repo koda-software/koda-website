@@ -6,7 +6,7 @@ import { PageShell } from "@/components/layout/PageShell";
 import { UseCasePage } from "@/components/layout/UseCasePage";
 import { localizePath } from "@/lib/i18n/routes";
 import { pathOfUseCase, useCasesBasePath } from "@/lib/i18n/use-cases";
-import { BreadcrumbJsonLd, FaqJsonLd } from "@/lib/seo/json-ld";
+import { BreadcrumbJsonLd, FaqJsonLd, VideoJsonLd } from "@/lib/seo/json-ld";
 import { createUseCaseMetadata } from "@/lib/seo/metadata";
 
 /** Only the pages that exist are valid children of the hub. */
@@ -20,7 +20,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/pl/zastosowania/[slug]">): Promise<Metadata> {
   const page = getUseCase((await params).slug);
 
-  return page ? createUseCaseMetadata({ path: pathOfUseCase(page.slug), ...page.seo, noIndex: page.status === "draft" }) : {};
+  return page ? createUseCaseMetadata({ path: pathOfUseCase(page.slug), ...page.seo, noIndex: page.status === "draft", image: page.shareImage }) : {};
 }
 
 export default async function PlUseCasePage({ params }: PageProps<"/pl/zastosowania/[slug]">) {
@@ -42,6 +42,7 @@ export default async function PlUseCasePage({ params }: PageProps<"/pl/zastosowa
         ]}
       />
       <FaqJsonLd items={page.faq.items} />
+      {page.hero.video ? <VideoJsonLd locale="pl" {...page.hero.video} /> : null}
       <PageShell alternatePaths={{ en: localizePath("en", "home"), pl: path }} locale="pl" navItems={navItems} page="home" shell={commonContent}>
         <UseCasePage content={page} ctas={{ primary: localizePath("pl", "contact"), secondary: localizePath("pl", "opero") }} index={useCasesIndexContent} />
       </PageShell>

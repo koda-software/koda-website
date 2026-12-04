@@ -36,6 +36,9 @@ export const useCasesIndexContent: UseCasesIndexContent = {
     factReady: "Od razu",
     factSetup: "Po konfiguracji",
     factOutside: "Poza Opero",
+    videoPlay: "Odtwórz film",
+    videoSoundOn: "Włącz dźwięk",
+    videoSoundOff: "Wyłącz dźwięk",
   },
   opero: {
     title: "Twojego procesu nie ma na liście?",

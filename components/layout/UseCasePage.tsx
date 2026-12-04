@@ -18,6 +18,7 @@ import UserCheckIcon from "lucide-react/dist/esm/icons/user-check.mjs";
 import XIcon from "lucide-react/dist/esm/icons/x.mjs";
 import { Pinned } from "@/components/blog/Pinned";
 import { BrowserFrame } from "@/components/landing/BrowserFrame";
+import { ExplainerVideo } from "@/components/landing/ExplainerVideo";
 import { FinalCtaPanel, IndexNumber, LandingSection, PageHero } from "@/components/landing/LandingPrimitives";
 import { TwoTone } from "@/components/landing/TwoTone";
 import type { UseCaseFact, UseCaseIcon, UseCaseLink, UseCasePageContent, UseCaseParagraph, UseCaseShot, UseCasesIndexContent } from "@/content/types";
@@ -266,10 +267,24 @@ export function UseCasePage({ content, index, ctas }: { content: UseCasePageCont
         secondaryCta={content.hero.secondaryCta}
         secondaryHref="#proces"
         sectionClassName={heroClass}
+        // A film needs more room than a screenshot: the visual column takes the larger share.
+        shellClassName={content.hero.video ? "!grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] max-[980px]:!grid-cols-1" : ""}
         title={content.hero.title}
       >
-        {/* Above the fold, so it is the page's largest paint once the screenshot exists. */}
-        <Shot placeholderLabel={labels.shotPlaceholder} priority shot={content.hero.shot} sizes="(max-width: 980px) 100vw, 36vw" />
+        {content.hero.video ? (
+          // Played like the homepage explainer: nothing loads until the reader scrolls or presses play.
+          <ExplainerVideo
+            ariaLabel={content.hero.video.name}
+            className="w-full"
+            play={labels.videoPlay}
+            soundOff={labels.videoSoundOff}
+            soundOn={labels.videoSoundOn}
+            src={content.hero.video.src}
+          />
+        ) : (
+          // Above the fold, so it is the page's largest paint once the screenshot exists.
+          <Shot placeholderLabel={labels.shotPlaceholder} priority shot={content.hero.shot} sizes="(max-width: 980px) 100vw, 36vw" />
+        )}
       </PageHero>
 
       <section aria-labelledby="use-case-problem" className="bg-[var(--color-mist)]">

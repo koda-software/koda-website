@@ -66,6 +66,47 @@ export function FaqJsonLd({ items }: { items: Array<{ question: string; answer: 
   );
 }
 
+/**
+ * A film on a page as a schema.org VideoObject, so search can show it as a video result. `src` is
+ * the base path under /video, with `.mp4` and `-poster.webp` beside it.
+ */
+export function VideoJsonLd({
+  name,
+  description,
+  src,
+  duration,
+  uploadDate,
+  locale,
+}: {
+  name: string;
+  description: string;
+  src: string;
+  duration: string;
+  uploadDate: string;
+  locale: Locale;
+}) {
+  return (
+    <JsonLd
+      data={{
+        "@context": "https://schema.org",
+        "@type": "VideoObject",
+        name,
+        description,
+        thumbnailUrl: [absoluteUrl(`${src}-poster.webp`)],
+        uploadDate,
+        duration,
+        contentUrl: absoluteUrl(`${src}.mp4`),
+        inLanguage: locale,
+        publisher: {
+          "@type": "Organization",
+          name: siteConfig.name,
+          logo: { "@type": "ImageObject", url: absoluteUrl(siteConfig.logo) },
+        },
+      }}
+    />
+  );
+}
+
 /** A data page as a schema.org Dataset, so Google Dataset Search can list it. */
 export function DatasetJsonLd({
   name,

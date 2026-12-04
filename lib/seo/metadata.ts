@@ -76,7 +76,20 @@ export function createGlossaryMetadata({ path, title, description }: { path: str
  * A use-case page or the use-case hub. Polish only, like the glossary. `noIndex` carries a draft
  * page, and the hub while it lists too few pages to be worth a search result.
  */
-export function createUseCaseMetadata({ path, title, description, noIndex }: { path: string; title: string; description: string; noIndex?: boolean }): Metadata {
+export function createUseCaseMetadata({
+  path,
+  title,
+  description,
+  noIndex,
+  image,
+}: {
+  path: string;
+  title: string;
+  description: string;
+  noIndex?: boolean;
+  /** A share image of the page's own, 1200 x 630; the site default otherwise. */
+  image?: ShareImage;
+}): Metadata {
   return buildMetadata({
     locale: "pl",
     path,
@@ -84,8 +97,11 @@ export function createUseCaseMetadata({ path, title, description, noIndex }: { p
     title,
     description,
     noIndex,
+    image,
   });
 }
+
+type ShareImage = { src: string; width: number; height: number; alt: string };
 
 function buildMetadata({
   locale,
@@ -94,6 +110,7 @@ function buildMetadata({
   title,
   description,
   noIndex,
+  image,
 }: {
   locale: Locale;
   path: string;
@@ -101,7 +118,11 @@ function buildMetadata({
   title: string;
   description: string;
   noIndex?: boolean;
+  image?: ShareImage;
 }): Metadata {
+  const share = image
+    ? { url: absoluteUrl(image.src), width: image.width, height: image.height, alt: image.alt }
+    : { url: absoluteUrl(siteConfig.defaultOgImage), width: 1200, height: 630, alt: `${siteConfig.name} ${locale === "pl" ? "i" : "and"} ${siteConfig.productName}` };
   const languages = Object.fromEntries(
     Object.entries(alternates).map(([key, value]) => [key, absoluteUrl(value)]),
   );
@@ -122,24 +143,18 @@ function buildMetadata({
       url: absoluteUrl(path),
       siteName: siteConfig.name,
       locale: ogLocale[locale],
+      // Only the languages the page really exists in: a Polish-only page names no English edition.
       alternateLocale: Object.entries(ogLocale)
-        .filter(([key]) => key !== locale)
+        .filter(([key]) => key !== locale && key in alternates)
         .map(([, value]) => value),
       type: "website",
-      images: [
-        {
-          url: absoluteUrl(siteConfig.defaultOgImage),
-          width: 1200,
-          height: 630,
-          alt: `${siteConfig.name} ${locale === "pl" ? "i" : "and"} ${siteConfig.productName}`,
-        },
-      ],
+      images: [share],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [absoluteUrl(siteConfig.defaultOgImage)],
+      images: [share.url],
     },
     robots: noIndex
       ? {
