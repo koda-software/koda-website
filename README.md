@@ -27,7 +27,7 @@ The `mdast-util-to-markdown` override in `pnpm-workspace.yaml` preserves the doc
 
 ## Developer portal
 
-`/docs/{locale}/developer` is the developer portal: its own collection (`content/developer`, never part of the product docs snapshot, search or sitemaps), layout and look. The home page and each section's landing page are public and static (`/developer-sitemap.xml`). A section whose `meta.json` declares `"scope"` is gated: its other pages render per request only for a browser whose `opero_developer` session holds that scope, and its screenshots live in `assets/developer` and are served by `/docs/developer/_assets/...` under the same check. Opero opens a session by sending the browser to `/docs/{locale}/developer/access?ticket=…&next=…` with a ticket signed by Kodasoft Hub. Plan: vault `opero/extensions/extensions-developer-portal-plan.md`.
+`/docs/{locale}/developer` is the developer portal: its own collection (`content/developer`, never part of the product docs snapshot, search or sitemaps), layout and look. The home page and each section's landing page are static and open without a session, but the whole portal is `noindex` and in no sitemap. A section whose `meta.json` declares `"scope"` is gated: its other pages render per request only for a browser whose `opero_developer` session holds that scope, and its screenshots live in `assets/developer` and are served by `/docs/developer/_assets/...` under the same check. Opero opens a session by sending the browser to `/docs/{locale}/developer/access?ticket=…&next=…` with a ticket signed by Kodasoft Hub. Plan: vault `opero/extensions/extensions-developer-portal-plan.md`.
 
 Environment (Vercel Production and Preview; `.env.local` to try access locally):
 

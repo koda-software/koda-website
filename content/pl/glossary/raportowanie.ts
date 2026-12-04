@@ -8,7 +8,7 @@ export const raportowanie: GlossaryTerm = {
   seo: {
     title: "Raportowanie - co to jest, rodzaje raportów i jak je opracować",
     description:
-      "Raportowanie to regularne zbieranie danych w zestawienia, na podstawie których firma podejmuje decyzje. Rodzaje raportów, jak opracować dobry raport i jak skończyć z ręcznym składaniem arkuszy.",
+      "Raportowanie to regularne zbieranie danych w zestawienia, na których firma opiera decyzje. Rodzaje raportów i jak skończyć z ręcznym składaniem arkuszy.",
   },
   definition:
     "Raportowanie to regularne przygotowywanie zestawień z danych firmy - sprzedaży, kosztów, spraw, zgłoszeń - tak, żeby odpowiadały na konkretne pytania i pozwalały podjąć decyzję. Raport nie zmienia danych, tylko je liczy, grupuje i pokazuje w czytelnej formie: tabeli albo wykresu.",

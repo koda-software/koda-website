@@ -56,13 +56,14 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   return {
     title: page.data.title,
     description: metaDescription(page.data.description),
+    robots: { index: false, follow: false },
     alternates: { canonical: getPublicUrl(page.url), languages },
     openGraph: { title: page.data.title, description: metaDescription(page.data.description), url: getPublicUrl(page.url) },
   };
 }
 
 /**
- * A section's landing page (public, indexable): what the section is and how to get in. For a gated
+ * A section's landing page (reachable without a session, kept out of search): what the section is and how to get in. For a gated
  * section the sidebar shows only the public pages unless the visitor's session holds its scope.
  */
 export default async function SectionLanding({ params }: { params: Promise<Params> }) {

@@ -25,6 +25,8 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   return {
     title: { absolute: text.homeTitle },
     description: text.homeDescription,
+    // The portal is for licensed partners who arrive from Opero, so no page of it is offered to search.
+    robots: { index: false, follow: false },
     alternates: {
       canonical: getPublicUrl(portalHomePath(locale)),
       languages: {
@@ -36,7 +38,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   };
 }
 
-/** The portal home (static, public): what the portal is, the coming program, and the sections. */
+/** The portal home (static, reachable without a session, kept out of search): what the portal is, the coming program, and the sections. */
 export default async function DeveloperHome({ params }: { params: Promise<Params> }) {
   const { locale: raw } = await params;
 

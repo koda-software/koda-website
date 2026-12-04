@@ -8,7 +8,7 @@ export const optymalizacjaProcesow: GlossaryTerm = {
   seo: {
     title: "Optymalizacja procesów biznesowych - co to jest i od czego zacząć",
     description:
-      "Optymalizacja procesów to skracanie czasu, kosztu i liczby błędów w powtarzalnej pracy firmy. Jak ją przeprowadzić krok po kroku, jakie mierniki śledzić i jakich błędów unikać.",
+      "Optymalizacja procesów to skracanie czasu, kosztu i liczby błędów w powtarzalnej pracy. Jak ją przeprowadzić krok po kroku i jakie mierniki śledzić.",
   },
   definition:
     "Optymalizacja procesów to systematyczne poprawianie sposobu, w jaki powtarzalna praca przepływa przez firmę - tak, żeby sprawa trwała krócej, kosztowała mniej, zawierała mniej błędów i nie gubiła się między działami. Zaczyna się od zmierzenia, jak proces działa dziś, a kończy na zmianie, której efekt da się sprawdzić w liczbach.",

@@ -16,6 +16,16 @@ export const source = loader({
  * True when the page's file is in that locale's own folder. fumadocs also lists the default
  * locale's page under the other locale when no translation exists; those aren't built.
  */
+/**
+ * True for an API reference page generated from one OpenAPI operation. There are over a
+ * hundred per language, each a parameter table with a sentence of text, and Google crawled
+ * them without indexing them. They stay out of the index and the sitemap so the crawl goes
+ * to the guide and the hand-written API pages; the pages themselves and their links still work.
+ */
+export function isApiOperationPage(page: { data: object }): boolean {
+  return '_openapi' in page.data && Boolean(page.data._openapi);
+}
+
 export function isPhysicalLocalePage(
   page: { absolutePath?: string },
   locale: Locale,

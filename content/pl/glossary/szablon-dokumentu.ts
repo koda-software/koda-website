@@ -8,7 +8,7 @@ export const szablonDokumentu: GlossaryTerm = {
   seo: {
     title: "Szablon dokumentu - co to jest i jak generować dokumenty z danych",
     description:
-      "Szablon dokumentu (formatka) to wzór ze stałym układem i polami na dane. Jak działa, czym różni się od zwykłego pliku Word i jak automatycznie generować umowy, oferty i protokoły z danych.",
+      "Szablon dokumentu (formatka) to wzór ze stałym układem i polami na dane. Jak działa i jak automatycznie generować umowy, oferty i protokoły.",
   },
   definition:
     "Szablon dokumentu, nazywany też formatką albo wzorem, to dokument ze stałym układem i treścią oraz zaznaczonymi miejscami na dane, które zmieniają się za każdym razem: numer, datę, kontrahenta, kwoty, pozycje. Z jednego szablonu powstaje wiele jednolitych dokumentów bez przepisywania.",

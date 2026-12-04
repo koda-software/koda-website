@@ -8,7 +8,7 @@ export const wersjonowanieDokumentow: GlossaryTerm = {
   seo: {
     title: "Wersjonowanie dokumentów - co to jest i jak je prowadzić",
     description:
-      "Wersjonowanie dokumentów to zapisywanie kolejnych wersji pliku z informacją kto, kiedy i co zmienił. Jak działa, jak numerować wersje i dlaczego „umowa_final_v3_poprawiona” to sygnał ostrzegawczy.",
+      "Wersjonowanie dokumentów to zapisywanie kolejnych wersji pliku z informacją, kto, kiedy i co zmienił. Jak działa i jak numerować wersje.",
   },
   definition:
     "Wersjonowanie dokumentów to zapisywanie kolejnych wersji tego samego dokumentu zamiast nadpisywania pliku, z informacją, kto i kiedy wprowadził zmianę. Dzięki temu zawsze wiadomo, która wersja obowiązuje, a wcześniejsze można otworzyć i porównać.",

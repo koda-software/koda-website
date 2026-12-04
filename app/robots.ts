@@ -13,7 +13,7 @@ export default function robots(): MetadataRoute.Robots {
       // (content/openapi/...). None exist here; /api/ is the site's own form handlers.
       disallow: ["/v1/", "/api/", "/*/content/openapi/"],
     },
-    sitemap: [absoluteUrl("/sitemap.xml"), absoluteUrl("/blog-sitemap.xml"), absoluteUrl("/docs-sitemap.xml"), absoluteUrl("/developer-sitemap.xml")],
+    sitemap: [absoluteUrl("/sitemap.xml"), absoluteUrl("/blog-sitemap.xml"), absoluteUrl("/docs-sitemap.xml")],
     host: siteConfig.url,
   };
 }

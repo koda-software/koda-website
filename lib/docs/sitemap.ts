@@ -1,5 +1,5 @@
 import { locales } from '@/lib/docs/i18n';
-import { isPhysicalLocalePage, source } from '@/lib/docs/source';
+import { isApiOperationPage, isPhysicalLocalePage, source } from '@/lib/docs/source';
 import { absoluteUrl } from '@/lib/seo/site';
 
 export function xmlEscape(value: string) {
@@ -12,14 +12,14 @@ export function xmlEscape(value: string) {
 }
 
 /**
- * Every docs page that is built, with hreflang links to its translations. No <lastmod>: the
+ * Every indexable docs page, with hreflang links to its translations. No <lastmod>: the
  * pages are rebuilt nightly, and a build time on every URL teaches crawlers to ignore it.
  */
 export function renderDocsSitemap(): string {
   const urls = locales.flatMap((locale) =>
     source
       .getPages(locale)
-      .filter((page) => isPhysicalLocalePage(page, locale))
+      .filter((page) => isPhysicalLocalePage(page, locale) && !isApiOperationPage(page))
       .map((page) => {
         const alternates: Array<[string, string]> = [];
 

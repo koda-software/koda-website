@@ -8,7 +8,7 @@ export const skanowanieDokumentow: GlossaryTerm = {
   seo: {
     title: "Skanowanie dokumentów - co to jest i jak je zorganizować w firmie",
     description:
-      "Skanowanie dokumentów to zamiana papieru na pliki cyfrowe. Jak je zorganizować, żeby skan dało się znaleźć, kiedy skan może zastąpić oryginał i co zrobić z plikami po zeskanowaniu.",
+      "Skanowanie dokumentów to zamiana papieru na pliki cyfrowe. Jak je zorganizować, żeby skan dało się znaleźć, i kiedy skan może zastąpić oryginał.",
   },
   definition:
     "Skanowanie dokumentów to zamiana dokumentów papierowych na pliki cyfrowe, najczęściej PDF, tak żeby można je było przechowywać, wyszukiwać i przekazywać elektronicznie. Sam skan to dopiero obraz kartki; wartość pojawia się wtedy, gdy plik trafia do właściwej sprawy z opisem, numerem i datą.",

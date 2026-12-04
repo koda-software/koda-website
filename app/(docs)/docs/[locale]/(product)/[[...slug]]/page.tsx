@@ -13,7 +13,7 @@ import { isLocale, locales, type Locale } from '@/lib/docs/i18n';
 import { preloadOperations } from '@/lib/docs/openapi';
 import { getFooterItems } from '@/lib/docs/page-tree';
 import { docsOgImage, getPublicUrl, metaDescription, siteDescription, siteName } from '@/lib/docs/site';
-import { source } from '@/lib/docs/source';
+import { isApiOperationPage, source } from '@/lib/docs/source';
 import { ArticleJsonLd } from '@/lib/seo/json-ld';
 
 export const dynamicParams = false;
@@ -57,6 +57,7 @@ export async function generateMetadata({
   return {
     title: page.data.title,
     description,
+    ...(isApiOperationPage(page) ? { robots: { index: false, follow: true } } : {}),
     alternates: {
       canonical: getPublicUrl(page.url),
       languages: getLanguageAlternates(slug),
