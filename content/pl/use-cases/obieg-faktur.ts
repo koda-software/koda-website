@@ -21,9 +21,9 @@ const costInvoiceDocs = "/docs/pl/opero/09-moduly-gotowe/faktury-kosztowe";
  */
 export const invoiceWorkflowUseCase: UseCasePageContent = {
   slug: "obieg-faktur",
-  // Draft until it is approved for publishing. The approval matrix template was taken out for now;
-  // add a `download` section back once the XLSX exists.
-  status: "draft",
+  // The approval matrix template was taken out for now; add a `download` section back once the
+  // XLSX exists (a section without its file would block publishing again).
+  status: "published",
   seo: {
     title: "Elektroniczny obieg faktur kosztowych z KSeF",
     description:
