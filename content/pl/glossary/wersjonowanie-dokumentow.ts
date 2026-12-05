@@ -40,7 +40,10 @@ export const wersjonowanieDokumentow: GlossaryTerm = {
       ],
     },
   ],
-  guide: { label: "Poradnik: elektroniczny obieg dokumentów w firmie", href: "/pl/blog/obieg-dokumentow-w-firmie" },
+  guide: {
+    label: "Poradnik: wdrożenie elektronicznego obiegu dokumentów",
+    href: "/pl/blog/wdrozenie-elektronicznego-obiegu-dokumentow",
+  },
   opero: {
     title: "Pliki z wersjami przy sprawie w Opero",
     body: "W Opero dokument to rekord z własnymi polami, ścieżką akceptacji i plikami przy sprawie, a nie plik w folderze. Historia rekordu zapisuje, kto i kiedy zmienił pole i jak sprawa przechodziła przez etapy, więc zawsze widać, na jakiej podstawie dokument zatwierdzono.",
