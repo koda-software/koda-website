@@ -352,6 +352,62 @@ export type HomeContent = {
   };
 };
 
+/**
+ * Draft of the repositioned homepage (vault: website/homepage-repositioning-plan.md), served at
+ * /new-homepage while it is refined. Sections follow the buyer's questions: what it is, is it my
+ * problem, does it work, can it grow, why you, how do I start, what it costs, can I trust you.
+ */
+export type NewHomeContent = {
+  seo: SeoContent;
+  hero: {
+    title: string;
+    description: string;
+    primaryCta: string;
+    secondaryCta: string;
+    support: string[];
+    recordDemo: RecordDemoContent;
+  };
+  problem: HomeSection & {
+    items: UseCaseCard[];
+    link: CtaContent;
+  };
+  video: HomeContent["video"];
+  growth: HomeSection & {
+    rungs: string[];
+    cta: string;
+  };
+  pillars: HomeContent["pillars"];
+  ai: HomeSection & {
+    items: UseCaseCard[];
+    closing: string;
+    link: CtaContent;
+  };
+  why: HomeSection & {
+    items: UseCaseCard[];
+    comparisonsLabel: string;
+    /** Comparison pages to come; shown as plain labels until each page exists. */
+    comparisons: string[];
+  };
+  pilot: HomeSection & {
+    steps: HomeStep[];
+    note: string;
+  };
+  pricing: HomeSection & {
+    plans: Array<{ name: string; price: string; detail: string }>;
+    note: string;
+    link: CtaContent;
+  };
+  trust: HomeSection & {
+    items: UseCaseCard[];
+    invite: { title: string; description: string; cta: string };
+  };
+  integrations: HomeContent["integrations"];
+  tools: HomeSection & {
+    links: CtaContent[];
+  };
+  finalCta: HomeContent["finalCta"];
+};
+
 export type AiSectionContent = HomePointGroup & {
   chat: {
     assistantName: string;
