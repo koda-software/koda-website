@@ -2,6 +2,11 @@ import { applyMdxPreset, defineConfig, defineDocs } from 'fumadocs-mdx/config';
 
 export const docs = defineDocs({
   dir: 'content/docs',
+  docs: {
+    // Plain Markdown of every page, served to Opero's assistant (Kajtek) at
+    // /docs/{locale}/md/… and listed in /docs/{locale}/assistant-index.json.
+    postprocess: { includeProcessedMarkdown: true },
+  },
 });
 
 /**
