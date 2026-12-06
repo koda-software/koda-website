@@ -4,7 +4,7 @@ export const salaryCalculatorPage: SalaryCalculatorPageContent = {
   seo: {
     title: "Kalkulator wynagrodzeń brutto netto 2026",
     description:
-      "Kalkulator wynagrodzeń 2026: brutto na netto i netto na brutto dla umowy o pracę, zlecenia i o dzieło. Koszt pracodawcy miesiąc po miesiącu.",
+      "Kalkulator wynagrodzeń 2026: brutto na netto i netto na brutto na etacie, zleceniu i dziele, także z pensji rocznej i stawki godzinowej. Koszt pracodawcy.",
   },
   navLabel: "Kalkulator wynagrodzeń",
   navDescription: "Brutto na netto i z powrotem dla etatu, zlecenia i dzieła, z kosztem pracodawcy.",
@@ -104,6 +104,16 @@ export const salaryCalculatorPage: SalaryCalculatorPageContent = {
       {
         question: "Czy chorobowe na zleceniu jest obowiązkowe?",
         answer: "Nie, jest dobrowolne, ale bez niego nie dostaniesz zasiłku chorobowego. Kosztuje 2,45% brutto. Przy zleceniu z własnym pracodawcą jest obowiązkowe.",
+      },
+      {
+        question: "Ile to netto przy wynagrodzeniu rocznym, np. 130 000 zł brutto?",
+        answer:
+          "Podziel kwotę roczną przez 12 i wpisz wynik w kalkulatorze. 130 000 zł brutto rocznie to 10 833,33 zł miesięcznie, czyli na umowie o pracę z PIT-2 7 714,75 zł na rękę co miesiąc i 92 577 zł w roku. Pracodawcę kosztuje to 156 624 zł rocznie.",
+      },
+      {
+        question: "Jak przeliczyć stawkę godzinową brutto na netto?",
+        answer:
+          "Pomnóż stawkę przez liczbę godzin w miesiącu i wpisz wynik jako brutto. Na przykład 43 zł za godzinę przy 168 godzinach to 7 224 zł brutto: na umowie o pracę z PIT-2 5 254,57 zł na rękę, a na zleceniu (jedyna praca, z chorobowym, bez PIT-2) 5 074,57 zł. Minimalna stawka godzinowa na zleceniu w 2026 roku to 31,40 zł brutto.",
       },
       {
         question: "Czy na zleceniu mogę złożyć PIT-2?",
