@@ -1,0 +1,94 @@
+---
+title: Marketplace w twojej instalacji
+description: "Dla administratorów systemu: sprawdź stan Marketplace, sprawdź Kodasoft Hub, dodaj rozszerzenia z Marketplace do katalogu, udostępnij je organizacjom i wybierz ustawienia Marketplace."
+---
+
+Ta strona jest dla administratorów systemu instalacji Opero. Organizacje same instalują rozszerzenia z Marketplace, jak opisano w [Marketplace: instalacja i aktualizacja rozszerzeń](/docs/pl/extensions/marketplace). Tutaj widzisz, co oferuje Kodasoft Hub, decydujesz, czy organizacje potrzebują twojego zatwierdzenia, i rozwiązujesz problemy.
+
+## Jak to działa [#how-it-works]
+
+- Kodasoft publikuje rozszerzenia w Kodasoft Hub. Instalacja połączona z Hubem sprawdza go co 4 godziny.
+- Każda paczka jest podpisana przez Kodasoft. Opero sprawdza podpis i odcisk pliku, zanim doda paczkę. Paczka, która się nie zgadza, jest odrzucana.
+- Zmiany w Hubie docierają na strony organizacji w ciągu kilku minut po sprawdzeniu.
+- Gdy Kodasoft wycofa wersję w Hubie, przestaje być oferowana. Kopie już pobrane lub zainstalowane zostają.
+- Instalacja bez połączenia z Hubem nie ma Marketplace. Organizacje dalej korzystają z przesyłanych paczek.
+
+## Sekcja Marketplace [#the-marketplace-section]
+
+Otwórz **Backoffice**, potem **Platforma**, potem **Katalog rozszerzeń**.
+
+Tabela katalogu ma kolumnę **Źródło**: **Marketplace** dla paczek z Hubu, **Przesłany** dla paczek, które ktoś przesłał.
+
+Pod nią sekcja **Marketplace Kodasoft** pokazuje:
+
+- Stan i czas ostatniego sprawdzenia.
+- **Sprawdź Hub teraz**, aby sprawdzić od razu zamiast czekać na kolejne sprawdzenie.
+- **Ustawienia Marketplace**, link do dwóch ustawień opisanych [niżej](#settings).
+- Tabelę tego, co oferuje Hub: rozszerzenie, wydawca, dla których instalacji jest dostępne, najnowsza wersja i wersje, które są już w twoim katalogu.
+
+## Sprawdzenie Hubu teraz [#check-the-hub-now]
+
+<Steps>
+<Step>
+### Uruchom sprawdzenie [#run-the-check]
+
+W sekcji **Marketplace Kodasoft** kliknij **Sprawdź Hub teraz**.
+</Step>
+<Step>
+### Przeczytaj wynik [#read-the-result]
+
+Jeśli się udało, widzisz, że Marketplace jest aktualny, a tabela pokazuje, co oferuje Hub. Jeśli się nie udało, sekcja pokazuje przyczynę. Zobacz [Rozwiązywanie problemów](#troubleshooting).
+</Step>
+</Steps>
+
+## Dodanie rozszerzenia do katalogu [#add-an-extension-to-the-catalog]
+
+Potrzebujesz tego tylko wtedy, gdy chcesz ręcznie udostępnić rozszerzenie organizacjom, na przykład gdy Marketplace wymaga zatwierdzania.
+
+<Steps>
+<Step>
+### Dodaj wersję [#add-the-version]
+
+W tabeli tego, co oferuje Hub, użyj akcji wiersza **Dodaj X.Y.Z do katalogu**. Paczka zostaje pobrana, sprawdzona i dodana do katalogu ze źródłem **Marketplace**.
+</Step>
+<Step>
+### Udziel dostępu [#grant-access]
+
+W tabeli katalogu otwórz **Zarządzaj dostępem** dla paczki i udziel dostępu organizacjom, które mogą ją instalować. To ta sama strona co dla przesłanych paczek z katalogu.
+</Step>
+</Steps>
+
+## Ustawienia [#settings]
+
+Marketplace sterują dwa ustawienia instalacji. Znajdziesz je w **Ustawieniach systemowych**, w ustawieniach rozszerzeń, albo przez link **Ustawienia Marketplace**.
+
+| Ustawienie | Domyślnie | Co robi |
+| --- | --- | --- |
+| **Marketplace rozszerzeń** | Włączone | Wyłączenie ukrywa Marketplace przed wszystkimi organizacjami. Zainstalowane rozszerzenia działają dalej. |
+| **Marketplace wymaga zatwierdzenia** | Wyłączone | Po włączeniu organizacje widzą i instalują tylko te rozszerzenia z Marketplace, które administrator systemu dodał do katalogu i im udostępnił. |
+
+Niezależnie od ustawień aktualizacje nigdy nie instalują się same. Administratorzy organizacji dostają powiadomienie i sami instalują aktualizację.
+
+## Rozwiązywanie problemów [#troubleshooting]
+
+| Widzisz | Co to znaczy | Co zrobić |
+| --- | --- | --- |
+| Wyłączony | Ustawienie **Marketplace rozszerzeń** jest wyłączone. | Włącz je, jeśli organizacje mają widzieć Marketplace. |
+| Brak połączenia z Kodasoft Hub | Ta instalacja nie ma połączenia z Hubem. | Organizacje nadal mogą przesyłać paczki. Połącz instalację z Hubem, jeśli chcesz korzystać z Marketplace. |
+| Ta wersja nie ma klucza podpisu Marketplace | Ta wersja Opero nie umie sprawdzać podpisów Marketplace. | Zaktualizuj Opero do wersji, która to potrafi. |
+| Jeszcze nie sprawdzono | Nie było jeszcze żadnego sprawdzenia. | Kliknij **Sprawdź Hub teraz** albo poczekaj na kolejne sprawdzenie. |
+| Ostatnie sprawdzenie nie powiodło się | Hub nie odpowiedział, odmówił tej instalacji albo wysłał odpowiedź, której Opero nie umie odczytać. Przyczyna jest widoczna w sekcji. | Kliknij później **Sprawdź Hub teraz**. Jeśli Hub odmawia instalacji, skontaktuj się z Kodasoft. |
+| Rozszerzenie pokazuje, że wymaga nowszego Opero | Ta wersja wymaga nowszego Opero niż to, na którym działa instalacja. | Zaktualizuj Opero. Do tego czasu organizacje nie zainstalują tej wersji. |
+| Paczka jest odrzucona, bo nie zgadza się z podpisem | Plik nie zgadza się z tym, co podpisał Kodasoft. | Nic nie zostało dodane. Sprawdź Hub później i skontaktuj się z Kodasoft, jeśli to się powtarza. |
+| Organizacja nie widzi rozszerzenia | Wymagane jest zatwierdzanie, a rozszerzenia nie ma w katalogu albo nie jest udostępnione tej organizacji. | Dodaj je do katalogu i udostępnij przez **Zarządzaj dostępem**. |
+
+## Dalej [#next]
+
+<Cards>
+  <Card title="Marketplace: instalacja i aktualizacja rozszerzeń" href="/docs/pl/extensions/marketplace">
+    Co widzą i robią administratorzy organizacji.
+  </Card>
+  <Card title="Aktualizacja i odinstalowanie" href="/docs/pl/extensions/upgrade-and-uninstall">
+    Jak organizacja przegląda i instaluje nową wersję.
+  </Card>
+</Cards>

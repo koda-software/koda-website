@@ -1,0 +1,108 @@
+---
+title: "Marketplace: install and update extensions"
+description: "Browse the extensions Kodasoft publishes, install one after the usual review, and update it when Kodasoft publishes a newer version."
+---
+
+The Marketplace lists extensions that Kodasoft publishes in the Kodasoft Hub. You install them without uploading a zip file. You work on the **Marketplace** tab of **Extensions**, in the organization's administration.
+
+## Before you start
+
+| You need | For |
+| --- | --- |
+| The permissions and modules that installing any package needs | Installing. See [Install an extension](/docs/en/extensions/install#before-you-start). |
+| `org.extensions.update` | Updating an installed extension, and getting the notification that an update is available. |
+| An installation connected to the Kodasoft Hub | Seeing the Marketplace at all. See [When the Marketplace shows no cards](#when-the-marketplace-shows-no-cards). |
+
+When the installation's administrator turns the Marketplace off, the **Marketplace** tab is hidden. Installed extensions keep working.
+
+## Browse the Marketplace
+
+Each extension is a card with its icon, name, publisher, version and a short text. An extension you already have shows **Installed**. The tab also says when the Marketplace was last checked.
+
+Press **Details** to open a side panel with the description, screenshots and the changelog.
+
+If the installation's administrator asks to approve Marketplace extensions first, you see only the extensions they have added to the catalog and granted to your organization.
+
+## Install an extension
+
+<Steps>
+<Step>
+### Start the review
+
+On the card, press **Review and install**. Opero first downloads the package into this installation. Then the install review opens.
+</Step>
+<Step>
+### Read the review
+
+The review is the same as for an uploaded package: what the extension adds and what it can reach. See [The install review](/docs/en/extensions/install#the-install-review). Nothing changes until you confirm.
+</Step>
+<Step>
+### Install
+
+Press **Install**. Then finish setting it up, as described in [Run an installed extension](/docs/en/extensions/after-install#configuration).
+</Step>
+</Steps>
+
+A version that needs a newer Opero says so on its card, with the Opero version it needs. You cannot install it until the installation is updated to that version or newer.
+
+## Update an extension
+
+Opero checks the Kodasoft Hub every 4 hours. When Kodasoft publishes a newer version of an extension you have installed:
+
+- Members who can update extensions get a notification that the new version is available.
+- In the list of installed extensions, the version gets an update mark. The **Updates** filter shows only extensions with an update.
+
+Updates are never installed on their own. To install one:
+
+<Steps>
+<Step>
+### Get the update
+
+Open the extension's page and press **Get update X.Y.Z**. Opero downloads the new version into this installation.
+</Step>
+<Step>
+### Review the update
+
+Press **Review update**. The upgrade review shows what the new version changes. See [Upgrade and uninstall](/docs/en/extensions/upgrade-and-uninstall#upgrade-an-extension).
+</Step>
+<Step>
+### Upgrade
+
+Press **Upgrade**.
+</Step>
+</Steps>
+
+As with installing, a version that needs a newer Opero cannot be installed until the installation is updated.
+
+## Your own package with the same key
+
+If your organization uploaded its own private package with the same key as a Marketplace extension, you do not get update notifications for it. The Marketplace card offers **Replace with the Marketplace version**. It opens the usual review before anything changes.
+
+## When the Marketplace shows no cards
+
+Instead of cards, the tab can show one of these messages.
+
+| You see | What it means | What to do |
+| --- | --- | --- |
+| This installation is not connected to the Kodasoft Hub | The installation does not talk to the Hub. | You can still upload packages. Ask the installation's administrator if you expected a connection. |
+| This version of Opero cannot check marketplace signatures | This Opero version cannot verify Marketplace packages. | Ask the installation's administrator. |
+| The marketplace has not been checked yet | No check has run since the Marketplace was set up. | Try again later. |
+| The marketplace could not be reached | The last check failed. | Try again later. If it stays, ask the installation's administrator. |
+| The marketplace has no extension for your organization yet | Nothing is offered to your organization. | If the installation requires approval, ask its administrator to grant an extension. |
+
+## What to know
+
+- Every package is signed by Kodasoft. Opero checks the signature and the file's fingerprint before it adds the package. A package that does not match is refused.
+- When Kodasoft withdraws a version in the Hub, it is no longer offered. A copy already downloaded or installed stays.
+- Changes in the Hub reach this page within a few minutes after the next check.
+
+## Next
+
+<Cards>
+  <Card title="Run an installed extension" href="/docs/en/extensions/after-install">
+    Health, settings, the connection and what members get.
+  </Card>
+  <Card title="Run the Marketplace for your installation" href="/docs/en/extensions/marketplace-admin">
+    For system administrators: status, checks, catalog and settings.
+  </Card>
+</Cards>

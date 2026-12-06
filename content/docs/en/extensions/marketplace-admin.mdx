@@ -1,0 +1,94 @@
+---
+title: Run the Marketplace for your installation
+description: "For system administrators: check the Marketplace status, check the Kodasoft Hub, add Marketplace extensions to the catalog, grant them to organizations and choose the Marketplace settings."
+---
+
+This page is for system administrators of an Opero installation. Organizations install Marketplace extensions themselves, as described in [Marketplace: install and update extensions](/docs/en/extensions/marketplace). Here you see what the Kodasoft Hub offers, decide whether organizations need your approval, and fix problems.
+
+## How it works
+
+- Kodasoft publishes extensions in the Kodasoft Hub. An installation connected to the Hub checks it every 4 hours.
+- Every package is signed by Kodasoft. Opero checks the signature and the file's fingerprint before it adds a package. A package that does not match is refused.
+- Changes in the Hub reach organizations' pages within a few minutes after a check.
+- When Kodasoft withdraws a version in the Hub, it is no longer offered. Copies already downloaded or installed stay.
+- An installation without a Hub connection has no Marketplace. Organizations keep using uploaded packages.
+
+## The Marketplace section
+
+Open **Backoffice**, then **Platform**, then **Extension catalog**.
+
+The catalog table has a **Source** column: **Marketplace** for packages that came from the Hub, **Uploaded** for packages someone uploaded.
+
+Below it, the **Kodasoft marketplace** section shows:
+
+- The status, and the time of the last check.
+- **Check the Hub now**, to check at once instead of waiting for the next check.
+- **Marketplace settings**, a link to the two settings described [below](#settings).
+- A table of what the Hub offers: the extension, its publisher, which installations it is offered to, the newest version and the versions already in your catalog.
+
+## Check the Hub now
+
+<Steps>
+<Step>
+### Run the check
+
+In the **Kodasoft marketplace** section, press **Check the Hub now**.
+</Step>
+<Step>
+### Read the result
+
+If it worked, you see that the Marketplace is up to date, and the table shows what the Hub offers. If it failed, the section shows the reason. See [Troubleshooting](#troubleshooting).
+</Step>
+</Steps>
+
+## Add an extension to the catalog
+
+You need this only when you want to grant an extension to organizations by hand, for example when the Marketplace requires approval.
+
+<Steps>
+<Step>
+### Add the version
+
+In the table of what the Hub offers, use the row action **Add X.Y.Z to the catalog**. The package is downloaded, checked and added to the catalog with the source **Marketplace**.
+</Step>
+<Step>
+### Grant access
+
+In the catalog table, open **Manage access** for the package and grant it to the organizations that may install it. This is the same page as for uploaded catalog packages.
+</Step>
+</Steps>
+
+## Settings
+
+Two installation settings control the Marketplace. You find them under **System settings**, in the extensions settings, or through the **Marketplace settings** link.
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| **Extensions marketplace** | On | Off hides the Marketplace from every organization. Installed extensions keep working. |
+| **Marketplace requires approval** | Off | On, organizations see and install only Marketplace extensions that a system administrator added to the catalog and granted to them. |
+
+Updates are never installed on their own, whichever settings you choose. Organization administrators get a notification and install the update themselves.
+
+## Troubleshooting
+
+| You see | What it means | What to do |
+| --- | --- | --- |
+| Switched off | The **Extensions marketplace** setting is off. | Turn it on if organizations should see the Marketplace. |
+| Not connected to the Kodasoft Hub | This installation has no Hub connection. | Organizations can still upload packages. Connect the installation to the Hub if you want the Marketplace. |
+| This build has no marketplace signing key | This Opero version cannot check Marketplace signatures. | Update Opero to a version that can. |
+| Not checked yet | No check has run yet. | Press **Check the Hub now**, or wait for the next check. |
+| The last check failed | The Hub could not be reached, refused this installation, or sent an answer Opero could not read. The reason is shown in the section. | Press **Check the Hub now** later. If the Hub refuses the installation, contact Kodasoft. |
+| An extension shows that it needs a newer Opero | The version needs a newer Opero than this installation runs. | Update Opero. Until then, organizations cannot install that version. |
+| A package is refused as not matching its signature | The file does not match what Kodasoft signed. | Nothing was added. Check the Hub again later, and contact Kodasoft if it repeats. |
+| An organization does not see an extension | Approval is required and the extension is not in the catalog or not granted to that organization. | Add it to the catalog and grant it with **Manage access**. |
+
+## Next
+
+<Cards>
+  <Card title="Marketplace: install and update extensions" href="/docs/en/extensions/marketplace">
+    What organization administrators see and do.
+  </Card>
+  <Card title="Upgrade and uninstall" href="/docs/en/extensions/upgrade-and-uninstall">
+    How an organization reviews and installs a new version.
+  </Card>
+</Cards>

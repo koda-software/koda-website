@@ -1,0 +1,108 @@
+---
+title: "Marketplace: instalacja i aktualizacja rozszerzeń"
+description: "Przeglądaj rozszerzenia publikowane przez Kodasoft, zainstaluj wybrane po zwykłym przeglądzie i aktualizuj je, gdy Kodasoft opublikuje nowszą wersję."
+---
+
+Marketplace pokazuje rozszerzenia, które Kodasoft publikuje w Kodasoft Hub. Instalujesz je bez przesyłania pliku zip. Pracujesz w zakładce **Marketplace** ekranu **Rozszerzenia** w administracji organizacji.
+
+## Zanim zaczniesz [#before-you-start]
+
+| Potrzebujesz | Do czego |
+| --- | --- |
+| Uprawnień i modułów, których wymaga instalacja każdej paczki | Instalacji. Zobacz [Instalacja rozszerzenia](/docs/pl/extensions/install#before-you-start). |
+| `org.extensions.update` | Aktualizacji zainstalowanego rozszerzenia i otrzymania powiadomienia o dostępnej aktualizacji. |
+| Instalacji połączonej z Kodasoft Hub | W ogóle zobaczenia Marketplace. Zobacz [Gdy Marketplace nie pokazuje kart](#when-the-marketplace-shows-no-cards). |
+
+Gdy administrator instalacji wyłączy Marketplace, zakładka **Marketplace** jest ukryta. Zainstalowane rozszerzenia działają dalej.
+
+## Przeglądanie Marketplace [#browse-the-marketplace]
+
+Każde rozszerzenie to karta z ikoną, nazwą, wydawcą, wersją i krótkim opisem. Rozszerzenie, które już masz, ma oznaczenie **Zainstalowane**. Zakładka pokazuje też, kiedy ostatnio sprawdzono Marketplace.
+
+Kliknij **Szczegóły**, aby otworzyć panel boczny z opisem, zrzutami ekranu i listą zmian.
+
+Jeśli administrator instalacji wymaga zatwierdzania rozszerzeń z Marketplace, widzisz tylko te, które dodał do katalogu i udostępnił twojej organizacji.
+
+## Instalacja rozszerzenia [#install-an-extension]
+
+<Steps>
+<Step>
+### Rozpocznij przegląd [#start-the-review]
+
+Na karcie kliknij **Przejrzyj i zainstaluj**. Opero najpierw pobiera paczkę do tej instalacji. Potem otwiera się przegląd instalacji.
+</Step>
+<Step>
+### Przeczytaj przegląd [#read-the-review]
+
+Przegląd jest taki sam jak dla przesłanej paczki: co rozszerzenie dodaje i do czego ma dostęp. Zobacz [Przegląd instalacji](/docs/pl/extensions/install#the-install-review). Nic się nie zmienia, dopóki nie potwierdzisz.
+</Step>
+<Step>
+### Zainstaluj [#install]
+
+Kliknij **Zainstaluj**. Potem dokończ konfigurację, jak opisano w [Działanie zainstalowanego rozszerzenia](/docs/pl/extensions/after-install#configuration).
+</Step>
+</Steps>
+
+Wersja, która wymaga nowszego Opero, mówi o tym na swojej karcie i podaje potrzebną wersję Opero. Nie zainstalujesz jej, dopóki instalacja nie zostanie zaktualizowana do tej wersji lub nowszej.
+
+## Aktualizacja rozszerzenia [#update-an-extension]
+
+Opero sprawdza Kodasoft Hub co 4 godziny. Gdy Kodasoft opublikuje nowszą wersję zainstalowanego rozszerzenia:
+
+- Członkowie, którzy mogą aktualizować rozszerzenia, dostają powiadomienie o dostępnej nowej wersji.
+- Na liście zainstalowanych rozszerzeń przy wersji pojawia się znak aktualizacji. Filtr **Aktualizacje** pokazuje tylko rozszerzenia z aktualizacją.
+
+Aktualizacje nigdy nie instalują się same. Aby zainstalować aktualizację:
+
+<Steps>
+<Step>
+### Pobierz aktualizację [#get-the-update]
+
+Otwórz stronę rozszerzenia i kliknij **Pobierz aktualizację X.Y.Z**. Opero pobiera nową wersję do tej instalacji.
+</Step>
+<Step>
+### Przejrzyj aktualizację [#review-the-update]
+
+Kliknij **Przejrzyj aktualizację**. Przegląd aktualizacji pokazuje, co zmienia nowa wersja. Zobacz [Aktualizacja i odinstalowanie](/docs/pl/extensions/upgrade-and-uninstall#upgrade-an-extension).
+</Step>
+<Step>
+### Zaktualizuj [#upgrade]
+
+Kliknij **Uaktualnij**.
+</Step>
+</Steps>
+
+Tak jak przy instalacji, wersji wymagającej nowszego Opero nie zainstalujesz, dopóki instalacja nie zostanie zaktualizowana.
+
+## Własna paczka z tym samym kluczem [#your-own-package-with-the-same-key]
+
+Jeśli twoja organizacja przesłała własną paczkę prywatną z tym samym kluczem co rozszerzenie z Marketplace, nie dostajesz powiadomień o jego aktualizacjach. Karta w Marketplace proponuje **Zastąp wersją z Marketplace**. Przed jakąkolwiek zmianą otwiera się zwykły przegląd.
+
+## Gdy Marketplace nie pokazuje kart [#when-the-marketplace-shows-no-cards]
+
+Zamiast kart zakładka Marketplace może pokazać jeden z tych komunikatów.
+
+| Widzisz | Co to znaczy | Co zrobić |
+| --- | --- | --- |
+| Ta instalacja nie jest połączona z Kodasoft Hub | Instalacja nie łączy się z Hubem. | Nadal możesz przesyłać paczki. Zapytaj administratora instalacji, jeśli połączenie powinno działać. |
+| Ta wersja Opero nie potrafi sprawdzać podpisów Marketplace | Ta wersja Opero nie umie zweryfikować paczek z Marketplace. | Zapytaj administratora instalacji. |
+| Marketplace nie był jeszcze sprawdzany | Od uruchomienia Marketplace nie było jeszcze sprawdzenia. | Spróbuj ponownie później. |
+| Nie udało się połączyć z Marketplace | Ostatnie sprawdzenie się nie powiodło. | Spróbuj ponownie później. Jeśli to się powtarza, zapytaj administratora instalacji. |
+| Marketplace nie ma jeszcze rozszerzeń dla twojej organizacji | Twojej organizacji nic nie jest oferowane. | Jeśli instalacja wymaga zatwierdzania, poproś jej administratora o udostępnienie rozszerzenia. |
+
+## Co warto wiedzieć [#what-to-know]
+
+- Każda paczka jest podpisana przez Kodasoft. Opero sprawdza podpis i odcisk pliku, zanim doda paczkę. Paczka, która się nie zgadza, jest odrzucana.
+- Gdy Kodasoft wycofa wersję w Hubie, przestaje być oferowana. Kopia już pobrana lub zainstalowana zostaje.
+- Zmiany w Hubie docierają na tę stronę w ciągu kilku minut po kolejnym sprawdzeniu.
+
+## Dalej [#next]
+
+<Cards>
+  <Card title="Działanie zainstalowanego rozszerzenia" href="/docs/pl/extensions/after-install">
+    Stan, ustawienia, połączenie i to, co dostają członkowie.
+  </Card>
+  <Card title="Marketplace w twojej instalacji" href="/docs/pl/extensions/marketplace-admin">
+    Dla administratorów systemu: stan, sprawdzanie, katalog i ustawienia.
+  </Card>
+</Cards>
