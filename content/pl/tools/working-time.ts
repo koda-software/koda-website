@@ -1,4 +1,5 @@
 import type { WorkingTimeLabels, WorkingTimePageContent } from "@/content/types";
+import { localizeToolPath } from "@/lib/i18n/tools";
 import { workingTimeYears } from "@/lib/tools/working-time";
 
 const [firstYear, secondYear] = workingTimeYears;
@@ -24,6 +25,12 @@ export const workingTimePage: WorkingTimePageContent = {
       "Każde święto, które nie wypada w niedzielę, obniża wymiar o 8 godzin. Dotyczy to także świąt w sobotę: wtedy pracodawca musi wyznaczyć pracownikowi inny dzień wolny w tym samym okresie rozliczeniowym. W 2026 roku są to 15 sierpnia i 26 grudnia, a w 2027 roku 1 maja i 25 grudnia.",
       "Dlatego w tym samym miesiącu są dwie liczby dni. Dni robocze to dni od poniedziałku do piątku bez świąt. Dni pracy w wymiarze są mniejsze o każde święto w sobotę. W sierpniu 2026 roku jest 21 dni roboczych, ale wymiar to 20 dni, czyli 160 godzin.",
       "Przy niepełnym etacie wymiar mnoży się przez ułamek etatu: pół etatu w sierpniu 2026 roku to 80 godzin. Pracowników podmiotów leczniczych obowiązuje norma 7 godzin 35 minut na dobę, a osoby ze znacznym lub umiarkowanym stopniem niepełnosprawności 7 godzin, więc wymiar liczy się od tych norm. Wynik to wymiar nominalny: urlop, zwolnienie lekarskie i inne usprawiedliwione nieobecności obniżają go o godziny zaplanowane w grafiku na te dni.",
+    ],
+    guides: [
+      {
+        label: "Kalkulator wynagrodzeń: przelicz stawkę godzinową i pensję brutto na netto",
+        href: localizeToolPath("pl", "salaryCalculator"),
+      },
     ],
     table: {
       caption: "Co zmienia wymiar czasu pracy",

@@ -1,4 +1,5 @@
 import type { B2bVsEmploymentLabels, B2bVsEmploymentPageContent } from "@/content/types";
+import { localizeToolPath } from "@/lib/i18n/tools";
 
 export const b2bVsEmploymentPage: B2bVsEmploymentPageContent = {
   seo: {
@@ -21,6 +22,12 @@ export const b2bVsEmploymentPage: B2bVsEmploymentPageContent = {
       "Na B2B nie masz płatnego urlopu ani chorobowego od pracodawcy. Żeby porównanie było uczciwe, wpisz dni, w których nie wystawisz faktury. 26 dni to pełny urlop na etacie.",
       "Wynik jest szacunkiem rocznym. Na etacie pokazujemy wypłatę z każdego miesiąca. Na B2B liczymy podatek za cały rok, tak jak w zeznaniu rocznym, a wybrany wariant ZUS przez wszystkie 12 miesięcy. Kwoty z kalkulatorów, które liczą zaliczki miesięczne, mogą się różnić o kilkadziesiąt groszy.",
       "Kilka uproszczeń: w styczniu 2026 roku minimalna składka zdrowotna na skali i liniowym wynosiła jeszcze 314,96 zł, a my liczymy 432,54 zł przez cały rok. W miesiącu, w którym osoba przed 26. rokiem życia przekracza limit ulgi, dzielimy zaliczkę proporcjonalnie; programy kadrowe robią to różnie, a zeznanie roczne wyrównuje różnicę.",
+    ],
+    guides: [
+      {
+        label: "Kalkulator wynagrodzeń brutto netto: ile na rękę na etacie, zleceniu i dziele w 2026 roku",
+        href: localizeToolPath("pl", "salaryCalculator"),
+      },
     ],
     table: {
       caption: "Najważniejsze kwoty w 2026 roku",
