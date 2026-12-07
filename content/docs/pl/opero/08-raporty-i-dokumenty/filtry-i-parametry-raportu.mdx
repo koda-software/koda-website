@@ -7,13 +7,13 @@ Raport może prosić o parametry i oferować filtry, dzięki którym zawęzisz g
 
 ## Gdzie to znaleźć [#where-to-find-it]
 
-Parametry i filtry są na pasku narzędzi bloku **Raport**, na lewo od przycisków **Odśwież** i **Eksport**. Pojawiają się tylko wtedy, gdy blok pokazuje kontrolki raportu (przełącznik administratora **Pokaż kontrolki**). Bez kontrolek nadal możesz filtrować po wartościach pola na pasku pól tabeli przestawnej. Zobacz [Raporty w Opero](/docs/pl/opero/08-raporty-i-dokumenty/raporty-wprowadzenie#the-report-toolbar).
+Parametry i filtry są na pasku narzędzi bloku **Raport**, na lewo od przycisków **Odśwież** i **Eksport**. Pojawiają się tylko wtedy, gdy blok pokazuje kontrolki raportu (przełącznik administratora **Pokaż kontrolki**). Bez kontrolek nadal możesz filtrować po wartościach pola na pasku pól tabeli przestawnej. Blok jest na stronie (`/dashboard/<firma>/pages/<strona>`) albo w rekordzie; sam raport konfiguruje się w **Zarządzanie** → **Konfiguracja** → **Dokumenty i raporty** → **Raporty** (`/manage/<orgId>/reports`). Zobacz [Raporty w Opero](/docs/pl/opero/08-raporty-i-dokumenty/raporty-wprowadzenie#the-report-toolbar).
 
 ## Parametry i filtry [#parameters-and-filters]
 
 | | Parametr | Filtr |
 | --- | --- | --- |
-| Co zmienia | Wartość, której używa samo zapytanie SQL, na przykład rok, z którego czyta dane. | To, które wiersze wyniku zapytania raport bierze pod uwagę. |
+| Co zmienia | Wartość, której używa samo zapytanie SQL, na przykład rok, z którego czyta dane (zobacz [Zapytania SQL](/docs/pl/opero/04-listy-rekordow/zapytania-sql)). | To, które wiersze wyniku zapytania raport bierze pod uwagę. |
 | Jak wygląda | Kontrolka z etykietą na pasku: tekst, liczba, data, przełącznik albo lista. | Pigułka z nazwą pola. |
 | Wymagany | Oznaczony czerwoną **\***. Jego lista nie ma opcji **Dowolna**. | Ma wartość domyślną i nie da się go usunąć, tylko zmienić. |
 
@@ -71,7 +71,7 @@ Parametry, filtry i przestawione pola są tylko twoje i nie są zapisywane. Nikt
 ## Uwagi i ograniczenia [#notes-and-limits]
 
 - Filtry zawężają to, co liczy raport. Nie są granicą bezpieczeństwa: raport czyta dane z całego swojego zakresu (twojej firmy albo całej organizacji w raporcie organizacyjnym). Filtr, którego wartości pochodzą z danych raportu, pozwala każdemu, kto widzi raport, wyświetlić wszystkie wartości tej kolumny.
-- Raport, który ma zawsze pokazywać tylko jeden wycinek, na przykład jeden dział, buduje się ze stałym parametrem, którego odbiorcy nie mogą zmienić. Administrator ustawia to w **Zarządzanie** → **Konfiguracja** → **Raporty**, w sekcji **Parametry** raportu.
+- Raport, który ma zawsze pokazywać tylko jeden wycinek, na przykład jeden dział, buduje się ze stałym parametrem, którego odbiorcy nie mogą zmienić. Administrator ustawia to w **Zarządzanie** → **Konfiguracja** → **Dokumenty i raporty** → **Raporty**, w sekcji **Parametry** raportu; zobacz [Konfiguracja raportów](/docs/pl/opero/08-raporty-i-dokumenty/konfiguracja-raportow#set-the-parameters).
 - Jeśli pigułka filtru pokazuje „Ten filtr wymaga poprawy w konfiguracji raportu - typ jego kolumny uległ zmianie.”, zmieniło się zapytanie SQL. Raport poprawia administrator.
 
 ## Powiązane [#related]
@@ -79,3 +79,5 @@ Parametry, filtry i przestawione pola są tylko twoje i nie są zapisywane. Nikt
 - [Raporty w Opero](/docs/pl/opero/08-raporty-i-dokumenty/raporty-wprowadzenie)
 - [Tabela przestawna](/docs/pl/opero/08-raporty-i-dokumenty/tabela-przestawna)
 - [Wykresy](/docs/pl/opero/08-raporty-i-dokumenty/wykresy)
+- [Konfiguracja raportów](/docs/pl/opero/08-raporty-i-dokumenty/konfiguracja-raportow)
+- [Zapytania SQL](/docs/pl/opero/04-listy-rekordow/zapytania-sql)

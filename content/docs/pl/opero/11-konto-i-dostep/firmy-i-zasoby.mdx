@@ -1,0 +1,129 @@
+---
+title: "Firmy i zasoby"
+description: "Jak administrator tworzy i zmienia firmy w Zarządzanie → Firmy, dodaje osoby do firmy i na stronie Zasoby decyduje, z których modułów własnych, procesów, reguł, menu, stron i innych elementów konfiguracji korzysta każda firma i kto w niej je widzi (Zarządzaj dostępem)."
+---
+
+Ta strona jest dla administratorów organizacji. Pokazuje, jak tworzyć i zmieniać firmy na ekranie **Zarządzanie** → **Organizacja** → **Firmy**, kto pracuje w każdej firmie i jak **Zasoby** oraz **Zarządzaj dostępem** decydują, z jakiej konfiguracji firma może korzystać. Jak członkowie przełączają się między firmami, opisuje strona [Praca w wielu firmach](/docs/pl/opero/11-konto-i-dostep/wielofirmowosc).
+
+## Zanim zaczniesz [#before-you-start]
+
+| Potrzebujesz | Do czego |
+| --- | --- |
+| `org.companies.read` | Ekranu **Firmy** i stron firmy. |
+| `org.companies.create` | **Utwórz firmę**. |
+| `org.companies.update` | **Edytuj** i formularza firmy. |
+| `org.companies.delete` | **Usuń**. |
+| `org.members.read` | Strony **Członkowie** firmy. `org.members.create` dodaje **Nowy użytkownik**, `org.members.update` dodaje **Dodaj do firmy**, **Edytuj role** i **Usuń z firmy**. |
+| Uprawnienia odczytu i edycji danego typu zasobu | Widoku i zmian tego typu na stronie **Zasoby**, na przykład `org.workflows.read` i `org.workflows.update` dla procesów, `org.menus.update` dla menu, `org.pages.update` dla stron. |
+| `org.settings.update` | Zmiany motywu firmy (sekcja **Motyw**). |
+
+Licencja określa, ile firm może mieć organizacja; ekran **Firmy** pokazuje wykorzystanie.
+
+## Gdzie to znaleźć [#where-to-find-it]
+
+**Zarządzanie** → **Organizacja** → **Firmy** (`/manage/<orgId>/companies`). Strona ma tytuł **Zarządzanie firmami**.
+
+Strony firmy są w menu **Sekcje firmy**:
+
+| Sekcja | Adres | Co zawiera |
+| --- | --- | --- |
+| **Szczegóły** | `/manage/<orgId>/companies/<companyId>/details` | Nazwę, status, identyfikatory podatkowe, adresy, rachunki bankowe, logo. |
+| **Członkowie** | `.../members` | Osoby w tej firmie i ich role. |
+| **Zasoby** | `.../assets` | Z jakiej konfiguracji ta firma może korzystać i kto w niej. |
+| **Motyw** | `.../theme` | Własny wygląd firmy; zobacz [Organizacja i motyw](/docs/pl/opero/11-konto-i-dostep/organizacja-i-motyw). |
+
+## Tworzenie firmy [#create-a-company]
+
+<Steps>
+<Step>
+Naciśnij **Utwórz firmę**. Otwiera się strona **Nowa firma** (`/manage/<orgId>/companies/new`).
+</Step>
+<Step>
+Wypełnij pole **Pełna nazwa firmy**. **Slug/kod** to adres firmy w obszarze roboczym (`/dashboard/<slug>`); musi być unikatowy w całej instalacji Opero, a gdy zostawisz go pusty, powstaje z nazwy.
+</Step>
+<Step>
+W polu **Strefa czasowa** wybierz strefę: „Decyduje, do którego dnia kalendarzowego należy rekord utworzony około północy, a więc do którego miesiąca lub kwartału jest liczony.”
+</Step>
+<Step>
+Wypełnij identyfikatory podatkowe (NIP, REGON, KRS, kraj podatkowy) i adres. Zaznacz **Domyślna firma tej organizacji**, jeśli ta firma ma być domyślna.
+</Step>
+<Step>
+Zapisz. Stajesz się członkiem nowej firmy. Logo na pasku bocznym możesz dodać po utworzeniu firmy.
+</Step>
+</Steps>
+
+Nowa firma od razu może korzystać ze wszystkich zasobów ustawionych na **Wszystkie firmy**. Zasoby ustawione na **Wybrane firmy** pozostają wyłączone, dopóki nie włączysz ich na stronie **Zasoby** tej firmy.
+
+## Zmiana i usuwanie firmy [#change-or-delete-a-company]
+
+Menu wiersza na liście ma **Otwórz firmę**, **Edytuj**, **Ustawienia firmy** i **Usuń**. Na stronie **Szczegóły** firmy **Edytuj** otwiera **Edytuj firmę**, a menu **Akcje firmy** zawiera **Ustawienia firmy** i **Usuń**.
+
+- **Edytuj firmę** zmienia nazwę, slug, **Wybrany status firmy** (aktywna albo nieaktywna), oznaczenie firmy domyślnej, strefę czasową, identyfikatory podatkowe, adresy, rachunki bankowe i logo. Zmiana sluga zmienia adres firmy w obszarze roboczym.
+- W nieaktywnej firmie nie można nadawać ról („Ta firma jest nieaktywna, więc nie można tu przyznać ról.”).
+- Firma domyślna jest dokładnie jedna. Aby ją zmienić, ustaw jako domyślną inną firmę; oznaczenie przechodzi na nią.
+- **Ustawienia firmy** otwiera ustawienia firmy w obszarze roboczym (`/dashboard/<company>/settings`). Pozycja jest widoczna tylko przy firmach, do których należysz.
+- **Usuń** usuwa firmę z organizacji. Nie da się usunąć firmy domyślnej ani firmy, która ma jeszcze członków. Rekordy i pliki firmy zostają zachowane, ale nie da się już do nich dotrzeć w Opero.
+
+## Kto pracuje w firmie [#manage-who-works-in-a-company]
+
+Otwórz stronę **Członkowie** firmy („Osoby w tej firmie i ich role.”).
+
+- **Dodaj do firmy** dodaje osobę, która już jest w organizacji: wybierz ją w polu **Osoba** i nadaj jej role w tej firmie.
+- **Nowy użytkownik** otwiera **Dodaj użytkownika** z tą firmą już wybraną; zobacz [Członkowie i zaproszenia](/docs/pl/opero/11-konto-i-dostep/czlonkowie#add-people).
+- Menu wiersza ma **Edytuj role** i **Usuń z firmy**. Usunięcie odbiera dostęp do tej firmy i jej rekordów; konto osoby i pozostały dostęp zostają.
+
+## Wybór, z czego firma korzysta [#choose-what-a-company-can-use]
+
+Wszystko, co konfigurujesz, należy do organizacji. Dla każdej firmy strona **Zasoby** decyduje, z czego ta firma może korzystać i kto w niej.
+
+<Steps>
+<Step>
+Otwórz stronę **Zasoby** firmy („Konfiguruj dostępność zasobów firmy oraz dostęp odbiorców.”).
+</Step>
+<Step>
+W polu wyboru u góry wybierz typ zasobu: **Moduły własne**, **Obiekty własne**, **Procesy**, **Reguły**, **Menu**, **Kalendarze**, **Konta e-mail**, **Działy wsparcia**, **Portale**, **Strony** albo **Moduły wbudowane** (formularze modułów wbudowanych, takich jak kontrahenci i faktury). **Szukaj zasobów** filtruje listę.
+</Step>
+<Step>
+Każdy wiersz pokazuje **Zasób**, w kolumnie **Ustawiony tryb** jego tryb, w kolumnie **Odbiorcy** jego odbiorców oraz przełącznik **Dostępne tutaj**. Włącz lub wyłącz go dla tej firmy. **Zmienione tutaj** oznacza firmę, która odbiega od trybu zasobu.
+</Step>
+<Step>
+Aby zmienić tryb albo odbiorców, naciśnij przycisk z kołem zębatym, **Zarządzaj dostępem**.
+</Step>
+</Steps>
+
+![Zasoby firmy: każdy moduł własny z trybem udostępniania, odbiorcami, przełącznikiem Dostępne tutaj i przyciskiem Zarządzaj dostępem](/docs/_assets/opero/11-konto-i-dostep/company-assets.pl.webp)
+
+### Zarządzaj dostępem [#manage-access]
+
+Okno **Zarządzaj dostępem** odpowiada na pytanie „Kto może używać \{asset\} i w których firmach.”
+
+| Część | Opcje | Co robi |
+| --- | --- | --- |
+| **Odbiorcy** | **Wszyscy członkowie firmy** albo **Wybrane role i osoby** | Przy wybranych rolach i osobach naciśnij **Dodaj rolę** (role firmowe) albo **Dodaj osobę** (aktywni członkowie firmy). „Nikt nie został jeszcze wybrany. Dostęp mają tylko dodane tu role i osoby.” Portale nie mają odbiorców. |
+| **Gdzie jest dostępne** → **Tryb udostępniania** | **Wszystkie firmy**, **Wybrane firmy**, **Tak jak moduł** (tylko obiekty własne) | **Wszystkie firmy**: każda firma poza wyłączonymi. **Wybrane firmy**: tylko włączone firmy. **Tak jak moduł**: obiekt idzie za swoim modułem własnym. |
+| Lista firm | Przełącznik **Dostępne w \{company\}** przy każdej firmie | „Przełącz firmę, aby zrobić wyjątek od wyboru powyżej.” |
+
+Wiersz na dole podsumowuje wynik, na przykład „Dostęp: wszyscy, we wszystkich firmach.” Naciśnij **Zapisz przypisanie**. Zmiana działa od razu, także wtedy, gdy odbiera zasób.
+
+![Okno Zarządzaj dostępem zasobu: Odbiorcy, Gdzie jest dostępne z trybem udostępniania i przełącznikiem dla każdej firmy oraz Zapisz przypisanie](/docs/_assets/opero/11-konto-i-dostep/manage-access-dialog.pl.webp)
+
+Nowe moduły własne, procesy, reguły i menu startują z trybem **Wszystkie firmy**; nowe obiekty własne z trybem **Tak jak moduł**. To samo okno **Zarządzaj dostępem** otwiera się z edytora każdego zasobu (na przykład procesu, reguły, menu, strony czy obiektu), więc możesz je ustawić tam, gdzie budujesz zasób.
+
+### Co zmieniają udostępnienie i odbiorcy [#what-exposure-and-audience-change]
+
+- Zasób, z którego firma nie może korzystać, jest w niej niewidoczny: obiekt nie ma rekordów ani formularzy, procesu nie da się uruchomić, reguła nie działa dla tej firmy, menu i strona się nie pokazują (ani umieszczone na nich listy i raporty).
+- Formularze idą za swoim obiektem. Listy, listy SQL i raporty nie mają własnego udostępnienia: widzi je każdy, kto może otworzyć stronę lub układ, na którym są.
+- Odbiorcy nigdy nie dają uprawnienia, którego brakuje roli członka; zobacz [Konfiguracja ról](/docs/pl/opero/11-konto-i-dostep/konfiguracja-rol).
+- Moduły wbudowane (kontrahenci, faktury, helpdesk i inne) są włączone dla całej organizacji, nie dla firm osobno.
+
+Aby sprawdzić jedną osobę, otwórz jej stronę członka → **Zasoby** i wybierz firmę; zobacz [Członkowie i zaproszenia](/docs/pl/opero/11-konto-i-dostep/czlonkowie).
+
+## Powiązane [#related]
+
+- [Praca w wielu firmach](/docs/pl/opero/11-konto-i-dostep/wielofirmowosc)
+- [Członkowie i zaproszenia](/docs/pl/opero/11-konto-i-dostep/czlonkowie)
+- [Konfiguracja ról](/docs/pl/opero/11-konto-i-dostep/konfiguracja-rol)
+- [Organizacja i motyw](/docs/pl/opero/11-konto-i-dostep/organizacja-i-motyw)
+- [Konfiguracja modułów własnych](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-modulow-wlasnych)
+- [Konfiguracja menu](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-menu)
+- [Konfiguracja stron](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-stron)

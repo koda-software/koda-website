@@ -1,0 +1,97 @@
+---
+title: "Business calendars"
+description: "How an administrator sets up business calendars in Manage: time zone, weekly working hours, public holidays, closed and open dates, the business time preview, and where SLA policies, reservations and rules use them."
+---
+
+This page is for organization administrators. A business calendar says when your organization works: weekly working hours, public holidays and special dates, in one time zone. Helpdesk SLA policies measure time against it, reservation calendars shade the time outside it, and rule steps count working days with it. This page shows how to create and change a calendar and where it is used.
+
+## Before you start
+
+| You need | For |
+| --- | --- |
+| `org.businessCalendars.read` | Opening the list and a calendar. |
+| `org.businessCalendars.create` | **New business calendar**. |
+| `org.businessCalendars.update` | Changing a calendar, **Archive business calendar** and **Restore**. |
+| `org.businessCalendars.delete` | **Delete**. |
+
+No module is needed: business calendars belong to the platform.
+
+## Where to find it
+
+**Manage** → **Modules** → **Business calendars** (in the **Platform** group) (`/manage/<orgId>/business-calendars`). The page says: "Working hours, holidays and closed days used to measure SLAs."
+
+- A new calendar opens at `/manage/<orgId>/business-calendars/new`, an existing one at `/manage/<orgId>/business-calendars/<id>`.
+- The list shows **Name**, **Key**, **Time zone (IANA)**, **Holidays** and **Weekly hours**. **Show archived calendars** adds archived ones.
+
+## Create a calendar
+
+<Steps>
+<Step>
+### Start it
+
+Press **New business calendar**.
+</Step>
+<Step>
+### General
+
+Give the calendar a **Name**. The **Key** fills in from the name: lowercase letters, digits and underscores; it cannot be changed later. Add a **Description** if you like. Check the **Time zone (IANA)** (default `Europe/Warsaw`). Under **Public holidays** choose a country whose statutory holidays are closed days, or **No public holidays**.
+</Step>
+<Step>
+### Weekly schedule
+
+For each weekday set the working intervals. A new calendar starts with Monday to Friday 09:00–17:00 and the weekend **Closed**. **Add interval** adds another interval to a day (up to 6 per day); **Copy Monday to weekdays** copies Monday's hours to Tuesday–Friday. The total shows as "… per week". An overnight shift is two intervals: 22:00–24:00 and 00:00–06:00 the next day.
+</Step>
+<Step>
+### Special dates
+
+On the tab **Closed dates** use **Add closed date** for extra days off ("No business time on these dates."). On the tab **Open dates** use **Add open date** for days that work with their own intervals, "even on a holiday or weekend". Each date can have a **Name (optional)**.
+</Step>
+<Step>
+### Check and create
+
+The **Business time preview** on the side shows the **Next business intervals** and when a clock started now would be due ("A … -hour clock started now would be due at …"). Press **Create**. You see "Business calendar saved."
+</Step>
+</Steps>
+
+![Business calendar editor: the Weekly schedule with Monday to Friday 9:00–17:00, Copy Monday to weekdays, and the Business time preview](/docs/_assets/opero/06-procesy-i-zadania/business-calendar-editor.en.webp)
+
+## Settings
+
+| Setting | What it does | Default |
+| --- | --- | --- |
+| **Name** | The calendar's name in pickers. Required. | – |
+| **Key** | A stable identifier, used by rule steps. Lowercase letters, digits and underscores, starting with a letter. Cannot be changed. | From the name |
+| **Description** | A note for administrators. | Empty |
+| **Time zone (IANA)** | The time zone of all intervals and dates. | `Europe/Warsaw` |
+| **Public holidays** | Statutory holidays of this country are closed days. Poland is available. | **No public holidays** |
+| **Weekly schedule** | Working intervals per weekday, up to 6 a day. At least one interval in the week is required ("Add at least one working interval to the weekly schedule."). | Mon–Fri 09:00–17:00 |
+| **Special dates** | **Closed dates** (up to 1000) and **Open dates** (up to 200). An open date wins over a holiday and the weekly schedule. A date cannot be both closed and open. | None |
+
+## Change, archive or delete a calendar
+
+- **Change**: open the calendar, change it and press **Save changes**. If someone else saved it meanwhile, you see **Changed elsewhere**: reload and edit again.
+- **Archive**: **Archive business calendar** in the row's actions or on the calendar's page; confirm "Archive "…"? Existing references keep using it." An archived calendar can no longer be picked, and its page says "This calendar is archived. Restore it to edit; existing references keep using it." **Restore** brings it back.
+- **Delete**: **Delete** asks "Delete "…" permanently?". A calendar still in use cannot be deleted: the dialog says "This calendar is in use and cannot be deleted. Change these first:" and lists the SLA policies, reservation calendars and rules that use it.
+
+## Where calendars are used
+
+| Where | How |
+| --- | --- |
+| Helpdesk SLA policies | **Manage** → **Modules** → **Helpdesk** → **SLA policies**: the policy's **Business calendar**. SLA clocks run only in working time. **No calendar (24/7)** counts every hour. See [Set up helpdesk](/docs/en/opero/09-moduly-gotowe/konfiguracja-helpdesku#sla-policies). |
+| Reservation calendars | The reservation calendar's **Business calendar**: "Opening hours, holidays and closed days. Time outside it is shaded and flagged when booking." See [Reservations](/docs/en/opero/09-moduly-gotowe/rezerwacje). |
+| Rules | The steps **Check working day**, **Add working time**, **Next working day**, **Count working time** and **List days off or working days** (section **Working time**) take a calendar or its key. See [Set up a rule](/docs/en/opero/07-automatyzacja/konfiguracja-reguly). |
+
+A rule step that names a calendar through a template is not listed as a usage; if that calendar is deleted, the step fails when the rule runs.
+
+## Notes
+
+- A workflow stage's **Due** is counted in calendar days, not with a business calendar.
+- Changes apply as soon as you save; business calendars have no draft.
+
+## Related
+
+- [Set up helpdesk](/docs/en/opero/09-moduly-gotowe/konfiguracja-helpdesku)
+- [Reservations](/docs/en/opero/09-moduly-gotowe/rezerwacje)
+- [Set up a rule](/docs/en/opero/07-automatyzacja/konfiguracja-reguly)
+- [Workflow task list](/docs/en/opero/06-procesy-i-zadania/zadania-procesow)
+- [Set up a workflow](/docs/en/opero/06-procesy-i-zadania/projektowanie-procesu)

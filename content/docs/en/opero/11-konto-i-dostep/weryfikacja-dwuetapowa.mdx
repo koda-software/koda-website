@@ -1,0 +1,88 @@
+---
+title: "Two-step verification"
+description: "How an administrator requires a second sign-in step in Manage → Modules → Two-step verification (MFA policy mode, allowed methods, remembered browsers), what members then see, and how to reset a member's two-step verification."
+---
+
+Two-step verification adds a second step after the password: a passkey, a code from an authenticator app or a code by text message. Every member can turn it on for their own account. This page is for organization administrators: it shows how to make it required, which methods members may use, and how to help a member who lost their methods. How a member sets it up is in [User account and profile](/docs/en/opero/11-konto-i-dostep/uzytkownicy-i-konta#security).
+
+## Before you start
+
+| You need | For |
+| --- | --- |
+| `org.modules.read` | Opening **Two-step verification**. |
+| `org.settings.update` | Changing its settings. |
+| `org.members.read` and access to the member's **Security** tab | Resetting a member's two-step verification. |
+
+Two-step verification is a platform area: it is always on and needs no module.
+
+## Where to find it
+
+**Manage** → **Modules** → **Two-step verification** (`/manage/<orgId>/modules/mfa`). In the **Modules** panel it is listed under **Platform**; you can also type its name in **Find a module or setting**, or open **All modules**.
+
+The page ("Which second factors members may use, and when they must.") has three sections: **Methods**, **Policy** and **Trusted devices**.
+
+![Two-step verification settings: Methods (allowed MFA methods), Policy with the MFA policy mode, and Trusted devices with the remember-device days](/docs/_assets/opero/11-konto-i-dostep/mfa-settings.en.webp)
+
+## Settings
+
+| Setting | Section | What it does | Default |
+| --- | --- | --- | --- |
+| **MFA policy mode** | **Policy** | Whether a second step is required: `OFF`, `OPTIONAL`, `REQUIRED_FOR_ADMINS` or `REQUIRED_FOR_ALL` (see below). | `OPTIONAL` |
+| **Allowed MFA factors** | **Methods** | The methods members can set up and use, as a JSON list: `TOTP` (authenticator app), `WEBAUTHN` (passkey), `SMS` (text message). | `["TOTP","WEBAUTHN","SMS"]` |
+| **Remember device days** | **Trusted devices** | How many days a browser where the member ticked "Remember this browser" may skip the second step, from 0 to 90. `0` turns remembering off. For a member of several organizations, the lowest value of them applies. | `30` |
+
+The values are technical codes: type them exactly as in the table.
+
+| Mode | Who must use a second step |
+| --- | --- |
+| `OFF`, `OPTIONAL` | Nobody is required to. |
+| `REQUIRED_FOR_ADMINS` | Members who count as administrators: system administrators, holders of **Owner** or of a role with all permissions, and, by default, holders of any organization or company role with a permission under `org.roles`, `org.members`, `org.customScripts`, `org.customHtml`, `org.rules` or `org.savedQueries`, or with `org.companyData.readAll`, `company.email.manage` or `company.email.deleteRemote`. |
+| `REQUIRED_FOR_ALL` | Every member. |
+
+## Change a setting
+
+<Steps>
+<Step>
+Open **Two-step verification**.
+</Step>
+<Step>
+For **MFA policy mode** or **Remember device days**, type the new value in the field. **Save** and **Cancel** appear; press **Save** or Enter. For **Allowed MFA factors**, press **Edit**, change the JSON list and press **Save**.
+</Step>
+<Step>
+A changed setting shows "Default: \{value\}" and a **Reset to default: \{value\}** button that brings the default back.
+</Step>
+</Steps>
+
+## What members see
+
+- When the policy requires a second step and a member has none, the next sign-in shows **Turn on two-step verification**: "Your organization requires a second step at sign-in. Choose a method; it takes about a minute." They cannot skip it.
+- A member's own methods, recovery codes and remembered browsers are on **Account** → **Security**; see [User account and profile](/docs/en/opero/11-konto-i-dostep/uzytkownicy-i-konta#security).
+- A text-message code needs a phone number on the member's account.
+
+## Reset a member's two-step verification
+
+When a member lost access to every method ("Can't use any of these? Ask your organization admin to reset your two-step verification."):
+
+<Steps>
+<Step>
+Open **Manage** → **Organization** → **Members** → the member → **Security**. The **Two-step verification** row shows **On**, **Off** or **Off · required**, the methods and the recovery codes left.
+</Step>
+<Step>
+Press **Reset**. Enter the **Reason for the reset**; it is recorded with the reset.
+</Step>
+<Step>
+Confirm. Every method is turned off, recovery codes and trusted browsers are cleared, and every session ends. If the organization requires two-step verification, the member sets it up again at the next sign-in.
+</Step>
+</Steps>
+
+Confirm the person's identity outside Opero first, for example by phone. You cannot reset an owner or someone with more access than you; details are on [Set up members and invitations](/docs/en/opero/11-konto-i-dostep/czlonkowie#help-a-member-who-cannot-sign-in). Every reset is listed in **Security history**; see [Monitoring: logs, security history, performance](/docs/en/opero/11-konto-i-dostep/monitorowanie).
+
+Members who sign in through your identity provider are covered by the single sign-on settings; see [Single sign-on](/docs/en/opero/10-integracje/logowanie-jednokrotne).
+
+## Related
+
+- [User account and profile](/docs/en/opero/11-konto-i-dostep/uzytkownicy-i-konta)
+- [Set up members and invitations](/docs/en/opero/11-konto-i-dostep/czlonkowie)
+- [Set up roles](/docs/en/opero/11-konto-i-dostep/konfiguracja-rol)
+- [Single sign-on](/docs/en/opero/10-integracje/logowanie-jednokrotne)
+- [Monitoring: logs, security history, performance](/docs/en/opero/11-konto-i-dostep/monitorowanie)

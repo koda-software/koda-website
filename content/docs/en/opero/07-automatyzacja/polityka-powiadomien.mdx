@@ -1,0 +1,91 @@
+---
+title: "Notification policy"
+description: "How an administrator decides in Manage → Modules → Notification delivery which notification types the organization sends, over which channels (in-app, email), with which email mode, and sets digests and personal preferences."
+---
+
+The notification policy decides which notifications your organization sends and how: in the app, by email, at once or in a digest. Members can narrow these choices in their own settings, but never widen them. This page is for administrators; what members see is on [Notifications](/docs/en/opero/07-automatyzacja/powiadomienia-z-regul).
+
+## Before you start
+
+| You need | For |
+| --- | --- |
+| `org.notifications.read` | Opening **Notification policy**. |
+| `org.notifications.update` | Changing and saving it. |
+
+Notification delivery is a platform area: it is always on and needs no module.
+
+## Where to find it
+
+**Manage** → **Modules** → **Notification delivery** → **Notification policy** (`/manage/<orgId>/modules/notifications/policy`). The area has two tabs: **Notification policy** (the grid of types) and **Settings** (email, digest and preference settings for the whole organization).
+
+![Notification policy grid: each notification type with Enabled, In-app, Email and the Email mode select](/docs/_assets/opero/07-automatyzacja/notification-policy-grid.en.webp)
+
+## The policy grid
+
+Each row is a notification type, with its name and key (for example `workflows.task_assigned`). Rules can add their own types; modules add theirs while they are on.
+
+| Column | What it does |
+| --- | --- |
+| **Enabled** | Off: the organization does not send this type at all. |
+| **In-app**, **Email** | The channels the type is sent over. A dash means the type does not support that channel. |
+| **Email mode** | **Organization default**, **No email**, **Immediate** or **Digest**. Available only when **Email** is ticked. |
+
+Pills next to a type's name show fixed properties of the type:
+
+| Pill | Meaning |
+| --- | --- |
+| **Mandatory** | The type cannot be switched off, and its in-app channel stays on. Example: **Announcement**. |
+| **Needs acknowledgement** | Members must press **Acknowledge** on each notification of this type. |
+
+## Change the policy
+
+<Steps>
+<Step>
+Open **Notification policy**.
+</Step>
+<Step>
+For each type you want to change, use **Enabled**, tick or untick **In-app** and **Email**, and pick the **Email mode**.
+</Step>
+<Step>
+Press **Save changes** in the bar at the bottom. The bar counts the unsaved changes; after saving you see "Notification policy saved."
+</Step>
+</Steps>
+
+You cannot untick the last channel of a type: "Clearing every channel restores the type's defaults. To stop a notification entirely, turn it off with the Enabled switch." A channel the type does not have by default cannot be added: the policy only narrows a type, so a type that is in-app only, such as **Someone reacted to your comment**, never sends email.
+
+## Organization settings
+
+The **Settings** tab holds settings for all notifications:
+
+| Setting | What it does | Default |
+| --- | --- | --- |
+| **Enable notification emails** | Master switch: when off, no notification in this organization produces an email, whatever the policy says. | On |
+| **Default email mode** | Email mode of types set to **Organization default** that do not declare their own: `none`, `immediate` or `digest`. | `immediate` |
+| **Digest frequency** | How often digest emails are collected and sent: `hourly`, `daily` or `weekly`. | `daily` |
+| **Digest hour** | Server hour (0-23) at which daily and weekly digests are sent. | 7 |
+| **Notification retention days** | Age at which notifications are archived automatically. They are deleted at twice this age. | 90 |
+| **Allow personal notification preferences** | Whether members may narrow channels per type in **Account** → **Notifications**. When off, members see "Your organization manages notification settings centrally." | On |
+| **Badge poll interval (seconds)** | How often the app checks for new notifications to update the bell's count. | 30 |
+
+## How the policy meets personal settings
+
+| What you set | What a member sees in **Account** → **Notifications** |
+| --- | --- |
+| **Enabled** off | "Your organization has turned this notification off." |
+| A **Mandatory** type | "This notification can't be turned off." |
+| A critical type | "Critical alerts always appear in the app." |
+| **Allow personal notification preferences** off | "Your organization manages notification settings centrally." |
+
+Rules send notifications with the step **Send notification**, using the type **Automation notification** or a type the rule picks. The policy of that type applies. See [Rule steps](/docs/en/opero/07-automatyzacja/akcje).
+
+## Notes and limits
+
+- Only changed types are saved. A type you never changed keeps following its built-in defaults.
+- Opero's own sign-in, invitation and password emails are not notifications and do not follow this policy.
+
+## Related
+
+- [Notifications](/docs/en/opero/07-automatyzacja/powiadomienia-z-regul)
+- [Rule steps](/docs/en/opero/07-automatyzacja/akcje)
+- [Set up a rule](/docs/en/opero/07-automatyzacja/konfiguracja-reguly)
+- [User account and profile](/docs/en/opero/11-konto-i-dostep/uzytkownicy-i-konta)

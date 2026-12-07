@@ -17,7 +17,7 @@ Ta strona jest dla administratorów organizacji. Pokazuje, jak zbudować proces 
 
 ## Gdzie to znaleźć [#where-to-find-it]
 
-**Zarządzanie** → **Konfiguracja** → **Logika** → **Procesy** (`/manage/<orgId>/workflows`). Strona **Administracja procesami** ma dwie karty: **Definicje procesów** i **Lista zadań**. Proces otwiera się w edytorze pod adresem `/manage/<orgId>/workflows/<id>`.
+**Zarządzanie** → **Konfiguracja** → **Logika** → **Procesy** (`/manage/<orgId>/workflows`). Strona **Administracja procesami** ma dwie karty: **Definicje procesów** i **Lista zadań** ([Lista zadań procesów](/docs/pl/opero/06-procesy-i-zadania/zadania-procesow)). Proces otwiera się w edytorze pod adresem `/manage/<orgId>/workflows/<id>`.
 
 Lista pokazuje nazwę procesu, **Cel procesu**, status, **Stan szkicu** (na przykład **Oczekujący szkic**) i **Opublikowano o**.
 
@@ -37,7 +37,7 @@ W sekcji **Szczegóły** edytora podaj **Nazwę** i **Opis**. Włącz **Wymagany
 <Step>
 ### Wybierz, na czym działa [#choose-what-it-runs-on]
 
-W sekcji **Obiekty** wybierz **Cel procesu**: faktury sprzedaży, faktury kosztowe, kontrahentów, budżety, zgłoszenia helpdesk albo rekordy obiektu własnego.
+W sekcji **Obiekty** wybierz **Cel procesu**: faktury sprzedaży, faktury kosztowe, kontrahentów, budżety, zgłoszenia helpdesk (zobacz [Konfiguracja helpdesku](/docs/pl/opero/09-moduly-gotowe/konfiguracja-helpdesku#ticket-workflow)) albo rekordy obiektu własnego.
 </Step>
 <Step>
 ### Ustaw ponowne uruchomienia i usuwanie [#set-reruns-and-deleting]
@@ -75,7 +75,7 @@ Kolor i ikona etapu zmieniają tylko jego wygląd.
 | Trasa | **Z etapu** i **Do etapu**. |
 | **Dostępność** | **Widoczne, gdy**: warunki, które ukrywają przejście, gdy nie są spełnione. **Dozwolone, gdy**: warunki, które pokazują przejście jako niedostępne, gdy nie są spełnione, każdy z powodem widocznym dla użytkownika. |
 | **Dane od użytkownika** | **Komentarz**: opcjonalny albo wymagany (**Komentarz wymagany**). **Następne przypisanie**: **Zachowaj domyślne przypisanie etapu**, **Przypisz do konkretnej osoby lub roli** (także **Osoba wykonująca**), **Pozwól użytkownikowi wybrać podczas przejścia** (z **Wybór ograniczony do**) albo **Przypisz automatycznie z roli**. |
-| **Automatyzacja** | **Przed przejściem**: skrypty w przeglądarce; gdy któryś zakończy się błędem, przejście się zatrzymuje. **Po przejściu**: skrypty w przeglądarce albo reguły z wyzwalaczem **Ręczne uruchomienie** lub **Przejście workflow wykonane**. Zobacz [Skrypty i kod](/docs/pl/opero/07-automatyzacja/skrypty-wlasne). |
+| **Automatyzacja** | **Przed przejściem**: skrypty w przeglądarce; gdy któryś zakończy się błędem, przejście się zatrzymuje. **Po przejściu**: skrypty w przeglądarce albo reguły z wyzwalaczem **Ręczne uruchomienie** lub **Przejście workflow wykonane**. Zobacz [Skrypty i kod](/docs/pl/opero/07-automatyzacja/skrypty-wlasne) i [Konfiguracja skryptów](/docs/pl/opero/07-automatyzacja/konfiguracja-skryptow). |
 
 Akceptacja to przejście, na przykład **Zaakceptuj**; odrzucenie to przejście z powrotem na wcześniejszy etap, na przykład **Odrzuć**. Dodaj tyle etapów końcowych, ile potrzebujesz.
 
@@ -115,3 +115,5 @@ Menu **⋯** w nagłówku ma też **JSON definicji**, **Zarządzaj dostępem** i
 - [Reguły: wprowadzenie](/docs/pl/opero/07-automatyzacja/reguly-wprowadzenie)
 - [Skrypty i kod](/docs/pl/opero/07-automatyzacja/skrypty-wlasne)
 - [Wersje robocze i publikacja](/docs/pl/opero/11-konto-i-dostep/wersje-robocze-i-publikacja)
+- [Lista zadań procesów](/docs/pl/opero/06-procesy-i-zadania/zadania-procesow)
+- [Konfiguracja skryptów](/docs/pl/opero/07-automatyzacja/konfiguracja-skryptow)

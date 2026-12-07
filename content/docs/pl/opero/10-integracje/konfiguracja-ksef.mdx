@@ -1,0 +1,132 @@
+---
+title: "Konfiguracja KSeF"
+description: "Podłącz KSeF w Zarządzanie → Integracje → KSeF: wgraj certyfikat, wybierz środowisko, włącz pobieranie faktur zakupowych, ustaw wystawianie offline, przygotuj słowniki VAT i płatności, dodaj pozycje menu KSeF i reguły oraz czytaj Diagnostykę."
+---
+
+KSeF, Krajowy System e-Faktur, to integracja: administrator podłącza ją raz, a potem faktury sprzedaży można wysyłać do KSeF, a faktury zakupowe z niego pobierać. Ta strona opisuje połączenie, jego ustawienia, słowniki potrzebne KSeF, pozycje menu i reguły, które kończą konfigurację, oraz zakładkę **Diagnostyka**. Jak członkowie wysyłają i odbierają faktury, opisuje strona [KSeF: wysyłanie i odbieranie faktur](/docs/pl/opero/10-integracje/ksef-i-eksport-ksiegowy).
+
+## Zanim zaczniesz [#before-you-start]
+
+| Potrzebujesz | Do czego |
+| --- | --- |
+| Integracji KSeF przyznanej organizacji | Żeby ją w ogóle zobaczyć. Przyznaje ją operator instalacji; bez przyznania strona nie istnieje. |
+| Modułu **Księgowość** z włączonymi fakturami sprzedaży albo kosztowymi | Wysyłki i pobierania faktur. Zobacz [Konfiguracja księgowości](/docs/pl/opero/09-moduly-gotowe/ustawienia-ksiegowosci). |
+| `org.integrations.read` | Otwierania strony KSeF. |
+| `org.integrations.update` | Zapisu, testu, aktywacji i uruchamiania akcji integracji. |
+| Certyfikatu KSeF z kluczem prywatnym | Logowania do KSeF. |
+| Serii numeracji faktur sprzedaży i adresu głównego firmy | Wystawiania faktur, które KSeF przyjmie. Adresy firmy są w menu użytkownika → **Ustawienia firmy** → **Informacje o firmie**. |
+
+## Gdzie to znaleźć [#where-to-find-it]
+
+Pasek administracyjny: **Integracje** → **KSeF** (`/manage/<orgId>/integrations/ksef`). Strona ma dwie zakładki: **Konfiguracja** i **Diagnostyka** (widoczna, gdy licencja pozwala na diagnostykę). **Konfiguracja** ma trzy sekcje: **Poświadczenia** (**Skąd pochodzą dane logowania**), **Ustawienia** (**Jak działa integracja**) i **Akcje integracji** (**Polecenia jednorazowe**).
+
+![Integracja KSeF: kontrolka statusu Nieaktywny w nagłówku, karty Konfiguracja i Diagnostyka, lista sekcji i sekcja Poświadczenia z zakresem poświadczeń i plikami certyfikatu](/docs/_assets/opero/10-integracje/ksef-configuration.pl.webp)
+
+## Podłączenie KSeF [#connect-ksef]
+
+<Steps>
+<Step>
+### Wybierz, gdzie jest certyfikat [#choose-where-the-certificate-lives]
+
+W sekcji **Poświadczenia** ustaw **Zakres poświadczeń**: **Organizacja** (jeden certyfikat dla wszystkich firm) albo **Firma** (każda firma ma własny). Aktywny jest zawsze jeden zakres.
+</Step>
+<Step>
+### Wgraj certyfikat [#upload-the-certificate]
+
+Wybierz **Certyfikat i klucz (dwa pliki)** i wgraj **Plik certyfikatu (.crt / .pem / .cer)** oraz **Plik klucza prywatnego (.key)** albo wybierz **Pakiet PKCS#12 (jeden plik)** i wgraj **Pakiet PKCS#12 (.p12 / .pfx)**. Wpisz **Hasło**, gdy klucz albo pakiet jest zaszyfrowany. Pakiet PKCS#12 działa tylko z kluczami RSA; portal KSeF wydaje certyfikaty EC, więc dla nich użyj opcji z dwoma plikami.
+
+Przy zakresie **Firma** dodaj certyfikat każdej firmy w sekcji **Dane uwierzytelniające dla firm** przyciskiem **Dodaj poświadczenia firmy**.
+</Step>
+<Step>
+### Ustaw działanie [#set-the-behavior]
+
+W sekcji **Ustawienia** wybierz **Środowisko** i pozostałe opcje (zobacz tabelę niżej). Naciśnij **Zapisz zmiany**.
+</Step>
+<Step>
+### Sprawdź i aktywuj [#test-and-activate]
+
+Naciśnij **Sprawdź połączenie**. Gdy pojawi się „Połączenie zweryfikowane.”, przełącz kontrolkę statusu w nagłówku na **Aktywna**.
+</Step>
+</Steps>
+
+Po zapisie strona pokazuje zapisany certyfikat: **Podmiot**, **Numer seryjny**, **Odcisk SHA-256**, **Typ klucza**, **Ważny od** i **Ważny do**. Samego sekretu nie da się odczytać; **Zastąp poświadczenia** wgrywa nowy i czyści ostatnią weryfikację.
+
+Opcja zaawansowana **Sposób identyfikacji podpisującego w KSeF** zostaje na **Dane podmiotu z certyfikatu**, co odczytuje NIP lub PESEL z certyfikatu. **Odcisk certyfikatu** wybierz tylko dla certyfikatu bez danych podmiotu, któremu w KSeF nadano uprawnienia do jego odcisku.
+
+## Ustawienia KSeF [#ksef-settings]
+
+| Ustawienie | Co robi | Domyślnie |
+| --- | --- | --- |
+| **Środowisko** | **Testowe** akceptuje fikcyjne NIP-y i jest bezpieczne do eksperymentów. **Demo** to środowisko demonstracyjne KSeF. **Produkcyjne** przesyła faktury do administracji skarbowej z pełnymi skutkami prawnymi; przejście na nie wymaga potwierdzenia. | brak, wymagane |
+| **Pobieraj faktury zakupowe z KSeF** | Regularnie pobiera faktury wystawione twoim firmom do listy **Faktury z KSeF**. Pobieranie tylko je zapisuje i wyzwala **KSeF przekazał fakturę zakupu**; faktury kosztowe tworzy z nich reguła. | Wyłączone |
+| **Minuty między pobraniami** | Jak często Opero pobiera faktury. Co najmniej 15, ze względu na limity eksportu KSeF. | 30 |
+| **Waliduj faktury względem schemy FA(3)** | Sprawdza każdą fakturę względem oficjalnej schemy FA(3) przed wysyłką, więc dokument, który KSeF by odrzucił, zatrzymuje się najpierw w Opero. Wyłącz tylko w celu zdiagnozowania problemu z walidatorem. | Włączone |
+| **Odnawiaj certyfikaty KSeF automatycznie** | Odnawia certyfikaty uwierzytelniające i offline przed wygaśnięciem. Wyłącz tylko wtedy, gdy zarządzasz certyfikatami poza Opero. | Włączone |
+| **Tryb wystawiania offline** | **Automatyczny** przełącza fakturę na wystawienie offline po awarii połączenia. **Zawsze offline** od razu wystawia każdą fakturę offline. **Wyłączony** nigdy nie przełącza. | Automatyczny |
+| **Symuluj awarię KSeF** (zaawansowane) | Przełącznik testowy: wysyłka, pobieranie i zadania certyfikatów kończą się błędem jak przy prawdziwej awarii, a **Sprawdź połączenie** nadal działa. Na produkcji faktury offline mogą zbliżyć się do ustawowego terminu wysyłki. | Wyłączone |
+
+Zmiana środowiska wymaga ponownego sprawdzenia połączenia.
+
+Wystawianie offline wymaga certyfikatu offline. Bez niego Opero traktuje tryb jako **Wyłączony**.
+
+## Uzyskanie lub odnowienie certyfikatu [#get-or-renew-a-certificate]
+
+W sekcji **Akcje integracji** jest **Uzyskaj certyfikat KSeF**: zamawia lub odnawia w KSeF certyfikat uwierzytelniający albo certyfikat offline, dla organizacji albo jednej firmy. Naciśnij **Uruchom**, uzupełnij wartości i potwierdź. Polecenie jest śledzone do zakończenia. Akcje wymagają aktywnej integracji („Aktywuj integrację przed uruchomieniem akcji.”).
+
+## Przygotowanie słowników [#prepare-the-dictionaries]
+
+KSeF czyta kody podatkowe z metadanych pozycji słowników (**Zarządzanie** → **Konfiguracja** → **Dane** → **Słowniki**; zobacz [Słowniki](/docs/pl/opero/05-rekordy/slowniki)).
+
+| Słownik | Klucz metadanych | Wartość |
+| --- | --- | --- |
+| Stawki VAT | `ksef_code` | Kod stawki FA(3): `23`, `22`, `8`, `7`, `5`, `0 KR`, `zw`, `np I`, `np II` albo `oo`. Pozycji faktury ze stawką bez poprawnego kodu nie da się wysłać. |
+| Stawki VAT, pozycje zwolnione (`zw`) | `ksef_podstawa_zwolnienia_typ` i `ksef_podstawa_zwolnienia` | Typ podstawy (`a` przepis ustawy, `b` przepis dyrektywy UE, `c` inna podstawa) i treść podstawy prawnej, np. „art. 43 ust. 1 pkt 19 ustawy o VAT”. Faktury `zw` bez niej nie da się wysłać. |
+| Metody płatności | `ksef_forma_platnosci` | Forma płatności KSeF 1-7 (np. 6 dla przelewu). Opcjonalnie: bez niej forma płatności nie trafia na fakturę. |
+
+**Diagnostyka** → **Gotowość mapowania faktur** pokazuje, których kodów jeszcze brakuje.
+
+## Dodanie pozycji menu KSeF [#add-the-ksef-menu-items]
+
+Dwie listy robocze KSeF docierają do członków tylko przez menu firmy. W **Zarządzanie** → **Konfiguracja** → **Interfejs** → **Menu** otwórz menu, naciśnij **Dodaj element nawigacji**, wybierz **Wbudowany element menu** i wskaż **Faktury z KSeF** albo **Zablokowane wysyłki KSeF**. Są dostępne tylko wtedy, gdy księgowość jest dostępna, odpowiedni rodzaj faktur jest włączony, a KSeF przyznany. Zobacz [Konfiguracja menu](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-menu).
+
+Członkowie widzą **Faktury z KSeF** z uprawnieniem `company.costInvoices.read`, a **Zablokowane wysyłki KSeF** z `company.salesInvoices.read`.
+
+## Dodanie reguł [#add-the-rules]
+
+Sam KSeF nie robi nic poza wysyłką na żądanie i zapisaniem pobranych faktur. Resztę budujesz regułami w **Zarządzanie** → **Konfiguracja** → **Logika** → **Reguły** (zobacz [Konfiguracja reguły](/docs/pl/opero/07-automatyzacja/konfiguracja-reguly)):
+
+| Cel | Wyzwalacz | Krok |
+| --- | --- | --- |
+| Zamiana pobranych faktur zakupowych w faktury kosztowe | **KSeF przekazał fakturę zakupu** | **Utwórz fakturę kosztową z KSeF**, opcjonalnie wcześniej **Utwórz kontrahenta z faktury KSeF** |
+| Automatyczna wysyłka faktury | np. wyzwalacz rekordu albo procesu na fakturze sprzedaży | **Wyślij fakturę do KSeF** |
+| Reakcja na odpowiedź | **KSeF przyjął fakturę**, **KSeF odrzucił fakturę** | np. powiadomienie |
+| Pilnowanie faktur offline | **Faktura wystawiona offline**, **Przekroczony termin wysyłki offline** | np. powiadomienie |
+| Pliki PDF | dowolny | **Wygeneruj PDF faktury KSeF**, **Wygeneruj PDF UPO KSeF** |
+
+Inne kroki KSeF: **Pobierz fakturę z KSeF**, **Pobierz faktury z KSeF** (jeden zakres dat, do uzupełniania wstecz) i **Odpytaj metadane faktur KSeF**. Wyzwalacz **KSeF znalazł naszą fakturę wystawioną** służy do uzgadniania; nie importuj takich wierszy jako faktur kosztowych.
+
+Układ faktury sprzedaży może pokazywać blok **Status KSeF**.
+
+## Diagnostyka [#read-diagnostics]
+
+Zakładka **Diagnostyka** pokazuje stan połączenia bez ujawniania danych uwierzytelniających:
+
+| Sekcja | Co pokazuje |
+| --- | --- |
+| **Stan połączenia** | Konfigurację, aktywację, ostatnią weryfikację, wygaśnięcie certyfikatu i certyfikatu offline. |
+| **Przegląd pobierania**, **Konteksty pobierania**, **Przebiegi pobierania** | Stan pobierania, liczniki, harmonogram dla każdego kontekstu poświadczeń i historię pobrań (przechowywaną 90 dni). |
+| **Faktury przychodzące** | Zapisane faktury zakupowe w całej organizacji. |
+| **Wysyłki wychodzące** | Wysyłki do KSeF w całej organizacji, ze statusem i ostatnim błędem. |
+| **Reguły wyzwalane przez KSeF**, **Wykonania reguł KSeF** | Reguły z wyzwalaczem KSeF i ich wykonania. |
+| **Gotowość mapowania faktur** | Brakujące kody VAT, pozycje zwolnione bez podstawy prawnej i niezmapowane metody płatności. |
+
+## Powiązane [#related]
+
+- [KSeF: wysyłanie i odbieranie faktur](/docs/pl/opero/10-integracje/ksef-i-eksport-ksiegowy)
+- [Integracje](/docs/pl/opero/10-integracje/integracje-wprowadzenie)
+- [Konfiguracja księgowości](/docs/pl/opero/09-moduly-gotowe/ustawienia-ksiegowosci)
+- [Faktury sprzedaży](/docs/pl/opero/09-moduly-gotowe/faktury-sprzedazy)
+- [Faktury kosztowe](/docs/pl/opero/09-moduly-gotowe/faktury-kosztowe)
+- [Konfiguracja menu](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-menu)
+- [Konfiguracja reguły](/docs/pl/opero/07-automatyzacja/konfiguracja-reguly)
+- [Słowniki](/docs/pl/opero/05-rekordy/slowniki)

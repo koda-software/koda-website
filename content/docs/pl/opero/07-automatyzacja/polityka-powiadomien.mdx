@@ -1,0 +1,91 @@
+---
+title: "Zasady powiadomień"
+description: "Jak administrator w Zarządzanie → Moduły → Dostarczanie powiadomień decyduje, które typy powiadomień wysyła organizacja, jakimi kanałami (aplikacja, e-mail) i w jakim trybie e-mail, oraz ustawia podsumowania i osobiste preferencje."
+---
+
+Zasady powiadomień decydują, które powiadomienia wysyła Twoja organizacja i jak: w aplikacji, e-mailem, od razu albo w podsumowaniu. Użytkownicy mogą zawęzić te wybory we własnych ustawieniach, ale nigdy ich nie rozszerzą. Ta strona jest dla administratorów; to, co widzą użytkownicy, opisuje strona [Powiadomienia](/docs/pl/opero/07-automatyzacja/powiadomienia-z-regul).
+
+## Zanim zaczniesz [#before-you-start]
+
+| Potrzebujesz | Do czego |
+| --- | --- |
+| `org.notifications.read` | Otwierania **Zasad powiadomień**. |
+| `org.notifications.update` | Zmieniania i zapisywania zasad. |
+
+Dostarczanie powiadomień to obszar platformy: jest zawsze włączony i nie wymaga modułu.
+
+## Gdzie to znaleźć [#where-to-find-it]
+
+**Zarządzanie** → **Moduły** → **Dostarczanie powiadomień** → **Zasady powiadomień** (`/manage/<orgId>/modules/notifications/policy`). Obszar ma dwie karty: **Zasady powiadomień** (siatka typów) i **Ustawienia** (ustawienia e-maili, podsumowań i preferencji dla całej organizacji).
+
+![Siatka zasad powiadomień: każdy typ powiadomienia z przełącznikiem Włączone, kanałami W aplikacji i E-mail oraz wyborem trybu e-mail](/docs/_assets/opero/07-automatyzacja/notification-policy-grid.pl.webp)
+
+## Siatka zasad [#the-policy-grid]
+
+Każdy wiersz to typ powiadomienia z nazwą i kluczem (np. `workflows.task_assigned`). Reguły mogą dodawać własne typy; moduły dodają swoje, gdy są włączone.
+
+| Kolumna | Co robi |
+| --- | --- |
+| **Włączone** | Wyłączone: organizacja w ogóle nie wysyła tego typu. |
+| **W aplikacji**, **E-mail** | Kanały, którymi typ jest wysyłany. Kreska oznacza, że typ nie obsługuje tego kanału. |
+| **Tryb e-mail** | **Domyślne organizacji**, **Bez e-maila**, **Natychmiast** albo **Podsumowanie**. Dostępny tylko przy zaznaczonym **E-mailu**. |
+
+Plakietki przy nazwie typu pokazują jego stałe cechy:
+
+| Plakietka | Znaczenie |
+| --- | --- |
+| **Obowiązkowe** | Typu nie da się wyłączyć, a jego kanał w aplikacji zostaje włączony. Przykład: **Ogłoszenie**. |
+| **Wymaga potwierdzenia** | Użytkownik musi nacisnąć **Potwierdź** przy każdym powiadomieniu tego typu. |
+
+## Zmiana zasad [#change-the-policy]
+
+<Steps>
+<Step>
+Otwórz **Zasady powiadomień**.
+</Step>
+<Step>
+Przy każdym typie, który chcesz zmienić, użyj przełącznika **Włączone**, zaznacz lub odznacz **W aplikacji** i **E-mail** oraz wybierz **Tryb e-mail**.
+</Step>
+<Step>
+Naciśnij **Zapisz zmiany** na pasku na dole. Pasek liczy niezapisane zmiany; po zapisie widzisz „Zapisano zasady powiadomień.”
+</Step>
+</Steps>
+
+Nie można odznaczyć ostatniego kanału typu: „Odznaczenie wszystkich kanałów przywraca ustawienia domyślne typu. Aby całkowicie wyłączyć powiadomienie, użyj przełącznika Włączone.” Nie można też dodać kanału, którego typ domyślnie nie ma: zasady tylko zawężają typ, więc typ wyłącznie w aplikacji, np. **Ktoś zareagował na Twój komentarz**, nigdy nie wysyła e-maila.
+
+## Ustawienia organizacji [#organization-settings]
+
+Karta **Ustawienia** zawiera ustawienia wszystkich powiadomień:
+
+| Ustawienie | Co robi | Domyślnie |
+| --- | --- | --- |
+| **Włącz e-maile powiadomień** | Przełącznik główny: gdy wyłączony, żadne powiadomienie w organizacji nie wygeneruje e-maila, niezależnie od zasad. | Włączone |
+| **Domyślny tryb e-mail** | Tryb e-mail typów ustawionych na **Domyślne organizacji**, które nie mają własnego: `none`, `immediate` albo `digest`. | `immediate` |
+| **Częstotliwość podsumowań** | Jak często zbierane i wysyłane są e-maile z podsumowaniem: `hourly`, `daily` albo `weekly`. | `daily` |
+| **Godzina podsumowania** | Godzina serwera (0-23), o której wysyłane są podsumowania dzienne i tygodniowe. | 7 |
+| **Dni przechowywania powiadomień** | Wiek, po którym powiadomienia są archiwizowane automatycznie. Usuwane są po dwukrotności tego okresu. | 90 |
+| **Zezwól na osobiste preferencje powiadomień** | Czy użytkownicy mogą zawężać kanały poszczególnych typów w **Konto** → **Powiadomienia**. Gdy wyłączone, widzą „Twoja organizacja zarządza ustawieniami powiadomień centralnie.” | Włączone |
+| **Interwał odpytywania licznika (sekundy)** | Jak często aplikacja sprawdza nowe powiadomienia, aby odświeżyć licznik przy dzwonku. | 30 |
+
+## Zasady a ustawienia osobiste [#how-the-policy-meets-personal-settings]
+
+| Co ustawiasz | Co widzi użytkownik w **Konto** → **Powiadomienia** |
+| --- | --- |
+| **Włączone** wyłączone | „Twoja organizacja wyłączyła to powiadomienie.” |
+| Typ **Obowiązkowe** | „Tego powiadomienia nie można wyłączyć.” |
+| Typ krytyczny | „Krytyczne alerty zawsze pojawiają się w aplikacji.” |
+| **Zezwól na osobiste preferencje powiadomień** wyłączone | „Twoja organizacja zarządza ustawieniami powiadomień centralnie.” |
+
+Reguły wysyłają powiadomienia krokiem **Wyślij powiadomienie**, z typem **Powiadomienie automatyzacji** albo typem wybranym w regule. Obowiązują zasady tego typu. Zobacz [Kroki reguły](/docs/pl/opero/07-automatyzacja/akcje).
+
+## Uwagi i ograniczenia [#notes-and-limits]
+
+- Zapisywane są tylko zmienione typy. Typ, którego nigdy nie zmieniono, dalej działa według swoich wbudowanych ustawień domyślnych.
+- Wiadomości Opero o logowaniu, zaproszeniach i haśle nie są powiadomieniami i nie podlegają tym zasadom.
+
+## Powiązane [#related]
+
+- [Powiadomienia](/docs/pl/opero/07-automatyzacja/powiadomienia-z-regul)
+- [Kroki reguły](/docs/pl/opero/07-automatyzacja/akcje)
+- [Konfiguracja reguły](/docs/pl/opero/07-automatyzacja/konfiguracja-reguly)
+- [Konto użytkownika i profil](/docs/pl/opero/11-konto-i-dostep/uzytkownicy-i-konta)

@@ -18,7 +18,7 @@ This page covers signing in to Opero and the **Account** pages, where you set yo
 Open the sign-in page (`/login`), type your email and press **Continue**.
 </Step>
 <Step>
-Type your **Password** and press **Log in**. If your organization signs in through an identity provider, press **Continue with \{provider\}** instead.
+Type your **Password** and press **Log in**. If your organization signs in through an identity provider, press **Continue with \{provider\}** instead (see [Single sign-on](/docs/en/opero/10-integracje/logowanie-jednokrotne)).
 </Step>
 <Step>
 If you have a second step, confirm it: **Use your passkey**, a code from your authenticator app, a code by text message or a recovery code. **Try another way** switches the method. Tick **Remember this browser for \{days\} days** to skip the second step in this browser until then.
@@ -62,14 +62,14 @@ The email cannot be changed on this form, and the phone number is changed throug
 | **Recovery codes** | One-time codes for when no method works. You get them with your first method. The card shows "\{remaining\} of \{total\} codes left"; **Get new codes** cancels the old ones. |
 | **Remembered browsers** | Browsers that skip the second step until they expire. **Forget** removes one, **Forget all** removes all of them. |
 
-Every member can add a second step. Your organization can also make it required; then you set one up at your next sign-in.
+Every member can add a second step. Your organization can also make it required ([Two-step verification](/docs/en/opero/11-konto-i-dostep/weryfikacja-dwuetapowa)); then you set one up at your next sign-in.
 
 If you think someone else used your account, change your password, press **Forget all** under **Remembered browsers**, and tell your administrator, who can sign you out everywhere (see [What an administrator changes](#what-an-administrator-changes)).
 
 ## Notifications and connected apps
 
-- **Notifications** is a grid of notification types with an **In-app** and an **Email** column. You can turn off anything your organization allows, but not turn on what it has disabled; some notifications cannot be turned off. See [Notifications](/docs/en/opero/07-automatyzacja/powiadomienia-z-regul).
-- **Connected apps** lists apps that work in Opero on your behalf, such as AI assistants, with **Disconnect**.
+- **Notifications** is a grid of notification types with an **In-app** and an **Email** column. You can turn off anything your organization allows, but not turn on what it has disabled; some notifications cannot be turned off. See [Notifications](/docs/en/opero/07-automatyzacja/powiadomienia-z-regul); what your organization allows is set in its [notification policy](/docs/en/opero/07-automatyzacja/polityka-powiadomien).
+- **Connected apps** lists apps that work in Opero on your behalf, such as AI assistants, with **Disconnect**. See [Manage connected apps](/docs/en/opero/10-integracje/tokeny-api-i-aplikacje#manage-connected-apps).
 
 ## Don't share an account
 
@@ -77,9 +77,9 @@ Every change in a record's history carries the name of the account that made it.
 
 ## What an administrator changes
 
-These actions are on the administrator's side, in **Manage** → **Organization** → **Members** (`/manage/<orgId>/members`):
+These actions are on the administrator's side, in **Manage** → **Organization** → **Members** (`/manage/<orgId>/members`); see [Set up members and invitations](/docs/en/opero/11-konto-i-dostep/czlonkowie):
 
-- **Add user** invites people by email (up to 25 at once), with their language, organization roles and company access. When the installation allows it, the dialog also has **Create with password**, which creates the account with a temporary password instead of an invitation.
+- **Add user** invites people by email (up to 25 at once), with their language, organization roles and company access. The dialog also has **Create with password**, which creates the account with a temporary password instead of an invitation; it is hidden while the organization requires single sign-on.
 - On a member's page, the **Access** tab changes roles and companies (**Edit roles**, **Add to company**, **Remove from company**). Roles do not change by themselves when your duties change; see [Roles and permissions](/docs/en/opero/11-konto-i-dostep/role-i-uprawnienia).
 - The **Security** tab sends a password reset email, sets a temporary password, resets two-step verification, forgets trusted browsers and signs the member out everywhere.
 - **Deactivate in \{organization\}** ends access at once and revokes the member's API tokens; roles and company access are kept for **Reactivate**. **Remove from \{organization\}** removes the membership; the Opero account stays. Before either, Opero lists the member's open tasks, running workflows and helpdesk tickets to reassign.
@@ -97,3 +97,8 @@ Opero has no substitution or out-of-office setting. Before a longer absence, rea
 - [My tasks](/docs/en/opero/06-procesy-i-zadania/moje-zadania)
 - [Assignments and approvals](/docs/en/opero/06-procesy-i-zadania/przypisania-i-akceptacje)
 - [Notifications](/docs/en/opero/07-automatyzacja/powiadomienia-z-regul)
+- [Set up members and invitations](/docs/en/opero/11-konto-i-dostep/czlonkowie)
+- [Two-step verification](/docs/en/opero/11-konto-i-dostep/weryfikacja-dwuetapowa)
+- [Notification policy](/docs/en/opero/07-automatyzacja/polityka-powiadomien)
+- [API tokens and connected apps](/docs/en/opero/10-integracje/tokeny-api-i-aplikacje)
+- [Single sign-on](/docs/en/opero/10-integracje/logowanie-jednokrotne)

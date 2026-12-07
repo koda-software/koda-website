@@ -1,0 +1,193 @@
+---
+title: "Arrange a form layout"
+description: "How an administrator arranges a form's layout in the layout editor: the block palette, Main and Sidebar regions, block properties, Availability and Show in modes, Form scripts, Version history and Publish, also for built-in module forms."
+---
+
+This page is for organization administrators. Every form owns one layout: the arrangement of fields and blocks on the record page. This page shows how to place blocks, set their properties, limit them to some modes or conditions, attach form scripts and publish the layout. It also covers the forms of built-in modules such as contractors and invoices. The form's own settings and access are on [Set up object forms](/docs/en/opero/05-rekordy/konfiguracja-formularzy).
+
+## Before you start
+
+| You need | For |
+| --- | --- |
+| The **Objects** module | Editing layouts. When your plan does not include it, the menu item shows a padlock. |
+| `org.customModules.update` | Opening and editing the layout of a custom object's form. |
+| `org.settings.read` | Opening a built-in module's form; without `org.settings.update` the editor is read-only. |
+| `org.settings.update` | Editing and publishing a built-in module's form. |
+| `org.settings.create` and `org.settings.update` | **New form** for a built-in module. |
+| `org.settings.delete` | **Archive** a built-in module's variant. |
+
+## Where to find it
+
+- **Custom object forms**: **Manage** → **Configuration** → **Data** → **Custom Modules** → the module → the object → tab **Forms** → the form (`/manage/<orgId>/dynamic-modules/<module>/objects/<object>/forms/<formId>`). The layout editor fills the page; the form's settings sit in the right-hand panel while no block is selected. On a record page, **Edit this layout** in the admin bar opens the same page.
+- **Built-in module forms**: **Manage** → **Modules** → the module → tab **Forms** (`/manage/<orgId>/modules/<key>/layouts`). **Edit layout** on a row opens the editor at `/manage/<orgId>/presentations/<id>`. See [Forms of built-in modules](#forms-of-built-in-modules).
+
+## The editor
+
+![Form layout editor: block palette, toolbar with the region picker and Form scripts, canvas with the selected Tytuł field and its Properties panel; Publish at the bottom](/docs/_assets/opero/05-rekordy/layout-editor-annotated.en.webp)
+
+| Part | What it holds |
+| --- | --- |
+| Palette (left) | **Search blocks…** and the blocks grouped as **Layout**, **Fields**, **Content**, **Data & reports**, **Actions & forms** and **Collaboration**. A field already placed has a check mark ("Already placed in the layout"). |
+| Toolbar | The region selector (**Main** or **Sidebar**), the preview mode (**Edit/Create** or **View**), the screen previews (responsive, mobile, tablet, desktop), **Undo** and **Redo**, the save status (**Saved**, **Unsaved changes**, **Save failed**), the count of errors and warnings, **Version history** and **Form scripts**. |
+| Canvas (middle) | The layout of the selected region. Drag blocks here ("Drop blocks here"). |
+| **Properties** (right) | The settings of the selected block. With nothing selected: "Select a block on the canvas to edit its properties." |
+
+### Regions
+
+| Region | Where it appears on the record |
+| --- | --- |
+| **Main** | The body of the record page. |
+| **Sidebar** | The **General** tab of the side panel, between the workflow section and **Details**. |
+
+Switch the region in the toolbar, then place blocks in it. See [The side panel](/docs/en/opero/05-rekordy/panel-boczny).
+
+## Place blocks
+
+<Steps>
+<Step>
+### Pick the region
+
+In the toolbar choose **Main** or **Sidebar**.
+</Step>
+<Step>
+### Drag a block in
+
+Drag a block from the palette onto the canvas. Use **Search blocks…** to find a field or block by name.
+</Step>
+<Step>
+### Set its properties
+
+Click the block. Its settings open in **Properties**; the path above them ("Selection path") lets you select the block's parents. **Duplicate** copies the block; **Delete** removes it.
+</Step>
+</Steps>
+
+The draft saves by itself: the toolbar shows **Unsaved changes**, then **Saved**. Nobody sees the change until you publish.
+
+### Blocks
+
+| Group | Blocks |
+| --- | --- |
+| **Layout** | **Card** (a titled section), **Columns** (blocks side by side; **Add column**, **Column widths**), **Tabs**, **Separator**. |
+| **Fields** | The object's fields, each with its type. |
+| **Content** | **Heading**, **Block** (a block built in **Manage** → **Configuration** → **Interface** → **Blocks**; see [Set up blocks](/docs/en/opero/05-rekordy/bloki)). |
+| **Data & reports** | **List** (a list from **Configuration** → **Interface** → **Lists**), **SQL list**, **Report**, **Calendar**, **Timesheet**. |
+| **Actions & forms** | **Button**. |
+| **Collaboration** | **Comments**. |
+
+A block whose module is not available stays in the palette with a padlock and cannot be placed.
+
+### Field properties
+
+| Section | Setting | What it does |
+| --- | --- | --- |
+| **Content** | **Label** | Changes the label only in this layout. Empty uses the field's name. |
+| | **Placeholder** | Text shown in an empty input; it is not saved. |
+| | **Help text** | Short guidance shown with the field. |
+| **Appearance** | **Display mode** and others | Depends on the field type, for example **Display mode** for files and relations, **Rows** for long text, **Choices display** (**Checkboxes** or **Dropdown**) for multi-select. |
+| **Behavior** | **Required** | Makes the field required on this form. A field required by the object stays required. |
+| | **Read only** | Shows the field without letting people change it on the create and edit pages. |
+| | **Hide label** | Hides the field's label. |
+| **Availability** | Condition and **Show in modes** | See [Limit a block](#limit-a-block). |
+| Scripts | **Add script** | Attaches a script to the field; see [Form scripts](#form-scripts). |
+
+A relation table (the rows of a subordinate or related object) also has **Allow creating**, **Allow adding existing** and **Allow removing**. Without them the table is read-only on this form. See [Subordinate objects](/docs/en/opero/05-rekordy/obiekty-podrzedne).
+
+### Other block settings
+
+| Block | Settings |
+| --- | --- |
+| **Button** | **Action**: **Open URL** (**Target URL**, a URL or Liquid expression; **Open in** **Same tab** or **Open in new tab**) or **Execute rule** (**Manual rule**: a rule with the Manual trigger). **Button variant**: **Primary button**, **Secondary**, **Ghost**, **Danger**. |
+| **Report** | The report to show. **Show controls** adds filters, rearranging and drill-down; when off, only the table or chart shows, with refresh and export. |
+| **SQL list** | The SQL list to show and its **List parameters**, filled from this page, for example with this record's ID. A parameter left empty is entered by the viewer. |
+| **Block** | The Block to place ("Choose the Block to place."). |
+| **Card**, **Tabs** | **Title**; for tabs, each tab's title and **Default tab**. |
+
+## Limit a block
+
+Every block has the section **Availability** with two settings.
+
+- **Condition.** **Add condition** compares a value with an expected value (**Equals**, **Does not equal**, **Greater than**, **Contains**, **Is empty**, **Is not empty** and others). With several conditions, **Match** **All conditions** or **Any condition**. With no condition the block is "Always available". Conditions are checked on the server when the page loads: "A block that is not available is never sent to the browser". They can use the saved record, the workflow stage and its parameters, and the viewer's roles. Changing a field while editing does not show or hide the block until the page loads again; for that, use a form script.
+- **Show in modes.** Tick **View**, **Edit** or **Create** to show the block only on those pages. With none ticked the block is "Shown in all modes this layout supports." For example, show a list of related records in View and Edit but not in Create, where it would say "Save the record first to see this list."
+
+On the canvas a limited block is marked "Shown conditionally" or "Only in … mode". In the toolbar, the preview mode **Edit/Create** or **View** shows the layout as it looks in that mode.
+
+<Callout type="warn">
+A block hidden by **Availability** or **Show in modes** is not a permission. To keep people from seeing data, use form access and roles.
+</Callout>
+
+## Form scripts
+
+Scripts are written in **Manage** → **Configuration** → **Logic** → **Scripts**; in the layout you attach them.
+
+- **To a field**: select the field, then **Add script** at the bottom of **Properties** and pick the hook, for example "Shows or hides the field based on custom logic.", "Makes the field read-only conditionally.", "Computes the initial value when creating a record." or "Computes the field value from other fields.".
+- **To a button**: hooks that run before or after the button's action.
+- **To the whole form**: **Form scripts** (`</>`) in the toolbar, for example "Validates the whole form before submit." With **Also enforce on the server**, the server runs the script again on every save through this form and refuses a save it rejects.
+
+See [Set up scripts](/docs/en/opero/07-automatyzacja/konfiguracja-skryptow) and [Scripts and code](/docs/en/opero/07-automatyzacja/skrypty-wlasne).
+
+## Publish the layout
+
+<Steps>
+<Step>
+### Check for problems
+
+Fix what the error and warning counts in the toolbar point to; click the count to jump to the first problem.
+</Step>
+<Step>
+### Publish
+
+Press **Publish** and confirm "Publish this layout?": "The published version replaces the current one for everyone using this layout." Unsaved changes are saved first.
+</Step>
+</Steps>
+
+![Publish this layout? confirmation dialog with Cancel and Publish](/docs/_assets/opero/05-rekordy/layout-publish-dialog.en.webp)
+
+**Version history** in the toolbar lists the published and draft versions. **Restore as draft** loads an earlier version into the draft; publish it to bring it back.
+
+If someone else saved a newer draft while you worked, the editor shows "Someone saved a newer draft". **Reload their version** continues from theirs and discards your local changes; **Keep editing** stays on yours.
+
+## Forms of built-in modules
+
+Contractors, invoices, budgets, helpdesk tickets and other built-in records use the same editor.
+
+<Steps>
+<Step>
+### Open the module's forms
+
+**Manage** → **Modules** → the module → tab **Forms**. The table shows **Name**, **Variant key** (**Default** for the organization's default) and **Supported modes**.
+</Step>
+<Step>
+### Edit a layout
+
+Choose **Edit layout** on a row. The editor opens at `/manage/<orgId>/presentations/<id>`. Arrange the blocks and press **Publish**.
+</Step>
+<Step>
+### Add a variant (optional)
+
+**New form** creates a **New view layout variant**: "Creates a copy of the organization default for a specific audience." Give it a **Variant key**, a **Name**, its **Render modes** and the audience. People outside every variant's audience use the organization default.
+</Step>
+</Steps>
+
+On a variant's page, **⋯** has **Edit**, **Edit audience** and **Manage access** (one per mode). **Edit settings** on a row changes the same settings. **Archive** on a row archives a variant ("The variant stops resolving for its audience, who fall back to the organization default. Version history is kept."); the organization default cannot be archived and must keep the View mode.
+
+## Notes and limits
+
+- A field the object requires cannot be removed from the layout: "\"\{label\}\" is required and cannot be removed from the layout."
+- Fields added to the object later are not placed in existing layouts. Drag them in from **Fields** and publish.
+- The layout of a form an extension installed is read-only.
+- A member with view access only sees "You have view access only - editing is disabled."
+- Publishing changes the record pages of everyone using the form at once.
+
+## Related
+
+- [Set up object forms](/docs/en/opero/05-rekordy/konfiguracja-formularzy)
+- [Form layout](/docs/en/opero/05-rekordy/uklady-formularzy)
+- [Extra elements on the form](/docs/en/opero/05-rekordy/komponenty-ukladu)
+- [The side panel](/docs/en/opero/05-rekordy/panel-boczny)
+- [Set up blocks](/docs/en/opero/05-rekordy/bloki)
+- [Set up lists](/docs/en/opero/04-listy-rekordow/konfiguracja-list)
+- [Set up SQL lists](/docs/en/opero/04-listy-rekordow/konfiguracja-list-sql)
+- [Set up reports](/docs/en/opero/08-raporty-i-dokumenty/konfiguracja-raportow)
+- [Set up a rule](/docs/en/opero/07-automatyzacja/konfiguracja-reguly)
+- [Set up scripts](/docs/en/opero/07-automatyzacja/konfiguracja-skryptow)
+- [Drafts and publishing](/docs/en/opero/11-konto-i-dostep/wersje-robocze-i-publikacja)

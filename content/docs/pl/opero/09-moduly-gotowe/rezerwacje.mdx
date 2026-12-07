@@ -1,0 +1,123 @@
+---
+title: "Rezerwacje"
+description: "Konfiguracja i używanie kalendarzy rezerwacji: tworzenie kalendarza w Zarządzaniu, źródła wydarzeń (rekordy, zadania procesów, faktury, zgłoszenia helpdesk, święta), tory, widoki, podpowiedzi o konfliktach i osobiste linki do kalendarza, umieszczenie na stronie oraz rezerwowanie, przenoszenie i szukanie wolnych terminów."
+---
+
+Kalendarz rezerwacji pokazuje we wspólnym kalendarzu rekordy z datami, na przykład rezerwacje, wizyty albo terminy umów. Użytkownicy mogą przenosić wydarzenia, tworzyć nowe w pustym miejscu i szukać wolnego czasu. Ta strona opisuje konfigurację kalendarza w Zarządzaniu, udostępnienie go na stronie i pracę w nim.
+
+## Zanim zaczniesz [#before-you-start]
+
+| Potrzebujesz | Do czego |
+| --- | --- |
+| Modułu Rezerwacje | Wszystkiego, co opisuje ta strona. Bez niego ekrany kalendarzy pokazują stronę z kłódką. |
+| `org.calendars.read` | Oglądania kalendarzy w Zarządzaniu. |
+| `org.calendars.create`, `org.calendars.update`, `org.calendars.delete` | Tworzenia, zmiany i archiwizowania kalendarzy. |
+| Obiektu z polami daty | Kalendarz pokazuje rekordy; ich obiekt potrzebuje pola daty lub daty z godziną. Zobacz [Konfiguracja pól](/docs/pl/opero/05-rekordy/konfiguracja-pol). |
+
+## Gdzie to znaleźć [#where-to-find-it]
+
+| Ekran | Gdzie |
+| --- | --- |
+| Kalendarze | **Zarządzanie** → **Moduły** → **Rezerwacje** (`/manage/<orgId>/calendars`) |
+| Kalendarz | `/manage/<orgId>/calendars/<calendarId>` |
+| W obszarze roboczym | Blok **Kalendarz** na stronie, dostępnej z menu firmy. |
+
+## Tworzenie kalendarza [#create-a-calendar]
+
+<Steps>
+<Step>
+W **Rezerwacje** naciśnij **Nowy kalendarz**.
+</Step>
+<Step>
+Wpisz **Nazwa**, **Klucz** (małe litery, cyfry i podkreślenia; nie można go później zmienić) i opcjonalnie **Opis**, potem naciśnij **Utwórz**. Kalendarz działa od razu i pozostaje pusty, dopóki nie dodasz źródła.
+</Step>
+<Step>
+W edytorze kalendarza, w sekcji **Źródła wydarzeń**, naciśnij **Dodaj źródło** i skonfiguruj je (niżej).
+</Step>
+<Step>
+Ustaw potrzebne widoki, tory i podpowiedzi, potem naciśnij **Zapisz zmiany**.
+</Step>
+</Steps>
+
+Sekcje edytora to **Ogólne**, **Źródła wydarzeń**, **Tory**, **Widoki i wygląd**, **Podpowiedzi o konfliktach**, **Panel boczny** i **Udostępnianie**. W nagłówku są **Zarządzaj dostępem** i **Archiwizuj kalendarz**; zarchiwizowany kalendarz znika z osadzonych widoków.
+
+![Edytor kalendarza: lista sekcji i sekcja Źródła wydarzeń z jednym źródłem (Umowy) i przyciskiem Dodaj źródło](/docs/_assets/opero/09-moduly-gotowe/calendar-editor-sources.pl.webp)
+
+## Dodawanie źródła wydarzeń [#add-an-event-source]
+
+Kalendarz ma najwyżej 8 źródeł. Każde ma własne rekordy, daty i kolor. Okno źródła pyta:
+
+| Pytanie | Ustawienia |
+| --- | --- |
+| Skąd pochodzą jego wydarzenia? | **Rodzaj źródła**: **Rekordy** (wybranego obiektu własnego), **Zadania procesów**, **Wpisy czasu pracy**, **Faktury sprzedaży**, **Faktury kosztowe**, **Święta państwowe**, **Kontrahenci**, **Budżety**, **Zgłoszenia helpdesk** albo **Terminy SLA**. |
+| Które daty umieszczają rekord w kalendarzu? | **Początek wydarzenia** i **Koniec wydarzenia** (albo **Bez końca**). Oba muszą być datami albo oba datami z godziną. |
+| Jak wygląda wydarzenie? | **Tytuł wydarzenia** (kliknij pola, aby je dodać), **Kolor wg** (**Stały kolor**, **Wartość pola**, **Etap procesu**), **Pokaż jako** (**Zwykłe wydarzenie**, **Podświetlenie tła**, **Dostępność**), pola **Karta podglądu** i **Plakietki**, na przykład „VIP”. |
+| Czyje to wydarzenia i w którym torze? | **Pole osoby** (pole wskazujące użytkownika) i **Pole toru**. |
+| Co można zmienić, przeciągając? | **Zmiany z kalendarza**: **Przenoszenie**, **Zmiana długości**, **Przenoszenie między torami**, **Tworzenie w pustym miejscu**. |
+| Które rekordy pokazuje? | **Filtry rekordów**; najwyżej 25 warunków we wszystkich źródłach. |
+| Jego stały klucz i stan początkowy w legendzie. | **Etykieta źródła**, **Kolor źródła**, **Uwzględnij w Moich**, **Domyślnie widoczne**. |
+
+Dalsze opcje źródła:
+
+- **Rekordy bez terminu**: rekordy bez daty początku pojawiają się na karcie **Niezaplanowane** i przeciąga się je na kalendarz. Wymaga **Przenoszenie**.
+- **Bloki zajętości**: **Pokazuj cudze rekordy jako zajęte**, gdy członkowie widzą tylko własne rekordy; oglądający widzą zajęty czas bez szczegółów.
+- **Kontekst rekordu**: gdy kalendarz jest na stronie kontrahenta, budżetu lub faktury, pokazuje tylko wydarzenia powiązane z tym rekordem.
+- Źródło wyświetlane jako **Podświetlenie tła** może mieć włączone **Blokuje czas**: wydarzenia na nim dostają podpowiedź „Czas zablokowany”.
+
+## Widoki i wygląd [#views-and-display]
+
+| Ustawienie | Do czego służy |
+| --- | --- |
+| **Dostępne widoki** | **Miesiąc**, **Tydzień**, **Dzień**, **Agenda**, a z torami **Tory (dzień)**, **Tory (tydzień)**, **Oś czasu (dzień)**, **Oś czasu (tydzień)**, **Oś czasu (miesiąc)**. |
+| **Domyślny widok kalendarza** | Jeden z dostępnych widoków. |
+| **Pierwszy dzień tygodnia**, **Dni tygodnia**, **Widoczne godziny** | Siatka kalendarza. |
+| **Przedział kalendarza w minutach** | 5, 10, 15, 30 albo 60. |
+| **Kalendarz roboczy** | Godziny otwarcia, święta i dni zamknięte; czas poza nim jest zacieniony i oznaczany przy rezerwacji. Zobacz [Kalendarze robocze](/docs/pl/opero/06-procesy-i-zadania/kalendarze-robocze). |
+| **Czyje wpisy są widoczne** | **Tylko wpisy oglądającego**, **Wpisy wszystkich** albo **Wybiera użytkownik**. |
+| **Pokaż filtr osób** | Pozwala oglądającym filtrować według osób. |
+
+## Tory i podpowiedzi o konfliktach [#lanes-and-conflict-hints]
+
+**Tory** dzielą widoki torów i osi czasu na kolumny lub wiersze według **Osoby**, **Opcji** (pola wyboru) albo **Rekordu**. Włącz **Używaj torów**, wybierz **Tory według**, potem opcjonalnie ogranicz tory osób do **Role**, ustaw **Kolejność**, **Pokazuj puste tory** i to, co dzieje się z **Wydarzenia bez toru**. Źródło bez pola toru nie jest pokazywane w widokach torów i osi czasu.
+
+**Podpowiedzi o konfliktach** wskazują **Podwójna rezerwacja** (dwa wydarzenia na tym samym torze w tym samym czasie), wydarzenia w **Czas zablokowany** i wydarzenia **Poza godzinami pracy**. Każda jest **Wyłączone** albo **Podpowiedź**; podpowiedź nigdy nie blokuje zmiany.
+
+## Panel boczny i udostępnianie [#side-panel-and-sharing]
+
+- **Panel boczny** dodaje karty **Niezaplanowane** (rekordy czekające na termin) i **Do zrobienia** (otwarte zadania procesów przypisane do oglądającego, dotyczące rekordów kalendarza).
+- **Udostępnianie**: **Osobiste linki do kalendarza** pozwalają oglądającym subskrybować kalendarz w Google Calendar, Outlooku lub Apple Calendar prywatnym linkiem. Link obejmuje 30 dni wstecz i 180 dni naprzód i pokazuje tylko to, co może zobaczyć jego właściciel.
+
+## Udostępnienie użytkownikom [#make-it-available]
+
+<Steps>
+<Step>
+Przez **Zarządzaj dostępem** wybierz firmy i osoby, które widzą kalendarz (zobacz [Firmy i zasoby](/docs/pl/opero/11-konto-i-dostep/firmy-i-zasoby)).
+</Step>
+<Step>
+Dodaj do strony blok **Kalendarz** i wybierz w nim ten kalendarz ([Konfiguracja stron](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-stron)). Blok może być też w układzie rekordu.
+</Step>
+<Step>
+Dodaj stronę do menu firmy ([Konfiguracja menu](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-menu)).
+</Step>
+</Steps>
+
+## Praca w kalendarzu [#work-in-the-calendar]
+
+- Widoki przełączasz na pasku narzędzi. **Czyje wpisy** przełącza między **Moje** i **Wszyscy**, gdy kalendarz pozwala wybierać; bez uprawnienia do odczytu wszystkich rekordów kalendarz pokazuje tylko twoje.
+- **Filtruj według osób** i legenda **Źródła kalendarza** zawężają to, co widać.
+- **Znajdź termin**: wybierz **Czas trwania**, a Opero pokaże wolne terminy w tym tygodniu, z podziałem na tory.
+- Przeciągnij wydarzenie, aby je przenieść, albo jego krawędź, aby zmienić długość, gdy źródło na to pozwala. Komunikat pozwala cofnąć zmianę. Zmiana może zostać odrzucona, na przykład „Ten rekord jest zablokowany na obecnym etapie.”
+- Zaznacz puste miejsce, aby utworzyć tam rekord; przy kilku źródłach Opero pyta „Co chcesz dodać?”
+- Wskaż wydarzenie, aby zobaczyć kartę podglądu; **Otwórz** otwiera rekord.
+- Konflikty są oznaczone jako **Podwójna rezerwacja**, **Nieobecność** albo **Poza godzinami pracy**.
+- **Widoki** → **Zapisz jako nowy widok…** zachowuje bieżący widok w **Moje widoki**.
+- **Subskrybuj** tworzy twój osobisty link (**Utwórz link**, **Kopiuj link**, **Wygeneruj nowy link**, **Unieważnij link**). Skopiuj go od razu: jest pokazywany tylko raz.
+
+## Powiązane [#related]
+
+- [Kalendarze robocze](/docs/pl/opero/06-procesy-i-zadania/kalendarze-robocze)
+- [Strony własne](/docs/pl/opero/03-poruszanie-sie-po-systemie/strony-wlasne)
+- [Konfiguracja stron](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-stron)
+- [Firmy i zasoby](/docs/pl/opero/11-konto-i-dostep/firmy-i-zasoby)
+- [Procesy: wprowadzenie](/docs/pl/opero/06-procesy-i-zadania/procesy-wprowadzenie)
+- [Lista, podgląd, tablica i kalendarz](/docs/pl/opero/04-listy-rekordow/widoki-listy)

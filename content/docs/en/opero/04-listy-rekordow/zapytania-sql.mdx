@@ -1,0 +1,109 @@
+---
+title: "SQL queries"
+description: "Create, test and maintain saved SQL queries in Manage → Configuration → Data → SQL queries: the SQL, its parameters, validation, running it on a company's data, and the SQL lists, reports, select fields, blocks, rules and scripts that use it."
+---
+
+A **saved query** is a named SQL statement with parameters, stored in the organization. SQL lists, reports, select fields, page counters, blocks, rules and scripts use it by reference instead of holding their own SQL. This page covers creating a query, writing its SQL and parameters, testing it, and changing or deleting it safely.
+
+## Before you start
+
+| You need | For |
+| --- | --- |
+| The `queries` module | SQL queries. When the plan does not include it, the menu item shows a padlock. |
+| `org.savedQueries.read` | Opening **SQL queries**, a query's page and **Execute query**. |
+| `org.savedQueries.create` | **New query** and **Validate**. |
+| `org.savedQueries.update` | **Edit**. |
+| `org.savedQueries.delete` | **Delete**. |
+
+## Where to find it
+
+**Manage** → **Configuration** → **Data** → **SQL queries** (`/manage/<orgId>/queries`). The table shows each query's **Key**, **Name**, **Description**, **Parameters** and **Updated**, with **Search queries…** above it. Clicking a query opens its page at `/manage/<orgId>/queries/<queryId>` with the sections **SQL Query** and **Parameters** and the **Execute query** panel. The header has **Edit** and **Delete**; the ⋯ menu has **Performance** for members with `org.diagnostics.read`.
+
+## Create a query
+
+![New Query dialog with key, name, a SELECT with one parameter, the parameter row and the Validate button showing Valid](/docs/_assets/opero/04-listy-rekordow/query-dialog.en.webp)
+
+<Steps>
+<Step>
+### Open the dialog
+
+On **SQL queries**, press **New query**. The **New Query** dialog opens.
+</Step>
+<Step>
+### Name it
+
+Enter the **Key** and the **Name**, and optionally a **Description**. The key is the query's identifier, for example in the rule step **Run query**; it cannot be changed after creation.
+</Step>
+<Step>
+### Write the SQL
+
+Write one statement in **SQL Query**. The editor suggests tables, their columns and your parameters as you type. See [Writing the SQL](#writing-the-sql).
+</Step>
+<Step>
+### Declare the parameters
+
+Under **Parameters**, press **Add parameter** for each `:name` the SQL uses and set its **Name**, **Type** (`string`, `number`, `date`, `uuid` or `boolean`), **Required** and an optional **Description**.
+</Step>
+<Step>
+### Validate and create
+
+Press **Validate**. **Valid** means Opero accepts the SQL; otherwise **Validation errors** lists each problem with its line and column. Then press **Create**. The query is live for everything that uses it as soon as it is saved: there is no draft.
+</Step>
+</Steps>
+
+If the database plan suggests the query could be slow on large data, you see "This query may be slow" with the reasons. You can still save it.
+
+## Writing the SQL
+
+| Rule | Details |
+| --- | --- |
+| One statement | No statement stacking. |
+| Reading or writing | A `select` or `with` statement reads data. A single `insert`, `update` or `delete` writes data. Opero decides the kind from the SQL. |
+| What a writing query may change | Records of custom objects, budget tables and custom field values. Other built-in tables, including invoices, can only be read. |
+| Tables | Only the tables and columns the editor offers. Custom object tables have generated names; take them from the suggestions. |
+| Parameters | Write `:name` in the SQL and declare every parameter you use; every declared parameter must be used. Cast each one, for example `:ownerId::uuid` or `:status::text`. |
+| Optional parameters | An omitted optional parameter is null. Write null-aware conditions such as `(:status::text is null or t.status = :status::text)`. |
+| Translatable fields | The SQL returns the source-language value. Use `i18n(column, column__i18n, :locale::text)` to get a translation. |
+| Order | For anything people see, add `order by` with a stable tie-breaker, such as `order by t.name, t.id`. |
+
+A writing query changes rows directly: it does not run rules, workflows or record history. Use it for an editable SQL list or a deliberate data fix, not as a replacement for a rule.
+
+## Test a query
+
+![Saved query page: SQL, Parameters and the Execute query panel with the record id, the company context and a one-row result](/docs/_assets/opero/04-listy-rekordow/query-execute.en.webp)
+
+1. Open the query and expand **Execute query**.
+2. Enter the parameter values. Required ones are marked with an asterisk.
+3. Choose the company in **Company context**: the query runs on that company's data.
+4. Press **Execute**. The result shows the rows and their count, or "Query returned no rows."
+
+Validation proves that the SQL is acceptable; only a run shows that it returns the right rows. Test a query before you point a list or report at it.
+
+## Where queries are used
+
+| Used by | How |
+| --- | --- |
+| [SQL lists](/docs/en/opero/04-listy-rekordow/konfiguracja-list-sql) | A reading query provides the rows; an editable list also uses a writing query. |
+| [Reports](/docs/en/opero/08-raporty-i-dokumenty/konfiguracja-raportow) | A reading query is the report's data source. |
+| [Select fields](/docs/en/opero/05-rekordy/pola-wyboru-i-slowniki) | The option source **SQL Query** takes the choices from a query. |
+| Pages | A Counter block shows a value from a query; see [Set up pages](/docs/en/opero/03-poruszanie-sie-po-systemie/konfiguracja-stron). |
+| [Blocks](/docs/en/opero/05-rekordy/bloki) | A block can show a list from a query. |
+| [Rules](/docs/en/opero/07-automatyzacja/akcje) | The step **Run query** runs a query by its key. |
+| [Scripts](/docs/en/opero/07-automatyzacja/konfiguracja-skryptow) | Scripts can read through saved queries. |
+
+## Change or delete a query
+
+- **Edit** opens **Edit Query**. You can change everything except the key; press **Save changes**.
+- Renaming a result column, removing a parameter or making an optional parameter required can break the lists, reports and other places that use the query, even when the SQL still validates. Prefer adding, or create a new query.
+- **Delete** asks for confirmation; a deleted query cannot be restored. While an active SQL list, report or block uses the query, it cannot be deleted: the dialog lists them, and you point them at another query or delete them first. Archived SQL lists and reports that hold it are deleted with it. Pages whose Counter blocks use the query are listed as a warning; after the delete those blocks show an error. Rules and scripts that call the query by key are not checked, so look for them yourself.
+- Queries installed by an extension are read-only. **Copy to own** in the ⋯ menu makes an editable copy owned by your organization.
+
+## Related
+
+- [Set up SQL lists](/docs/en/opero/04-listy-rekordow/konfiguracja-list-sql)
+- [SQL lists](/docs/en/opero/04-listy-rekordow/listy-wlasne)
+- [Set up reports](/docs/en/opero/08-raporty-i-dokumenty/konfiguracja-raportow)
+- [Select fields](/docs/en/opero/05-rekordy/pola-wyboru-i-slowniki)
+- [Set up blocks](/docs/en/opero/05-rekordy/bloki)
+- [Rule steps](/docs/en/opero/07-automatyzacja/akcje)
+- [Languages and content versions](/docs/en/opero/11-konto-i-dostep/jezyki-i-lokalizacja)

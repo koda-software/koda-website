@@ -1,0 +1,78 @@
+---
+title: "API tokens and connected apps"
+description: "Give another system or an AI assistant access to Opero: create company API tokens for the REST API, connect an AI assistant over MCP from Account → Connected apps, approve the OAuth consent, and disconnect apps."
+---
+
+Opero gives outside programs access in two ways. A **company API token** lets a system, such as accounting software or a script, call the Opero REST API for one company. A **connected app**, such as an AI assistant using MCP, works in Opero on your behalf after you sign in and approve it, with no token to copy. This page covers both and how to take access away.
+
+## Before you start
+
+| You need | For |
+| --- | --- |
+| `company.apiTokens.update` in the company | Creating, editing and revoking that company's API tokens. Without it the page says "You do not have permission to manage company API tokens." |
+| A signed-in Opero account | Connecting an app to your own account. |
+| A licence that allows MCP access | Connecting an AI assistant. Otherwise **Connected apps** says "The license does not currently allow MCP access. Connected apps stay listed so you can disconnect them." |
+
+## Where to find it
+
+| What | Where |
+| --- | --- |
+| Company API tokens | User menu → **Company settings** → **Company API tokens** → **Open settings** (`/dashboard/<company>/settings/api-tokens`). In the company settings navigation it is **API Tokens**. |
+| Connected apps | User menu → **Account** → **Connected apps** (`/dashboard/<company>/account/connected-apps`). |
+| A member's tokens (for administrators) | **Manage** → **Organization** → **Members** → the member → **Security**. |
+
+## Create a company API token
+
+<Steps>
+<Step>
+On **Company API tokens**, press **Create token**.
+</Step>
+<Step>
+Enter a **Token name**, choose its permissions (at least one) and set **Expires in days**, or choose **Never expires**.
+</Step>
+<Step>
+Copy the token from the dialog: it is shown only once. Press **Copy to clipboard**, store it safely, then press **I’ve saved it**.
+</Step>
+</Steps>
+
+The token works only with the data of the company it was created in. The **Connection details** card shows the **REST API base URL**. The token list shows when each token was **Last used** and when it **Expires**; **Edit token** changes a token and **Revoke** stops it at once (this cannot be undone).
+
+How to send the token and make a first request is in [Getting Started](/docs/en/getting-started); the operations are in the [API reference](/docs/en/api).
+
+A token stops working when its author is deactivated in the organization: the member's **Security** tab in Manage lists their tokens with "Deactivating \{name\} revokes these tokens."
+
+A company API token can also be given access to a shared mailbox; see [E-mail accounts](/docs/en/opero/10-integracje/konta-e-mail).
+
+## Connect an AI assistant
+
+<Steps>
+<Step>
+Open **Account** → **Connected apps**. Next to **AI assistant** ("Claude, Codex, Cursor and other assistants that support MCP"), press **Connect**.
+</Step>
+<Step>
+The dialog **Connect an AI assistant** shows the **MCP server URL** and a tab for each assistant: **Claude.ai**, **Claude Code**, **Codex**, **Cursor**. Follow the steps on your assistant's tab: add the URL as a custom connector (Claude.ai), run the command shown (Claude Code, Codex) or add the server entry (Cursor).
+</Step>
+<Step>
+When the assistant opens Opero in the browser, sign in. The page **Authorize \{app\}** shows what the app gets: **Full account access** ("Acts as you, with your permissions") and **Organization access** (your organizations; access extends to organizations you join later). Press **Authorize \{app\}** to approve, or **Cancel**.
+</Step>
+</Steps>
+
+An app marked **Unverified** shows "Only continue if you started this connection yourself." Authorize only a connection you started.
+
+![Connect an AI assistant dialog with the MCP server address and the Claude.ai, Claude Code, Codex and Cursor tabs](/docs/_assets/opero/10-integracje/connect-ai-assistant.en.webp)
+
+## Manage connected apps
+
+**Connected apps** lists **Apps with access to Opero**; opening an app shows **Connected on**, **Last activity** and **Access expires**. The page also lists your connections to other services that send data to Opero. Only you see and change these connections.
+
+To take access away, open the app, press **Disconnect** and confirm. The app loses access to Opero at once; you can connect it again at any time.
+
+An assistant acts with your permissions, so it can do in Opero only what you can do.
+
+## Related
+
+- [Getting Started](/docs/en/getting-started)
+- [User account and profile](/docs/en/opero/11-konto-i-dostep/uzytkownicy-i-konta)
+- [Integrations](/docs/en/opero/10-integracje/integracje-wprowadzenie)
+- [E-mail accounts](/docs/en/opero/10-integracje/konta-e-mail)
+- [Roles and permissions](/docs/en/opero/11-konto-i-dostep/role-i-uprawnienia)

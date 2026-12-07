@@ -1,0 +1,110 @@
+---
+title: "Monitoring: logs, security history, performance"
+description: "Where an administrator checks what happened in the organization: Manage → Monitoring → Logs (activity across the organization), Security history (admin actions on people's accounts) and Performance diagnostics (response times and the configuration that costs the most time)."
+---
+
+This page is for organization administrators. The **Monitoring** menu in **Manage** has three read-only screens: **Logs** shows what happened in the organization, **Security history** shows what administrators did to people's accounts, and **Performance diagnostics** shows where time goes and which part of your configuration is slow or failing.
+
+## Before you start
+
+| You need | For |
+| --- | --- |
+| `org.activityEvents.read` | **Logs**. |
+| `org.securityAudit.read` | **Security history**. |
+| `org.diagnostics.read` | **Performance diagnostics** and the **Performance** item on configuration pages. |
+| `org.companyData.readAll` | The per-company breakdown in **Performance diagnostics**, and traces from companies you are not a member of. |
+| `org.rules.read` | Links from log entries to the rules that made them. |
+
+No module is needed.
+
+## Where to find it
+
+| Menu item | Page heading | URL |
+| --- | --- | --- |
+| **Manage** → **Monitoring** → **Logs** | **Logs** ("Activity across this organization") | `/manage/<orgId>/activity-logs` |
+| **Manage** → **Monitoring** → **Security history** | **Security history** | `/manage/<orgId>/security-audit` |
+| **Manage** → **Monitoring** → **Performance diagnostics** | **Performance** | `/manage/<orgId>/performance` |
+
+Each menu item shows only with its permission.
+
+## Logs
+
+**Logs** lists activity events from the whole organization, newest first: record changes, workflow and configuration activity, automation, integrations, communication, permissions and sign-ins.
+
+| Column | What it shows |
+| --- | --- |
+| **Occurred at** | When it happened. |
+| **Event type** | What happened. |
+| **Event category** | For example **Record activity**, **Workflow activity**, **Configuration activity**, **Automation activity**, **Integration activity**, **Communication**, **Permission**, **Authorization**, **Visit**, **System activity**. |
+| **Actor** | Who or what did it: a person, a rule, an integration. |
+| **Channel** | How it came in, for example **Web**, **MCP** or **External API**. |
+| **Activity subject** | The record or item it concerns. |
+| **Change summary** | How many fields changed. |
+
+<Steps>
+<Step>
+Narrow the list with the filter row under the headers (a date or period, event type, category, actor, channel) or with **Filter**.
+</Step>
+<Step>
+Click a row. **Activity details** shows **Changes** field by field (**Before** and **After**), the **Related records** and the **Access method**. **Previous event** and **Next event** move through the list.
+</Step>
+<Step>
+To keep a view, use **Layouts** and **New layout**; **Display** chooses the columns. These work as on record lists; see [Record list](/docs/en/opero/04-listy-rekordow/lista-rekordow).
+</Step>
+</Steps>
+
+![Activity details dialog of an SLA breached event: event type, subject, time, actor and company, with Technical details to expand](/docs/_assets/opero/11-konto-i-dostep/activity-logs.en.webp)
+
+The history of one record is also on the record: ⋯ → **Changes history**; see [Record change history](/docs/en/opero/05-rekordy/historia-zmian). One member's activity is on their member page → **Activity**.
+
+## Security history
+
+**Security history** lists "Sensitive actions on people in this organization, who took them and when".
+
+| Column | What it shows |
+| --- | --- |
+| **Event time** | When it happened. |
+| **Action** | For example **Added to the organization**, **Organization roles changed**, **Company roles changed**, **Account deactivated**, **Temporary password issued**, **Two-step verification reset**, **Signed out everywhere**, **Invitation created**, **Work handed over**, or a single sign-on event. |
+| **Done by** | The administrator, or **Automatic process**. |
+| **Affected** | The person the action concerned. |
+| **Action result** | **Success**, **Denied**, **Did not complete** or **Attempted**. |
+
+The same events for one person are on their member page → **Activity** → **Changes to this account**. The actions themselves are described on [Set up members and invitations](/docs/en/opero/11-konto-i-dostep/czlonkowie).
+
+## Performance diagnostics
+
+Opero measures every request, MCP call, background job and scheduled run, and attributes the time to the configuration that ran in it: rules and their steps, scripts, saved queries, SQL lists, reports, custom blocks, layouts, document templates, workflow transitions, calendar sources and custom object operations.
+
+The page **Performance** ("Response times and work in your organization's configuration.") has four tabs and a time range control: **1 hour**, **6 hours**, **24 hours**, **7 days** (the default), **30 days** or a **Custom range** of up to 90 days. On **Overview** you can also compare with the previous period.
+
+| Tab | URL | What it shows |
+| --- | --- | --- |
+| **Overview** | `/manage/<orgId>/performance` | **Needs your attention**; **HTTP requests**, **HTTP p95**, **HTTP error rate** and **Time in your configuration**; **Where the time goes**, a chart that splits the time into **Your configuration**, **External** and **Platform** (**Chart view** also offers **Requests** and **Response time**); **Your heaviest configuration**; **Company breakdown** (with `org.companyData.readAll`). |
+| **Configuration** | `.../performance/configuration` | Each configuration item with **Item executions**, **Outer wall time**, **Execution sum**, **Self time** and **Limit hits**. Click one for **Customization detail**, with its **Published versions** and **Show traces for this item**. |
+| **Traces** | `.../performance/traces` | Single runs kept as samples, with **Capture time**, **Elapsed time** and **Capture reason**: **Slow**, **Failed**, **Baseline** (a normal run for comparison) or **Captured**. A sample shows the **Execution waterfall**, the **Configuration step** that took the time and, for your own saved queries, **Show SQL**. |
+| **Issues** | `.../performance/issues` | **Findings** (problems found in your configuration, with what to change) and **Limit hits** (runs that hit or came close to a limit). The tab shows the number of open findings. |
+
+![Performance Overview: the section tabs, the period control, Needs your attention, the HTTP signal tiles and the Where the time goes chart](/docs/_assets/opero/11-konto-i-dostep/performance-overview.en.webp)
+
+How to read it:
+
+- High **Your configuration** time means your configuration is the cost: open **Configuration** and sort by time.
+- High **External** time means outbound calls (integrations, webhooks, calendar sources) dominate.
+- High **Platform** time with little configuration time is not fixable through configuration: report it with the time range.
+- Outer wall time includes what an item calls; self time is the item's own work. A rule with high outer time but low self time is slow because of what it calls.
+
+Detail is kept per minute for 48 hours, per hour for 14 days and per day for 90 days, so pick a recent range for traces.
+
+### Performance of one item
+
+On a rule, script, saved query, SQL list, report or object page, the ⋯ menu has **Performance**. It opens **Performance of this item**: **Runs per day**, **Failed runs**, **Response time p95**, the **Slowest steps**, and **Show traces**, **Show limit hits** and **Open in Performance**.
+
+Why a single rule run failed is in the rule's executions; see [Testing and diagnosing rules](/docs/en/opero/07-automatyzacja/testowanie-regul).
+
+## Related
+
+- [Set up members and invitations](/docs/en/opero/11-konto-i-dostep/czlonkowie)
+- [Two-step verification](/docs/en/opero/11-konto-i-dostep/weryfikacja-dwuetapowa)
+- [Record change history](/docs/en/opero/05-rekordy/historia-zmian)
+- [Testing and diagnosing rules](/docs/en/opero/07-automatyzacja/testowanie-regul)
+- [Reporting problems](/docs/en/opero/11-konto-i-dostep/diagnostyka-i-zgloszenia)

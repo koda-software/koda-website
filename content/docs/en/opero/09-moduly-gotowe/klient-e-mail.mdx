@@ -1,0 +1,113 @@
+---
+title: "E-mail client"
+description: "Read and send company e-mail in Opero: the Mail screen with shared mailboxes, folders and views, conversations, replying and composing with undo, drafts, and linking a conversation to records."
+---
+
+The e-mail client shows the company's shared mailboxes inside Opero. You read conversations, reply, write new messages and link a conversation to records such as a contractor or an invoice. This page covers the Mail screen, reading, writing and linking. The mailboxes themselves are connected by an administrator.
+
+## Where to find it
+
+| What | Where |
+| --- | --- |
+| The mailbox | The **Inbox** item in the company menu. It opens the **Mail** screen at `/dashboard/<company>/modules/email-client`. |
+| A conversation | `/dashboard/<company>/modules/email-client/thread/<id>`. |
+
+The e-mail client has no item of its own in Opero's built-in navigation: you reach it through the **Inbox** item, which an administrator adds in **Manage** → **Configuration** → **Interface** → **Menus** as a **Built-in item** (see [Set up menus](/docs/en/opero/03-poruszanie-sie-po-systemie/konfiguracja-menu)).
+
+| You need | For |
+| --- | --- |
+| The E-mail client module | Everything on this page. |
+| `company.email.read` | Opening the mailbox and reading mail. |
+| `company.email.send` | **Reply**, **Reply all**, **Forward** and new messages. |
+| `company.email.manage` | Read and unread, flags, labels, moving and archiving, linking records, splitting conversations. |
+| `company.email.deleteRemote` | **Delete from mail server**. |
+
+The mailbox shows the shared e-mail accounts the organization has made available in your company. With none, the screen says "No mail account is available for this company. Ask an organization administrator to configure and share one." An administrator connects and shares accounts as described in [E-mail accounts](/docs/en/opero/10-integracje/konta-e-mail).
+
+## The Mail screen
+
+![The Mail screen: the folder rail with mail accounts, the conversation list and New message (message contents blurred)](/docs/_assets/opero/09-moduly-gotowe/mail-screen.en.webp)
+
+| Part | What it holds |
+| --- | --- |
+| Folder rail | **Mail accounts**, **All inboxes**, **Inbox**, the views **All mail**, **Unread**, **Flagged**, **With attachments** and **Drafts**, and the folders of each account. |
+| Conversation list | The conversations of the chosen folder or view. |
+| Search | **Search mail…** above the list. |
+| **New message** | Opens the composer. |
+
+New mail appears after the next synchronization with the mail server; the refresh button reloads the list.
+
+## Read a conversation
+
+Click a conversation to open it. The messages show one under another, with the subject on top.
+
+- Remote images are hidden: "Remote images are hidden to protect your privacy." Press **Show images** to load them.
+- Attachments are listed under the message; click one to download it.
+- **Print** prints the message.
+- **Previous conversation** and **Next conversation** move through the list.
+
+The toolbar and its ⋯ menu hold the actions:
+
+| Action | What it does |
+| --- | --- |
+| **Reply**, **Reply all**, **Forward** | Open the composer with the message. |
+| **Mark read** / **Mark unread** | Change the read state. |
+| **Flag** / **Remove flag** | Flag the message. |
+| **Archive message**, **Move to…**, **Move to trash** | Move the message on the mail server. |
+| **Edit labels** | Set labels, separated with commas. |
+| **Download original** | Download the message as received. |
+| **Delete from mail server** | Permanently delete chosen copies on the mail server. This is not the same as moving to Trash and cannot be undone. |
+| **Split conversation** | Move some (not all) messages to a new conversation. |
+| **Archive conversation**, **Move conversation to trash** | Move the whole conversation. |
+
+## Write a message
+
+<Steps>
+<Step>
+Press **New message**, or **Reply**, **Reply all** or **Forward** on a message.
+</Step>
+<Step>
+Check **From** (the sending identity of the shared account), then fill in **To** and, with **Cc / Bcc**, **Cc** and **Bcc**.
+</Step>
+<Step>
+Enter the **Subject** and the message. Images cannot be placed in the body: add them under **Attachments**. The account's **Signature** is shown under the message.
+</Step>
+<Step>
+Press **Send**. The toast "Sent." has **Undo** for a short time; after that the message is on its way.
+</Step>
+</Steps>
+
+The composer saves a draft as you write. Its state reads **Saved locally**, **Syncing draft…** or **Synced with mail server**. Drafts are under **Drafts**; **Open draft** continues one. Discarding a draft deletes it with its text and attachments.
+
+When a message is not delivered, it shows **Send failed** or **Delivery uncertain** with **Try again**. For an uncertain delivery Opero warns that trying again may send a duplicate.
+
+## Link a conversation to records
+
+Next to the conversation's subject are its links to records.
+
+<Steps>
+<Step>
+When an address in the conversation belongs to more than one contractor, Opero shows each of them as a suggestion. Press a suggestion to link that contractor.
+</Step>
+<Step>
+To pick a record yourself, press **Link record**, choose the **Record category** and the **Selected record**, then press **Add link**.
+</Step>
+<Step>
+To remove a link, press the cross on its chip (**Remove conversation link**).
+</Step>
+</Steps>
+
+Linking needs `company.email.manage`. When you split a conversation, links made on the moved messages move with them.
+
+## Automation
+
+Rules can react to e-mail (received, sent, failed) and have mailbox steps such as replying to, finding or linking messages. See [Rule triggers](/docs/en/opero/07-automatyzacja/wyzwalacze) and [Rule steps](/docs/en/opero/07-automatyzacja/akcje). The e-mails that rules send use templates from [E-mail templates and layouts](/docs/en/opero/08-raporty-i-dokumenty/szablony-e-mail).
+
+## Related
+
+- [E-mail accounts](/docs/en/opero/10-integracje/konta-e-mail)
+- [Custom menu](/docs/en/opero/03-poruszanie-sie-po-systemie/menu-wlasne)
+- [Set up menus](/docs/en/opero/03-poruszanie-sie-po-systemie/konfiguracja-menu)
+- [Contractors](/docs/en/opero/09-moduly-gotowe/kontrahenci)
+- [Helpdesk](/docs/en/opero/09-moduly-gotowe/helpdesk)
+- [Rule triggers](/docs/en/opero/07-automatyzacja/wyzwalacze)

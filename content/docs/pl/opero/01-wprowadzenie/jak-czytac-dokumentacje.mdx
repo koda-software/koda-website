@@ -10,9 +10,9 @@ Ta dokumentacja obejmuje obie strony Opero: codzienną pracę na pulpicie firmy 
 | Strony dla | Opisują | Gdzie odbywa się praca |
 | --- | --- | --- |
 | Wszystkich pracujących w Opero | To, co widzisz i robisz na pulpicie firmy: menu, strony, rekordy, zadania, powiadomienia, Twoje konto. | `/dashboard/<firma>/...` |
-| Administratorów | Jak skonfigurować system w **Zarządzaniu**: moduły własne i obiekty, formularze, listy, strony, menu, procesy, reguły, raporty, szablony, członków i role. | `/manage/<organizacja>/...` |
+| Administratorów | Jak skonfigurować system w **Zarządzaniu**: [moduły własne i obiekty](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-modulow-wlasnych), [formularze](/docs/pl/opero/05-rekordy/konfiguracja-formularzy), [listy](/docs/pl/opero/04-listy-rekordow/konfiguracja-list), [strony](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-stron), [menu](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-menu), [procesy](/docs/pl/opero/06-procesy-i-zadania/projektowanie-procesu), [reguły](/docs/pl/opero/07-automatyzacja/konfiguracja-reguly), [raporty](/docs/pl/opero/08-raporty-i-dokumenty/konfiguracja-raportow), [szablony](/docs/pl/opero/08-raporty-i-dokumenty/konfiguracja-szablonow-dokumentow), [członków](/docs/pl/opero/11-konto-i-dostep/czlonkowie) i [role](/docs/pl/opero/11-konto-i-dostep/konfiguracja-rol). | `/manage/<organizacja>/...` |
 
-Oba rodzaje są w tych samych sekcjach, obok siebie: strona o korzystaniu z menu i strona o jego budowaniu należą do tego samego tematu. Gdy coś na stronie dla użytkownika zależy od konfiguracji, strona podaje, który ekran Zarządzania to ustawia.
+Oba rodzaje są w tych samych sekcjach, obok siebie: strona o korzystaniu z menu i strona o jego budowaniu należą do tego samego tematu. Gdy coś na stronie dla użytkownika zależy od konfiguracji, strona podaje, który ekran Zarządzania to ustawia, i linkuje stronę dla administratora. Większość tytułów stron dla administratorów zaczyna się od „Konfiguracja”. W **Zarządzaniu** administrator może też zapytać Kajtka, jak coś skonfigurować: zobacz [Kajtek, asystent](/docs/pl/opero/03-poruszanie-sie-po-systemie/kajtek).
 
 ## Jak zbudowana jest strona [#how-a-page-is-built]
 
@@ -32,15 +32,15 @@ Etykiety są cytowane tak, jak pokazuje je aplikacja w Twoim języku. Dokumentac
 | --- | --- |
 | [01. Wprowadzenie](/docs/pl/opero/01-wprowadzenie/czym-jest-opero) | Czym jest Opero i jak zorganizowane są te strony |
 | [02. Pierwsze kroki](/docs/pl/opero/02-pierwsze-kroki/pierwsze-kroki) | Zaproszenie i logowanie, ekran pulpitu, słownictwo, rytm dnia |
-| [03. Poruszanie się po systemie](/docs/pl/opero/03-poruszanie-sie-po-systemie/menu-wlasne) | Menu, moduły własne, strony i strona startowa |
-| [04. Listy rekordów](/docs/pl/opero/04-listy-rekordow/obiekty-wlasne) | Obiekty, listy umieszczane na stronach, widoki Lista, Podgląd, Tablica i Kalendarz, filtrowanie i sortowanie, listy SQL, gdzie można eksportować dane |
-| [05. Rekordy](/docs/pl/opero/05-rekordy/tworzenie-i-edycja-rekordu) | Tworzenie i edycja rekordu, strona rekordu, pola, powiązania, pliki, komentarze, historia, formularze i układy |
-| [06. Procesy i zadania](/docs/pl/opero/06-procesy-i-zadania/procesy-wprowadzenie) | Procesy, etapy i przejścia, zadania i ich przekazywanie, tablica, historia procesu |
-| [07. Automatyzacja](/docs/pl/opero/07-automatyzacja/reguly-wprowadzenie) | Reguły, wyzwalacze, kroki, powiadomienia, skrypty, testowanie reguł |
-| [08. Raporty i dokumenty](/docs/pl/opero/08-raporty-i-dokumenty/raporty-wprowadzenie) | Raporty na stronach, tabele przestawne i wykresy, filtry raportów, szablony dokumentów |
-| [09. Moduły wbudowane](/docs/pl/opero/09-moduly-gotowe/kontrahenci) | Kontrahenci, katalog usług, faktury sprzedaży i kosztowe |
-| [10. Integracje](/docs/pl/opero/10-integracje/integracje-wprowadzenie) | Wymiana danych z innymi systemami, KSeF |
-| [11. Konto i dostęp](/docs/pl/opero/11-konto-i-dostep/uzytkownicy-i-konta) | Twoje konto, role i uprawnienia, praca w wielu firmach, języki, wersje robocze i publikacja, zgłaszanie problemów |
+| [03. Poruszanie się po systemie](/docs/pl/opero/03-poruszanie-sie-po-systemie/menu-wlasne) | Menu, moduły własne, strony i strona startowa; konfiguracja menu, stron, modułów własnych i obiektów; Kajtek, asystent |
+| [04. Listy rekordów](/docs/pl/opero/04-listy-rekordow/obiekty-wlasne) | Obiekty, listy umieszczane na stronach, widoki Lista, Podgląd, Tablica i Kalendarz, filtrowanie i sortowanie, listy SQL, gdzie można eksportować dane; konfiguracja list, list SQL i zapytań SQL |
+| [05. Rekordy](/docs/pl/opero/05-rekordy/tworzenie-i-edycja-rekordu) | Tworzenie i edycja rekordu, strona rekordu, pola, powiązania, pliki, komentarze, historia, formularze i układy; konfiguracja pól, układów formularzy, bloków i formularzy |
+| [06. Procesy i zadania](/docs/pl/opero/06-procesy-i-zadania/procesy-wprowadzenie) | Procesy, etapy i przejścia, zadania i ich przekazywanie, tablica, historia procesu; konfiguracja procesów, lista zadań procesów, kalendarze robocze |
+| [07. Automatyzacja](/docs/pl/opero/07-automatyzacja/reguly-wprowadzenie) | Reguły, wyzwalacze, kroki, powiadomienia, skrypty, testowanie reguł; konfiguracja reguł, zasady powiadomień i konfiguracja skryptów |
+| [08. Raporty i dokumenty](/docs/pl/opero/08-raporty-i-dokumenty/raporty-wprowadzenie) | Raporty na stronach, tabele przestawne i wykresy, filtry raportów, szablony dokumentów; konfiguracja raportów, szablonów dokumentów i szablonów e-mail |
+| [09. Moduły wbudowane](/docs/pl/opero/09-moduly-gotowe/kontrahenci) | Kontrahenci, katalog usług, faktury sprzedaży i kosztowe, budżety, klient e-mail, helpdesk, portal klienta, rezerwacje; konfiguracja księgowości i helpdesku |
+| [10. Integracje](/docs/pl/opero/10-integracje/integracje-wprowadzenie) | Wymiana danych z innymi systemami, KSeF, e-Doręczenia; konfiguracja KSeF, konta e-mail, poświadczenia, logowanie jednokrotne, tokeny API i połączone aplikacje |
+| [11. Konto i dostęp](/docs/pl/opero/11-konto-i-dostep/uzytkownicy-i-konta) | Twoje konto, role i uprawnienia, praca w wielu firmach, języki, wersje robocze i publikacja, zgłaszanie problemów; członkowie, konfiguracja ról, firmy i zasoby, organizacja i motyw, weryfikacja dwuetapowa, monitorowanie |
 
 ## Od czego zacząć [#where-to-start]
 
@@ -54,6 +54,10 @@ Etykiety są cytowane tak, jak pokazuje je aplikacja w Twoim języku. Dokumentac
 | Wystawianie faktur | [Faktury sprzedaży](/docs/pl/opero/09-moduly-gotowe/faktury-sprzedazy) |
 | Czytanie raportów | [Raporty w Opero](/docs/pl/opero/08-raporty-i-dokumenty/raporty-wprowadzenie) |
 | Coś nie działa | [Zgłaszanie problemów](/docs/pl/opero/11-konto-i-dostep/diagnostyka-i-zgloszenia) |
+| Konfiguracja nowego obiektu przez administratora | [Konfiguracja modułów własnych](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-modulow-wlasnych) |
+| Zapraszanie osób i nadawanie dostępu | [Członkowie i zaproszenia](/docs/pl/opero/11-konto-i-dostep/czlonkowie), potem [Konfiguracja ról](/docs/pl/opero/11-konto-i-dostep/konfiguracja-rol) |
+| Automatyzacja kroku | [Konfiguracja reguły](/docs/pl/opero/07-automatyzacja/konfiguracja-reguly) |
+| Nie wiesz, który ekran Zarządzania coś ustawia | [Kajtek, asystent](/docs/pl/opero/03-poruszanie-sie-po-systemie/kajtek) |
 
 ## Nazwy w dokumentacji to przykłady [#names-in-the-documentation-are-examples]
 
@@ -74,3 +78,4 @@ Etykiety samego Opero, takie jak **Zapisz zmiany** czy **Zarządzaj dostępem**,
 - [Podstawowe pojęcia](/docs/pl/opero/02-pierwsze-kroki/podstawowe-pojecia)
 - [Ekran pulpitu](/docs/pl/opero/02-pierwsze-kroki/orientacja-w-systemie)
 - [Zgłaszanie problemów](/docs/pl/opero/11-konto-i-dostep/diagnostyka-i-zgloszenia)
+- [Kajtek, asystent](/docs/pl/opero/03-poruszanie-sie-po-systemie/kajtek)

@@ -1,0 +1,193 @@
+---
+title: "Układanie formularza"
+description: "Jak administrator układa formularz w edytorze układu: paleta bloków, regiony Główny i Panel boczny, właściwości bloków, Dostępność i Pokaż w trybach, Skrypty formularza, Historia wersji i Opublikuj, także dla formularzy modułów wbudowanych."
+---
+
+Ta strona jest dla administratorów organizacji. Każdy formularz ma jeden układ: rozmieszczenie pól i bloków na stronie rekordu. Ta strona pokazuje, jak umieszczać bloki, ustawiać ich właściwości, ograniczać je do niektórych trybów lub warunków, podpinać skrypty formularza i publikować układ. Opisuje też formularze modułów wbudowanych, takich jak kontrahenci i faktury. Ustawienia i dostęp samego formularza opisuje strona [Konfiguracja formularzy](/docs/pl/opero/05-rekordy/konfiguracja-formularzy).
+
+## Zanim zaczniesz [#before-you-start]
+
+| Potrzebujesz | Do czego |
+| --- | --- |
+| Modułu **Obiekty** | Edytowania układów. Gdy plan go nie obejmuje, element menu ma kłódkę. |
+| `org.customModules.update` | Otwierania i edytowania układu formularza obiektu własnego. |
+| `org.settings.read` | Otwierania formularza modułu wbudowanego; bez `org.settings.update` edytor jest tylko do odczytu. |
+| `org.settings.update` | Edytowania i publikowania formularza modułu wbudowanego. |
+| `org.settings.create` i `org.settings.update` | **Nowy formularz** dla modułu wbudowanego. |
+| `org.settings.delete` | **Archiwizuj** wariant modułu wbudowanego. |
+
+## Gdzie to znaleźć [#where-to-find-it]
+
+- **Formularze obiektów własnych**: **Zarządzanie** → **Konfiguracja** → **Dane** → **Moduły własne** → moduł → obiekt → karta **Formularze** → formularz (`/manage/<orgId>/dynamic-modules/<module>/objects/<object>/forms/<formId>`). Edytor układu wypełnia stronę; ustawienia formularza są w prawym panelu, gdy żaden blok nie jest zaznaczony. Na stronie rekordu **Edytuj ten układ** na pasku administratora otwiera tę samą stronę.
+- **Formularze modułów wbudowanych**: **Zarządzanie** → **Moduły** → moduł → karta **Formularze** (`/manage/<orgId>/modules/<key>/layouts`). **Edytuj układ** w wierszu otwiera edytor pod adresem `/manage/<orgId>/presentations/<id>`. Zobacz [Formularze modułów wbudowanych](#forms-of-built-in-modules).
+
+## Edytor [#the-editor]
+
+![Edytor układu formularza: paleta bloków, pasek narzędzi z wyborem regionu i skryptami formularza, kanwa z zaznaczonym polem Tytuł i panel Właściwości; Publikuj na dole](/docs/_assets/opero/05-rekordy/layout-editor-annotated.pl.webp)
+
+| Część | Co zawiera |
+| --- | --- |
+| Paleta (po lewej) | **Szukaj bloków…** i bloki w grupach **Układ**, **Pola**, **Zawartość**, **Dane i raporty**, **Akcje i formularze** oraz **Współpraca**. Pole już umieszczone ma znacznik („Już umieszczone w układzie”). |
+| Pasek narzędzi | Wybór regionu (**Główny** albo **Panel boczny**), tryb podglądu (**Edycja/Tworzenie** albo **Podgląd**), podglądy ekranu (responsywny, mobilny, tablet, desktop), **Cofnij** i **Ponów**, stan zapisu (**Zapisano**, **Niezapisane zmiany**, **Zapis nie powiódł się**), liczba błędów i ostrzeżeń, **Historia wersji** i **Skrypty formularza**. |
+| Kanwa (pośrodku) | Układ wybranego regionu. Tu przeciągasz bloki („Upuść bloki tutaj”). |
+| **Właściwości** (po prawej) | Ustawienia zaznaczonego bloku. Gdy nic nie jest zaznaczone: „Zaznacz blok na kanwie, aby edytować jego właściwości.” |
+
+### Regiony [#regions]
+
+| Region | Gdzie pojawia się na rekordzie |
+| --- | --- |
+| **Główny** | Treść strony rekordu. |
+| **Panel boczny** | Zakładka **Ogólne** panelu bocznego, między sekcją procesu a **Szczegółami**. |
+
+Przełącz region na pasku narzędzi i umieść w nim bloki. Zobacz [Panel boczny](/docs/pl/opero/05-rekordy/panel-boczny).
+
+## Umieszczanie bloków [#place-blocks]
+
+<Steps>
+<Step>
+### Wybierz region [#pick-the-region]
+
+Na pasku narzędzi wybierz **Główny** albo **Panel boczny**.
+</Step>
+<Step>
+### Przeciągnij blok [#drag-a-block-in]
+
+Przeciągnij blok z palety na kanwę. **Szukaj bloków…** znajduje pole lub blok po nazwie.
+</Step>
+<Step>
+### Ustaw właściwości [#set-its-properties]
+
+Kliknij blok. Jego ustawienia otwierają się w **Właściwościach**; ścieżka nad nimi („Ścieżka zaznaczenia”) pozwala zaznaczyć bloki nadrzędne. **Duplikuj** kopiuje blok; **Usuń** go usuwa.
+</Step>
+</Steps>
+
+Szkic zapisuje się sam: pasek pokazuje **Niezapisane zmiany**, a potem **Zapisano**. Nikt nie widzi zmiany, dopóki jej nie opublikujesz.
+
+### Bloki [#blocks]
+
+| Grupa | Bloki |
+| --- | --- |
+| **Układ** | **Karta** (sekcja z tytułem), **Kolumny** (bloki obok siebie; **Dodaj kolumnę**, **Szerokości kolumn**), **Zakładki**, **Separator**. |
+| **Pola** | Pola obiektu, każde z typem. |
+| **Zawartość** | **Nagłówek**, **Blok** (blok zbudowany w **Zarządzanie** → **Konfiguracja** → **Interfejs** → **Bloki**; zobacz [Konfiguracja bloków](/docs/pl/opero/05-rekordy/bloki)). |
+| **Dane i raporty** | **Lista niestandardowa** (lista z **Konfiguracja** → **Interfejs** → **Listy**), **Lista SQL**, **Raport**, **Kalendarz**, **Ewidencja czasu**. |
+| **Akcje i formularze** | **Przycisk**. |
+| **Współpraca** | **Komentarze**. |
+
+Blok, którego moduł jest niedostępny, zostaje w palecie z kłódką i nie można go umieścić.
+
+### Właściwości pola [#field-properties]
+
+| Sekcja | Ustawienie | Co robi |
+| --- | --- | --- |
+| **Zawartość** | **Etykieta** | Zmienia etykietę tylko w tym układzie. Pusta oznacza nazwę pola. |
+| | **Podpowiedź** | Tekst w pustym polu; nie jest zapisywany. |
+| | **Tekst pomocy** | Krótka wskazówka przy polu. |
+| **Wygląd** | **Sposób wyświetlania** i inne | Zależy od typu pola, na przykład **Sposób wyświetlania** dla plików i powiązań, **Wiersze** dla długiego tekstu, **Wyświetlanie opcji** (**Pola wyboru** albo **Lista rozwijana**) dla wielokrotnego wyboru. |
+| **Zachowanie** | **Wymagane** | Ustawia pole jako wymagane w tym formularzu. Pole wymagane przez obiekt pozostaje wymagane. |
+| | **Tylko do odczytu** | Pokazuje pole bez możliwości zmiany na stronach tworzenia i edycji. |
+| | **Ukryj etykietę** | Ukrywa etykietę pola. |
+| **Dostępność** | Warunek i **Pokaż w trybach** | Zobacz [Ograniczanie bloku](#limit-a-block). |
+| Skrypty | **Dodaj skrypt** | Podpina skrypt do pola; zobacz [Skrypty formularza](#form-scripts). |
+
+Tabela powiązań (wiersze obiektu podrzędnego lub powiązanego) ma też **Zezwól na tworzenie**, **Zezwól na dodawanie istniejących** i **Zezwól na usuwanie**. Bez nich tabela jest w tym formularzu tylko do odczytu. Zobacz [Obiekty podrzędne](/docs/pl/opero/05-rekordy/obiekty-podrzedne).
+
+### Ustawienia innych bloków [#other-block-settings]
+
+| Blok | Ustawienia |
+| --- | --- |
+| **Przycisk** | **Akcja**: **Otwórz URL** (**Docelowy URL**, adres lub wyrażenie Liquid; **Otwórz w** **Ta sama karta** albo **Otwórz w nowej karcie**) albo **Wykonaj regułę** (**Reguła ręczna**: reguła z wyzwalaczem ręcznym). **Wariant przycisku**: **Przycisk główny**, **Drugorzędny**, **Subtelny**, **Destrukcyjny**. |
+| **Raport** | Raport do pokazania. **Pokaż kontrolki** dodaje filtry, przestawianie i drążenie; po wyłączeniu widać tylko tabelę lub wykres z odświeżaniem i eksportem. |
+| **Lista SQL** | Lista SQL do pokazania i jej **Parametry listy**, uzupełniane danymi z tej strony, na przykład identyfikatorem tego rekordu. Parametr pozostawiony pusty wpisuje użytkownik. |
+| **Blok** | Blok do umieszczenia („Wybierz blok do umieszczenia.”). |
+| **Karta**, **Zakładki** | **Tytuł**; dla zakładek tytuł każdej zakładki i **Domyślna zakładka**. |
+
+## Ograniczanie bloku [#limit-a-block]
+
+Każdy blok ma sekcję **Dostępność** z dwoma ustawieniami.
+
+- **Warunek.** **Dodaj warunek** porównuje wartość z wartością oczekiwaną (**Równa się**, **Nie równa się**, **Większe niż**, **Zawiera**, **Jest puste**, **Nie jest puste** i inne). Przy kilku warunkach **Dopasuj**: **Wszystkie warunki** albo **Dowolny warunek**. Bez warunku blok jest „Zawsze dostępne”. Warunki są sprawdzane na serwerze przy wczytaniu strony: „Blok, który nie jest dostępny, nigdy nie trafia do przeglądarki”. Mogą korzystać z zapisanego rekordu, etapu procesu i jego parametrów oraz ról oglądającego. Zmiana pola podczas edycji nie pokazuje ani nie ukrywa bloku, dopóki strona nie wczyta się ponownie; do tego służy skrypt formularza.
+- **Pokaż w trybach.** Zaznacz **Podgląd**, **Edycja** albo **Tworzenie**, aby blok był widoczny tylko na tych stronach. Bez zaznaczenia blok jest „Wyświetlane we wszystkich trybach obsługiwanych przez ten układ.” Na przykład pokaż listę powiązanych rekordów w podglądzie i edycji, ale nie przy tworzeniu, gdzie wyświetliłaby „Najpierw zapisz rekord, aby zobaczyć tę listę.”
+
+Na kanwie ograniczony blok ma oznaczenie „Wyświetlane warunkowo” albo „Tylko w trybie …”. Tryb podglądu na pasku narzędzi, **Edycja/Tworzenie** albo **Podgląd**, pokazuje układ tak, jak wygląda w danym trybie.
+
+<Callout type="warn">
+Blok ukryty przez **Dostępność** albo **Pokaż w trybach** nie jest uprawnieniem. Aby ludzie nie widzieli danych, użyj dostępu do formularza i ról.
+</Callout>
+
+## Skrypty formularza [#form-scripts]
+
+Skrypty pisze się w **Zarządzanie** → **Konfiguracja** → **Logika** → **Skrypty**; w układzie się je podpina.
+
+- **Do pola**: zaznacz pole, potem **Dodaj skrypt** na dole **Właściwości** i wybierz hook, na przykład „Pokazuje lub ukrywa pole na podstawie własnej logiki.”, „Warunkowo ustawia pole jako tylko do odczytu.”, „Wylicza wartość początkową przy tworzeniu rekordu.” albo „Wylicza wartość pola na podstawie innych pól.”.
+- **Do przycisku**: hooki uruchamiane przed akcją przycisku lub po niej.
+- **Do całego formularza**: **Skrypty formularza** (`</>`) na pasku narzędzi, na przykład „Waliduje cały formularz przed zapisem.” Z opcją **Wymuszaj także na serwerze** serwer uruchamia skrypt ponownie przy każdym zapisie przez ten formularz i odrzuca zapis, który skrypt odrzuci.
+
+Zobacz [Konfiguracja skryptów](/docs/pl/opero/07-automatyzacja/konfiguracja-skryptow) i [Skrypty i kod](/docs/pl/opero/07-automatyzacja/skrypty-wlasne).
+
+## Publikowanie układu [#publish-the-layout]
+
+<Steps>
+<Step>
+### Sprawdź problemy [#check-for-problems]
+
+Popraw to, co wskazują liczniki błędów i ostrzeżeń na pasku narzędzi; kliknięcie licznika przenosi do pierwszego problemu.
+</Step>
+<Step>
+### Opublikuj [#publish]
+
+Naciśnij **Opublikuj** i potwierdź „Opublikować ten układ?”: „Opublikowana wersja zastąpi obecną dla wszystkich korzystających z tego układu.” Niezapisane zmiany zostaną najpierw zapisane.
+</Step>
+</Steps>
+
+![Okno potwierdzenia Opublikować ten układ? z przyciskami Anuluj i Opublikuj](/docs/_assets/opero/05-rekordy/layout-publish-dialog.pl.webp)
+
+**Historia wersji** na pasku narzędzi pokazuje wersje opublikowane i robocze. **Przywróć jako roboczą** wczytuje wcześniejszą wersję do szkicu; opublikuj ją, aby wróciła.
+
+Jeśli w trakcie Twojej pracy ktoś zapisał nowszy szkic, edytor pokazuje „Ktoś zapisał nowszą wersję roboczą”. **Wczytaj ich wersję** kontynuuje od ich wersji i odrzuca Twoje lokalne zmiany; **Kontynuuj edycję** zostaje przy Twoich.
+
+## Formularze modułów wbudowanych [#forms-of-built-in-modules]
+
+Kontrahenci, faktury, budżety, zgłoszenia helpdesk i inne rekordy wbudowane korzystają z tego samego edytora.
+
+<Steps>
+<Step>
+### Otwórz formularze modułu [#open-the-modules-forms]
+
+**Zarządzanie** → **Moduły** → moduł → karta **Formularze**. Tabela pokazuje **Nazwę**, **Klucz wariantu** (**Domyślny** dla domyślnego układu organizacji) i **Obsługiwane tryby**.
+</Step>
+<Step>
+### Edytuj układ [#edit-a-layout]
+
+Wybierz **Edytuj układ** w wierszu. Edytor otwiera się pod adresem `/manage/<orgId>/presentations/<id>`. Ułóż bloki i naciśnij **Opublikuj**.
+</Step>
+<Step>
+### Dodaj wariant (opcjonalnie) [#add-a-variant-optional]
+
+**Nowy formularz** tworzy **Nowy wariant układu widoku**: „Tworzy kopię domyślnego układu organizacji dla wybranej grupy odbiorców.” Nadaj mu **Klucz wariantu**, **Nazwę**, **Tryby wyświetlania** i odbiorców. Osoby spoza odbiorców wszystkich wariantów korzystają z domyślnego układu organizacji.
+</Step>
+</Steps>
+
+Na stronie wariantu menu **⋯** ma **Edytuj**, **Edytuj odbiorców** i **Zarządzaj dostępem** (osobno dla każdego trybu). **Edytuj ustawienia** w wierszu zmienia te same ustawienia. **Archiwizuj** w wierszu archiwizuje wariant („Wariant przestanie obowiązywać swoją grupę odbiorców, która wróci do domyślnego układu organizacji. Historia wersji zostaje zachowana.”); domyślnego układu organizacji nie można zarchiwizować i musi on mieć włączony tryb podglądu.
+
+## Uwagi i ograniczenia [#notes-and-limits]
+
+- Pola wymaganego przez obiekt nie można usunąć z układu: „„\{label\}” jest polem wymaganym i nie można go usunąć z układu.”
+- Pola dodane później do obiektu nie trafiają same do istniejących układów. Przeciągnij je z grupy **Pola** i opublikuj.
+- Układ formularza zainstalowanego przez rozszerzenie jest tylko do odczytu.
+- Członek z dostępem tylko do podglądu widzi „Masz dostęp tylko do podglądu - edycja jest wyłączona.”
+- Publikacja od razu zmienia strony rekordów wszystkich, którzy używają formularza.
+
+## Powiązane [#related]
+
+- [Konfiguracja formularzy](/docs/pl/opero/05-rekordy/konfiguracja-formularzy)
+- [Układ formularza](/docs/pl/opero/05-rekordy/uklady-formularzy)
+- [Elementy dodatkowe na formularzu](/docs/pl/opero/05-rekordy/komponenty-ukladu)
+- [Panel boczny](/docs/pl/opero/05-rekordy/panel-boczny)
+- [Konfiguracja bloków](/docs/pl/opero/05-rekordy/bloki)
+- [Konfiguracja list](/docs/pl/opero/04-listy-rekordow/konfiguracja-list)
+- [Konfiguracja list SQL](/docs/pl/opero/04-listy-rekordow/konfiguracja-list-sql)
+- [Konfiguracja raportów](/docs/pl/opero/08-raporty-i-dokumenty/konfiguracja-raportow)
+- [Konfiguracja reguły](/docs/pl/opero/07-automatyzacja/konfiguracja-reguly)
+- [Konfiguracja skryptów](/docs/pl/opero/07-automatyzacja/konfiguracja-skryptow)
+- [Wersje robocze i publikacja](/docs/pl/opero/11-konto-i-dostep/wersje-robocze-i-publikacja)

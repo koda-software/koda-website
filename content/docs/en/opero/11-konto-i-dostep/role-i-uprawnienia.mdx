@@ -15,7 +15,7 @@ Opero shows you only what your roles allow. This page explains the two kinds of 
 | Kind | Tab on **Roles** | What it covers |
 | --- | --- | --- |
 | Organization role | **Organization roles** | Configuring the system: companies, members, roles, objects, forms, workflows, rules and the other Manage screens. |
-| Company role | **Company roles** | Working in one company: contractors, invoices, files, comments, helpdesk and the other business data. A member gets company roles per company ("Roles in \{company\}"). |
+| Company role | **Company roles** | Working in one company: contractors, invoices, files, comments, helpdesk and the other business data. Helpdesk desks add their own desk roles; see [Helpdesk](/docs/en/opero/09-moduly-gotowe/helpdesk#desk-roles). A member gets company roles per company ("Roles in \{company\}"). |
 
 As the role form says: "Organization permissions configure the system. Working with records comes from the company role and from access to the object's forms."
 
@@ -45,7 +45,7 @@ Three things together decide whether you can open something:
 
 1. **Your company role in the active company.** Roles are per company, so you can edit in one company and only read in another. Check which company is active in the company switcher; see [Working across companies](/docs/en/opero/11-konto-i-dostep/wielofirmowosc).
 2. **Your organization role**, for the Manage screens.
-3. **Whether the asset is available in this company, and whether you are in its audience.** Custom modules, workflows, rules, pages, menus and other configuration are switched on per company, and each can be limited to chosen roles or users (**Manage access** in **Manage** → **Organization** → **Companies** → company → **Assets**).
+3. **Whether the asset is available in this company, and whether you are in its audience.** Custom modules, workflows, rules, pages, menus and other configuration are switched on per company, and each can be limited to chosen roles or users ([**Manage access**](/docs/en/opero/11-konto-i-dostep/firmy-i-zasoby#manage-access) in **Manage** → **Organization** → **Companies** → company → **Assets**).
 
 Approving is not a permission. An approval is a workflow task assigned to you or to your role; see [Assignments and approvals](/docs/en/opero/06-procesy-i-zadania/przypisania-i-akceptacje).
 
@@ -63,8 +63,10 @@ Write to your administrator with three things:
 
 ## What an administrator sets up
 
+The full steps are in [Set up roles](/docs/en/opero/11-konto-i-dostep/konfiguracja-rol).
+
 - **Create** on **Roles** opens **New role**: name, **Icon**, **Color** and **Permissions**, grouped by resource. A company role also has **Companies**: "Choose where this role can be assigned." Selecting a write permission needs Read first ("Select Read first.").
-- **Edit role** and **Delete role** are in each row. A role that still has assignments or pending invitations can be refused on delete.
+- **Edit role** and **Delete role** are in each row. A deleted organization role is also removed from the people who hold it; a company role is refused while a workflow uses it or a pending invitation offers it ([Delete a role](/docs/en/opero/11-konto-i-dostep/konfiguracja-rol#edit-or-delete-a-role)).
 - An administrator can grant only roles whose permissions they hold, and only an organization owner can grant **Owner**. Every organization and every company needs at least one owner.
 - Packages installed as extensions add permissions that an administrator gives to company roles; see [Run an installed extension](/docs/en/extensions/after-install).
 
@@ -79,3 +81,5 @@ Every record keeps who created and changed it, including changes made by rules a
 - [Custom menu](/docs/en/opero/03-poruszanie-sie-po-systemie/menu-wlasne)
 - [Assignments and approvals](/docs/en/opero/06-procesy-i-zadania/przypisania-i-akceptacje)
 - [Record change history](/docs/en/opero/05-rekordy/historia-zmian)
+- [Set up roles](/docs/en/opero/11-konto-i-dostep/konfiguracja-rol)
+- [Companies and assets](/docs/en/opero/11-konto-i-dostep/firmy-i-zasoby)

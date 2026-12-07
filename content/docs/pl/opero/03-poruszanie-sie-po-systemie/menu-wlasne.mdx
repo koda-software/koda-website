@@ -9,7 +9,7 @@ Menu w lewym pasku bocznym buduje administrator Twojej organizacji, więc jego p
 
 Menu to nawigacja w lewym pasku bocznym każdego ekranu pulpitu (`/dashboard/<firma>/...`). Gdy żadne menu nie jest do Ciebie przypisane, pasek boczny pokazuje wbudowaną nawigację Opero; zobacz [Ekran pulpitu](/docs/pl/opero/02-pierwsze-kroki/orientacja-w-systemie).
 
-Administratorzy budują menu w **Zarządzanie** → **Konfiguracja** → **Interfejs** → **Menu** (`/manage/<organizacja>/menus`), z uprawnieniem `org.menus.read` do podglądu i `org.menus.update` do zapisu zmian.
+Administratorzy budują menu w **Zarządzanie** → **Konfiguracja** → **Interfejs** → **Menu** (`/manage/<organizacja>/menus`), z uprawnieniem `org.menus.read` do podglądu i `org.menus.update` do zapisu zmian; zobacz [Konfiguracja menu](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-menu).
 
 ## Czym może być pozycja menu [#what-a-menu-item-can-be]
 
@@ -18,7 +18,7 @@ Menu ma cztery rodzaje pozycji:
 | Pozycja | Co otwiera |
 | --- | --- |
 | **Strona** | Stronę zbudowaną przez administratora z bloków: list rekordów, raportów, liczników, kalendarzy, formularzy, zadań. W ten sposób docierają do Ciebie listy rekordów, kontrahenci i faktury. Zobacz [Strony własne](/docs/pl/opero/03-poruszanie-sie-po-systemie/strony-wlasne). |
-| **Wbudowany element menu** | Ekran samego Opero: **Moje zadania**, **Skrzynka odbiorcza** (klient e-mail), **Helpdesk**, **Moje zgłoszenia**, **Faktury z KSeF** albo **Zablokowane wysyłki KSeF**. |
+| **Wbudowany element menu** | Ekran samego Opero: **Moje zadania**, **Skrzynka odbiorcza** ([klient e-mail](/docs/pl/opero/09-moduly-gotowe/klient-e-mail)), **Helpdesk**, **Moje zgłoszenia** (zobacz [Helpdesk](/docs/pl/opero/09-moduly-gotowe/helpdesk)), **Faktury z KSeF** albo **Zablokowane wysyłki KSeF**. |
 | **Łącze internetowe** | Adres w Opero albo poza nim, na przykład intranet; może otwierać się w nowej karcie. |
 | **Folder** | Grupuje inne pozycje. Folder nie otwiera ekranu; kliknięcie rozwija lub zwija jego zawartość. |
 
@@ -49,11 +49,11 @@ Menu, które nie jest **Menu domyślnym** organizacji, ma pierwszeństwo przed d
 Menu nie nadaje uprawnień i ich nie odbiera. O tym, co możesz otworzyć, decydują role i uprawnienia.
 
 - **Wbudowane elementy** są ukryte, gdy ich moduł nie jest dostępny w firmie, a niektóre (helpdesk, KSeF) także gdy nie masz uprawnienia.
-- **Pozycje typu Strona nie są ukrywane**, gdy nie możesz otworzyć strony: kliknięcie takiej pozycji pokazuje stronę „nie znaleziono”. Powiedz o tym administratorowi, aby usunął pozycję z Twojego menu albo dał Ci dostęp do strony.
+- **Pozycje typu Strona nie są ukrywane**, gdy nie możesz otworzyć strony: kliknięcie takiej pozycji pokazuje stronę „nie znaleziono”. Powiedz o tym administratorowi, aby usunął pozycję z Twojego menu albo dał Ci dostęp do strony ([Konfiguracja menu](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-menu)).
 
 ## Prośba o zmianę [#asking-for-a-change]
 
-Dodanie pozycji, zmiana nazwy albo przeniesienie do innego folderu to zmiana w **Zarządzanie** → **Konfiguracja** → **Interfejs** → **Menu**, zapisywana przyciskiem **Zapisz zmiany**, bez aktualizacji Opero. Gdy do ekranu, którego używasz codziennie, docierasz okrężną drogą, poproś administratora o pozycję w menu.
+Dodanie pozycji, zmiana nazwy albo przeniesienie do innego folderu to zmiana w **Zarządzanie** → **Konfiguracja** → **Interfejs** → **Menu**, zapisywana przyciskiem **Zapisz zmiany**, bez aktualizacji Opero. Gdy do ekranu, którego używasz codziennie, docierasz okrężną drogą, powiedz o tym administratorowi: może dodać dla niego pozycję menu; zobacz [Konfiguracja menu](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-menu).
 
 ## Powiązane [#related]
 
@@ -63,3 +63,6 @@ Dodanie pozycji, zmiana nazwy albo przeniesienie do innego folderu to zmiana w *
 - [Role i uprawnienia](/docs/pl/opero/11-konto-i-dostep/role-i-uprawnienia)
 - [Praca w wielu firmach](/docs/pl/opero/11-konto-i-dostep/wielofirmowosc)
 - [Języki i wersje treści](/docs/pl/opero/11-konto-i-dostep/jezyki-i-lokalizacja)
+- [Konfiguracja menu](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-menu)
+- [Klient e-mail](/docs/pl/opero/09-moduly-gotowe/klient-e-mail)
+- [Helpdesk](/docs/pl/opero/09-moduly-gotowe/helpdesk)

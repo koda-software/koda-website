@@ -36,7 +36,7 @@ To pick a person or a contractor you use a relation field, not a select; see [Re
 
 ## When a value is missing
 
-Do not type an approximate value in another field. Ask the administrator to add the value: a dictionary entry appears in every field that uses the dictionary as soon as it is saved; an inline choice needs a change of the field and publishing.
+Do not type an approximate value in another field. Ask the administrator to add the value (see [For administrators](#for-administrators)): a dictionary entry appears in every field that uses the dictionary as soon as it is saved; an inline choice needs a change of the field and publishing.
 
 ## For administrators
 
@@ -44,9 +44,9 @@ An administrator defines the values in **Manage** → **Configuration** → **Da
 
 - **Inline choices**: **Add choice**, then a key (stored in the record) and a label for each choice, optionally a color or icon. Changing a key later does not update records that already have it.
 - **From dictionary**: pick the **Dictionary**; optionally **Override label** to show an entry field instead of the entry's value.
-- **SQL Query**: pick a saved query and map its columns (**Option mapping**, **Value mapping**, **Label mapping**). This source needs the SQL queries module; without it the option shows a padlock.
+- **SQL Query**: pick a saved query ([SQL queries](/docs/en/opero/04-listy-rekordow/zapytania-sql)) and map its columns (**Option mapping**, **Value mapping**, **Label mapping**). This source needs the SQL queries module; without it the option shows a padlock.
 
-A default value is picked from the choices. Changes go live with **Publish**. How a Multi-Select is shown (**Checkboxes** or **Dropdown**) is set per form in the form layout editor (**Choices display**).
+A default value is picked from the choices. Changes go live with **Publish**. How a Multi-Select is shown (**Checkboxes** or **Dropdown**) is set per form in the form layout editor (**Choices display**). See also [Set up fields](/docs/en/opero/05-rekordy/konfiguracja-pol).
 
 ## Related
 
@@ -54,3 +54,5 @@ A default value is picked from the choices. Changes go live with **Publish**. Ho
 - [Relation fields](/docs/en/opero/05-rekordy/pola-referencyjne)
 - [Basic fields](/docs/en/opero/05-rekordy/pola-podstawowe)
 - [Form layout](/docs/en/opero/05-rekordy/uklady-formularzy)
+- [Set up fields](/docs/en/opero/05-rekordy/konfiguracja-pol)
+- [SQL queries](/docs/en/opero/04-listy-rekordow/zapytania-sql)

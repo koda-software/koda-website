@@ -1,0 +1,162 @@
+---
+title: "Set up a rule"
+description: "How an administrator creates a rule in Manage → Rules: choose the trigger, add and connect steps, use data from earlier steps and credentials, then activate it and choose the companies it runs in."
+---
+
+A rule runs steps on its own when its trigger fires. This page is for administrators: it walks through creating a rule in **Manage**, setting its trigger and steps, passing data between steps, and switching it on for the right companies. Testing a rule before you activate it is on [Testing and diagnosing rules](/docs/en/opero/07-automatyzacja/testowanie-regul).
+
+## Before you start
+
+| You need | For |
+| --- | --- |
+| The **Rules** module | The rules screens. Without it, **Rules** shows a padlock in the menu. |
+| `org.rules.read` | Opening the list and a rule. |
+| `org.rules.create` | **Create** on the list. |
+| `org.rules.update` | Changing and saving a rule. |
+| `org.rules.execute` | **Run** (dry run and real run). |
+| `org.rules.delete` | **Delete Rule**. |
+
+Whoever can edit a rule reaches all data of the companies it runs in: a rule runs with the organization's authority, not with its editor's permissions.
+
+## Where to find it
+
+**Manage** → **Configuration** → **Logic** → **Rules** (`/manage/<orgId>/rules`). Click a rule to open its editor (`/manage/<orgId>/rules/<id>`). The editor has three sections:
+
+| Section | What it holds |
+| --- | --- |
+| **Details** ("Name, category and status") | **Name**, **Category**, **Description** and the **Active** switch. |
+| **Pipeline** ("Trigger and steps") | The canvas with the trigger and the steps. |
+| **Executions** ("Recent runs and results") | Past runs; see [Testing and diagnosing rules](/docs/en/opero/07-automatyzacja/testowanie-regul#read-past-runs). |
+
+The bar at the bottom has **Save changes** and **Run**. The header's **⋯** menu has **Changes history**, **Manage access**, **Performance** and **Delete Rule**.
+
+![Rule editor: the section rail and the Details section with name, category, description and the Active switch](/docs/_assets/opero/07-automatyzacja/rule-editor-overview.en.webp)
+
+## Create a rule
+
+<Steps>
+<Step>
+### Open the dialog
+
+On the **Rules** list, press **Create**. The dialog **Create Rule** opens: "Give your rule a name. You can configure the trigger and steps after creation."
+</Step>
+<Step>
+### Name it
+
+Fill in **Name** (required), pick a **Category** and add a **Description** if you like. Press **Create**.
+</Step>
+<Step>
+### Continue in the editor
+
+The editor of the new rule opens. The rule is created inactive, so it does not run until you switch it on.
+</Step>
+</Steps>
+
+## Choose the trigger
+
+<Steps>
+<Step>
+In **Pipeline**, click the trigger node ("Choose a trigger"). **Choose trigger** lists the triggers by group; type in the search box to narrow them.
+</Step>
+<Step>
+Pick the trigger. Its settings open: for example the object and **Form** for **Record created**, **Which updates run this rule** for **Record updated**, **Workflow** and **Transition filter** for **Workflow transitioned**, or **Cron Expression** with **Presets** for **Cron job**.
+</Step>
+<Step>
+To use another trigger later, click the trigger node and choose **Change trigger**.
+</Step>
+</Steps>
+
+What each trigger reacts to is on [Rule triggers](/docs/en/opero/07-automatyzacja/wyzwalacze). Two triggers have extra settings:
+
+- **Manual**: under **Manual parameters** ("Ask for these values whenever this rule is run manually.") you add the values the person running the rule fills in: text, number, **Yes / no**, **Single choice** or **Multiple choice**. A rule takes at most 20 parameters. Steps read them as `trigger.parameters.<key>`. Changing a key or type can break buttons, workflows or rules that call this rule.
+- **Webhook received**: under **Webhook URLs** you create the address another system calls, one per company or one for the whole organization. Save the rule with this trigger first. Whoever has a URL can call it, so keep it secret.
+
+## Add and connect steps
+
+<Steps>
+<Step>
+### Add a step
+
+Press **Add Step** on the canvas. **Choose step type** lists the steps by group (Data, Files, Logic, Notifications, Integrations, Flow control). Pick one. The first step you add is connected to the trigger automatically.
+</Step>
+<Step>
+### Connect it
+
+Drag from the output point of the previous step (or of the trigger) to the new step. **Condition**, **Switch** and **Loop** have one output per branch, for example **true** and **false**; connect each branch to the steps that should follow. A step that nothing leads to shows **Never runs**.
+</Step>
+<Step>
+### Set it up
+
+Click the step. Its settings open with **Step name** at the top and the sections the step needs, such as **Target**, **Content**, **Options** or **Parameters**. Press **Done** to close them.
+</Step>
+<Step>
+### Handle errors (optional)
+
+Connect a step's **On error** output to the steps that should run when this step fails.
+</Step>
+</Steps>
+
+**Auto layout** tidies up the diagram. The full list of steps is on [Rule steps](/docs/en/opero/07-automatyzacja/akcje).
+
+![Step settings of a Generate document step: template and template data on the left, the result name and the Input rail with available variables on the right](/docs/_assets/opero/07-automatyzacja/rule-step-settings.en.webp)
+
+## Use data from the trigger and earlier steps
+
+Every run starts with the trigger's data and collects the results of the steps it passes. A step's settings show them:
+
+- **Input** lists the data this step can read, grouped by source: **Trigger** and the steps before it. Each value has a button that copies it.
+- **Output** shows what the step itself produces. Type a name under "This step saves its result as"; later steps read the result under that name.
+
+Fields that accept values take expressions in double braces, for example `{{ trigger.data.id }}` or `{{ query_result.rows[0].total }}`. A value is inserted as it is, once: an expression inside the data is not evaluated again.
+
+## Send secrets with a credential
+
+Never type an API key into a step. For **Call webhook**, pick a saved secret under **Request authorization** → **Credential**; the value is added only when the request is sent and never appears in the rule's data or history. For another header format, put the placeholder `credentials.<key>.<field>` in double braces in a header value or the URL. Credentials are managed in **Manage** → **Organization** → **Credentials**; see [Credentials](/docs/en/opero/10-integracje/poswiadczenia).
+
+## Save, activate and choose the companies
+
+<Steps>
+<Step>
+### Save
+
+Press **Save changes**. The bar says what is still missing, for example "Add a trigger so users know when this rule runs." or "Add at least one step so this rule does something."
+</Step>
+<Step>
+### Test
+
+Try the rule with **Run** → **Dry run** before it runs on real events. See [Testing and diagnosing rules](/docs/en/opero/07-automatyzacja/testowanie-regul).
+</Step>
+<Step>
+### Activate
+
+In **Details**, turn **Active** on and save. "Inactive rules are saved but do not run automatically." On the list, a rule's row actions also have **Activate** and **Pause**.
+</Step>
+<Step>
+### Choose the companies
+
+A new rule is available in **All companies**. To limit it, open **⋯** → **Manage access**, set **Exposure mode** to **Selected companies**, or use a company's switch under **Where it's available** to make an exception. Press **Save assignment**. A **Cron job** rule runs once per tick in every company it is available in.
+</Step>
+</Steps>
+
+## Notes and limits
+
+- An active rule fires on real events as soon as it is saved: emails, webhooks and record changes included. Build and test it inactive.
+- A rule runs only for events after it is active. To run it for an existing record, use **Run** → **Execute rule**.
+- A rule whose own changes would start it again is skipped (recorded as **Skipped**) instead of looping. Rules that start other rules stop after 5 levels.
+- When something the rule uses is deleted, such as a field or a called rule, the rule is **Quarantined** and stops; repair it and save to activate it again.
+- **Delete Rule** cannot be undone. To stop a rule you may need again, turn **Active** off.
+- Rules installed by an extension are read-only.
+- The **Working time** steps, such as **Check working day** and **Add working time**, count with a business calendar; see [Business calendars](/docs/en/opero/06-procesy-i-zadania/kalendarze-robocze).
+
+## Related
+
+- [Rules: introduction](/docs/en/opero/07-automatyzacja/reguly-wprowadzenie)
+- [Rule triggers](/docs/en/opero/07-automatyzacja/wyzwalacze)
+- [Rule steps](/docs/en/opero/07-automatyzacja/akcje)
+- [Testing and diagnosing rules](/docs/en/opero/07-automatyzacja/testowanie-regul)
+- [Scripts and code](/docs/en/opero/07-automatyzacja/skrypty-wlasne)
+- [Credentials](/docs/en/opero/10-integracje/poswiadczenia)
+- [Set up document templates](/docs/en/opero/08-raporty-i-dokumenty/konfiguracja-szablonow-dokumentow)
+- [E-mail templates and layouts](/docs/en/opero/08-raporty-i-dokumenty/szablony-e-mail)
+- [Companies and assets](/docs/en/opero/11-konto-i-dostep/firmy-i-zasoby)
+- [Business calendars](/docs/en/opero/06-procesy-i-zadania/kalendarze-robocze)

@@ -1,0 +1,129 @@
+---
+title: "Companies and assets"
+description: "How an administrator creates and edits companies in Manage → Companies, adds people to a company, and decides on the company's Assets page which custom modules, workflows, rules, menus, pages and other configuration each company can use and who in it sees them (Manage access)."
+---
+
+This page is for organization administrators. It shows how to create and change companies on **Manage** → **Organization** → **Companies**, who works in each company, and how **Assets** and **Manage access** decide which configuration a company can use. How members switch between companies is in [Working across companies](/docs/en/opero/11-konto-i-dostep/wielofirmowosc).
+
+## Before you start
+
+| You need | For |
+| --- | --- |
+| `org.companies.read` | **Companies** and a company's pages. |
+| `org.companies.create` | **Create company**. |
+| `org.companies.update` | **Edit** and the company form. |
+| `org.companies.delete` | **Delete**. |
+| `org.members.read` | The company's **Members** page. `org.members.create` adds **New user**, `org.members.update` adds **Add to company**, **Edit roles** and **Remove from company**. |
+| Read and update permission of each asset type | Seeing and changing that type on **Assets**, for example `org.workflows.read` and `org.workflows.update` for workflows, `org.menus.update` for menus, `org.pages.update` for pages. |
+| `org.settings.update` | Changing the company **Theme**. |
+
+The licence sets how many companies the organization can have; the **Companies** page shows the usage.
+
+## Where to find it
+
+**Manage** → **Organization** → **Companies** (`/manage/<orgId>/companies`). The page is titled **Company management**.
+
+A company's pages are listed under **Company sections**:
+
+| Section | URL | What it holds |
+| --- | --- | --- |
+| **Details** | `/manage/<orgId>/companies/<companyId>/details` | Name, status, tax identifiers, addresses, bank accounts, logos. |
+| **Members** | `.../members` | People in this company and their roles here. |
+| **Assets** | `.../assets` | Which configuration this company can use, and who in it. |
+| **Theme** | `.../theme` | The company's own look; see [Organization details and theme](/docs/en/opero/11-konto-i-dostep/organizacja-i-motyw). |
+
+## Create a company
+
+<Steps>
+<Step>
+Press **Create company**. **New company** opens (`/manage/<orgId>/companies/new`).
+</Step>
+<Step>
+Fill in **Legal company name**. **Slug/code** is the company's address in the workspace (`/dashboard/<slug>`); it must be unique across the whole Opero installation, and is made from the name when you leave it empty.
+</Step>
+<Step>
+Choose the **Time zone**: it "decides which calendar day a near-midnight record belongs to, and so which month or quarter it counts in".
+</Step>
+<Step>
+Fill in the tax identifiers (NIP, REGON, KRS, tax country) and the address. Tick **Default company for this organization** if this company should be the default.
+</Step>
+<Step>
+Save. You become a member of the new company. Sidebar logos can be added after the company is created.
+</Step>
+</Steps>
+
+A new company can use at once every asset set to **All companies**. Assets set to **Selected companies** stay off until you switch them on in its **Assets**.
+
+## Change or delete a company
+
+The row menu in the list has **Open company**, **Edit**, **Company settings** and **Delete**. On a company's **Details**, **Edit** opens **Edit company**, and the **Company actions** menu holds **Company settings** and **Delete**.
+
+- **Edit company** changes the name, slug, **Selected company status** (active or inactive), the default flag, time zone, tax identifiers, addresses, bank accounts and logos. Changing the slug changes the company's workspace URL.
+- In an inactive company no roles can be granted ("This company is inactive, so no roles can be granted here.").
+- There is exactly one default company. To change it, make another company the default; the flag moves.
+- **Company settings** opens the company's settings in the workspace (`/dashboard/<company>/settings`). It shows only for companies you are a member of.
+- **Delete** removes the company from the organization. The default company and a company that still has members cannot be deleted. Its records and files are kept but can no longer be reached in Opero.
+
+## Manage who works in a company
+
+Open the company's **Members** ("People in this company and their roles here.").
+
+- **Add to company** adds a person who is already in the organization: choose the **Person** and their roles in this company.
+- **New user** opens **Add user** with this company already selected; see [Set up members and invitations](/docs/en/opero/11-konto-i-dostep/czlonkowie#add-people).
+- A row's menu has **Edit roles** and **Remove from company**. Removing takes away access to this company and its records; the person's account and other access stay.
+
+## Choose what a company can use
+
+Everything you configure belongs to the organization. Per company, **Assets** decides which of it the company may use and who inside it.
+
+<Steps>
+<Step>
+Open the company's **Assets** ("Configure company asset availability and audience access.").
+</Step>
+<Step>
+Pick the asset type in the selector at the top: **Custom modules**, **Custom objects**, **Workflows**, **Rules**, **Menus**, **Calendars**, **E-mail accounts**, **Help desks**, **Portals**, **Pages** or **Built-in modules** (the forms of built-in modules such as contractors and invoices). **Search resources** filters the list.
+</Step>
+<Step>
+Each row shows the **Asset**, its **Configured mode**, its **Audience** and an **Available here** switch. Turn the switch on or off for this company. **Changed here** marks a company that differs from the asset's mode.
+</Step>
+<Step>
+To change the mode or the audience, press the gear button, **Manage access**.
+</Step>
+</Steps>
+
+![A company's Assets: each custom module with its exposure mode, audience, an Available here switch and Manage access](/docs/_assets/opero/11-konto-i-dostep/company-assets.en.webp)
+
+### Manage access
+
+The **Manage access** dialog answers "Who can use \{asset\}, and in which companies."
+
+| Part | Options | What it does |
+| --- | --- | --- |
+| **Audience** | **All company members** or **Selected roles and users** | With selected roles and users, press **Add a role** (company roles) or **Add a person** (active members of the company). "Nobody chosen yet. Only the roles and people added here can use it." Portals have no audience. |
+| **Where it’s available** → **Exposure mode** | **All companies**, **Selected companies**, **Same as module** (custom objects only) | **All companies**: every company except those switched off. **Selected companies**: only the companies switched on. **Same as module**: the object follows its custom module. |
+| Company list | **Available in \{company\}** switch per company | "Flip a company’s switch to make an exception to the choice above." |
+
+The line at the bottom sums up the result, for example "Can use it: everyone, in every company." Press **Save assignment**. The change applies at once, also when it takes an asset away.
+
+![Manage access dialog of an asset: Audience, Where it's available with the exposure mode and a switch per company, and Save assignment](/docs/_assets/opero/11-konto-i-dostep/manage-access-dialog.en.webp)
+
+New custom modules, workflows, rules and menus start as **All companies**; new custom objects start as **Same as module**. The same **Manage access** dialog opens from each asset's own editor (for example a workflow, rule, menu, page or object), so you can set it where you build the asset.
+
+### What exposure and audience change
+
+- An asset a company cannot use is invisible there: an object has no records or forms, a workflow cannot be started, a rule does not run for that company, a menu or page does not show (nor the lists and reports placed on it).
+- Forms follow their object. Lists, SQL lists and reports have no exposure of their own: whoever can open the page or layout that holds them sees them.
+- An audience never grants a permission the member's role lacks; see [Set up roles](/docs/en/opero/11-konto-i-dostep/konfiguracja-rol).
+- Built-in modules (contractors, invoices, helpdesk and others) are switched on for the whole organization, not per company.
+
+To check one person, open their member page → **Assets** and pick the company; see [Set up members and invitations](/docs/en/opero/11-konto-i-dostep/czlonkowie).
+
+## Related
+
+- [Working across companies](/docs/en/opero/11-konto-i-dostep/wielofirmowosc)
+- [Set up members and invitations](/docs/en/opero/11-konto-i-dostep/czlonkowie)
+- [Set up roles](/docs/en/opero/11-konto-i-dostep/konfiguracja-rol)
+- [Organization details and theme](/docs/en/opero/11-konto-i-dostep/organizacja-i-motyw)
+- [Set up custom modules and objects](/docs/en/opero/03-poruszanie-sie-po-systemie/konfiguracja-modulow-wlasnych)
+- [Set up menus](/docs/en/opero/03-poruszanie-sie-po-systemie/konfiguracja-menu)
+- [Set up pages](/docs/en/opero/03-poruszanie-sie-po-systemie/konfiguracja-stron)

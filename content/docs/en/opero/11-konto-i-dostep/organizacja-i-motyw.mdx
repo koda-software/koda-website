@@ -1,0 +1,134 @@
+---
+title: "Organization details and theme"
+description: "How an administrator edits the organization's name, slug, time zone, tax identifiers, address, logos, bank accounts and content languages in Manage → Organization details, and sets the dashboard theme for the organization and for single companies in Manage → Theme."
+---
+
+This page is for organization administrators. It covers the organization profile on **Manage** → **Organization** → **Organization details**, including the **Content languages**, and the look of the dashboard on **Manage** → **Organization** → **Theme** and on a company's **Theme**.
+
+## Before you start
+
+| You need | For |
+| --- | --- |
+| `org.settings.read` | Opening **Organization details** and **Theme**. |
+| `org.settings.update` | **Edit** on the organization details, and changing the organization or company theme. Without it, **Theme** is read-only: "You can view the theme. Changing it needs permission to update organization settings." |
+| `org.companies.read` | Opening a company's **Theme**. |
+
+## Where to find it
+
+| Screen | Menu path | URL |
+| --- | --- | --- |
+| Organization details | **Manage** → **Organization** → **Organization details** | `/manage/<orgId>/details` |
+| Editing them | **Edit** on that page | `/manage/<orgId>/edit` |
+| Organization theme | **Manage** → **Organization** → **Theme** | `/manage/<orgId>/appearance` |
+| Company theme | **Manage** → **Organization** → **Companies** → company → **Theme** | `/manage/<orgId>/companies/<companyId>/theme` |
+
+## Edit the organization details
+
+<Steps>
+<Step>
+Open **Organization details** and press **Edit**.
+</Step>
+<Step>
+Change what you need (the table below).
+</Step>
+<Step>
+Press **Save changes** in the bar at the bottom, or **Discard** to drop the changes.
+</Step>
+</Steps>
+
+| Part | What it holds |
+| --- | --- |
+| Name and **Slug** | The slug uses lowercase letters, numbers and hyphens, and must be unique across the platform. "The slug appears in URLs. Changing it after creation will break any saved links or bookmarks." |
+| **Accounting base currency** | Shown here; it cannot be changed on this form. |
+| **Organization time zone** | "Controls organization-scoped schedules such as notification digests. Company reporting periods and shared company calendars use the company time zone." Each company's own time zone is set on the company; see [Companies and assets](/docs/en/opero/11-konto-i-dostep/firmy-i-zasoby). |
+| **Tax Country**, **NIP**, **REGON**, **KRS** | The organization's tax identifiers. |
+| **Content languages** | The languages record values can be stored in (next section). |
+| Address | **Street**, **Building no.**, **Apartment no.**, **Postal code**, **City**, country. |
+| Logos | **Logo for dark sidebar** and **Logo for light sidebar**, max 1 MB, PNG, JPG, SVG or WebP. The theme decides which is shown; a single logo is used on both. A company can have its own logos on its **Details**. |
+| Bank accounts | **New bank account** adds a seller bank account. |
+| Custom fields | Fields your organization added to its profile. |
+
+**Customize layout** at the top opens the layout editor of this form, where you arrange its sections; see [Arrange a form layout](/docs/en/opero/05-rekordy/konfiguracja-ukladu-formularza).
+
+## Set the content languages
+
+Content languages are the languages your records' values can be stored in. "This is the language of your data, not of the Opero interface - members keep their own interface language either way."
+
+<Steps>
+<Step>
+On the edit page, find **Content languages**.
+</Step>
+<Step>
+Open **Add a language** and search by name or code, for example `de`, `fr` or `pt-br`. A valid code that is not on the list can be added with **Add “\{code\}”**.
+</Step>
+<Step>
+Order the languages with the **Move \{code\} up** and **Move \{code\} down** buttons. The first one is marked **First**.
+</Step>
+<Step>
+Press **Save changes**.
+</Step>
+</Steps>
+
+![Organization details, Content languages section with Polish and English](/docs/_assets/opero/11-konto-i-dostep/content-languages.en.webp)
+
+- An organization can have at most 16 content languages.
+- **Remove \{code\}** asks for confirmation. "Translations already stored in this language are kept, but stop being returned. Re-adding the code makes them live again. A language used as a custom object's source language cannot be removed."
+- Which fields are translated is set per object and per field in the custom module (**Content source language**, **Translatable**); see [Set up custom modules and objects](/docs/en/opero/03-poruszanie-sie-po-systemie/konfiguracja-modulow-wlasnych). How members translate a record and what they see is in [Languages and content versions](/docs/en/opero/11-konto-i-dostep/jezyki-i-lokalizacja).
+
+## Choose the organization theme
+
+The theme is "How the dashboard looks for everyone in this organization, as one JSON document." The status next to the heading says **Opero default** or **Custom theme**.
+
+<Steps>
+<Step>
+Open **Theme**. **Choose a theme** shows the ready themes: **Opero**, **Evergreen**, **Graphite**, **Sandstone**, **Harbor**, **Plum**, **Bordeaux** and **Olive**. **Preview mode** switches the tiles between **Light** and **Dark**. The theme in use is marked **Current**.
+</Step>
+<Step>
+Click a theme. "\{name\} replaces the current theme. You can switch back at any time."
+</Step>
+<Step>
+Press **Apply theme**. "Open dashboards repaint in a moment."
+</Step>
+</Steps>
+
+![Theme gallery with the current Opero theme, the ready themes such as Evergreen, and Custom theme, plus the Light/Dark switch](/docs/_assets/opero/11-konto-i-dostep/theme-gallery.en.webp)
+
+### Write your own theme
+
+The last tile, **Custom theme**, opens the theme document: "Write every color, font and component setting by hand in the theme document."
+
+- **Reference** lists every **Theme settings** key with the kind of value it takes, and **Available fonts**; **Copy example** copies an example.
+- **Theme problems** checks the document as you type. "Contrast is advisory: the theme saves anyway."
+- Press **Save changes**. "Theme saved. Open dashboards repaint in a moment."
+- **Back to gallery** returns to the tiles. Unsaved changes are lost.
+- If someone else saved the theme meanwhile, Opero asks you to refresh; your edits are then lost.
+
+The **More actions** menu (⋯) has **Export JSON** and **Import JSON** to move a theme between organizations or keep a copy, and **Reset to default**: "The saved theme is deleted and the dashboard returns to the Opero default for everyone in this organization."
+
+A theme has no drafts or version history: it applies to everyone as soon as you save or apply it. Applying a ready theme replaces a custom theme, so export your custom theme first if you want to keep it.
+
+## Give one company its own look
+
+"A company theme replaces the organization theme for this company; nothing is combined."
+
+<Steps>
+<Step>
+Open the company's **Theme**. Without a theme of its own it says "This company uses the organization theme".
+</Step>
+<Step>
+Pick a ready theme in **Choose a theme**, or press **Create company theme**, which starts as a copy of the organization theme.
+</Step>
+<Step>
+Apply the theme or save the document as above.
+</Step>
+</Steps>
+
+**More actions** → **Remove company theme** deletes it, and the company goes back to the organization theme.
+
+## Related
+
+- [Companies and assets](/docs/en/opero/11-konto-i-dostep/firmy-i-zasoby)
+- [Languages and content versions](/docs/en/opero/11-konto-i-dostep/jezyki-i-lokalizacja)
+- [Set up custom modules and objects](/docs/en/opero/03-poruszanie-sie-po-systemie/konfiguracja-modulow-wlasnych)
+- [Arrange a form layout](/docs/en/opero/05-rekordy/konfiguracja-ukladu-formularza)
+- [Drafts and publishing](/docs/en/opero/11-konto-i-dostep/wersje-robocze-i-publikacja)

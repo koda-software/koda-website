@@ -1,0 +1,137 @@
+---
+title: "Konfiguracja pól"
+description: "Dodawaj i zmieniaj pola obiektu własnego w edytorze schematu (Zarządzanie → Konfiguracja → Dane → Moduły własne → obiekt): wszystkie typy pól i ich ustawienia, wartość domyślna, Przyspiesz listy i filtry, Tłumaczalne, kod generowany, zapis szkicu i publikacja."
+---
+
+Pola obiektu własnego definiuje się w edytorze schematu obiektu w Zarządzaniu. Każde pole ma typ, nazwę, klucz i opcje; zmiany zbierają się w szkicu i zaczynają działać po publikacji. Ta strona opisuje dodawanie pola, ustawienia wspólne dla wszystkich pól, ustawienia każdego typu oraz zmianę i usuwanie pól. To, jak pole wygląda na formularzu (etykieta, wymagalność, tylko do odczytu, sposób wyświetlania), ustawia się osobno dla każdego formularza; zobacz [Układanie formularza](/docs/pl/opero/05-rekordy/konfiguracja-ukladu-formularza).
+
+## Zanim zaczniesz [#before-you-start]
+
+| Potrzebujesz | Do czego |
+| --- | --- |
+| Modułu **Obiekty** (`objects`) | Modułów i obiektów własnych. Gdy plan go nie obejmuje, pozycja menu ma kłódkę. |
+| `org.customModules.read` | Otwierania modułu i obiektu. |
+| `org.customModules.update` | Dodawania i zmiany pól, zapisywania szkiców i publikacji. |
+| Obiektu | Pola należą do obiektu. Zobacz [Konfiguracja modułów własnych](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-modulow-wlasnych). |
+| Języków treści i **Źródłowy język treści** obiektu | Tylko pól **Tłumaczalne**. Zobacz [Języki i wersje treści](/docs/pl/opero/11-konto-i-dostep/jezyki-i-lokalizacja). |
+| Modułu, od którego zależy typ pola | Niektórych typów: **Pozycje** wymagają Księgowości; odwołania do kontrahentów, budżetów, zgłoszeń helpdesku i użytkowników portalu wymagają tych modułów; źródło opcji **Zapytanie SQL** wymaga modułu zapytań SQL. Niedostępne wybory mają kłódkę. |
+
+Obiekty zainstalowane przez rozszerzenie są tylko do odczytu: nie można dodawać ani zmieniać ich pól.
+
+## Gdzie to znaleźć [#where-to-find-it]
+
+**Zarządzanie** → **Konfiguracja** → **Dane** → **Moduły własne** → moduł → obiekt w tabeli **Obiekty**. Strona obiektu (`/manage/<orgId>/dynamic-modules/<moduleKey>/objects/<objectKey>`) ma zakładki **Pola**, **Formularze** i **Reguły**. Zakładka **Pola** pokazuje tabelę pól (**Pole**, **Klucz**, **Typ**, **Flagi**, **Pokrycie formularzy**) i **Inspektor pola** po prawej.
+
+Pola własne rekordów wbudowanych (kontrahentów, faktur, użytkowników i innych) ustawia się w innym edytorze, **Zarządzanie** → **Moduły** → moduł → **Pola własne**, z częściowo innymi nazwami typów. Ta strona dotyczy obiektów własnych.
+
+![Sekcja Pola obiektu z przyciskiem Dodaj pole i Inspektorem pola dla pola Wybór: typ, właściwości i opcje wyboru](/docs/_assets/opero/05-rekordy/field-inspector.pl.webp)
+
+## Dodawanie pola [#add-a-field]
+
+<Steps>
+<Step>
+### Dodaj pole [#add-the-field]
+
+Na zakładce **Pola** kliknij **Dodaj pole**. W tabeli pojawia się nowy wiersz („Nowe pole 1”) z oznaczeniem **Nowy** i otwiera się w **Inspektor pola**.
+</Step>
+<Step>
+### Wybierz typ [#choose-the-type]
+
+W sekcji **Typ pola** rozwiń **Typ** i wybierz typ. Lista jest pogrupowana; zobacz [Typy pól](#field-types).
+</Step>
+<Step>
+### Nazwij pole [#name-the-field]
+
+W sekcji **Właściwości** wpisz **Nazwa pola**. **Klucz pola** podąża za nazwą, dopóki go nie zmienisz. Klucz zaczyna się od małej litery i składa się z małych liter, cyfr i podkreśleń (`termin_platnosci`). Formularze, listy, zapytania, skrypty, reguły i integracje odwołują się do pola po kluczu, dlatego po publikacji jest on pokazany jako **Klucz pola (niezmienny)**.
+</Step>
+<Step>
+### Ustaw opcje [#set-the-options]
+
+W sekcji **Opcje pola** ustaw ustawienia typu i opcje wspólne: **Wartość domyślna**, **Przyspiesz listy i filtry** i **Tłumaczalne** (zobacz [Ustawienia każdego pola](#settings-of-every-field)).
+</Step>
+<Step>
+### Opublikuj [#publish]
+
+Kliknij **Publikuj** na pasku na dole. Aby wrócić do pracy później, wybierz zamiast tego **Zapisz szkic** z **Więcej akcji** obok. Jeśli szkic usuwa lub czyści dane, okno **Zmiany destrukcyjne** prosi o potwierdzenie każdej zmiany; potem kliknij w nim **Opublikuj**.
+</Step>
+<Step>
+### Dodaj pole do formularzy [#put-the-field-on-the-forms]
+
+Nowe pole nie jest dodawane do istniejących formularzy. **Pokrycie formularzy** w inspektorze pokazuje formularze, w których go brakuje („Tego pola brakuje w …”). Dodaj je w układzie każdego formularza; zobacz [Układanie formularza](/docs/pl/opero/05-rekordy/konfiguracja-ukladu-formularza).
+</Step>
+</Steps>
+
+## Ustawienia każdego pola [#settings-of-every-field]
+
+| Ustawienie | Sekcja | Co robi | Domyślnie |
+| --- | --- | --- | --- |
+| **Typ** | **Typ pola** | Co pole przechowuje i jak się je wypełnia. | – |
+| **Nazwa pola** | **Właściwości** | Nazwa widoczna dla ludzi, na przykład jako domyślna etykieta w formularzach i nazwa kolumny listy. | „Nowe pole N” |
+| **Klucz pola** | **Właściwości** | Stały identyfikator. Nie można go zmienić po publikacji. | Z nazwy |
+| **Wartość domyślna** | **Opcje pola** | Wartość, od której zaczyna nowy rekord. Niedostępna dla Tekstu sformatowanego, Pola HTML, Pola kodu generowanego, Identyfikatora VAT, Podpisu, Punktu geograficznego i odwołań do wielu rekordów; Wybór i Wiele wyborów wybierają wartość domyślną spośród swoich opcji. | Brak |
+| **Przyspiesz listy i filtry** | **Opcje pola** | Indeksuje pole, dzięki czemu listy szybciej po nim filtrują i sortują. Włącz dla statusów, dat, właścicieli, kategorii, kwot i identyfikatorów; zostaw wyłączone dla notatek, długiego tekstu i plików. Nieco obciąża zapisywanie rekordów. Niedostępne w obiektach podrzędnych i dla typów, którym nie pomaga. | Wyłączone |
+| **Tłumaczalne** | **Opcje pola** | Przechowuje jedną wartość na każdy język treści; własna wartość pola pozostaje wartością w języku źródłowym. Tylko dla Tekstu, Pola tekstowego i Tekstu sformatowanego, gdy obiekt ma **Źródłowy język treści**. Pola wyboru tłumaczy się w ich słowniku. | Wyłączone |
+
+**Wymagane**, **Tylko do odczytu**, **Etykieta**, **Podpowiedź** i **Tekst pomocy** nie są ustawieniami pola: ustawiasz je dla każdego formularza w edytorze układu formularza.
+
+## Typy pól [#field-types]
+
+| Grupa | Typ | Ustawienia w inspektorze |
+| --- | --- | --- |
+| **Pola tekstowe** | **Tekst** | Wartość domyślna. |
+| | **Pole tekstowe** | Wartość domyślna. Liczbę wierszy ustawia się w formularzu. |
+| | **E-mail** | Wartość domyślna. Format adresu nie jest sprawdzany. |
+| | **Telefon** | Wartość domyślna. Numer jest sprawdzany i normalizowany przy zapisie. |
+| | **Identyfikator VAT** | **Ustawienia NIP/VAT**: format numeru (z kodem kraju albo dla jednego kraju), **Weryfikacja** (sprawdza numer w rejestrze; numery z UE wymagają modułu weryfikacji VAT) i **Mapowanie wyniku wyszukiwania** (kopiuje dane z rejestru do innych pól). |
+| | **Adres e-Doręczeń** | **Ustawienia adresu do e-Doręczeń**: wyszukiwanie adresów, jakie adresy podpowiadać i pola wypełniane z wybranego adresu. |
+| | **URL** | Wartość domyślna. Format nie jest sprawdzany. |
+| **Bloki treści** | **Tekst sformatowany** | **Zezwalaj na wzmianki** (domyślnie włączone). Niedostępny w obiektach podrzędnych. |
+| | **Pole HTML** | Brak ustawień w inspektorze. Pokazuje treść przygotowaną z danymi rekordu; nie da się jej edytować. |
+| **Typy pól generowanych** | **Pole kodu generowanego** | **Ustawienia kodu generowanego**: **Szablon**, **Zakres sekwencji** (**Według organizacji**, **Według firmy**, **Według modułu**, **Według obiektu**, **Według pola**, **Według pola i roku** albo **Własny**), **Start**, **Krok**, **Tylko do odczytu po utworzeniu** (włączone) i **Zezwalaj na ręczną wartość przy tworzeniu** (wyłączone). Zobacz [Numery i pola wyliczane](/docs/pl/opero/05-rekordy/pola-wyliczane). |
+| **Pola liczbowe** | **Liczba** | Wartość domyślna. Tylko liczby całkowite. |
+| | **Liczba dziesiętna** | Wartość domyślna. Zapisywana z 4 miejscami po przecinku. |
+| | **Wartość pieniężna** | Wartość domyślna; **Walidacja**: **Waluta** (wymagana, stała dla pola), **Miejsca dziesiętne**, **Wyświetlanie waluty** i **Używaj separatorów grupowania**. |
+| | **Tak/Nie** | Wartość domyślna (**Włączone** albo **Wyłączone**); **Sterowanie boolean**: **Przełącznik dwustanowy** albo **Checkbox trójstanowy** (dodaje stan „nie ustawiono”). |
+| **Pola dat** | **Data** | Wartość domyślna. Dzień kalendarzowy bez strefy czasowej. |
+| | **Data i godzina** | Wartość domyślna. Pokazywana w strefie czasowej oglądającego. |
+| **Pola wyboru** | **Wybór** | **Opcje wyboru** → **Opcje**: **Opcje wbudowane** (**Dodaj opcję**, klucz i etykieta, opcjonalnie kolor lub ikona), **Ze słownika** (**Słownik**) albo **Zapytanie SQL** (zapisane zapytanie z **Mapowanie opcji**, **Mapowanie wartości** i **Mapowanie etykiety**). Zobacz [Pola wyboru](/docs/pl/opero/05-rekordy/pola-wyboru-i-slowniki). |
+| | **Wiele wyborów** | Jak Wybór. Pola wyboru czy lista rozwijana ustawia się w formularzu. |
+| **Wygląd** | **Kolor** | Brak. Przechowuje `#RRGGBB`. |
+| **Lokalizacja** | **Punkt geograficzny** | Brak. Punkt na mapie. |
+| **Połączenia z obiektami** | **Inny obiekt** | **Moduł docelowy** (moduł własny albo użytkownicy, kontrahenci, budżety, zgłoszenia helpdesku lub użytkownicy portalu), obiekt i **Typ relacji**: **Jeden rekord** albo **Wiele rekordów**. Odwołanie do użytkownika portalu ma też **Limit na rekord docelowy**. Zobacz [Pola powiązań](/docs/pl/opero/05-rekordy/pola-referencyjne). |
+| | **Obiekt podrzędny** | Obiekt podrzędny i typ relacji. Wiersze mogą sięgać do 3 poziomów poniżej rekordu głównego. Zobacz [Obiekty podrzędne](/docs/pl/opero/05-rekordy/obiekty-podrzedne). |
+| | **Pozycje** | Pozycje księgowe. Wymaga modułu Księgowość. |
+| **Przesyłanie plików** | **Plik** | **Akceptowane typy plików**, na przykład `.pdf,.jpg,.png`. |
+| | **Pliki** | **Akceptowane typy plików**. |
+| | **Podpis** | **Kolor pióra**, **Kolor tła**, **Proporcje obszaru podpisu** (od 0,5 do 10, domyślnie 3), **Wymagaj imienia i nazwiska** (włączone) i **Zablokuj po podpisaniu** (włączone). Zobacz [Pola plików i podpisu](/docs/pl/opero/05-rekordy/pola-plikow). |
+
+Nie ma typu pola wyliczanego ani pola przeglądowego. Wartość wyliczana z innych pól pochodzi ze skryptu formularza (**Wyliczana wartość pola**) albo z kroku reguły; zobacz [Numery i pola wyliczane](/docs/pl/opero/05-rekordy/pola-wyliczane).
+
+## Zmiana lub usunięcie pola [#change-or-delete-a-field]
+
+- **Nazwę** pola zmieniasz w **Nazwa pola**. Klucz zostaje.
+- **Typ** opublikowanego pola zmieniaj tylko wtedy, gdy godzisz się na utratę danych: potwierdzasz to przyciskiem **Zmień typ i usuń wartości**, a publikacja czyści zapisane wartości.
+- **Usuń** pole przyciskiem usuwania w tabeli. Wiersz ma oznaczenie **Oczekuje na usunięcie** do publikacji, a **Przywróć** go cofa. Publikacja usuwa zapisane wartości i usuwa pole z układów formularzy. Lista, która pokazuje to pole, staje się niedostępna, dopóki jej nie poprawisz.
+- Wyłączenie **Tłumaczalne** usuwa zapisane tłumaczenia; wartość w języku źródłowym zostaje.
+- Pola nie można usunąć ani zmienić jego typu, dopóki jest polem właściciela w widoczności rekordów obiektu albo treścią lub tytułem strony obiektu dokumentu. Najpierw wskaż tam inne pole.
+
+Wszystkie potwierdzenia zbiera okno **Zmiany destrukcyjne** przy publikacji. Niektórych zmian nie da się automatycznie wycofać, jeśli publikacja przerwie się w trakcie; edytor pokazuje wtedy „Publikacja przerwana w trakcie” i oferuje **Napraw ten szkic**.
+
+## Szkice [#drafts]
+
+Nieopublikowane zmiany to szkic modułu. Pasek pokazuje **Niezapisane** albo **Zapisane**, a tabela oznacza wiersze jako **Nowy**, **Edytowane** albo **Przeniesione**; **Pokaż zmiany w szkicu** w inspektorze pokazuje, co zmienia się w polu. Jeśli ktoś w tym czasie opublikuje obiekt, szkic staje się **Nieaktualne**: przejrzyj go, zapisz, a potem opublikuj.
+
+## Powiązane [#related]
+
+- [Konfiguracja modułów własnych](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-modulow-wlasnych)
+- [Konfiguracja formularzy](/docs/pl/opero/05-rekordy/konfiguracja-formularzy)
+- [Układanie formularza](/docs/pl/opero/05-rekordy/konfiguracja-ukladu-formularza)
+- [Pola podstawowe](/docs/pl/opero/05-rekordy/pola-podstawowe)
+- [Pola wyboru](/docs/pl/opero/05-rekordy/pola-wyboru-i-slowniki)
+- [Pola powiązań](/docs/pl/opero/05-rekordy/pola-referencyjne)
+- [Numery i pola wyliczane](/docs/pl/opero/05-rekordy/pola-wyliczane)
+- [Pola plików i podpisu](/docs/pl/opero/05-rekordy/pola-plikow)
+- [Pola tekstu sformatowanego](/docs/pl/opero/05-rekordy/pola-tekstu-sformatowanego)
+- [Obiekty podrzędne](/docs/pl/opero/05-rekordy/obiekty-podrzedne)
+- [Słowniki](/docs/pl/opero/05-rekordy/slowniki)
+- [Wersje robocze i publikacja](/docs/pl/opero/11-konto-i-dostep/wersje-robocze-i-publikacja)

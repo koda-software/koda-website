@@ -13,7 +13,7 @@ Część konfiguracji Opero przygotowuje się jako wersję roboczą, która zacz
 
 ## Gdzie to znaleźć [#where-to-find-it]
 
-Każdy edytor jest w **Zarządzanie** → **Konfiguracja**: procesy (`/manage/<orgId>/workflows/<id>`), formularze i układy, **Strony**, **Moduły własne** (`/manage/<orgId>/dynamic-modules`), **Szablony dokumentów**, **Szablony e-mail**, **Menu**, **Listy**, **Reguły**. Na ekranie firmy pasek administratora ma skróty, takie jak **Edytuj tę stronę**, **Edytuj ten formularz** i **Edytuj ten układ**.
+Każdy edytor jest w **Zarządzanie** → **Konfiguracja**: **Logika** → **Procesy** (`/manage/<orgId>/workflows/<id>`; [Konfiguracja procesu](/docs/pl/opero/06-procesy-i-zadania/projektowanie-procesu)), formularze i układy ([Układanie formularza](/docs/pl/opero/05-rekordy/konfiguracja-ukladu-formularza)), **Interfejs** → **Strony** ([Konfiguracja stron](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-stron)), **Dane** → **Moduły własne** (`/manage/<orgId>/dynamic-modules`; [Konfiguracja modułów własnych](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-modulow-wlasnych)), **Dokumenty i raporty** → **Szablony dokumentów** ([Konfiguracja szablonów dokumentów](/docs/pl/opero/08-raporty-i-dokumenty/konfiguracja-szablonow-dokumentow)) i **Szablony e-mail** ([Szablony i układy e-mail](/docs/pl/opero/08-raporty-i-dokumenty/szablony-e-mail)), **Interfejs** → **Menu** i **Listy**, **Logika** → **Reguły**. Motywy są w **Zarządzanie** → **Organizacja** → **Motyw** (`/manage/<orgId>/appearance`; [Organizacja i motyw](/docs/pl/opero/11-konto-i-dostep/organizacja-i-motyw)). Na ekranie firmy pasek administratora ma skróty, takie jak **Edytuj tę stronę**, **Edytuj ten formularz** i **Edytuj ten układ**.
 
 ## Co wymaga publikacji [#what-needs-publishing]
 
@@ -22,7 +22,7 @@ Każdy edytor jest w **Zarządzanie** → **Konfiguracja**: procesy (`/manage/<o
 | Procesy | **Zapisz szkic**, potem **Publikuj**. **Odrzuć szkic** porzuca szkic. | **Więcej akcji** → **Publikacje** → **Przywróć do szkicu** przy wcześniejszej publikacji, potem **Publikuj**. |
 | Formularze i układy rekordów | Edytor zapisuje wersję roboczą; **Opublikuj** pyta „Opublikować ten układ?”. | **Historia wersji** → **Przywróć jako roboczą**, potem **Opublikuj**. |
 | Strony | Status **Wersja robocza** albo **Opublikowana**. | Opublikuj poprawioną wersję. |
-| Schemat modułu własnego (obiekty i pola) | **Nowy szkic**, potem **Opublikuj**. **Usuń szkic** porzuca szkic. | Przygotuj nowy szkic z dawnym stanem i opublikuj go. Usunięte pola i ich dane nie wracają. |
+| Schemat modułu własnego (obiekty i pola) | **Nowy szkic**, potem **Publikuj**. **Usuń szkic** porzuca szkic. | Przygotuj nowy szkic z dawnym stanem i opublikuj go. Usunięte pola i ich dane nie wracają. |
 | Szablony dokumentów i fragmenty | **Wersje** → **Opublikuj wersję**. | **Przywróć** wcześniejszą wersję. |
 | Szablony i układy e-mail | Wersje. | **Przywróć** wcześniejszą wersję. |
 | Menu | Status **Aktywny** albo **Nieaktywny**. Bez historii wersji. | Popraw i zapisz ponownie. |
@@ -63,6 +63,8 @@ Opublikuj przywróconą wersję roboczą.
 
 Reguły, listy, menu i motywy nie mają historii wersji: zmień je z powrotem ręcznie.
 
+![Historia wersji układu formularza z aktualną wersją i przyciskiem Przywróć jako roboczą](/docs/_assets/opero/11-konto-i-dostep/layout-version-history.pl.webp)
+
 ## Powiązane [#related]
 
 - [Konfiguracja procesu](/docs/pl/opero/06-procesy-i-zadania/projektowanie-procesu)
@@ -71,3 +73,6 @@ Reguły, listy, menu i motywy nie mają historii wersji: zmień je z powrotem r�
 - [Menu własne](/docs/pl/opero/03-poruszanie-sie-po-systemie/menu-wlasne)
 - [Dokumenty PDF z szablonów](/docs/pl/opero/08-raporty-i-dokumenty/szablony-dokumentow)
 - [Aktualizacja i odinstalowanie](/docs/pl/extensions/upgrade-and-uninstall)
+- [Konfiguracja stron](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-stron)
+- [Konfiguracja modułów własnych](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-modulow-wlasnych)
+- [Organizacja i motyw](/docs/pl/opero/11-konto-i-dostep/organizacja-i-motyw)

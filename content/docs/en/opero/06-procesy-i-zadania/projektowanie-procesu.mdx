@@ -17,7 +17,7 @@ This page is for organization administrators. It shows how to build a workflow i
 
 ## Where to find it
 
-**Manage** → **Configuration** → **Logic** → **Workflows** (`/manage/<orgId>/workflows`). The page **Workflow administration** has two tabs: **Workflows** and **Task list**. A workflow opens in its editor at `/manage/<orgId>/workflows/<id>`.
+**Manage** → **Configuration** → **Logic** → **Workflows** (`/manage/<orgId>/workflows`). The page **Workflow administration** has two tabs: **Workflows** and **Task list** ([Workflow task list](/docs/en/opero/06-procesy-i-zadania/zadania-procesow)). A workflow opens in its editor at `/manage/<orgId>/workflows/<id>`.
 
 The list shows each workflow's name, **Workflow target**, status, **Draft state** (for example **Pending draft**) and **Published at**.
 
@@ -37,7 +37,7 @@ In the editor's **Details** section, give a **Name** and a **Description**. Turn
 <Step>
 ### Choose what it runs on
 
-In **Objects**, pick the **Workflow target**: sales invoices, cost invoices, contractors, budgets, helpdesk tickets, or the records of a custom object.
+In **Objects**, pick the **Workflow target**: sales invoices, cost invoices, contractors, budgets, helpdesk tickets (see [Set up helpdesk](/docs/en/opero/09-moduly-gotowe/konfiguracja-helpdesku#ticket-workflow)), or the records of a custom object.
 </Step>
 <Step>
 ### Set reruns and deleting
@@ -75,7 +75,7 @@ A stage's color and icon change only how it looks.
 | Route | **From stage** and **To stage**. |
 | **Availability** | **Shown when**: conditions that hide the transition when they fail. **Allowed when**: conditions that show it disabled when they fail, each with a reason the user sees. |
 | **User input** | **Comment**: optional, or required (**Comment required**). **Next assignee**: **Keep the stage default**, **Assign to a specific person or role** (also **Executing user**), **Let the user choose during the transition** (with **Choices limited to**), or **Assign automatically from a role**. |
-| **Automation** | **Before the move**: browser scripts; when one fails, the transition stops. **After the move**: browser scripts, or rules with the trigger **Manual** or **Workflow transitioned**. See [Scripts and code](/docs/en/opero/07-automatyzacja/skrypty-wlasne). |
+| **Automation** | **Before the move**: browser scripts; when one fails, the transition stops. **After the move**: browser scripts, or rules with the trigger **Manual** or **Workflow transitioned**. See [Scripts and code](/docs/en/opero/07-automatyzacja/skrypty-wlasne) and [Set up scripts](/docs/en/opero/07-automatyzacja/konfiguracja-skryptow). |
 
 An approval is a transition such as **Zaakceptuj**; a rejection is a transition back to an earlier stage, such as **Odrzuć**. Add as many final stages as you need.
 
@@ -115,3 +115,5 @@ The header's **⋯** menu also has **Definition JSON**, **Manage access** and **
 - [Rules: introduction](/docs/en/opero/07-automatyzacja/reguly-wprowadzenie)
 - [Scripts and code](/docs/en/opero/07-automatyzacja/skrypty-wlasne)
 - [Drafts and publishing](/docs/en/opero/11-konto-i-dostep/wersje-robocze-i-publikacja)
+- [Workflow task list](/docs/en/opero/06-procesy-i-zadania/zadania-procesow)
+- [Set up scripts](/docs/en/opero/07-automatyzacja/konfiguracja-skryptow)

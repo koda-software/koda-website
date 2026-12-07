@@ -1,0 +1,95 @@
+---
+title: "Credentials"
+description: "Store API keys, tokens and passwords for outside services in Manage → Organization → Credentials, limit where they may be sent, give companies their own values, test them, and use them in a rule's Call webhook step."
+---
+
+A credential keeps a secret, such as an API token, so that rules can call an outside service without the secret appearing in any rule. Credentials are write-only: once saved, nobody can read the value back, only replace or remove it. This page covers creating a credential, its values, limits and test, and using it in a rule.
+
+## Before you start
+
+| You need | For |
+| --- | --- |
+| `org.credentials.read` | Seeing the list and a credential's page. |
+| `org.credentials.create` | **New credential**. |
+| `org.credentials.update` | Changing settings and values, testing, disabling. |
+| `org.credentials.delete` | **Delete credential**. |
+| `org.companies.read` | Adding a company value (picking the company). |
+| The service's API documentation | Knowing how the service expects the secret and at which host its API lives. |
+
+Credentials need no module.
+
+## Where to find it
+
+**Manage** → **Organization** → **Credentials** (`/manage/<orgId>/credentials`). The list shows each credential's **Scheme**, **Hosts**, **Used by** (the number of rules) and **Last sent**. A credential opens at `/manage/<orgId>/credentials/<id>`; a new one at `/manage/<orgId>/credentials/new`.
+
+## Create a credential
+
+<Steps>
+<Step>
+### Name it
+
+Press **New credential**. In **Names**, enter the **Name** (what people pick in a rule) and check the **Key**, filled in from the name: lowercase letters, digits and underscores. The key cannot be changed later; next to it, "Rules write it as" shows the symbol a rule uses. Add an optional **Description**.
+</Step>
+<Step>
+### Choose how the service expects it
+
+In **How the service expects it**, choose **Sent as**. The scheme is fixed once the credential is created.
+
+| Scheme | How the secret is sent |
+| --- | --- |
+| **Bearer token** | In the header `Authorization: Bearer`, followed by the token. |
+| **API key in a header** | In the header the service names (**Header name**), with an optional **Value prefix**. |
+| **API key in the address** | As the query parameter the service names (**Query parameter**). |
+| **Username and password** | Basic authentication, in the header `Authorization: Basic`. |
+| **HMAC signature** | Signs each request body and adds **Signature header** and **Timestamp header**; the secret itself is never sent. |
+| **Custom secrets** | One to five named secrets (**Secret names**) that the rule places itself through their symbols. Cannot be tested. |
+
+**What a rule will send** previews the request as you fill in the form.
+</Step>
+<Step>
+### Limit where it may be sent
+
+In **Where it may be sent**, keep **Only the hosts I list** and add the service's host with **Add host** (for example `api.example.com`, or `*.example.com` for every subdomain; at most 20 hosts). **No host limit** sends the secret to any public HTTPS address; use it only for a secret that does no harm in the wrong hands. **More limits** adds **Allowed methods**, **Allowed path prefixes** and **Use inside the path or body**.
+</Step>
+<Step>
+### Choose who supplies the value
+
+**Who supplies it**: **One value for the whole organization**, **Companies can override** (a company with its own value uses it, the others use the organization's), or **Each company sets its own** (no shared value; a company without one cannot use the credential).
+</Step>
+<Step>
+### Enter the secret and create
+
+Enter the secret now or after creating, and optionally a **Test request** (a harmless read request to an allowed host). Create the credential with the save bar.
+</Step>
+</Steps>
+
+![New credential form: Names, How the service expects it (Bearer token), Secret value and Where it may be sent with api.example.com, next to the What a rule will send preview](/docs/_assets/opero/10-integracje/credential-editor.en.webp)
+
+## Values and companies
+
+- **Secret value** shows whether a value is stored ("Stored", or "Set · ends in …" with the last four characters). Enter a new value and press **Save value** to replace it; **Remove value** clears it, and rules using it fail until a new value is entered.
+- **Company values** (unless the policy is one value for the organization): **Add company value** sets a value that replaces the organization's for one company; **Replace value** and **Remove company value** change it.
+
+A stored secret is never sent somewhere new. To add a host, widen the paths or allow the body, remove the stored values first (the organization value and every company value), change the limits, then enter the values again. Removing a host needs none of this.
+
+## Test a credential
+
+In **Check it works**, choose the **Value to test** (the organization value or a company's) and press **Test**. Opero sends the test request with the secret attached and shows "Worked" or "Did not work" with the reason. Save your changes first. A **Custom secrets** credential cannot be tested here; test the rule instead.
+
+## Use it in a rule
+
+In a rule's **Call webhook** step, open **Authentication** and pick the credential. Nothing else to type. For **Custom secrets**, write the secret's symbol in the address or a header value; the secret is swapped in at the moment of sending. See [Set up a rule](/docs/en/opero/07-automatyzacja/konfiguracja-reguly).
+
+**Rules using it** lists the rules that reference the credential.
+
+## Disable or delete
+
+- The status control **Disable credential** stops it: every rule using it fails until it is enabled again.
+- **Delete credential** removes the credential and its values. This cannot be undone. While a rule still uses it, deleting is blocked: remove it from those rules first.
+
+## Related
+
+- [Set up a rule](/docs/en/opero/07-automatyzacja/konfiguracja-reguly)
+- [Rule steps](/docs/en/opero/07-automatyzacja/akcje)
+- [Integrations](/docs/en/opero/10-integracje/integracje-wprowadzenie)
+- [Testing and diagnosing rules](/docs/en/opero/07-automatyzacja/testowanie-regul)

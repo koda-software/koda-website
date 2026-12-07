@@ -9,7 +9,7 @@ Obiekt określa rodzaj rekordu, na przykład umowę albo pismo przychodzące, or
 
 | Pojęcie | Czym jest | Przykład |
 | --- | --- | --- |
-| **Moduł własny** | Grupa powiązanych obiektów, tworzona w **Zarządzanie** → **Konfiguracja** → **Dane** → **Moduły własne**. | „Kancelaria” |
+| **Moduł własny** | Grupa powiązanych obiektów, tworzona w **Zarządzanie** → **Konfiguracja** → **Dane** → **Moduły własne**; zobacz [Konfiguracja modułów własnych](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-modulow-wlasnych). | „Kancelaria” |
 | **Obiekt** | Jeden rodzaj rekordu i jego pola. | „Pismo przychodzące” z polami Znak, Temat, Nadawca |
 | **Rekord** | Jeden konkretny element tego rodzaju. | Pismo KP/2026/0004 |
 | **Lista** | Tabela rekordów obiektu, umieszczona jako blok na stronie. Sama niczego nie przechowuje. | Lista „Pisma przychodzące” na stronie Mailroom |
@@ -41,7 +41,7 @@ Decydują o tym trzy ustawienia obiektu razem z twoimi uprawnieniami:
 | Ustawienie | Opcje | Skutek |
 | --- | --- | --- |
 | **Własność rekordów** | **Każda firma ma własne rekordy** / **Wspólne dla organizacji** | Własne rekordy: rekord należy do firmy, w której został utworzony; inne firmy go nie widzą. Wspólne: jeden zbiór rekordów dla każdej firmy, w której obiekt jest dostępny. |
-| **Widoczność rekordów** | **Wszystkie rekordy obiektu** / **Tylko własne rekordy** | Przy własnych rekordach widzisz rekordy, których jesteś właścicielem. Administratorzy i właściciel organizacji, role z pełnym dostępem, odbiorcy z dostępem do wszystkich rekordów, tokeny API i automatyzacje zawsze widzą wszystko. Pozostali widzą rekord również wtedy, gdy mają w nim otwarte zadanie procesu. |
+| **Widoczność rekordów** | **Wszyscy widzą wszystkie rekordy** / **Tylko wskazane osoby** | Przy opcji **Tylko wskazane osoby** widzisz rekordy, których jesteś właścicielem. Administratorzy i właściciel organizacji, role z pełnym dostępem, odbiorcy z dostępem do wszystkich rekordów, tokeny API i automatyzacje zawsze widzą wszystko. Pozostali widzą rekord również wtedy, gdy mają w nim otwarte zadanie procesu. |
 | **Dostępność** | **Aktywny**, **Pokazuj w nawigacji** | Nieaktywny obiekt zostaje wycofany bez usuwania jego rekordów. Po wyłączeniu **Pokazuj w nawigacji** obiekt znika z menu i list obiektów; rekordy i bezpośrednie linki nadal działają. |
 
 ## Co możesz zrobić z rekordem [#what-you-can-do-with-a-record]
@@ -55,7 +55,7 @@ To, co możesz zmienić, zależy od formularza i procesu:
 
 ## Konfiguracja [#set-it-up]
 
-Administrator tworzy moduły i obiekty w **Zarządzanie** → **Konfiguracja** → **Dane** → **Moduły własne** (`/manage/<orgId>/dynamic-modules`, moduł `objects`, uprawnienie `org.customModules.read`, a do zmian tworzenie i aktualizacja). Po utworzeniu obiektu administrator ustawia jego formularze, a potem listę w **Zarządzanie** → **Konfiguracja** → **Interfejs** → **Listy**, stronę z tą listą i pozycję menu. Usunięcie obiektu usuwa też jego listy.
+Administrator tworzy moduły i obiekty w **Zarządzanie** → **Konfiguracja** → **Dane** → **Moduły własne** (`/manage/<orgId>/dynamic-modules`, moduł `objects`, uprawnienie `org.customModules.read`, a do zmian tworzenie i aktualizacja); zobacz [Konfiguracja modułów własnych](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-modulow-wlasnych). Po utworzeniu obiektu administrator ustawia jego formularze, a potem listę w **Zarządzanie** → **Konfiguracja** → **Interfejs** → **Listy** ([Konfiguracja list](/docs/pl/opero/04-listy-rekordow/konfiguracja-list)), stronę z tą listą i pozycję menu. Usunięcie obiektu usuwa też jego listy.
 
 ## Powiązane [#related]
 
@@ -68,3 +68,5 @@ Administrator tworzy moduły i obiekty w **Zarządzanie** → **Konfiguracja** �
 - [Pola powiązań](/docs/pl/opero/05-rekordy/pola-referencyjne)
 - [Role i uprawnienia](/docs/pl/opero/11-konto-i-dostep/role-i-uprawnienia)
 - [Praca w wielu firmach](/docs/pl/opero/11-konto-i-dostep/wielofirmowosc)
+- [Konfiguracja modułów własnych](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-modulow-wlasnych)
+- [Konfiguracja list](/docs/pl/opero/04-listy-rekordow/konfiguracja-list)

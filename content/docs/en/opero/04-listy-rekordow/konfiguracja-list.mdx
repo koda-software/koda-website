@@ -1,0 +1,199 @@
+---
+title: "Set up lists"
+description: "Build a List in Manage → Configuration → Interface → Lists: pick the source, the columns, parameters, hidden conditional filters, view kinds and layouts, built-in and configured row actions, then place it on a page with a List block."
+---
+
+A **List** shows the records of one source (a custom object, contractors, invoices, budgets, the service catalog or helpdesk tickets) as a table, split view, board or calendar. You build it once in Manage and place it as a **List** block on pages and record layouts; it has no page or menu item of its own. This page covers creating a list, each section of the list editor, trying it out and placing it on a page. For rows that join several sources or that people edit in the table, use an [SQL list](/docs/en/opero/04-listy-rekordow/konfiguracja-list-sql) instead.
+
+## Before you start
+
+| You need | For |
+| --- | --- |
+| `org.customLists.read` | Opening **Lists** and a list's editor. |
+| `org.customLists.create` | **New list**. Without it, `/custom-lists/new` returns "not found". |
+| `org.customLists.update` | Saving changes, **Archive list** and **Restore**. |
+| A published object, or a built-in module that is switched on | The source. The source picker offers only sources whose module is available. Lists themselves need no module. |
+| A manual rule or a custom script | A configured row action of that type. See [Set up a rule](/docs/en/opero/07-automatyzacja/konfiguracja-reguly) and [Set up scripts](/docs/en/opero/07-automatyzacja/konfiguracja-skryptow). |
+
+## Where to find it
+
+**Manage** → **Configuration** → **Interface** → **Lists** (`/manage/<orgId>/custom-lists`). The page lists every list with its source; **New list** opens `/manage/<orgId>/custom-lists/new`. Clicking a list opens its editor at `/manage/<orgId>/custom-lists/<listId>`: there is no separate detail page.
+
+On a page in the workspace, an administrator also reaches a list's editor from the list's ⋯ **Block actions** menu → **Edit this list**.
+
+![List editor with the section rail, the Source and name section with Contractors chosen and the Try the list panel](/docs/_assets/opero/04-listy-rekordow/lists-editor-rail.en.webp)
+
+## Create a list
+
+<Steps>
+<Step>
+### Start a new list
+
+On **Lists**, press **New list**. The editor opens with its sections on the left: **Source and name**, **List columns**, **Parameters**, **Conditional filters**, **List layouts** and **Actions**. The sections after the source stay disabled ("Choose the source first.") until you pick one.
+</Step>
+<Step>
+### Pick the source and name the list
+
+In **Source and name**, choose the **List source**. For **Custom object**, pick the object in the second field. The list takes the source's name; change **Name** if you like. **Key** follows the name until you edit it. Optionally press **Add description**.
+
+The source and the key cannot be changed after the list is created. Keys starting with `x-` are reserved for extensions.
+</Step>
+<Step>
+### Add columns
+
+In **List columns**, use **Add a list column** to add one field at a time or **Add all fields**. Drag the columns into order and give each a label. Viewers can filter, sort and group only by these columns.
+</Step>
+<Step>
+### Set filters, layouts and actions
+
+Fill in the other sections as described below. Everything is optional except at least one column.
+</Step>
+<Step>
+### Try it and save
+
+In **Try the list** on the right, choose the **Preview company** and press **Run on the sample** (see [Try the list](#try-the-list)). Then press **Create**. A list goes live on save: there is no draft or publish step.
+</Step>
+</Steps>
+
+## Sources
+
+| List source | Built-in actions it offers |
+| --- | --- |
+| **Custom object** | Create, Open, Edit, Delete, Delete selected |
+| **Contractors** | Create, Open, Edit, Delete, Delete selected |
+| **Sales invoices** | Create, Open, Edit, Delete (unissued invoices only) |
+| **Cost invoices** | Create, Open, Edit, Delete |
+| **Budgets** | Create budget, Open, Edit, Duplicate budget, Archive budget |
+| **Service catalog** | Create, Import JSON, Export JSON, Open, Archive, Restore item |
+| **Helpdesk tickets** | New ticket, Open ticket, Mark as spam, Not spam |
+
+## List columns
+
+The columns are what viewers see, in this order, and the only fields they can filter, sort and group by. A list has 1 to 50 columns, each field once. Viewers can hide or reorder columns in their own layouts, but never add a field you did not list. See [Filtering and sorting](/docs/en/opero/04-listy-rekordow/wyszukiwanie-i-filtrowanie).
+
+## Parameters
+
+Parameters are values each page gives the list, such as the record being viewed, so one list can sit on many pages. Press **Add parameter**, then enter a **Label** and a **Key**, and turn on **Required** if the list cannot run without it. Use a parameter in the conditional filters as `params.<key>`, for example `{{ params.status }}`.
+
+- A condition that uses an optional parameter with no value is skipped.
+- A required parameter with no value makes the list unavailable on that page.
+- With no parameters ("No parameters. Every page shows this list the same way."), every page shows the same rows.
+
+## Conditional filters
+
+Conditional filters are applied for every viewer and never shown to them. They may use any field of the source, also fields that are not columns. With none set, the list shows every row of the source that the viewer may see.
+
+<Steps>
+<Step>
+### Add a condition
+
+Press **Add**, choose **Condition** or **Group**, then pick the field. Set the operator and the value. A value can be fixed or a Liquid template (**Use a template instead** / **Use a fixed value instead**), for example `{{ user.id }}` for the current user.
+</Step>
+<Step>
+### Combine conditions
+
+**Join conditions** sets whether the conditions of a group must all match or any of them. Groups can be nested up to 3 levels, with at most 25 conditions in total.
+</Step>
+<Step>
+### Apply a condition only in some cases
+
+Under **Apply only in some cases**, keep **Always apply** or choose **Apply only if** and enter a template. If the template renders empty or false, the filter is skipped and the list shows more rows.
+</Step>
+</Steps>
+
+To compare a value that is not a field, such as the viewer's roles, use **Compare a template instead of a field** (for example `{{ membership.roleKeys }}` contains `admin`). Unlike **Apply only if**, such a condition can also narrow the list.
+
+Templates can read the list's parameters (`params`), the viewer (`user`, `membership`), `company`, `organization`, `now` and `today`. A template that cannot be rendered makes the list unavailable; it is never shown wider.
+
+A list never shows more than the viewer may see: built-in sources follow the viewer's company permissions, and custom objects follow the object's record visibility. Filters only narrow.
+
+## List layouts
+
+![List layouts section with the four view kinds switched on, the layouts every viewer gets and the Customise list layouts button](/docs/_assets/opero/04-listy-rekordow/lists-layouts-section.en.webp)
+
+**View kinds** decide what viewers may switch to, in the list's layouts and in their own:
+
+| View kind | What it shows | Offered when |
+| --- | --- | --- |
+| **List** | Rows and columns, with filters and sorting. | Always. |
+| **Split** | The list beside the open record. | The source's records can open beside the list. |
+| **Board** | Cards in columns, by status or stage. | The source has a select field, or a published workflow targets it. |
+| **Calendar** | Records placed on their dates. | The source has a date field. |
+
+A view kind the source cannot offer is greyed out with the reason.
+
+**Layouts every viewer gets** are the tabs every viewer sees, in order; they open on the default one. A list has at least 1 and at most 20 layouts. To shape them, press **Customize list layouts**: the real table opens with your columns, and you set columns, filters, sort, grouping, the board and the calendar there. **Apply changes** hands the changes to the list; nothing is stored until you save the list.
+
+Viewers can pin a predefined layout, make it their default or copy it into a layout of their own, but cannot change or delete it. See [List, Split, Board and Calendar](/docs/en/opero/04-listy-rekordow/widoki-listy).
+
+## Actions
+
+![Actions section of a list: built-in actions grouped by where they appear, the form Create opens, and a row action that runs a manual rule with its Run mode](/docs/_assets/opero/04-listy-rekordow/lists-actions-section.en.webp)
+
+### Built-in actions
+
+**Built-in actions** are the source's own actions, grouped by where they appear: **Above the list**, **Row menu** and **On selected rows**. Turn on the ones viewers should get and order them with the arrows. Notes on an action tell you its limits:
+
+| Note | Meaning |
+| --- | --- |
+| **Asks before running** | The viewer confirms first. |
+| **Organization owners only** | Only organization owners can run it, for example Delete on a custom object. |
+| **Only where the record's workflow allows it** | The record's workflow stage must allow it. |
+
+Each action runs through its own route, which still checks the viewer and the record, so a list never grants an action. Rows open their record only when **Open** is turned on.
+
+With Create on, **Create opens** picks the form for new records of a custom object: **The object's own form choice** or one of the object's forms that can create records in a company.
+
+### Rules, scripts and links
+
+Under **Rules, scripts and links**, press **Add row action** and fill in:
+
+| Field | What it does |
+| --- | --- |
+| **Action label** | The button or menu item viewers click. |
+| **Action type** | **Run a manual rule**, **Run a custom script** or **Open a link**. |
+| **Action target** | The active manual rule or custom script that runs. |
+| **Run mode** | **Once for whole selection** or **For each row separately**. |
+| **Active** | Turn it off to keep the action but hide it from viewers. |
+
+For **Open a link**, enter the **URL template** (it can use the row's values), choose **Open in** (**Same tab** or **Open in new tab**) and optionally mark it **Primary link**. Missing or blank values make the link unavailable. A list has at most 50 configured actions.
+
+A rule runs as trusted automation: a viewer who can read a selected row may run effects beyond their own edit permissions. Scripts and links run with the viewer's own access. Viewers select up to 100 rows; if one of them is no longer visible to them, the action does not run at all. What viewers see is described in [Record list](/docs/en/opero/04-listy-rekordow/lista-rekordow#row-menu-and-row-actions).
+
+## Try the list
+
+**Try the list** runs the unsaved list as you, in one of your companies. Nothing is saved.
+
+1. Choose the **Preview company**.
+2. If the list has parameters, enter sample values (a template that needs a missing value says so).
+3. Press **Run on the sample**. You see the first rows, **Conditional filters as applied** and **Sort as applied**.
+
+**Placed on** lists the pages and layouts that show the list, with links to open or edit them.
+
+## Place the list on a page
+
+1. In **Manage** → **Configuration** → **Interface** → **Pages**, open the page and add a **List** block. See [Set up pages](/docs/en/opero/03-poruszanie-sie-po-systemie/konfiguracja-stron).
+2. In **Choose a List**, pick your list.
+3. If the list has parameters, fill them in the block. They are filled from the page, for example with the record's ID, and hidden from viewers.
+4. Publish the page and add it to a menu ([Set up menus](/docs/en/opero/03-poruszanie-sie-po-systemie/konfiguracja-menu)).
+
+A List block also works in a record layout, where a parameter bound to the open record narrows the list to it. See [Arrange a form layout](/docs/en/opero/05-rekordy/konfiguracja-ukladu-formularza).
+
+## Change or archive a list
+
+- Open the list, change it and press **Save changes**. If someone else saved the list since you opened it, you see "Someone else saved this list since you opened it." and **Reload list**.
+- **Archive list** asks for confirmation. Pages and layouts that show the list show it as unavailable ("The list does not exist or was archived.") until you **Restore** it.
+- A field deleted from the source later makes the list unavailable until you edit it. Deleting a custom object deletes its lists.
+- Lists installed by an extension carry a "managed by extension" label and are read-only. When the extension is uninstalled they are archived and come back only if you install it again.
+
+## Related
+
+- [Record list](/docs/en/opero/04-listy-rekordow/lista-rekordow)
+- [List, Split, Board and Calendar](/docs/en/opero/04-listy-rekordow/widoki-listy)
+- [Filtering and sorting](/docs/en/opero/04-listy-rekordow/wyszukiwanie-i-filtrowanie)
+- [Set up SQL lists](/docs/en/opero/04-listy-rekordow/konfiguracja-list-sql)
+- [Set up pages](/docs/en/opero/03-poruszanie-sie-po-systemie/konfiguracja-stron)
+- [Set up menus](/docs/en/opero/03-poruszanie-sie-po-systemie/konfiguracja-menu)
+- [Set up custom modules and objects](/docs/en/opero/03-poruszanie-sie-po-systemie/konfiguracja-modulow-wlasnych)
+- [Set up a rule](/docs/en/opero/07-automatyzacja/konfiguracja-reguly)
+- [Set up scripts](/docs/en/opero/07-automatyzacja/konfiguracja-skryptow)

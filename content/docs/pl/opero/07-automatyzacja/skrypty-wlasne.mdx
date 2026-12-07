@@ -10,7 +10,7 @@ Większość automatyzacji składa się z gotowych kroków. Gdy to nie wystarcza
 | Rodzaj | Gdzie | Kto |
 | --- | --- | --- |
 | Krok reguły **Uruchom skrypt** | **Przebieg** reguły → **Dodaj krok** → **Uruchom skrypt**, w **Zarządzanie** → **Konfiguracja** → **Logika** → **Reguły** | Administratorzy, którzy mogą zmieniać reguły (`org.rules.update`) |
-| **Skrypty** | **Zarządzanie** → **Konfiguracja** → **Logika** → **Skrypty** (`/manage/<orgId>/scripts`) | Moduł **Skrypty**; `org.customScripts.read` do podglądu, `org.customScripts.update` do zmian |
+| **Skrypty** | **Zarządzanie** → **Konfiguracja** → **Logika** → **Skrypty** (`/manage/<orgId>/scripts`); zobacz [Konfiguracja skryptów](/docs/pl/opero/07-automatyzacja/konfiguracja-skryptow) | Moduł **Skrypty**; `org.customScripts.read` do podglądu, `org.customScripts.update` do zmian |
 
 Użytkownicy nie otwierają skryptów. Widzą efekt: pole, które samo się wypełnia, ukrywa albo blokuje, sprawdzenie przed zapisem albo wartość wyliczoną przez regułę.
 
@@ -23,6 +23,8 @@ Użytkownicy nie otwierają skryptów. Widzą efekt: pole, które samo się wype
 - Musi zakończyć się w 5 sekund.
 
 Najpierw użyj gotowych kroków ([Kroki reguły](/docs/pl/opero/07-automatyzacja/akcje)), a **Uruchom skrypt** dodaj tylko dla logiki, której nie da się nimi wyrazić.
+
+![Okno Wybierz typ kroku reguły z otwartą kategorią Logika i krokiem Uruchom skrypt](/docs/_assets/opero/07-automatyzacja/rule-step-run-script.pl.webp)
 
 ## Skrypty wielokrotnego użytku [#reusable-scripts]
 
@@ -42,28 +44,7 @@ Te skrypty działają w przeglądarce użytkownika. Skrypt może wywoływać zew
 
 ## Tworzenie skryptu [#create-a-script]
 
-<Steps>
-<Step>
-### Rozpocznij [#start-it]
-
-W **Skryptach** naciśnij **Utwórz skrypt**. Otwiera się **Nowy skrypt**.
-</Step>
-<Step>
-### Nazwij go i wybierz typ [#name-it-and-pick-its-type]
-
-Podaj nazwę, klucz i typ oraz hosty, które może wywoływać, jeśli są potrzebne.
-</Step>
-<Step>
-### Napisz i sprawdź kod [#write-and-test-the-code]
-
-Napisz kod i sprawdź go przyciskiem **Waliduj skrypt**. Potem zapisz.
-</Step>
-<Step>
-### Użyj go [#use-it]
-
-Podłącz skrypt tam, gdzie ma działać: w formularzu lub układzie albo w **Automatyzacji** przejścia procesu.
-</Step>
-</Steps>
+W **Skryptach** naciśnij **Utwórz skrypt**, podaj nazwę, klucz i typ, napisz kod, sprawdź go przyciskiem **Uruchom** i naciśnij **Zapisz zmiany**. Opero sprawdza skrypt przy zapisie i pokazuje wynik jako **Walidacja skryptu**. Potem podłącz skrypt tam, gdzie ma działać: w **Skryptach formularza** układu albo w **Automatyzacji** przejścia procesu. Pełne kroki opisuje strona [Konfiguracja skryptów](/docs/pl/opero/07-automatyzacja/konfiguracja-skryptow).
 
 **Archiwizuj skrypt** wyłącza skrypt z użycia. Formularze i przejścia, które nadal z niego korzystają, zgłaszają błędy walidacji do czasu przywrócenia lub zastąpienia skryptu.
 
@@ -78,3 +59,5 @@ Skrypt albo reguła liczy na danych, które dostaje. Zanim zgłosisz błędną w
 - [Formularze](/docs/pl/opero/05-rekordy/formularze)
 - [Układ formularza](/docs/pl/opero/05-rekordy/uklady-formularzy)
 - [Konfiguracja procesu](/docs/pl/opero/06-procesy-i-zadania/projektowanie-procesu)
+- [Konfiguracja skryptów](/docs/pl/opero/07-automatyzacja/konfiguracja-skryptow)
+- [Konfiguracja reguły](/docs/pl/opero/07-automatyzacja/konfiguracja-reguly)

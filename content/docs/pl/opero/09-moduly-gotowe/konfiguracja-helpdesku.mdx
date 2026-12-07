@@ -1,0 +1,283 @@
+---
+title: "Konfiguracja helpdesku"
+description: "Konfiguracja helpdesku w Zarządzaniu: tworzenie działu z szablonu, jego sekcje (Szczegóły, Nowe zgłoszenia, Kanały z formularzami zgłoszeniowymi i skrzynkami, Proces zgłoszeń, Automatyczne zmiany statusu, Po rozwiązaniu zgłoszenia, SLA, Ankieta satysfakcji, E-maile do klientów, Dostęp) i ich wartości domyślne, zasady SLA, wspólne gotowe odpowiedzi, kontakty klientów i ustawienia helpdesku."
+---
+
+Dział to jedna kolejka obsługi: z własnym prefiksem zgłoszeń (na przykład `IT-42`), procesem, typami i tagami zgłoszeń, formularzami zgłoszeniowymi, skrzynkami i rezerwową zasadą SLA. Ta strona jest dla administratora organizacji. Opisuje tworzenie i ustawienia działów, zasady SLA, gotowe odpowiedzi, kontakty klientów i ustawienia modułu. Pracę ze zgłoszeniami opisuje strona [Helpdesk](/docs/pl/opero/09-moduly-gotowe/helpdesk).
+
+## Zanim zaczniesz [#before-you-start]
+
+| Potrzebujesz | Do czego |
+| --- | --- |
+| Modułu Helpdesk | Wszystkiego, co opisuje ta strona. Bez niego ekrany helpdesku pokazują stronę z kłódką. |
+| `org.helpdeskDesks.read` | Oglądania działów, zasad SLA, gotowych odpowiedzi i kontaktów klientów. |
+| `org.helpdeskDesks.create` | Tworzenia działów. |
+| `org.helpdeskDesks.update` | Zmian w działach, formularzach zgłoszeniowych, skrzynkach, zasadach SLA i gotowych odpowiedziach, blokowania i scalania kontaktów, instalacji pakietu raportów. |
+| `org.helpdeskDesks.delete` | Archiwizowania działów. |
+| `org.helpdesk.anonymize` | Anonimizacji kontaktów klientów. |
+| Modułu Klient e-mail i wspólnego konta e-mail | Skrzynek, które zamieniają e-maile w zgłoszenia. |
+| Modułu Portal | Formularzy zgłoszeniowych dla użytkowników portalu. |
+
+## Gdzie to znaleźć [#where-to-find-it]
+
+**Zarządzanie** → **Moduły** → **Helpdesk** (`/manage/<orgId>/modules/helpdesk`). Moduł ma karty **Działy**, **Zasady SLA**, **Gotowe odpowiedzi**, **Kontakty klientów**, **Pola własne**, **Formularze** i **Ustawienia**.
+
+| Ekran | Adres |
+| --- | --- |
+| Działy | `/manage/<orgId>/modules/helpdesk/desks` |
+| Dział | `/manage/<orgId>/helpdesks/<deskId>`. Link z `?tab=` otwiera sekcję: `general` (Szczegóły), `workflow` (Proces zgłoszeń), `sla`, `experience` (Ankieta satysfakcji), `channels` albo `access`. |
+| Formularz zgłoszeniowy | `/manage/<orgId>/helpdesks/<deskId>/intake-forms/<formId>` |
+| Zasady SLA | `/manage/<orgId>/modules/helpdesk/sla-policies` |
+| Gotowe odpowiedzi | `/manage/<orgId>/modules/helpdesk/canned-responses` |
+| Kontakty klientów | `/manage/<orgId>/modules/helpdesk/contacts` |
+
+## Tworzenie działu [#create-a-desk]
+
+<Steps>
+<Step>
+Na karcie **Działy** naciśnij **Nowy dział**.
+</Step>
+<Step>
+**Szablon**: wybierz **Helpdesk - standardowy** (etapy Nowe, Otwarte, Oczekuje na zgłaszającego, Wstrzymane, Rozwiązane, Zamknięte), **Wniosek wewnętrzny z akceptacją** (standardowy przebieg z dodatkowym etapem akceptacji i zadaniem) albo **Pusty dział** (korzysta z opublikowanego procesu helpdesku, który już masz). Szablon tworzy i publikuje proces zgłoszeń, typy zgłoszeń (Pytanie, Incydent, Wniosek, Problem, Dostęp, Sprzęt, Inne) i słownik tagów.
+</Step>
+<Step>
+**Podstawy**: wpisz **Nazwa**, **Klucz** (małe litery, cyfry i podkreślenia, od 2 do 41 znaków, nie można go później zmienić), **Prefiks numerów zgłoszeń** (wielkie litery i cyfry, od 2 do 10 znaków, unikalny w organizacji) i **Opis**. Dla pustego działu wybierz **Proces zgłoszeń działu**.
+</Step>
+<Step>
+**Podsumowanie**: sprawdź, co zostanie utworzone, i naciśnij **Utwórz**.
+</Step>
+</Steps>
+
+Każdy nowy dział dostaje domyślny formularz zgłoszeniowy „Nowe zgłoszenie” i domyślną zasadę SLA 24/7 jako zasadę rezerwową. Dział jest dostępny w każdej firmie; ogranicz to przez **Zarządzaj dostępem** w menu ⋯ działu.
+
+![Kreator Nowy dział helpdesku, krok Szablon: trzy kroki i szablony działu Helpdesk - standardowy, Wniosek wewnętrzny z akceptacją i Pusty dział](/docs/_assets/opero/09-moduly-gotowe/helpdesk-new-desk.pl.webp)
+
+## Ustawienia działu [#configure-a-desk]
+
+Otwórz dział z karty **Działy**. Jego ustawienia to jedna strona z sekcjami, wymienionymi w pasku **Sekcje działu** po lewej w kolejności, w jakiej spotyka je zgłoszenie: **Szczegóły**, **Nowe zgłoszenia**, **Kanały**, **Proces zgłoszeń**, **Automatyczne zmiany statusu**, **Po rozwiązaniu zgłoszenia**, **SLA**, **Ankieta satysfakcji**, **E-maile do klientów** i **Dostęp**. Kliknij sekcję w pasku, aby do niej przejść; sekcja z błędami pokazuje ich liczbę. Wszystkie ustawienia poza formularzami zgłoszeniowymi, skrzynkami i dostępem zapisuje się razem: po zmianach naciśnij **Zapisz zmiany** na pasku zapisu u dołu albo **Odrzuć**.
+
+Menu ⋯ w nagłówku (**Więcej akcji**) ma pozycje **Zarządzaj dostępem** (firmy i odbiorcy) i **Archiwizuj dział** (**Przywróć** dla działu w archiwum). Zarchiwizowany dział nie przyjmuje nowych zgłoszeń, a jego ustawień nie można zmieniać; jego zgłoszenia i historia zostają.
+
+![Edytor działu Wsparcie uczestników: lista sekcji ustawień po lewej i sekcja Szczegóły z nazwą, kluczem, prefiksem zgłoszeń i opisem](/docs/_assets/opero/09-moduly-gotowe/helpdesk-desk-tabs.pl.webp)
+
+### Szczegóły [#details]
+
+Po czym agenci i zgłaszający rozpoznają dział.
+
+| Pole | Do czego służy | Domyślnie |
+| --- | --- | --- |
+| **Nazwa** | Nazwa działu. Wymagana, najwyżej 120 znaków. | Z kreatora |
+| **Klucz** | Tylko do odczytu. Ustalony przy tworzeniu działu; odwołują się do niego integracje i skrypty. | Z kreatora |
+| **Prefiks numeru zgłoszenia** | Prefiks numerów zgłoszeń. Wymagany, najwyżej 10 znaków. Nie można go zmienić, gdy dział ma już zgłoszenia. | Z kreatora |
+| **Opis** | Widoczny dla zgłaszających przy wyborze działu. Najwyżej 2000 znaków. | Z kreatora |
+
+### Nowe zgłoszenia [#new-tickets]
+
+Z czym zaczyna zgłoszenie, gdy formularz zgłoszeniowy lub e-mail tego nie określa.
+
+| Pole | Do czego służy | Domyślnie |
+| --- | --- | --- |
+| **Słownik typów zgłoszeń** | Typy zgłoszeń, z których wybierają agenci i formularze zgłoszeniowe. | Słownik z szablonu |
+| **Domyślny typ zgłoszenia** | Pozycja słownika typów. Najpierw wybierz słownik typów; zmiana słownika czyści to pole. Formularze zgłoszeniowe mogą ustawić własny. | Brak |
+| **Słownik tagów zgłoszeń** | Tagi, z których wybierają agenci i formularze zgłoszeniowe. | Słownik z szablonu |
+| **Domyślny priorytet zgłoszeń** | **Niski**, **Normalny**, **Wysoki** albo **Pilny**. Formularze zgłoszeniowe mogą ustawić własny priorytet. | Normalny |
+
+### Kanały [#channels]
+
+Sekcja **Kanały** pokazuje formularze zgłoszeniowe i skrzynki działu. Każdy z nich zapisuje się osobno, na jego własnym ekranie lub w oknie, a nie przez **Zapisz zmiany**.
+
+#### Formularze zgłoszeniowe [#intake-forms]
+
+Formularze zgłoszeniowe to formularze, przez które zgłaszający otwierają zgłoszenia w tym dziale. Tabela pokazuje dla każdego formularza **Nazwa**, **Klucz**, **Kto może wysłać**, **Ustawienia wstępne** i **Status**.
+
+<Steps>
+<Step>
+W części **Formularze zgłoszeniowe** naciśnij **Nowy formularz zgłoszeniowy**, wpisz **Nazwa** i **Klucz** i utwórz formularz.
+</Step>
+<Step>
+Otwórz formularz. W **Ustawienia formularza** ustaw nazwę i wartości, które formularz wpisuje za pola, których nie pokazuje: **Wstępny priorytet**, **Wstępny typ zgłoszenia** i **Wstępne tagi**.
+</Step>
+<Step>
+Ułóż pola formularza w jego edytorze układu i opublikuj go (zobacz [Układanie formularza](/docs/pl/opero/05-rekordy/konfiguracja-ukladu-formularza)).
+</Step>
+<Step>
+Naciśnij **Edytuj dostęp** (albo **Dostęp i link…** w tabeli formularzy). Wybierz, kto może wysłać formularz: **Członkowie firmy**, **Użytkownicy portalu** (wtedy także **Portale i role**) albo **Każdy z linkiem**. Wybierz **Firma otrzymująca zgłoszenia**: na liście są tylko firmy, w których dział jest dostępny.
+</Step>
+<Step>
+Przy **Każdy z linkiem** zostaw włączone **Wymagaj potwierdzenia adresu e-mail**: zgłoszenie powstaje dopiero po potwierdzeniu adresu przez nadawcę. Skopiuj adres z **Link do formularza**; **Wygeneruj nowy link do formularza** zastępuje go, a stary link przestaje działać.
+</Step>
+</Steps>
+
+Formularz dla klientów nie może używać pól, które wymagają katalogu firmy lub wyszukiwania rekordów (osoby, odwołania), tabel pozycji, plików ani podpisów. **Archiwizuj formularz** wstrzymuje nowe zgłoszenia przez ten formularz.
+
+#### Skrzynki pocztowe [#mailboxes]
+
+Skrzynka zamienia e-maile wysłane na wspólne konto w zgłoszenia działu.
+
+<Steps>
+<Step>
+W części **Skrzynki pocztowe** naciśnij **Dodaj skrzynkę**.
+</Step>
+<Step>
+Wybierz **Wspólne konto e-mail** i firmę, w której powstają zgłoszenia.
+</Step>
+<Step>
+Opcjonalnie włącz **Domyślna dla powiadomień** (odpowiedzi i powiadomienia do zgłoszeń tej firmy wychodzą z tego adresu) i **Wysyłaj automatyczną odpowiedź "otrzymaliśmy Twoje zgłoszenie"**.
+</Step>
+<Step>
+Wpisz **Ignorowani nadawcy**, po jednym w wierszu: adres (`noreply@example.com`) albo całą domenę (`@example.com`), najwyżej 200. Ich e-maile nigdy nie stają się zgłoszeniami. Zapisz.
+</Step>
+</Steps>
+
+Kolumna **Stan** pokazuje problemy, na przykład „Włącz automatyzację dla tego konta.” albo „To konto nie jest udostępnione firmie \{company\}.”, z linkami do ich naprawy. Wspólne konta konfiguruje się zgodnie ze stroną [Konta e-mail](/docs/pl/opero/10-integracje/konta-e-mail).
+
+### Proces zgłoszeń [#ticket-workflow]
+
+Proces działu wyznacza etapy, przez które przechodzi zgłoszenie. **Otwórz w edytorze procesów**, obok tytułu sekcji, otwiera go (zobacz [Konfiguracja procesu](/docs/pl/opero/06-procesy-i-zadania/projektowanie-procesu)); bez modułu Procesy pokazuje kłódkę.
+
+| Ustawienie | Do czego służy |
+| --- | --- |
+| **Proces działu** | Proces, przez który przechodzą zgłoszenia działu: opublikowany proces zgłoszeń helpdesku. Wybranie innego wymaga potwierdzenia (**Przełącz proces**); zmiana działa po zapisaniu i czyści preferowane etapy. |
+| **Pokrycie kategorii statusu** | Każdy etap procesu zgłoszeń musi mieć kategorię statusu (Nowe, Otwarte, Oczekuje na zgłaszającego, Wstrzymane, Rozwiązane, Zamknięte). Tabela pokazuje **Etapy w kategorii** i to, czy kategoria jest **Pokryta**. |
+
+**Problemy z obecnym procesem** pokazuje problemy zapisanego procesu. Gdy problem blokuje zgłoszenia, mówi o tym baner u góry strony; **Pokaż problemy** przenosi do tej sekcji. Zmiana kategorii etapu jest zablokowana, dopóki są na nim otwarte zgłoszenia.
+
+### Automatyczne zmiany statusu [#automatic-status-moves]
+
+Zmiany statusu, które dział wykonuje sam, gdy odpowiadają agenci i zgłaszający. Domyślnie wszystkie są włączone.
+
+| Zmiana | Co robi | Domyślnie |
+| --- | --- | --- |
+| **Przy pierwszej aktywności agenta** | Gdy agent pierwszy raz zajmie się nowym zgłoszeniem, przenosi je do kategorii Otwarte. | Włączone |
+| **Przy publicznej odpowiedzi agenta** | Gdy agent odpowie publicznie, przenosi zgłoszenie do kategorii Oczekuje na zgłaszającego. | Włączone |
+| **Przy odpowiedzi zgłaszającego** | Gdy zgłaszający odpowie, przenosi zgłoszenie z powrotem do kategorii Otwarte. | Włączone |
+
+**Preferowany etap w kategorii** wskazuje, gdzie trafia automatyczna zmiana, gdy kategoria ma kilka etapów: etap tej kategorii albo **Niech zdecyduje proces** (domyślnie). Gdy każda kategoria ma najwyżej jeden etap, nie ma czego wybierać.
+
+### Po rozwiązaniu zgłoszenia [#after-a-ticket-is-solved]
+
+Kiedy rozwiązane zgłoszenie wraca do pracy, a kiedy zostaje zamknięte na dobre.
+
+| Pole | Do czego służy | Domyślnie |
+| --- | --- | --- |
+| **Okno ponownego otwarcia (dni)** | Odpowiedź zgłaszającego w ciągu tylu dni ponownie otwiera rozwiązane zgłoszenie; późniejsza tworzy zgłoszenie uzupełniające. 0: każda odpowiedź po rozwiązaniu tworzy zgłoszenie uzupełniające. Od 0 do 365. | 7 |
+| **Zamykaj rozwiązane zgłoszenia po (dni)** | Rozwiązane zgłoszenia zamykają się same po tylu dniach. 0: czekają, aż ktoś je zamknie. Od 0 do 365. | 5 |
+
+### SLA [#sla]
+
+Cele czasu odpowiedzi i rozwiązania, którym podlegają zgłoszenia działu.
+
+| Ustawienie | Do czego służy |
+| --- | --- |
+| **Zasada rezerwowa** | Dotyczy zgłoszeń działu, do których nie pasuje żadna inna zasada. Wymagana: można ją zastąpić, ale nie usunąć. Nowy dział dostaje własną domyślną zasadę 24/7. |
+| **Zasady, które mogą pasować do tego działu** | Zasady w kolejności dopasowania. Wygrywa pierwsza pasująca zasada; jeśli żadna nie pasuje, obowiązuje zasada rezerwowa. Zasada rezerwowa ma dopisek „(rezerwowa, sprawdzana na końcu)”. Kolumna **Cele** pokazuje cele każdej zasady; kliknij wiersz, aby otworzyć zasadę. |
+
+**Nowa polityka SLA** otwiera nową zasadę. Gdy organizacja nie ma żadnej aktywnej zasady SLA, sekcja pokazuje „Brak zasad SLA”. Jak ustawić zasady: [Zasady SLA](/docs/pl/opero/09-moduly-gotowe/konfiguracja-helpdesku#sla-policies).
+
+### Ankieta satysfakcji [#satisfaction-survey]
+
+Pyta zgłaszających, jak im pomogliśmy, gdy ich zgłoszenie zostanie rozwiązane. Pozostałe ustawienia są nieaktywne, dopóki ankieta jest wyłączona.
+
+| Ustawienie | Do czego służy | Domyślnie |
+| --- | --- | --- |
+| **Proś klientów o ocenę otrzymanej pomocy** | Po rozwiązaniu zgłoszenia wysyła e-mailem krótką ankietę. | Wyłączone |
+| **Skala ocen** | **Dobrze / Źle** albo **Od 1 do 5**. | Dobrze / Źle |
+| **Wyślij po rozwiązaniu** | Opóźnienie: liczba i jednostka (minut, godzin lub dni), łącznie najwyżej 7 dni. 0: od razu. | 60 minut (widoczne jako 1 godzin) |
+| **Proś o komentarz** | Po ocenie klient może dodać kilka słów. | Włączone |
+
+### E-maile do klientów [#customer-emails]
+
+E-maile, które zgłaszający dostaje w sprawie swojego zgłoszenia.
+
+| Ustawienie | Do czego służy | Domyślnie |
+| --- | --- | --- |
+| **Potwierdzaj nowe zgłoszenia** | Wysyła zgłaszającemu e-mail, gdy powstanie zgłoszenie z formularza, portalu lub raportu błędu. Zgłoszenia z poczty dostają zamiast tego autoodpowiedź skrzynki. | Włączone |
+| **Informuj klientów o rozwiązaniu zgłoszenia** | Wysyła zgłaszającemu e-mail, gdy zgłoszenie zostanie rozwiązane lub zamknięte. | Włączone |
+
+### Dostęp [#access]
+
+Firmy i odbiorców działu ustawia się przez **Zarządzaj dostępem** w menu ⋯ w nagłówku (zobacz [Firmy i zasoby](/docs/pl/opero/11-konto-i-dostep/firmy-i-zasoby)); sama sekcja **Dostęp** pokazuje tylko efekt.
+
+**Agenci działu** pokazuje, kto obsługuje dział w firmie wybranej w **Firma do podglądu**, wraz z **Rola w dziale**. Agenci wynikają z uprawnień ról w każdej firmie (`company.helpdesk.lead`, `company.helpdesk.agent`, `company.helpdesk.collaborator`), zawężonych przez odbiorców działu; link **Role** otwiera role (zobacz [Konfiguracja ról](/docs/pl/opero/11-konto-i-dostep/konfiguracja-rol)). Gdy proces działu nie obejmuje firmy, w której dział jest dostępny, sekcja ostrzega, że nie można tam tworzyć zgłoszeń, i pokazuje link **Otwórz proces działu**.
+
+## Zasady SLA [#sla-policies]
+
+Zasady SLA wyznaczają cele czasu odpowiedzi i rozwiązania. Zasady są sprawdzane według **Kolejność dopasowania**; obowiązuje pierwsza, której warunki pasują do zgłoszenia, a własna zasada rezerwowa działu jest zawsze sprawdzana na końcu.
+
+<Steps>
+<Step>
+Na karcie **Zasady SLA** naciśnij **Nowa polityka**.
+</Step>
+<Step>
+Wpisz **Nazwa** i **Klucz** (nie można go później zmienić). Wybierz **Kalendarz roboczy**, aby cele liczyły tylko czas pracy, albo zostaw **24/7 (bez kalendarza)**; zobacz [Kalendarze robocze](/docs/pl/opero/06-procesy-i-zadania/kalendarze-robocze). W **Wstrzymuj zegar, gdy zgłoszenie ma status** wybierz kategorie, które wstrzymują liczniki.
+</Step>
+<Step>
+Ustaw warunki: **Działy**, **Firmy**, **Priorytety**, **Typy zgłoszeń**, **Kanały**, **Dowolny z tagów** i **Kontrahenci**. Wszystkie wypełnione warunki muszą być spełnione; kilka wartości w jednym warunku oznacza dowolną z nich. Puste warunki pasują do każdego zgłoszenia.
+</Step>
+<Step>
+W **Cele** wpisz godziny lub minuty dla każdego **Poziom priorytetu** i miary (**Pierwsza odpowiedź**, **Kolejna odpowiedź**, **Rozwiązanie**). Zostaw pole puste, jeśli nie ma celu.
+</Step>
+<Step>
+Opcjonalnie dodaj **Poziomy eskalacji** (**Dodaj poziom eskalacji**): **Klucz poziomu**, **Miara SLA**, **Przesunięcie w minutach** oraz **Przed terminem lub po nim**. Każdy poziom uruchamia wyzwalacz ostrzeżenia lub przekroczenia SLA; dodaj reguły na tych wyzwalaczach, aby na niego zareagować (**Przejdź do reguł**).
+</Step>
+<Step>
+Naciśnij **Utwórz**.
+</Step>
+</Steps>
+
+Organizacja może mieć najwyżej 100 aktywnych zasad. Zasady, która jest zasadą rezerwową jakiegoś działu, nie można zarchiwizować; najpierw wybierz w tych działach inną. Zarchiwizowana zasada przestaje pasować do zgłoszeń przy ich najbliższej zmianie; trwające liczniki zachowują swoje cele.
+
+## Gotowe odpowiedzi [#canned-responses]
+
+Wspólne gotowe odpowiedzi to szablony odpowiedzi, które każdy agent działu może wstawić w edytorze. Własnymi, osobistymi odpowiedziami agenci zarządzają sami.
+
+<Steps>
+<Step>
+Na karcie **Gotowe odpowiedzi** naciśnij **Nowa odpowiedź**.
+</Step>
+<Step>
+Wpisz **Tytuł odpowiedzi** (najwyżej 200 znaków) i wybierz **Dział helpdesku** albo zostaw **Wszystkie działy**.
+</Step>
+<Step>
+Opcjonalnie wpisz **Skrót**: od 1 do 40 małych liter, cyfr, łączników lub podkreśleń. Agenci wpisują w edytorze ukośnik, a po nim skrót.
+</Step>
+<Step>
+Napisz **Treść odpowiedzi**. **Zmienne, których możesz użyć** pokazuje wartości zgłoszenia, które możesz wstawić, takie jak numer, temat i priorytet zgłoszenia, imię i nazwisko oraz e-mail zgłaszającego, imię i nazwisko agenta i nazwa działu. Obrazy i linki do rekordów są niedozwolone. Zapisz.
+</Step>
+</Steps>
+
+**Archiwizuj odpowiedź** usuwa ją z wyboru agentów. Zarchiwizowanych odpowiedzi nie można przywrócić.
+
+## Kontakty klientów [#customer-contacts]
+
+**Kontakty klientów** pokazuje osoby, które pisały do działów e-mailem, przez formularze lub portal. Szukaj po nazwie lub adresie e-mail. Działania wiersza:
+
+- **Scal z…**: wybierz **Kontakt docelowy**; zgłoszenia tego kontaktu przechodzą do niego, a ten kontakt znika z listy.
+- **Zablokuj nadawcę** / **Odblokuj nadawcę**: e-maile i formularze z zablokowanego adresu są ignorowane, a linki do zgłoszeń kontaktu przestają działać.
+- **Anonimizuj…**: usuwa imię, nazwisko i adres e-mail kontaktu, usuwa dołączone przez niego pliki i wyłącza jego linki do zgłoszeń. Kopie w podłączonej skrzynce, tematy zgłoszeń i historia zostają. Opcjonalnie **Usuń też adresy e-mail z wiadomości** i **Blokuj przyszłe wiadomości**. Wpisz adres, aby potwierdzić, i naciśnij **Anonimizuj kontakt**. Tego nie można cofnąć; wymaga `org.helpdesk.anonymize`.
+
+Kontaktami, które są członkami organizacji, zarządza się przez konto członka.
+
+## Ustawienia, pola i formularze [#settings-fields-and-forms]
+
+- **Ustawienia**: **Zgłoszenia publiczne** pozwala otwierać nowe zgłoszenia przez formularze publiczne z weryfikacją adresu e-mail; trwające rozmowy działają dalej, gdy ta opcja jest wyłączona. Karta **Pakiet raportów** z przyciskiem **Zainstaluj pakiet raportów** dodaje zapytania SQL, raporty i opublikowaną stronę „Panel helpdesku”; ponowna instalacja dodaje tylko brakujące elementy.
+- **Pola własne** dodaje pola do zgłoszeń ([Konfiguracja pól](/docs/pl/opero/05-rekordy/konfiguracja-pol)).
+- **Formularze** zawiera układy zgłoszenia, w tym **Strona zgłoszenia dla zgłaszającego** ([Układanie formularza](/docs/pl/opero/05-rekordy/konfiguracja-ukladu-formularza)).
+
+## Udostępnienie użytkownikom [#make-it-reachable]
+
+- Dodaj do menu firmy wbudowane elementy **Helpdesk** i **Moje zgłoszenia** ([Konfiguracja menu](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-menu)).
+- Strony mogą pokazywać bloki helpdesku **Kolejka zgłoszeń**, **Wskaźniki helpdesk**, **Moje zgłoszenia** i **Formularz helpdesk** ([Konfiguracja stron](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-stron)).
+- Nadaj role w działach w rolach firmy: `company.helpdesk.lead`, `company.helpdesk.agent`, `company.helpdesk.collaborator`, a do tego `company.helpdeskTickets.create` osobom, które otwierają zgłoszenia, i `company.helpdeskTickets.readAll` menedżerom tylko do odczytu.
+- Wydruki zgłoszeń wymagają szablonu dokumentu ([Konfiguracja szablonów dokumentów](/docs/pl/opero/08-raporty-i-dokumenty/konfiguracja-szablonow-dokumentow)).
+- Reguły reagują na zgłoszenia wyzwalaczami helpdesku, na przykład **Utworzono zgłoszenie helpdesk** i **Przekroczono SLA helpdesk** ([Konfiguracja reguły](/docs/pl/opero/07-automatyzacja/konfiguracja-reguly)).
+
+## Powiązane [#related]
+
+- [Helpdesk](/docs/pl/opero/09-moduly-gotowe/helpdesk)
+- [Kalendarze robocze](/docs/pl/opero/06-procesy-i-zadania/kalendarze-robocze)
+- [Konta e-mail](/docs/pl/opero/10-integracje/konta-e-mail)
+- [Portal klienta](/docs/pl/opero/09-moduly-gotowe/portal-klienta)
+- [Konfiguracja procesu](/docs/pl/opero/06-procesy-i-zadania/projektowanie-procesu)
+- [Konfiguracja ról](/docs/pl/opero/11-konto-i-dostep/konfiguracja-rol)
+- [Firmy i zasoby](/docs/pl/opero/11-konto-i-dostep/firmy-i-zasoby)

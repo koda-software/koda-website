@@ -1,0 +1,158 @@
+---
+title: "Helpdesk"
+description: "Work helpdesk tickets in Opero: the agent workspace with queues, replying and internal notes, ticket properties, transfer, merge and spam, opening your own tickets in My tickets, contractor domains, helpdesk reports with export, and the requester's public link."
+---
+
+The helpdesk collects requests from customers and colleagues as tickets, grouped in desks such as "IT support". Agents answer them in the agent workspace; anyone allowed can open their own tickets in **My tickets**. This page covers both sides, the reports, and what a requester without an account sees. How desks are created and configured is in [Set up helpdesk](/docs/en/opero/09-moduly-gotowe/konfiguracja-helpdesku).
+
+## Where to find it
+
+| Screen | Where | Who sees it |
+| --- | --- | --- |
+| Agent workspace | Menu item **Helpdesk**, or in Opero's built-in navigation **Helpdesk** → **Agent workspace**. `/dashboard/<company>/modules/helpdesk` | People with a desk role or `company.helpdeskTickets.readAll`. Someone who may only create tickets is sent to **My tickets**. |
+| A ticket | `/dashboard/<company>/modules/helpdesk/tickets/<id>` | Agents of the ticket's desk. |
+| My tickets | Menu item **My tickets**, or **Helpdesk** → **My tickets**. `/dashboard/<company>/modules/helpdesk/my/tickets` | Every member; creating needs `company.helpdeskTickets.create`. |
+| Helpdesk reports | **Helpdesk reports** in the agent workspace, or **Helpdesk** → **Reports**. `/dashboard/<company>/modules/helpdesk/reports` | Desk leads and people with `company.helpdeskTickets.readAll`. |
+| Contractor domains | The agent workspace's ⋯ menu → **Contractor domains**. `/dashboard/<company>/modules/helpdesk/contractor-domains` | Agents read; leads change. |
+
+The **Helpdesk** and **My tickets** menu items are built-in items an administrator adds in [Set up menus](/docs/en/opero/03-poruszanie-sie-po-systemie/konfiguracja-menu). Everything needs the Helpdesk module.
+
+## Desk roles
+
+Your role on a desk comes from the permissions of your company role, narrowed by the desk's access settings:
+
+| Role | Permission | Can |
+| --- | --- | --- |
+| **Lead** | `company.helpdesk.lead` | Everything an agent can, plus merging tickets, contractor domains and reports. |
+| **Agent** | `company.helpdesk.agent` | Read, reply, add notes, change and create tickets. |
+| **Collaborator** | `company.helpdesk.collaborator` | Read tickets and add internal notes only. |
+| **Manager** | `company.helpdeskTickets.readAll` | Read every desk's tickets, without replying. |
+
+Roles are granted in company roles; see [Roles and permissions](/docs/en/opero/11-konto-i-dostep/role-i-uprawnienia).
+
+## The agent workspace
+
+The workspace opens on one desk; **Switch helpdesk desk** changes it. On the left, **Ticket queues** list the built-in queues with their counts:
+
+| Queue | Tickets |
+| --- | --- |
+| **My open tickets** | Open tickets assigned to you. |
+| **Unassigned** | Tickets nobody is assigned to. |
+| **My roles** | Tickets assigned to your roles. |
+| **Waiting on requester** | Tickets waiting for the requester's answer. |
+| **Breaching soon** | Tickets close to missing an SLA target. |
+| **Solved recently** | Recently solved tickets. |
+| **All open tickets** | Every open ticket of the desk. |
+
+Next to the queues are the **Saved views** tabs. The list opens in the **Split** view: the ticket list on one side and the selected ticket on the other. Search with **Search by reference or subject**. Columns include **Reference**, **Subject**, **Requester**, **Stage**, **Category**, **Priority**, **SLA**, **Tags**, **Channel** and **Latest message**.
+
+![Helpdesk agent workspace: queue counters, the ticket list with status, priority and SLA, and the New ticket button](/docs/_assets/opero/09-moduly-gotowe/helpdesk-workspace.en.webp)
+
+A ticket's status has a fixed category: **New**, **Open**, **Waiting on requester**, **On hold**, **Solved** or **Closed**. The stage (the step of the desk's workflow) decides the category. Priorities are **Low**, **Normal**, **High** and **Urgent**. Channels are **In app**, **Web form**, **Portal**, **E-mail**, **Bug report**, **API** and **Automation**.
+
+## Reply to a ticket
+
+<Steps>
+<Step>
+Open the ticket. The **Conversation** shows its messages.
+</Step>
+<Step>
+In the composer, pick the **Message type**: **Public reply** (sent to the requester) or **Internal note** (only agents see it; use @ to mention a desk agent).
+</Step>
+<Step>
+Write the text. To use a canned response, type a slash and its shortcut, or pick one and press **Insert response**; its variables are filled in for this ticket. **Attach files** adds up to 10 files.
+</Step>
+<Step>
+Press **Send to requester** (or **Add note** for a note). **Send and move to \{stage\}** sends the reply and moves the ticket to that stage in one step.
+</Step>
+</Steps>
+
+If new messages arrived while you were writing, Opero shows "New messages arrived while you were writing. Read them, then send again." with **Keep writing** and **Send anyway**. If a colleague is already writing a public reply, Opero warns you before you reply as well.
+
+**CC list** adds desk agents (**Add CC…**) or people outside the desk (**Add by email**) as CC: they see the public conversation by e-mail or in the portal. **Macros** → **Run macro** runs a macro's rule on the ticket.
+
+![Ticket composer with the Message type switch (Public reply / Internal note), the recipient, formatting tools and Send to requester](/docs/_assets/opero/09-moduly-gotowe/helpdesk-composer.en.webp)
+
+## Change the ticket
+
+- **Ticket properties**: **Channel**, **Priority**, **Type**, **Tags** (**Add tag**) and the **Support desk**.
+- The stage is shown and changed in the side panel's workflow section; see [Workflows: introduction](/docs/en/opero/06-procesy-i-zadania/procesy-wprowadzenie). The workflow's assignee is the ticket's assignee.
+- **Related tickets**: **Link ticket** with the **Link type** **Related to**, **Parent of** or **Duplicate of**.
+- **Linked records**: **Link a record** links the ticket to a contractor, invoice, budget or other record.
+- The requester card shows the requester's **Contractor** (**Link contractor**, **Pick another…**, **Unlink contractor**), their **Other tickets from this requester**, and **Add to portal**.
+- SLA timers show each target (**First response**, **Next response**, **Resolution**) with the time left or overdue.
+
+The header's ⋯ menu has:
+
+| Action | What it does |
+| --- | --- |
+| **Transfer** | Moves the ticket to another desk you work on. Its SLA and workflow start again there. |
+| **Merge** | Merges another ticket of the same requester into this one: its messages, CCs and links move here and it is closed. Leads only. |
+| **Create child ticket** | Opens a new ticket linked to this one as its child. |
+| **Print** | Renders the ticket and its public replies to PDF with a **Printout template**. Internal notes are never printed. |
+| **Mark as spam** | Closes the ticket and hides it from every view; optionally **Also block** the sender. **Not spam** undoes it. |
+| **Send satisfaction survey** | Sends the satisfaction survey to the requester now. |
+| **Changes history** | The ticket's change history. |
+
+The **Satisfaction** block shows each survey's state and rating, with **Send survey again**.
+
+## Create a ticket as an agent
+
+In the agent workspace press **New ticket**. Fill in **One-line summary**, **Problem description**, the **Requester** (**Me** or another person) and any custom fields, then save. The toast names the new ticket's reference, for example "IT-12 was created."
+
+On a record page, the **Helpdesk tickets** block lists "Tickets about this record" with **Create helpdesk ticket**, which links the new ticket to the record.
+
+## My tickets: tickets you opened
+
+**My tickets** lists the tickets you opened with their **Ticket number** and **Help desk name**; **Any ticket status** filters them by status.
+
+<Steps>
+<Step>
+Press **Open a new ticket**. The page **Open a support ticket** lists the forms you may use, grouped by desk; with only one, it opens directly.
+</Step>
+<Step>
+Fill in the form, for example **Short summary**, **Problem description**, **How urgent is it?**, **Ticket tags** and **Files to attach**, and send it. The toast reads "Ticket \{reference\} created".
+</Step>
+<Step>
+Open the ticket to follow it. Answer with **Reply to support** and **Send reply**. **Mark as solved** marks it solved; **Reopen ticket** reopens a solved ticket.
+</Step>
+</Steps>
+
+A reply to a ticket that can no longer be reopened opens a follow-up ticket: "This ticket was closed, so we opened \{reference\} for your reply."
+
+## Contractor domains
+
+**Contractor domains** maps e-mail domains to contractors. When an e-mail arrives from an address that is not a known contractor contact, its domain decides the contractor. Leads press **Add domain**, enter the **Email domain** (for example `acme.pl`) and the **Matched contractor**. Free e-mail providers cannot be added. The requester card also offers "Match future emails from @domain" with **Add rule**.
+
+## Helpdesk reports
+
+**Helpdesk reports** shows the desk's figures for a period. Filters: **Report from**, **Report until**, **Group report by** (**Per day**, **Per week**, **Per month**), **Report desk** and **Report agent**. Tabs:
+
+| Tab | Shows |
+| --- | --- |
+| **Overview** | **Tickets created**, **Tickets solved**, **Open backlog**, **Median first response**, **Median resolution time**, **SLA compliance**, created vs solved, open tickets by category, activity per agent. |
+| **Satisfaction** | Votes, positive share, average and satisfaction per period. |
+| **SLA by policy** | Met and breached targets per policy and metric. |
+| **Backlog age** | Open tickets by age. |
+| **Resolution** | First contact resolution and reopened tickets. |
+
+**Export tickets** downloads the tickets as **Excel (.xlsx)** or **CSV**. A period is at most 366 days.
+
+## Requesters without an account
+
+People outside Opero reach the helpdesk by e-mail, a public form link or a portal:
+
+- A public form (`/helpdesk/f/<token>`) asks for **Your email** and **Your name** and sends with **Send request**. When the form requires e-mail confirmation, the request becomes a ticket only after the sender opens the link in "Check your inbox" (valid 24 hours) and presses **Confirm my request**.
+- Helpdesk e-mails carry a link to the ticket (`/helpdesk/t/<token>`) where the requester reads the conversation, sends a reply, and can **Mark as solved** or **Reopen ticket**. An expired link offers **Email me a fresh link**.
+- After a ticket is solved, the satisfaction survey (`/helpdesk/csat/<token>`) asks "How did we do?" with **Good, I'm satisfied** / **Bad, I'm not satisfied** or a 1 to 5 scale, and an optional comment.
+- Portal members use **New request** and **My requests** in the portal; see [Customer portal](/docs/en/opero/09-moduly-gotowe/portal-klienta).
+
+## Related
+
+- [Set up helpdesk](/docs/en/opero/09-moduly-gotowe/konfiguracja-helpdesku)
+- [Customer portal](/docs/en/opero/09-moduly-gotowe/portal-klienta)
+- [Exporting data](/docs/en/opero/04-listy-rekordow/eksport-danych)
+- [PDF documents from templates](/docs/en/opero/08-raporty-i-dokumenty/szablony-dokumentow)
+- [Workflows: introduction](/docs/en/opero/06-procesy-i-zadania/procesy-wprowadzenie)
+- [Contractors](/docs/en/opero/09-moduly-gotowe/kontrahenci)
+- [E-mail client](/docs/en/opero/09-moduly-gotowe/klient-e-mail)

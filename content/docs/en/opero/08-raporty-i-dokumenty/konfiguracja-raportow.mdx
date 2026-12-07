@@ -1,0 +1,159 @@
+---
+title: "Set up reports"
+description: "How an administrator builds a report in Manage → Reports: pick an SQL query and execution scope, configure parameters and filters, shape a pivot table or chart in the Builder, activate it and place it as a Report block on a page."
+---
+
+A report turns the rows of an SQL query into a pivot table or a chart. This page is for administrators: it covers creating a report in **Manage**, its parameters and filters, the Builder, and putting the report in front of users. What users can do with a report is on [Reports in Opero](/docs/en/opero/08-raporty-i-dokumenty/raporty-wprowadzenie).
+
+## Before you start
+
+| You need | For |
+| --- | --- |
+| The **Reporting** module | The reports screens. Without it, **Reports** shows a padlock in the menu. |
+| `org.reports.read` | Seeing the list. |
+| `org.reports.create` | **Create report**, and the preview in the editor. |
+| `org.reports.update` | Opening a report's editor and saving it. |
+| `org.reports.delete` | **Archive**. |
+| `org.companyData.readAll` | Choosing the scope **Organization-wide**. |
+| A saved SQL query of the type FETCH | The report's data. See [SQL queries](/docs/en/opero/04-listy-rekordow/zapytania-sql). |
+
+## Where to find it
+
+**Manage** → **Configuration** → **Output** → **Reports** (`/manage/<orgId>/reports`): "Pivot-table and chart reports built on SQL queries." The list shows each report's **Type**, **Scope** and **Status**. A new report opens at `/manage/<orgId>/reports/new`, an existing one with the row action **Edit** at `/manage/<orgId>/reports/<id>/edit`.
+
+The editor has the sections **Report details**, **Data source**, **Parameters** (only when the query has parameters), **Drill-down row links** and **Builder**, and **Save changes** in the bar at the bottom.
+
+## Create a report
+
+<Steps>
+<Step>
+### Start it
+
+On the **Reports** list, press **Create report**: "Pick a data source and name the report - you will shape it in the builder."
+</Step>
+<Step>
+### Fill in the form
+
+| Field | What it does |
+| --- | --- |
+| **Name** | The report's name. |
+| **Key** | "Stable machine key, unique in the organization." |
+| **Description** | Optional. Shown only in Manage. |
+| **Report type** | **Pivot table** or **Chart**. It cannot be changed later. |
+| **SQL query** | The data source. "Only FETCH queries with a known result schema can power reports." |
+| **Execution scope** | **Company** (default): each company sees its own data. **Organization-wide**: data of all companies together. |
+</Step>
+<Step>
+### Create it
+
+Press **Create report**. The report is created with the status **Draft** and its editor opens.
+</Step>
+</Steps>
+
+## Choose the data source and scope
+
+In **Data source** you can change the **SQL query** and the **Execution scope**, and see the query's **Available columns**. "Changing the source resets the report layout": the dimensions, columns and measures are cleared.
+
+Choose **Organization-wide** only on purpose. Such a report shows every company's numbers to anyone who can open the page it is on, and its rows cannot link to records.
+
+## Set the parameters
+
+**Parameters** lists the parameters of the SQL query. For each one choose:
+
+| Option | What it does |
+| --- | --- |
+| **Fixed value** | You set the value; it may use Liquid variables. It is resolved on the server and hidden from viewers, who cannot change it. Use it for anything that must limit what viewers see. |
+| **Runtime filter** | Viewers set the value in the report toolbar. Pick the control (**Text**, **Number**, **Date**, **Toggle**, **Select**), a label and a default value. |
+
+A required parameter you leave without a setting must be filled by the viewer before the report runs.
+
+## Build the report
+
+The **Builder** shows **Available fields** (the query's columns) and the report as it will look. Drag fields into the areas, or use a field's menu (**Add to rows**, **Add to measures** and so on).
+
+**Pivot table:**
+
+| Area or option | What it does |
+| --- | --- |
+| **Row dimensions**, **Column dimensions** | Group rows and columns by a field. A date field can use **Date grouping**: **Exact value**, **Year**, **Quarter**, **Month**, **Week**, **Day**. |
+| **Measures** | The values in the cells. **Aggregation**: **Sum**, **Average**, **Min**, **Max**, **Count**, **Distinct count**. **Calculated measure** adds a formula from other measures. |
+| **Totals** | **Subtotals**, **Column totals**, **Grand total**. |
+| **Row layout** | **Grouped** (collapsible groups) or **Flat** ("each row field its own column", like a spreadsheet). |
+| **Cell formatting** | Highlights, color scales or data bars for a measure. |
+
+**Chart:**
+
+| Area or option | What it does |
+| --- | --- |
+| **Chart type** | **Bar**, **Line**, **Area**, **Pie**, **Donut**, **Scatter**. |
+| **X axis** | The category along the axis. |
+| **Series** | The measures drawn. **Pie** and **Donut** take one series. |
+| **Group by** | Splits each series by a field (needs an **X axis**). |
+| **Stacked** | Stacks the series, for the types that allow it. |
+
+**Configure** in a field's menu sets its **Label**, **Aggregation**, **Date grouping** and **Sort**.
+
+For a **Company** report, pick a company in **Preview as company**: the preview runs on that company's data.
+
+![Report Builder: available fields, row and column dimensions, measures and filters on the left, the live pivot preview for a chosen company on the right](/docs/_assets/opero/08-raporty-i-dokumenty/report-builder.en.webp)
+
+## Let viewers filter
+
+Drag a field into **Filters** to let viewers filter by it. The field does not have to be a dimension. For each filter set:
+
+| Setting | What it does |
+| --- | --- |
+| **Label** | The name viewers see. |
+| **Operators** | The conditions viewers can choose. |
+| **Starts on** | The condition the filter opens with. |
+| **Values from** | **Free input** (viewers type a value) or **Report data** (a list of the values in the data). |
+| **Required** | The filter always has a value; it needs a **Default value**. |
+| **Default value** | The value the filter starts with. |
+
+With **Report data**, "Everyone who can see this report will be able to list this column's values." Filters are not a security boundary: limit data with the scope and fixed parameters.
+
+## Link rows to records
+
+In **Drill-down row links**, **Add link** puts an "open record" button on each row of the **Underlying rows** dialog. Set the **Record type** (**Fixed type**, or **From a column**) and the **Id column**; the SQL query must return the record's id. **Hide link columns in the drill-down** hides those columns from viewers.
+
+## Activate and place the report
+
+<Steps>
+<Step>
+### Activate
+
+In **Report details**, set **Status** to **Active** and press **Save changes**. "Only active reports are visible in company workspaces."
+</Step>
+<Step>
+### Add it to a page
+
+In **Manage** → **Configuration** → **Interface** → **Pages**, open the page and add the block **Report** from **Data & reports**. In **Select report**, pick the report. **Show controls** decides whether viewers get the filters, rearranging and drill-down; when off, only the table or chart with refresh and export is shown. Publish the page. See [Set up pages](/docs/en/opero/03-poruszanie-sie-po-systemie/konfiguracja-stron).
+</Step>
+<Step>
+### Make the page reachable
+
+Add the page to a menu. See [Set up menus](/docs/en/opero/03-poruszanie-sie-po-systemie/konfiguracja-menu).
+</Step>
+</Steps>
+
+A report can also be placed in a record's form layout with the same block. A report has no access settings of its own: whoever can open the page or record sees it.
+
+## Archive a report
+
+**⋯** → **Archive**: "Archive report \{name\}? It disappears from company workspaces." Archiving cannot be undone in Manage, and Report blocks that point to the report stop showing it.
+
+## Notes and limits
+
+- Users see a stored result for up to 5 minutes; **Refresh** in the toolbar runs the query again.
+- A result with more cells than the limit (50,000 by default) is cut off with a warning.
+- When the SQL query changes later, the editor shows "The SQL query no longer matches this report definition:" with the columns to fix. The report keeps loading meanwhile.
+
+## Related
+
+- [Reports in Opero](/docs/en/opero/08-raporty-i-dokumenty/raporty-wprowadzenie)
+- [Pivot table](/docs/en/opero/08-raporty-i-dokumenty/tabela-przestawna)
+- [Charts](/docs/en/opero/08-raporty-i-dokumenty/wykresy)
+- [Report filters and parameters](/docs/en/opero/08-raporty-i-dokumenty/filtry-i-parametry-raportu)
+- [SQL queries](/docs/en/opero/04-listy-rekordow/zapytania-sql)
+- [Set up pages](/docs/en/opero/03-poruszanie-sie-po-systemie/konfiguracja-stron)
+- [Set up menus](/docs/en/opero/03-poruszanie-sie-po-systemie/konfiguracja-menu)

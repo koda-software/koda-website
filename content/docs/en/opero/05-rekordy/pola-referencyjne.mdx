@@ -20,9 +20,9 @@ All relation fields are one field type, **Another object**. What they point to d
 | A custom object | Records of that object. | |
 | **User** | Active members of the organization. | |
 | **Contractor** | Active contractors of the company. Inactive and blocked contractors are not offered. | Contractors |
-| **Budget reference** | Budgets. | Budgeting |
-| **Helpdesk ticket reference** | Helpdesk tickets. | Helpdesk |
-| **Portal user** | Portal users. Always one, never several. | Portal |
+| **Budget reference** | Budgets; see [Budgets](/docs/en/opero/09-moduly-gotowe/budzety). | Budgeting |
+| **Helpdesk ticket reference** | Helpdesk tickets; see [Helpdesk](/docs/en/opero/09-moduly-gotowe/helpdesk). | Helpdesk |
+| **Portal user** | Portal users; see [Customer portal](/docs/en/opero/09-moduly-gotowe/portal-klienta). Always one, never several. | Portal |
 
 A field takes either **One record** or **Multiple records**. A single field shows one value; a multiple field shows chips with **Add** after them.
 
@@ -64,7 +64,7 @@ A relation grants no permissions. If you cannot open the linked record, its chip
 
 ## For administrators
 
-An administrator adds a relation field in **Manage** → **Configuration** → **Data** → **Custom Modules** → module → object → **Add field** → type **Another object** (group **Object links**): pick **Target Module** and **Object**, then **Relationship Type** (**One record** or **Multiple records**), then **Publish**. A target whose module is not available shows a padlock. The **Reference label** is set on the target object's page. **Display mode** and the relation table options are set in the form layout editor.
+An administrator adds a relation field in **Manage** → **Configuration** → **Data** → **Custom Modules** → module → object → **Add field** → type **Another object** (group **Object links**): pick **Target Module** and **Object**, then **Relationship Type** (**One record** or **Multiple records**), then **Publish**. A target whose module is not available shows a padlock. The **Reference label** is set on the target object's page. **Display mode** and the relation table options are set in the form layout editor. See [Set up fields](/docs/en/opero/05-rekordy/konfiguracja-pol).
 
 ## Related
 
@@ -73,3 +73,4 @@ An administrator adds a relation field in **Manage** → **Configuration** → *
 - [Select fields](/docs/en/opero/05-rekordy/pola-wyboru-i-slowniki)
 - [Contractors](/docs/en/opero/09-moduly-gotowe/kontrahenci)
 - [Roles and permissions](/docs/en/opero/11-konto-i-dostep/role-i-uprawnienia)
+- [Set up fields](/docs/en/opero/05-rekordy/konfiguracja-pol)

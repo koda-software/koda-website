@@ -1,0 +1,89 @@
+---
+title: "Logowanie jednokrotne"
+description: "Skonfiguruj logowanie jednokrotne w Zarządzanie → Organizacja → Logowanie jednokrotne: połącz dostawcę tożsamości OpenID Connect (Microsoft Entra ID, Google Workspace, Okta lub inny), zweryfikuj domeny e-mail rekordem DNS, wykonaj logowanie testowe, włącz je, twórz konta przy pierwszym logowaniu i wymagaj go."
+---
+
+Logowanie jednokrotne pozwala twoim ludziom logować się do Opero przez dostawcę tożsamości organizacji zamiast hasłem. Opero obsługuje dostawców OpenID Connect. Ta strona prowadzi przez cztery kroki konfiguracji, ustawienia działającego połączenia i jego wyłączenie.
+
+## Zanim zaczniesz [#before-you-start]
+
+| Potrzebujesz | Do czego |
+| --- | --- |
+| Modułu **Logowanie jednokrotne** | Wszystkiego na tej stronie. Gdy plan go nie obejmuje, pozycja menu ma kłódkę. |
+| `org.sso.read` | Otwierania strony. |
+| `org.sso.update` | Jakiejkolwiek zmiany. |
+| `org.members.create` albo `org.members.update` | Ustawienia ról i firm kont tworzonych przy pierwszym logowaniu. |
+| Dostępu administratora do dostawcy tożsamości | Zarejestrowania Opero jako aplikacji i skopiowania identyfikatora i sekretu klienta. |
+| Dostępu do DNS domeny | Weryfikacji domen e-mail. |
+
+## Gdzie to znaleźć [#where-to-find-it]
+
+**Zarządzanie** → **Organizacja** → **Logowanie jednokrotne** (`/manage/<orgId>/sso`).
+
+## Konfiguracja [#set-it-up]
+
+Strona pokazuje kroki po kolei; każdy staje się dostępny po ukończeniu poprzedniego („Dostępne po ukończeniu kroku \{n\}.”).
+
+<Steps>
+<Step>
+### Połącz dostawcę tożsamości [#connect-your-identity-provider]
+
+W polu **Z którego dostawcy korzystasz?** wybierz **Microsoft Entra ID**, **Google Workspace**, **Okta** albo **Inny dostawca**. **U dostawcy** pokazuje, co tam zrobić, wraz z **Adres przekierowania** do skopiowania (**Skopiuj adres przekierowania**); Opero prosi o zakresy `openid`, `email` i `profile`.
+
+Potem wypełnij pola dostawcy: **Identyfikator katalogu (dzierżawy)** dla Microsoft Entra ID, **Domena Okta** dla Okta, **Adres wystawcy** dla innego dostawcy (Google go nie wymaga), a także **Identyfikator klienta**, **Sekret klienta** i **Etykieta przycisku** widoczną przy logowaniu („Kontynuuj przez …”). Zapisz. Sekret klienta jest przechowywany w postaci zaszyfrowanej i nigdy więcej niewyświetlany.
+</Step>
+<Step>
+### Zweryfikuj domeny e-mail [#verify-your-email-domains]
+
+Naciśnij **Dodaj domenę e-mail** i wpisz część po @, np. `acme.com` (subdomena wymaga osobnego wpisu; nie można użyć domen darmowych skrzynek). U dostawcy DNS dodaj pokazany rekord TXT (**Skopiuj nazwę rekordu**, **Skopiuj wartość rekordu**), a potem naciśnij **Sprawdź teraz**. Zmiany DNS mogą pojawić się nawet po 48 godzinach. Nie można dodać domeny zweryfikowanej przez inną organizację.
+</Step>
+<Step>
+### Logowanie testowe [#test-sign-in]
+
+Naciśnij **Wykonaj logowanie testowe** i zaloguj się raz przez dostawcę. Test nikogo nie loguje ani nie powiązuje. „Logowanie testowe powiodło się” odblokowuje ostatni krok; **Pokaż, co przesłał dostawca** wymienia otrzymane oświadczenia.
+</Step>
+<Step>
+### Wybierz, kto się loguje, i włącz [#choose-who-signs-in-then-turn-it-on]
+
+W polu **Kto może wejść** wybierz **Tylko obecni członkowie i zaproszone osoby** albo **Każdy ze zweryfikowanej domeny** (konto powstaje przy pierwszym logowaniu, z ustawionymi **Role początkowe** i **Dostęp do firm**). W części **Uwierzytelnianie wieloskładnikowe** zdecyduj, czy **Ufaj MFA dostawcy**. Naciśnij **Włącz logowanie jednokrotne**.
+</Step>
+</Steps>
+
+Od tej chwili osoby z adresem w zweryfikowanej domenie widzą przy logowaniu **Kontynuuj przez \{name\}**.
+
+![Konfiguracja logowania jednokrotnego: cztery kroki po lewej i krok 1, Połącz dostawcę tożsamości, z wyborem dostawcy, adresem przekierowania i polami klienta](/docs/_assets/opero/10-integracje/sso-setup.pl.webp)
+
+## Działające połączenie [#a-live-connection]
+
+Po włączeniu strona ma sekcje:
+
+| Sekcja | Co zawiera |
+| --- | --- |
+| **Stan połączenia** | „Członkowie logują się przez \{name\}”, ostatni test, zweryfikowane domeny i **Wymaganie** („Hasła dozwolone” albo wymagane). |
+| **Dostawca tożsamości** | Ustawienia połączenia; **Edytuj połączenie** je zmienia. Po zapisie wykonaj test ponownie. Zmiana dostawcy odłącza wszystkich członków, którzy logują się ponownie. |
+| **Domeny e-mail** | Domeny i stan ich DNS (**Czeka na DNS**, **Rekord się nie zgadza**, zweryfikowana). **Usuń domenę**: osoby z tej domeny znów logują się hasłem. |
+| **Zasady logowania** | **Wymagaj logowania jednokrotnego** i **Ufaj MFA dostawcy**. |
+| **Nowe konta** | Co się dzieje przy pierwszym logowaniu: **Kto może wejść**, **Początkowe role w organizacji** (roli Właściciela nie można przyznać w ten sposób) i **Firmy, do których dołączają**. |
+| **Wyłącz lub usuń** | **Wyłącz logowanie jednokrotne** i **Usuń logowanie jednokrotne**. |
+
+## Wymaganie logowania jednokrotnego [#require-single-sign-on]
+
+W sekcji **Zasady logowania** włącz **Wymagaj logowania jednokrotnego** i potwierdź przyciskiem **Wymagaj**. Członkowie nie mogą wtedy używać hasła w tej organizacji, a istniejące sesje z hasłem przestają działać. Właściciele zachowują hasło jako rozwiązanie awaryjne.
+
+Wymagać można tylko wtedy, gdy połączenie jest włączone, co najmniej jedna domena jest zweryfikowana, a test bieżących ustawień się powiódł. Zapis zmian połączenia wyłącza wymaganie do czasu udanego nowego testu.
+
+## Zaufanie do MFA dostawcy [#trust-the-providers-mfa]
+
+**Ufaj MFA dostawcy**: gdy dostawca zgłosi, że osoba użyła uwierzytelniania wieloskładnikowego, Opero nie pyta o własny drugi krok; w przeciwnym razie obowiązują zasady weryfikacji dwuetapowej organizacji. **Akceptowane wartości amr** i **Akceptowane wartości acr** określają, które wartości się liczą; logowanie testowe pokazuje, co przesyła dostawca. Zobacz [Weryfikacja dwuetapowa](/docs/pl/opero/11-konto-i-dostep/weryfikacja-dwuetapowa).
+
+## Wyłączanie i usuwanie [#turn-off-or-delete]
+
+- **Wyłącz logowanie jednokrotne**: nikt nie może się przez nie logować i przestaje być wymagane. Ustawienia i domeny zostają.
+- **Usuń logowanie jednokrotne**: usuwa powiązania wszystkich członków z dostawcą tożsamości. Tego nie można cofnąć. Najpierw wyłącz wymaganie logowania jednokrotnego.
+
+## Powiązane [#related]
+
+- [Weryfikacja dwuetapowa](/docs/pl/opero/11-konto-i-dostep/weryfikacja-dwuetapowa)
+- [Członkowie i zaproszenia](/docs/pl/opero/11-konto-i-dostep/czlonkowie)
+- [Konto użytkownika i profil](/docs/pl/opero/11-konto-i-dostep/uzytkownicy-i-konta)
+- [Role i uprawnienia](/docs/pl/opero/11-konto-i-dostep/role-i-uprawnienia)

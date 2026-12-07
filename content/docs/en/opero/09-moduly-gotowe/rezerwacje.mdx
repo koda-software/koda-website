@@ -1,0 +1,123 @@
+---
+title: "Reservations"
+description: "Set up and use reservation calendars: create a calendar in Manage, add event sources (records, workflow tasks, invoices, helpdesk tickets, public holidays), lanes, views, conflict hints and personal calendar links, place it on a page, and book, move and find free slots in it."
+---
+
+A reservation calendar shows records with dates, such as bookings, visits or contract deadlines, on a shared calendar. People can move events, create new ones in an empty slot and find free time. This page covers setting a calendar up in Manage, making it available on a page, and working in it.
+
+## Before you start
+
+| You need | For |
+| --- | --- |
+| The Reservations module | Everything on this page. Without it the calendar screens show a padlock page. |
+| `org.calendars.read` | Seeing calendars in Manage. |
+| `org.calendars.create`, `org.calendars.update`, `org.calendars.delete` | Creating, changing and archiving calendars. |
+| An object with date fields | A calendar shows records; their object needs a date or date and time field. See [Set up fields](/docs/en/opero/05-rekordy/konfiguracja-pol). |
+
+## Where to find it
+
+| Screen | Where |
+| --- | --- |
+| Calendars | **Manage** → **Modules** → **Reservations** (`/manage/<orgId>/calendars`) |
+| A calendar | `/manage/<orgId>/calendars/<calendarId>` |
+| In the workspace | A **Calendar** block on a page, reached from the company menu. |
+
+## Create a calendar
+
+<Steps>
+<Step>
+In **Reservations**, press **New calendar**.
+</Step>
+<Step>
+Enter the **Name**, the **Key** (lowercase letters, digits and underscores; cannot change later) and an optional **Description**, then press **Create**. The calendar is live at once and stays empty until you add a source.
+</Step>
+<Step>
+In the calendar's editor, under **Event sources**, press **Add source** and set it up (below).
+</Step>
+<Step>
+Set the views, lanes and hints you need, then press **Save changes**.
+</Step>
+</Steps>
+
+The editor's sections are **General**, **Event sources**, **Lanes**, **Views and display**, **Conflict hints**, **Side panel** and **Sharing**. The header has **Manage access** and **Archive calendar**; an archived calendar disappears from embedded views.
+
+![Calendar editor: the section rail and the Event sources section with one source (Umowy) and the Add source button](/docs/_assets/opero/09-moduly-gotowe/calendar-editor-sources.en.webp)
+
+## Add an event source
+
+A calendar has up to 8 sources. Each brings its own records, dates and color. The source dialog asks:
+
+| Question | Settings |
+| --- | --- |
+| Where do its events come from? | **Kind of source**: **Records** (of a custom object you pick), **Workflow tasks**, **Time entries**, **Sales invoices**, **Cost invoices**, **Public holidays**, **Contractors**, **Budgets**, **Helpdesk tickets** or **SLA deadlines**. |
+| Which dates place a record on the calendar? | **Starts at** and **Ends at** (or **No end**). Both must be dates, or both dates with time. |
+| How does an event look? | **Event title** (click fields to add them), **Color by** (**Fixed color**, **Field value**, **Workflow stage**), **Show as** (**Regular event**, **Background**, **Availability**), the **Hover card** fields and **Badges** such as "VIP". |
+| Whose events are they, and in which lane? | **Person field** (a field that holds a user) and the **Lane field**. |
+| What can viewers change by dragging? | **Changes from the calendar**: **Move**, **Resize**, **Move between lanes**, **Create from an empty slot**. |
+| Which records does it show? | **Record filters**; up to 25 conditions across all sources. |
+| Its fixed key and the legend's starting state. | **Source label**, **Source color**, **Include in Mine**, **Shown by default**. |
+
+More options per source:
+
+- **Unscheduled tray**: records without a start date appear in the **Unscheduled** tab and are dragged onto the calendar. Needs **Move**.
+- **Busy blocks**: **Show others' records as busy** when members see only their own records; viewers see the time taken without details.
+- **Record context**: when the calendar sits on a contractor, budget or invoice page, show only the events linked to that record.
+- A source shown as **Background** can turn on **Blocks time**: events on it get the "On blocked time" hint.
+
+## Views and display
+
+| Setting | What it does |
+| --- | --- |
+| **Available views** | **Month**, **Week**, **Day**, **Agenda**, and with lanes **Lanes (day)**, **Lanes (week)**, **Timeline (day)**, **Timeline (week)**, **Timeline (month)**. |
+| **Default calendar view** | One of the available views. |
+| **First day of the week**, **Days of the week**, **Visible hours** | The grid. |
+| **Calendar interval in minutes** | 5, 10, 15, 30 or 60. |
+| **Business calendar** | Opening hours, holidays and closed days; time outside it is shaded and flagged when booking. See [Business calendars](/docs/en/opero/06-procesy-i-zadania/kalendarze-robocze). |
+| **Whose entries are shown** | **Only the viewer's entries**, **Everyone's entries** or **Viewer chooses**. |
+| **Show person filter** | Lets viewers filter by people. |
+
+## Lanes and conflict hints
+
+**Lanes** split the lane and timeline views into a column or row per **Person**, **Option** (of a choice field) or **Record**. Turn on **Use lanes**, choose **Lanes by**, then optionally limit person lanes to **Roles**, set the **Order**, **Show empty lanes** and what happens to **Events without a lane**. A source without a lane field is not shown in lane and timeline views.
+
+**Conflict hints** point out **Double-booked** events (two in the same lane at the same time), events **On blocked time** and events **Outside working hours**. Each is **Off** or **Hint**; a hint never blocks a change.
+
+## Side panel and sharing
+
+- **Side panel** adds the tabs **Unscheduled** (records waiting for a date) and **Needs action** (open workflow tasks assigned to the viewer on the calendar's records).
+- **Sharing**: **Personal calendar links** let viewers subscribe from Google Calendar, Outlook or Apple Calendar with a private link. A link covers 30 days back and 180 days ahead and shows only what its owner may see.
+
+## Make it available
+
+<Steps>
+<Step>
+Use **Manage access** to choose the companies and the people who can see the calendar (see [Companies and assets](/docs/en/opero/11-konto-i-dostep/firmy-i-zasoby)).
+</Step>
+<Step>
+Add a **Calendar** block to a page and pick this calendar ([Set up pages](/docs/en/opero/03-poruszanie-sie-po-systemie/konfiguracja-stron)). The block can also sit in a record's layout.
+</Step>
+<Step>
+Add the page to the company menu ([Set up menus](/docs/en/opero/03-poruszanie-sie-po-systemie/konfiguracja-menu)).
+</Step>
+</Steps>
+
+## Work in the calendar
+
+- Switch views in the toolbar. **Whose entries** switches between **Mine** and **Everyone** when the calendar lets viewers choose; without permission to read everyone's records the calendar shows only yours.
+- **Filter by people** and the **Calendar sources** legend narrow what is shown.
+- **Find a slot**: choose a **Duration** and Opero lists free slots this week, per lane.
+- Drag an event to move it or its edge to resize it, when the source allows. The toast offers undo. A change can be refused, for example "This record is locked at its current stage."
+- Select an empty slot to create a record there; with several sources Opero asks "What do you want to add?"
+- Point at an event to see its hover card; **Open** opens the record.
+- Conflicts show as **Double-booked**, **On leave** or **Outside working hours**.
+- **Views** → **Save as new view…** keeps the current view under **My views**.
+- **Subscribe** creates your personal link (**Create link**, **Copy link**, **Regenerate link**, **Revoke link**). Copy it at once: it is shown only once.
+
+## Related
+
+- [Business calendars](/docs/en/opero/06-procesy-i-zadania/kalendarze-robocze)
+- [Custom pages](/docs/en/opero/03-poruszanie-sie-po-systemie/strony-wlasne)
+- [Set up pages](/docs/en/opero/03-poruszanie-sie-po-systemie/konfiguracja-stron)
+- [Companies and assets](/docs/en/opero/11-konto-i-dostep/firmy-i-zasoby)
+- [Workflows: introduction](/docs/en/opero/06-procesy-i-zadania/procesy-wprowadzenie)
+- [List, Split, Board and Calendar](/docs/en/opero/04-listy-rekordow/widoki-listy)

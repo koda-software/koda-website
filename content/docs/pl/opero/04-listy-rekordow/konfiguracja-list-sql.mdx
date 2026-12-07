@@ -1,0 +1,143 @@
+---
+title: "Konfiguracja list SQL"
+description: "Zbuduj listę SQL w Zarządzanie → Konfiguracja → Interfejs → Listy SQL: wybierz zapytanie pobierające, ustal źródła jego parametrów, nazwij kolumny, ustaw tryb tylko do odczytu lub edytowalny z zapytaniem zapisującym, dodaj akcje wierszy, aktywuj listę i umieść ją na stronie."
+---
+
+**Lista SQL** to tabela oparta na zapisanym zapytaniu SQL. Używaj jej, gdy wiersze łączą kilka źródeł, agregują dane albo mają być edytowane bezpośrednio w tabeli; do rekordów jednego źródła służy [lista](/docs/pl/opero/04-listy-rekordow/konfiguracja-list). Listę SQL umieszczasz jako blok **Lista SQL** na stronie albo w układzie rekordu. Ta strona opisuje budowę listy, włączenie edycji, akcje wierszy, aktywację i umieszczenie na stronie. To, co widzą użytkownicy, opisuje strona [Listy SQL](/docs/pl/opero/04-listy-rekordow/listy-wlasne).
+
+## Zanim zaczniesz [#before-you-start]
+
+| Potrzebujesz | Do czego |
+| --- | --- |
+| Modułu `queries` | List SQL i zapytań SQL. Gdy plan go nie obejmuje, pozycja menu ma kłódkę. |
+| `org.sqlLists.read` | Otwierania **Listy SQL** i podsumowania listy. |
+| `org.sqlLists.create` | **Utwórz listę SQL**. Bez tego uprawnienia `/sql-lists/new` zwraca „nie znaleziono”. |
+| `org.sqlLists.update` | **Edytuj listę** i zapisywania zmian. |
+| `org.sqlLists.delete` | **Archiwizuj listę**. |
+| Zapisanego zapytania, które odczytuje dane | Wierszy. Zbuduj je najpierw w [Zapytaniach SQL](/docs/pl/opero/04-listy-rekordow/zapytania-sql). |
+| Zapisanego zapytania, które zapisuje dane | Tylko listy edytowalnej. Zapytanie pobierające musi wtedy zwracać kolumnę `id`. |
+| Reguły ręcznej albo skryptu własnego | Akcji wiersza tego typu. |
+
+## Gdzie to znaleźć [#where-to-find-it]
+
+**Zarządzanie** → **Konfiguracja** → **Interfejs** → **Listy SQL** (`/manage/<orgId>/sql-lists`). Strona ma nagłówek **Konfiguracja list SQL** i pokazuje dla każdej listy **Nazwa listy**, **Status listy**, **Tryb listy** i **Skonfigurowane akcje**.
+
+- **Utwórz listę SQL** otwiera `/manage/<orgId>/sql-lists/new`.
+- Kliknięcie listy otwiera jej podsumowanie (`/manage/<orgId>/sql-lists/<listId>`): szczegóły, zapytania, akcje wierszy i **Strony osadzające tę listę**. **Edytuj listę** otwiera `/manage/<orgId>/sql-lists/<listId>/edit`.
+- Menu każdego wiersza ma **Edytuj listę** i **Archiwizuj listę**.
+
+Lista SQL nie ma własnych ustawień dostępu: widzi ją każdy, kto może otworzyć stronę, na której jest osadzona. Gdy wiersze są poufne, ogranicz odbiorców strony i zawęź wiersze w samym zapytaniu.
+
+## Tworzenie listy SQL [#create-an-sql-list]
+
+![Nowa lista SQL ze statusem Szkic w nagłówku, listą sekcji, sekcją Źródło i nazwa z wybranym zapytaniem pobierającym oraz panelem Wypróbuj listę](/docs/_assets/opero/04-listy-rekordow/sql-list-editor.pl.webp)
+
+<Steps>
+<Step>
+### Wybierz zapytanie pobierające [#pick-the-fetch-query]
+
+Na stronie **Listy SQL** kliknij **Utwórz listę SQL**. W sekcji **Źródło i nazwa** wybierz **Zapytanie pobierające**: dostarcza ono wiersze i kolumny. Potem wpisz **Nazwa**, sprawdź **Klucz** (podąża za nazwą i nie można go zmienić po utworzeniu listy) i opcjonalnie dodaj opis.
+</Step>
+<Step>
+### Ustaw parametry zapytania [#set-the-query-parameters]
+
+W sekcji **Parametry zapytania** każdy parametr zapytania pobierającego dostaje **Źródło parametru**:
+
+| Źródło parametru | Skąd pochodzi wartość |
+| --- | --- |
+| **Pyta użytkownika** | Użytkownik wpisuje ją nad tabelą, zanim wczytają się wiersze. **Widoczne podczas użycia** można wyłączyć tylko dla parametrów opcjonalnych. |
+| **Stała** | **Stała wartość** wpisana tutaj, prosta wartość albo literał JSON; może być szablonem, na przykład `{{ company.id }}`. Jest ukryta przed użytkownikami i nie mogą jej zmienić. |
+| **Ze strony** | Uzupełnia ją strona lub układ rekordu, w którym lista jest osadzona, na przykład identyfikatorem rekordu. Użytkownicy nigdy nie widzą dla niej pola. Listę z wymaganym parametrem tego rodzaju można pokazać tylko przez blok. |
+
+Wszystko, co ogranicza, co użytkownicy mogą zobaczyć, umieszczaj w wartości **Stała** albo w samym zapytaniu, nigdy w wartości wpisywanej przez użytkownika.
+</Step>
+<Step>
+### Nazwij kolumny [#name-the-columns]
+
+Sekcja **Kolumny listy** pokazuje każdą kolumnę zwracaną przez zapytanie. Nadaj kolumnom widocznym dla użytkowników czytelną **Własna nazwa kolumny**; bez niej lista używa nazw z zapytania.
+</Step>
+<Step>
+### Ustaw układy [#set-the-layouts]
+
+W sekcji **Układy list** kliknij **Dostosuj układy list**, aby dopracować zakładki dla wszystkich: kolumny, filtry, sortowanie i grupowanie. Listy SQL są wyłącznie tabelami (bez podglądu, tablicy i kalendarza). Lista ma od 1 do 20 układów.
+</Step>
+<Step>
+### Zdecyduj o edycji i akcjach [#decide-about-editing-and-actions]
+
+Zobacz [Włączenie edycji listy](#make-the-list-editable) i [Dodawanie akcji wierszy](#add-row-actions).
+</Step>
+<Step>
+### Wypróbuj, zapisz i aktywuj [#try-it-save-and-activate]
+
+W panelu **Wypróbuj listę** wybierz firmę, wpisz przykładowe wartości parametrów i kliknij **Uruchom na przykładzie**. Kliknij **Utwórz**. Nowa lista ma status **Szkic**; przełącz status w nagłówku strony na **Aktywny** i zapisz. Na stronach otwierają się tylko listy aktywne.
+</Step>
+</Steps>
+
+## Włączenie edycji listy [#make-the-list-editable]
+
+![Sekcja Konfiguracja edycji z włączonym przełącznikiem edycji, wybranym zapytaniem zapisującym zmiany i jednym wierszem mapowania na każdy parametr zapytania](/docs/_assets/opero/04-listy-rekordow/sql-list-edit-config.pl.webp)
+
+W liście edytowalnej użytkownicy zmieniają komórki i klikają **Zapisz zmiany**; każdy zmieniony wiersz trafia do zapytania zapisującego.
+
+<Steps>
+<Step>
+### Włącz edycję [#turn-on-editing]
+
+W sekcji **Konfiguracja edycji** włącz **Zezwól na edycję**. Tryb listy zmienia się na **Lista edytowalna**.
+</Step>
+<Step>
+### Wybierz zapytanie zapisujące [#pick-the-save-query]
+
+Wybierz **Zapytanie zapisujące zmiany**. Otrzymuje ono zmienione wartości wiersza i je zapisuje.
+</Step>
+<Step>
+### Zmapuj parametry zapisu [#map-the-save-parameters]
+
+W **Mapowanie wartości zapisu** Opero dodaje jeden wiersz dla każdego parametru zapytania zapisującego. W każdym wierszu ustaw:
+
+| Źródło wartości | Do czego służy |
+| --- | --- |
+| **Kolumna pobierania** | Kolumna wiersza, której użytkownik nie edytuje, na przykład `id`. |
+| **Edytowana wartość** | Komórka, którą edytuje użytkownik. Wybierz kolumnę i **Typ wartości**, który decyduje o edytorze (tekst, długi tekst, liczba, data, waluta, słownik i inne). Dla słownika wybierz słownik. |
+| **Parametr uruchomienia** | Wartość wpisana przez użytkownika nad tabelą. |
+| **Stała** | Stała wartość; może być szablonem, na przykład `{{ user.id }}`. |
+
+Każdy wymagany parametr zapisu musi być zmapowany dokładnie raz.
+</Step>
+</Steps>
+
+Wiersze są rozpoznawane po kolumnie `id` zapytania pobierającego, więc zapytanie musi ją zwracać. Zapytanie zapisujące pisze bezpośrednio do bazy danych: nie uruchamia reguł, nie zapisuje historii rekordu ani innych skutków ubocznych. Gdy mają one znaczenie, użyj akcji wiersza uruchamiającej regułę. Wyłączenie **Zezwól na edycję** usuwa zapytanie zapisujące i jego mapowanie.
+
+## Dodawanie akcji wierszy [#add-row-actions]
+
+W sekcji **Akcje**:
+
+1. Ustaw **Tryb zaznaczania**: **Jeden wiersz** albo **Wiele wierszy**. Określa on, ile wierszy użytkownicy mogą zaznaczyć przed uruchomieniem akcji albo edycją wiersza.
+2. Kliknij **Dodaj akcję wiersza** i wypełnij **Etykieta akcji**, **Typ akcji** (**Uruchom regułę ręczną**, **Uruchom skrypt własny** albo **Otwórz odnośnik**), **Cel akcji**, **Tryb uruchomienia** (**Raz dla całego zaznaczenia** albo **Dla każdego wiersza osobno**) i **Aktywny**.
+3. Dla **Otwórz odnośnik** wpisz **Szablon URL**, wybierz **Otwórz w** i opcjonalnie zaznacz **Główny odnośnik**. Główny odnośnik użytkownicy widzą jako ikonę oka obok menu wiersza.
+
+Lista z akcjami wymaga kolumny `id` w zapytaniu pobierającym: Opero ponownie odczytuje zaznaczone wiersze przed uruchomieniem akcji i jeśli któryś z nich nie jest już dostępny, nic się nie wykonuje. Reguła działa jako zaufana automatyzacja. Pola edytora akcji są takie same jak w listach; zobacz [Konfiguracja list](/docs/pl/opero/04-listy-rekordow/konfiguracja-list#rules-scripts-and-links).
+
+## Umieszczenie listy na stronie [#place-the-list-on-a-page]
+
+1. W **Zarządzanie** → **Konfiguracja** → **Interfejs** → **Strony** dodaj do strony blok **Lista SQL** i wskaż listę w **Wybór listy SQL**. Zobacz [Konfiguracja stron](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-stron).
+2. W **Parametry listy** uzupełnij parametry, które podaje strona, na przykład identyfikator rekordu. Zostaw parametr pusty, aby wpisywali go użytkownicy. Parametry stałe są oznaczone **Ustawiany przez listę**.
+3. Opublikuj stronę i dodaj ją do menu ([Konfiguracja menu](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-menu)).
+
+Gdy później zmienisz parametry listy, zapis pokaże, które osadzone bloki już do niej nie pasują i które strony trzeba poprawić.
+
+## Wycofanie listy [#take-a-list-out-of-use]
+
+- Aby ukryć listę na jakiś czas, przełącz jej status z powrotem na **Szkic**. Lista robocza nie otwiera się na stronach.
+- **Archiwizuj listę** w menu wiersza na stronie **Listy SQL** archiwizuje ją na stałe: nie ma przywracania. Okno pokazuje strony, które wyświetlają listę; ich bloki pokazują błąd, dopóki ich nie usuniesz.
+
+## Powiązane [#related]
+
+- [Listy SQL](/docs/pl/opero/04-listy-rekordow/listy-wlasne)
+- [Zapytania SQL](/docs/pl/opero/04-listy-rekordow/zapytania-sql)
+- [Konfiguracja list](/docs/pl/opero/04-listy-rekordow/konfiguracja-list)
+- [Konfiguracja stron](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-stron)
+- [Konfiguracja menu](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-menu)
+- [Słowniki](/docs/pl/opero/05-rekordy/slowniki)
+- [Konfiguracja reguły](/docs/pl/opero/07-automatyzacja/konfiguracja-reguly)
+- [Konfiguracja skryptów](/docs/pl/opero/07-automatyzacja/konfiguracja-skryptow)

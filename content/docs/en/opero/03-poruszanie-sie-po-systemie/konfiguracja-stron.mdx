@@ -1,0 +1,139 @@
+---
+title: "Set up pages"
+description: "Build a page in Manage → Configuration → Interface → Pages: create it with a title and slug, add blocks from the palette and configure them, declare page parameters, publish the draft, choose who can open it and add it to a menu."
+---
+
+A page is a screen of the workspace built from blocks: lists of records, counters, reports, forms, tasks and more. Every record list members work with sits on a page. This page shows how to create a page, fill it with blocks, publish it and give people a way to open it.
+
+## Before you start
+
+| You need | For |
+| --- | --- |
+| `org.pages.read` | Seeing **Pages** and opening a page in the builder. |
+| `org.pages.create` | **Create page**. |
+| `org.pages.update` | Editing and publishing a page, and **Manage access**. |
+| `org.pages.delete` | **Archive page**. |
+| What the blocks show | A **List** block needs a list from **Lists**, a **Counter** a saved query from **SQL queries**, a **Report** a report from **Reports**, a **Block** a block from **Blocks**. Each has its own permission and, for some, a module that must be available. |
+
+Pages have no module of their own.
+
+## Where to find it
+
+**Manage** → **Configuration** → **Interface** → **Pages** (`/manage/<orgId>/pages`): "Create and publish company workspace pages." The toolbar filters the list by who the pages are for. A page opens in the builder at `/manage/<orgId>/pages/<pageId>`.
+
+Members open a published page at `/dashboard/<company>/pages/<slug>`. On such a page in the workspace, the admin bar offers **Edit this page**, which opens it here.
+
+## Create a page
+
+<Steps>
+<Step>
+### Start the page
+
+On **Pages**, press **Create page**. The **New page** screen opens.
+</Step>
+<Step>
+### Choose who it is for
+
+In **Who it is for**, pick **Your team**, **Portal members** or **Your team and portal members**. This cannot be changed later. A page for your team and portal members accepts only blocks that work in a portal.
+</Step>
+<Step>
+### Fill in the page details
+
+Under **Configuration** → **Page details**, enter **Title (EN)** and **Title (PL)** (at least one), **Slug** and, optionally, **Description (EN)** and **Description (PL)**. The slug is the page's address: lowercase letters, digits and hyphens. Slugs starting with `x-` are reserved for extensions.
+</Step>
+<Step>
+### Create
+
+Press **Create page**. The page is created as a **Draft** and opens in the builder.
+</Step>
+</Steps>
+
+## Build the page
+
+The builder has three parts: the block palette on the left, the canvas in the middle and **Properties** on the right.
+
+![Page builder with the block palette, the canvas with a Heading, a Counter and a List, and the Properties panel of the selected Counter; Publish at the bottom](/docs/_assets/opero/03-poruszanie-sie-po-systemie/page-builder.en.webp)
+
+<Steps>
+<Step>
+### Add blocks
+
+Drag a block from the palette onto the canvas, or search with **Search blocks…**. The palette groups are **Layout**, **Content**, **Data & reports**, **Actions & forms** and **Collaboration**; module blocks (helpdesk, timesheet) appear when their module is available. The full list is on [Custom pages](/docs/en/opero/03-poruszanie-sie-po-systemie/strony-wlasne).
+</Step>
+<Step>
+### Configure each block
+
+Select a block on the canvas. **Properties** shows its settings; see [Block settings](#block-settings). **Duplicate** copies the block. With no block selected, **Properties** shows the page's own settings: **Page details** and **Page parameters**.
+</Step>
+<Step>
+### Arrange the layout
+
+Put blocks in a **Card**, **Columns** or **Tabs** to group them. In **Columns**, **Add column** and **Remove last column** change the number of columns; **Width** sets a column's width, and **Reset to equal split** shares the width again.
+</Step>
+<Step>
+### Check it
+
+The toolbar switches between **Mobile preview**, **Tablet preview**, **Desktop preview** and **Responsive preview (fits the window)**. **Undo** and **Redo** step through your changes. A counter of errors and warnings shows problems in the page.
+</Step>
+</Steps>
+
+The builder saves the draft by itself: the toolbar shows **Saved**, **Unsaved changes** or **Save failed**. Members see nothing of the draft until you publish.
+
+## Block settings
+
+The main settings of the data and action blocks:
+
+| Block | What you set |
+| --- | --- |
+| **List** | **List**: an active list from **Lists**; **Title**; **Parameters**, the values for the list's parameters. |
+| **SQL list** | The SQL list (**Select SQL list**); **List parameters**: "Filled from this page, for example with this record's ID, and hidden from viewers. Leave a parameter empty to let viewers enter it." |
+| **Report** | The report (**Select report**); **Show controls**: on, the full report controls (filters, rearrangement, drill-down); off, only the table or chart with refresh and export. |
+| **Counter** | A saved query from **SQL queries**, and the texts of the value, label and description. |
+| **Form** | The form to fill in (an active form of an object); **Display mode**: **Embedded form** or **Button + dialog**; **Title**; **Success message**. The form only creates new records. |
+| **Block** | **Choose a Block** from **Blocks**, then fill its inputs. See [Set up blocks](/docs/en/opero/05-rekordy/bloki). |
+| **Quick links** | **Links**, each with a **URL template**. "Use relative URLs for links that should stay inside the current company workspace." |
+| **Comments**, **Files** | What they belong to, for example **Current page** or a **Fixed entity**; **Allow new comments** / **Allow file uploads**. |
+| **Activity** | **Sources** (**Activity journal**), **Module filter**, **Object filter**, **Maximum items**. |
+
+## Page parameters
+
+A page can read values from its address, for example `?status=open`, and pass them to its blocks. In **Properties** with no block selected, open **Page parameters**:
+
+1. Enter the **Parameter name**: it starts with a lowercase letter, then letters, digits and underscores.
+2. Choose the **Parameter type**: **Text**, **Number**, **Date**, **Week** or **Month**.
+3. Press **Add**.
+
+In a block's parameter value, choose **Page parameter › name**, or **Add page parameter…** to declare a new one there. "The page ignores any other parameter."
+
+## Publish the page
+
+Press **Publish** in the toolbar and confirm. Unsaved changes are saved first; the published version replaces the current one for everyone. The page's status changes from **Draft** to **Published**. Only published pages open in the workspace.
+
+After publishing, keep editing: the draft changes again, and members see the last published version until you publish once more.
+
+## Make the page reachable
+
+1. **Choose who can open it.** Open the ⋯ menu (**Actions**) next to the title, or the row menu on **Pages**, and choose **Manage access**: the **Audience** (**All company members** or **Selected roles and users**) and **Where it’s available** (**All companies** or **Selected companies**). A member outside the audience or company gets "not found" at the page's address.
+2. **Add it to a menu.** In **Manage** → **Configuration** → **Interface** → **Menus**, add a **Page** item that points to this page, and optionally make it the **Home page**. See [Set up menus](/docs/en/opero/03-poruszanie-sie-po-systemie/konfiguracja-menu).
+3. **Check it.** **Open page** opens the page in the workspace (pages for your team).
+
+The menu does not hide a page item from members who cannot open the page, so give the page and the menu the same audience and companies.
+
+## Notes and limits
+
+- **Archive page** (⋯ menu) archives the page; it no longer opens.
+- A page installed by an extension is read-only in the builder.
+- Blocks do not reload by themselves when a member returns to the page; Counter, Tasks and Activity have their own refresh buttons.
+- Each block shows the data of the company the member works in, and only the data the member may see.
+
+## Related
+
+- [Custom pages](/docs/en/opero/03-poruszanie-sie-po-systemie/strony-wlasne)
+- [Set up menus](/docs/en/opero/03-poruszanie-sie-po-systemie/konfiguracja-menu)
+- [Set up blocks](/docs/en/opero/05-rekordy/bloki)
+- [Set up lists](/docs/en/opero/04-listy-rekordow/konfiguracja-list)
+- [Set up SQL lists](/docs/en/opero/04-listy-rekordow/konfiguracja-list-sql)
+- [SQL queries](/docs/en/opero/04-listy-rekordow/zapytania-sql)
+- [Set up reports](/docs/en/opero/08-raporty-i-dokumenty/konfiguracja-raportow)
+- [Set up object forms](/docs/en/opero/05-rekordy/konfiguracja-formularzy)
+- [Drafts and publishing](/docs/en/opero/11-konto-i-dostep/wersje-robocze-i-publikacja)

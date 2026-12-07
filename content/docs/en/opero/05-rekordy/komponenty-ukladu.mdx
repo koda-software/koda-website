@@ -7,8 +7,8 @@ Besides fields, a form's layout can hold blocks that show something or start som
 
 ## Where to find it
 
-- You see these blocks in the body of a record page or in the side panel's **General** tab, wherever the form's layout puts them.
-- Administrators add them from the block palette of the form layout editor: **Manage** → **Configuration** → **Custom Modules** → module → object → **Forms** tab → form. See [Form layout](/docs/en/opero/05-rekordy/uklady-formularzy).
+- You see these blocks in the body of a record page (`/dashboard/<company>/custom/<module>/<object>/<recordId>`) or in the side panel's **General** tab, wherever the form's layout puts them.
+- Administrators add them from the block palette of the form layout editor: **Manage** → **Configuration** → **Data** → **Custom Modules** → module → object → **Forms** tab → form (`/manage/<orgId>/dynamic-modules/<module>/objects/<object>/forms/<formId>`). See [Arrange a form layout](/docs/en/opero/05-rekordy/konfiguracja-ukladu-formularza#blocks).
 
 ![The block palette with the Layout, Fields, Content and Data & reports groups](/docs/_assets/opero/05-rekordy/layout-palette.en.webp)
 
@@ -18,9 +18,9 @@ Besides fields, a form's layout can hold blocks that show something or start som
 | --- | --- | --- |
 | **Separator** | Layout | A dividing line. |
 | **Heading** | Content | A heading text. |
-| **Block** | Content | A custom block built by an administrator in **Manage** → **Configuration** → **Blocks**. It can show data of the record, for example a balance or a warning. |
-| **List** | Data & reports | A record list from **Manage** → **Configuration** → **Lists**, limited to records related to this one. It keeps the list's actions, such as open, create, edit, delete and rule actions, as the list defines them. See [Record list](/docs/en/opero/04-listy-rekordow/lista-rekordow). |
-| **SQL list** | Data & reports | A table from **Manage** → **Configuration** → **SQL lists**. Its parameters are filled from the page, for example with this record's ID. |
+| **Block** | Content | A custom block built by an administrator in **Manage** → **Configuration** → **Interface** → **Blocks** (see [Set up blocks](/docs/en/opero/05-rekordy/bloki)). It can show data of the record, for example a balance or a warning. |
+| **List** | Data & reports | A record list from **Manage** → **Configuration** → **Interface** → **Lists**, limited to records related to this one. It keeps the list's actions, such as open, create, edit, delete and rule actions, as the list defines them. See [Record list](/docs/en/opero/04-listy-rekordow/lista-rekordow). |
+| **SQL list** | Data & reports | A table from **Manage** → **Configuration** → **Interface** → **SQL lists**. Its parameters are filled from the page, for example with this record's ID. |
 | **Report** | Data & reports | A report as a table or chart. With **Show controls** you can filter it and drill down. See [Reports in Opero](/docs/en/opero/08-raporty-i-dokumenty/raporty-wprowadzenie). |
 | **Calendar** | Data & reports | A calendar of records. |
 | **Button** | Actions & forms | A button that opens a link or runs a rule (see below). |
@@ -30,7 +30,7 @@ Other modules add their own blocks when they are on, for example **Timesheet** a
 
 ## Buttons
 
-A button's label is free text chosen by the administrator. What it does is one of two actions:
+A button's label is free text chosen by the administrator in the [block properties](/docs/en/opero/05-rekordy/konfiguracja-ukladu-formularza#blocks). What it does is one of two actions:
 
 | Action | What happens when you press it |
 | --- | --- |
@@ -61,3 +61,5 @@ Lists, SQL lists and reports show data of the current company.
 - [Rule steps](/docs/en/opero/07-automatyzacja/akcje)
 - [Scripts and code](/docs/en/opero/07-automatyzacja/skrypty-wlasne)
 - [Custom pages](/docs/en/opero/03-poruszanie-sie-po-systemie/strony-wlasne)
+- [Arrange a form layout](/docs/en/opero/05-rekordy/konfiguracja-ukladu-formularza)
+- [Set up blocks](/docs/en/opero/05-rekordy/bloki)

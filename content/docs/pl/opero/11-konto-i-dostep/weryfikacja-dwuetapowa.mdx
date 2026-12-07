@@ -1,0 +1,88 @@
+---
+title: "Weryfikacja dwuetapowa"
+description: "Jak administrator wymaga drugiego kroku logowania w Zarządzanie → Moduły → Weryfikacja dwuetapowa (tryb polityki MFA, dozwolone metody, zapamiętane przeglądarki), co wtedy widzą członkowie i jak zresetować weryfikację dwuetapową członka."
+---
+
+Weryfikacja dwuetapowa dodaje po haśle drugi krok: passkey, kod z aplikacji uwierzytelniającej albo kod SMS. Każdy członek może ją włączyć na własnym koncie. Ta strona jest dla administratorów organizacji: pokazuje, jak jej wymagać, z jakich metod członkowie mogą korzystać i jak pomóc komuś, kto stracił swoje metody. Jak członek ją konfiguruje, opisuje strona [Konto użytkownika i profil](/docs/pl/opero/11-konto-i-dostep/uzytkownicy-i-konta#security).
+
+## Zanim zaczniesz [#before-you-start]
+
+| Potrzebujesz | Do czego |
+| --- | --- |
+| `org.modules.read` | Otwierania ekranu **Weryfikacja dwuetapowa**. |
+| `org.settings.update` | Zmiany ustawień. |
+| `org.members.read` i dostępu do karty **Bezpieczeństwo** członka | Resetu weryfikacji dwuetapowej członka. |
+
+Weryfikacja dwuetapowa to obszar platformy: jest zawsze włączona i nie wymaga modułu.
+
+## Gdzie to znaleźć [#where-to-find-it]
+
+**Zarządzanie** → **Moduły** → **Weryfikacja dwuetapowa** (`/manage/<orgId>/modules/mfa`). W panelu **Moduły** jest w grupie **Platforma**; możesz też wpisać nazwę w polu **Znajdź moduł lub ustawienie** albo otworzyć **Wszystkie moduły**.
+
+Strona („Których drugich składników członkowie mogą używać i kiedy muszą.”) ma trzy sekcje: **Metody**, **Polityka** i **Zaufane urządzenia**.
+
+![Ustawienia weryfikacji dwuetapowej: Metody (dozwolone metody MFA), Polityka z trybem polityki MFA i Zaufane urządzenia z liczbą dni zapamiętywania](/docs/_assets/opero/11-konto-i-dostep/mfa-settings.pl.webp)
+
+## Ustawienia [#settings]
+
+| Ustawienie | Sekcja | Co robi | Domyślnie |
+| --- | --- | --- | --- |
+| **Tryb polityki MFA** | **Polityka** | Czy drugi krok jest wymagany: `OFF`, `OPTIONAL`, `REQUIRED_FOR_ADMINS` albo `REQUIRED_FOR_ALL` (zobacz niżej). | `OPTIONAL` |
+| **Dozwolone metody MFA** | **Metody** | Metody, które członkowie mogą skonfigurować i stosować, jako lista JSON: `TOTP` (aplikacja uwierzytelniająca), `WEBAUTHN` (passkey), `SMS` (kod SMS). | `["TOTP","WEBAUTHN","SMS"]` |
+| **Zapamiętywanie urządzenia (dni)** | **Zaufane urządzenia** | Przez ile dni przeglądarka, w której członek zaznaczył „Zapamiętaj tę przeglądarkę”, może pomijać drugi krok, od 0 do 90. `0` wyłącza zapamiętywanie. Dla członka kilku organizacji obowiązuje najniższa z ich wartości. | `30` |
+
+Wartości to kody techniczne: wpisuj je dokładnie tak jak w tabeli.
+
+| Tryb | Kto musi używać drugiego kroku |
+| --- | --- |
+| `OFF`, `OPTIONAL` | Nikt nie musi. |
+| `REQUIRED_FOR_ADMINS` | Członkowie traktowani jak administratorzy: administratorzy systemu, osoby z rolą **Owner** albo z rolą obejmującą wszystkie uprawnienia oraz, domyślnie, osoby z dowolną rolą organizacji lub firmową, która ma uprawnienie z grup `org.roles`, `org.members`, `org.customScripts`, `org.customHtml`, `org.rules` lub `org.savedQueries` albo uprawnienie `org.companyData.readAll`, `company.email.manage` lub `company.email.deleteRemote`. |
+| `REQUIRED_FOR_ALL` | Każdy członek. |
+
+## Zmiana ustawienia [#change-a-setting]
+
+<Steps>
+<Step>
+Otwórz **Weryfikacja dwuetapowa**.
+</Step>
+<Step>
+W polu **Tryb polityki MFA** albo **Zapamiętywanie urządzenia (dni)** wpisz nową wartość. Pojawiają się **Zapisz** i **Anuluj**; naciśnij **Zapisz** albo Enter. Przy **Dozwolone metody MFA** naciśnij **Edytuj**, zmień listę JSON i naciśnij **Zapisz**.
+</Step>
+<Step>
+Zmienione ustawienie pokazuje „Domyślnie: \{value\}” i przycisk **Przywróć wartość domyślną: \{value\}**, który przywraca wartość domyślną.
+</Step>
+</Steps>
+
+## Co widzą członkowie [#what-members-see]
+
+- Gdy polityka wymaga drugiego kroku, a członek go nie ma, przy następnym logowaniu widzi **Włącz weryfikację dwuetapową**: „Twoja organizacja wymaga drugiego kroku przy logowaniu. Wybierz metodę – zajmie to około minuty.” Nie może tego pominąć.
+- Własne metody, kody odzyskiwania i zapamiętane przeglądarki członek ma w **Konto** → **Bezpieczeństwo**; zobacz [Konto użytkownika i profil](/docs/pl/opero/11-konto-i-dostep/uzytkownicy-i-konta#security).
+- Kod SMS wymaga numeru telefonu na koncie członka.
+
+## Reset weryfikacji dwuetapowej członka [#reset-a-members-two-step-verification]
+
+Gdy członek stracił dostęp do wszystkich metod („Nie masz dostępu do żadnej metody? Poproś administratora organizacji o zresetowanie weryfikacji dwuetapowej.”):
+
+<Steps>
+<Step>
+Otwórz **Zarządzanie** → **Organizacja** → **Członkowie** → osoba → **Bezpieczeństwo**. Wiersz **Weryfikacja dwuetapowa** pokazuje **Włączona**, **Wyłączona** albo **Wyłączona · wymagana**, metody i liczbę pozostałych kodów odzyskiwania.
+</Step>
+<Step>
+Naciśnij **Zresetuj**. Wpisz **Powód resetu**; jest zapisywany razem z resetem.
+</Step>
+<Step>
+Potwierdź. Wszystkie metody zostają wyłączone, kody odzyskiwania i zaufane przeglądarki usunięte, a wszystkie sesje zakończone. Jeśli organizacja wymaga weryfikacji dwuetapowej, członek skonfiguruje ją ponownie przy następnym logowaniu.
+</Step>
+</Steps>
+
+Najpierw potwierdź tożsamość osoby poza Opero, na przykład telefonicznie. Nie zresetujesz właściciela ani osoby z szerszym dostępem niż Twój; szczegóły są na stronie [Członkowie i zaproszenia](/docs/pl/opero/11-konto-i-dostep/czlonkowie#help-a-member-who-cannot-sign-in). Każdy reset trafia do **Historii bezpieczeństwa**; zobacz [Monitorowanie: dzienniki, historia bezpieczeństwa, wydajność](/docs/pl/opero/11-konto-i-dostep/monitorowanie).
+
+Członków logujących się przez Twojego dostawcę tożsamości obejmują ustawienia logowania jednokrotnego; zobacz [Logowanie jednokrotne](/docs/pl/opero/10-integracje/logowanie-jednokrotne).
+
+## Powiązane [#related]
+
+- [Konto użytkownika i profil](/docs/pl/opero/11-konto-i-dostep/uzytkownicy-i-konta)
+- [Członkowie i zaproszenia](/docs/pl/opero/11-konto-i-dostep/czlonkowie)
+- [Konfiguracja ról](/docs/pl/opero/11-konto-i-dostep/konfiguracja-rol)
+- [Logowanie jednokrotne](/docs/pl/opero/10-integracje/logowanie-jednokrotne)
+- [Monitorowanie: dzienniki, historia bezpieczeństwa, wydajność](/docs/pl/opero/11-konto-i-dostep/monitorowanie)

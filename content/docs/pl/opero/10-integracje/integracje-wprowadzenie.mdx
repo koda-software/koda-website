@@ -21,13 +21,13 @@ Integracje konfiguruje administrator organizacji na pasku administracyjnym: **In
 
 | Integracja | Co robi |
 | --- | --- |
-| **KSeF** | Wysyła faktury sprzedaży do Krajowego Systemu e-Faktur, pobiera faktury zakupu i pobiera UPO. Zobacz [KSeF: wysyłanie i odbieranie faktur](/docs/pl/opero/10-integracje/ksef-i-eksport-ksiegowy). |
-| **e-Doręczenia** | Podłącza skrzynkę e-Doręczeń każdej firmy: status adresów, przychodzące listy jako wyzwalacze reguł i ich odbiór krokiem reguły. |
+| **KSeF** | Wysyła faktury sprzedaży do Krajowego Systemu e-Faktur, pobiera faktury zakupu i pobiera UPO. Zobacz [KSeF: wysyłanie i odbieranie faktur](/docs/pl/opero/10-integracje/ksef-i-eksport-ksiegowy) i [Konfiguracja KSeF](/docs/pl/opero/10-integracje/konfiguracja-ksef). |
+| **e-Doręczenia** | Podłącza skrzynkę e-Doręczeń każdej firmy: status adresów, przychodzące listy jako wyzwalacze reguł i ich odbiór krokiem reguły. Zobacz [e-Doręczenia](/docs/pl/opero/10-integracje/e-doreczenia). |
 | **Google Maps** | Geokodowanie, weryfikacja adresów, odległości, trasy i strefy czasowe w regułach, na własnym projekcie Google Cloud organizacji. |
 | **SMSPLANET** | Wysyła powiadomienia SMS z konta organizacji, z historią doręczeń. |
 | Dostawcy AI | Kroki AI w regułach, z kluczem API organizacji. |
 
-Nie ma gotowego łącznika do sklepu internetowego, programu księgowego ani kalendarza. Takie połączenia buduje się regułami (kroki webhook i webhooki przychodzące) albo przez [API Opero](/docs/pl/getting-started).
+Nie ma gotowego łącznika do sklepu internetowego, programu księgowego ani kalendarza. Takie połączenia buduje się regułami (kroki webhook i webhooki przychodzące) albo przez [API Opero](/docs/pl/getting-started) z tokenem API firmy ([Tokeny API i połączone aplikacje](/docs/pl/opero/10-integracje/tokeny-api-i-aplikacje)).
 
 ## Jak integracje pojawiają się w pracy [#how-integrations-show-up-in-your-work]
 
@@ -40,7 +40,7 @@ Integracji nie otwierasz sam. Gdy integracja jest aktywna, to, co wnosi, pojawia
 
 Zmiany wprowadzone przez integrację widać w historii rekordu pod nazwą integracji, na przykład **KSeF**, zamiast osoby.
 
-Połączone aplikacje, które działają w twoim imieniu, na przykład asystent AI, to osobna sprawa: zarządzasz nimi na swoim koncie w sekcji **Połączone aplikacje**.
+Połączone aplikacje, które działają w twoim imieniu, na przykład asystent AI, to osobna sprawa: zarządzasz nimi na swoim koncie w sekcji **Połączone aplikacje**; zobacz [Podłączenie asystenta AI](/docs/pl/opero/10-integracje/tokeny-api-i-aplikacje#connect-an-ai-assistant) i [Połączone aplikacje](/docs/pl/opero/10-integracje/tokeny-api-i-aplikacje#manage-connected-apps).
 
 ## Podłączanie integracji [#connect-an-integration]
 
@@ -79,3 +79,9 @@ Gdy licencja organizacji przestaje obejmować integrację, jej strona pokazuje k
 - [Reguły: wprowadzenie](/docs/pl/opero/07-automatyzacja/reguly-wprowadzenie)
 - [Historia zmian rekordu](/docs/pl/opero/05-rekordy/historia-zmian)
 - [Instalacja rozszerzenia](/docs/pl/extensions/install)
+- [Konfiguracja KSeF](/docs/pl/opero/10-integracje/konfiguracja-ksef)
+- [e-Doręczenia](/docs/pl/opero/10-integracje/e-doreczenia)
+- [Konta e-mail](/docs/pl/opero/10-integracje/konta-e-mail)
+- [Poświadczenia](/docs/pl/opero/10-integracje/poswiadczenia)
+- [Logowanie jednokrotne](/docs/pl/opero/10-integracje/logowanie-jednokrotne)
+- [Tokeny API i połączone aplikacje](/docs/pl/opero/10-integracje/tokeny-api-i-aplikacje)

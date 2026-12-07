@@ -1,0 +1,171 @@
+---
+title: "Członkowie i zaproszenia"
+description: "Jak administrator dodaje osoby do organizacji w Zarządzanie → Członkowie: zaproszenia, konta z hasłem tymczasowym, role i dostęp do firm, reset hasła i weryfikacji dwuetapowej, dezaktywacja i usunięcie członka z przekazaniem otwartej pracy."
+---
+
+Ta strona jest dla administratorów organizacji. Pokazuje, jak dodawać osoby na ekranie **Zarządzanie** → **Organizacja** → **Członkowie**, zarządzać oczekującymi zaproszeniami, zmieniać role i firmy członka, pomóc komuś, kto nie może się zalogować, i odebrać dostęp. To, co członkowie robią na własnym koncie, opisuje strona [Konto użytkownika i profil](/docs/pl/opero/11-konto-i-dostep/uzytkownicy-i-konta).
+
+## Zanim zaczniesz [#before-you-start]
+
+| Potrzebujesz | Do czego |
+| --- | --- |
+| `org.members.read` | Otwierania ekranu **Członkowie** i strony członka. Bez tego uprawnienia pozycji menu nie ma. |
+| `org.members.create` | **Dodaj użytkownika**. |
+| `org.members.update` | **Edytuj role**, **Dodaj do firmy**, **Usuń z firmy**. |
+| `org.members.delete` | **Usuń członka** i zarządzania oczekującymi zaproszeniami. |
+| `org.activityEvents.read` albo `org.securityAudit.read` | Karty **Aktywność** członka. |
+
+Role i firmy, które nadajesz, muszą już istnieć; zobacz [Konfiguracja ról](/docs/pl/opero/11-konto-i-dostep/konfiguracja-rol) i [Firmy i zasoby](/docs/pl/opero/11-konto-i-dostep/firmy-i-zasoby).
+
+## Gdzie to znaleźć [#where-to-find-it]
+
+**Zarządzanie** → **Organizacja** → **Członkowie** (`/manage/<orgId>/members`).
+
+- Strona pokazuje wykorzystanie miejsc w licencji, tabelę członków, a pod nią oczekujące zaproszenia.
+- Tabela ma kolumny **Nazwa**, **E-mail**, **Status**, **Rola**, **Firmy**, **Ostatnie zalogowanie** i **Dołączono**, pole wyszukiwania (**Szukaj członków…**) oraz filtry firmy i statusu.
+- Kliknij członka, aby otworzyć jego stronę `/manage/<orgId>/members/<userId>` z kartami **Przegląd**, **Dostęp**, **Zasoby**, **Aktywność** i **Bezpieczeństwo**. Karty **Zasoby**, **Aktywność** i **Bezpieczeństwo** widać tylko wtedy, gdy masz potrzebny do nich dostęp.
+
+![Lista członków z liczbą aktywnych użytkowników, tabelą członków ze statusem, rolą i firmami oraz przyciskiem Dodaj użytkownika](/docs/_assets/opero/11-konto-i-dostep/members-list.pl.webp)
+
+## Dodawanie osób [#add-people]
+
+Naciśnij **Dodaj użytkownika**. Okno ma do trzech kart:
+
+| Karta | Co robi | Kiedy ją widać |
+| --- | --- | --- |
+| **Zaproś e-mailem** | Wysyła link z zaproszeniem. Osoba ustawia własne hasło przy akceptacji. | Zawsze. |
+| **Utwórz z hasłem** | Od razu tworzy konto z hasłem tymczasowym, które przekazujesz. | Nie wtedy, gdy organizacja wymaga logowania jednokrotnego. |
+| **Dodaj istniejącego użytkownika** | Dodaje konto, które już istnieje w tej instalacji Opero. | Tylko administratorzy systemu. |
+
+![Okno Dodaj użytkownika z wybraną kartą Zaproś e-mailem](/docs/_assets/opero/11-konto-i-dostep/members-add-user.pl.webp)
+
+### Zaproszenie e-mailem [#invite-by-email]
+
+<Steps>
+<Step>
+W polu **Adresy e-mail** wpisz jeden lub kilka adresów, oddzielonych przecinkami lub nowymi wierszami. Naraz możesz zaprosić do 25 osób. Przy jednym adresie możesz też wypełnić **Imię** i **Nazwisko**.
+</Step>
+<Step>
+Wybierz **Język** zaproszenia i, jeśli chcesz, napisz **Wiadomość do zapraszanej osoby** (zwykły tekst, do 500 znaków, linki nie są klikalne).
+</Step>
+<Step>
+W sekcji **Role w organizacji** wybierz role do Zarządzania. Są opcjonalne: członkowie i zaproszenia mogą nie mieć roli w organizacji.
+</Step>
+<Step>
+W sekcji **Dostęp do firm** naciśnij **Dodaj firmę**, wybierz firmę i co najmniej jedną rolę w niej („Role w \{company\}”). Powtórz dla każdej firmy, maksymalnie 50. Bez dostępu do firm osoba nie widzi żadnych danych firm; możesz go dodać później na jej stronie.
+</Step>
+<Step>
+Naciśnij **Wyślij zaproszenie**. Okno **Wyniki zaproszeń** pokazuje przy każdym adresie **Zaproszenie wysłane**, **Już jest członkiem** albo **Nie udało się wysłać**.
+</Step>
+</Steps>
+
+Jeśli adres ma już konto Opero, Opero wysyła zaproszenie zamiast tworzyć nowe konto. Jeśli instalacja nie może wysyłać e-maili, zaproszenie zostaje zapisane, ale nie wysłane.
+
+### Konto z hasłem tymczasowym [#create-an-account-with-a-temporary-password]
+
+Na karcie **Utwórz z hasłem** wypełnij **E-mail**, **Imię**, **Nazwisko**, **Telefon** (wymagany tylko wtedy, gdy organizacja wymaga numeru telefonu), **Język** oraz role i dostęp do firm jak wyżej, a potem naciśnij **Utwórz użytkownika**. Okno **Utworzono użytkownika** pokazuje jeden raz dane logowania z hasłem tymczasowym i datą **Ważne do**, z przyciskiem **Drukuj**. Przekaż je tej osobie: przy pierwszym logowaniu ustawi własne hasło. Gdy domenę adresu zweryfikowała inna organizacja, Opero wysyła zaproszenie zamiast hasła.
+
+## Oczekujące zaproszenia [#manage-pending-invitations]
+
+Tabela zaproszeń pod listą członków pokazuje **E-mail**, **Role**, **Status**, **Wysłano**, **Ważne do** i **Firmy**. Statusy to **Oczekujące zaproszenie**, **Wygasłe**, **Przyjęte** i **Anulowane**. W menu wiersza:
+
+- **Wyślij zaproszenie ponownie** wysyła e-mail jeszcze raz.
+- **Edytuj zaproszenie** zmienia imię, nazwisko, język, role i dostęp do firm. „Zmiany zostaną zastosowane, gdy \{email\} zaakceptuje zaproszenie. Link pozostaje ten sam.”
+- **Anuluj zaproszenie** wycofuje je.
+
+Co widzi zaproszona osoba przy akceptacji, opisuje strona [Konto użytkownika i profil](/docs/pl/opero/11-konto-i-dostep/uzytkownicy-i-konta#accept-an-invitation).
+
+## Zmiana ról i firm [#change-roles-and-companies]
+
+<Steps>
+<Step>
+Otwórz członka i przejdź na kartę **Dostęp** (`/manage/<orgId>/members/<userId>/access`).
+</Step>
+<Step>
+W sekcji **Role w organizacji** naciśnij **Edytuj role**, wybierz role i naciśnij **Użyj tych ról**.
+</Step>
+<Step>
+W sekcji **Firmy** użyj menu wiersza firmy: **Edytuj role** zmienia role w tej firmie („Role w \{company\}”), **Usuń z firmy** odbiera dostęp do tej firmy i jej rekordów. Konto i pozostały dostęp zostają.
+</Step>
+<Step>
+Aby dać dostęp do kolejnej firmy, naciśnij **Dodaj do firmy**, wybierz firmę w polu **Firma** i role w niej.
+</Step>
+</Steps>
+
+Role w organizacji zmienisz też bezpośrednio z tabeli członków (menu wiersza → **Edytuj role**), a role firmowe na stronie **Członkowie** danej firmy; zobacz [Firmy i zasoby](/docs/pl/opero/11-konto-i-dostep/firmy-i-zasoby).
+
+Ograniczenia, których pilnuje Opero:
+
+- Możesz nadać tylko role, których uprawnienia sam masz („Nie możesz nadać tej roli, bo nie masz uprawnień: \{permissions\}”). Rolę **Owner** nadają tylko właściciele organizacji.
+- „Każda organizacja potrzebuje co najmniej jednego właściciela.” i „Każda firma potrzebuje co najmniej jednego właściciela.”
+- Nie zmienisz własnego dostępu. Na Twojej stronie członka Opero o tym informuje i odsyła do **Mojego konta**.
+
+Co oznaczają role, opisuje strona [Konfiguracja ról](/docs/pl/opero/11-konto-i-dostep/konfiguracja-rol). Karta **Zasoby** pokazuje dla jednej firmy naraz, z których zasobów konfiguracji członek może korzystać, z przełącznikiem **Dostęp do \{asset\}** dla dostępu nadanego tej osobie.
+
+## Pomoc osobie, która nie może się zalogować [#help-a-member-who-cannot-sign-in]
+
+Otwórz kartę **Bezpieczeństwo** członka. Sekcja **Logowanie** ma jeden wiersz na każdy element:
+
+| Wiersz | Akcja | Co się dzieje |
+| --- | --- | --- |
+| **Ostatnie zalogowanie** | – | Kiedy członek ostatnio się zalogował albo **Jeszcze się nie logowano**. |
+| **Adres logowania** | **Zmień adres** | Wysyła link potwierdzający na nowy adres i powiadomienie na obecny. Nic się nie zmienia, dopóki nowy adres nie zostanie potwierdzony, a potwierdzenie wylogowuje członka ze wszystkich urządzeń. |
+| **Hasło** | **Wyślij e-mail z resetem** | Wysyła link do resetu hasła. Dotychczasowe hasło i sesje działają do czasu użycia linku. |
+| **Hasło** | **Ustaw hasło tymczasowe** | Wylogowuje członka ze wszystkich urządzeń i zastępuje hasło. Tokeny API, połączone aplikacje, kanały kalendarza i zapamiętane przeglądarki przestają działać. Hasło widać tylko raz, z przyciskiem **Drukuj**. |
+| **Weryfikacja dwuetapowa** | **Zresetuj** | Dla osoby, która straciła dostęp do wszystkich metod logowania. Wyłącza wszystkie metody, usuwa kody odzyskiwania i zaufane przeglądarki, kończy wszystkie sesje. Musisz podać **Powód resetu**. Jeśli organizacja wymaga weryfikacji dwuetapowej, członek skonfiguruje ją ponownie przy następnym logowaniu. |
+| **Zaufane przeglądarki** | **Zapomnij wszystkie** | Każda przeglądarka znów poprosi o drugi krok. |
+| **Sesje** | **Wyloguj wszędzie** | Kończy wszystkie sesje na każdym urządzeniu, łącznie z połączonymi aplikacjami i kanałami kalendarza. |
+
+Niżej **Tokeny API** pokazują tokeny API członka w tej organizacji.
+
+Przycisk jest nieaktywny, z podanym powodem, gdy nie możesz go użyć, na przykład:
+
+- członek jest właścicielem albo ma szerszy dostęp niż Ty;
+- konto należy też do innej organizacji (wtedy może to zrobić tylko administrator systemu; nadal możesz wysłać e-mail z resetem);
+- członek loguje się przez logowanie jednokrotne, więc hasło by nie zadziałało;
+- instalacja nie może wysyłać e-maili.
+
+Każda z tych akcji trafia do **Zarządzanie** → **Monitorowanie** → **Historia bezpieczeństwa**; zobacz [Monitorowanie: dzienniki, historia bezpieczeństwa, wydajność](/docs/pl/opero/11-konto-i-dostep/monitorowanie).
+
+![Karta Bezpieczeństwo członka, sekcja Logowanie: ostatnie logowanie, adres logowania, hasło, weryfikacja dwuetapowa z przyciskiem Zresetuj, zaufane przeglądarki i sesje](/docs/_assets/opero/11-konto-i-dostep/member-security.pl.webp)
+
+## Dezaktywacja i usunięcie członka [#deactivate-or-remove-a-member]
+
+| Akcja | Gdzie | Skutek |
+| --- | --- | --- |
+| **Dezaktywuj w \{org\}** | Przełącznik statusu w nagłówku strony członka | Dostęp do organizacji kończy się od razu, a tokeny API członka w tej organizacji zostają unieważnione. Role i dostęp do firm zostają. **Aktywuj ponownie** je przywraca, jeśli w licencji jest wolne miejsce. |
+| **Usuń z \{org\}** | Menu ⋯ w nagłówku strony członka | Kończy się dostęp do organizacji i wszystkich jej firm. Konto Opero zostaje i możesz tę osobę później dodać ponownie. |
+| **Usuń członka** | Menu wiersza w tabeli członków | To samo usunięcie, z poziomu listy. |
+| **Usuń z firmy** | Karta **Dostęp**, wiersz firmy | Kończy się dostęp do jednej firmy. |
+
+Zanim dezaktywujesz lub usuniesz kogoś na jego stronie, Opero sprawdza jego otwartą pracę: „\{name\} ma jeszcze otwartą pracę” z liczbą otwartych zadań, trwających procesów i zgłoszeń helpdesk.
+
+<Steps>
+<Step>
+Wybierz osobę w polu **Przekaż do** i naciśnij **Przekaż**. Otwarta praca przechodzi na tę osobę.
+</Step>
+<Step>
+Potwierdź dezaktywację lub usunięcie.
+</Step>
+</Steps>
+
+Jeśli przejdziesz dalej bez przekazania, praca usuniętego członka zostaje bez przypisania, a praca dezaktywowanego zostaje przypisana do niego, choć nie może nic z nią zrobić. Rekordy i ich historia zostają w obu przypadkach. Nie usuniesz jedynego właściciela organizacji ani firmy: najpierw ustaw innego właściciela.
+
+Opero nie ma ustawienia zastępstw. Pojedyncze zadanie przekażesz na liście zadań; zobacz [Lista zadań procesów](/docs/pl/opero/06-procesy-i-zadania/zadania-procesow).
+
+## Pozostałe elementy strony członka [#other-things-on-the-member-page]
+
+- **Przegląd** pokazuje dane konta i pola profilu; **Edytuj** je zmienia. Dane współdzielone z inną organizacją albo osoby z szerszym dostępem niż Twój może zmienić tylko ta osoba lub administrator systemu.
+- **Aktywność** pokazuje, co członek robił, a w sekcji **Zmiany na tym koncie**, co administratorzy na nim zmieniali.
+- ⋯ → **Kopiuj ID użytkownika** kopiuje identyfikator, na przykład dla wsparcia.
+- Pola własne i układ stron konta ustawia się w **Zarządzanie** → **Moduły** → **Konta użytkowników** (`/manage/<orgId>/modules/users`).
+
+## Powiązane [#related]
+
+- [Konto użytkownika i profil](/docs/pl/opero/11-konto-i-dostep/uzytkownicy-i-konta)
+- [Konfiguracja ról](/docs/pl/opero/11-konto-i-dostep/konfiguracja-rol)
+- [Firmy i zasoby](/docs/pl/opero/11-konto-i-dostep/firmy-i-zasoby)
+- [Weryfikacja dwuetapowa](/docs/pl/opero/11-konto-i-dostep/weryfikacja-dwuetapowa)
+- [Logowanie jednokrotne](/docs/pl/opero/10-integracje/logowanie-jednokrotne)
+- [Monitorowanie: dzienniki, historia bezpieczeństwa, wydajność](/docs/pl/opero/11-konto-i-dostep/monitorowanie)
+- [Lista zadań procesów](/docs/pl/opero/06-procesy-i-zadania/zadania-procesow)

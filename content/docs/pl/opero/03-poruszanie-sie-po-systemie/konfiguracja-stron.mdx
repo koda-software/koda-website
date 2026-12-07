@@ -1,0 +1,139 @@
+---
+title: "Konfiguracja stron"
+description: "Budowa strony w Zarządzanie → Konfiguracja → Interfejs → Strony: utworzenie z tytułem i slugiem, dodanie i ustawienie bloków z palety, parametry strony, publikacja wersji roboczej, wybór, kto może ją otworzyć, i dodanie jej do menu."
+---
+
+Strona to ekran pulpitu zbudowany z bloków: list rekordów, liczników, raportów, formularzy, zadań i innych. Każda lista rekordów, z którą pracują członkowie, leży na stronie. Ta strona pokazuje, jak utworzyć stronę, wypełnić ją blokami, opublikować i dać ludziom sposób, by ją otworzyli.
+
+## Zanim zaczniesz [#before-you-start]
+
+| Potrzebujesz | Do czego |
+| --- | --- |
+| `org.pages.read` | Widoku **Strony** i otwierania strony w kreatorze. |
+| `org.pages.create` | **Utwórz stronę**. |
+| `org.pages.update` | Edycji i publikacji strony oraz **Zarządzaj dostępem**. |
+| `org.pages.delete` | **Archiwizuj stronę**. |
+| Tego, co pokazują bloki | Blok **Lista niestandardowa** wymaga listy z **List**, **Licznik** zapisanego zapytania z **Zapytań SQL**, **Raport** raportu z **Raportów**, **Blok** bloku z **Bloków**. Każde z nich ma własne uprawnienie, a niektóre wymagają dostępnego modułu. |
+
+Strony nie mają własnego modułu.
+
+## Gdzie to znaleźć [#where-to-find-it]
+
+**Zarządzanie** → **Konfiguracja** → **Interfejs** → **Strony** (`/manage/<orgId>/pages`): „Twórz i publikuj strony obszaru roboczego firmy.” Pasek narzędzi filtruje listę według tego, dla kogo są strony. Strona otwiera się w kreatorze pod adresem `/manage/<orgId>/pages/<pageId>`.
+
+Członkowie otwierają opublikowaną stronę pod adresem `/dashboard/<firma>/pages/<slug>`. Na takiej stronie pulpitu pasek administratora oferuje **Edytuj tę stronę**, co otwiera ją tutaj.
+
+## Utwórz stronę [#create-a-page]
+
+<Steps>
+<Step>
+### Rozpocznij stronę [#start-the-page]
+
+Na ekranie **Strony** kliknij **Utwórz stronę**. Otwiera się ekran **Nowa strona**.
+</Step>
+<Step>
+### Wybierz, dla kogo jest [#choose-who-it-is-for]
+
+W polu **Dla kogo** wybierz **Twój zespół**, **Członkowie portalu** albo **Twój zespół i członkowie portalu**. Nie można tego później zmienić. Strona dla zespołu i członków portalu przyjmuje tylko bloki działające w portalu.
+</Step>
+<Step>
+### Uzupełnij szczegóły strony [#fill-in-the-page-details]
+
+W sekcji **Konfiguracja** → **Szczegóły strony** wpisz **Tytuł (EN)** i **Tytuł (PL)** (co najmniej jeden), **Slug** oraz opcjonalnie **Opis (EN)** i **Opis (PL)**. Slug to adres strony: małe litery, cyfry i łączniki. Slugi zaczynające się od `x-` są zarezerwowane dla rozszerzeń.
+</Step>
+<Step>
+### Utwórz [#create]
+
+Kliknij **Utwórz stronę**. Strona powstaje jako **Wersja robocza** i otwiera się w kreatorze.
+</Step>
+</Steps>
+
+## Zbuduj stronę [#build-the-page]
+
+Kreator ma trzy części: paletę bloków po lewej, kanwę pośrodku i **Właściwości** po prawej.
+
+![Kreator strony z paletą bloków, kanwą z blokami Nagłówek, Licznik i Lista oraz panelem Właściwości zaznaczonego Licznika; Publikuj na dole](/docs/_assets/opero/03-poruszanie-sie-po-systemie/page-builder.pl.webp)
+
+<Steps>
+<Step>
+### Dodaj bloki [#add-blocks]
+
+Przeciągnij blok z palety na kanwę albo wyszukaj go polem **Szukaj bloków…**. Grupy palety to **Układ**, **Zawartość**, **Dane i raporty**, **Akcje i formularze** oraz **Współpraca**; bloki modułów (helpdesk, ewidencja czasu) pojawiają się, gdy ich moduł jest dostępny. Pełna lista jest na stronie [Strony własne](/docs/pl/opero/03-poruszanie-sie-po-systemie/strony-wlasne).
+</Step>
+<Step>
+### Ustaw każdy blok [#configure-each-block]
+
+Zaznacz blok na kanwie. **Właściwości** pokazują jego ustawienia; zobacz [Ustawienia bloków](#block-settings). **Duplikuj** kopiuje blok. Gdy żaden blok nie jest zaznaczony, **Właściwości** pokazują ustawienia samej strony: **Szczegóły strony** i **Parametry strony**.
+</Step>
+<Step>
+### Ułóż układ [#arrange-the-layout]
+
+Umieść bloki w **Karcie**, **Kolumnach** albo **Zakładkach**, aby je pogrupować. W **Kolumnach** przyciski **Dodaj kolumnę** i **Usuń ostatnią kolumnę** zmieniają liczbę kolumn; **Szerokość** ustawia szerokość kolumny, a **Przywróć równy podział** znów dzieli szerokość po równo.
+</Step>
+<Step>
+### Sprawdź ją [#check-it]
+
+Pasek narzędzi przełącza między **Podgląd mobilny**, **Podgląd tabletu**, **Podgląd desktopu** i **Podgląd responsywny (dopasowany do okna)**. **Cofnij** i **Ponów** przechodzą przez Twoje zmiany. Licznik błędów i ostrzeżeń pokazuje problemy na stronie.
+</Step>
+</Steps>
+
+Kreator sam zapisuje wersję roboczą: pasek narzędzi pokazuje **Zapisano**, **Niezapisane zmiany** albo **Zapis nie powiódł się**. Członkowie nie widzą nic z wersji roboczej, dopóki jej nie opublikujesz.
+
+## Ustawienia bloków [#block-settings]
+
+Główne ustawienia bloków danych i akcji:
+
+| Blok | Co ustawiasz |
+| --- | --- |
+| **Lista niestandardowa** | **Lista**: aktywna lista z **List**; **Tytuł**; **Parametry**, czyli wartości parametrów listy. |
+| **Lista SQL** | Listę SQL (**Wybór listy SQL**); **Parametry listy**: „Uzupełniane danymi z tej strony, na przykład identyfikatorem tego rekordu, i ukryte przed użytkownikami. Zostaw parametr pusty, aby wpisywali go użytkownicy.” |
+| **Raport** | Raport (**Wybierz raport**); **Pokaż kontrolki**: włączone pokazują pełne kontrolki raportu (filtry, przestawianie, drążenie); wyłączone tylko tabelę lub wykres z odświeżaniem i eksportem. |
+| **Licznik** | Zapisane zapytanie z **Zapytań SQL** oraz teksty wartości, etykiety i opisu. |
+| **Formularz** | Formularz do wypełnienia (aktywny formularz obiektu); **Sposób wyświetlania**: **Osadzony formularz** albo **Przycisk i okno dialogowe**; **Tytuł**; **Komunikat powodzenia**. Formularz tylko tworzy nowe rekordy. |
+| **Blok** | **Wybierz blok** z **Bloków**, potem uzupełnij jego pola wejściowe. Zobacz [Konfiguracja bloków](/docs/pl/opero/05-rekordy/bloki). |
+| **Szybkie linki** | **Odnośniki**, każdy z **Szablonem URL**. „Użyj względnych adresów URL dla odnośników, które mają pozostać w bieżącym obszarze firmy.” |
+| **Komentarze**, **Pliki** | Do czego należą, na przykład **Bieżąca strona** albo **Stały element**; **Zezwalaj na nowe komentarze** / **Zezwalaj na przesyłanie plików**. |
+| **Aktywność** | **Źródła** (**Dziennik aktywności**), **Filtr modułu**, **Filtr obiektu**, **Maksymalna liczba elementów**. |
+
+## Parametry strony [#page-parameters]
+
+Strona może odczytywać wartości ze swojego adresu, na przykład `?status=otwarte`, i przekazywać je blokom. We **Właściwościach** bez zaznaczonego bloku otwórz **Parametry strony**:
+
+1. Wpisz **Nazwę parametru**: zaczyna się od małej litery, dalej litery, cyfry i podkreślenia.
+2. Wybierz **Typ parametru**: **Tekst**, **Liczba**, **Data**, **Tydzień** albo **Miesiąc**.
+3. Kliknij **Dodaj**.
+
+W wartości parametru bloku wybierz **Parametr strony › nazwa** albo **Dodaj parametr strony…**, aby zadeklarować nowy w tym miejscu. „Inne parametry strona pomija.”
+
+## Opublikuj stronę [#publish-the-page]
+
+Kliknij **Opublikuj** na pasku narzędzi i potwierdź. Niezapisane zmiany zapisują się najpierw; opublikowana wersja zastępuje obecną dla wszystkich. Status strony zmienia się z **Wersja robocza** na **Opublikowana**. Na pulpicie otwierają się tylko opublikowane strony.
+
+Po publikacji możesz dalej edytować: wersja robocza znów się zmienia, a członkowie widzą ostatnią opublikowaną wersję, dopóki nie opublikujesz ponownie.
+
+## Udostępnij stronę [#make-the-page-reachable]
+
+1. **Wybierz, kto może ją otworzyć.** Otwórz menu ⋯ (**Akcje**) obok tytułu albo menu wiersza na ekranie **Strony** i wybierz **Zarządzaj dostępem**: **Odbiorcy** (**Wszyscy członkowie firmy** albo **Wybrane role i osoby**) oraz **Gdzie jest dostępne** (**Wszystkie firmy** albo **Wybrane firmy**). Członek spoza odbiorców lub firmy dostaje pod adresem strony „nie znaleziono”.
+2. **Dodaj ją do menu.** W **Zarządzanie** → **Konfiguracja** → **Interfejs** → **Menu** dodaj element **Strona** wskazujący tę stronę i opcjonalnie ustaw go jako **Stronę startową**. Zobacz [Konfiguracja menu](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-menu).
+3. **Sprawdź ją.** **Otwórz stronę** otwiera stronę na pulpicie (strony dla Twojego zespołu).
+
+Menu nie ukrywa elementu strony przed członkami, którzy nie mogą jej otworzyć, więc nadaj stronie i menu tych samych odbiorców i te same firmy.
+
+## Uwagi i ograniczenia [#notes-and-limits]
+
+- **Archiwizuj stronę** (menu ⋯) archiwizuje stronę; przestaje się ona otwierać.
+- Strona zainstalowana przez rozszerzenie jest w kreatorze tylko do odczytu.
+- Bloki nie odświeżają się same, gdy członek wraca na stronę; Licznik, Zadania i Aktywność mają własne przyciski odświeżania.
+- Każdy blok pokazuje dane firmy, w której pracuje członek, i tylko dane, które może on widzieć.
+
+## Powiązane [#related]
+
+- [Strony własne](/docs/pl/opero/03-poruszanie-sie-po-systemie/strony-wlasne)
+- [Konfiguracja menu](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-menu)
+- [Konfiguracja bloków](/docs/pl/opero/05-rekordy/bloki)
+- [Konfiguracja list](/docs/pl/opero/04-listy-rekordow/konfiguracja-list)
+- [Konfiguracja list SQL](/docs/pl/opero/04-listy-rekordow/konfiguracja-list-sql)
+- [Zapytania SQL](/docs/pl/opero/04-listy-rekordow/zapytania-sql)
+- [Konfiguracja raportów](/docs/pl/opero/08-raporty-i-dokumenty/konfiguracja-raportow)
+- [Konfiguracja formularzy](/docs/pl/opero/05-rekordy/konfiguracja-formularzy)
+- [Wersje robocze i publikacja](/docs/pl/opero/11-konto-i-dostep/wersje-robocze-i-publikacja)

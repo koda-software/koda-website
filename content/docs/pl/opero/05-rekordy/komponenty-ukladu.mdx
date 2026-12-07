@@ -7,8 +7,8 @@ Oprócz pól układ formularza może zawierać bloki, które coś pokazują albo
 
 ## Gdzie to znaleźć [#where-to-find-it]
 
-- Te bloki widzisz w treści strony rekordu albo w zakładce **Ogólne** panelu bocznego, tam gdzie umieszcza je układ formularza.
-- Administratorzy dodają je z palety bloków edytora układu formularza: **Zarządzanie** → **Konfiguracja** → **Moduły własne** → moduł → obiekt → zakładka **Formularze** → formularz. Zobacz [Układ formularza](/docs/pl/opero/05-rekordy/uklady-formularzy).
+- Te bloki widzisz w treści strony rekordu (`/dashboard/<firma>/custom/<moduł>/<obiekt>/<idRekordu>`) albo w zakładce **Ogólne** panelu bocznego, tam gdzie umieszcza je układ formularza.
+- Administratorzy dodają je z palety bloków edytora układu formularza: **Zarządzanie** → **Konfiguracja** → **Dane** → **Moduły własne** → moduł → obiekt → zakładka **Formularze** → formularz (`/manage/<orgId>/dynamic-modules/<moduł>/objects/<obiekt>/forms/<idFormularza>`). Zobacz [Układanie formularza](/docs/pl/opero/05-rekordy/konfiguracja-ukladu-formularza#blocks).
 
 ![Paleta bloków z grupami Układ, Pola, Zawartość oraz Dane i raporty](/docs/_assets/opero/05-rekordy/layout-palette.pl.webp)
 
@@ -18,9 +18,9 @@ Oprócz pól układ formularza może zawierać bloki, które coś pokazują albo
 | --- | --- | --- |
 | **Separator** | Układ | Linię oddzielającą. |
 | **Nagłówek** | Zawartość | Tekst nagłówka. |
-| **Blok** | Zawartość | Blok własny przygotowany przez administratora w **Zarządzanie** → **Konfiguracja** → **Bloki**. Może pokazywać dane rekordu, na przykład saldo albo ostrzeżenie. |
-| **Lista niestandardowa** | Dane i raporty | Lista rekordów z **Zarządzanie** → **Konfiguracja** → **Listy**, ograniczona do rekordów powiązanych z tym rekordem. Zachowuje akcje listy, takie jak otwieranie, tworzenie, edycja, usuwanie i akcje reguł, zgodnie z definicją listy. Zobacz [Lista rekordów](/docs/pl/opero/04-listy-rekordow/lista-rekordow). |
-| **Lista SQL** | Dane i raporty | Tabela z **Zarządzanie** → **Konfiguracja** → **Listy SQL**. Jej parametry są wypełniane ze strony, na przykład identyfikatorem tego rekordu. |
+| **Blok** | Zawartość | Blok własny przygotowany przez administratora w **Zarządzanie** → **Konfiguracja** → **Interfejs** → **Bloki** (zobacz [Konfiguracja bloków](/docs/pl/opero/05-rekordy/bloki)). Może pokazywać dane rekordu, na przykład saldo albo ostrzeżenie. |
+| **Lista niestandardowa** | Dane i raporty | Lista rekordów z **Zarządzanie** → **Konfiguracja** → **Interfejs** → **Listy**, ograniczona do rekordów powiązanych z tym rekordem. Zachowuje akcje listy, takie jak otwieranie, tworzenie, edycja, usuwanie i akcje reguł, zgodnie z definicją listy. Zobacz [Lista rekordów](/docs/pl/opero/04-listy-rekordow/lista-rekordow). |
+| **Lista SQL** | Dane i raporty | Tabela z **Zarządzanie** → **Konfiguracja** → **Interfejs** → **Listy SQL**. Jej parametry są wypełniane ze strony, na przykład identyfikatorem tego rekordu. |
 | **Raport** | Dane i raporty | Raport w postaci tabeli albo wykresu. Z opcją **Pokaż kontrolki** możesz go filtrować i zagłębiać się w dane. Zobacz [Raporty w Opero](/docs/pl/opero/08-raporty-i-dokumenty/raporty-wprowadzenie). |
 | **Kalendarz** | Dane i raporty | Kalendarz rekordów. |
 | **Przycisk** | Akcje i formularze | Przycisk, który otwiera link albo uruchamia regułę (zobacz niżej). |
@@ -30,7 +30,7 @@ Inne moduły dodają własne bloki, gdy są włączone, na przykład **Ewidencja
 
 ## Przyciski [#buttons]
 
-Etykieta przycisku to dowolny tekst wybrany przez administratora. Przycisk wykonuje jedną z dwóch akcji:
+Etykieta przycisku to dowolny tekst wybrany przez administratora we [właściwościach bloku](/docs/pl/opero/05-rekordy/konfiguracja-ukladu-formularza#blocks). Przycisk wykonuje jedną z dwóch akcji:
 
 | Akcja | Co się dzieje po naciśnięciu |
 | --- | --- |
@@ -61,3 +61,5 @@ Listy, listy SQL i raporty pokazują dane bieżącej firmy.
 - [Kroki reguły](/docs/pl/opero/07-automatyzacja/akcje)
 - [Skrypty i kod](/docs/pl/opero/07-automatyzacja/skrypty-wlasne)
 - [Strony własne](/docs/pl/opero/03-poruszanie-sie-po-systemie/strony-wlasne)
+- [Układanie formularza](/docs/pl/opero/05-rekordy/konfiguracja-ukladu-formularza)
+- [Konfiguracja bloków](/docs/pl/opero/05-rekordy/bloki)

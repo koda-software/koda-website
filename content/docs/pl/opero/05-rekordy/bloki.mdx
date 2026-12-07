@@ -1,0 +1,109 @@
+---
+title: "Konfiguracja bloków"
+description: "Budowa bloku wielokrotnego użytku w Zarządzanie → Konfiguracja → Interfejs → Bloki: start z szablonu, HTML, CSS i JavaScript, dołączanie zapytań SQL, odczyt rekordów, pola wejściowe, odświeżanie, zapis oraz umieszczanie na stronach i w układach formularzy."
+---
+
+Blok to fragment ekranu, który budujesz raz, w HTML, CSS i JavaScript, i umieszczasz na dowolnej stronie lub w układzie formularza: karta z liczbami, tabela z zapytania, ostrzeżenie na rekordzie. Zapisanie bloku zmienia każde miejsce, które go używa. Ta strona opisuje budowę bloku w edytorze bloku i jego umieszczanie.
+
+## Zanim zaczniesz [#before-you-start]
+
+| Potrzebujesz | Do czego |
+| --- | --- |
+| Modułu **Bloki** | Wszystkiego na tej stronie. Bez niego **Bloki** mają kłódkę. |
+| `org.customBlocks.read` | Widoku **Bloki** i wyboru bloku przy umieszczaniu. |
+| `org.customBlocks.create` i `org.customHtml.update` | **Nowy blok**. |
+| `org.customBlocks.update` i `org.customHtml.update` | Zmian kodu i ustawień bloku. |
+| Zapisanych zapytań | Blok odczytuje dane z zapytań zapisanych w **Zapytaniach SQL** (moduł **Zapytania SQL**). Zobacz [Zapytania SQL](/docs/pl/opero/04-listy-rekordow/zapytania-sql). |
+
+## Gdzie to znaleźć [#where-to-find-it]
+
+**Zarządzanie** → **Konfiguracja** → **Interfejs** → **Bloki** (`/manage/<orgId>/custom-blocks`): „Bloki tworzone raz i umieszczane na dowolnej stronie.” Biblioteka pokazuje każdy blok z kolumnami **Użyty na** (strony, które go umieszczają), **Zmieniony** i **Zmienił**; pole **Znajdź blok** ją przeszukuje. Blok otwiera się pod adresem `/manage/<orgId>/custom-blocks/<blockId>`.
+
+## Utwórz blok [#create-a-block]
+
+<Steps>
+<Step>
+### Wybierz punkt wyjścia [#choose-a-start]
+
+Kliknij **Nowy blok**. W sekcji **Co ma pokazywać ten blok?** wybierz **Lista z zapytania SQL** (wybierasz zapytanie; dodawana jest pętla po jego wierszach), **Liczby w skrócie** (kafelki z liczbami z rekordu lub zapytania) albo **Pusty** (pusty HTML). Wszystko możesz potem zmienić.
+</Step>
+<Step>
+### Nazwij go [#name-it]
+
+Wpisz **Nazwę** i **Klucz**. „Inne bloki renderują go po tym kluczu. Nie można go później zmienić.” Klucz zaczyna się od małej litery i składa z małych liter, cyfr i `_`; klucze zaczynające się od `x_` należą do rozszerzeń.
+</Step>
+<Step>
+### Utwórz [#create]
+
+Kliknij **Utwórz blok**. Otwiera się edytor bloku; dla listy z zapytania jest otwarty panel zapytania.
+</Step>
+</Steps>
+
+## Napisz blok [#write-the-block]
+
+Edytor jest podzielony na panele. Każdy panel pokazuje **HTML**, **CSS**, **JavaScript**, **Dane**, **Podgląd** albo **Konsolę**; zawartość panelu zmieniasz w jego nagłówku, a **Podziel w prawo**, **Podziel w dół**, **Zamknij ten panel** i **Przywróć domyślny układ** układają panele.
+
+![Edytor bloku DOCS-TEST utworzonego z szablonu Lista z zapytania SQL: panel HTML, panel Dane z jednym dołączonym zapytaniem SQL i Podgląd z wierszami](/docs/_assets/opero/05-rekordy/block-editor.pl.webp)
+
+| Panel | Co w nim robisz |
+| --- | --- |
+| **HTML** | Znaczniki bloku ze znacznikami Liquid dla danych. **Wstaw** dodaje gotowe fragmenty: **Karta**, **Kafelki z liczbami**, **Lista klucz / wartość**, **Tabela z zapytania**, **Stan pusty i błędu**, **Pokaż, gdy…**. Problemy są wymienione z numerem wiersza (**Przejdź**). |
+| **CSS** | Style bloku. |
+| **JavaScript** | Skrypt uruchamiany razem z blokiem na stronie. Może ponownie uruchomić zapytanie z ustawionymi przez siebie parametrami, uruchomić akcję, otworzyć adres albo pokazać powiadomienie. |
+| **Dane** | To, co blok może odczytać: dołączone zapytania, odczyty rekordów, pola wejściowe oraz wartości użytkownika, firmy i strony (**Użytkownik i firma**). **Szukaj w danych** je filtruje; **Wstaw** wpisuje wartość do HTML. |
+| **Podgląd** | Blok z przykładowymi wartościami. **Przywróć przykładowe wartości**, **Szerokość podglądu** (**Dopasuj do bloku**, **Szerokość telefonu**) i **Motyw podglądu**. „Przykładowe wartości do podglądu. Nie są zapisywane.” |
+| **Konsola** | Wyniki `console.log` i błędy skryptu w podglądzie. |
+
+### Dołącz zapytanie SQL [#attach-a-sql-query]
+
+1. W panelu **Dane** kliknij **Dołącz zapytanie SQL** i wybierz zapisane zapytanie.
+2. Ustaw **Wartości parametrów**: stałą wartość, wartość ze strony (**Strona › pole**) albo **Ustawiany przez skrypt**.
+3. Ustaw **Nazwę w HTML** (jak HTML odwołuje się do wierszy) i **Liczbę wierszy**.
+4. Kliknij **Dołącz**. **Wstaw pętlę po wierszach w miejscu kursora** dodaje pętlę do HTML.
+
+„Każdy, kto może otworzyć ten układ, widzi wszystkie wiersze zwracane przez te zapytania.” Wiersze zapytania nie są filtrowane według dostępu oglądającego do rekordów.
+
+### Odczytaj rekordy [#read-records]
+
+**Odczytaj rekordy** odczytuje rekordy obiektu własnego zamiast zapytania: wybierz obiekt i jego pola, filtr, **Kolejność sortowania** i **Liczbę rekordów do odczytu**. Każdy widzi tylko rekordy, do których ma dostęp. Blok na formularzu publicznym nie może odczytywać rekordów.
+
+### Zadeklaruj pola wejściowe [#declare-inputs]
+
+Pole wejściowe to wartość, którą uzupełnia strona lub formularz umieszczający blok; HTML odczytuje ją jako `inputs.<klucz>`. W sekcji **Pola wejściowe** kliknij **Dodaj pole wejściowe** i ustaw jego klucz, etykietę i typ: **Tekst**, **Liczba**, **Boolean**, **Data**, **Wybór**, **Referencja rekordu**, **Obiekt** albo **Lista wierszy**. Kliknij **Zatwierdź**.
+
+### Ustaw odświeżanie [#set-the-refresh]
+
+Przycisk odświeżania w edytorze ustawia **Pobieraj ponownie**: **Tylko przy otwarciu strony**, co kilka sekund lub minut oraz **Gdy zmienią się jego rekordy** („Pobiera dane ponownie, gdy zmieni się rekord odczytywany przez jego zapytania.”).
+
+## Zapisz blok [#save-the-block]
+
+Kliknij **Zapisz zmiany** (⌘↵). Pasek podaje, ile stron obejmie zapis, na przykład „zapisanie zmieni 3 strony, które go używają”. Zmiana, która zepsułaby strony używające bloku, jest odrzucana („Ta zmiana zepsułaby strony, które używają bloku.”) z listą miejsc do wcześniejszej aktualizacji.
+
+## Umieść blok [#place-the-block]
+
+Na stronie lub w układzie formularza:
+
+1. Z palety kreatora przeciągnij **Blok** (grupa **Zawartość**) na kanwę.
+2. We **Właściwościach** wybierz blok z biblioteki (**Wybierz blok**).
+3. Uzupełnij pola wejściowe bloku. Wymagane pokazuje „Ta strona musi uzupełnić to pole.”
+
+**Edytuj blok** otwiera edytor bloku z miejsca umieszczenia; **Usuń z tej strony** zdejmuje blok. Zobacz [Konfiguracja stron](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-stron) i [Układanie formularza](/docs/pl/opero/05-rekordy/konfiguracja-ukladu-formularza).
+
+## Archiwizuj lub skopiuj blok [#archive-or-copy-a-block]
+
+- **Archiwizuj blok** (menu ⋯): blok znika z listy biblioteki i nie można go umieszczać, dopóki go nie **Przywrócisz**. Bloku nadal umieszczonego na stronach nie można zarchiwizować: „Blok jest nadal umieszczony na stronach. Najpierw go stamtąd usuń.”
+- Blok zainstalowany przez rozszerzenie jest tylko do odczytu. **Skopiuj jako własny** tworzy Twój własny blok z jego kodem; późniejsze aktualizacje rozszerzenia nie zmieniają kopii.
+
+## Uwagi i ograniczenia [#notes-and-limits]
+
+- Linki nie otwierają się z podglądu, a zewnętrzne źródła blokowane przez stronę są wymienione w podglądzie; administrator systemu może na nie zezwolić.
+- Gdy ktoś inny zapisał blok po jego otwarciu, wczytaj go ponownie, aby zobaczyć zmiany.
+
+## Powiązane [#related]
+
+- [Elementy dodatkowe na formularzu](/docs/pl/opero/05-rekordy/komponenty-ukladu)
+- [Strony własne](/docs/pl/opero/03-poruszanie-sie-po-systemie/strony-wlasne)
+- [Konfiguracja stron](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-stron)
+- [Układanie formularza](/docs/pl/opero/05-rekordy/konfiguracja-ukladu-formularza)
+- [Zapytania SQL](/docs/pl/opero/04-listy-rekordow/zapytania-sql)
+- [Skrypty i kod](/docs/pl/opero/07-automatyzacja/skrypty-wlasne)

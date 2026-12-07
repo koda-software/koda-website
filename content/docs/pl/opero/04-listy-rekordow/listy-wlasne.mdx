@@ -67,7 +67,7 @@ Akcja robi jedną z trzech rzeczy:
 
 | Rodzaj akcji | Co robi |
 | --- | --- |
-| **Uruchom regułę ręczną** | Uruchamia regułę z zaznaczonymi wierszami. Reguła działa jako zaufana automatyzacja, więc może wykonać działania wykraczające poza twoje własne uprawnienia. |
+| **Uruchom regułę ręczną** | Uruchamia regułę z zaznaczonymi wierszami. Reguła działa jako zaufana automatyzacja, więc może wykonać działania wykraczające poza twoje własne uprawnienia. Zobacz [Konfiguracja reguły](/docs/pl/opero/07-automatyzacja/konfiguracja-reguly). |
 | **Uruchom skrypt własny** | Uruchamia skrypt w twojej przeglądarce. |
 | **Otwórz odnośnik** | Otwiera adres zbudowany z wartości wiersza. Domyślny link pojawia się jako ikona oka obok menu wiersza. |
 
@@ -75,9 +75,11 @@ Akcja działa **Raz dla całego zaznaczenia** albo **Dla każdego wiersza osobno
 
 Listy rekordów oferują te same akcje reguł, skryptów i linków w menu wiersza i na zaznaczonych wierszach; zobacz [Lista rekordów](/docs/pl/opero/04-listy-rekordow/lista-rekordow#row-menu-and-row-actions).
 
+![Menu wiersza listy rekordów z akcją reguły (Wygeneruj kartę umowy) nad Edytuj i Usuń](/docs/_assets/opero/04-listy-rekordow/list-row-action-menu.pl.webp)
+
 ## Konfiguracja [#set-it-up]
 
-Administrator tworzy listy SQL w **Zarządzanie** → **Konfiguracja** → **Interfejs** → **Listy SQL** (`/manage/<orgId>/sql-lists`, moduł `queries`, uprawnienia `org.sqlLists.*`) na podstawie zapisanego zapytania z **Zarządzanie** → **Konfiguracja** → **Dane** → **Zapytania SQL** i umieszcza listę na stronie blokiem **Lista SQL**. Otwierają się tylko listy ze statusem **Lista aktywna**. Lista nie ma własnego dostępu, więc gdy wiersze są poufne, ogranicz odbiorców strony.
+Administrator tworzy listy SQL w **Zarządzanie** → **Konfiguracja** → **Interfejs** → **Listy SQL** (`/manage/<orgId>/sql-lists`, moduł `queries`, uprawnienia `org.sqlLists.*`; zobacz [Konfiguracja list SQL](/docs/pl/opero/04-listy-rekordow/konfiguracja-list-sql)) na podstawie zapisanego zapytania z **Zarządzanie** → **Konfiguracja** → **Dane** → **Zapytania SQL** (zobacz [Zapytania SQL](/docs/pl/opero/04-listy-rekordow/zapytania-sql)) i umieszcza listę na stronie blokiem **Lista SQL**. Otwierają się tylko listy ze statusem **Lista aktywna**. Lista nie ma własnego dostępu, więc gdy wiersze są poufne, ogranicz odbiorców strony.
 
 ## Powiązane [#related]
 
@@ -86,3 +88,6 @@ Administrator tworzy listy SQL w **Zarządzanie** → **Konfiguracja** → **Int
 - [Strony własne](/docs/pl/opero/03-poruszanie-sie-po-systemie/strony-wlasne)
 - [Reguły: wprowadzenie](/docs/pl/opero/07-automatyzacja/reguly-wprowadzenie)
 - [Skrypty i kod](/docs/pl/opero/07-automatyzacja/skrypty-wlasne)
+- [Konfiguracja list SQL](/docs/pl/opero/04-listy-rekordow/konfiguracja-list-sql)
+- [Zapytania SQL](/docs/pl/opero/04-listy-rekordow/zapytania-sql)
+- [Konfiguracja reguły](/docs/pl/opero/07-automatyzacja/konfiguracja-reguly)

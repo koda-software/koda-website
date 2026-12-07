@@ -21,13 +21,13 @@ Integrations are set up by an organization administrator in the admin bar: **Int
 
 | Integration | What it does |
 | --- | --- |
-| **KSeF** | Sends sales invoices to the Polish national e-invoicing system, fetches purchase invoices and downloads the UPO. See [KSeF: sending and receiving invoices](/docs/en/opero/10-integracje/ksef-i-eksport-ksiegowy). |
-| **e-Doręczenia** | Connects each company's e-Delivery mailbox: address status, incoming letters as rule triggers and receiving them with a rule step. |
+| **KSeF** | Sends sales invoices to the Polish national e-invoicing system, fetches purchase invoices and downloads the UPO. See [KSeF: sending and receiving invoices](/docs/en/opero/10-integracje/ksef-i-eksport-ksiegowy) and [Set up KSeF](/docs/en/opero/10-integracje/konfiguracja-ksef). |
+| **e-Doręczenia** | Connects each company's e-Delivery mailbox: address status, incoming letters as rule triggers and receiving them with a rule step. See [e-Doręczenia](/docs/en/opero/10-integracje/e-doreczenia). |
 | **Google Maps** | Geocoding, address validation, distances, routes and time zones in rules, on your organization's own Google Cloud project. |
 | **SMSPLANET** | Sends SMS notifications from your organization's account, with delivery history. |
 | AI providers | AI prompt steps in rules, using your organization's API key. |
 
-There is no ready-made connector for an online shop, an accounting program or a calendar. Such connections are built with rules (webhook steps and inbound webhooks) or with the [Opero API](/docs/en/getting-started).
+There is no ready-made connector for an online shop, an accounting program or a calendar. Such connections are built with rules (webhook steps and inbound webhooks) or with the [Opero API](/docs/en/getting-started) and a company API token ([API tokens and connected apps](/docs/en/opero/10-integracje/tokeny-api-i-aplikacje)).
 
 ## How integrations show up in your work
 
@@ -40,7 +40,7 @@ You do not open integrations yourself. Once an integration is active, what it co
 
 Changes made by an integration appear in a record's history under the integration's name, for example **KSeF**, instead of a person.
 
-Connected apps that act on your behalf, such as an AI assistant, are a separate thing: you manage them in your account under **Connected apps**.
+Connected apps that act on your behalf, such as an AI assistant, are a separate thing: you manage them in your account under **Connected apps**; see [Connect an AI assistant](/docs/en/opero/10-integracje/tokeny-api-i-aplikacje#connect-an-ai-assistant) and [Manage connected apps](/docs/en/opero/10-integracje/tokeny-api-i-aplikacje#manage-connected-apps).
 
 ## Connect an integration
 
@@ -79,3 +79,9 @@ When the organization's licence no longer includes an integration, its page says
 - [Rules: introduction](/docs/en/opero/07-automatyzacja/reguly-wprowadzenie)
 - [Record change history](/docs/en/opero/05-rekordy/historia-zmian)
 - [Install an extension](/docs/en/extensions/install)
+- [Set up KSeF](/docs/en/opero/10-integracje/konfiguracja-ksef)
+- [e-Doręczenia](/docs/en/opero/10-integracje/e-doreczenia)
+- [E-mail accounts](/docs/en/opero/10-integracje/konta-e-mail)
+- [Credentials](/docs/en/opero/10-integracje/poswiadczenia)
+- [Single sign-on](/docs/en/opero/10-integracje/logowanie-jednokrotne)
+- [API tokens and connected apps](/docs/en/opero/10-integracje/tokeny-api-i-aplikacje)

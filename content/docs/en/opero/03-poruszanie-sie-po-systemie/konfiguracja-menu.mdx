@@ -1,0 +1,139 @@
+---
+title: "Set up menus"
+description: "Create a sidebar menu in Manage → Configuration → Interface → Menus: who it is for, pages, built-in items, web links and folders, the home page, labels in English and Polish, activating it and choosing who gets it in which company."
+---
+
+A menu is the navigation in the left sidebar of the workspace. You build it from pages, built-in screens, web links and folders, activate it, and decide who gets it in which company. This page takes a menu from creation to the sidebar.
+
+## Before you start
+
+| You need | For |
+| --- | --- |
+| `org.menus.read` | Seeing **Menus** and opening a menu. |
+| `org.menus.create` | **New menu**. |
+| `org.menus.update` | **Save changes**, the **Active** / **Inactive** status and **Manage access**. |
+| `org.menus.delete` | **Archive menu**. |
+| Published pages | A **Page** item offers only pages that can be placed in the menu. See [Set up pages](/docs/en/opero/03-poruszanie-sie-po-systemie/konfiguracja-stron). |
+
+Menus have no module of their own. A built-in item is offered only when its module is available (see [Built-in items](#built-in-items)).
+
+## Where to find it
+
+**Manage** → **Configuration** → **Interface** → **Menus** (`/manage/<orgId>/menus`). The screen is titled **Menu management**; its toolbar filters the list by who the menus are for. A menu opens at `/manage/<orgId>/menus/<menuId>`.
+
+On the built-in **Dashboard** of a company without a menu, the **Configure menu** button leads here too.
+
+![Menu management list with three workspace menus, their status and the default menu, and the New menu button](/docs/_assets/opero/03-poruszanie-sie-po-systemie/menus-list.en.webp)
+
+## Create a menu
+
+<Steps>
+<Step>
+### Start the menu
+
+Press **New menu**. The **Create menu** screen opens: "Create an inactive menu, then activate it when the navigation is ready."
+</Step>
+<Step>
+### Choose who it is for
+
+In **Who it is for**, pick **Your team** (the workspace sidebar), **Portal members** (a customer portal) or **Your team and portal members**. This cannot be changed later.
+</Step>
+<Step>
+### Fill in the menu details
+
+Under **Menu details**, enter **Name** (required) and **Description**. Turn on **Default menu** to make this menu the organization's default; it replaces the current default. A menu for **Portal members** only cannot be the default.
+</Step>
+<Step>
+### Add the items
+
+Under **Navigation items**, press **Add navigation item** and choose the item type. See [Add navigation items](#add-navigation-items).
+</Step>
+<Step>
+### Create
+
+Press **Create**. The menu is saved as **Inactive** and its page opens.
+</Step>
+</Steps>
+
+## Add navigation items
+
+**Add navigation item** offers four types:
+
+| Type | What it opens | What you set |
+| --- | --- | --- |
+| **Page** | A page built in **Pages**. | **Select a page**. The label and icon follow the page; **Label override (English)**, **Label override (Polish)** and **Icon override** replace them. |
+| **Built-in item** | A screen of Opero itself. | **Select a built-in item**. The label and icon follow the item unless you override them. |
+| **Web link** | An address in Opero or outside it. | **Destination URL** (an app-relative path such as `/dashboard/...`, or an `http(s)://` address), **Open link in new tab**, **Label (English)**, **Label (Polish)**, **Menu icon**. |
+| **Folder** | Nothing; it groups items and expands or collapses. | **Label (English)**, **Label (Polish)**, **Menu icon**. |
+
+Every item needs at least one non-empty label. Press an item in the tree to edit it in a dialog; the bin button in the dialog removes it. Drag items to reorder them or to move them into a folder; the insert buttons between items add a new item at that place. **Menu preview** shows the result.
+
+A menu holds at most 200 items, with folders nested up to three levels ("A menu can contain at most 200 items and three nested folder levels.").
+
+**Leave overrides empty to follow changes from the source**: when you rename a page, a Page item without an override shows the new name. **Reset label overrides** and **Reset icon override** return to the source.
+
+![Edit dialog of a Page menu item with the page picker, menu icon, label overrides in English and Polish and the Home page switch](/docs/_assets/opero/03-poruszanie-sie-po-systemie/menu-item-dialog.en.webp)
+
+### Built-in items
+
+| Built-in item | Offered when |
+| --- | --- |
+| **My tasks** | Always. |
+| **Inbox** ([E-mail client](/docs/en/opero/09-moduly-gotowe/klient-e-mail)) | The **E-mail client** module is available. |
+| **Helpdesk**, **My tickets** ([Helpdesk](/docs/en/opero/09-moduly-gotowe/helpdesk)) | The **Helpdesk** module is available. |
+| **Invoices from KSeF** | **Accounting** is available, cost invoices are switched on and KSeF is granted to the organization. |
+| **Stuck KSeF submissions** | **Accounting** is available, sales invoices are switched on and KSeF is granted to the organization. |
+
+A menu for portal members offers its own built-in items instead: **My requests**, **New request** (helpdesk) and **My account**. A menu for your team and portal members holds no built-in items.
+
+In the sidebar, a built-in item disappears when its module is no longer available in the company. Helpdesk and KSeF items are also hidden from members without the matching permission.
+
+## Set the home page
+
+One item can be the **Home page**: "Open this item first when someone opens the workspace or portal." Turn on **Home page** in the item's dialog. A Page item, a Built-in item and a Web link to an address inside Opero can be the home page; a folder or an outside address cannot ("This item cannot be a workspace entry."). Without a home page, the workspace opens the built-in **Dashboard**.
+
+## Save and activate
+
+1. Press **Save changes** in the bar at the bottom. The whole menu is saved at once; "Unsaved menu changes" shows until you do.
+2. Open the status next to the title and choose **Active**. An inactive menu shows nowhere: "This menu is inactive, so it shows nowhere yet. Activate it to show it in the sidebar or the portal."
+3. Press **Open dashboard** to check the sidebar in the workspace.
+
+When someone else saved the menu after you opened it, Opero shows "A newer version is available" and keeps your draft; press **Reload latest** before you continue.
+
+## Choose who gets the menu
+
+For a menu your team sees (**Your team** or **Your team and portal members**), open the ⋯ menu next to the title and choose **Manage access**:
+
+| Setting | Options |
+| --- | --- |
+| **Audience** | **All company members**, or **Selected roles and users** with **Add a role** and **Add a person**. |
+| **Where it’s available** | **All companies** or **Selected companies**; each company's switch makes an exception. |
+
+Each person sees exactly one menu in each company. Opero picks, among the active menus available in that company:
+
+1. a menu whose audience names the person directly;
+2. otherwise, a menu given to one of the person's roles;
+3. otherwise, a menu for **All company members**.
+
+A menu that is not the **Default menu** wins over the default one, so the default menu is the fallback for everyone the others do not reach. A person no menu reaches sees Opero's built-in navigation.
+
+A menu for **Portal members** has no **Manage access**: a portal chooses its menus in its own settings. See [Customer portal](/docs/en/opero/09-moduly-gotowe/portal-klienta).
+
+## Notes and limits
+
+- The menu grants no access. A **Page** item still shows to a member who cannot open the page, and opening it shows "not found". Give the page the same audience and companies as the menu.
+- A page must be published and available in the company to open there.
+- **Archive menu** removes the menu from company navigation. This cannot be undone.
+- Menus, pages and other items installed by an extension are read-only; a page removed with its extension shows "Page removed with its extension" in the editor.
+
+## Related
+
+- [Custom menu](/docs/en/opero/03-poruszanie-sie-po-systemie/menu-wlasne)
+- [Set up pages](/docs/en/opero/03-poruszanie-sie-po-systemie/konfiguracja-stron)
+- [The workspace screen](/docs/en/opero/02-pierwsze-kroki/orientacja-w-systemie)
+- [Companies and assets](/docs/en/opero/11-konto-i-dostep/firmy-i-zasoby)
+- [Set up roles](/docs/en/opero/11-konto-i-dostep/konfiguracja-rol)
+- [Customer portal](/docs/en/opero/09-moduly-gotowe/portal-klienta)
+- [Set up KSeF](/docs/en/opero/10-integracje/konfiguracja-ksef)
+- [E-mail client](/docs/en/opero/09-moduly-gotowe/klient-e-mail)
+- [Helpdesk](/docs/en/opero/09-moduly-gotowe/helpdesk)

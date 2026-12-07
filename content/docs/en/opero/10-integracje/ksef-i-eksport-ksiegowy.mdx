@@ -10,12 +10,12 @@ KSeF is the Polish national e-invoicing system. With the KSeF integration, Opero
 | What | Where |
 | --- | --- |
 | Sending an invoice | The sales invoice's side panel, **General** tab: **Send to KSeF**. |
-| **Invoices from KSeF** | A menu item the administrator adds; `/dashboard/<company>/modules/cost-invoices/ksef-inbound`. |
-| **Stuck KSeF submissions** | A menu item the administrator adds; `/dashboard/<company>/modules/sales-invoices/ksef-submissions`. |
+| **Invoices from KSeF** | A menu item the administrator adds (see [Set up menus](/docs/en/opero/03-poruszanie-sie-po-systemie/konfiguracja-menu#built-in-items)); `/dashboard/<company>/modules/cost-invoices/ksef-inbound`. |
+| **Stuck KSeF submissions** | A menu item the administrator adds (see [Set up menus](/docs/en/opero/03-poruszanie-sie-po-systemie/konfiguracja-menu#built-in-items)); `/dashboard/<company>/modules/sales-invoices/ksef-submissions`. |
 
 All of this needs the KSeF integration granted to the organization and active, and the accounting module with sales or cost invoices switched on. Seeing the worklists needs `company.costInvoices.read` (Invoices from KSeF) or `company.salesInvoices.read` (Stuck KSeF submissions).
 
-An administrator connects KSeF in the admin bar: **Integrations** → **KSeF** (`/manage/<orgId>/integrations/ksef`), and adds the worklists to the company menu in **Manage** → **Configuration** → **Menus** → **Add navigation item** → **Built-in item**.
+An administrator connects KSeF in the admin bar: **Integrations** → **KSeF** (`/manage/<orgId>/integrations/ksef`; see [Set up KSeF](/docs/en/opero/10-integracje/konfiguracja-ksef)), and adds the worklists to the company menu in **Manage** → **Configuration** → **Interface** → **Menus** → **Add navigation item** → **Built-in item** (see [Add the KSeF menu items](/docs/en/opero/10-integracje/konfiguracja-ksef#add-the-ksef-menu-items)).
 
 ## Send an invoice to KSeF
 
@@ -35,9 +35,9 @@ Wait for the answer. When KSeF accepts the invoice, it shows "Invoice accepted b
 
 The UPO confirmation is saved in the invoice's attachments, on the **Files** tab.
 
-Your organization can also send invoices with a rule (step **Send invoice to KSeF**), for example right after issuing. Then you do not press anything.
+Your organization can also send invoices with a rule (step **Send invoice to KSeF**; see [Add the rules](/docs/en/opero/10-integracje/konfiguracja-ksef#add-the-rules)), for example right after issuing. Then you do not press anything.
 
-When something blocks sending, the invoice shows "This invoice cannot be sent yet" with the reasons. When the organization's KSeF certificate is about to expire or has expired, a warning says so; the administrator replaces it.
+When something blocks sending, the invoice shows "This invoice cannot be sent yet" with the reasons. When the organization's KSeF certificate is about to expire or has expired, a warning says so; the administrator replaces it (see [Get or renew a certificate](/docs/en/opero/10-integracje/konfiguracja-ksef#get-or-renew-a-certificate)).
 
 ## KSeF statuses
 
@@ -81,7 +81,7 @@ Opero has no export screen for accounting. A cost invoice is confirmed for accou
 
 ## Set it up
 
-On the KSeF page in Manage the administrator uploads the certificate (**Certificate and key (two files)** or a **PKCS#12 bundle (one file)**) or obtains one with **Enroll KSeF certificate**, chooses the **Environment** (Test, Demo or Production), switches on **Fetch purchase invoices from KSeF** with **Minutes between fetches**, and sets the **Offline issuance mode**. Then **Test connection** and **Activate**, as for any [integration](/docs/en/opero/10-integracje/integracje-wprowadzenie#connect-an-integration). The company needs its address filled in in **Company settings**.
+Connecting KSeF (certificate, environment, fetching purchase invoices, offline issuance), preparing the dictionaries, adding the menu items and the rules are described in [Set up KSeF](/docs/en/opero/10-integracje/konfiguracja-ksef).
 
 ## Related
 
@@ -91,3 +91,5 @@ On the KSeF page in Manage the administrator uploads the certificate (**Certific
 - [Integrations](/docs/en/opero/10-integracje/integracje-wprowadzenie)
 - [Custom menu](/docs/en/opero/03-poruszanie-sie-po-systemie/menu-wlasne)
 - [Rules: introduction](/docs/en/opero/07-automatyzacja/reguly-wprowadzenie)
+- [Set up KSeF](/docs/en/opero/10-integracje/konfiguracja-ksef)
+- [Set up menus](/docs/en/opero/03-poruszanie-sie-po-systemie/konfiguracja-menu)

@@ -1,0 +1,113 @@
+---
+title: "Set up scripts"
+description: "How an administrator writes reusable JavaScript in Manage → Scripts for forms, layouts, buttons and workflow transitions: script types, hosts a script may call, test runs, attaching and archiving, and how they differ from the rule step Run script."
+---
+
+A script in **Scripts** is a piece of JavaScript you write once and attach to forms, layouts, buttons, list actions and workflow transitions, where it runs in the user's browser. This page shows how to create one, test it, attach it and retire it. Code inside a rule is a different thing, the step **Run script**; see [Scripts and code](/docs/en/opero/07-automatyzacja/skrypty-wlasne) for the comparison.
+
+## Before you start
+
+| You need | For |
+| --- | --- |
+| The **Scripts** module | The scripts screens. Without it, **Scripts** shows a padlock in the menu. |
+| `org.customScripts.read` | Seeing the list. |
+| `org.customScripts.create` | **Create script**. |
+| `org.customScripts.update` | Opening a script to edit or test it, **Archive script** and **Restore script**. |
+
+## Where to find it
+
+**Manage** → **Configuration** → **Logic** → **Scripts** (`/manage/<orgId>/scripts`): "Create and manage reusable UI behavior scripts for layouts and forms." The list shows each script's type, **Script validation** (**Valid script**, **Invalid script**, **Not validated**), **Execution mode** and **Uses**.
+
+A new script opens at `/manage/<orgId>/scripts/new`, an existing one at `/manage/<orgId>/scripts/<id>/edit`. The editor has the sections **Details** ("Name, key and type"), **Request hosts** ("Hosts the script may call", shown when the code sends requests) and **Function body** ("Code and test run").
+
+![New script: Details with name, key and the Field visibility type, the function body with one line of code and the Execute script panel with Run](/docs/_assets/opero/07-automatyzacja/script-editor.en.webp)
+
+## Script types
+
+The type decides where the script can be attached and what it must return. The help next to **Type** in the editor explains each type, when it runs and what it returns, with an example.
+
+| Type | What it does | Returns |
+| --- | --- | --- |
+| **Field visibility** | Shows or hides a field. | `true` shows, `false` hides. |
+| **Readonly field** | Makes a field read-only. | `true` locks it. |
+| **Default field value** | Fills a field when a record is created. | The value, or `undefined` to skip. |
+| **Computed field value** | Computes a field from other fields. | The value; `undefined` leaves it unchanged. |
+| **Dynamic field options** | Builds the options of a choice field. | A list of options. |
+| **Option filter** | Keeps or hides one option of a choice field. | `true` keeps it. |
+| **On field change** | Reacts when a field's value changes. | Nothing. |
+| **Form validation** | Checks the form before it is saved. | `true` or nothing to continue; a message or errors per field to stop. |
+| **Before action**, **After action** | Runs around a button or action. | Before: `false` cancels. |
+| **Before workflow transition**, **After workflow transition** | Runs around a workflow transition. | Before: a failure stops the transition. |
+| **On render** | Runs when a view or block is shown. | Nothing. |
+| **Liquid function** | A filter for templates (documents, emails, rule values). | The value to insert. |
+| **Custom script** | A function other scripts call. | Any value. |
+
+## Create a script
+
+<Steps>
+<Step>
+### Start it
+
+On the **Scripts** list, press **Create script**. **New script** opens.
+</Step>
+<Step>
+### Fill in the details
+
+In **Details**, enter **Name**, **Key** and **Type**, and a **Description** if you like. The key is a "Stable organization-local identifier. It cannot be changed after creation." Keys starting with `x_` are reserved for extensions.
+</Step>
+<Step>
+### Write the code
+
+In **Function body**, write only the body of the function: the script receives `ctx` and returns a value. Form values are in `ctx.record.values`, for example `return ctx.record.values.customerType === 'BUSINESS';`. Errors in the code are marked in the editor.
+</Step>
+<Step>
+### Test it
+
+In the **Execute script** panel next to the code, press **Run**. The panel shows **Return value** and the console output. The **Context** button opens the JSON the script receives during the test, which you can change. A **Liquid function** has a **Test function** panel instead, with **Input value** and **Arguments JSON**; save the script before testing it.
+</Step>
+<Step>
+### Save
+
+Press **Save changes**. Opero checks the script when it is saved and sets **Script validation**. An **Invalid script** is saved, but where it is attached it does not run.
+</Step>
+</Steps>
+
+## Let a script call another service
+
+A script sends HTTP requests with `ctx.requests.send`, and only to hosts it declares. A host written as a literal URL in the code is listed under **Found in the code** automatically. When the code builds the URL at run time, add the host under **Declared hosts**: an exact name such as `api.example.com`, or `*.example.com` for its subdomains. A request to any other host is refused when the script runs.
+
+Scripts cannot use credentials. To call a service that needs a secret, use a rule with **Call webhook** and a credential; see [Set up a rule](/docs/en/opero/07-automatyzacja/konfiguracja-reguly#send-secrets-with-a-credential).
+
+## Attach a script
+
+Saving a script does nothing by itself. It runs only where you attach it:
+
+| Where | How |
+| --- | --- |
+| A field, button or the whole form in a form layout | In the layout editor, **Form scripts**, or the script settings of the selected block → **Add script**. Publish the layout. See [Arrange a form layout](/docs/en/opero/05-rekordy/konfiguracja-ukladu-formularza). |
+| A workflow transition | Transition → **Automation** → **Before the move** (in the browser, a failure stops the transition) or **After the move**. See [Set up a workflow](/docs/en/opero/06-procesy-i-zadania/projektowanie-procesu). |
+| A list action | An action of the type **Run a custom script** on a list. |
+| A template | A **Liquid function** is used as a filter by its key. |
+
+A **Form validation** script attached to a form can also run on the server: turn on **Also enforce on the server**. The server then runs it again on every save through that form and refuses a save it rejects. There, only `ctx.queries.run` is available, and a script that fails blocks every save through the form until it is fixed.
+
+## Change, archive or restore a script
+
+- A change applies at once everywhere the script is attached. There are no versions.
+- **⋯** → **Archive script**: "Existing uses will report validation issues until the script is restored or replaced." **Restore script** brings it back.
+- Scripts installed by an extension are read-only.
+
+## Notes and limits
+
+- Scripts in the browser are for convenience, not enforcement: anything that must always hold belongs in a rule or a **Form validation** script with **Also enforce on the server**.
+- The code is limited to 32,768 characters. `window`, `document`, `fetch`, timers and storage are not available.
+- **Field visibility**, **Readonly field**, **Option filter** and **Liquid function** must be synchronous.
+- Helper calls such as `ctx.queries.run('key')` need a literal key, not one built at run time.
+
+## Related
+
+- [Scripts and code](/docs/en/opero/07-automatyzacja/skrypty-wlasne)
+- [Set up a rule](/docs/en/opero/07-automatyzacja/konfiguracja-reguly)
+- [Arrange a form layout](/docs/en/opero/05-rekordy/konfiguracja-ukladu-formularza)
+- [Set up a workflow](/docs/en/opero/06-procesy-i-zadania/projektowanie-procesu)
+- [Set up SQL lists](/docs/en/opero/04-listy-rekordow/konfiguracja-list-sql)

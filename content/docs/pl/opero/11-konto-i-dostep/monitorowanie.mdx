@@ -1,0 +1,110 @@
+---
+title: "Monitorowanie: dzienniki, historia bezpieczeństwa, wydajność"
+description: "Gdzie administrator sprawdza, co działo się w organizacji: Zarządzanie → Monitorowanie → Dzienniki (aktywność w całej organizacji), Historia bezpieczeństwa (działania administratorów na kontach osób) i Diagnostyka wydajności (czasy odpowiedzi i konfiguracja, która zajmuje najwięcej czasu)."
+---
+
+Ta strona jest dla administratorów organizacji. Menu **Monitorowanie** w **Zarządzaniu** ma trzy ekrany tylko do odczytu: **Dzienniki** pokazują, co działo się w organizacji, **Historia bezpieczeństwa** pokazuje, co administratorzy robili z kontami osób, a **Diagnostyka wydajności** pokazuje, na co idzie czas i która część konfiguracji jest wolna lub zawodzi.
+
+## Zanim zaczniesz [#before-you-start]
+
+| Potrzebujesz | Do czego |
+| --- | --- |
+| `org.activityEvents.read` | **Dzienniki**. |
+| `org.securityAudit.read` | **Historia bezpieczeństwa**. |
+| `org.diagnostics.read` | **Diagnostyka wydajności** i pozycja **Wydajność** na stronach konfiguracji. |
+| `org.companyData.readAll` | Podziału na firmy w **Diagnostyce wydajności** i śladów z firm, do których nie należysz. |
+| `org.rules.read` | Linków z wpisów dziennika do reguł, które je wywołały. |
+
+Żaden moduł nie jest potrzebny.
+
+## Gdzie to znaleźć [#where-to-find-it]
+
+| Pozycja menu | Nagłówek strony | Adres |
+| --- | --- | --- |
+| **Zarządzanie** → **Monitorowanie** → **Dzienniki** | **Dzienniki** („Aktywność w całej organizacji”) | `/manage/<orgId>/activity-logs` |
+| **Zarządzanie** → **Monitorowanie** → **Historia bezpieczeństwa** | **Historia bezpieczeństwa** | `/manage/<orgId>/security-audit` |
+| **Zarządzanie** → **Monitorowanie** → **Diagnostyka wydajności** | **Wydajność** | `/manage/<orgId>/performance` |
+
+Każda pozycja menu jest widoczna tylko z odpowiednim uprawnieniem.
+
+## Dzienniki [#logs]
+
+**Dzienniki** pokazują zdarzenia aktywności z całej organizacji, od najnowszych: zmiany rekordów, aktywność procesów i konfiguracji, automatyzację, integracje, komunikację, uprawnienia i logowania.
+
+| Kolumna | Co pokazuje |
+| --- | --- |
+| **Czas zdarzenia** | Kiedy to się stało. |
+| **Typ zdarzenia** | Co się stało. |
+| **Kategoria zdarzenia** | Na przykład **Aktywność rekordu**, **Aktywność procesu**, **Aktywność konfiguracji**, **Aktywność automatyzacji**, **Aktywność integracji**, **Komunikacja**, **Uprawnienie**, **Autoryzacja**, **Wizyta**, **Aktywność systemowa**. |
+| **Wykonawca** | Kto lub co to zrobiło: osoba, reguła, integracja. |
+| **Kanał** | Którędy przyszło, na przykład **Przeglądarka**, **MCP** albo **Zewnętrzne API**. |
+| **Obiekt aktywności** | Rekord lub element, którego dotyczy. |
+| **Podsumowanie zmian** | Ile pól się zmieniło. |
+
+<Steps>
+<Step>
+Zawęź listę wierszem filtrów pod nagłówkami (data lub okres, typ zdarzenia, kategoria, wykonawca, kanał) albo przyciskiem **Filtruj**.
+</Step>
+<Step>
+Kliknij wiersz. **Szczegóły aktywności** pokazują **Zmiany** pole po polu (**Przed** i **Po**), **Powiązane rekordy** i **Metodę dostępu**. **Poprzednie zdarzenie** i **Następne zdarzenie** przechodzą po liście.
+</Step>
+<Step>
+Aby zachować widok, użyj **Układy** i **Nowy układ**; **Wyświetlanie** wybiera kolumny. Działają tak jak na listach rekordów; zobacz [Lista rekordów](/docs/pl/opero/04-listy-rekordow/lista-rekordow).
+</Step>
+</Steps>
+
+![Okno szczegółów aktywności dla zdarzenia Przekroczono SLA: typ zdarzenia, obiekt, czas, wykonawca i firma oraz rozwijane Szczegóły techniczne](/docs/_assets/opero/11-konto-i-dostep/activity-logs.pl.webp)
+
+Historia jednego rekordu jest też na rekordzie: ⋯ → **Historia zmian**; zobacz [Historia zmian rekordu](/docs/pl/opero/05-rekordy/historia-zmian). Aktywność jednego członka jest na jego stronie → **Aktywność**.
+
+## Historia bezpieczeństwa [#security-history]
+
+**Historia bezpieczeństwa** pokazuje „Działania na kontach osób w tej organizacji: kto je wykonał i kiedy”.
+
+| Kolumna | Co pokazuje |
+| --- | --- |
+| **Czas zdarzenia** | Kiedy to się stało. |
+| **Działanie** | Na przykład **Dodano do organizacji**, **Zmieniono role w organizacji**, **Zmieniono role w firmie**, **Dezaktywowano konto**, **Ustawiono hasło tymczasowe**, **Zresetowano weryfikację dwuetapową**, **Wylogowano ze wszystkich urządzeń**, **Wysłano zaproszenie**, **Przekazano pracę** albo zdarzenie logowania jednokrotnego. |
+| **Wykonał** | Administrator albo **Proces automatyczny**. |
+| **Dotyczy** | Osoba, której dotyczyło działanie. |
+| **Wynik działania** | **Powodzenie**, **Odmowa**, **Nie wykonano** albo **Próba**. |
+
+Te same zdarzenia dla jednej osoby są na jej stronie członka → **Aktywność** → **Zmiany na tym koncie**. Same działania opisuje strona [Członkowie i zaproszenia](/docs/pl/opero/11-konto-i-dostep/czlonkowie).
+
+## Diagnostyka wydajności [#performance-diagnostics]
+
+Opero mierzy każde żądanie, wywołanie MCP, zadanie w tle i uruchomienie harmonogramu oraz przypisuje czas konfiguracji, która w nim działała: regułom i ich krokom, skryptom, zapisanym zapytaniom, listom SQL, raportom, blokom własnym, układom, szablonom dokumentów, przejściom procesów, źródłom kalendarzy i operacjom na obiektach własnych.
+
+Strona **Wydajność** („Czasy odpowiedzi i działanie konfiguracji Twojej organizacji.”) ma cztery karty i wybór zakresu czasu: **1 godzina**, **6 godzin**, **24 godziny**, **7 dni** (domyślnie), **30 dni** albo **Własny zakres** do 90 dni. Na karcie **Przegląd** możesz też porównać wyniki z poprzednim okresem.
+
+| Karta | Adres | Co pokazuje |
+| --- | --- | --- |
+| **Przegląd** | `/manage/<orgId>/performance` | **Wymaga Twojej uwagi**; **Żądania HTTP**, **HTTP p95**, **Odsetek błędów HTTP** i **Czas w Twojej konfiguracji**; **Na co poświęcany jest czas**, wykres dzielący czas na **Twoja konfiguracja**, **Zewnętrzne** i **Platforma** (**Widok wykresu** pokazuje też **Żądania** i **Czas odpowiedzi**); **Najbardziej obciążająca konfiguracja**; **Podział na firmy** (z uprawnieniem `org.companyData.readAll`). |
+| **Konfiguracja** | `.../performance/configuration` | Każdy element konfiguracji z kolumnami **Wykonania elementu**, **Czas zewnętrzny**, **Suma czasu wykonania**, **Czas własny** i **Przekroczenia limitów**. Kliknij element, aby otworzyć **Szczegóły konfiguracji** z **Opublikowanymi wersjami** i **Pokaż ślady tego elementu**. |
+| **Ślady** | `.../performance/traces` | Pojedyncze wykonania zachowane jako próbki, z kolumnami **Czas pobrania próbki**, **Czas wykonania** i **Powód pobrania**: **Wolne**, **Nieudane**, **Bazowe** (zwykłe wykonanie do porównania) albo **Przechwycone**. Próbka pokazuje **Przebieg wykonania**, **Krok konfiguracji**, który zajął czas, a przy Twoich zapisanych zapytaniach **Pokaż SQL**. |
+| **Problemy** | `.../performance/issues` | **Wnioski** (problemy znalezione w konfiguracji, z tym, co zmienić) i **Przekroczenia limitów** (wykonania, które przekroczyły limit albo się do niego zbliżyły). Karta pokazuje liczbę otwartych wniosków. |
+
+![Przegląd wydajności: karty sekcji, wybór okresu, Wymaga Twojej uwagi, kafelki sygnałów HTTP i wykres Na co poświęcany jest czas](/docs/_assets/opero/11-konto-i-dostep/performance-overview.pl.webp)
+
+Jak to czytać:
+
+- Dużo czasu w **Twoja konfiguracja** oznacza, że kosztuje Twoja konfiguracja: otwórz kartę **Konfiguracja** i posortuj po czasie.
+- Dużo czasu w **Zewnętrzne** oznacza, że przeważają wywołania na zewnątrz (integracje, webhooki, źródła kalendarzy).
+- Dużo czasu w **Platforma** przy małym czasie konfiguracji nie da się poprawić konfiguracją: zgłoś to razem z zakresem czasu.
+- Czas zewnętrzny obejmuje to, co element wywołuje; czas własny to praca samego elementu. Reguła z dużym czasem zewnętrznym i małym własnym jest wolna przez to, co wywołuje.
+
+Dane są przechowywane z dokładnością do minuty przez 48 godzin, do godziny przez 14 dni i do dnia przez 90 dni, więc ślady sprawdzaj w niedawnym zakresie.
+
+### Wydajność jednego elementu [#performance-of-one-item]
+
+Na stronie reguły, skryptu, zapisanego zapytania, listy SQL, raportu lub obiektu menu ⋯ ma pozycję **Wydajność**. Otwiera ona **Wydajność tego elementu**: **Uruchomienia dziennie**, **Nieudane uruchomienia**, **Czas odpowiedzi p95**, **Najwolniejsze kroki** oraz **Pokaż ślady**, **Pokaż przekroczenia limitów** i **Otwórz w Wydajności**.
+
+Dlaczego nie powiodło się jedno uruchomienie reguły, pokazują wykonania reguły; zobacz [Testowanie i diagnostyka reguł](/docs/pl/opero/07-automatyzacja/testowanie-regul).
+
+## Powiązane [#related]
+
+- [Członkowie i zaproszenia](/docs/pl/opero/11-konto-i-dostep/czlonkowie)
+- [Weryfikacja dwuetapowa](/docs/pl/opero/11-konto-i-dostep/weryfikacja-dwuetapowa)
+- [Historia zmian rekordu](/docs/pl/opero/05-rekordy/historia-zmian)
+- [Testowanie i diagnostyka reguł](/docs/pl/opero/07-automatyzacja/testowanie-regul)
+- [Zgłaszanie problemów](/docs/pl/opero/11-konto-i-dostep/diagnostyka-i-zgloszenia)

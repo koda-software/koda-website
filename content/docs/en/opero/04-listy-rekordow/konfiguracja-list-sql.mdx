@@ -1,0 +1,143 @@
+---
+title: "Set up SQL lists"
+description: "Build an SQL list in Manage → Configuration → Interface → SQL lists: pick the fetch query, set where its parameters come from, name the columns, make it read-only or editable with a save query, add row actions, activate it and place it on a page."
+---
+
+An **SQL list** is a table over a saved SQL query. Use it when the rows join several sources, aggregate data, or should be edited directly in the table; for the records of one source use a [List](/docs/en/opero/04-listy-rekordow/konfiguracja-list). You place an SQL list as an **SQL list** block on a page or record layout. This page covers building one, making it editable, adding row actions, activating it and placing it. What members see is described in [SQL lists](/docs/en/opero/04-listy-rekordow/listy-wlasne).
+
+## Before you start
+
+| You need | For |
+| --- | --- |
+| The `queries` module | SQL lists and SQL queries. When the plan does not include it, the menu item shows a padlock. |
+| `org.sqlLists.read` | Opening **SQL lists** and a list's summary. |
+| `org.sqlLists.create` | **Create SQL list**. Without it, `/sql-lists/new` returns "not found". |
+| `org.sqlLists.update` | **Edit list** and saving changes. |
+| `org.sqlLists.delete` | **Archive list**. |
+| A saved query that reads data | The rows. Build it first in [SQL queries](/docs/en/opero/04-listy-rekordow/zapytania-sql). |
+| A saved query that writes data | Only for an editable list. The reading query must then return an `id` column. |
+| A manual rule or a custom script | A row action of that type. |
+
+## Where to find it
+
+**Manage** → **Configuration** → **Interface** → **SQL lists** (`/manage/<orgId>/sql-lists`). The page is headed **SQL list configuration** and shows each list's **List name**, **List status**, **List mode** and **Configured actions**.
+
+- **Create SQL list** opens `/manage/<orgId>/sql-lists/new`.
+- Clicking a list opens its summary (`/manage/<orgId>/sql-lists/<listId>`): details, the queries, the row actions and **Pages that embed this list**. **Edit list** opens `/manage/<orgId>/sql-lists/<listId>/edit`.
+- Each row's menu has **Edit list** and **Archive list**.
+
+An SQL list has no access settings of its own: whoever can open the page that embeds it sees it. Restrict the page's audience when the rows are sensitive, and narrow the rows in the query itself.
+
+## Create an SQL list
+
+![New SQL list with the Draft status in the header, the section rail, the Source and name section with a fetch query chosen and the Try the list panel](/docs/_assets/opero/04-listy-rekordow/sql-list-editor.en.webp)
+
+<Steps>
+<Step>
+### Pick the fetch query
+
+On **SQL lists**, press **Create SQL list**. In **Source and name**, choose the **Fetch query**: it provides the rows and columns. Then enter **Name**, check the **Key** (it follows the name and cannot change after the list is created) and optionally add a description.
+</Step>
+<Step>
+### Set the query parameters
+
+In **Query parameters**, each parameter of the fetch query gets a **Parameter source**:
+
+| Parameter source | Where the value comes from |
+| --- | --- |
+| **Asked of the viewer** | Viewers enter it above the table before the rows load. **Visible in runtime** can be turned off only for optional parameters. |
+| **Fixed** | The **Fixed value** you enter here, a plain value or JSON literal; it can be a template such as `{{ company.id }}`. It is hidden from viewers and they cannot change it. |
+| **From the page** | The page or record layout that embeds the list fills it, for example with the record's ID. Viewers never see an input for it. A list with a required parameter of this kind can be shown only through a block. |
+
+Put anything that limits what people may see in a **Fixed** value or in the query itself, never in a value asked of the viewer.
+</Step>
+<Step>
+### Name the columns
+
+**List columns** shows every column the query returns. Give the columns viewers see a clear **Custom column name**; without one, the list uses the names from the query.
+</Step>
+<Step>
+### Set the layouts
+
+In **List layouts**, press **Customize list layouts** to shape the tabs every viewer gets: columns, filters, sort and grouping. SQL lists are tables only (no Split, Board or Calendar). A list has 1 to 20 layouts.
+</Step>
+<Step>
+### Decide about editing and actions
+
+See [Make the list editable](#make-the-list-editable) and [Add row actions](#add-row-actions).
+</Step>
+<Step>
+### Try it, save and activate
+
+In **Try the list**, choose a company, enter sample parameter values and press **Run on the sample**. Press **Create**. A new list is a **Draft**; switch the status in the page header to **Active** and save. Only active lists open on pages.
+</Step>
+</Steps>
+
+## Make the list editable
+
+![Edit configuration section with Allow for editing on, a save changes query chosen and one mapping row per query parameter](/docs/_assets/opero/04-listy-rekordow/sql-list-edit-config.en.webp)
+
+In an editable list, members change cells and press **Save changes**; each changed row goes to a save query.
+
+<Steps>
+<Step>
+### Turn on editing
+
+In **Edit configuration**, turn on **Allow for editing**. The list mode becomes **Editable list**.
+</Step>
+<Step>
+### Pick the save query
+
+Choose the **Save changes query**. It receives the edited row values and writes them.
+</Step>
+<Step>
+### Map the save parameters
+
+Under **Save value mapping**, Opero adds one row for each parameter of the save query. In each row set:
+
+| Value source | Use it for |
+| --- | --- |
+| **Fetch column** | A column of the row that the member does not edit, such as `id`. |
+| **Edited value** | The cell the member edits. Pick the column and the **Value type**, which decides the editor (text, long text, number, date, currency, dictionary and so on). For a dictionary, pick the dictionary. |
+| **Runtime parameter** | A value the viewer entered above the table. |
+| **Constant** | A fixed value; it can be a template such as `{{ user.id }}`. |
+
+Every required save parameter must be mapped exactly once.
+</Step>
+</Steps>
+
+Rows are identified by the `id` column of the fetch query, so that query must return it. The save query writes straight to the database: it does not run rules, record history or other side effects. When those matter, use a row action that runs a rule instead. Turning **Allow for editing** off clears the save query and its mapping.
+
+## Add row actions
+
+In **Actions**:
+
+1. Set **Selection mode**: **Single row** or **Multiple rows**. It controls how many rows members can select before running an action or editing a row.
+2. Press **Add row action** and fill in **Action label**, **Action type** (**Run a manual rule**, **Run a custom script** or **Open a link**), **Action target**, **Run mode** (**Once for whole selection** or **For each row separately**) and **Active**.
+3. For **Open a link**, enter the **URL template**, choose **Open in** and optionally mark it **Primary link**. The primary link appears to members as an eye icon next to the row menu.
+
+A list with actions needs an `id` column in its fetch query: Opero reads the selected rows again before the action runs, and if one of them is no longer available, nothing runs. A rule runs as trusted automation. The fields of the action editor are the same as for Lists; see [Set up lists](/docs/en/opero/04-listy-rekordow/konfiguracja-list#rules-scripts-and-links).
+
+## Place the list on a page
+
+1. In **Manage** → **Configuration** → **Interface** → **Pages**, add an **SQL list** block to the page and pick the list in **Select SQL list**. See [Set up pages](/docs/en/opero/03-poruszanie-sie-po-systemie/konfiguracja-stron).
+2. Under **List parameters**, fill the parameters the page provides, for example the record's ID. Leave a parameter empty to let viewers enter it. Fixed parameters show as **Set by the list**.
+3. Publish the page and add it to a menu ([Set up menus](/docs/en/opero/03-poruszanie-sie-po-systemie/konfiguracja-menu)).
+
+When you later change a list's parameters, saving tells you which embedded blocks no longer fit and which pages to fix.
+
+## Take a list out of use
+
+- To hide it for a while, switch its status back to **Draft**. A draft list does not open on pages.
+- **Archive list** in the row menu of **SQL lists** archives it for good: there is no restore. The dialog lists the pages that show the list; their blocks show an error until you remove them.
+
+## Related
+
+- [SQL lists](/docs/en/opero/04-listy-rekordow/listy-wlasne)
+- [SQL queries](/docs/en/opero/04-listy-rekordow/zapytania-sql)
+- [Set up lists](/docs/en/opero/04-listy-rekordow/konfiguracja-list)
+- [Set up pages](/docs/en/opero/03-poruszanie-sie-po-systemie/konfiguracja-stron)
+- [Set up menus](/docs/en/opero/03-poruszanie-sie-po-systemie/konfiguracja-menu)
+- [Dictionaries](/docs/en/opero/05-rekordy/slowniki)
+- [Set up a rule](/docs/en/opero/07-automatyzacja/konfiguracja-reguly)
+- [Set up scripts](/docs/en/opero/07-automatyzacja/konfiguracja-skryptow)

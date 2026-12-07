@@ -1,0 +1,125 @@
+---
+title: "Konfiguracja szablonów dokumentów"
+description: "Jak administrator projektuje szablony PDF w Zarządzanie → Szablony dokumentów: typy szablonów, edytor z blokami i zmiennymi, wspólny nagłówek i stopka, podgląd, wersje robocze, publikacja i wersje oraz generowanie PDF krokiem reguły Wygeneruj dokument."
+---
+
+Szablon dokumentu to projekt pliku PDF, który Opero wypełnia danymi: faktury, karty umowy, pisma. Ta strona jest dla administratorów: opisuje tworzenie szablonu, projektowanie go, wspólny nagłówek i stopkę dla wielu szablonów, publikację i tworzenie PDF regułą. Jak wygenerowane pliki trafiają do użytkowników, opisuje strona [Dokumenty PDF z szablonów](/docs/pl/opero/08-raporty-i-dokumenty/szablony-dokumentow).
+
+## Zanim zaczniesz [#before-you-start]
+
+| Potrzebujesz | Do czego |
+| --- | --- |
+| Modułu **Documents** | Ekranów szablonów. Bez niego pozycja **Szablony dokumentów** ma w menu kłódkę. |
+| `org.documentTemplates.read` | Wyświetlania szablonów i ich wersji. |
+| `org.documentTemplates.create` | **Utwórz** na listach. |
+| `org.documentTemplates.update` | Edycji i zapisywania wersji roboczych, **Przywróć**. |
+| `org.documentTemplates.publish` | **Publikuj**. |
+| `org.documentTemplates.delete` | **Archiwizuj** na liście. |
+| Generowania PDF włączonego dla instalacji | Reguł, które generują dokumenty. Ustawia to operator instalacji. |
+
+## Gdzie to znaleźć [#where-to-find-it]
+
+**Zarządzanie** → **Konfiguracja** → **Dokumenty i raporty** → **Szablony dokumentów** (`/manage/<orgId>/document-templates`). Ekran ma dwie karty:
+
+| Karta | Co zawiera |
+| --- | --- |
+| **Dokumenty** | Szablony z **Typem**, **Statusem** (**Wersja robocza**, **Aktywny**, **Zarchiwizowany**) i kolumną **Domyślny dla typu**. |
+| **Części wspólne** (`?view=partials`) | Wspólne nagłówki i stopki. |
+
+Szablon otwiera się w edytorze pod `/manage/<orgId>/document-templates/<id>`.
+
+## Typy szablonów [#template-types]
+
+| Typ | Dane, którymi jest wypełniany |
+| --- | --- |
+| **Faktura sprzedaży** | Faktura sprzedaży. |
+| **Faktura kosztowa** | Faktura kosztowa. |
+| **Ogólny** | Dane przekazane przez regułę: karta umowy, pismo, zestawienie. |
+
+**Domyślny dla typu** oznacza szablon jako domyślny dla jego typu. Tylko jeden szablon danego typu może być domyślny; zaznaczenie go odznacza pozostałe.
+
+## Tworzenie szablonu [#create-a-template]
+
+<Steps>
+<Step>
+Na karcie **Dokumenty** naciśnij **Utwórz**. Otwiera się **Nowy szablon dokumentu**: „Najpierw utwórz metadane, a potem przygotuj wersję roboczą w edytorze.”
+</Step>
+<Step>
+Wpisz **Nazwę**, **Opis**, wybierz **Typ** i, jeśli to ma być szablon domyślny, zaznacz **Domyślny dla typu**. Naciśnij **Utwórz**.
+</Step>
+<Step>
+Otwórz szablon z listy (akcja wiersza **Edytuj**), aby go zaprojektować.
+</Step>
+</Steps>
+
+## Projektowanie szablonu [#design-the-template]
+
+Edytor pokazuje stronę, po lewej panel bloków, a obok właściwości zaznaczonego bloku.
+
+- Bloki: przeciągnij bloki na stronę, np. **Nagłówek**, **Akapit**, **Obraz**, **Tabela**, **Tabela danych**, **Lista danych**, **Kod QR**, **Podpis**, **Separator** i **Podział strony**. Szablony faktur mają też bloki faktury, np. **Sprzedawca i nabywca**, **Tabela pozycji** i **Podsumowanie kwot**.
+- **Zasoby**: prześlij obrazy (logo, pieczątkę) przyciskiem **Prześlij obraz** i wstaw je.
+- **Ustawienia strony**: marginesy, czcionka domyślna i czcionki dostępne w szablonie.
+
+Teksty i pola przyjmują zmienne w składni Liquid, na przykład `{{ data.contract_number }}`. **Zmienne podglądu** mają dwie karty: **Dostępne zmienne** pokazuje, czego możesz użyć dla typu szablonu, a **Zmienne podglądu** ustawia przykładowe wartości do podglądu. „Wszystkie zmienne, które zaczynają się od "data" są wykrywane automatycznie i stają się wymaganymi parametrami w kroku reguły albo formularzu ręcznego generowania dokumentu.”
+
+Pasek nagłówka ma też **JSON szablonu** (eksport lub import całego projektu), **Presety** („Zacznij od gotowego układu pdfme. Zastosowanie presetu zastąpi obecną treść dokumentu.”) i **Podgląd PDF**, który generuje wersję roboczą z wartościami podglądu.
+
+![Edytor szablonu dokumentu Karta umowy: pasek z nagłówkiem, stopką, JSON, presetami, zmiennymi podglądu, historią wersji i Podglądem PDF, pasek bloków, kanwa strony i Lista pól](/docs/_assets/opero/08-raporty-i-dokumenty/document-template-editor.pl.webp)
+
+## Wspólny nagłówek i stopka [#share-a-header-and-footer]
+
+Część wspólna to nagłówek albo stopka używane przez wiele szablonów.
+
+<Steps>
+<Step>
+Na karcie **Części wspólne** naciśnij **Utwórz**. Otwiera się **Nowa część wspólna**. Wpisz **Nazwę**, **Opis**, wybierz **Typ** (**Nagłówek** albo **Stopka**) i **Typ dokumentu**, jeśli ma służyć tylko jednemu typowi. Naciśnij **Utwórz**.
+</Step>
+<Step>
+Zaprojektuj część wspólną w jej edytorze i naciśnij **Publikuj**.
+</Step>
+<Step>
+W edytorze szablonu wybierz część wspólną w polu **Nagłówek** albo **Stopka** (albo **Bez nagłówka** / **Bez stopki**). W **Ustawieniach strony** przycisk **Zastosuj sugerowany odstęp** odsuwa treść od nagłówka i stopki.
+</Step>
+</Steps>
+
+Część wspólna pojawia się w dokumentach tylko wtedy, gdy jest opublikowana i aktywna. Zarchiwizowanie części wspólnej psuje szablony, które jej używają, do czasu jej przywrócenia i ponownej publikacji.
+
+## Zapisywanie, publikacja i przywracanie wersji [#save-publish-and-restore-versions]
+
+- **Zapisz szkic** zachowuje zmiany bez wpływu na generowane dokumenty.
+- **Publikuj**: „Ostatnia poprawna wersja robocza stanie się aktualną wersją.” Do generowania PDF służy tylko opublikowana wersja. Publikacja dokładnie sprawdza szablon; okienko walidacji obok przycisków pokazuje problemy.
+- **Historia wersji** pokazuje wszystkie wersje (**Aktualna wersja**, **Wersja w przygotowaniu**, **Ma błędy walidacji**). **Przywróć jako roboczą** kopiuje starszą wersję do wersji roboczej; opublikuj ją, aby znów jej używać. Akcja wiersza listy **Historia wersji** otwiera tę samą listę jako stronę.
+- **Archiwizuj** (akcja wiersza listy): „Zarchiwizowanych szablonów nie można edytować do czasu przywrócenia.” **Przywróć** pozwala znów go edytować, jako wersję roboczą.
+
+## Generowanie PDF regułą [#generate-pdfs-with-a-rule]
+
+Szablon tworzy pliki tylko przez regułę. W [Konfiguracji reguły](/docs/pl/opero/07-automatyzacja/konfiguracja-reguly) dodaj krok **Wygeneruj dokument**:
+
+<Steps>
+<Step>
+W polu **Szablon dokumentu** wybierz szablon. **Wersję szablonu** zostaw pustą, aby użyć wersji opublikowanej.
+</Step>
+<Step>
+Dla szablonu faktury ustaw **ID faktury**. Dla szablonu **Ogólny** wypełnij **Dane szablonu**: krok pokazuje pola, których wymaga szablon (jego zmienne `data`); wartości mogą zawierać wyrażenia, np. `{{ trigger.data.id }}`.
+</Step>
+<Step>
+Zachowaj plik: dodaj krok **Dołącz plik**, aby umieścić go na rekordzie, albo przekaż go do kroku **Wyślij e-mail** w polu **Załączniki**. Wygenerowany plik, którego nic nie dołączy ani nie wyśle, nie zostaje zachowany.
+</Step>
+</Steps>
+
+Aby użytkownicy mogli wygenerować PDF na żądanie, nadaj regule wyzwalacz **Ręczne uruchomienie** i dodaj ją do listy jako akcję typu **Uruchom regułę ręczną**. Zobacz [Konfiguracja list](/docs/pl/opero/04-listy-rekordow/konfiguracja-list).
+
+## Uwagi i ograniczenia [#notes-and-limits]
+
+- Można używać tylko czcionek z listy czcionek edytora.
+- Przesłany obraz, którego nie używa żadna zapisana wersja robocza, jest usuwany po 7 dniach. Obrazu używanego przez zapisaną wersję nie można usunąć.
+- **Drukuj dokument** na rekordzie nie korzysta z szablonów: drukuje to, co widać na ekranie.
+
+## Powiązane [#related]
+
+- [Dokumenty PDF z szablonów](/docs/pl/opero/08-raporty-i-dokumenty/szablony-dokumentow)
+- [Konfiguracja reguły](/docs/pl/opero/07-automatyzacja/konfiguracja-reguly)
+- [Kroki reguły](/docs/pl/opero/07-automatyzacja/akcje)
+- [Szablony i układy e-mail](/docs/pl/opero/08-raporty-i-dokumenty/szablony-e-mail)
+- [Konfiguracja list](/docs/pl/opero/04-listy-rekordow/konfiguracja-list)
+- [Wersje robocze i publikacja](/docs/pl/opero/11-konto-i-dostep/wersje-robocze-i-publikacja)

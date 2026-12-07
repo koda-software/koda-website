@@ -1,0 +1,93 @@
+---
+title: "Kajtek, asystent"
+description: "Kajtek to pomocnik AI w Zarządzaniu, który podpowiada, jak coś ustawić w Opero: gdzie go otworzyć, co czyta i co może sprawdzić w Twojej organizacji, linki i przyciski odpowiedzi, ocena odpowiedzi, rozmowy, dzienny limit pytań i jak go wyłączyć."
+---
+
+Kajtek to pomocnik AI Opero dla osób, które konfigurują organizację. Zapytaj go, jak coś ustawić, na przykład jak dodać etap akceptacji do procesu, a odpowie krokami i linkami do właściwych ekranów Twojej organizacji. Ta strona wyjaśnia, gdzie go znaleźć, co wie i w jakich granicach działa.
+
+## Zanim zaczniesz [#before-you-start]
+
+| Potrzebujesz | Do czego |
+| --- | --- |
+| Dostępu do **Zarządzania** | Kajtek pojawia się tylko w Zarządzaniu. Pytać go może każdy członek organizacji, który może otworzyć Zarządzanie. |
+| Asystenta AI w Twojej instalacji | Kajtek działa tylko wtedy, gdy instalacja udostępnia asystenta AI i ma włączonego Kajtka. Bez tego się nie pojawia. |
+| Włączonego ustawienia **Asystent Kajtek** | Twoja organizacja może go wyłączyć; zobacz [Wyłącz Kajtka](#switch-kajtek-off). |
+
+## Gdzie to znaleźć [#where-to-find-it]
+
+W **Zarządzaniu** (`/manage/<orgId>/...`) przycisk Kajtka (łapa) jest na górnym pasku każdego ekranu, obok wyszukiwania. Kliknij go (**Otwórz Kajtka**), aby otworzyć okno rozmowy po prawej; kliknij ponownie (**Zamknij Kajtka**), aby je zamknąć. Kajtka nie ma na pulpicie firmy (`/dashboard/...`).
+
+![Okno czatu Kajtka nad listą reguł z powitaniem i pytaniami Zapytaj na przykład; przycisk z łapą na górnym pasku otwiera je i zamyka](/docs/_assets/opero/03-poruszanie-sie-po-systemie/kajtek-chat.pl.webp)
+
+## Zadaj pytanie [#ask-a-question]
+
+<Steps>
+<Step>
+### Otwórz rozmowę [#open-the-chat]
+
+Kliknij **Otwórz Kajtka**. Nowa rozmowa pokazuje jego powitanie i **Zapytaj na przykład** z przykładowymi pytaniami, takimi jak „Jak dodać nowe pole do jednego z moich obiektów?”. Kliknij pytanie, aby je zadać.
+</Step>
+<Step>
+### Wpisz pytanie [#type-your-question]
+
+Pisz w polu **Zapytaj Kajtka…** i naciśnij Enter (Shift+Enter zaczyna nowy wiersz) albo kliknij **Wyślij pytanie**. Pytanie ma najwyżej 4000 znaków.
+</Step>
+<Step>
+### Przeczytaj odpowiedź [#read-the-answer]
+
+Gdy Kajtek pracuje, okno pokazuje, co robi, na przykład „Kajtek czyta dokumentację…” albo „Kajtek węszy w Twojej konfiguracji…”. Odpowiedź pojawia się na bieżąco: najpierw jedno zdanie, potem ponumerowane kroki.
+</Step>
+</Steps>
+
+Kajtek odpowiada w języku Twojego interfejsu. Pytaj na ekranie, którego dotyczy pytanie: Kajtek wie, którą stronę masz otwartą, a w edytorze reguły, procesu, listy, raportu, strony, menu lub szablonu dokumentu „ten” w pytaniu oznacza otwarty tam element.
+
+## Co wie Kajtek [#what-kajtek-knows]
+
+| Źródło | Co mu daje |
+| --- | --- |
+| Przewodniki Opero | Jak działa Opero w tej wersji. Jego główne źródło. |
+| Ta dokumentacja | Pojęcia, sformułowania dla użytkowników i strony do dalszej lektury. |
+| Twoja organizacja | Co już istnieje: formularze, obiekty, listy, strony, menu, raporty, reguły, procesy i szablony dokumentów, włączone moduły i Twoje uprawnienia. |
+
+Kajtek tylko czyta. Niczego nie tworzy ani nie zmienia; gdy go o to poprosisz, poda kroki. Sprawdza rzeczy z **Twoimi** uprawnieniami: czego Ty nie możesz odczytać, tego on nie widzi, i mówi o tym zamiast zgadywać. Gdy funkcja potrzebna do odpowiedzi nie jest włączona w Twojej organizacji, mówi o tym.
+
+Gdy ani przewodniki, ani dokumentacja, ani Twoja organizacja nie odpowiadają na pytanie, Kajtek mówi, czego nie znalazł, i kieruje do administratora systemu albo do wsparcia Opero. Odmawia odpowiedzi na pytania niezwiązane z Opero.
+
+## Linki, kod i przyciski odpowiedzi [#links-code-and-reply-buttons]
+
+- **Linki** pojawiają się jako przyciski pod odpowiedzią. Ekran lub element Twojej organizacji otwiera się w tym samym oknie; strona dokumentacji w nowej karcie. Kajtek linkuje tylko ekrany i strony, które zwróciły jego narzędzia, więc link zawsze prowadzi w istniejące miejsce.
+- **Kod**, który trzeba wpisać lub wkleić, jest pokazany jako karta kodu z przyciskiem **Kopiuj kod**.
+- **Przyciski odpowiedzi**: gdy Kajtek potrzebuje Twojego wyboru, kończy krótkim pytaniem i przyciskami sformułowanymi jak Twoja odpowiedź. Kliknięcie wysyła ją jako kolejne pytanie.
+
+## Oceń odpowiedź [#rate-an-answer]
+
+Pod każdą odpowiedzią **Czy to pomogło?** oferuje **Pomocne** i **Niepomocne**. Ocena jest zapisywana przy odpowiedzi.
+
+## Rozmowy [#conversations]
+
+- Rozmowy każdego członka są jego własne; nikt inny ich nie widzi.
+- Gdy ponownie otworzysz Kajtka, wraca Twoja ostatnia rozmowa. **Nowa rozmowa** w nagłówku okna zaczyna od nowa.
+- Rozmowa nieużywana przez 30 dni jest usuwana. Pytanie w niej pokazuje wtedy „Ta rozmowa wygasła. Zapytaj ponownie, a Kajtek zacznie nową.”
+
+## Dzienny limit [#the-daily-limit]
+
+Twoja organizacja może zadać Kajtkowi ograniczoną liczbę pytań dziennie; liczbę ustala instalacja. Dzień liczy się według strefy czasowej organizacji. Po osiągnięciu limitu okno pokazuje „Kajtek odpowiedział już na wszystkie pytania, które Twoja organizacja może dziś zadać. Wróci jutro!” i do następnego dnia nie można wysyłać pytań.
+
+## Wyłącz Kajtka [#switch-kajtek-off]
+
+Kajtek jest domyślnie włączony. Aby wyłączyć go w swojej organizacji, otwórz **Zarządzanie** → **Moduły** → **Asystent AI Kajtek** i wyłącz **Asystent Kajtek** („Pokazuj Kajtka, asystenta, który podpowiada, jak skonfigurować Opero, członkom konfigurującym tę organizację.”). Otwarte okno pokazuje wtedy „Kajtek został wyłączony w tej organizacji.”
+
+## Uwagi i ograniczenia [#notes-and-limits]
+
+- „Kajtek to pomocnik AI i może się mylić.” Sprawdź krok na ekranie, zanim na nim polegasz.
+- Gdy strona dokumentacji jest nieosiągalna, Kajtek odpowiada tylko na podstawie przewodników i Twojej organizacji.
+- Gdy coś pójdzie nie tak podczas odpowiedzi, okno pokazuje „Tym razem Kajtek zgubił trop. Spróbuj zapytać jeszcze raz.”
+
+## Powiązane [#related]
+
+- [Konfiguracja menu](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-menu)
+- [Konfiguracja stron](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-stron)
+- [Konfiguracja modułów własnych](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-modulow-wlasnych)
+- [Konfiguracja procesu](/docs/pl/opero/06-procesy-i-zadania/projektowanie-procesu)
+- [Role i uprawnienia](/docs/pl/opero/11-konto-i-dostep/role-i-uprawnienia)
+- [Zgłaszanie problemów](/docs/pl/opero/11-konto-i-dostep/diagnostyka-i-zgloszenia)

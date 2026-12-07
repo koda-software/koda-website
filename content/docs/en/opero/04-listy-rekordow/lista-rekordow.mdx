@@ -14,7 +14,7 @@ Every record list is a **List** block placed on a page. Your organization's menu
 - A list has no address of its own. If your company has no organization menu, the sidebar shows no list pages.
 - You see a list when you can open the page it sits on. Which rows you see depends on your permissions (see [Why two people see different rows](#why-two-people-see-different-rows)).
 
-When some built-in modules are switched on (contractors, sales invoices, cost invoices, budgets, helpdesk), Opero creates a page with a list for each and adds it to the default menu **Main menu**.
+When some built-in modules are switched on (contractors, sales invoices, cost invoices, [budgets](/docs/en/opero/09-moduly-gotowe/budzety), [helpdesk](/docs/en/opero/09-moduly-gotowe/helpdesk)), Opero creates a page with a list for each and adds it to the default menu **Main menu**.
 
 ## The list toolbar
 
@@ -39,7 +39,7 @@ Below the headers, the filter row has one input per column. Lists have no search
 - At the bottom you see the number of rows ("13 results") and **Per page**, which you set to 25, 50 or 100.
 - When nothing matches, the list says "No records to show."
 
-An administrator adds columns to a list in **Manage** → **Configuration** → **Interface** → **Lists** → the list → **List columns**.
+An administrator adds columns to a list in **Manage** → **Configuration** → **Interface** → **Lists** → the list → **List columns**; see [Set up lists](/docs/en/opero/04-listy-rekordow/konfiguracja-list#list-columns).
 
 ## Open a record
 
@@ -97,7 +97,7 @@ Selection exists in the List and Split views only.
 
 A list shows only the records that pass all of these:
 
-- **The list's own conditions.** An administrator can set conditional filters that apply to every viewer and are never shown, for example "only my contracts" through the current user.
+- **The list's own conditions.** An administrator can set conditional filters that apply to every viewer and are never shown, for example "only my contracts" through the current user; see [Set up lists](/docs/en/opero/04-listy-rekordow/konfiguracja-list#conditional-filters).
 - **Your permissions.** Built-in sources follow your company permissions. A custom object can be set so that people see only the records they own.
 - **The company.** Records of an object with "Each company has its own records" show only in the company they were created in. An object "Shared by the organization" shows one set of records in every company where it is available.
 
@@ -112,7 +112,7 @@ A list shows only the records that pass all of these:
 
 ## Set it up
 
-An administrator builds lists in **Manage** → **Configuration** → **Interface** → **Lists** (`/manage/<orgId>/custom-lists`, permission `org.customLists.read`, create and update to change them), places them on a page with a **List** block in **Manage** → **Configuration** → **Interface** → **Pages**, and adds the page to a menu in **Manage** → **Configuration** → **Interface** → **Menus**. Administrators see **Edit this list** in the list's ⋯ menu and **Edit this page** at the top of the page.
+An administrator builds lists in **Manage** → **Configuration** → **Interface** → **Lists** (`/manage/<orgId>/custom-lists`, permission `org.customLists.read`, create and update to change them), places them on a page with a **List** block in **Manage** → **Configuration** → **Interface** → **Pages**, and adds the page to a menu in **Manage** → **Configuration** → **Interface** → **Menus**. Administrators see **Edit this list** in the list's ⋯ menu and **Edit this page** at the top of the page. The steps are in [Set up lists](/docs/en/opero/04-listy-rekordow/konfiguracja-list).
 
 ## Related
 
@@ -123,3 +123,4 @@ An administrator builds lists in **Manage** → **Configuration** → **Interfac
 - [Custom menu](/docs/en/opero/03-poruszanie-sie-po-systemie/menu-wlasne)
 - [The record page](/docs/en/opero/05-rekordy/formularz-rekordu)
 - [The side panel](/docs/en/opero/05-rekordy/panel-boczny)
+- [Set up lists](/docs/en/opero/04-listy-rekordow/konfiguracja-list)

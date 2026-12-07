@@ -1,0 +1,121 @@
+---
+title: "e-Doręczenia"
+description: "Podłącz skrzynkę do e-Doręczeń każdej firmy w Zarządzanie → Integracje → e-Doręczenia: certyfikat, środowisko, odbiór listów, wyzwalacze i kroki reguł do odbierania i wysyłania listów poleconych oraz ponowne przekazanie listów regułom."
+---
+
+e-Doręczenia to polskie doręczenia elektroniczne z mocą listu poleconego. Integracja e-Doręczenia podłącza do Opero skrzynkę do doręczeń elektronicznych każdej firmy: przychodzące listy stają się wyzwalaczami reguł, kroki reguł odbierają i wysyłają listy, a dowody doręczenia zapisują się jako pliki firmy. Ta strona opisuje podłączenie skrzynek i zbudowanie obsługi korespondencji regułami.
+
+## Zanim zaczniesz [#before-you-start]
+
+| Potrzebujesz | Do czego |
+| --- | --- |
+| Integracji e-Doręczenia przyznanej organizacji | Żeby ją w ogóle zobaczyć. Przyznaje ją operator instalacji. |
+| `org.integrations.read` | Otwierania strony e-Doręczeń. |
+| `org.integrations.update` | Zapisu, testu, aktywacji i uruchamiania akcji integracji. |
+| Dla każdej firmy: adresu skrzynki (ADE), nazwy systemu, pod którą Opero dodano w skrzynce, oraz certyfikatu i klucza prywatnego systemu | Podłączenia skrzynki tej firmy. |
+| Modułu **Reguły** | Wyzwalaczy i kroków, dzięki którym listy widzą członkowie. |
+
+Opero nie ma wbudowanego rejestru listów. Listy docierają do członków tylko przez obiekty, listy i reguły, które skonfigurujesz. Bez reguły na wyzwalaczach poniżej nigdzie nic się nie pojawi.
+
+## Gdzie to znaleźć [#where-to-find-it]
+
+Pasek administracyjny: **Integracje** → **e-Doręczenia** (`/manage/<orgId>/integrations/edoreczenia`). Strona ma zakładki **Konfiguracja** i **Diagnostyka**. **Konfiguracja** ma sekcje **Poświadczenia** (**Skąd pochodzą dane logowania**), **Ustawienia** (**Jak działa integracja**) i **Akcje integracji** (**Polecenia jednorazowe**).
+
+![Integracja e-Doręczenia: status Aktywny w nagłówku, Połączenie zweryfikowane i sekcja Poświadczenia z zakresem Firma oraz zweryfikowanym wpisem z przyciskiem Sprawdź połączenie dla każdej firmy](/docs/_assets/opero/10-integracje/edoreczenia-configuration.pl.webp)
+
+## Podłączenie skrzynki firmy [#connect-a-companys-mailbox]
+
+Poświadczenia zawsze należą do firmy: **Zakres poświadczeń** jest na stałe ustawiony na **Firma**, bo każda firma podłącza własną skrzynkę.
+
+<Steps>
+<Step>
+### Dodaj poświadczenia firmy [#add-the-companys-credentials]
+
+W sekcji **Poświadczenia** naciśnij **Dodaj poświadczenia firmy** i wybierz firmę. Wypełnij **Adres skrzynki (ADE)** (np. `AE:PL-12345-67890-ABCDE-12`) i **Nazwa systemu** (nazwa, pod którą administrator skrzynki dodał Opero w Module uprawnień → Systemy).
+</Step>
+<Step>
+### Wgraj certyfikat systemu [#upload-the-system-certificate]
+
+Wybierz **Certyfikat i klucz (dwa pliki)** i wgraj **Klucz prywatny (.pem / .key)** (niezaszyfrowany) oraz **Certyfikat (.pem / .crt / .cer)** albo wybierz **Pakiet PKCS#12 (jeden plik)** z **Pakiet PKCS#12 (.p12 / .pfx)** i jego **Hasło do pakietu PKCS#12**. Pakiet PKCS#12 działa tylko z kluczami RSA.
+
+Nie masz jeszcze certyfikatu? Użyj akcji integracji **Wygeneruj żądanie certyfikatu** (zobacz niżej).
+</Step>
+<Step>
+### Ustaw działanie [#set-the-behavior]
+
+W sekcji **Ustawienia** wybierz **Środowisko** i sposób odbioru listów (zobacz tabelę). Naciśnij **Zapisz zmiany**.
+</Step>
+<Step>
+### Sprawdź i aktywuj [#test-and-activate]
+
+Naciśnij **Sprawdź połączenie** przy firmie. Pokaże się „Zweryfikowano” z godziną. Przełącz kontrolkę statusu w nagłówku na **Aktywna**.
+</Step>
+</Steps>
+
+Lista poświadczeń pokazuje „Połączone firmy: \{count\}” i każdą firmę z jej ostatnią weryfikacją. **Usuń** kasuje poświadczenia firmy; jej listy przestają działać, dopóki nie dodasz ich ponownie.
+
+## Ustawienia integracji [#integration-settings]
+
+| Ustawienie | Co robi | Domyślnie |
+| --- | --- | --- |
+| **Środowisko** | **Integracyjne (testowe)** to rządowe środowisko testowe, dostępne tylko z zarejestrowanych adresów w okresie dostępu. **Produkcyjne** doręcza listy ze skutkiem prawnym; przejście na nie wymaga potwierdzenia. | brak, wymagane |
+| **Odbiór listów** | **Tylko krokiem reguły**: list zostaje odebrany tylko wtedy, gdy reguła uruchomi **Odbierz list (odbiór prawny)**. **Automatycznie, gdy tylko nadejdzie zawiadomienie**: każde awizo jest odbierane w chwili, gdy zobaczy je Opero; trzeba też zaznaczyć **Rozumiem, że automatyczny odbiór jest prawnym odbiorem**. | Tylko krokiem reguły |
+| **Sekundy między sprawdzeniami skrzynki** | Jak często Opero sprawdza skrzynkę. Co najmniej 60. | 120 |
+| **Dni ostrzeżenia przed doręczeniem zastępczym** | Nieodebrane awizo od podmiotu publicznego uznaje się za doręczone po 14 dniach; reguły dostają wyzwalacz **Zbliża się fikcja doręczenia** tyle dni wcześniej. Od 1 do 14. | 3 |
+| **Usuwaj listy ze skrzynki po imporcie** | Jeszcze niedostępne. | Wyłączone |
+
+<Callout type="warn">
+Otwarcie awiza to prawny odbiór: nadawca dostaje dowód odbioru, a terminy listu zaczynają biec. Automatyczny odbiór wybierz tylko wtedy, gdy każdy list ma być odebrany od razu po nadejściu.
+</Callout>
+
+## Akcje integracji [#integration-actions]
+
+| Akcja | Co robi |
+| --- | --- |
+| **Wygeneruj żądanie certyfikatu** | Tworzy w Opero parę kluczy i żądanie podpisania certyfikatu z nazwą i NIP-em firmy. Wgraj żądanie w skrzynce (środowisko testowe) albo u kwalifikowanego dostawcy (produkcja). |
+| **Dokończ rejestrację certyfikatu** | Zapisuje wydany certyfikat z kluczem wygenerowanym dla oczekującego żądania i weryfikuje połączenie albo odrzuca oczekujące żądanie. |
+| **Przekaż pisma regułom ponownie** | Ponownie wywołuje wyzwalacze dla listów, które nadeszły, zanim powstały twoje reguły. Filtruj według **Kierunek**, **Statusy**, **Pisma od** i **Najwyżej (pism)**. Listy już obsłużone przez regułę są pomijane, chyba że zaznaczysz **Uwzględnij pisma już przekazane**; wtedy każda reguła tego wyzwalacza uruchamia się ponownie, więc takie reguły muszą odnajdować swój rekord po identyfikatorze listu i go aktualizować. |
+
+Naciśnij **Uruchom** przy akcji, uzupełnij wartości i potwierdź. Akcje wymagają aktywnej integracji.
+
+## Obsługa korespondencji regułami [#build-the-mailroom-with-rules]
+
+Skonfiguruj obiekty listów przychodzących i wychodzących (temat, nadawca, identyfikator listu, pola plików na załączniki i dowody), a potem reguły na wyzwalaczach e-Doręczeń. Zobacz [Konfiguracja reguły](/docs/pl/opero/07-automatyzacja/konfiguracja-reguly).
+
+| Wyzwalacz | Kiedy działa |
+| --- | --- |
+| **Otrzymano awizo listu** | Nadszedł list, który czeka na odbiór. Nic nie zostało jeszcze odebrane. |
+| **List odebrany** | Treść listu jest dostępna: odebrana przez Opero, przeczytana w aplikacji internetowej albo doręczona jako czytelna. Zawiera załączniki i dowody. |
+| **List wysłany** | List wychodzący otrzymał identyfikator w skrzynce. |
+| **List doręczony** | List wychodzący został odebrany lub uznany za doręczony. |
+| **List niedoręczony** | List wychodzący został odrzucony lub nie mógł zostać doręczony, z przyczyną. |
+| **Zbliża się fikcja doręczenia** | Nieodebrany list wkrótce zostanie uznany za doręczony bez odbioru. |
+| **List uznany za doręczony** | Nieodebrany list od dziś uznaje się za doręczony. |
+
+| Krok | Co robi |
+| --- | --- |
+| **Odbierz list (odbiór prawny)** | Otwiera list przychodzący: prawny odbiór, zapisany na tego, kto uruchamia regułę. Wymaga zaznaczenia **Rozumiem, że uruchomienie tego kroku jest prawnym odbiorem**. Zapisuje załączniki i dowody jako pliki firmy. |
+| **Pobierz list** | Zwraca list już odebrany albo wysłany. Odrzuca nieodebrane awizo. |
+| **Wyślij list** | Kolejkuje list ze skrzynki firmy na jeden adres do e-Doręczeń, z plikami firmy jako załącznikami (tekst do 5000 znaków). Wynik przychodzi przez **List wysłany**, **List doręczony** albo **List niedoręczony**. Listy między firmami są odrzucane, chyba że adresat ma płatne usługi dodatkowe. |
+| **Pobierz stan skrzynki** | Zajętość skrzynki, ostatnia synchronizacja i liczba nieodebranych awiz. |
+
+Aby członkowie mogli sami odbierać listy, umieść **Odbierz list (odbiór prawny)** w regule ręcznej i dodaj dla niej przycisk na formularzu listu przychodzącego. Jako odbierający zostaje wtedy zapisany członek, który nacisnął przycisk.
+
+Typ pola **Adres do e-Doręczeń** i krok **Wyszukaj adres do e-Doręczeń** działają bez tej integracji.
+
+## Diagnostyka [#diagnostics]
+
+Zakładka **Diagnostyka** pokazuje **Nieodebrane awiza** (w kolejności dnia, w którym i tak zostaną uznane za doręczone) oraz **Awiza bez reguły**: awiza, które nadeszły, gdy żadna aktywna reguła nie nasłuchiwała **Otrzymano awizo listu**. Odbierz je albo dodaj regułę i uruchom **Przekaż pisma regułom ponownie**.
+
+## Uwagi i ograniczenia [#notes-and-limits]
+
+- Opero nie pobiera treści awiza uznanego za doręczone; przeczytaj je w rządowej aplikacji internetowej.
+- Przy zapełnieniu 98% skrzynka nie może ani wysyłać, ani odbierać listów. **Sprawdź połączenie** ostrzega, gdy skrzynka się zapełnia.
+
+## Powiązane [#related]
+
+- [Integracje](/docs/pl/opero/10-integracje/integracje-wprowadzenie)
+- [Konfiguracja reguły](/docs/pl/opero/07-automatyzacja/konfiguracja-reguly)
+- [Wyzwalacze reguł](/docs/pl/opero/07-automatyzacja/wyzwalacze)
+- [Kroki reguły](/docs/pl/opero/07-automatyzacja/akcje)
+- [Dokumenty PDF z szablonów](/docs/pl/opero/08-raporty-i-dokumenty/szablony-dokumentow)

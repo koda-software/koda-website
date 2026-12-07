@@ -1,0 +1,142 @@
+---
+title: "Budżety"
+description: "Planowanie budżetu w Opero: budżety kosztowe, przychodowe lub mieszane z drzewem pozycji, okresami miesięcznymi, kwartalnymi lub rocznymi, przypisanymi pozycjami faktur i wpisami ręcznymi oraz plan wobec realizacji."
+---
+
+Budżet to plan kosztów, przychodów albo obu naraz, zbudowany jako drzewo pozycji i podzielony na okresy. Przypisane do niego pozycje faktur i wpisy ręczne pokazują, ile planu już wykorzystano. Ta strona opisuje tworzenie budżetu, planowanie pozycji i okresów, przypisywanie dokumentów oraz ustawienia modułu, które zmienia administrator.
+
+## Gdzie to znaleźć [#where-to-find-it]
+
+| Co | Gdzie |
+| --- | --- |
+| Lista | Strona z listą budżetów w menu firmy, na przykład **Budżety** w menu domyślnym. Po włączeniu modułu Budżetowanie Opero tworzy tę stronę i dodaje ją do menu domyślnego **Menu główne**; administrator może zmienić jej nazwę albo miejsce. |
+| Budżet | `/dashboard/<firma>/modules/budgets/<id>`. Otwierasz go z listy albo z rekordu, który na niego wskazuje. |
+| Nowy budżet | **Utwórz budżet** na pasku narzędzi listy albo `/dashboard/<firma>/modules/budgets/new`. |
+
+Budżety należą do jednej firmy.
+
+| Potrzebujesz | Do czego |
+| --- | --- |
+| Modułu Budżetowanie | Wszystkiego, co opisuje ta strona. Bez niego strona budżetu pokazuje, że moduł jest niedostępny. |
+| `company.budgets.read` | Oglądania budżetów. |
+| `company.budgets.create` | Tworzenia i duplikowania budżetów. |
+| `company.budgets.update` | Edycji budżetów. |
+| `company.budgets.delete` | Archiwizowania budżetów. |
+| `company.budgets.link` | Przypisywania dokumentów i wpisów ręcznych oraz unieważniania przypisań. |
+
+## Tworzenie budżetu [#create-a-budget]
+
+<Steps>
+<Step>
+Na liście budżetów naciśnij **Utwórz budżet**. Otworzy się strona **Nowy budżet**.
+</Step>
+<Step>
+Wypełnij **Nazwa budżetu** i **Waluta budżetu** (oba wymagane). Gdy zostawisz **Numer budżetu** pusty, Opero go wygeneruje.
+</Step>
+<Step>
+Wybierz **Rodzaj budżetu**: **Kosztowy**, **Przychodowy** albo **Mieszany**. Budżet mieszany ma pozycje kosztowe i przychodowe; każda pozycja ma **Typ**: **Koszt** albo **Przychód**.
+</Step>
+<Step>
+Wybierz **Okresowość**: **Bez okresów**, **Miesięcznie**, **Kwartalnie** albo **Rocznie**. Przy okresach ustaw **Początek okresu** i **Koniec okresu**.
+</Step>
+<Step>
+Opcjonalnie dodaj **Opis budżetu** i naciśnij **Utwórz**.
+</Step>
+</Steps>
+
+## Strona budżetu [#the-budget-page]
+
+Nagłówek pokazuje nazwę budżetu i jego rodzaj. **Edytuj** otwiera budżet do edycji. Menu ⋯ ma pozycje **Historia zmian**, **Duplikuj budżet** i **Archiwizuj budżet**.
+
+| Sekcja | Zawartość |
+| --- | --- |
+| **Pozycje** | Drzewo pozycji planu i grup z kolumnami **Ilość**, **Cena**, **Kwota**, **Realizacja**, **Pozostało** i **Okresowość**. |
+| **Przypisane dokumenty** | Pozycje faktur i wpisy ręczne przypisane do pozycji budżetu. |
+| **Podsumowanie budżetu** | **Plan** i **Realizacja** dla **Suma kosztów**, **Suma przychodów** i **Marża**. |
+
+Panel boczny ma karty **Ogólne**, **Pliki** i **Komentarze**. Sekcje wynikają z układu budżetu, który administrator może zmienić i rozszerzyć o pola własne.
+
+![Drzewo pozycji budżetu mieszanego: grupy kosztów 1 i 2 oraz grupa przychodów 3 z pozycjami planu, typem, ilością i ceną](/docs/_assets/opero/09-moduly-gotowe/budget-page.pl.webp)
+
+## Planowanie pozycji [#plan-the-lines]
+
+Na stronie budżetu naciśnij **Edytuj**. W sekcji **Pozycje**:
+
+<Steps>
+<Step>
+Naciśnij **Dodaj pozycję**, aby dodać pozycję planu, albo **Dodaj grupę**, aby dodać grupę. Grupa sumuje pozycje pod nią.
+</Step>
+<Step>
+Wpisz nazwę pozycji, **Ilość** i **Cena**; **Kwota** wylicza się z nich. W budżecie mieszanym ustaw **Typ** pozycji.
+</Step>
+<Step>
+W menu pozycji (**Działania pozycji**) wybierz **Dodaj podgrupę**, **Zmień w grupę**, **Przenieś do** innej grupy lub na **Poziom główny** albo **Usuń pozycję budżetu**. Pozycję możesz też przeciągnąć w nowe miejsce.
+</Step>
+<Step>
+Naciśnij **Zapisz zmiany**.
+</Step>
+</Steps>
+
+Pozycji, która ma przypisane dokumenty, nie można usunąć. Zmiana typu grupy na kosztowy lub przychodowy zmienia wszystkie pozycje pod nią.
+
+## Podział pozycji na okresy [#split-a-line-into-periods]
+
+Gdy budżet ma okresowość, **Pokaż okresy** pokazuje kwotę każdej pozycji w każdym okresie. Kolumna **Okresowość** pozycji decyduje, jak rozłożyć jej kwotę:
+
+| Opcja | Podział |
+| --- | --- |
+| **Po równo** | Ta sama kwota w każdym okresie. |
+| **Proporcjonalnie** | Według liczby dni w każdym okresie. |
+| **Z pozycji podrzędnych** | Suma pozycji pod grupą. |
+| **Ręcznie** | Kwoty wpisane samodzielnie w **Edytuj podział na okresy**; suma rozdzielonych kwot musi być równa planowanej kwocie. |
+
+Zmiana **Początek okresu** lub **Koniec okresu** tworzy okresy od nowa i odrzuca ręczne podziały; Opero najpierw o to pyta.
+
+## Przypisywanie dokumentów [#attribute-documents]
+
+Sekcja **Przypisane dokumenty** pokazuje, co wykorzystuje budżet. **Przypisz dokument** otwiera okno z dwoma trybami:
+
+- **Faktura**: wyszukaj fakturę (**Wyszukaj faktury**), wybierz jej pozycje i ustaw **Kwota do przypisania** dla wskazanej **Pozycja budżetowa**. Pozycje faktur sprzedaży trafiają do pozycji przychodowych, a faktur kosztowych do kosztowych. Dla faktury w innej walucie wybierz kurs: **Kurs z faktury**, **Kurs NBP**, **Odwrotny kurs NBP** albo **Kurs krzyżowy NBP przez PLN**.
+- **Ręcznie**: wybierz **Pozycja docelowa**, wpisz **Przypisana kwota**, **Data księgowania** i **Etykieta dokumentu**, potem naciśnij **Przypisz dokument**.
+
+![Okno Przypisz dokument w trybie Ręcznie: typ, pozycja docelowa, przypisana kwota, data księgowania i etykieta dokumentu](/docs/_assets/opero/09-moduly-gotowe/budget-assign-document.pl.webp)
+
+Możesz też zacząć od faktury: blok **Przypisania do budżetów** na dole faktury sprzedaży lub kosztowej ma przycisk **Przypisz do budżetu**. Zobacz [Faktury sprzedaży](/docs/pl/opero/09-moduly-gotowe/faktury-sprzedazy) i [Faktury kosztowe](/docs/pl/opero/09-moduly-gotowe/faktury-kosztowe).
+
+Aby cofnąć przypisanie, użyj **Unieważnij przypisanie** i wpisz **Powód unieważnienia**. Unieważniony wpis zostaje na liście z oznaczeniem **Unieważniono**. **Odśwież kwoty przypisań** przelicza przypisane kwoty po zmianach w fakturach.
+
+**Waluta budżetu** nie może się zmienić, dopóki budżet ma aktywne przypisania: najpierw je unieważnij.
+
+## Duplikowanie i archiwizacja [#duplicate-and-archive]
+
+- **Duplikuj budżet** tworzy kopię i ją otwiera.
+- **Archiwizuj budżet** wycofuje budżet z użycia. Przypisane dokumenty pozostają przypisane.
+
+Gdy etap procesu budżetu jest tylko do odczytu, strona pokazuje komunikat „Ten budżet jest tylko do odczytu na obecnym etapie procesu.” i nie możesz go edytować.
+
+## Konfiguracja [#set-it-up]
+
+Administrator konfiguruje moduł w **Zarządzanie** → **Moduły** → **Budżetowanie** (`/manage/<orgId>/modules/budgeting`), na kartach **Ustawienia**, **Pola własne** i **Formularze**.
+
+| Ustawienie | Do czego służy | Domyślnie |
+| --- | --- | --- |
+| **Domyślna szczegółowość okresów** | Okresowość nowego budżetu: `NONE`, `MONTH`, `QUARTER` albo `YEAR`. | `MONTH` |
+| **Szablon numeracji budżetów** | Szablon generowanych numerów budżetów. | `BUD/{YYYY}/{seq:4}` |
+| **Maksymalna głębokość drzewa** | Liczba poziomów drzewa pozycji. | 8 |
+| **Włącz źródła z pozycji faktur sprzedaży** | Pozwala przypisywać pozycje faktur sprzedaży do pozycji przychodowych. | Włączone |
+| **Włącz źródła z pozycji faktur kosztowych** | Pozwala przypisywać pozycje faktur kosztowych do pozycji kosztowych. | Włączone |
+| **Słownik kategorii pozycji budżetu** | Słownik, z którego pozycje budżetu biorą **Kategoria budżetu**. | Wbudowany słownik kategorii pozycji budżetu |
+
+Stronę z listą budżetów konfiguruje się w **Zarządzanie** → **Konfiguracja** → **Interfejs** → **Listy**, **Strony** i **Menu**; zobacz [Konfiguracja list](/docs/pl/opero/04-listy-rekordow/konfiguracja-list), [Konfiguracja stron](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-stron) i [Konfiguracja menu](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-menu). Strona może też pokazać jeden budżet w bloku **Budżet**. Reguły reagują na budżety wyzwalaczami **Budżet utworzony**, **Budżet zaktualizowany** i **Zmieniono przypisanie budżetu**.
+
+## Powiązane [#related]
+
+- [Faktury sprzedaży](/docs/pl/opero/09-moduly-gotowe/faktury-sprzedazy)
+- [Faktury kosztowe](/docs/pl/opero/09-moduly-gotowe/faktury-kosztowe)
+- [Lista rekordów](/docs/pl/opero/04-listy-rekordow/lista-rekordow)
+- [Panel boczny](/docs/pl/opero/05-rekordy/panel-boczny)
+- [Historia zmian rekordu](/docs/pl/opero/05-rekordy/historia-zmian)
+- [Wyzwalacze reguł](/docs/pl/opero/07-automatyzacja/wyzwalacze)
+- [Konfiguracja pól](/docs/pl/opero/05-rekordy/konfiguracja-pol)
+- [Konfiguracja stron](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-stron)
+- [Konfiguracja menu](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-menu)

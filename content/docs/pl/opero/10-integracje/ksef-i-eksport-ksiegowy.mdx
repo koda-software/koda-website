@@ -10,12 +10,12 @@ KSeF to Krajowy System e-Faktur. Dzięki integracji KSeF Opero wysyła twoje fak
 | Co | Gdzie |
 | --- | --- |
 | Wysyłka faktury | Panel boczny faktury sprzedaży, zakładka **Ogólne**: **Wyślij do KSeF**. |
-| **Faktury z KSeF** | Pozycja menu dodawana przez administratora; `/dashboard/<firma>/modules/cost-invoices/ksef-inbound`. |
-| **Zablokowane wysyłki KSeF** | Pozycja menu dodawana przez administratora; `/dashboard/<firma>/modules/sales-invoices/ksef-submissions`. |
+| **Faktury z KSeF** | Pozycja menu dodawana przez administratora (zobacz [Konfiguracja menu](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-menu#built-in-items)); `/dashboard/<firma>/modules/cost-invoices/ksef-inbound`. |
+| **Zablokowane wysyłki KSeF** | Pozycja menu dodawana przez administratora (zobacz [Konfiguracja menu](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-menu#built-in-items)); `/dashboard/<firma>/modules/sales-invoices/ksef-submissions`. |
 
 Wszystko to wymaga integracji KSeF przyznanej organizacji i aktywnej oraz modułu księgowości z włączonymi fakturami sprzedaży albo kosztowymi. Do oglądania list roboczych potrzebujesz `company.costInvoices.read` (Faktury z KSeF) albo `company.salesInvoices.read` (Zablokowane wysyłki KSeF).
 
-Administrator podłącza KSeF na pasku administracyjnym: **Integracje** → **KSeF** (`/manage/<orgId>/integrations/ksef`), a listy robocze dodaje do menu firmy w **Zarządzanie** → **Konfiguracja** → **Menu** → **Dodaj element nawigacji** → **Wbudowany element menu**.
+Administrator podłącza KSeF na pasku administracyjnym: **Integracje** → **KSeF** (`/manage/<orgId>/integrations/ksef`; zobacz [Konfiguracja KSeF](/docs/pl/opero/10-integracje/konfiguracja-ksef)), a listy robocze dodaje do menu firmy w **Zarządzanie** → **Konfiguracja** → **Interfejs** → **Menu** → **Dodaj element nawigacji** → **Wbudowany element menu** (zobacz [Dodaj pozycje menu KSeF](/docs/pl/opero/10-integracje/konfiguracja-ksef#add-the-ksef-menu-items)).
 
 ## Wysyłka faktury do KSeF [#send-an-invoice-to-ksef]
 
@@ -35,9 +35,9 @@ Poczekaj na odpowiedź. Gdy KSeF przyjmie fakturę, pojawi się komunikat „Fak
 
 Potwierdzenie UPO zapisuje się w załącznikach faktury, w zakładce **Pliki**.
 
-Organizacja może też wysyłać faktury regułą (krok **Wyślij fakturę do KSeF**), na przykład zaraz po wystawieniu. Wtedy niczego nie naciskasz.
+Organizacja może też wysyłać faktury regułą (krok **Wyślij fakturę do KSeF**; zobacz [Reguły KSeF](/docs/pl/opero/10-integracje/konfiguracja-ksef#add-the-rules)), na przykład zaraz po wystawieniu. Wtedy niczego nie naciskasz.
 
-Gdy coś blokuje wysyłkę, faktura pokazuje komunikat „Tej faktury nie można jeszcze wysłać” z przyczynami. Gdy certyfikat KSeF organizacji zaraz wygaśnie albo wygasł, pojawia się ostrzeżenie; certyfikat wymienia administrator.
+Gdy coś blokuje wysyłkę, faktura pokazuje komunikat „Tej faktury nie można jeszcze wysłać” z przyczynami. Gdy certyfikat KSeF organizacji zaraz wygaśnie albo wygasł, pojawia się ostrzeżenie; certyfikat wymienia administrator (zobacz [Certyfikat KSeF](/docs/pl/opero/10-integracje/konfiguracja-ksef#get-or-renew-a-certificate)).
 
 ## Statusy KSeF [#ksef-statuses]
 
@@ -81,7 +81,7 @@ Opero nie ma ekranu eksportu do księgowości. Fakturę kosztową potwierdza si�
 
 ## Konfiguracja [#set-it-up]
 
-Na stronie KSeF w Zarządzaniu administrator przesyła certyfikat (**Certyfikat i klucz (dwa pliki)** albo **Pakiet PKCS#12 (jeden plik)**) albo uzyskuje go akcją **Uzyskaj certyfikat KSeF**, wybiera **Środowisko** (Testowe, Demo albo Produkcyjne), włącza **Pobieraj faktury zakupowe z KSeF** z ustawieniem **Minuty między pobraniami** i ustawia **Tryb wystawiania offline**. Potem **Sprawdź połączenie** i **Aktywuj**, jak przy każdej [integracji](/docs/pl/opero/10-integracje/integracje-wprowadzenie#connect-an-integration). Firma musi mieć uzupełniony adres w **Ustawieniach firmy**.
+Podłączenie KSeF (certyfikat, środowisko, pobieranie faktur zakupowych, wystawianie offline), przygotowanie słowników, dodanie pozycji menu i reguł opisuje strona [Konfiguracja KSeF](/docs/pl/opero/10-integracje/konfiguracja-ksef).
 
 ## Powiązane [#related]
 
@@ -91,3 +91,5 @@ Na stronie KSeF w Zarządzaniu administrator przesyła certyfikat (**Certyfikat 
 - [Integracje](/docs/pl/opero/10-integracje/integracje-wprowadzenie)
 - [Menu własne](/docs/pl/opero/03-poruszanie-sie-po-systemie/menu-wlasne)
 - [Reguły: wprowadzenie](/docs/pl/opero/07-automatyzacja/reguly-wprowadzenie)
+- [Konfiguracja KSeF](/docs/pl/opero/10-integracje/konfiguracja-ksef)
+- [Konfiguracja menu](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-menu)

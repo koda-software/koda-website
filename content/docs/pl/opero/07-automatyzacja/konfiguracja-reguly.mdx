@@ -1,0 +1,162 @@
+---
+title: "Konfiguracja reguły"
+description: "Jak administrator tworzy regułę w Zarządzanie → Reguły: wybiera wyzwalacz, dodaje i łączy kroki, korzysta z danych wcześniejszych kroków i poświadczeń, a potem aktywuje regułę i wybiera firmy, w których działa."
+---
+
+Reguła sama wykonuje kroki, gdy zadziała jej wyzwalacz. Ta strona jest dla administratorów: pokazuje, jak utworzyć regułę w **Zarządzaniu**, ustawić wyzwalacz i kroki, przekazywać dane między krokami i włączyć regułę dla właściwych firm. Testowanie reguły przed aktywacją opisuje strona [Testowanie i diagnostyka reguł](/docs/pl/opero/07-automatyzacja/testowanie-regul).
+
+## Zanim zaczniesz [#before-you-start]
+
+| Potrzebujesz | Do czego |
+| --- | --- |
+| Modułu **Reguły** | Ekranów reguł. Bez niego pozycja **Reguły** ma w menu kłódkę. |
+| `org.rules.read` | Otwierania listy i reguły. |
+| `org.rules.create` | Przycisku **Utwórz** na liście. |
+| `org.rules.update` | Zmieniania i zapisywania reguły. |
+| `org.rules.execute` | **Uruchom** (test i uruchomienie naprawdę). |
+| `org.rules.delete` | **Usuń regułę**. |
+
+Kto może edytować regułę, ma dostęp do wszystkich danych firm, w których ona działa: reguła działa z uprawnieniami organizacji, a nie osoby, która ją edytuje.
+
+## Gdzie to znaleźć [#where-to-find-it]
+
+**Zarządzanie** → **Konfiguracja** → **Logika** → **Reguły** (`/manage/<orgId>/rules`). Kliknij regułę, aby otworzyć jej edytor (`/manage/<orgId>/rules/<id>`). Edytor ma trzy sekcje:
+
+| Sekcja | Co zawiera |
+| --- | --- |
+| **Szczegóły** („Nazwa, kategoria i status”) | **Nazwa**, **Kategoria**, **Opis** i przełącznik **Aktywny**. |
+| **Przebieg** („Wyzwalacz i kroki”) | Kanwę z wyzwalaczem i krokami. |
+| **Wykonania** („Poprzednie uruchomienia”) | Poprzednie przebiegi; zobacz [Testowanie i diagnostyka reguł](/docs/pl/opero/07-automatyzacja/testowanie-regul#read-past-runs). |
+
+Pasek na dole ma **Zapisz zmiany** i **Uruchom**. Menu **⋯** w nagłówku ma **Historię zmian**, **Zarządzaj dostępem**, **Wydajność** i **Usuń regułę**.
+
+![Edytor reguły: lista sekcji i sekcja Szczegóły z nazwą, kategorią, opisem i przełącznikiem Aktywny](/docs/_assets/opero/07-automatyzacja/rule-editor-overview.pl.webp)
+
+## Tworzenie reguły [#create-a-rule]
+
+<Steps>
+<Step>
+### Otwórz okno [#open-the-dialog]
+
+Na liście **Reguły** naciśnij **Utwórz**. Otwiera się okno **Utwórz regułę**: „Nadaj regule nazwę. Po utworzeniu możesz skonfigurować wyzwalacz i kroki.”
+</Step>
+<Step>
+### Nazwij ją [#name-it]
+
+Wpisz **Nazwę** (wymagana), wybierz **Kategorię** i w razie potrzeby dodaj **Opis**. Naciśnij **Utwórz**.
+</Step>
+<Step>
+### Kontynuuj w edytorze [#continue-in-the-editor]
+
+Otwiera się edytor nowej reguły. Reguła powstaje jako nieaktywna, więc nie działa, dopóki jej nie włączysz.
+</Step>
+</Steps>
+
+## Wybór wyzwalacza [#choose-the-trigger]
+
+<Steps>
+<Step>
+W sekcji **Przebieg** kliknij węzeł wyzwalacza („Wybierz wyzwalacz”). Okno **Wybierz wyzwalacz** pokazuje wyzwalacze w grupach; wpisz tekst w polu wyszukiwania, aby zawęzić listę.
+</Step>
+<Step>
+Wybierz wyzwalacz. Otwierają się jego ustawienia: na przykład obiekt i **Formularz** dla **Rekord utworzony**, **Które aktualizacje uruchamiają tę regułę** dla **Rekord zaktualizowany**, **Proces** i **Filtr przejścia** dla **Przejście workflow wykonane** albo **Wyrażenie cron** z **Presetami** dla **Zadanie cron**.
+</Step>
+<Step>
+Aby później użyć innego wyzwalacza, kliknij węzeł wyzwalacza i wybierz **Zmień wyzwalacz**.
+</Step>
+</Steps>
+
+Na co reaguje każdy wyzwalacz, opisuje strona [Wyzwalacze reguł](/docs/pl/opero/07-automatyzacja/wyzwalacze). Dwa wyzwalacze mają dodatkowe ustawienia:
+
+- **Ręczne uruchomienie**: w **Parametrach ręcznych** („Pytaj o te wartości przy każdym ręcznym uruchomieniu reguły.”) dodajesz wartości, które wypełnia osoba uruchamiająca regułę: tekst, liczbę, **Tak / nie**, **Pojedynczy wybór** albo **Wielokrotny wybór**. Reguła może mieć najwyżej 20 parametrów. Kroki odczytują je jako `trigger.parameters.<klucz>`. Zmiana klucza lub typu może zepsuć przyciski, procesy i reguły, które wywołują tę regułę.
+- **Odebrano webhook**: w **Adresach webhooka** tworzysz adres, który wywołuje inny system, po jednym na firmę albo jeden dla całej organizacji. Najpierw zapisz regułę z tym wyzwalaczem. Każdy, kto zna adres, może go wywołać, więc zachowaj go w tajemnicy.
+
+## Dodawanie i łączenie kroków [#add-and-connect-steps]
+
+<Steps>
+<Step>
+### Dodaj krok [#add-a-step]
+
+Naciśnij **Dodaj krok** na kanwie. Okno **Wybierz typ kroku** pokazuje kroki w grupach (Dane, Pliki, Logika, Powiadomienia, Integracje, Sterowanie przepływem). Wybierz jeden. Pierwszy dodany krok łączy się z wyzwalaczem sam.
+</Step>
+<Step>
+### Połącz go [#connect-it]
+
+Przeciągnij z punktu wyjścia poprzedniego kroku (albo wyzwalacza) do nowego kroku. **Warunek**, **Przełącznik** i **Pętla** mają po jednym wyjściu na gałąź, na przykład **prawda** i **fałsz**; połącz każdą gałąź z krokami, które mają po niej nastąpić. Krok, do którego nic nie prowadzi, ma oznaczenie **Nigdy się nie wykona**.
+</Step>
+<Step>
+### Ustaw go [#set-it-up]
+
+Kliknij krok. Otwierają się jego ustawienia z **Nazwą kroku** na górze i sekcjami potrzebnymi temu krokowi, np. **Cel**, **Treść**, **Opcje** albo **Parametry**. Zamknij je przyciskiem **Gotowe**.
+</Step>
+<Step>
+### Obsłuż błędy (opcjonalnie) [#handle-errors-optional]
+
+Połącz wyjście **Błąd** kroku z krokami, które mają się wykonać, gdy ten krok się nie powiedzie.
+</Step>
+</Steps>
+
+**Automatyczny układ** porządkuje diagram. Pełną listę kroków opisuje strona [Kroki reguły](/docs/pl/opero/07-automatyzacja/akcje).
+
+![Ustawienia kroku Wygeneruj dokument: szablon i dane szablonu po lewej, nazwa wyniku i panel Dane wejściowe z dostępnymi zmiennymi po prawej](/docs/_assets/opero/07-automatyzacja/rule-step-settings.pl.webp)
+
+## Dane z wyzwalacza i wcześniejszych kroków [#use-data-from-the-trigger-and-earlier-steps]
+
+Każdy przebieg zaczyna się od danych wyzwalacza i zbiera wyniki kroków, przez które przechodzi. Pokazują je ustawienia kroku:
+
+- **Dane wejściowe** to dane, które ten krok może odczytać, pogrupowane według źródła: **Wyzwalacz** i kroki przed nim. Każda wartość ma przycisk, który ją kopiuje.
+- **Wynik** pokazuje, co produkuje sam krok. Wpisz nazwę w polu „Ten krok zapisuje swój wynik jako”; kolejne kroki odczytują wynik pod tą nazwą.
+
+Pola, które przyjmują wartości, przyjmują wyrażenia w podwójnych nawiasach klamrowych, na przykład `{{ trigger.data.id }}` albo `{{ query_result.rows[0].total }}`. Wartość jest wstawiana tak, jak jest, jeden raz: wyrażenie zapisane w samych danych nie jest obliczane ponownie.
+
+## Sekrety przez poświadczenie [#send-secrets-with-a-credential]
+
+Nigdy nie wpisuj klucza API w krok. W kroku **Wywołaj webhook** wybierz zapisany sekret w **Autoryzacja żądania** → **Poświadczenie**; wartość jest dodawana dopiero przy wysyłaniu żądania i nigdy nie trafia do danych ani historii reguły. Dla innego formatu nagłówka wpisz w wartość nagłówka lub w adres URL symbol `credentials.<klucz>.<pole>` w podwójnych nawiasach klamrowych. Poświadczenia są w **Zarządzanie** → **Organizacja** → **Poświadczenia**; zobacz [Poświadczenia](/docs/pl/opero/10-integracje/poswiadczenia).
+
+## Zapisywanie, aktywacja i wybór firm [#save-activate-and-choose-the-companies]
+
+<Steps>
+<Step>
+### Zapisz [#save]
+
+Naciśnij **Zapisz zmiany**. Pasek mówi, czego jeszcze brakuje, na przykład „Dodaj wyzwalacz, aby było jasne, kiedy reguła się uruchamia.” albo „Dodaj co najmniej jeden krok, aby reguła coś robiła.”
+</Step>
+<Step>
+### Przetestuj [#test]
+
+Zanim reguła zacznie działać na prawdziwych zdarzeniach, sprawdź ją przez **Uruchom** → **Test**. Zobacz [Testowanie i diagnostyka reguł](/docs/pl/opero/07-automatyzacja/testowanie-regul).
+</Step>
+<Step>
+### Aktywuj [#activate]
+
+W **Szczegółach** włącz **Aktywny** i zapisz. „Nieaktywne reguły są zapisane, ale nie uruchamiają się automatycznie.” Na liście akcje wiersza reguły mają też **Aktywuj** i **Wstrzymaj**.
+</Step>
+<Step>
+### Wybierz firmy [#choose-the-companies]
+
+Nowa reguła jest dostępna we **Wszystkich firmach**. Aby to ograniczyć, otwórz **⋯** → **Zarządzaj dostępem**, ustaw **Tryb udostępniania** na **Wybrane firmy** albo przełącznikiem firmy w **Gdzie jest dostępne** zrób wyjątek. Naciśnij **Zapisz przypisanie**. Reguła z wyzwalaczem **Zadanie cron** uruchamia się w każdym takcie raz w każdej firmie, w której jest dostępna.
+</Step>
+</Steps>
+
+## Uwagi i ograniczenia [#notes-and-limits]
+
+- Aktywna reguła reaguje na prawdziwe zdarzenia zaraz po zapisaniu, łącznie z e-mailami, webhookami i zmianami rekordów. Buduj ją i testuj jako nieaktywną.
+- Reguła działa tylko dla zdarzeń po aktywacji. Aby uruchomić ją dla istniejącego rekordu, użyj **Uruchom** → **Wykonaj regułę**.
+- Reguła, którą jej własne zmiany uruchomiłyby ponownie, zostaje pominięta (zapis **Pominięto**) zamiast się zapętlić. Reguły uruchamiające inne reguły zatrzymują się po 5 poziomach.
+- Gdy zostanie usunięte coś, czego reguła używa, na przykład pole albo wywoływana reguła, reguła trafia do **Kwarantanny** i przestaje działać; napraw ją i zapisz, aby znów ją aktywować.
+- **Usuń regułę** nie da się cofnąć. Aby zatrzymać regułę, która może się jeszcze przydać, wyłącz **Aktywny**.
+- Reguły zainstalowane przez rozszerzenie są tylko do odczytu.
+- Kroki z sekcji **Czas pracy**, na przykład **Sprawdź dzień roboczy** i **Dodaj czas roboczy**, liczą według kalendarza roboczego; zobacz [Kalendarze robocze](/docs/pl/opero/06-procesy-i-zadania/kalendarze-robocze).
+
+## Powiązane [#related]
+
+- [Reguły: wprowadzenie](/docs/pl/opero/07-automatyzacja/reguly-wprowadzenie)
+- [Wyzwalacze reguł](/docs/pl/opero/07-automatyzacja/wyzwalacze)
+- [Kroki reguły](/docs/pl/opero/07-automatyzacja/akcje)
+- [Testowanie i diagnostyka reguł](/docs/pl/opero/07-automatyzacja/testowanie-regul)
+- [Skrypty i kod](/docs/pl/opero/07-automatyzacja/skrypty-wlasne)
+- [Poświadczenia](/docs/pl/opero/10-integracje/poswiadczenia)
+- [Konfiguracja szablonów dokumentów](/docs/pl/opero/08-raporty-i-dokumenty/konfiguracja-szablonow-dokumentow)
+- [Szablony i układy e-mail](/docs/pl/opero/08-raporty-i-dokumenty/szablony-e-mail)
+- [Firmy i zasoby](/docs/pl/opero/11-konto-i-dostep/firmy-i-zasoby)
+- [Kalendarze robocze](/docs/pl/opero/06-procesy-i-zadania/kalendarze-robocze)

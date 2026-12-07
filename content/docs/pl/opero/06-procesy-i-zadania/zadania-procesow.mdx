@@ -1,0 +1,87 @@
+---
+title: "Lista zadań procesów"
+description: "Lista zadań procesów administratora w Zarządzaniu: wszystkie zadania procesów firmy domyślnej organizacji, z filtrami, otwieraniem rekordu, Przekaż i Konfiguruj proces."
+---
+
+Ta strona jest dla administratorów organizacji. **Lista zadań procesów** pokazuje wszystkie zadania procesów firmy, niezależnie od tego, kto je ma: osoby, role czy nikt. Z niej otwierasz rekord, przekazujesz zadanie i przechodzisz do ustawień procesu. Członkowie widzą tylko własne zadania w [Moich zadaniach](/docs/pl/opero/06-procesy-i-zadania/moje-zadania).
+
+## Zanim zaczniesz [#before-you-start]
+
+| Potrzebujesz | Do czego |
+| --- | --- |
+| Modułu **Procesy** | Ekranu. Gdy plan go nie obejmuje, element menu ma kłódkę. |
+| `org.workflows.update` | Karty **Lista zadań**. Bez niego karta jest ukryta, a jej adres odpowiada „nie znaleziono”. |
+
+## Gdzie to znaleźć [#where-to-find-it]
+
+**Zarządzanie** → **Konfiguracja** → **Logika** → **Procesy** → karta **Lista zadań** (`/manage/<orgId>/workflows/tasks`). Strona ma tytuł **Lista zadań procesów**: „Przeglądaj i przekazuj zadania procesów dostępne dla Ciebie w aktywnej firmie.”
+
+Lista pokazuje zadania firmy domyślnej organizacji; gdy żadna firma nie jest oznaczona jako domyślna, pokazuje zadania firmy, w której pracujesz.
+
+![Lista zadań procesów z wybraną zakładką Lista zadań: otwarte zadania z rekordem, procesem, etapem, statusem i przypisaniem](/docs/_assets/opero/06-procesy-i-zadania/workflow-task-list.pl.webp)
+
+## Co pokazuje lista [#what-the-list-shows]
+
+| Kolumna | Co pokazuje |
+| --- | --- |
+| **Zadanie** | Tytuł zadania: **Tytuł zadania** etapu albo nazwa etapu. |
+| **Rekord** | Rekord, którego dotyczy zadanie. |
+| **Proces** | Nazwa procesu. |
+| **Etap** | Etap, na którym jest rekord. |
+| **Status** | **Otwarte**, **Ukończone** albo **Anulowane**. |
+| **Przypisanie** | Osoba albo rola, która ma zadanie, albo nikt. |
+| **Termin** | **Po terminie**, **Termin dzisiaj**, data terminu albo **Brak terminu**. |
+| **Otwarto** | Kiedy zadanie zostało otwarte. |
+
+Możesz też pokazać kolumny **Ukończono** i **Utworzono**. Każda kolumna ma filtr pod nagłówkiem, na przykład **Wszystkie statusy zadań**, **Wszystkie typy rekordów** (**Faktura sprzedaży**, **Faktura kosztowa**, **Kontrahent**, **Rekord własny**) i **Dowolne przypisanie**. Pasek narzędzi ma te same **Filtr**, **Wyświetlanie** i **Układy** co inne listy; zobacz [Lista, podgląd, tablica i kalendarz](/docs/pl/opero/04-listy-rekordow/widoki-listy).
+
+## Praca z zadaniem [#work-with-a-task]
+
+- **Otwarcie rekordu**: kliknij wiersz. Rekord otwiera się w obszarze roboczym firmy, gdzie wykonasz przejście w panelu bocznym.
+- **Przekaż**: w akcjach wiersza otwartego zadania. Zobacz niżej.
+- **Konfiguruj proces**: w akcjach wiersza. Otwiera proces w edytorze; zobacz [Konfiguracja procesu](/docs/pl/opero/06-procesy-i-zadania/projektowanie-procesu).
+
+## Przekazanie zadania [#reassign-a-task]
+
+<Steps>
+<Step>
+### Otwórz okno [#open-the-dialog]
+
+W wierszu zadania wybierz **Przekaż**. Otwiera się okno **Przekaż zadanie**.
+</Step>
+<Step>
+### Wybierz nowe przypisanie [#pick-the-new-assignee]
+
+W polu **Nowe przypisanie** wybierz osoby albo role.
+</Step>
+<Step>
+### Potwierdź [#confirm]
+
+Naciśnij **Przekaż**. Zobaczysz „Zadanie przekazane.” Rekord zostaje na tym samym etapie.
+</Step>
+</Steps>
+
+![Okno Przekaż zadanie z otwartą listą Nowe przypisanie, pokazującą członków i role](/docs/_assets/opero/06-procesy-i-zadania/workflow-task-reassign.pl.webp)
+
+Lista zadań nie daje dodatkowego prawa do przekazywania. Obowiązuje ta sama zasada co wszędzie:
+
+- przypisane zadanie może przekazać osoba przypisana albo członek przypisanej roli, a każdy, gdy etap ma włączone **Osoby z dostępem do zmiany przypisania mogą przekazać zadanie**;
+- zadanie bez przypisania może przypisać każdy, kto może edytować rekord na tym etapie;
+- nowe przypisanie musi mieścić się w ustawieniu etapu **Kto może być przypisany**.
+
+W przeciwnym razie zobaczysz „Zmienić przypisanie może tylko obecnie przypisana osoba lub ktoś, kto może edytować ten etap.” Ustawienia **Przypisywanie** etapu zmienisz w edytorze procesu; zobacz [Konfiguracja procesu](/docs/pl/opero/06-procesy-i-zadania/projektowanie-procesu#stage-settings).
+
+## Uwagi [#notes]
+
+- Przekazać można tylko zadania **Otwarte** („To zadanie nie jest już otwarte, więc nie można zmienić przypisania.”).
+- Opero nie ma zastępstw. Gdy ktoś jest nieobecny, przekaż jego zadania albo przypisz etap do roli, aby mógł działać każdy jej członek. Gdy ktoś odchodzi, przy dezaktywacji albo usunięciu można przekazać całą jego otwartą pracę innej osobie; zobacz [Członkowie i zaproszenia](/docs/pl/opero/11-konto-i-dostep/czlonkowie#deactivate-or-remove-a-member).
+- Terminy liczone są w dniach kalendarzowych z ustawienia **Termin wykonania** etapu. Są tylko przypomnieniem.
+
+## Powiązane [#related]
+
+- [Moje zadania](/docs/pl/opero/06-procesy-i-zadania/moje-zadania)
+- [Przypisania i akceptacje](/docs/pl/opero/06-procesy-i-zadania/przypisania-i-akceptacje)
+- [Konfiguracja procesu](/docs/pl/opero/06-procesy-i-zadania/projektowanie-procesu)
+- [Procesy: wprowadzenie](/docs/pl/opero/06-procesy-i-zadania/procesy-wprowadzenie)
+- [Lista, podgląd, tablica i kalendarz](/docs/pl/opero/04-listy-rekordow/widoki-listy)
+- [Członkowie i zaproszenia](/docs/pl/opero/11-konto-i-dostep/czlonkowie)

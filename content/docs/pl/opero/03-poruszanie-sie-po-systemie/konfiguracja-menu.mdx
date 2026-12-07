@@ -1,0 +1,139 @@
+---
+title: "Konfiguracja menu"
+description: "Tworzenie menu paska bocznego w Zarządzanie → Konfiguracja → Interfejs → Menu: dla kogo jest, strony, wbudowane elementy, łącza internetowe i foldery, strona startowa, etykiety po angielsku i polsku, aktywacja oraz wybór, kto i w której firmie dostaje menu."
+---
+
+Menu to nawigacja w lewym pasku bocznym pulpitu. Budujesz je ze stron, wbudowanych ekranów, łączy internetowych i folderów, aktywujesz je i decydujesz, kto i w której firmie je dostaje. Ta strona prowadzi menu od utworzenia do paska bocznego.
+
+## Zanim zaczniesz [#before-you-start]
+
+| Potrzebujesz | Do czego |
+| --- | --- |
+| `org.menus.read` | Widoku **Menu** i otwierania menu. |
+| `org.menus.create` | **Nowe menu**. |
+| `org.menus.update` | **Zapisz zmiany**, statusu **Aktywny** / **Nieaktywny** i **Zarządzaj dostępem**. |
+| `org.menus.delete` | **Archiwizuj menu**. |
+| Opublikowanych stron | Pozycja **Strona** oferuje tylko strony, które można umieścić w menu. Zobacz [Konfiguracja stron](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-stron). |
+
+Menu nie ma własnego modułu. Wbudowany element jest oferowany tylko wtedy, gdy jego moduł jest dostępny (zobacz [Wbudowane elementy](#built-in-items)).
+
+## Gdzie to znaleźć [#where-to-find-it]
+
+**Zarządzanie** → **Konfiguracja** → **Interfejs** → **Menu** (`/manage/<orgId>/menus`). Ekran ma tytuł **Zarządzanie menu**; pasek narzędzi filtruje listę według tego, dla kogo są menu. Menu otwiera się pod adresem `/manage/<orgId>/menus/<menuId>`.
+
+Na wbudowanym **Pulpicie** firmy bez menu prowadzi tu także przycisk **Skonfiguruj menu**.
+
+![Lista zarządzania menu z trzema menu zespołu, ich statusem i menu domyślnym oraz przyciskiem Nowe menu](/docs/_assets/opero/03-poruszanie-sie-po-systemie/menus-list.pl.webp)
+
+## Utwórz menu [#create-a-menu]
+
+<Steps>
+<Step>
+### Rozpocznij menu [#start-the-menu]
+
+Kliknij **Nowe menu**. Otwiera się ekran **Utwórz menu**: „Utwórz nieaktywne menu, a następnie aktywuj je, gdy nawigacja będzie gotowa.”
+</Step>
+<Step>
+### Wybierz, dla kogo jest [#choose-who-it-is-for]
+
+W polu **Dla kogo** wybierz **Twój zespół** (pasek boczny pulpitu), **Członkowie portalu** (portal klienta) albo **Twój zespół i członkowie portalu**. Nie można tego później zmienić.
+</Step>
+<Step>
+### Uzupełnij szczegóły menu [#fill-in-the-menu-details]
+
+W sekcji **Szczegóły menu** wpisz **Nazwę** (wymagana) i **Opis**. Włącz **Menu domyślne**, aby to menu było domyślnym menu organizacji; zastąpi ono obecne menu domyślne. Menu tylko dla **Członków portalu** nie może być domyślne.
+</Step>
+<Step>
+### Dodaj elementy [#add-the-items]
+
+W sekcji **Elementy nawigacji** kliknij **Dodaj element nawigacji** i wybierz rodzaj elementu. Zobacz [Dodaj elementy nawigacji](#add-navigation-items).
+</Step>
+<Step>
+### Utwórz [#create]
+
+Kliknij **Utwórz**. Menu zostaje zapisane jako **Nieaktywny** i otwiera się jego strona.
+</Step>
+</Steps>
+
+## Dodaj elementy nawigacji [#add-navigation-items]
+
+**Dodaj element nawigacji** oferuje cztery rodzaje:
+
+| Rodzaj | Co otwiera | Co ustawiasz |
+| --- | --- | --- |
+| **Strona** | Stronę zbudowaną w **Stronach**. | **Wybierz stronę**. Etykieta i ikona pochodzą ze strony; **Nadpisanie etykiety (angielski)**, **Nadpisanie etykiety (polski)** i **Nadpisanie ikony** je zastępują. |
+| **Wbudowany element menu** | Ekran samego Opero. | **Wybierz wbudowany element menu**. Etykieta i ikona pochodzą z elementu, chyba że je nadpiszesz. |
+| **Łącze internetowe** | Adres w Opero albo poza nim. | **Docelowy adres URL** (ścieżka w aplikacji, np. `/dashboard/...`, albo adres `http(s)://`), **Otwórz link w nowej karcie**, **Etykieta (angielski)**, **Etykieta (polski)**, **Ikona menu**. |
+| **Folder** | Nic; grupuje elementy i rozwija się lub zwija. | **Etykieta (angielski)**, **Etykieta (polski)**, **Ikona menu**. |
+
+Każdy element potrzebuje co najmniej jednej niepustej etykiety. Kliknij element w drzewie, aby edytować go w oknie dialogowym; przycisk kosza w oknie usuwa element. Przeciągaj elementy, aby zmienić kolejność albo przenieść je do folderu; przyciski wstawiania między elementami dodają nowy element w tym miejscu. **Podgląd menu** pokazuje efekt.
+
+Menu mieści najwyżej 200 elementów, z folderami zagnieżdżonymi do trzech poziomów („Menu może zawierać maksymalnie 200 elementów i trzy poziomy zagnieżdżenia folderów.”).
+
+„Pozostaw nadpisania puste, aby korzystać ze zmian w źródle”: gdy zmienisz nazwę strony, element Strona bez nadpisania pokaże nową nazwę. **Resetuj nadpisania etykiet** i **Resetuj nadpisanie ikony** przywracają wartości ze źródła.
+
+![Okno edycji elementu menu typu Strona z wyborem strony, ikoną menu, nadpisaniami etykiety po angielsku i polsku oraz przełącznikiem Strona startowa](/docs/_assets/opero/03-poruszanie-sie-po-systemie/menu-item-dialog.pl.webp)
+
+### Wbudowane elementy [#built-in-items]
+
+| Wbudowany element | Dostępny, gdy |
+| --- | --- |
+| **Moje zadania** | Zawsze. |
+| **Skrzynka odbiorcza** ([Klient e-mail](/docs/pl/opero/09-moduly-gotowe/klient-e-mail)) | Moduł **Klient e-mail** jest dostępny. |
+| **Helpdesk**, **Moje zgłoszenia** ([Helpdesk](/docs/pl/opero/09-moduly-gotowe/helpdesk)) | Moduł **Helpdesk** jest dostępny. |
+| **Faktury z KSeF** | **Księgowość** jest dostępna, faktury kosztowe są włączone, a KSeF jest przyznany organizacji. |
+| **Zablokowane wysyłki KSeF** | **Księgowość** jest dostępna, faktury sprzedaży są włączone, a KSeF jest przyznany organizacji. |
+
+Menu dla członków portalu oferuje zamiast nich własne wbudowane elementy: **Moje zgłoszenia**, **Nowe zgłoszenie** (helpdesk) i **Moje konto**. Menu dla zespołu i członków portalu nie zawiera wbudowanych elementów.
+
+Na pasku bocznym wbudowany element znika, gdy jego moduł przestaje być dostępny w firmie. Elementy helpdesku i KSeF są też ukryte przed członkami bez odpowiedniego uprawnienia.
+
+## Ustaw stronę startową [#set-the-home-page]
+
+Jeden element może być **Stroną startową**: „Otwórz ten element jako pierwszy, gdy ktoś wchodzi do przestrzeni roboczej lub portalu.” Włącz **Strona startowa** w oknie elementu. Stroną startową może być element Strona, Wbudowany element menu i Łącze internetowe do adresu w Opero; folder ani adres zewnętrzny nie mogą nią być („Ten element nie może być punktem wejścia.”). Bez strony startowej pulpit otwiera wbudowany **Pulpit**.
+
+## Zapisz i aktywuj [#save-and-activate]
+
+1. Kliknij **Zapisz zmiany** na pasku u dołu. Całe menu zapisuje się naraz; do tego czasu widać „Niezapisane zmiany menu”.
+2. Otwórz status obok tytułu i wybierz **Aktywny**. Nieaktywne menu nie wyświetla się nigdzie: „To menu jest nieaktywne, więc na razie nigdzie się nie wyświetla. Aktywuj je, aby pojawiło się na pasku bocznym lub w portalu.”
+3. Kliknij **Otwórz pulpit**, aby sprawdzić pasek boczny na pulpicie.
+
+Gdy ktoś inny zapisał menu po jego otwarciu, Opero pokazuje „Dostępna jest nowsza wersja” i zachowuje Twój szkic; przed kontynuowaniem kliknij **Wczytaj najnowszą wersję**.
+
+## Wybierz, kto dostaje menu [#choose-who-gets-the-menu]
+
+Dla menu, które widzi Twój zespół (**Twój zespół** albo **Twój zespół i członkowie portalu**), otwórz menu ⋯ obok tytułu i wybierz **Zarządzaj dostępem**:
+
+| Ustawienie | Opcje |
+| --- | --- |
+| **Odbiorcy** | **Wszyscy członkowie firmy** albo **Wybrane role i osoby** z przyciskami **Dodaj rolę** i **Dodaj osobę**. |
+| **Gdzie jest dostępne** | **Wszystkie firmy** albo **Wybrane firmy**; przełącznik firmy tworzy wyjątek. |
+
+W każdej firmie każda osoba widzi dokładnie jedno menu. Opero wybiera spośród aktywnych menu dostępnych w tej firmie:
+
+1. menu, którego odbiorcy wskazują tę osobę bezpośrednio;
+2. w przeciwnym razie menu przypisane do jednej z jej ról;
+3. w przeciwnym razie menu dla **Wszystkich członków firmy**.
+
+Menu, które nie jest **Menu domyślnym**, wygrywa z domyślnym, więc menu domyślne jest rezerwą dla wszystkich, do których nie trafia żadne inne. Osoba, do której nie trafia żadne menu, widzi wbudowaną nawigację Opero.
+
+Menu dla **Członków portalu** nie ma **Zarządzaj dostępem**: portal wybiera swoje menu we własnych ustawieniach. Zobacz [Portal klienta](/docs/pl/opero/09-moduly-gotowe/portal-klienta).
+
+## Uwagi i ograniczenia [#notes-and-limits]
+
+- Menu nie nadaje dostępu. Element **Strona** wyświetla się także członkowi, który nie może otworzyć strony, a jej otwarcie pokazuje „nie znaleziono”. Nadaj stronie tych samych odbiorców i te same firmy co menu.
+- Strona musi być opublikowana i dostępna w firmie, aby się w niej otworzyć.
+- **Archiwizuj menu** usuwa menu z nawigacji firm. Tej operacji nie można cofnąć.
+- Menu, strony i inne elementy zainstalowane przez rozszerzenie są tylko do odczytu; strona usunięta razem z rozszerzeniem jest w edytorze oznaczona „Strona usunięta razem z rozszerzeniem”.
+
+## Powiązane [#related]
+
+- [Menu własne](/docs/pl/opero/03-poruszanie-sie-po-systemie/menu-wlasne)
+- [Konfiguracja stron](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-stron)
+- [Ekran pulpitu](/docs/pl/opero/02-pierwsze-kroki/orientacja-w-systemie)
+- [Firmy i zasoby](/docs/pl/opero/11-konto-i-dostep/firmy-i-zasoby)
+- [Konfiguracja ról](/docs/pl/opero/11-konto-i-dostep/konfiguracja-rol)
+- [Portal klienta](/docs/pl/opero/09-moduly-gotowe/portal-klienta)
+- [Konfiguracja KSeF](/docs/pl/opero/10-integracje/konfiguracja-ksef)
+- [Klient e-mail](/docs/pl/opero/09-moduly-gotowe/klient-e-mail)
+- [Helpdesk](/docs/pl/opero/09-moduly-gotowe/helpdesk)

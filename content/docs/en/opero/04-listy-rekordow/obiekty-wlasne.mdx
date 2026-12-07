@@ -9,7 +9,7 @@ An object defines a kind of record, such as a contract or an incoming letter, an
 
 | Term | What it is | Example |
 | --- | --- | --- |
-| **Custom module** | A group of related objects, built in **Manage** → **Configuration** → **Data** → **Custom Modules**. | "Kancelaria" |
+| **Custom module** | A group of related objects, built in **Manage** → **Configuration** → **Data** → **Custom Modules**; see [Set up custom modules and objects](/docs/en/opero/03-poruszanie-sie-po-systemie/konfiguracja-modulow-wlasnych). | "Kancelaria" |
 | **Object** | One kind of record and its fields. | "Pismo przychodzące" with fields Znak, Temat, Nadawca |
 | **Record** | One specific item of that kind. | Letter KP/2026/0004 |
 | **List** | A table of the object's records, placed as a block on a page. It stores nothing itself. | The "Pisma przychodzące" list on the Mailroom page |
@@ -41,7 +41,7 @@ Three settings of the object decide it, together with your permissions:
 | Setting | Options | Effect |
 | --- | --- | --- |
 | **Record ownership** | **Each company has its own records** / **Shared by the organization** | Own records: a record belongs to the company it was created in; other companies never see it. Shared: one set of records for every company where the object is available. |
-| **Record visibility** | **All records of the object** / **Only records they own** | With own records only, you see the records you own. Administrators and the organization owner, roles with all permissions, the read-all audience, API tokens and automation always see everything. Anyone else also sees a record while they have an open workflow task on it. |
+| **Record visibility** | **Everyone sees every record** / **Only the people named** | With **Only the people named**, you see the records you own. Administrators and the organization owner, roles with all permissions, the read-all audience, API tokens and automation always see everything. Anyone else also sees a record while they have an open workflow task on it. |
 | **Availability** | **Active**, **Show in navigation** | An inactive object is retired without deleting its records. With **Show in navigation** off, the object leaves menus and object lists; records and direct links keep working. |
 
 ## What you can do with a record
@@ -55,7 +55,7 @@ What you can change depends on the form and the workflow:
 
 ## Set it up
 
-An administrator builds modules and objects in **Manage** → **Configuration** → **Data** → **Custom Modules** (`/manage/<orgId>/dynamic-modules`, module `objects`, permission `org.customModules.read`, create and update to change them). After the object, the administrator sets up its forms, then a list in **Manage** → **Configuration** → **Interface** → **Lists**, a page with that list and a menu entry. Deleting an object also deletes its lists.
+An administrator builds modules and objects in **Manage** → **Configuration** → **Data** → **Custom Modules** (`/manage/<orgId>/dynamic-modules`, module `objects`, permission `org.customModules.read`, create and update to change them); see [Set up custom modules and objects](/docs/en/opero/03-poruszanie-sie-po-systemie/konfiguracja-modulow-wlasnych). After the object, the administrator sets up its forms, then a list in **Manage** → **Configuration** → **Interface** → **Lists** ([Set up lists](/docs/en/opero/04-listy-rekordow/konfiguracja-list)), a page with that list and a menu entry. Deleting an object also deletes its lists.
 
 ## Related
 
@@ -68,3 +68,5 @@ An administrator builds modules and objects in **Manage** → **Configuration** 
 - [Relation fields](/docs/en/opero/05-rekordy/pola-referencyjne)
 - [Roles and permissions](/docs/en/opero/11-konto-i-dostep/role-i-uprawnienia)
 - [Working across companies](/docs/en/opero/11-konto-i-dostep/wielofirmowosc)
+- [Set up custom modules and objects](/docs/en/opero/03-poruszanie-sie-po-systemie/konfiguracja-modulow-wlasnych)
+- [Set up lists](/docs/en/opero/04-listy-rekordow/konfiguracja-list)

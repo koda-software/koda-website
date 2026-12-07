@@ -9,7 +9,7 @@ The menu in the left sidebar is built by your organization's administrator, so i
 
 The menu is the navigation in the left sidebar of every workspace screen (`/dashboard/<company>/...`). When no menu is assigned to you, the sidebar shows Opero's built-in navigation instead; see [The workspace screen](/docs/en/opero/02-pierwsze-kroki/orientacja-w-systemie).
 
-Administrators build menus in **Manage** → **Configuration** → **Interface** → **Menus** (`/manage/<organization>/menus`), with the permission `org.menus.read` to view and `org.menus.update` to save changes.
+Administrators build menus in **Manage** → **Configuration** → **Interface** → **Menus** (`/manage/<organization>/menus`), with the permission `org.menus.read` to view and `org.menus.update` to save changes; see [Set up menus](/docs/en/opero/03-poruszanie-sie-po-systemie/konfiguracja-menu).
 
 ## What a menu item can be
 
@@ -18,7 +18,7 @@ A menu has four kinds of items:
 | Item | What it opens |
 | --- | --- |
 | **Page** | A page your administrator built from blocks: lists of records, reports, counters, calendars, forms, tasks. Record lists, contractors and invoices reach you this way. See [Custom pages](/docs/en/opero/03-poruszanie-sie-po-systemie/strony-wlasne). |
-| **Built-in item** | A screen of Opero itself: **My tasks**, **Inbox** (the e-mail client), **Helpdesk**, **My tickets**, **Invoices from KSeF** or **Stuck KSeF submissions**. |
+| **Built-in item** | A screen of Opero itself: **My tasks**, **Inbox** (the [e-mail client](/docs/en/opero/09-moduly-gotowe/klient-e-mail)), **Helpdesk**, **My tickets** (see [Helpdesk](/docs/en/opero/09-moduly-gotowe/helpdesk)), **Invoices from KSeF** or **Stuck KSeF submissions**. |
 | **Web link** | An address inside or outside Opero, for example an intranet; it can open in a new tab. |
 | **Folder** | Groups other items. A folder opens no screen; pressing it expands or collapses its contents. |
 
@@ -49,11 +49,11 @@ A menu that is not the organization's **Default menu** wins over the default one
 The menu grants no permissions and takes none away. Roles and permissions decide what you can open.
 
 - **Built-in items** are hidden when their module is not available in the company, and some (helpdesk, KSeF) also when you lack the permission.
-- **Page items are not hidden** when you cannot open the page: pressing such an item shows a "not found" page. Tell your administrator when this happens, so they can remove the item from your menu or give you access to the page.
+- **Page items are not hidden** when you cannot open the page: pressing such an item shows a "not found" page. Tell your administrator when this happens, so they can remove the item from your menu or give you access to the page ([Set up menus](/docs/en/opero/03-poruszanie-sie-po-systemie/konfiguracja-menu)).
 
 ## Asking for a change
 
-Adding an item, renaming it or moving it to another folder is a change in **Manage** → **Configuration** → **Interface** → **Menus**, saved with **Save changes**, without any update of Opero. When you reach a screen you use every day by a roundabout route, ask your administrator for a menu item.
+Adding an item, renaming it or moving it to another folder is a change in **Manage** → **Configuration** → **Interface** → **Menus**, saved with **Save changes**, without any update of Opero. When you reach a screen you use every day by a roundabout route, tell your administrator: they can add a menu item for it; see [Set up menus](/docs/en/opero/03-poruszanie-sie-po-systemie/konfiguracja-menu).
 
 ## Related
 
@@ -63,3 +63,6 @@ Adding an item, renaming it or moving it to another folder is a change in **Mana
 - [Roles and permissions](/docs/en/opero/11-konto-i-dostep/role-i-uprawnienia)
 - [Working across companies](/docs/en/opero/11-konto-i-dostep/wielofirmowosc)
 - [Languages and content versions](/docs/en/opero/11-konto-i-dostep/jezyki-i-lokalizacja)
+- [Set up menus](/docs/en/opero/03-poruszanie-sie-po-systemie/konfiguracja-menu)
+- [E-mail client](/docs/en/opero/09-moduly-gotowe/klient-e-mail)
+- [Helpdesk](/docs/en/opero/09-moduly-gotowe/helpdesk)

@@ -1,0 +1,157 @@
+---
+title: "Konfiguracja księgowości"
+description: "Konfiguracja modułu Księgowość w Zarządzaniu: serie numeracji faktur, źródła pozycji rozliczeniowych, pola własne i formularze faktur, ustawienia modułu oraz polityka kursów walutowych każdej firmy."
+---
+
+Faktury sprzedaży, faktury kosztowe i katalog usług konfiguruje się w jednym miejscu: w module **Księgowość** w Zarządzaniu. Ta strona opisuje jego zakładki (numeracja faktur, źródła pozycji, pola własne, formularze i ustawienia) oraz politykę kursów walutowych, którą każda firma ustawia we własnych ustawieniach.
+
+## Zanim zaczniesz [#before-you-start]
+
+| Potrzebujesz | Do czego |
+| --- | --- |
+| Modułu **Księgowość** dostępnego w organizacji | Wszystkiego na tej stronie. Gdy plan go nie obejmuje, strona modułu pokazuje kłódkę i status „Wyłączono”. |
+| `org.modules.read` | Otwierania **Modułów** i strony modułu. |
+| `org.settings.update` | Zmiany ustawień na zakładce **Ustawienia**. |
+| `org.invoiceNumberTemplates.read`, `.create`, `.update`, `.delete` | Oglądania, tworzenia, edycji i archiwizacji serii numeracji. |
+| `org.billableSources.read`, `.create`, `.update` | Oglądania i edycji źródeł pozycji. Bez prawa edycji zakładka pokazuje „Możesz wyświetlać źródła pozycji rozliczeniowych, ale nie masz uprawnień do ich edycji.” |
+| `org.customFields.read` (oraz `.create`, `.update`, `.delete`) | Zakładki **Pola własne**. |
+| `company.accounting.exchangeRates.read` / `.manage` | Oglądania i zmiany polityki kursów walutowych firmy. |
+
+Czterech przełączników nie ma w Zarządzaniu: **faktury sprzedaży**, **faktury kosztowe**, **katalog usług** i **źródła pozycji rozliczeniowych** włącza i wyłącza dla organizacji operator instalacji. Gdy faktury sprzedaży są wyłączone, zakładka **Numeracja faktur** jest ukryta; gdy wyłączone są źródła pozycji, ukryta jest zakładka **Źródła pozycji**.
+
+## Gdzie to znaleźć [#where-to-find-it]
+
+**Zarządzanie** → **Moduły** → **Księgowość** (`/manage/<orgId>/modules/accounting`). Strona modułu ma zakładki:
+
+| Zakładka | Adres |
+| --- | --- |
+| **Ustawienia** | `/manage/<orgId>/modules/accounting` |
+| **Pola własne** | `/manage/<orgId>/modules/accounting/custom-fields` |
+| **Formularze** | `/manage/<orgId>/modules/accounting/layouts` |
+| **Źródła pozycji** | `/manage/<orgId>/modules/accounting/lines-source` |
+| **Numeracja faktur** | `/manage/<orgId>/modules/accounting/invoice-numbering` |
+
+Polityka kursów walutowych jest w obszarze firmy: menu użytkownika → **Ustawienia firmy** → **Ustawienia księgowe** (`/dashboard/<firma>/settings/accounting`).
+
+![Ustawienia modułu Księgowość: karty (Pola własne, Formularze, Źródła pozycji, Numeracja faktur, Ustawienia) i sekcja Rozliczenia](/docs/_assets/opero/09-moduly-gotowe/accounting-module-tabs.pl.webp)
+
+## Tworzenie serii numeracji [#create-a-numbering-series]
+
+Bez serii numeracji nie wystawisz faktury sprzedaży: faktura pokazuje „Nie skonfigurowano żadnej serii numeracji, więc tej faktury nie można wystawić.” Zwykłe faktury i korekty wymagają osobnych serii.
+
+<Steps>
+<Step>
+Otwórz **Numeracja faktur** i naciśnij **Utwórz**. Otworzy się strona **Nowa seria numeracji**.
+</Step>
+<Step>
+W sekcji **Podstawy** wypełnij **Nazwa** (widoczna przy wyborze serii na formularzu faktury; nigdy nie trafia do numeru), **Dostępna dla** (**Wszystkie firmy** albo jedna firma), **Typ faktury** i **Zasięg licznika**.
+</Step>
+<Step>
+W sekcji **Format numeru** sprawdź pola **Format numeru** i **Klucz licznika**. Przyciski **Reset co rok** i **Reset co miesiąc** pod **Kluczem licznika** wypełniają go za ciebie. Ustaw **Pierwszy numer** i **Krok**.
+</Step>
+<Step>
+W sekcji **Opcje** zdecyduj, czy to **Seria domyślna** i czy **Zezwól na numer ręczny**.
+</Step>
+<Step>
+Zapisz paskiem zapisu. Opero pokaże komunikat „Utworzono serię numeracji”.
+</Step>
+</Steps>
+
+| Pole | Co robi | Domyślnie |
+| --- | --- | --- |
+| **Dostępna dla** | Które firmy mogą wybrać tę serię. Nie można zmienić po utworzeniu serii. | **Wszystkie firmy** |
+| **Typ faktury** | **Faktura VAT**, **Faktura korygująca**, **Faktura zaliczkowa**, **Faktura rozliczeniowa**, **Korekta faktury zaliczkowej** albo **Korekta faktury rozliczeniowej**. Nie można zmienić po utworzeniu serii. | Faktura VAT |
+| **Zasięg licznika** | **Jeden dla całej organizacji**: jeden licznik wspólny dla wszystkich firm, właściwy, gdy wszystkie firmy rozliczają się pod jednym NIP-em. **Osobny dla każdej firmy**: każda firma ma własny licznik, więc ten sam numer może wystąpić w kilku firmach. | Jeden dla całej organizacji |
+| **Format numeru** | Numer, który otrzyma faktura. `{{ seq.number }}` to wartość z licznika; okres buduj z pól faktury, np. `{{ entity.issueYear }}`. | `FV/{{ seq.number }}/{{ entity.issueYear }}` dla faktury VAT (KOR, ZAL, ROZ, KOR_ZAL, KOR_ROZ dla pozostałych typów) |
+| **Klucz licznika** | Faktury, których klucz daje ten sam tekst, korzystają z jednego licznika. Rok w kluczu restartuje numerację każdego stycznia. | `sales-invoice/{{ entity.issueYear }}` |
+| **Pierwszy numer** | Pierwsza wartość, którą wyda nowy licznik. | 1 |
+| **Krok** | O ile licznik przesuwa się przy każdej wystawionej fakturze. | 1 |
+| **Seria domyślna** | Wybrana wstępnie na formularzu faktury sprzedaży. Najwyżej jedna domyślna na firmę. | Wyłączone |
+| **Zezwól na numer ręczny** | Pozwala wystawionej fakturze otrzymać numer podany przez wywołującego, do importu faktur już ponumerowanych. | Wyłączone |
+
+**Podgląd formatu** → **Podgląd** pokazuje przykładowy numer, niczego nie przydzielając.
+
+Edytor ostrzega, gdy:
+
+- format używa `now.*` (czasu zegarowego) zamiast okresu faktury;
+- seria resetuje się częściej, niż rozróżnia to format numeru, więc numery powtarzałyby się na początku każdego okresu;
+- wybierasz **Osobny dla każdej firmy** w organizacji z kilkoma firmami.
+
+Zmiana **Zasięgu licznika** albo **Klucza licznika** serii, która już wydała numery, pyta „Zrestartować numerację tej serii?” z przyciskiem **Zmień mimo to**: numeracja zacznie się od nowa i może powtórzyć numery użyte na wystawionych fakturach.
+
+Seria, która nie wydała żadnego numeru, zostaje usunięta; seria, która wydała, zostaje zamiast tego zarchiwizowana („Zarchiwizować tę serię numeracji?”). Zarchiwizowana seria znika z formularza faktury, ale zostaje na fakturach, które ponumerowała. **Pokaż zarchiwizowane** pokazuje zarchiwizowane serie; **Przywróć** przywraca serię.
+
+## Dodawanie źródła pozycji [#add-a-lines-source]
+
+Źródło pozycji udostępnia rekordy obiektu własnego albo wiersze zapytania SQL jako pozycje rozliczeniowe na fakturach sprzedaży. Zakładka ma tytuł **Konfiguracja źródeł pozycji rozliczeniowych**.
+
+<Steps>
+<Step>
+Otwórz **Źródła pozycji** i naciśnij **Utwórz**.
+</Step>
+<Step>
+W sekcji **Szczegóły źródła** wpisz **Nazwa źródła** i wybierz **Typ źródła**: **Własne obiekty modułu**, **Zapytanie do bazy danych** albo **Pozycje rekordu**. Typu nie można zmienić po utworzeniu źródła.
+</Step>
+<Step>
+W sekcji **Dane źródłowe** wybierz obiekt (**Wybierz obiekt**), zapytanie SQL (**Zapytanie SQL źródła**) albo, dla **Pozycji rekordu**, **Pole pozycji** i **Pole kontrahenta rekordu**. Dla zapytania wypełnij **Parametry domyślne**; dla obiektu dodaj warunki, aby uwzględnić tylko pasujące rekordy (bez warunków dostępny jest każdy rekord obiektu).
+</Step>
+<Step>
+W sekcji **Mapowanie pól rozliczeń** zmapuj źródło na pola pozycji: **Klucz pozycji źródłowej**, **Mapowana nazwa pozycji**, **Mapowana ilość**, **Mapowana jednostka**, **Mapowana cena netto jednostki**, **Mapowana waluta** oraz opcjonalne **Pozycja katalogu usług**, **Mapowany opis**, **Mapowany kontrahent** i **Referencja źródła**.
+</Step>
+<Step>
+Naciśnij **Uruchom podgląd**, aby sprawdzić wiersze na rzeczywistych danych, a potem zapisz paskiem zapisu.
+</Step>
+</Steps>
+
+Dla źródła z zapytaniem **Interwał odświeżania** ustala, jak często zapytanie uruchamia się ponownie (od 1 do 43200 minut, nie mniej niż minimum organizacji); zostaw puste, aby odświeżać tylko na żądanie przyciskiem **Odśwież pozycje**. **Limit podglądu źródła** to od 1 do 100 wierszy. **Archiwizuj źródło** ukrywa źródło na listach.
+
+Pozycje z **Pozycji rekordu** zachowują swoją walutę: faktura może użyć tylko pozycji zgodnych z jej kontrahentem i walutą, a ilości zarezerwowane i zafakturowane chronią przed podwójnym zafakturowaniem.
+
+## Pola własne i formularze [#custom-fields-and-forms]
+
+- **Pola własne** dodają własne pola do faktur sprzedaży i kosztowych. Przełącznik u góry wybiera typ rekordu (faktura sprzedaży albo kosztowa). Zobacz [Konfiguracja pól](/docs/pl/opero/05-rekordy/konfiguracja-pol).
+- **Formularze** zawierają układy formularzy faktur sprzedaży i kosztowych. Zobacz [Układanie formularza](/docs/pl/opero/05-rekordy/konfiguracja-ukladu-formularza).
+
+## Ustawienia modułu [#module-settings]
+
+Zakładka **Ustawienia** pokazuje ustawienia, które organizacja może zmienić. Zmienione ustawienie pokazuje pod polem wartość domyślną („Domyślnie: …”) i przycisk, który ją przywraca. Ustawienia tekstowe i liczbowe zapisujesz przyciskiem **Zapisz**; przełączniki i listy zapisują się od razu.
+
+| Ustawienie | Co robi | Domyślnie |
+| --- | --- | --- |
+| **Domyślny język wizualizacji faktury** | Język wybierany wstępnie dla nowych wizualizacji faktur (polski albo angielski). Wybór zapisuje się na każdej fakturze. | Polski |
+| **Walidacja pozycji do fakturowania** | Czy pozycja faktury sprzedaży musi pochodzić ze źródła rozliczeń: 0 wyłączona, 1 opcjonalna bez ostrzeżenia, 2 ostrzeżenie, ale fakturę można utworzyć, 3 wymagana dla faktur (blokuje utworzenie i wystawienie; polecenia są nadal dozwolone). | 1 |
+| **Walidacja katalogu usług** | Ta sama skala dla pozycji katalogu usług na pozycjach faktury. | 1 |
+| **Udostępnij rachunki organizacji podczas tworzenia faktury** | Pozwala autorom faktur wybrać aktywny rachunek bankowy organizacji w walucie faktury. | Wyłączone |
+| **Klucz metadanych mnożnika jednostek katalogu usług** | Klucz metadanych pozycji słownika jednostek z mnożnikiem jednostki. | `multiplier` |
+| **Klucz metadanych wartości stawki VAT** | Klucz metadanych pozycji słownika stawek VAT z liczbową stawką. | `vat_rate` |
+| **Słownik walut**, **Słownik stawek VAT**, **Słownik metod płatności** | Który słownik dostarcza waluty, stawki VAT i metody płatności. Wybierz własny słownik, aby zastąpić wbudowany. | Słowniki wbudowane |
+
+Słowniki edytujesz w **Zarządzanie** → **Konfiguracja** → **Dane** → **Słowniki**; zobacz [Słowniki](/docs/pl/opero/05-rekordy/slowniki). Dla KSeF pozycje stawek VAT i metod płatności potrzebują też kodów KSeF; zobacz [Konfiguracja KSeF](/docs/pl/opero/10-integracje/konfiguracja-ksef#prepare-the-dictionaries).
+
+## Polityka kursów walutowych firmy [#set-a-companys-exchange-rate-policy]
+
+Każda firma decyduje, skąd dokumenty w walucie obcej biorą kurs.
+
+<Steps>
+<Step>
+W obszarze firmy otwórz menu użytkownika → **Ustawienia firmy** → **Ustawienia księgowe**. Karta jest widoczna tylko wtedy, gdy księgowość jest dostępna, a ty możesz odczytać politykę.
+</Step>
+<Step>
+W sekcji **Polityka kursów walutowych** wybierz **Metoda kursu walutowego**: **NBP** albo **Obsługa ręczna**. Przy **NBP** zaznacz **Ustalaj kwalifikujące się kursy automatycznie**, aby kursy uzupełniały się z NBP.
+</Step>
+<Step>
+Ustaw **Obowiązuje od** i naciśnij **Zapisz politykę**.
+</Step>
+</Steps>
+
+Gdy metoda jest zablokowana, strona pokazuje „Metoda zablokowana do \{date\}” i do tego dnia metody nie można zmienić.
+
+## Powiązane [#related]
+
+- [Faktury sprzedaży](/docs/pl/opero/09-moduly-gotowe/faktury-sprzedazy)
+- [Faktury kosztowe](/docs/pl/opero/09-moduly-gotowe/faktury-kosztowe)
+- [Katalog usług](/docs/pl/opero/09-moduly-gotowe/katalog-uslug)
+- [Konfiguracja KSeF](/docs/pl/opero/10-integracje/konfiguracja-ksef)
+- [Słowniki](/docs/pl/opero/05-rekordy/slowniki)
+- [Konfiguracja pól](/docs/pl/opero/05-rekordy/konfiguracja-pol)
+- [Układanie formularza](/docs/pl/opero/05-rekordy/konfiguracja-ukladu-formularza)

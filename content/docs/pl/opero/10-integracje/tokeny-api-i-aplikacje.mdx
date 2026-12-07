@@ -1,0 +1,78 @@
+---
+title: "Tokeny API i połączone aplikacje"
+description: "Daj innemu systemowi albo asystentowi AI dostęp do Opero: twórz tokeny API firmy do REST API, łącz asystenta AI przez MCP w Konto → Połączone aplikacje, zatwierdzaj zgodę OAuth i odłączaj aplikacje."
+---
+
+Opero daje zewnętrznym programom dostęp na dwa sposoby. **Token API firmy** pozwala systemowi, np. programowi księgowemu albo skryptowi, wywoływać REST API Opero dla jednej firmy. **Połączona aplikacja**, np. asystent AI korzystający z MCP, działa w Opero w twoim imieniu, gdy się zalogujesz i ją zatwierdzisz, bez kopiowania tokenu. Ta strona opisuje oba sposoby i odbieranie dostępu.
+
+## Zanim zaczniesz [#before-you-start]
+
+| Potrzebujesz | Do czego |
+| --- | --- |
+| `company.apiTokens.update` w firmie | Tworzenia, edycji i unieważniania tokenów API tej firmy. Bez niego strona pokazuje „Nie masz uprawnień do zarządzania tokenami API firmy.” |
+| Zalogowanego konta Opero | Połączenia aplikacji z własnym kontem. |
+| Licencji, która pozwala na dostęp MCP | Połączenia asystenta AI. W przeciwnym razie **Połączone aplikacje** pokazują „Licencja nie zezwala obecnie na dostęp do MCP. Połączone aplikacje pozostają na liście, aby można je było odłączyć.” |
+
+## Gdzie to znaleźć [#where-to-find-it]
+
+| Co | Gdzie |
+| --- | --- |
+| Tokeny API firmy | Menu użytkownika → **Ustawienia firmy** → **Tokeny API firmy** → **Otwórz ustawienia** (`/dashboard/<firma>/settings/api-tokens`). W nawigacji ustawień firmy to **Tokeny API**. |
+| Połączone aplikacje | Menu użytkownika → **Konto** → **Połączone aplikacje** (`/dashboard/<firma>/account/connected-apps`). |
+| Tokeny członka (dla administratorów) | **Zarządzanie** → **Organizacja** → **Członkowie** → członek → **Bezpieczeństwo**. |
+
+## Tworzenie tokenu API firmy [#create-a-company-api-token]
+
+<Steps>
+<Step>
+Na stronie **Tokeny API firmy** naciśnij **Utwórz token**.
+</Step>
+<Step>
+Wpisz **Nazwa tokenu**, wybierz jego uprawnienia (co najmniej jedno) i ustaw **Wygasa za dni** albo wybierz **Nigdy nie wygasa**.
+</Step>
+<Step>
+Skopiuj token z okna: jest pokazywany tylko raz. Naciśnij **Kopiuj do schowka**, zapisz go w bezpiecznym miejscu, a potem naciśnij **Zapisałem**.
+</Step>
+</Steps>
+
+Token działa tylko z danymi firmy, w której go utworzono. Karta **Dane połączenia** pokazuje **Adres bazowy REST API**. Lista tokenów pokazuje **Ostatnie użycie** i datę w kolumnie **Wygaśnie**; **Edytuj token** zmienia token, a **Unieważnij** od razu go zatrzymuje (tej operacji nie można cofnąć).
+
+Jak wysłać token i wykonać pierwsze zapytanie, opisuje strona [Pierwsze kroki](/docs/pl/getting-started); operacje są w [dokumentacji API](/docs/pl/api).
+
+Token przestaje działać, gdy jego autor zostanie dezaktywowany w organizacji: zakładka **Bezpieczeństwo** członka w Zarządzaniu wymienia jego tokeny z komunikatem „Dezaktywacja tej osoby unieważni te tokeny.”
+
+Tokenowi API firmy można też dać dostęp do współdzielonej skrzynki; zobacz [Konta e-mail](/docs/pl/opero/10-integracje/konta-e-mail).
+
+## Łączenie asystenta AI [#connect-an-ai-assistant]
+
+<Steps>
+<Step>
+Otwórz **Konto** → **Połączone aplikacje**. Przy **Asystent AI** („Claude, Codex, Cursor i inni asystenci obsługujący MCP”) naciśnij **Połącz**.
+</Step>
+<Step>
+Okno **Połącz asystenta AI** pokazuje **Adres serwera MCP** i zakładkę dla każdego asystenta: **Claude.ai**, **Claude Code**, **Codex**, **Cursor**. Wykonaj kroki z zakładki swojego asystenta: dodaj adres jako własny konektor (Claude.ai), uruchom pokazane polecenie (Claude Code, Codex) albo dodaj wpis serwera (Cursor).
+</Step>
+<Step>
+Gdy asystent otworzy Opero w przeglądarce, zaloguj się. Strona **Autoryzuj \{app\}** pokazuje, co dostaje aplikacja: **Pełny dostęp do konta** („Działa w Twoim imieniu, z Twoimi uprawnieniami”) i **Dostęp do organizacji** (twoje organizacje; dostęp obejmie też organizacje, do których dołączysz później). Naciśnij **Autoryzuj \{app\}**, aby zatwierdzić, albo **Anuluj**.
+</Step>
+</Steps>
+
+Aplikacja oznaczona **Niezweryfikowana** pokazuje „Kontynuuj tylko, jeśli to połączenie zostało uruchomione przez Ciebie.” Autoryzuj tylko połączenie, które sam uruchomiłeś.
+
+![Okno Połącz asystenta AI z adresem serwera MCP i kartami Claude.ai, Claude Code, Codex i Cursor](/docs/_assets/opero/10-integracje/connect-ai-assistant.pl.webp)
+
+## Zarządzanie połączonymi aplikacjami [#manage-connected-apps]
+
+**Połączone aplikacje** wymieniają **Aplikacje z dostępem do Opero**; po otwarciu aplikacji widać **Data połączenia**, **Ostatnio używana** i **Dostęp wygasa**. Strona pokazuje też twoje połączenia z innymi usługami, które przesyłają dane do Opero. Tylko ty widzisz i zmieniasz te połączenia.
+
+Aby odebrać dostęp, otwórz aplikację, naciśnij **Odłącz** i potwierdź. Aplikacja natychmiast traci dostęp do Opero; możesz połączyć ją ponownie w dowolnym momencie.
+
+Asystent działa z twoimi uprawnieniami, więc może w Opero tylko to, co ty.
+
+## Powiązane [#related]
+
+- [Pierwsze kroki](/docs/pl/getting-started)
+- [Konto użytkownika i profil](/docs/pl/opero/11-konto-i-dostep/uzytkownicy-i-konta)
+- [Integracje](/docs/pl/opero/10-integracje/integracje-wprowadzenie)
+- [Konta e-mail](/docs/pl/opero/10-integracje/konta-e-mail)
+- [Role i uprawnienia](/docs/pl/opero/11-konto-i-dostep/role-i-uprawnienia)

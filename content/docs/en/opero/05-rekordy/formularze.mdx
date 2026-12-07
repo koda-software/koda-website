@@ -9,7 +9,7 @@ A form is how an object's records are shown and filled in. It decides whether yo
 
 - On a record page you work in a form; its name is in the side panel under **Details** → **Form**. When more than one form is available to you, the **Form** picker appears on the record page.
 - A public form opens at `/forms/<token>`, without signing in.
-- Administrators manage forms in **Manage** → **Configuration** → **Custom Modules** → module → object → **Forms** tab (`/manage/<orgId>/dynamic-modules/<module>/objects/<object>`). Opening the tab needs the organization permission `org.customModules.read`, changing a form `org.customModules.update`.
+- Administrators manage forms in **Manage** → **Configuration** → **Data** → **Custom Modules** → module → object → **Forms** tab (`/manage/<orgId>/dynamic-modules/<module>/objects/<object>`). Opening the tab needs the organization permission `org.customModules.read`, changing a form `org.customModules.update`. See [Set up object forms](/docs/en/opero/05-rekordy/konfiguracja-formularzy).
 
 ## Form types
 
@@ -71,11 +71,11 @@ The visitor sees "Thank you! Your submission has been received." or the form's o
 
 The record is created in the company chosen under **Submissions go to** (**Default company** unless the administrator picks another). When the form cannot be used, the page shows **This form is not available** or **Form not found** ("This form is no longer available or has been removed."). Document objects cannot have public forms, and a public form cannot hold relation tables.
 
-Portal users reach a form only through the form's portal access, on top of the object's portal access.
+Portal users reach a form only through the form's portal access, on top of the object's portal access; see [Customer portal](/docs/en/opero/09-moduly-gotowe/portal-klienta#objects-and-forms).
 
 ## For administrators
 
-The form page holds the form's settings (**Name**, **Supported types**, **Active**, **Public**, **Form Title**, **Description**) and its layout editor. The form's ⋯ menu has **Manage access**, **Access diagnostics**, **Copy public URL** and **Delete**. The object's ⋯ menu has **Default forms**. To arrange fields and blocks, see [Form layout](/docs/en/opero/05-rekordy/uklady-formularzy).
+The form page holds the form's settings (**Name**, **Supported types**, **Active**, **Public**, **Form Title**, **Description**) and its layout editor. The form's ⋯ menu has **Manage access**, **Access diagnostics**, **Copy public URL** and **Delete**. The object's ⋯ menu has **Default forms**. Each setting and dialog is described in [Set up object forms](/docs/en/opero/05-rekordy/konfiguracja-formularzy). To arrange fields and blocks, see [Arrange a form layout](/docs/en/opero/05-rekordy/konfiguracja-ukladu-formularza).
 
 ## Related
 
@@ -86,3 +86,5 @@ The form page holds the form's settings (**Name**, **Supported types**, **Active
 - [Scripts and code](/docs/en/opero/07-automatyzacja/skrypty-wlasne)
 - [Roles and permissions](/docs/en/opero/11-konto-i-dostep/role-i-uprawnienia)
 - [Custom objects](/docs/en/opero/04-listy-rekordow/obiekty-wlasne)
+- [Set up object forms](/docs/en/opero/05-rekordy/konfiguracja-formularzy)
+- [Arrange a form layout](/docs/en/opero/05-rekordy/konfiguracja-ukladu-formularza)

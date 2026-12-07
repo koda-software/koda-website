@@ -1,0 +1,125 @@
+---
+title: "Set up document templates"
+description: "How an administrator designs PDF templates in Manage → Document templates: template types, the editor with blocks and variables, shared header and footer partials, preview, drafts, publishing and versions, and generating PDFs with the rule step Generate document."
+---
+
+A document template is the design of a PDF that Opero fills with data: an invoice, a contract card, a letter. This page is for administrators: it covers creating a template, designing it, sharing a header and footer between templates, publishing, and producing PDFs with a rule. How generated PDFs reach users is on [PDF documents from templates](/docs/en/opero/08-raporty-i-dokumenty/szablony-dokumentow).
+
+## Before you start
+
+| You need | For |
+| --- | --- |
+| The **Documents** module | The templates screens. Without it, **Document templates** shows a padlock in the menu. |
+| `org.documentTemplates.read` | Seeing templates and their versions. |
+| `org.documentTemplates.create` | **Create** on the lists. |
+| `org.documentTemplates.update` | Editing and saving drafts, **Restore**. |
+| `org.documentTemplates.publish` | **Publish**. |
+| `org.documentTemplates.delete` | **Archive** on the list. |
+| PDF generation switched on for the installation | Rules that generate documents. The installation operator sets it. |
+
+## Where to find it
+
+**Manage** → **Configuration** → **Output** → **Document templates** (`/manage/<orgId>/document-templates`). The screen has two tabs:
+
+| Tab | What it lists |
+| --- | --- |
+| **Documents** | The templates, with **Type**, **Status** (**Draft**, **Active**, **Archived**) and **Default for type**. |
+| **Partials** (`?view=partials`) | Shared headers and footers. |
+
+A template opens in the editor at `/manage/<orgId>/document-templates/<id>`.
+
+## Template types
+
+| Type | Data it is filled with |
+| --- | --- |
+| **Sales invoice** | A sales invoice. |
+| **Cost invoice** | A cost invoice. |
+| **Generic** | The data a rule passes to it: a contract card, a letter, a report. |
+
+**Default for type** marks a template as the default of its type. Only one template per type can be the default; marking one clears the others.
+
+## Create a template
+
+<Steps>
+<Step>
+On the **Documents** tab, press **Create**. **New document template** opens: "Create metadata first, then author the draft in the editor."
+</Step>
+<Step>
+Fill in **Name**, **Description**, **Type** and, if this should be the default, tick **Default for type**. Press **Create**.
+</Step>
+<Step>
+Open the template from the list (row action **Edit**) to design it.
+</Step>
+</Steps>
+
+## Design the template
+
+The editor shows the page with a panel of blocks on the left and the properties of the selected block.
+
+- Blocks: drag blocks onto the page, for example **Heading**, **Paragraph**, **Image**, **Table**, **Data table**, **Data list**, **QR code**, **Signature**, **Divider** and **Page break**. Invoice templates also offer invoice blocks such as **Seller and buyer**, **Line items table** and **Totals summary**.
+- **Assets**: upload images (a logo, a stamp) with **Upload image** and insert them.
+- **Page settings**: margins, the default font and the fonts available in the template.
+
+Text and fields take variables in Liquid syntax, for example `{{ data.contract_number }}`. **Preview variables** has two tabs: **Available variables** lists what you may use for the template's type, and **Preview variables** sets sample values for the preview. "All variables that start with "data" are automatically detected and become required parameters in a rule step or manual document generation form."
+
+The header bar also has **Template JSON** (export or import the whole design), **Presets** ("Start from a reusable pdfme layout. Applying a preset replaces the current document content.") and **Preview PDF**, which renders the draft with the preview values.
+
+![Document template editor of Karta umowy: header bar with header, footer, JSON, presets, preview variables, version history and Preview PDF, the blocks rail, the page canvas and the Field List](/docs/_assets/opero/08-raporty-i-dokumenty/document-template-editor.en.webp)
+
+## Share a header and footer
+
+A partial is a header or footer that several templates share.
+
+<Steps>
+<Step>
+On the **Partials** tab, press **Create**. **New template partial** opens. Fill in **Name**, **Description** and **Type** (**Header** or **Footer**), and a **Document type** if it is meant for one type only. Press **Create**.
+</Step>
+<Step>
+Design the partial in its editor and **Publish** it.
+</Step>
+<Step>
+In a template's editor, pick the partial in **Header** or **Footer** (or **No header** / **No footer**). In **Page settings**, **Apply suggested spacing** keeps the content clear of the header and footer.
+</Step>
+</Steps>
+
+A partial must be published and active to appear in documents. Archiving a partial breaks the templates that use it until the partial is restored and published again.
+
+## Save, publish and restore versions
+
+- **Save draft** keeps your changes without affecting generated documents.
+- **Publish**: "The latest valid draft will become the current version." Only the published version is used to generate PDFs. Publishing checks the template strictly; the validation popover next to the buttons lists any issues.
+- **Version history** lists every version (**Current version**, **Draft version**, **Has validation errors**). **Restore as draft** copies an older version into the draft; publish it to use it again. The list row action **Version history** opens the same list as a page.
+- **Archive** (list row action): "Archived templates cannot be edited until restored." **Restore** makes it editable again, as a draft.
+
+## Generate PDFs with a rule
+
+A template produces files only through a rule. In [Set up a rule](/docs/en/opero/07-automatyzacja/konfiguracja-reguly), add the step **Generate document**:
+
+<Steps>
+<Step>
+In **Document Template**, choose the template. **Template Version** stays empty to use the published version.
+</Step>
+<Step>
+For an invoice template, set **Invoice ID**. For a **Generic** template, fill in **Template Data**: the step lists the fields the template requires (its `data` variables); values may use expressions such as `{{ trigger.data.id }}`.
+</Step>
+<Step>
+Keep the file: add **Attach file** to put it on the record, or pass it to **Send email** under **Attachments**. A generated file that is not attached or sent is not kept.
+</Step>
+</Steps>
+
+To let users generate a PDF on demand, give the rule the trigger **Manual** and add it to a list as an action of the type **Run a manual rule**. See [Set up lists](/docs/en/opero/04-listy-rekordow/konfiguracja-list).
+
+## Notes and limits
+
+- Only fonts from the editor's font list can be used.
+- An uploaded image that no saved draft uses is removed after 7 days. An image used by a saved version cannot be deleted.
+- **Print document** on a record does not use templates: it prints the screen.
+
+## Related
+
+- [PDF documents from templates](/docs/en/opero/08-raporty-i-dokumenty/szablony-dokumentow)
+- [Set up a rule](/docs/en/opero/07-automatyzacja/konfiguracja-reguly)
+- [Rule steps](/docs/en/opero/07-automatyzacja/akcje)
+- [E-mail templates and layouts](/docs/en/opero/08-raporty-i-dokumenty/szablony-e-mail)
+- [Set up lists](/docs/en/opero/04-listy-rekordow/konfiguracja-list)
+- [Drafts and publishing](/docs/en/opero/11-konto-i-dostep/wersje-robocze-i-publikacja)

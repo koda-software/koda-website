@@ -67,7 +67,7 @@ An action does one of three things:
 
 | Action type | What it does |
 | --- | --- |
-| **Run a manual rule** | Starts a rule with the selected rows. The rule runs as trusted automation, so it can do things your own permissions would not allow. |
+| **Run a manual rule** | Starts a rule with the selected rows. The rule runs as trusted automation, so it can do things your own permissions would not allow. See [Set up a rule](/docs/en/opero/07-automatyzacja/konfiguracja-reguly). |
 | **Run a custom script** | Runs a script in your browser. |
 | **Open a link** | Opens an address built from the row's values. The default link appears as an eye icon next to the row menu. |
 
@@ -75,9 +75,11 @@ An action runs either **Once for whole selection** or **For each row separately*
 
 Record lists offer the same rule, script and link actions in their row menu and on selected rows; see [Record list](/docs/en/opero/04-listy-rekordow/lista-rekordow#row-menu-and-row-actions).
 
+![Row menu of a record list with a rule action (Wygeneruj kartę umowy) above Edit and Delete](/docs/_assets/opero/04-listy-rekordow/list-row-action-menu.en.webp)
+
 ## Set it up
 
-An administrator builds SQL lists in **Manage** → **Configuration** → **Interface** → **SQL lists** (`/manage/<orgId>/sql-lists`, module `queries`, permissions `org.sqlLists.*`) on top of a saved query from **Manage** → **Configuration** → **Data** → **SQL queries**, and places the list on a page with an **SQL list** block. Only lists with the status **Active list** open. Because the list has no access of its own, restrict the page's audience when the rows are sensitive.
+An administrator builds SQL lists in **Manage** → **Configuration** → **Interface** → **SQL lists** (`/manage/<orgId>/sql-lists`, module `queries`, permissions `org.sqlLists.*`; see [Set up SQL lists](/docs/en/opero/04-listy-rekordow/konfiguracja-list-sql)) on top of a saved query from **Manage** → **Configuration** → **Data** → **SQL queries** (see [SQL queries](/docs/en/opero/04-listy-rekordow/zapytania-sql)), and places the list on a page with an **SQL list** block. Only lists with the status **Active list** open. Because the list has no access of its own, restrict the page's audience when the rows are sensitive.
 
 ## Related
 
@@ -86,3 +88,6 @@ An administrator builds SQL lists in **Manage** → **Configuration** → **Inte
 - [Custom pages](/docs/en/opero/03-poruszanie-sie-po-systemie/strony-wlasne)
 - [Rules: introduction](/docs/en/opero/07-automatyzacja/reguly-wprowadzenie)
 - [Scripts and code](/docs/en/opero/07-automatyzacja/skrypty-wlasne)
+- [Set up SQL lists](/docs/en/opero/04-listy-rekordow/konfiguracja-list-sql)
+- [SQL queries](/docs/en/opero/04-listy-rekordow/zapytania-sql)
+- [Set up a rule](/docs/en/opero/07-automatyzacja/konfiguracja-reguly)

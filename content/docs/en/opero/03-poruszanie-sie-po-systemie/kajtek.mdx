@@ -1,0 +1,93 @@
+---
+title: "Kajtek, the assistant"
+description: "Kajtek is the AI helper in Manage that answers how to set something up in Opero: where to open him, what he reads and can look up in your organization, links and reply buttons, feedback, conversations, the daily question limit and how to switch him off."
+---
+
+Kajtek is Opero's AI helper for the people who configure an organization. Ask him how to set something up, for example how to add an approval step to a workflow, and he answers with steps and links to the right screens of your organization. This page explains where he is, what he knows and the limits he works within.
+
+## Before you start
+
+| You need | For |
+| --- | --- |
+| Access to **Manage** | Kajtek appears only in Manage. Any organization member who can open Manage can ask him. |
+| AI assistance in your installation | Kajtek runs only when the installation provides AI assistance and has Kajtek switched on. Without it he does not appear. |
+| The setting **Kajtek assistant** on | Your organization can switch him off; see [Switch Kajtek off](#switch-kajtek-off). |
+
+## Where to find it
+
+In **Manage** (`/manage/<orgId>/...`), Kajtek's button (a paw) is in the top bar of every screen, next to search. Press it (**Open Kajtek**) to open the chat window on the right; press it again (**Close Kajtek**) to close it. He is not in the company workspace (`/dashboard/...`).
+
+![Kajtek's chat window over the Rules list with the greeting and the Try asking questions; the paw button in the top bar opens and closes it](/docs/_assets/opero/03-poruszanie-sie-po-systemie/kajtek-chat.en.webp)
+
+## Ask a question
+
+<Steps>
+<Step>
+### Open the chat
+
+Press **Open Kajtek**. A new chat shows his greeting and **Try asking** with example questions, such as "How do I add a new field to one of my objects?". Press one to ask it.
+</Step>
+<Step>
+### Type your question
+
+Type in **Ask Kajtek…** and press Enter (Shift+Enter starts a new line), or press **Send question**. A question is at most 4,000 characters.
+</Step>
+<Step>
+### Read the answer
+
+While he works, the chat shows what he is doing, for example "Kajtek is reading the docs…" or "Kajtek is sniffing through your setup…". The answer streams in: a one-sentence answer, then numbered steps.
+</Step>
+</Steps>
+
+He answers in the language of your interface. Ask on the screen you are asking about: Kajtek knows which page you have open, and on the editor of a rule, workflow, list, report, page, menu or document template, "this" in your question means the item open there.
+
+## What Kajtek knows
+
+| Source | What it gives him |
+| --- | --- |
+| Opero's guides | How Opero works in this version. His main source. |
+| This documentation | Concepts, end-user wording and pages to read more. |
+| Your organization | What already exists: forms, objects, lists, pages, menus, reports, rules, workflows and document templates, the modules switched on and your permissions. |
+
+Kajtek only reads. He never creates or changes anything; when you ask him to, he gives you the steps. He looks things up with **your** permissions: what you cannot read, he cannot see, and he tells you so instead of guessing. When a feature the answer needs is not switched on in your organization, he says so.
+
+When neither the guides, the documentation nor your organization cover a question, he says what he could not find and points you to your system administrator or Opero support. He declines questions that are not about Opero.
+
+## Links, code and reply buttons
+
+- **Links** appear as chips under the answer. A screen or an item of your organization opens in place; a documentation page opens in a new tab. Kajtek links only screens and pages his tools returned, so a link always leads somewhere real.
+- **Code** you need to type or paste is shown as a code card with **Copy code**.
+- **Reply buttons**: when he needs you to choose, he ends with a short question and buttons phrased as your reply. Pressing one sends it as your next question.
+
+## Rate an answer
+
+Under each answer, **Was this helpful?** offers **Helpful** and **Not helpful**. Your rating is stored with the answer.
+
+## Conversations
+
+- Each member's conversations are their own; nobody else sees them.
+- When you open Kajtek again, your latest conversation comes back. **New conversation** in the chat header starts over.
+- A conversation idle for 30 days is deleted. Asking in it then shows "This conversation has expired. Ask again and Kajtek will start a new one."
+
+## The daily limit
+
+Your organization can ask Kajtek a limited number of questions a day; the installation sets the number. The day follows the organization's time zone. When the limit is reached, the chat shows "Kajtek has answered all the questions your organization can ask today. He'll be back tomorrow!" and you cannot send until the next day.
+
+## Switch Kajtek off
+
+Kajtek is on by default. To switch him off for your organization, open **Manage** → **Modules** → **Kajtek AI assistant** and turn off **Kajtek assistant** ("Show Kajtek, the assistant that answers how to configure Opero, to the members who configure this organization."). An open chat then shows "Kajtek has been switched off for this organization."
+
+## Notes and limits
+
+- "Kajtek is an AI helper and can make mistakes." Check a step against the screen before you rely on it.
+- When the documentation site cannot be reached, Kajtek answers from the guides and your organization alone.
+- When something goes wrong while he answers, the chat shows "Kajtek lost the scent this time. Please try asking again."
+
+## Related
+
+- [Set up menus](/docs/en/opero/03-poruszanie-sie-po-systemie/konfiguracja-menu)
+- [Set up pages](/docs/en/opero/03-poruszanie-sie-po-systemie/konfiguracja-stron)
+- [Set up custom modules and objects](/docs/en/opero/03-poruszanie-sie-po-systemie/konfiguracja-modulow-wlasnych)
+- [Set up a workflow](/docs/en/opero/06-procesy-i-zadania/projektowanie-procesu)
+- [Roles and permissions](/docs/en/opero/11-konto-i-dostep/role-i-uprawnienia)
+- [Reporting problems](/docs/en/opero/11-konto-i-dostep/diagnostyka-i-zgloszenia)

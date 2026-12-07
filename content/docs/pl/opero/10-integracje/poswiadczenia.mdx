@@ -1,0 +1,95 @@
+---
+title: "Poświadczenia"
+description: "Przechowuj klucze API, tokeny i hasła do zewnętrznych usług w Zarządzanie → Organizacja → Poświadczenia, ogranicz, dokąd można je wysłać, nadaj firmom własne wartości, testuj je i używaj w kroku reguły Wywołaj webhook."
+---
+
+Poświadczenie przechowuje sekret, np. token API, aby reguły mogły wywoływać zewnętrzną usługę bez wpisywania sekretu w regułę. Poświadczenia są tylko do zapisu: po zapisaniu nikt nie odczyta wartości, można ją tylko zastąpić albo usunąć. Ta strona opisuje tworzenie poświadczenia, jego wartości, ograniczenia i test oraz użycie w regule.
+
+## Zanim zaczniesz [#before-you-start]
+
+| Potrzebujesz | Do czego |
+| --- | --- |
+| `org.credentials.read` | Oglądania listy i strony poświadczenia. |
+| `org.credentials.create` | **Nowe poświadczenie**. |
+| `org.credentials.update` | Zmiany ustawień i wartości, testu, wyłączania. |
+| `org.credentials.delete` | **Usuń poświadczenie**. |
+| `org.companies.read` | Dodania wartości firmy (wyboru firmy). |
+| Dokumentacji API usługi | Wiedzy, jak usługa oczekuje sekretu i pod jakim hostem działa jej API. |
+
+Poświadczenia nie wymagają modułu.
+
+## Gdzie to znaleźć [#where-to-find-it]
+
+**Zarządzanie** → **Organizacja** → **Poświadczenia** (`/manage/<orgId>/credentials`). Lista pokazuje dla każdego poświadczenia **Schemat**, **Hosty**, **Używane przez** (liczbę reguł) i **Ostatnio wysłane**. Poświadczenie otwiera się pod adresem `/manage/<orgId>/credentials/<id>`, nowe pod `/manage/<orgId>/credentials/new`.
+
+## Tworzenie poświadczenia [#create-a-credential]
+
+<Steps>
+<Step>
+### Nazwij je [#name-it]
+
+Naciśnij **Nowe poświadczenie**. W sekcji **Nazwy** wpisz **Nazwa** (to wybiera się w regule) i sprawdź **Klucz**, uzupełniany na podstawie nazwy: małe litery, cyfry i podkreślenia. Klucza nie można później zmienić; obok niego „Reguły zapisują je jako” pokazuje symbol używany w regule. Dodaj opcjonalny **Opis**.
+</Step>
+<Step>
+### Wybierz, jak usługa go oczekuje [#choose-how-the-service-expects-it]
+
+W sekcji **Jak usługa go oczekuje** wybierz **Wysyłane jako**. Schematu nie można zmienić po utworzeniu poświadczenia.
+
+| Schemat | Jak sekret jest wysyłany |
+| --- | --- |
+| **Token Bearer** | W nagłówku `Authorization: Bearer`, a po nim token. |
+| **Klucz API w nagłówku** | W nagłówku wskazanym przez usługę (**Nazwa nagłówka**), z opcjonalnym **Prefiks wartości**. |
+| **Klucz API w adresie** | Jako parametr zapytania wskazany przez usługę (**Parametr zapytania**). |
+| **Nazwa użytkownika i hasło** | Uwierzytelnianie Basic, w nagłówku `Authorization: Basic`. |
+| **Podpis HMAC** | Podpisuje treść każdego żądania i dodaje **Nagłówek podpisu** i **Nagłówek znacznika czasu**; sam sekret nigdy nie jest wysyłany. |
+| **Własne sekrety** | Od jednego do pięciu nazwanych sekretów (**Nazwy sekretów**), które reguła sama wstawia przez ich symbole. Nie da się ich przetestować. |
+
+**Co wyśle reguła** pokazuje podgląd żądania w trakcie wypełniania formularza.
+</Step>
+<Step>
+### Ogranicz, dokąd można go wysłać [#limit-where-it-may-be-sent]
+
+W sekcji **Dokąd można go wysłać** zostaw **Tylko wymienione hosty** i dodaj host usługi przyciskiem **Dodaj host** (np. `api.example.com` albo `*.example.com` dla wszystkich subdomen; najwyżej 20 hostów). **Bez limitu hostów** wysyła sekret na dowolny publiczny adres HTTPS; używaj tylko dla sekretu, który w niepowołanych rękach nie wyrządzi szkody. **Więcej ograniczeń** dodaje **Dozwolone metody**, **Dozwolone prefiksy ścieżek** i **Użycie w ścieżce lub treści**.
+</Step>
+<Step>
+### Wybierz, kto podaje wartość [#choose-who-supplies-the-value]
+
+**Kto go podaje**: **Jedna wartość dla całej organizacji**, **Firmy mogą nadpisać** (firma z własną wartością używa jej, pozostałe używają wartości organizacji) albo **Każda firma ustawia własną** (nie ma wspólnej wartości; firma bez własnej nie może użyć poświadczenia).
+</Step>
+<Step>
+### Wpisz sekret i utwórz [#enter-the-secret-and-create]
+
+Wpisz sekret teraz albo po utworzeniu i opcjonalnie **Żądanie testowe** (nieszkodliwe żądanie odczytu do dozwolonego hosta). Utwórz poświadczenie paskiem zapisu.
+</Step>
+</Steps>
+
+![Formularz nowego poświadczenia: Nazwy, Jak usługa go oczekuje (Token Bearer), Wartość sekretu i Dokąd można go wysłać z hostem api.example.com, obok podglądu Co wyśle reguła](/docs/_assets/opero/10-integracje/credential-editor.pl.webp)
+
+## Wartości i firmy [#values-and-companies]
+
+- **Wartość sekretu** pokazuje, czy wartość jest zapisana („Zapisana” albo „Ustawiona · kończy się na …” z czterema ostatnimi znakami). Wpisz nową wartość i naciśnij **Zapisz wartość**, aby ją zastąpić; **Usuń wartość** ją czyści, a reguły, które jej używają, kończą się błędem do czasu wpisania nowej.
+- **Wartości firm** (chyba że polityka to jedna wartość dla organizacji): **Dodaj wartość firmy** ustawia wartość zastępującą wartość organizacji dla jednej firmy; **Zastąp wartość** i **Usuń wartość firmy** ją zmieniają.
+
+Zapisany sekret nigdy nie trafia w nowe miejsce. Aby dodać host, poszerzyć ścieżki albo pozwolić na treść żądania, najpierw usuń zapisane wartości (wartość organizacji i wszystkie wartości firm), zmień ograniczenia, a potem wpisz wartości ponownie. Usunięcie hosta tego nie wymaga.
+
+## Test poświadczenia [#test-a-credential]
+
+W sekcji **Sprawdź, czy działa** wybierz **Testowana wartość** (wartość organizacji albo firmy) i naciśnij **Testuj**. Opero wysyła żądanie testowe z dołączonym sekretem i pokazuje „Zadziałało” albo „Nie zadziałało” z przyczyną. Najpierw zapisz zmiany. Poświadczenia **Własne sekrety** nie da się tu przetestować; przetestuj regułę.
+
+## Użycie w regule [#use-it-in-a-rule]
+
+W kroku reguły **Wywołaj webhook** otwórz **Uwierzytelnianie** i wybierz poświadczenie. Nic więcej nie trzeba wpisywać. Przy **Własnych sekretach** zapisz symbol sekretu w adresie albo wartości nagłówka; sekret jest podstawiany w chwili wysyłki. Zobacz [Konfiguracja reguły](/docs/pl/opero/07-automatyzacja/konfiguracja-reguly).
+
+**Reguły, które go używają** wymienia reguły korzystające z poświadczenia.
+
+## Wyłączanie i usuwanie [#disable-or-delete]
+
+- Kontrolka statusu **Wyłącz poświadczenie** zatrzymuje je: każda reguła, która go używa, kończy się błędem, dopóki nie zostanie ponownie włączone.
+- **Usuń poświadczenie** usuwa poświadczenie i jego wartości. Tej operacji nie można cofnąć. Dopóki reguła go używa, usunięcie jest zablokowane: najpierw usuń je z tych reguł.
+
+## Powiązane [#related]
+
+- [Konfiguracja reguły](/docs/pl/opero/07-automatyzacja/konfiguracja-reguly)
+- [Kroki reguły](/docs/pl/opero/07-automatyzacja/akcje)
+- [Integracje](/docs/pl/opero/10-integracje/integracje-wprowadzenie)
+- [Testowanie i diagnostyka reguł](/docs/pl/opero/07-automatyzacja/testowanie-regul)

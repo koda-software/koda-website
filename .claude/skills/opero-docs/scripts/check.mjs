@@ -86,8 +86,15 @@ for (const r of [...targets].sort()) {
       warn(r, n + 1, 'hedge: replace with the fact, or link the administrator page');
   }
   if (!hasRelated && !r.endsWith('/index.mdx') && r.includes('/opero/')) warn(r, 1, 'no Related section');
-  if (r.includes('/opero/') && !headings.some((h) => /^(Where to find it|Gdzie to znaleźć)/.test(h.text)))
+  const whereToFind = headings.some((h) => /^(Where to find it|Gdzie to znaleźć)/.test(h.text));
+  if (r.includes('/opero/') && !whereToFind)
     warn(r, 1, 'no "Where to find it" section (fine only for concept pages)');
+  if (whereToFind && images === 0) warn(r, 1, 'walks through a screen but has no screenshot');
+  const body = lines.slice(bodyStart).join('\n');
+  if (whereToFind && !/`\/(manage|dashboard|portal|account)\b[^`]*`/.test(body))
+    warn(r, 1, 'no URL pattern of the screen (e.g. `/manage/<orgId>/rules`)');
+  if (whereToFind && !/\*\*[^*]+\*\*\s*→\s*\*\*/.test(body))
+    warn(r, 1, 'no menu path with bold labels (**Manage** → **Configuration** → …)');
   if (locale === 'pl') {
     const twin = 'en/' + r.slice(3);
     if (existsSync(path.join(DOCS, twin))) {

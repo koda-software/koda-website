@@ -10,12 +10,12 @@ Szablon dokumentu to projekt pliku PDF: karty umowy, pisma, faktury. Opero wype�
 Szablonów nie otwierasz sam. Wygenerowany PDF pojawia się:
 
 - w panelu bocznym rekordu, w zakładce **Pliki**, gdy reguła, która go wygenerowała, dołączyła go też do rekordu;
-- jako załącznik e-maila wysłanego przez regułę;
-- jako plik do pobrania po wydrukowaniu zgłoszenia helpdesk.
+- jako załącznik e-maila wysłanego przez regułę (zobacz [Szablony i układy e-mail](/docs/pl/opero/08-raporty-i-dokumenty/szablony-e-mail));
+- jako plik do pobrania po wydrukowaniu zgłoszenia helpdesk (zobacz [Helpdesk](/docs/pl/opero/09-moduly-gotowe/helpdesk#change-the-ticket)).
 
 ![Zakładka Pliki rekordu z plikiem PDF wygenerowanym z szablonu](/docs/_assets/opero/08-raporty-i-dokumenty/generated-pdf-files.pl.webp)
 
-Administrator projektuje szablony w **Zarządzanie** → **Konfiguracja** → **Szablony dokumentów** (`/manage/<orgId>/document-templates`). Ekran ma kłódkę, gdy plan organizacji nie obejmuje modułu dokumentów.
+Administrator projektuje szablony w **Zarządzanie** → **Konfiguracja** → **Dokumenty i raporty** → **Szablony dokumentów** (`/manage/<orgId>/document-templates`). Ekran ma kłódkę, gdy plan organizacji nie obejmuje modułu dokumentów. Jak zaprojektować szablon: [Konfiguracja szablonów dokumentów](/docs/pl/opero/08-raporty-i-dokumenty/konfiguracja-szablonow-dokumentow).
 
 ## Jak powstaje PDF [#how-a-pdf-is-generated]
 
@@ -23,8 +23,8 @@ Rekordy nie mają przycisku „wygeneruj PDF”. PDF z szablonu powstaje na jede
 
 | Sposób | Co go uruchamia |
 | --- | --- |
-| Reguła z krokiem **Wygeneruj dokument** | Zdarzenie, na które czeka reguła, na przykład utworzenie rekordu, albo osoba, która uruchamia regułę ręcznie. Reguła zachowuje plik krokiem **Dołącz plik** albo wysyła go e-mailem. |
-| **Drukuj** w zgłoszeniu helpdesk | Agent wybiera **Szablon wydruku**. PDF zawiera zgłoszenie i jego publiczne odpowiedzi; notatki wewnętrzne nigdy nie są drukowane. |
+| Reguła z krokiem **Wygeneruj dokument** | Zdarzenie, na które czeka reguła, na przykład utworzenie rekordu, albo osoba, która uruchamia regułę ręcznie. Reguła zachowuje plik krokiem **Dołącz plik** albo wysyła go e-mailem (zobacz [Szablony i układy e-mail](/docs/pl/opero/08-raporty-i-dokumenty/szablony-e-mail)). |
+| **Drukuj** w zgłoszeniu helpdesk ([Helpdesk](/docs/pl/opero/09-moduly-gotowe/helpdesk#change-the-ticket)) | Agent wybiera **Szablon wydruku**. PDF zawiera zgłoszenie i jego publiczne odpowiedzi; notatki wewnętrzne nigdy nie są drukowane. |
 | Kroki KSeF **Wygeneruj PDF faktury KSeF** i **Wygeneruj PDF UPO KSeF** | Reguła, dla faktur wysłanych do KSeF albo z niego odebranych. Korzystają z wbudowanego układu KSeF albo z szablonu. |
 
 PDF, który reguła wygenerowała, ale go nie dołączyła ani nie wysłała, nie jest zachowywany.
@@ -47,7 +47,7 @@ Otwórz rekord i zakładkę **Pliki** w panelu bocznym. PDF pojawi się tam, gdy
 
 ![Akcje wiersza listy z akcją uruchamiającą regułę generującą PDF](/docs/_assets/opero/08-raporty-i-dokumenty/row-action-generate.pl.webp)
 
-Administrator konfiguruje to akcją listy typu **Uruchom regułę ręczną** w **Zarządzanie** → **Konfiguracja** → **Listy**, a regułę w **Zarządzanie** → **Konfiguracja** → **Reguły**.
+Administrator konfiguruje to akcją listy typu **Uruchom regułę ręczną** w **Zarządzanie** → **Konfiguracja** → **Interfejs** → **Listy**, a regułę w **Zarządzanie** → **Konfiguracja** → **Logika** → **Reguły**.
 
 ## Szablony i wersje [#templates-and-versions]
 
@@ -57,7 +57,7 @@ Administrator konfiguruje to akcją listy typu **Uruchom regułę ręczną** w *
 | **Faktura kosztowa** | PDF faktur kosztowych. |
 | **Ogólny** | Każdy inny dokument, wypełniany danymi przekazanymi przez regułę: karta umowy, pismo, zestawienie. |
 
-Szablon ma wersję roboczą i wersje opublikowane. Generowanie zawsze korzysta z aktualnej opublikowanej wersji; zmiany w wersji roboczej nie działają, dopóki administrator jej nie opublikuje. Wspólne części **Nagłówek** i **Stopka** powtarzają się na każdej stronie dokumentów, które z nich korzystają.
+Szablon ma wersję roboczą i wersje opublikowane. Generowanie zawsze korzysta z aktualnej opublikowanej wersji; zmiany w wersji roboczej nie działają, dopóki administrator jej nie opublikuje; zobacz [Konfiguracja szablonów dokumentów](/docs/pl/opero/08-raporty-i-dokumenty/konfiguracja-szablonow-dokumentow#save-publish-and-restore-versions). Wspólne części **Nagłówek** i **Stopka** powtarzają się na każdej stronie dokumentów, które z nich korzystają.
 
 ## Drukuj dokument to nie szablon [#print-document-is-not-a-template]
 
@@ -75,3 +75,6 @@ Menu ⋯ rekordu dokumentu ma pozycję **Drukuj dokument**. Otwiera ona okno dru
 - [Pliki](/docs/pl/opero/05-rekordy/zalaczniki)
 - [Panel boczny](/docs/pl/opero/05-rekordy/panel-boczny)
 - [Lista rekordów](/docs/pl/opero/04-listy-rekordow/lista-rekordow)
+- [Konfiguracja szablonów dokumentów](/docs/pl/opero/08-raporty-i-dokumenty/konfiguracja-szablonow-dokumentow)
+- [Szablony i układy e-mail](/docs/pl/opero/08-raporty-i-dokumenty/szablony-e-mail)
+- [Helpdesk](/docs/pl/opero/09-moduly-gotowe/helpdesk)

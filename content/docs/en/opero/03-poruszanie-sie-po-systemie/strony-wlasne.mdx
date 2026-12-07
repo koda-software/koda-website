@@ -9,7 +9,7 @@ A page is a screen your administrator builds from blocks: a department dashboard
 
 You open a page from a **Page** item in the menu, or from a link or button on another page. Its address is `/dashboard/<company>/pages/<page>`. A page has no menu item unless the administrator adds one; see [Custom menu](/docs/en/opero/03-poruszanie-sie-po-systemie/menu-wlasne).
 
-Administrators build pages in **Manage** → **Configuration** → **Interface** → **Pages** (`/manage/<organization>/pages`), with the permission `org.pages.read` to view, `org.pages.create` to create and `org.pages.update` to edit. On a page in the workspace, the admin bar offers **Edit this page**.
+Administrators build pages in **Manage** → **Configuration** → **Interface** → **Pages** (`/manage/<organization>/pages`), with the permission `org.pages.read` to view, `org.pages.create` to create and `org.pages.update` to edit. On a page in the workspace, the admin bar offers **Edit this page**. How to build one: [Set up pages](/docs/en/opero/03-poruszanie-sie-po-systemie/konfiguracja-stron).
 
 ## What can be on a page
 
@@ -18,11 +18,11 @@ The page builder offers these blocks, grouped as in its palette:
 | Group | Blocks |
 | --- | --- |
 | **Layout** | **Card**, **Columns**, **Tabs**, **Separator** |
-| **Content** | **Heading**, **Block** (a block your organization built in Manage → Blocks) |
-| **Data & reports** | **Counter**, **List** (records of an object), **SQL list**, **Report**, **Calendar**; with the matching modules also **Budget**, **Timesheet** and **My timesheet** |
+| **Content** | **Heading**, **Block** (a block your organization built in **Manage** → **Configuration** → **Interface** → **Blocks**; see [Set up blocks](/docs/en/opero/05-rekordy/bloki)) |
+| **Data & reports** | **Counter**, **List** (records of an object), **SQL list**, **Report**, **Calendar** (see [Reservations](/docs/en/opero/09-moduly-gotowe/rezerwacje)); with the matching modules also **Budget** (see [Budgets](/docs/en/opero/09-moduly-gotowe/budzety)), **Timesheet** and **My timesheet** |
 | **Actions & forms** | **Form**, **Quick links**, **Button**; with the timesheet module also **Log time** |
 | **Collaboration** | **Tasks**, **Comments**, **Files**, **Activity** |
-| **Components** | With the helpdesk module: **Ticket queue**, **Helpdesk metrics**, **My tickets**, **Helpdesk form** |
+| **Components** | With the helpdesk module: **Ticket queue**, **Helpdesk metrics**, **My tickets**, **Helpdesk form**; see [Helpdesk](/docs/en/opero/09-moduly-gotowe/helpdesk) |
 
 ![The page builder: the block palette with Layout, Content, Data & reports, Actions & forms and Collaboration, next to the page canvas](/docs/_assets/opero/03-poruszanie-sie-po-systemie/page-builder-palette.en.webp)
 
@@ -41,7 +41,7 @@ Some pages read values from their address, for example `?status=open`, to narrow
 
 A page does not hold record data of its own; each block has its own definition:
 
-- a **Counter** runs its own saved SQL query;
+- a **Counter** runs its own saved SQL query (see [SQL queries](/docs/en/opero/04-listy-rekordow/zapytania-sql));
 - a **List** shows records by the list's filters;
 - a **Report** shows its report.
 
@@ -60,3 +60,6 @@ Blocks do not refresh by themselves when you return to the page. Use the block's
 - [Reports in Opero](/docs/en/opero/08-raporty-i-dokumenty/raporty-wprowadzenie)
 - [My tasks](/docs/en/opero/06-procesy-i-zadania/moje-zadania)
 - [Forms](/docs/en/opero/05-rekordy/formularze)
+- [Set up pages](/docs/en/opero/03-poruszanie-sie-po-systemie/konfiguracja-stron)
+- [Set up blocks](/docs/en/opero/05-rekordy/bloki)
+- [SQL queries](/docs/en/opero/04-listy-rekordow/zapytania-sql)

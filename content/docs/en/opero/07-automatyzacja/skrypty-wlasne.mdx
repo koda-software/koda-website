@@ -10,7 +10,7 @@ Most automation is built from ready steps. Where they are not enough, an adminis
 | Kind | Where | Who |
 | --- | --- | --- |
 | Rule step **Run script** | A rule's **Pipeline** → **Add Step** → **Run script**, in **Manage** → **Configuration** → **Logic** → **Rules** | Administrators who can change rules (`org.rules.update`) |
-| **Scripts** | **Manage** → **Configuration** → **Logic** → **Scripts** (`/manage/<orgId>/scripts`) | **Scripts** module; `org.customScripts.read` to view, `org.customScripts.update` to change |
+| **Scripts** | **Manage** → **Configuration** → **Logic** → **Scripts** (`/manage/<orgId>/scripts`); see [Set up scripts](/docs/en/opero/07-automatyzacja/konfiguracja-skryptow) | **Scripts** module; `org.customScripts.read` to view, `org.customScripts.update` to change |
 
 Users do not open scripts. They see the effect: a field that fills in, hides or becomes read-only, a check before saving, or a value a rule computed.
 
@@ -23,6 +23,8 @@ Users do not open scripts. They see the effect: a field that fills in, hides or 
 - It must finish within 5 seconds.
 
 Use the ready steps first ([Rule steps](/docs/en/opero/07-automatyzacja/akcje)) and add **Run script** only for logic they cannot express.
+
+![Choose step type dialog of a rule with the Logic category open and the Run script step](/docs/_assets/opero/07-automatyzacja/rule-step-run-script.en.webp)
 
 ## Reusable scripts
 
@@ -42,28 +44,7 @@ These scripts run in the user's browser. A script can call outside hosts that th
 
 ## Create a script
 
-<Steps>
-<Step>
-### Start it
-
-In **Scripts**, press **Create script**. **New script** opens.
-</Step>
-<Step>
-### Name it and pick its type
-
-Fill in the name, key and type, and the hosts it may call, if any.
-</Step>
-<Step>
-### Write and test the code
-
-Write the code and use **Validate script** to check it. Then save.
-</Step>
-<Step>
-### Use it
-
-Attach the script where it should run: in a form or layout, or in a workflow transition's **Automation**.
-</Step>
-</Steps>
+In **Scripts**, press **Create script**, fill in the name, key and type, write the code, test it with **Run** and press **Save changes**. Opero checks the script when it is saved and shows the result as **Script validation**. Then attach the script where it should run: in a form layout's **Form scripts**, or in a workflow transition's **Automation**. The full steps are in [Set up scripts](/docs/en/opero/07-automatyzacja/konfiguracja-skryptow).
 
 **Archive script** removes a script from use. Forms and transitions that still use it report validation issues until the script is restored or replaced.
 
@@ -78,3 +59,5 @@ A script or rule computes from the data it gets. Before you report a wrong value
 - [Forms](/docs/en/opero/05-rekordy/formularze)
 - [Form layout](/docs/en/opero/05-rekordy/uklady-formularzy)
 - [Set up a workflow](/docs/en/opero/06-procesy-i-zadania/projektowanie-procesu)
+- [Set up scripts](/docs/en/opero/07-automatyzacja/konfiguracja-skryptow)
+- [Set up a rule](/docs/en/opero/07-automatyzacja/konfiguracja-reguly)

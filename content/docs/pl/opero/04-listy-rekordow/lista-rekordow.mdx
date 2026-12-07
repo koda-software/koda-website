@@ -14,7 +14,7 @@ Każda lista rekordów to blok **Lista** umieszczony na stronie. Do strony prowa
 - Lista nie ma własnego adresu. Jeśli twoja firma nie ma menu organizacji, w panelu bocznym nie ma stron z listami.
 - Widzisz listę, gdy możesz otworzyć stronę, na której się znajduje. To, które wiersze widzisz, zależy od twoich uprawnień (zobacz [Dlaczego dwie osoby widzą różne wiersze](#why-two-people-see-different-rows)).
 
-Gdy zostaną włączone niektóre moduły wbudowane (kontrahenci, faktury sprzedaży, faktury kosztowe, budżety, helpdesk), Opero tworzy dla każdego stronę z listą i dodaje ją do domyślnego menu **Menu główne**.
+Gdy zostaną włączone niektóre moduły wbudowane (kontrahenci, faktury sprzedaży, faktury kosztowe, [budżety](/docs/pl/opero/09-moduly-gotowe/budzety), [helpdesk](/docs/pl/opero/09-moduly-gotowe/helpdesk)), Opero tworzy dla każdego stronę z listą i dodaje ją do domyślnego menu **Menu główne**.
 
 ## Pasek narzędzi listy [#the-list-toolbar]
 
@@ -39,7 +39,7 @@ Pod nagłówkami wiersz filtrów ma jedno pole na każdą kolumnę. Listy nie ma
 - Na dole widzisz liczbę wierszy („13 wyników”) i **Na stronie**, gdzie ustawiasz 25, 50 albo 100.
 - Gdy nic nie pasuje, lista pokazuje komunikat „Brak rekordów do wyświetlenia.”.
 
-Administrator dodaje kolumny do listy w **Zarządzanie** → **Konfiguracja** → **Interfejs** → **Listy** → lista → **Kolumny listy**.
+Administrator dodaje kolumny do listy w **Zarządzanie** → **Konfiguracja** → **Interfejs** → **Listy** → lista → **Kolumny listy**; zobacz [Konfiguracja list](/docs/pl/opero/04-listy-rekordow/konfiguracja-list#list-columns).
 
 ## Otwieranie rekordu [#open-a-record]
 
@@ -97,7 +97,7 @@ Zaznaczanie działa tylko w widokach listy i podglądu.
 
 Lista pokazuje tylko rekordy, które spełniają wszystkie te warunki:
 
-- **Warunki samej listy.** Administrator może ustawić filtry warunkowe, które działają dla każdego użytkownika i nigdy nie są widoczne, na przykład „tylko moje umowy” na podstawie bieżącego użytkownika.
+- **Warunki samej listy.** Administrator może ustawić filtry warunkowe, które działają dla każdego użytkownika i nigdy nie są widoczne, na przykład „tylko moje umowy” na podstawie bieżącego użytkownika; zobacz [Konfiguracja list](/docs/pl/opero/04-listy-rekordow/konfiguracja-list#conditional-filters).
 - **Twoje uprawnienia.** Źródła wbudowane podlegają twoim uprawnieniom w firmie. Obiekt własny można ustawić tak, aby każdy widział tylko rekordy, których jest właścicielem.
 - **Firma.** Rekordy obiektu z ustawieniem „Każda firma ma własne rekordy” są widoczne tylko w firmie, w której je utworzono. Obiekt „Wspólne dla organizacji” pokazuje jeden zbiór rekordów w każdej firmie, w której jest dostępny.
 
@@ -112,7 +112,7 @@ Lista pokazuje tylko rekordy, które spełniają wszystkie te warunki:
 
 ## Konfiguracja [#set-it-up]
 
-Administrator tworzy listy w **Zarządzanie** → **Konfiguracja** → **Interfejs** → **Listy** (`/manage/<orgId>/custom-lists`, uprawnienie `org.customLists.read`, a do zmian tworzenie i aktualizacja), umieszcza je na stronie blokiem **Lista** w **Zarządzanie** → **Konfiguracja** → **Interfejs** → **Strony** i dodaje stronę do menu w **Zarządzanie** → **Konfiguracja** → **Interfejs** → **Menu**. Administratorzy widzą **Edytuj tę listę** w menu ⋯ listy i **Edytuj tę stronę** u góry strony.
+Administrator tworzy listy w **Zarządzanie** → **Konfiguracja** → **Interfejs** → **Listy** (`/manage/<orgId>/custom-lists`, uprawnienie `org.customLists.read`, a do zmian tworzenie i aktualizacja), umieszcza je na stronie blokiem **Lista** w **Zarządzanie** → **Konfiguracja** → **Interfejs** → **Strony** i dodaje stronę do menu w **Zarządzanie** → **Konfiguracja** → **Interfejs** → **Menu**. Administratorzy widzą **Edytuj tę listę** w menu ⋯ listy i **Edytuj tę stronę** u góry strony. Kroki opisuje strona [Konfiguracja list](/docs/pl/opero/04-listy-rekordow/konfiguracja-list).
 
 ## Powiązane [#related]
 
@@ -123,3 +123,4 @@ Administrator tworzy listy w **Zarządzanie** → **Konfiguracja** → **Interfe
 - [Menu własne](/docs/pl/opero/03-poruszanie-sie-po-systemie/menu-wlasne)
 - [Strona rekordu](/docs/pl/opero/05-rekordy/formularz-rekordu)
 - [Panel boczny](/docs/pl/opero/05-rekordy/panel-boczny)
+- [Konfiguracja list](/docs/pl/opero/04-listy-rekordow/konfiguracja-list)

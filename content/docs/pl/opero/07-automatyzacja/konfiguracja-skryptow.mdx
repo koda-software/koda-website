@@ -1,0 +1,113 @@
+---
+title: "Konfiguracja skryptów"
+description: "Jak administrator pisze w Zarządzanie → Skrypty kod JavaScript wielokrotnego użytku dla formularzy, układów, przycisków i przejść procesu: typy skryptów, hosty, które skrypt może wywołać, uruchomienie testowe, podpinanie i archiwizacja oraz różnica wobec kroku reguły Uruchom skrypt."
+---
+
+Skrypt w **Skryptach** to fragment kodu JavaScript, który piszesz raz i podpinasz do formularzy, układów, przycisków, akcji list i przejść procesu; działa w przeglądarce użytkownika. Ta strona pokazuje, jak go utworzyć, przetestować, podpiąć i wycofać. Kod wewnątrz reguły to co innego, krok **Uruchom skrypt**; porównanie jest na stronie [Skrypty i kod](/docs/pl/opero/07-automatyzacja/skrypty-wlasne).
+
+## Zanim zaczniesz [#before-you-start]
+
+| Potrzebujesz | Do czego |
+| --- | --- |
+| Modułu **Skrypty** | Ekranów skryptów. Bez niego pozycja **Skrypty** ma w menu kłódkę. |
+| `org.customScripts.read` | Wyświetlania listy. |
+| `org.customScripts.create` | **Utwórz skrypt**. |
+| `org.customScripts.update` | Otwierania skryptu do edycji lub testu, **Archiwizuj skrypt** i **Przywróć skrypt**. |
+
+## Gdzie to znaleźć [#where-to-find-it]
+
+**Zarządzanie** → **Konfiguracja** → **Logika** → **Skrypty** (`/manage/<orgId>/scripts`): „Twórz i zarządzaj skryptami zachowania interfejsu dla układów i formularzy.” Lista pokazuje typ skryptu, **Walidację skryptu** (**Poprawny skrypt**, **Niepoprawny skrypt**, **Niezwalidowany**), **Tryb wykonania** i **Użycia**.
+
+Nowy skrypt otwiera się pod `/manage/<orgId>/scripts/new`, istniejący pod `/manage/<orgId>/scripts/<id>/edit`. Edytor ma sekcje **Szczegóły** („Nazwa, klucz i typ”), **Hosty żądań** („Hosty, które skrypt może wywołać”, widoczna, gdy kod wysyła żądania) i **Treść funkcji** („Kod i uruchomienie testowe”).
+
+![Nowy skrypt: Szczegóły z nazwą, kluczem i typem Widoczność pola, treść funkcji z jedną linią kodu oraz panel Wykonaj skrypt z przyciskiem Uruchom](/docs/_assets/opero/07-automatyzacja/script-editor.pl.webp)
+
+## Typy skryptów [#script-types]
+
+Typ decyduje, gdzie można podpiąć skrypt i co ma zwrócić. Pomoc obok pola **Typ** w edytorze opisuje każdy typ, kiedy działa i co zwraca, z przykładem.
+
+| Typ | Co robi | Zwraca |
+| --- | --- | --- |
+| **Widoczność pola** | Pokazuje albo ukrywa pole. | `true` pokazuje, `false` ukrywa. |
+| **Pole tylko do odczytu** | Blokuje edycję pola. | `true` blokuje. |
+| **Domyślna wartość pola** | Wypełnia pole przy tworzeniu rekordu. | Wartość albo `undefined`, aby pominąć. |
+| **Wyliczana wartość pola** | Wylicza pole z innych pól. | Wartość; `undefined` zostawia ją bez zmian. |
+| **Dynamiczne opcje pola** | Buduje opcje pola wyboru. | Listę opcji. |
+| **Filtr opcji** | Zostawia albo ukrywa jedną opcję pola wyboru. | `true` zostawia. |
+| **Przy zmianie pola** | Reaguje na zmianę wartości pola. | Nic. |
+| **Walidacja formularza** | Sprawdza formularz przed zapisem. | `true` albo nic, aby kontynuować; komunikat lub błędy pól, aby zatrzymać. |
+| **Przed akcją**, **Po akcji** | Działa wokół przycisku lub akcji. | Przed: `false` anuluje. |
+| **Przed przejściem procesu**, **Po przejściu procesu** | Działa wokół przejścia procesu. | Przed: błąd zatrzymuje przejście. |
+| **Przy renderowaniu** | Działa, gdy wyświetla się widok lub blok. | Nic. |
+| **Funkcja Liquid** | Filtr do szablonów (dokumenty, e-maile, wartości w regułach). | Wartość do wstawienia. |
+| **Własny skrypt** | Funkcja wywoływana przez inne skrypty. | Dowolną wartość. |
+
+## Tworzenie skryptu [#create-a-script]
+
+<Steps>
+<Step>
+### Rozpocznij [#start-it]
+
+Na liście **Skrypty** naciśnij **Utwórz skrypt**. Otwiera się **Nowy skrypt**.
+</Step>
+<Step>
+### Wypełnij szczegóły [#fill-in-the-details]
+
+W **Szczegółach** wpisz **Nazwę**, **Klucz** i **Typ**, a w razie potrzeby **Opis**. Klucz to „Stały identyfikator w organizacji. Nie można go zmienić po utworzeniu.” Klucze zaczynające się od `x_` są zarezerwowane dla rozszerzeń.
+</Step>
+<Step>
+### Napisz kod [#write-the-code]
+
+W **Treści funkcji** wpisz tylko ciało funkcji: skrypt dostaje `ctx` i zwraca wartość. Wartości formularza są w `ctx.record.values`, na przykład `return ctx.record.values.customerType === 'BUSINESS';`. Błędy w kodzie edytor zaznacza na bieżąco.
+</Step>
+<Step>
+### Przetestuj [#test-it]
+
+W panelu **Wykonaj skrypt** obok kodu naciśnij **Uruchom**. Panel pokazuje **Wartość zwróconą** i wyjście konsoli. Przycisk **Kontekst** otwiera JSON, który skrypt dostaje w teście; możesz go zmienić. **Funkcja Liquid** ma zamiast tego panel **Test funkcji** z polami wartości wejściowej i argumentów JSON; przed testem zapisz skrypt.
+</Step>
+<Step>
+### Zapisz [#save]
+
+Naciśnij **Zapisz zmiany**. Opero sprawdza skrypt przy zapisie i ustawia **Walidację skryptu**. **Niepoprawny skrypt** zostaje zapisany, ale tam, gdzie jest podpięty, nie działa.
+</Step>
+</Steps>
+
+## Wywoływanie innej usługi ze skryptu [#let-a-script-call-another-service]
+
+Skrypt wysyła żądania HTTP przez `ctx.requests.send` i tylko do hostów, które deklaruje. Host zapisany w kodzie jako stały adres URL pojawia się sam w **Znalezione w kodzie**. Gdy kod buduje adres w trakcie działania, dodaj host w **Zadeklarowanych hostach**: dokładną nazwę, np. `api.example.com`, albo `*.example.com` dla jego subdomen. Żądanie do innego hosta zostaje odrzucone podczas działania skryptu.
+
+Skrypty nie mogą korzystać z poświadczeń. Aby wywołać usługę wymagającą sekretu, użyj reguły z krokiem **Wywołaj webhook** i poświadczeniem; zobacz [Konfiguracja reguły](/docs/pl/opero/07-automatyzacja/konfiguracja-reguly#send-secrets-with-a-credential).
+
+## Podpinanie skryptu [#attach-a-script]
+
+Sam zapis skryptu niczego nie zmienia. Skrypt działa tylko tam, gdzie go podepniesz:
+
+| Gdzie | Jak |
+| --- | --- |
+| Pole, przycisk albo cały formularz w układzie formularza | W edytorze układu **Skrypty formularza** albo ustawienia skryptów zaznaczonego bloku → **Dodaj skrypt**. Opublikuj układ. Zobacz [Układanie formularza](/docs/pl/opero/05-rekordy/konfiguracja-ukladu-formularza). |
+| Przejście procesu | Przejście → **Automatyzacja** → **Przed przejściem** (w przeglądarce; błąd zatrzymuje przejście) albo **Po przejściu**. Zobacz [Konfiguracja procesu](/docs/pl/opero/06-procesy-i-zadania/projektowanie-procesu). |
+| Akcja listy | Akcja typu **Uruchom skrypt własny** na liście. |
+| Szablon | **Funkcja Liquid** działa jako filtr pod swoim kluczem. |
+
+Skrypt **Walidacja formularza** podpięty do formularza może działać też na serwerze: włącz **Wymuszaj także na serwerze**. Serwer uruchamia go wtedy ponownie przy każdym zapisie przez ten formularz i odrzuca zapis, który skrypt odrzuci. Na serwerze dostępne jest tylko `ctx.queries.run`, a skrypt, który zgłasza błąd, blokuje każdy zapis przez formularz, dopóki go nie naprawisz.
+
+## Zmiana, archiwizacja i przywracanie skryptu [#change-archive-or-restore-a-script]
+
+- Zmiana działa od razu wszędzie, gdzie skrypt jest podpięty. Skrypty nie mają wersji.
+- **⋯** → **Archiwizuj skrypt**: „Istniejące użycia będą zgłaszać błędy walidacji do czasu przywrócenia lub zastąpienia skryptu.” **Przywróć skrypt** przywraca go.
+- Skrypty zainstalowane przez rozszerzenie są tylko do odczytu.
+
+## Uwagi i ograniczenia [#notes-and-limits]
+
+- Skrypty w przeglądarce służą wygodzie, a nie egzekwowaniu zasad: to, co musi być zawsze spełnione, należy do reguły albo do skryptu **Walidacja formularza** z **Wymuszaj także na serwerze**.
+- Kod może mieć najwyżej 32 768 znaków. `window`, `document`, `fetch`, timery i pamięć przeglądarki są niedostępne.
+- **Widoczność pola**, **Pole tylko do odczytu**, **Filtr opcji** i **Funkcja Liquid** muszą być synchroniczne.
+- Wywołania pomocników, np. `ctx.queries.run('klucz')`, wymagają stałego klucza, a nie zbudowanego w trakcie działania.
+
+## Powiązane [#related]
+
+- [Skrypty i kod](/docs/pl/opero/07-automatyzacja/skrypty-wlasne)
+- [Konfiguracja reguły](/docs/pl/opero/07-automatyzacja/konfiguracja-reguly)
+- [Układanie formularza](/docs/pl/opero/05-rekordy/konfiguracja-ukladu-formularza)
+- [Konfiguracja procesu](/docs/pl/opero/06-procesy-i-zadania/projektowanie-procesu)
+- [Konfiguracja list SQL](/docs/pl/opero/04-listy-rekordow/konfiguracja-list-sql)

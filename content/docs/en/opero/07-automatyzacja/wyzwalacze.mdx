@@ -7,7 +7,7 @@ Every rule has one trigger: the event that starts it. Until that event happens, 
 
 ## Where to find it
 
-In the rule editor, **Manage** → **Configuration** → **Logic** → **Rules** → the rule (`/manage/<orgId>/rules/<id>`), section **Pipeline**: the first node is the trigger. **Choose trigger** picks it, **Change trigger** replaces it. The trigger's settings open when you click the node.
+In the rule editor, **Manage** → **Configuration** → **Logic** → **Rules** → the rule (`/manage/<orgId>/rules/<id>`), section **Pipeline**: the first node is the trigger. **Choose trigger** picks it, **Change trigger** replaces it. The whole editor is described in [Set up a rule](/docs/en/opero/07-automatyzacja/konfiguracja-reguly#choose-the-trigger). The trigger's settings open when you click the node.
 
 Triggers are grouped in **Built-in entities**, **Custom modules**, **Custom fields**, **Reminders**, **Other** and **Integrations**. A trigger is offered only while its module or integration is available, so the list differs between organizations. One trigger can also listen to several events of the same kind.
 
@@ -27,9 +27,11 @@ Triggers are grouped in **Built-in entities**, **Custom modules**, **Custom fiel
 | **Workflow completed** | A record reaches a final stage. |
 | **Workflow assignees changed** | A task's assignees change, for example on a transition or a reassignment. |
 
-Modules add their own triggers when they are on: sales and cost invoices (Accounting), budgets, email (received, sent, failed), helpdesk tickets and portal users.
+Modules add their own triggers when they are on: sales and cost invoices (Accounting), [budgets](/docs/en/opero/09-moduly-gotowe/budzety), email (received, sent, failed), [helpdesk tickets](/docs/en/opero/09-moduly-gotowe/helpdesk) and [portal users](/docs/en/opero/09-moduly-gotowe/portal-klienta).
 
 There is no trigger for a change of one particular field of a record. Use **Record updated** and add a **Condition** step that checks whether that field changed.
+
+![Trigger settings of a rule: Record created with the events in Records, the object and the form, and the Output the run starts with](/docs/_assets/opero/07-automatyzacja/rule-trigger-settings.en.webp)
 
 ## Reminders
 
@@ -46,7 +48,7 @@ There is no trigger for a change of one particular field of a record. Use **Reco
 | **Manual** | Someone runs it. See below. |
 | **Webhook received** | Another system calls the rule's URL. The administrator creates the URLs under **Webhook URLs** and sets how senders are verified. |
 
-Integrations add their triggers while they are active, for example e-Doręczenia's letter received or letter delivered.
+Integrations add their triggers while they are active, for example e-Doręczenia's letter received or letter delivered (see [e-Doręczenia](/docs/en/opero/10-integracje/e-doreczenia#build-the-mailroom-with-rules)) and KSeF's purchase invoice received (see [Set up KSeF](/docs/en/opero/10-integracje/konfiguracja-ksef#add-the-rules)).
 
 ## Manual rules
 
@@ -78,3 +80,6 @@ A manual rule can ask for run parameters (text, number, yes/no, a choice). The b
 - [Testing and diagnosing rules](/docs/en/opero/07-automatyzacja/testowanie-regul)
 - [SQL lists](/docs/en/opero/04-listy-rekordow/listy-wlasne)
 - [Workflows: introduction](/docs/en/opero/06-procesy-i-zadania/procesy-wprowadzenie)
+- [Set up a rule](/docs/en/opero/07-automatyzacja/konfiguracja-reguly)
+- [e-Doręczenia](/docs/en/opero/10-integracje/e-doreczenia)
+- [Set up KSeF](/docs/en/opero/10-integracje/konfiguracja-ksef)

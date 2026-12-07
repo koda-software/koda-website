@@ -8,7 +8,7 @@ Układ formularza decyduje, jak ułożona jest treść strony rekordu: które po
 ## Gdzie to znaleźć [#where-to-find-it]
 
 - Układ widzisz na każdej stronie rekordu, tworzenia i edycji. Każdy formularz ma własny układ. Zobacz [Formularze](/docs/pl/opero/05-rekordy/formularze).
-- Administratorzy ustawiają go na stronie formularza: **Zarządzanie** → **Konfiguracja** → **Moduły własne** → moduł → obiekt → zakładka **Formularze** → formularz (`/manage/<idOrganizacji>/dynamic-modules/<moduł>/objects/<obiekt>/forms/<idFormularza>`). Na stronie rekordu przycisk **Edytuj ten układ** w pasku administratora otwiera ten sam edytor.
+- Administratorzy ustawiają go na stronie formularza: **Zarządzanie** → **Konfiguracja** → **Dane** → **Moduły własne** → moduł → obiekt → zakładka **Formularze** → formularz (`/manage/<idOrganizacji>/dynamic-modules/<moduł>/objects/<obiekt>/forms/<idFormularza>`). Na stronie rekordu przycisk **Edytuj ten układ** w pasku administratora otwiera ten sam edytor. Zobacz [Układanie formularza](/docs/pl/opero/05-rekordy/konfiguracja-ukladu-formularza).
 
 ## Regiony [#regions]
 
@@ -49,13 +49,13 @@ Bez tych opcji tabela jest tylko do odczytu. Zobacz [Obiekty podrzędne](/docs/p
 
 - **Tryb.** Blok ograniczony opcją **Pokaż w trybach** pojawia się tylko na tej stronie tworzenia, podglądu albo edycji, dla której jest ustawiony. Blok listy na stronie tworzenia pokazuje „Najpierw zapisz rekord, aby zobaczyć tę listę.”
 - **Dostępność.** Blok z warunkiem **Dostępność** pojawia się tylko wtedy, gdy warunek jest spełniony przy wczytaniu strony: na podstawie zapisanych wartości, etapu procesu albo twoich ról. Zmiana pola podczas edycji nie odsłania bloku, dopóki strona nie zostanie wczytana ponownie.
-- **Skrypty formularza.** Skrypt formularza może pokazywać, ukrywać albo blokować pola podczas wpisywania.
+- **Skrypty formularza.** Skrypt formularza może pokazywać, ukrywać albo blokować pola podczas wpisywania. Skrypty pisze się zgodnie ze stroną [Konfiguracja skryptów](/docs/pl/opero/07-automatyzacja/konfiguracja-skryptow).
 
 ## Jak zmiana do ciebie trafia [#how-a-change-reaches-you]
 
 Administrator edytuje wersję roboczą układu; wersje robocze zapisują się same. Na stronach rekordów nic się nie zmienia, dopóki administrator nie naciśnie **Opublikuj** („Opublikowana wersja zastąpi obecną dla wszystkich korzystających z tego układu.”). Od tej chwili wszyscy korzystający z formularza widzą nowy układ.
 
-Edytor ma po lewej paletę bloków, nad kanwą pasek z wyborem regionu (**Główny** albo **Panel boczny**), trybem podglądu (**Edycja/Tworzenie** albo **Podgląd**), podglądami rozmiarów ekranu, przyciskami **Cofnij**, **Ponów**, **Historia wersji** i **Skrypty formularza**, a po prawej właściwości zaznaczonego bloku.
+Edytor ma po lewej paletę bloków, nad kanwą pasek z wyborem regionu (**Główny** albo **Panel boczny**), trybem podglądu (**Edycja/Tworzenie** albo **Podgląd**), podglądami rozmiarów ekranu, przyciskami **Cofnij**, **Ponów**, **Historia wersji** i **Skrypty formularza**, a po prawej właściwości zaznaczonego bloku. Jak korzystać z edytora: [Układanie formularza](/docs/pl/opero/05-rekordy/konfiguracja-ukladu-formularza).
 
 ![Edytor układu formularza: paleta bloków po lewej, kanwa z paskiem narzędzi pośrodku, ustawienia formularza po prawej](/docs/_assets/opero/05-rekordy/layout-editor.pl.webp)
 
@@ -68,3 +68,5 @@ Edytor ma po lewej paletę bloków, nad kanwą pasek z wyborem regionu (**Głów
 - [Powiązane rekordy](/docs/pl/opero/05-rekordy/powiazane-rekordy)
 - [Skrypty i kod](/docs/pl/opero/07-automatyzacja/skrypty-wlasne)
 - [Wersje robocze i publikacja](/docs/pl/opero/11-konto-i-dostep/wersje-robocze-i-publikacja)
+- [Układanie formularza](/docs/pl/opero/05-rekordy/konfiguracja-ukladu-formularza)
+- [Konfiguracja skryptów](/docs/pl/opero/07-automatyzacja/konfiguracja-skryptow)

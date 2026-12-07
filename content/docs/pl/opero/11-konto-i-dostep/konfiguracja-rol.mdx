@@ -1,0 +1,116 @@
+---
+title: "Konfiguracja ról"
+description: "Jak administrator tworzy i zmienia role organizacji i role firmowe w Zarządzanie → Role: role wbudowane, siatka uprawnień, ograniczenie roli firmowej do firm, przypisywanie ról członkom oraz zasady nadawania ról i właścicieli."
+---
+
+Ta strona jest dla administratorów organizacji. Pokazuje, jak tworzyć i zmieniać role na ekranie **Zarządzanie** → **Organizacja** → **Role** i jak przypisywać je osobom. Dlaczego dwie osoby widzą różne ekrany, od strony członka, wyjaśnia strona [Role i uprawnienia](/docs/pl/opero/11-konto-i-dostep/role-i-uprawnienia).
+
+## Zanim zaczniesz [#before-you-start]
+
+| Potrzebujesz | Do czego |
+| --- | --- |
+| `org.roles.read` | Karty **Role organizacji**. |
+| `org.roles.create`, `org.roles.update`, `org.roles.delete` | Tworzenia, edycji i usuwania ról organizacji. |
+| `org.companies.read` | Karty **Role firmowe**. |
+| `org.companies.update` | Tworzenia, edycji i usuwania ról firmowych. |
+| `org.members.update` | Przypisywania ról członkom. |
+
+Pozycja menu **Role** jest widoczna z uprawnieniem `org.roles.read` albo `org.companies.read`.
+
+## Gdzie to znaleźć [#where-to-find-it]
+
+**Zarządzanie** → **Organizacja** → **Role** (`/manage/<orgId>/roles`). Strona ma dwie karty:
+
+- **Role organizacji** (`/manage/<orgId>/roles`): co członek może robić w **Zarządzaniu**, czyli w konfiguracji systemu.
+- **Role firmowe** (`/manage/<orgId>/roles?tab=company`): co członek może robić z danymi firmy, do której należy.
+
+Tabela pokazuje **Rola** (z kluczem roli), **Uprawnienia** (liczbę albo **Wszystkie uprawnienia**), **Firmy** (tylko role firmowe), **Przypisania** oraz ikony statusu **Chroniona** i **Pełny dostęp**. Filtr **Chroniona** pokazuje tylko role chronione albo tylko edytowalne.
+
+Jak mówi formularz roli: „Uprawnienia organizacji służą do konfiguracji systemu. Pracę na rekordach daje rola w firmie i dostęp do formularzy obiektu.”
+
+![Zakładka Role firmowe z rolami wbudowanymi i rolą własną](/docs/_assets/opero/11-konto-i-dostep/roles-company.pl.webp)
+
+## Role wbudowane [#built-in-roles]
+
+Nowa organizacja startuje z tymi rolami:
+
+| Rola | Na karcie **Role organizacji** | Na karcie **Role firmowe** |
+| --- | --- | --- |
+| Owner | Wszystkie uprawnienia. Chroniona. | Wszystkie uprawnienia. Chroniona. |
+| Administrator | Wszystkie uprawnienia organizacji. | Wszystkie uprawnienia firmy. |
+| Accountant | – | Faktury, płatności, powiązania z budżetem i kursy walut. |
+| Member | Odczyt firm. | Codzienna praca: kontrahenci, pliki, komentarze, budżety, poczta, zakładanie zgłoszeń helpdesk. |
+| Viewer | Odczyt ustawień, firm i członków. | Odczyt danych firmy. |
+
+Zablokowana jest tylko rola **Owner**: „Role chronione są zarządzane przez system i nie można ich edytować tutaj.” Pozostałe możesz edytować, przemianować i usuwać. Nazwy ról są zapisywane tak, jak je wpiszesz, i nie są tłumaczone, dlatego role wbudowane mają w polskim interfejsie nazwy angielskie.
+
+## Tworzenie roli [#create-a-role]
+
+<Steps>
+<Step>
+Otwórz kartę z potrzebnym rodzajem roli i naciśnij **Utwórz**. Otwiera się okno **Nowa rola**.
+</Step>
+<Step>
+Wypełnij pole **Nazwa** i, jeśli chcesz, wybierz **Ikona** i **Kolor**; oznaczają rolę na listach i w oknach wyboru.
+</Step>
+<Step>
+W roli firmowej zaznacz **Firmy**, w których można ją przypisać: „Wybierz firmy, w których można przypisać tę rolę.”
+</Step>
+<Step>
+W sekcji **Uprawnienia** zaznacz, co rola może robić. Uprawnienia są pogrupowane według zasobów, z kolumną dla każdej czynności: **Odczyt**, **Tworzenie**, **Edycja**, **Usuwanie**, **Wykonanie**, **Zapis**, **Zarządzanie**, **Publikacja**, **Raportowanie** i **Dozwolone**. Wyszukiwarka (**Szukaj uprawnień po kluczu, nazwie lub opisie…**) pomaga znaleźć uprawnienie. Uprawnienie do zapisu wymaga najpierw zaznaczenia **Odczyt** („Najpierw wybierz odczyt.”).
+</Step>
+<Step>
+Naciśnij **Utwórz**.
+</Step>
+</Steps>
+
+![Okno Nowa rola z nazwą Kierownik biura, ikoną, kolorem, firmami, w których można ją przypisać, i początkiem siatki Uprawnienia](/docs/_assets/opero/11-konto-i-dostep/role-form.pl.webp)
+
+Pakiety instalowane jako rozszerzenia dodają własne uprawnienia; nadajesz je tutaj rolom firmowym. Zobacz [Działanie zainstalowanego rozszerzenia](/docs/pl/extensions/after-install).
+
+## Edycja i usuwanie roli [#edit-or-delete-a-role]
+
+W menu wiersza roli:
+
+- **Edytuj rolę** otwiera ten sam formularz; naciśnij **Zapisz zmiany**. Zmiana dotyczy wszystkich, którzy mają tę rolę.
+- **Usuń rolę** pyta „Usunąć rolę?”. Rola organizacji jest usuwana także wtedy, gdy ktoś ją ma: osoby, które ją miały, po prostu ją tracą. Rolę firmową Opero odrzuca, dopóki używa jej proces albo oferuje ją oczekujące zaproszenie; najpierw wskaż w procesie inną rolę albo anuluj zaproszenie. Roli **Owner** nie można usunąć.
+
+## Przypisywanie ról członkom [#assign-roles-to-members]
+
+| Gdzie | Co zmieniasz |
+| --- | --- |
+| **Zarządzanie** → **Organizacja** → **Członkowie** → osoba → **Dostęp** | **Role w organizacji** przez **Edytuj role**, a dla każdej firmy **Edytuj role**, **Dodaj do firmy**, **Usuń z firmy**. |
+| **Zarządzanie** → **Organizacja** → **Członkowie**, menu wiersza → **Edytuj role** | Role w organizacji. |
+| **Zarządzanie** → **Organizacja** → **Firmy** → firma → **Członkowie** | **Edytuj role** każdej osoby w tej firmie. |
+| **Dodaj użytkownika** i **Edytuj zaproszenie** | Role nowego członka albo oczekującego zaproszenia. |
+
+W oknie wyboru ról zaznacz role i naciśnij **Użyj tych ról**. **Pokaż uprawnienia** pokazuje, co obejmuje rola; uprawnienie oznaczone **Zawarte, ale tego nie masz** to takie, którego Ci brakuje.
+
+Instrukcja krok po kroku jest na stronie [Członkowie i zaproszenia](/docs/pl/opero/11-konto-i-dostep/czlonkowie#change-roles-and-companies).
+
+## Zasady nadawania ról [#rules-for-granting-roles]
+
+- Rolę możesz nadać tylko wtedy, gdy masz wszystkie jej uprawnienia: „Nie możesz nadać tej roli, bo nie masz uprawnień: \{permissions\}”. W rolach firmowych sprawdza się to w danej firmie.
+- „Tylko właściciele organizacji mogą nadać rolę właściciela.”
+- „Każda organizacja potrzebuje co najmniej jednego właściciela.” i „Każda firma potrzebuje co najmniej jednego właściciela.” Ostatniemu właścicielowi nie odbierzesz tej roli.
+
+## Co jeszcze decyduje o dostępie [#what-else-decides-access]
+
+Rola to jedna z trzech warstw. Członek otworzy moduł własny, proces, stronę, menu lub inny zasób konfiguracji tylko wtedy, gdy:
+
+1. jego rola firmowa w aktywnej firmie ma uprawnienie;
+2. zasób jest dostępny w tej firmie;
+3. członek należy do odbiorców zasobu.
+
+Drugą i trzecią warstwę ustawia się dla każdej firmy na stronie **Zasoby**, przez **Zarządzaj dostępem**; zobacz [Firmy i zasoby](/docs/pl/opero/11-konto-i-dostep/firmy-i-zasoby). Odbiorcy nigdy nie dają uprawnienia, którego rola nie ma.
+
+Akceptowanie nie jest uprawnieniem: akceptacje to zadania w procesie przypisane osobie albo roli; zobacz [Konfiguracja procesu](/docs/pl/opero/06-procesy-i-zadania/projektowanie-procesu).
+
+## Powiązane [#related]
+
+- [Role i uprawnienia](/docs/pl/opero/11-konto-i-dostep/role-i-uprawnienia)
+- [Członkowie i zaproszenia](/docs/pl/opero/11-konto-i-dostep/czlonkowie)
+- [Firmy i zasoby](/docs/pl/opero/11-konto-i-dostep/firmy-i-zasoby)
+- [Weryfikacja dwuetapowa](/docs/pl/opero/11-konto-i-dostep/weryfikacja-dwuetapowa)
+- [Działanie zainstalowanego rozszerzenia](/docs/pl/extensions/after-install)
+- [Konfiguracja procesu](/docs/pl/opero/06-procesy-i-zadania/projektowanie-procesu)

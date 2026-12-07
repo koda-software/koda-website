@@ -1,0 +1,215 @@
+---
+title: "Set up object forms"
+description: "How an administrator creates and configures a custom object's forms in Manage: supported types, Active and Public, Default forms and Default mode, form access, Access diagnostics and public form links."
+---
+
+This page is for organization administrators. A form decides whether a custom object's records can be created, viewed or edited, by whom, and with what title and messages. This page shows how to create a form, set its types and access, choose the object's default forms and share a public form. Arranging the fields of a form is on [Arrange a form layout](/docs/en/opero/05-rekordy/konfiguracja-ukladu-formularza).
+
+## Before you start
+
+| You need | For |
+| --- | --- |
+| The **Objects** module | The **Custom Modules** screens. When your plan does not include it, the menu item shows a padlock. |
+| `org.customModules.read` | Opening the object and its **Forms** tab. |
+| `org.customModules.create` | **Create** a form. |
+| `org.customModules.update` | Opening a form's page and changing it, **Default forms**, **Manage access**. Without it, a form's page answers "not found". |
+| `org.customModules.delete` | **Delete** a form. |
+| `org.customModules.update`, `org.members.read` and `org.companies.read` | **Access diagnostics**. |
+
+The object must be shared with the company where people will use the form: **Manage** → **Organization** → **Companies** → the company → **Assets**. Forms have no sharing of their own; they follow their object. See [Companies and assets](/docs/en/opero/11-konto-i-dostep/firmy-i-zasoby).
+
+## Where to find it
+
+**Manage** → **Configuration** → **Data** → **Custom Modules** → the module → the object → tab **Forms** (`/manage/<orgId>/dynamic-modules/<module>/objects/<object>`).
+
+- A new form opens at `…/objects/<object>/forms/new`, an existing one at `…/objects/<object>/forms/<formId>`.
+- On a record page in the workspace, administrators also see **Edit this layout** in the admin bar; it opens the form's page.
+
+The **Forms** tab lists every form of the object with the columns **Name**, **Types**, **Layouts**, **Status**, **Fields**, **User access**, **Role access**, **Defaults** and **Updated**.
+
+| Column | What it shows |
+| --- | --- |
+| **Types** | Which of View, Edit and Create the form supports. |
+| **Layouts** | The state of the form's layout: **Published layout**, **Draft layout** (it must be published before it is used), **Missing layout** or **Invalid layout**. |
+| **Status** | **Active** or **Inactive**; a globe icon marks a public form. |
+| **User access**, **Role access** | How many people and company roles were added to the form's access. |
+| **Defaults** | Icons for the types this form is the object's default for. |
+
+![Forms tab of an object with three forms, their types and status, and the Create button](/docs/_assets/opero/05-rekordy/forms-tab.en.webp)
+
+## Create a form
+
+<Steps>
+<Step>
+### Start it
+
+On the object's **Forms** tab, press **Create**. The page **Create Form** opens.
+</Step>
+<Step>
+### Fill in the settings
+
+Give the form a **Name**. Under **Supported types**, turn on **View**, **Edit** and **Create** as needed. Leave **Active** on. Turn on **Public** only for a form strangers fill in without signing in (see [Share a public form](#share-a-public-form)).
+</Step>
+<Step>
+### Create it
+
+Press **Create**. You see "Form created." and the form's page opens.
+</Step>
+</Steps>
+
+A new form works at once: its layout starts published and holds every field of the object in one card. To arrange the fields differently, edit and publish the layout; see [Arrange a form layout](/docs/en/opero/05-rekordy/konfiguracja-ukladu-formularza).
+
+## Form settings
+
+On the form's page the settings sit in the right-hand panel **Form** ("Settings of the form itself"), section **Settings**, whenever no block of the layout is selected. Change them and press **Save changes**; **Discard** drops your changes. The settings are saved apart from the layout, which has its own draft and **Publish**.
+
+![Form settings panel with Public switched on, showing the public-only fields (submissions company, message after sending, redirect URL) and Save changes](/docs/_assets/opero/05-rekordy/form-settings-panel.en.webp)
+
+| Setting | What it does | Default |
+| --- | --- | --- |
+| **Name** | The form's name in Manage and in the **Form** picker on record pages. Required. | – |
+| **Supported types** | **View**: shows record details; it can show only the fields its layout places. **Edit**: changes existing records. **Create**: creates records. Edit and Create forms must include every required field of the object. | – |
+| **Active** | "Inactive forms stay saved, but they are hidden from runtime use and cannot grant access until reactivated." | On |
+| **Public** | "Public forms can be opened without signing in. For now, public forms are intended for anonymous create flows only." | Off |
+| **Form Title** | The title shown on the form. | Empty |
+| **Description** | The text shown under the title. | Empty |
+
+When **Public** is on, these settings appear as well:
+
+| Setting | What it does | Default |
+| --- | --- | --- |
+| **Submissions go to** | The company public submissions create their records in. Only companies the object is shared with are listed. | **Default company** |
+| **Message after sending** | The message a visitor sees after submitting. When empty, the visitor sees "Thank you! Your submission has been received." | Empty |
+| **Reset form after submission** | After a successful submission the form shows the message, then clears itself for the next entry; for kiosks and tablets. Cannot be combined with a redirect. | Off |
+| **Redirect URL** | Where the visitor goes after submitting. Only `http(s)` addresses and paths starting with `/` are accepted. Hidden while **Reset form after submission** is on. | Empty |
+
+Removing a type from a form that is the object's default for that type clears that default.
+
+## Choose the default forms
+
+An object can have several forms. The defaults decide which form opens when nothing else picks one, and whether records open for viewing or straight for editing.
+
+<Steps>
+<Step>
+### Open the dialog
+
+On the object's page, open the header's **⋯** menu and choose **Default forms**. The item is disabled while the object has no forms.
+</Step>
+<Step>
+### Pick the mode and the forms
+
+Set **Default mode** to **View** or **Edit**: it decides whether a record opens on its view page or on its edit page. Then pick a form for **View**, **Edit** and **Create**. Under **Portal members**, you can also pick the forms of a record's page in the portal.
+</Step>
+<Step>
+### Save
+
+Press **Save defaults**. You see "Default forms updated".
+</Step>
+</Steps>
+
+- A type that has at least one active form must have a default; until you pick one, **Save defaults** stays disabled ("Select a default while active forms support this operation.").
+- A default grants no access. It only chooses the form for people who may use it.
+- You cannot delete a form that is a default. Pick another default first.
+- New objects start with **Default mode** **Edit**.
+
+## Set who may use a form
+
+Each supported type of a form has its own audience.
+
+<Steps>
+<Step>
+### Open form access
+
+On the form's page, open the header's **⋯** menu and choose **Manage access**. The dialog **Form access** has one section per type the form supports.
+</Step>
+<Step>
+### Choose the audience per type
+
+For each type choose **All company members** or **Selected roles and users**. With selected roles and users, add company roles (**Add a role**) and people (**Add a person**); only active company members can be added directly.
+</Step>
+<Step>
+### Portal access (optional)
+
+Under **Portal members**, choose the portals, and their roles, whose users may use this form. They also need the object's portal access. Portal users see the fields the form places and fill in only its editable ones.
+</Step>
+<Step>
+### Save the access
+
+Press **Save access**. You see "Form access updated".
+</Step>
+</Steps>
+
+A person allowed to use several forms of the same type gets the **Form** picker on the record page. See [Forms](/docs/en/opero/05-rekordy/formularze#which-form-you-get).
+
+## Check why someone cannot open a form
+
+**⋯** → **Access diagnostics** tests the access of one member of one company.
+
+<Steps>
+<Step>
+### Pick the company and the member
+
+Choose the **Company**, then the **Organization member**.
+</Step>
+<Step>
+### Run the check
+
+Press **Test runtime access**. The result has one column per type (Create, View, Edit) and these checks:
+
+| Check | What it tests |
+| --- | --- |
+| **Form status** | The form is active and correctly linked to its access and layout. |
+| **Object access in company** | The module and object are active, the object is shared with the company, and the member is within the object's audience. |
+| **Form audience** | The member is an active member of the company and matches the form's audience for that type. |
+
+A red cross means access was denied; hover it for the reason and the fix. **Not checked** means an earlier check in the column already failed. **Mode turned off** means the form does not support that type.
+</Step>
+</Steps>
+
+## Share a public form
+
+<Steps>
+<Step>
+### Make the form public
+
+In the form's settings turn on **Public**, make sure **Create** is among the **Supported types**, set **Submissions go to** and the texts, and press **Save changes**.
+</Step>
+<Step>
+### Copy the link
+
+Open the header's **⋯** menu and choose **Copy public URL**. You see "Public URL copied." The link has the form `/forms/<token>`.
+</Step>
+<Step>
+### Share it
+
+Send the link or put it on your website. Each submission creates a record in the chosen company.
+</Step>
+</Steps>
+
+- Document objects cannot have public forms ("Document objects cannot have public forms.").
+- Public forms cannot include relation-table fields.
+- A public submission starts the object's workflow only when exactly one workflow that is **Required on create** applies there. When several apply, the submission creates nothing.
+- If the company in **Submissions go to** stops being usable (inactive, or the object is no longer shared with it), the public form stops working; it does not fall back to the default company.
+
+## Delete a form
+
+On the form's page choose **⋯** → **Delete**, or **Delete** in the form's row on the **Forms** tab. Confirm "Delete this form?": "This will permanently delete the form and all its submissions." The form's layout is deleted with it. A form that is an object default cannot be deleted.
+
+## Notes and limits
+
+- Fields you add to the object later are not added to existing forms. Place them in each form's layout and publish it.
+- Required fields come from the object (a field set as required on the object) and from the layout's **Required** option per form. A form cannot make an object-required field optional.
+- A form an extension installed is read-only: its settings and layout cannot be changed or deleted, but its access and the object's defaults stay yours.
+- A subordinate object's forms support only **Edit** and **Create**, cannot be public and have no access settings: "This form inherits access from its root record."
+
+## Related
+
+- [Arrange a form layout](/docs/en/opero/05-rekordy/konfiguracja-ukladu-formularza)
+- [Forms](/docs/en/opero/05-rekordy/formularze)
+- [Form layout](/docs/en/opero/05-rekordy/uklady-formularzy)
+- [The record page](/docs/en/opero/05-rekordy/formularz-rekordu)
+- [Set up custom modules and objects](/docs/en/opero/03-poruszanie-sie-po-systemie/konfiguracja-modulow-wlasnych)
+- [Set up fields](/docs/en/opero/05-rekordy/konfiguracja-pol)
+- [Companies and assets](/docs/en/opero/11-konto-i-dostep/firmy-i-zasoby)
+- [Customer portal](/docs/en/opero/09-moduly-gotowe/portal-klienta)
+- [Set up a workflow](/docs/en/opero/06-procesy-i-zadania/projektowanie-procesu)

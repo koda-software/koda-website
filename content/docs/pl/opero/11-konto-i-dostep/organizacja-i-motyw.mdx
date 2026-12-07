@@ -1,0 +1,134 @@
+---
+title: "Organizacja i motyw"
+description: "Jak administrator zmienia nazwę, slug, strefę czasową, identyfikatory podatkowe, adres, logo, rachunki bankowe i języki treści organizacji w Zarządzanie → Szczegóły organizacji oraz ustawia motyw panelu dla organizacji i pojedynczych firm w Zarządzanie → Motyw."
+---
+
+Ta strona jest dla administratorów organizacji. Opisuje profil organizacji na ekranie **Zarządzanie** → **Organizacja** → **Szczegóły organizacji**, razem z sekcją **Języki treści**, oraz wygląd panelu na ekranie **Zarządzanie** → **Organizacja** → **Motyw** i w sekcji **Motyw** firmy.
+
+## Zanim zaczniesz [#before-you-start]
+
+| Potrzebujesz | Do czego |
+| --- | --- |
+| `org.settings.read` | Otwierania ekranów **Szczegóły organizacji** i **Motyw**. |
+| `org.settings.update` | **Edytuj** w szczegółach organizacji oraz zmiany motywu organizacji i firmy. Bez tego uprawnienia **Motyw** jest tylko do odczytu: „Możesz przeglądać motyw. Zmiana wymaga uprawnienia do aktualizacji ustawień organizacji.” |
+| `org.companies.read` | Otwierania sekcji **Motyw** firmy. |
+
+## Gdzie to znaleźć [#where-to-find-it]
+
+| Ekran | Ścieżka w menu | Adres |
+| --- | --- | --- |
+| Szczegóły organizacji | **Zarządzanie** → **Organizacja** → **Szczegóły organizacji** | `/manage/<orgId>/details` |
+| Ich edycja | **Edytuj** na tej stronie | `/manage/<orgId>/edit` |
+| Motyw organizacji | **Zarządzanie** → **Organizacja** → **Motyw** | `/manage/<orgId>/appearance` |
+| Motyw firmy | **Zarządzanie** → **Organizacja** → **Firmy** → firma → **Motyw** | `/manage/<orgId>/companies/<companyId>/theme` |
+
+## Edycja szczegółów organizacji [#edit-the-organization-details]
+
+<Steps>
+<Step>
+Otwórz **Szczegóły organizacji** i naciśnij **Edytuj**.
+</Step>
+<Step>
+Zmień to, czego potrzebujesz (tabela niżej).
+</Step>
+<Step>
+Naciśnij **Zapisz zmiany** na pasku u dołu albo **Odrzuć**, aby porzucić zmiany.
+</Step>
+</Steps>
+
+| Część | Co zawiera |
+| --- | --- |
+| Nazwa i **Slug** | Slug składa się z małych liter, cyfr i myślników i musi być unikalny w całym systemie. „Slug pojawia się w adresach URL. Zmiana go po utworzeniu zerwie zapisane linki i zakładki.” |
+| **Waluta bazowa księgowości** | Widoczna tutaj; nie da się jej zmienić w tym formularzu. |
+| **Strefa czasowa organizacji** | „Steruje harmonogramami organizacji, takimi jak podsumowania powiadomień. Okresy raportowe i wspólne kalendarze używają strefy czasowej firmy.” Własną strefę czasową każdej firmy ustawia się w firmie; zobacz [Firmy i zasoby](/docs/pl/opero/11-konto-i-dostep/firmy-i-zasoby). |
+| **Kraj podatkowy**, **NIP**, **REGON**, **KRS** | Identyfikatory podatkowe organizacji. |
+| **Języki treści** | Języki, w których można przechowywać wartości rekordów (następna sekcja). |
+| Adres | **Ulica**, **Nr budynku**, **Nr lokalu**, **Kod pocztowy**, **Miasto**, kraj. |
+| Logo | **Logo na ciemny pasek boczny** i **Logo na jasny pasek boczny**, maks. 1 MB, PNG, JPG, SVG lub WebP. O tym, które jest wyświetlane, decyduje motyw; pojedyncze logo jest używane na obu. Firma może mieć własne logo w swoich **Szczegółach**. |
+| Rachunki bankowe | **Nowy rachunek** dodaje rachunek bankowy sprzedawcy. |
+| Pola własne | Pola, które organizacja dodała do swojego profilu. |
+
+**Dostosuj układ** u góry otwiera edytor układu tego formularza, w którym układasz jego sekcje; zobacz [Układanie formularza](/docs/pl/opero/05-rekordy/konfiguracja-ukladu-formularza).
+
+## Języki treści [#set-the-content-languages]
+
+Języki treści to języki, w których można przechowywać wartości pól rekordów. „To język danych, a nie interfejsu Opero - członkowie zachowują swój język interfejsu niezależnie od tego ustawienia.”
+
+<Steps>
+<Step>
+Na stronie edycji znajdź sekcję **Języki treści**.
+</Step>
+<Step>
+Otwórz **Dodaj język** i szukaj po nazwie lub kodzie, na przykład `de`, `fr` lub `pt-br`. Prawidłowy kod, którego nie ma na liście, dodasz przyciskiem **Dodaj „\{code\}”**.
+</Step>
+<Step>
+Ustal kolejność przyciskami **Przesuń \{code\} w górę** i **Przesuń \{code\} w dół**. Pierwszy język jest oznaczony **Pierwszy**.
+</Step>
+<Step>
+Naciśnij **Zapisz zmiany**.
+</Step>
+</Steps>
+
+![Szczegóły organizacji, sekcja Języki treści z polskim i angielskim](/docs/_assets/opero/11-konto-i-dostep/content-languages.pl.webp)
+
+- Organizacja może mieć najwyżej 16 języków treści.
+- **Usuń \{code\}** prosi o potwierdzenie. „Tłumaczenia już zapisane w tym języku zostają zachowane, ale przestają być zwracane. Ponowne dodanie kodu przywraca je. Nie można usunąć języka używanego jako język źródłowy obiektu.”
+- To, które pola są tłumaczone, ustawia się dla obiektu i pola w module własnym (**Źródłowy język treści**, **Tłumaczalne**); zobacz [Konfiguracja modułów własnych](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-modulow-wlasnych). Jak członkowie tłumaczą rekord i co widzą, opisuje strona [Języki i wersje treści](/docs/pl/opero/11-konto-i-dostep/jezyki-i-lokalizacja).
+
+## Motyw organizacji [#choose-the-organization-theme]
+
+Motyw to „Wygląd panelu dla wszystkich w tej organizacji, zapisany jako jeden dokument JSON.” Status obok nagłówka to **Domyślny Opero** albo **Własny motyw**.
+
+<Steps>
+<Step>
+Otwórz **Motyw**. Sekcja **Wybierz motyw** pokazuje gotowe motywy: **Opero**, **Evergreen**, **Graphite**, **Sandstone**, **Harbor**, **Plum**, **Bordeaux** i **Olive**. **Tryb podglądu** przełącza kafelki między **Jasny** i **Ciemny**. Używany motyw ma oznaczenie **Bieżący**.
+</Step>
+<Step>
+Kliknij motyw. „\{name\} zastąpi bieżący motyw. W każdej chwili możesz wrócić do poprzedniego.”
+</Step>
+<Step>
+Naciśnij **Zastosuj motyw**. „Otwarte pulpity odświeżą się za chwilę.”
+</Step>
+</Steps>
+
+![Galeria motywów z bieżącym motywem Opero, gotowymi motywami, np. Evergreen, i Własnym motywem oraz przełącznikiem Jasny/Ciemny](/docs/_assets/opero/11-konto-i-dostep/theme-gallery.pl.webp)
+
+### Własny motyw [#write-your-own-theme]
+
+Ostatni kafelek, **Własny motyw**, otwiera dokument motywu: „Ustaw ręcznie każdy kolor, czcionkę i komponent w dokumencie motywu.”
+
+- **Dokumentacja** pokazuje każdy klucz z sekcji **Ustawienia motywu** z rodzajem wartości oraz **Dostępne czcionki**; **Kopiuj przykład** kopiuje przykład.
+- **Problemy motywu** sprawdzają dokument w trakcie pisania. „Kontrast jest tylko wskazówką: motyw i tak zostanie zapisany.”
+- Naciśnij **Zapisz zmiany**. „Motyw zapisany. Otwarte panele odświeżą się za chwilę.”
+- **Wróć do galerii** wraca do kafelków. Niezapisane zmiany przepadają.
+- Jeśli w międzyczasie ktoś inny zapisał motyw, Opero prosi o odświeżenie; Twoje zmiany wtedy przepadają.
+
+Menu **Więcej akcji** (⋯) ma **Eksportuj JSON** i **Importuj JSON**, aby przenieść motyw do innej organizacji albo zachować kopię, oraz **Przywróć wartość domyślną**: „Zapisany motyw zostanie usunięty, a panel wróci do domyślnego wyglądu Opero dla wszystkich w tej organizacji.”
+
+Motyw nie ma wersji roboczych ani historii wersji: działa dla wszystkich od razu po zapisaniu lub zastosowaniu. Zastosowanie gotowego motywu zastępuje własny motyw, więc jeśli chcesz go zachować, najpierw go wyeksportuj.
+
+## Własny wygląd jednej firmy [#give-one-company-its-own-look]
+
+„Motyw firmy zastępuje motyw organizacji w tej firmie; nic nie jest łączone.”
+
+<Steps>
+<Step>
+Otwórz sekcję **Motyw** firmy. Bez własnego motywu widać „Ta firma używa motywu organizacji”.
+</Step>
+<Step>
+Wybierz gotowy motyw w sekcji **Wybierz motyw** albo naciśnij **Utwórz motyw firmy**, który startuje jako kopia motywu organizacji.
+</Step>
+<Step>
+Zastosuj motyw albo zapisz dokument jak wyżej.
+</Step>
+</Steps>
+
+**Więcej akcji** → **Usuń motyw firmy** usuwa go, a firma wraca do motywu organizacji.
+
+## Powiązane [#related]
+
+- [Firmy i zasoby](/docs/pl/opero/11-konto-i-dostep/firmy-i-zasoby)
+- [Języki i wersje treści](/docs/pl/opero/11-konto-i-dostep/jezyki-i-lokalizacja)
+- [Konfiguracja modułów własnych](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-modulow-wlasnych)
+- [Układanie formularza](/docs/pl/opero/05-rekordy/konfiguracja-ukladu-formularza)
+- [Wersje robocze i publikacja](/docs/pl/opero/11-konto-i-dostep/wersje-robocze-i-publikacja)

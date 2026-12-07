@@ -1,0 +1,109 @@
+---
+title: "Zapytania SQL"
+description: "Twórz, testuj i utrzymuj zapisane zapytania SQL w Zarządzanie → Konfiguracja → Dane → Zapytania SQL: SQL, parametry, walidacja, uruchomienie na danych firmy oraz listy SQL, raporty, pola wyboru, bloki, reguły i skrypty, które z nich korzystają."
+---
+
+**Zapisane zapytanie** to nazwane polecenie SQL z parametrami, przechowywane w organizacji. Listy SQL, raporty, pola wyboru, liczniki na stronach, bloki, reguły i skrypty korzystają z niego przez odwołanie, zamiast trzymać własny SQL. Ta strona opisuje tworzenie zapytania, pisanie SQL i parametrów, testowanie oraz bezpieczną zmianę i usuwanie.
+
+## Zanim zaczniesz [#before-you-start]
+
+| Potrzebujesz | Do czego |
+| --- | --- |
+| Modułu `queries` | Zapytań SQL. Gdy plan go nie obejmuje, pozycja menu ma kłódkę. |
+| `org.savedQueries.read` | Otwierania **Zapytania SQL**, strony zapytania i **Wykonaj zapytanie**. |
+| `org.savedQueries.create` | **Nowe zapytanie** i **Waliduj**. |
+| `org.savedQueries.update` | **Edytuj**. |
+| `org.savedQueries.delete` | **Usuń**. |
+
+## Gdzie to znaleźć [#where-to-find-it]
+
+**Zarządzanie** → **Konfiguracja** → **Dane** → **Zapytania SQL** (`/manage/<orgId>/queries`). Tabela pokazuje dla każdego zapytania **Klucz**, **Nazwa**, **Opis**, **Parametry** i **Zaktualizowano**, a nad nią jest pole **Szukaj zapytań…**. Kliknięcie zapytania otwiera jego stronę `/manage/<orgId>/queries/<queryId>` z sekcjami **Zapytanie SQL** i **Parametry** oraz panelem **Wykonaj zapytanie**. W nagłówku są **Edytuj** i **Usuń**; menu ⋯ ma **Wydajność** dla członków z uprawnieniem `org.diagnostics.read`.
+
+## Tworzenie zapytania [#create-a-query]
+
+![Okno Nowe zapytanie z kluczem, nazwą, zapytaniem SELECT z jednym parametrem, wierszem parametru i przyciskiem Waliduj z wynikiem Poprawne](/docs/_assets/opero/04-listy-rekordow/query-dialog.pl.webp)
+
+<Steps>
+<Step>
+### Otwórz okno [#open-the-dialog]
+
+Na stronie **Zapytania SQL** kliknij **Nowe zapytanie**. Otworzy się okno **Nowe zapytanie**.
+</Step>
+<Step>
+### Nazwij zapytanie [#name-it]
+
+Wpisz **Klucz** i **Nazwa**, opcjonalnie **Opis**. Klucz to identyfikator zapytania, na przykład w kroku reguły **Uruchom zapytanie**; nie można go zmienić po utworzeniu.
+</Step>
+<Step>
+### Napisz SQL [#write-the-sql]
+
+Wpisz jedno polecenie w polu **Zapytanie SQL**. Edytor podpowiada tabele, ich kolumny i twoje parametry podczas pisania. Zobacz [Pisanie SQL](#writing-the-sql).
+</Step>
+<Step>
+### Zadeklaruj parametry [#declare-the-parameters]
+
+W sekcji **Parametry** kliknij **Dodaj parametr** dla każdego `:nazwa` użytego w SQL i ustaw **Nazwa**, **Typ** (`string`, `number`, `date`, `uuid` albo `boolean`), **Wymagane** oraz opcjonalny **Opis**.
+</Step>
+<Step>
+### Zwaliduj i utwórz [#validate-and-create]
+
+Kliknij **Waliduj**. **Poprawne** oznacza, że Opero przyjmuje SQL; w przeciwnym razie **Błędy walidacji** pokazują każdy problem z wierszem i kolumną. Potem kliknij **Utwórz**. Zapytanie działa we wszystkich miejscach, które z niego korzystają, od razu po zapisaniu: nie ma wersji roboczej.
+</Step>
+</Steps>
+
+Gdy plan bazy danych wskazuje, że przy dużej ilości danych zapytanie może działać wolno, zobaczysz „To zapytanie może działać wolno” z przyczynami. Nadal możesz je zapisać.
+
+## Pisanie SQL [#writing-the-sql]
+
+| Zasada | Szczegóły |
+| --- | --- |
+| Jedno polecenie | Bez łączenia kilku poleceń. |
+| Odczyt lub zapis | Polecenie `select` albo `with` odczytuje dane. Pojedyncze `insert`, `update` albo `delete` zapisuje dane. Opero rozpoznaje rodzaj zapytania po SQL. |
+| Co może zmienić zapytanie zapisujące | Rekordy obiektów własnych, tabele budżetów i wartości pól własnych. Pozostałe tabele wbudowane, w tym faktury, można tylko odczytywać. |
+| Tabele | Tylko tabele i kolumny podpowiadane przez edytor. Tabele obiektów własnych mają generowane nazwy; bierz je z podpowiedzi. |
+| Parametry | Pisz `:nazwa` w SQL i deklaruj każdy użyty parametr; każdy zadeklarowany parametr musi być użyty. Rzutuj każdy z nich, na przykład `:ownerId::uuid` albo `:status::text`. |
+| Parametry opcjonalne | Pominięty parametr opcjonalny ma wartość null. Pisz warunki odporne na null, na przykład `(:status::text is null or t.status = :status::text)`. |
+| Pola tłumaczalne | SQL zwraca wartość w języku źródłowym. Aby dostać tłumaczenie, użyj `i18n(kolumna, kolumna__i18n, :locale::text)`. |
+| Kolejność | Dla wszystkiego, co widzą użytkownicy, dodaj `order by` ze stabilnym rozstrzygnięciem, na przykład `order by t.name, t.id`. |
+
+Zapytanie zapisujące zmienia wiersze bezpośrednio: nie uruchamia reguł, procesów ani historii rekordu. Używaj go w edytowalnej liście SQL albo do świadomej poprawki danych, a nie zamiast reguły.
+
+## Testowanie zapytania [#test-a-query]
+
+![Strona zapisanego zapytania: SQL, Parametry i panel Wykonaj zapytanie z identyfikatorem rekordu, kontekstem firmy i wynikiem z jednym wierszem](/docs/_assets/opero/04-listy-rekordow/query-execute.pl.webp)
+
+1. Otwórz zapytanie i rozwiń **Wykonaj zapytanie**.
+2. Wpisz wartości parametrów. Wymagane są oznaczone gwiazdką.
+3. Wybierz firmę w **Kontekst firmy**: zapytanie działa na danych tej firmy.
+4. Kliknij **Wykonaj**. Wynik pokazuje wiersze i ich liczbę albo „Zapytanie nie zwróciło żadnych wierszy.”.
+
+Walidacja dowodzi, że SQL jest poprawny; dopiero uruchomienie pokazuje, czy zwraca właściwe wiersze. Przetestuj zapytanie, zanim użyjesz go w liście lub raporcie.
+
+## Gdzie używa się zapytań [#where-queries-are-used]
+
+| Kto używa | Jak |
+| --- | --- |
+| [Listy SQL](/docs/pl/opero/04-listy-rekordow/konfiguracja-list-sql) | Zapytanie odczytujące dostarcza wiersze; lista edytowalna używa też zapytania zapisującego. |
+| [Raporty](/docs/pl/opero/08-raporty-i-dokumenty/konfiguracja-raportow) | Zapytanie odczytujące jest źródłem danych raportu. |
+| [Pola wyboru](/docs/pl/opero/05-rekordy/pola-wyboru-i-slowniki) | Źródło opcji **Zapytanie SQL** pobiera opcje z zapytania. |
+| Strony | Blok licznika pokazuje wartość z zapytania; zobacz [Konfiguracja stron](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-stron). |
+| [Bloki](/docs/pl/opero/05-rekordy/bloki) | Blok może pokazywać listę z zapytania. |
+| [Reguły](/docs/pl/opero/07-automatyzacja/akcje) | Krok **Uruchom zapytanie** uruchamia zapytanie po jego kluczu. |
+| [Skrypty](/docs/pl/opero/07-automatyzacja/konfiguracja-skryptow) | Skrypty mogą odczytywać dane przez zapisane zapytania. |
+
+## Zmiana lub usunięcie zapytania [#change-or-delete-a-query]
+
+- **Edytuj** otwiera okno **Edytuj zapytanie**. Możesz zmienić wszystko poza kluczem; kliknij **Zapisz zmiany**.
+- Zmiana nazwy kolumny wyniku, usunięcie parametru albo uczynienie parametru opcjonalnego wymaganym może zepsuć listy, raporty i inne miejsca, które używają zapytania, nawet gdy SQL nadal przechodzi walidację. Wybieraj zmiany dodające albo utwórz nowe zapytanie.
+- **Usuń** prosi o potwierdzenie; usuniętego zapytania nie da się przywrócić. Dopóki zapytania używa aktywna lista SQL, raport albo blok, nie można go usunąć: okno je wymienia, a ty wskazujesz w nich inne zapytanie albo najpierw je usuwasz. Zarchiwizowane listy SQL i raporty, które je trzymają, są usuwane razem z nim. Strony, których bloki liczników używają zapytania, są pokazane jako ostrzeżenie; po usunięciu te bloki pokażą błąd. Reguły i skrypty, które wywołują zapytanie po kluczu, nie są sprawdzane, więc odszukaj je sam.
+- Zapytania zainstalowane przez rozszerzenie są tylko do odczytu. **Skopiuj jako własny** w menu ⋯ tworzy edytowalną kopię należącą do twojej organizacji.
+
+## Powiązane [#related]
+
+- [Konfiguracja list SQL](/docs/pl/opero/04-listy-rekordow/konfiguracja-list-sql)
+- [Listy SQL](/docs/pl/opero/04-listy-rekordow/listy-wlasne)
+- [Konfiguracja raportów](/docs/pl/opero/08-raporty-i-dokumenty/konfiguracja-raportow)
+- [Pola wyboru](/docs/pl/opero/05-rekordy/pola-wyboru-i-slowniki)
+- [Konfiguracja bloków](/docs/pl/opero/05-rekordy/bloki)
+- [Kroki reguły](/docs/pl/opero/07-automatyzacja/akcje)
+- [Języki i wersje treści](/docs/pl/opero/11-konto-i-dostep/jezyki-i-lokalizacja)

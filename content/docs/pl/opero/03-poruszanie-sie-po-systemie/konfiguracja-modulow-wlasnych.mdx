@@ -1,0 +1,150 @@
+---
+title: "Konfiguracja modułów własnych"
+description: "Tworzenie modułu własnego i jego obiektów w Zarządzanie → Konfiguracja → Dane → Moduły własne: ustawienia modułu, rodzaje obiektów, etykieta referencji, własność i widoczność rekordów, szkice i publikacja schematu, Zarządzaj dostępem oraz pokazanie rekordów na stronie."
+---
+
+Moduł własny grupuje obiekty, które organizacja definiuje na potrzeby swojej pracy, na przykład moduł Kadry z obiektami Pracownik i Wniosek urlopowy. Każdy obiekt to jeden rodzaj rekordu z własnymi polami. Ta strona opisuje tworzenie modułu, dodawanie obiektów w kreatorze schematu, ich publikację, wybór, gdzie są dostępne, oraz pokazanie ich rekordów członkom.
+
+## Zanim zaczniesz [#before-you-start]
+
+| Potrzebujesz | Do czego |
+| --- | --- |
+| Modułu **Obiekty** | Wszystkiego na tej stronie. Bez niego **Moduły własne** mają kłódkę. |
+| `org.customModules.read` | Widoku **Moduły własne**, modułu i jego obiektów. |
+| `org.customModules.create` | **Utwórz** (nowy moduł) i nowych obiektów. |
+| `org.customModules.update` | Zmian modułów i obiektów, publikacji schematu, formularzy i **Zarządzaj dostępem**. |
+| `org.customModules.delete` | Usuwania modułu lub obiektu. |
+
+## Gdzie to znaleźć [#where-to-find-it]
+
+**Zarządzanie** → **Konfiguracja** → **Dane** → **Moduły własne** (`/manage/<orgId>/dynamic-modules`). Moduł otwiera się pod adresem `/manage/<orgId>/dynamic-modules/<moduleKey>`, obiekt pod `/manage/<orgId>/dynamic-modules/<moduleKey>/objects/<objectKey>`.
+
+Lista pokazuje własne moduły organizacji. Moduły zainstalowane przez rozszerzenie są wymienione na stronie rozszerzenia i są tylko do odczytu.
+
+## Utwórz moduł [#create-a-module]
+
+<Steps>
+<Step>
+### Otwórz okno [#open-the-dialog]
+
+Na ekranie **Moduły własne** kliknij **Utwórz**. Otwiera się okno **Utwórz własny moduł**.
+</Step>
+<Step>
+### Uzupełnij moduł [#fill-in-the-module]
+
+Wpisz **Nazwę**, **Klucz** („Niezmienne po utworzeniu”) i opcjonalnie **Opis**, **Ikonę** i **Kolor**. Klucze modułów zaczynające się od `x-` są zarezerwowane dla rozszerzeń.
+</Step>
+<Step>
+### Utwórz [#create]
+
+Kliknij **Utwórz**. Otwiera się strona modułu z sekcjami **Obiekty** i **Reguły**.
+</Step>
+</Steps>
+
+Menu ⋯ modułu oferuje **Edytuj** (okno **Ustawienia modułu**: **Nazwa**, **Opis**, **Ikona**, **Kolor**, **Aktywny** i **Ukryj w nawigacji**), **Szkice** (**Szkice obiektów**, nieopublikowane nowe obiekty), **Zarządzaj dostępem** i **Usuń**. Usunięcie modułu trwale usuwa moduł wraz ze wszystkimi obiektami i danymi.
+
+## Dodaj obiekt [#add-an-object]
+
+<Steps>
+<Step>
+### Rozpocznij obiekt [#start-the-object]
+
+Na stronie modułu, w sekcji **Obiekty**, kliknij **Utwórz obiekt** albo **Nowy obiekt dokumentu** dla rekordów otwieranych jako dokument na całą stronę. Otwiera się kreator schematu.
+</Step>
+<Step>
+### Nazwij go [#name-it]
+
+W sekcji **Nazwa** wpisz **Nazwę obiektu** i **Nazwę mnogą**. **Klucz obiektu** podąża za nazwą, dopóki go nie zmienisz; po utworzeniu nie można go zmienić, a używają go integracje, skrypty i API. Ustaw ikonę i kolor oraz **Etykietę referencji** (zobacz [Etykieta referencji](#the-reference-label)).
+</Step>
+<Step>
+### Dodaj pola [#add-fields]
+
+W sekcji **Pola** dodaj pola, które przechowuje każdy rekord, i ustaw każde z nich w inspektorze pola. Zobacz [Konfiguracja pól](/docs/pl/opero/05-rekordy/konfiguracja-pol).
+</Step>
+<Step>
+### Wybierz rodzaj obiektu i dostęp [#choose-the-object-kind-and-access]
+
+Ustaw **Rodzaj obiektu**, **Własność rekordów**, **Dostęp** i **Dostępność** (zobacz [Ustawienia obiektu](#object-settings)). W sekcji **Przy tworzeniu** opcja **Utwórz formularz domyślny automatycznie** tworzy przy pierwszej publikacji formularz ze wszystkimi polami obiektu.
+</Step>
+<Step>
+### Zapisz lub opublikuj [#save-or-publish]
+
+Na pasku u dołu kliknij **Publikuj**, aby utworzyć obiekt, albo **Więcej akcji** → **Zapisz szkic**, aby wrócić do pracy później. Zapisany szkic pojawia się w **Szkicach** modułu.
+</Step>
+</Steps>
+
+**Dodaj obiekt** w kreatorze schematu dodaje kolejny obiekt do tego samego szkicu, więc kilka powiązanych obiektów możesz opublikować naraz.
+
+![Edytor Utwórz obiekt: lista ustawień (Nazwa, Pola, Rodzaj obiektu, Własność rekordów, Dostęp, Dostępność), sekcje Nazwa i Pola, Inspektor pola oraz Publikuj na dolnym pasku](/docs/_assets/opero/03-poruszanie-sie-po-systemie/schema-builder-object.pl.webp)
+
+## Ustawienia obiektu [#object-settings]
+
+| Sekcja | Ustawienie | Co robi |
+| --- | --- | --- |
+| **Rodzaj obiektu** | **Lista rekordów** | Wiele rekordów w tabeli. Najczęstszy wybór. |
+| | **Pojedynczy rekord** | Jedna strona wartości, np. ustawienia firmy. Zobacz [Obiekty z pojedynczym rekordem](/docs/pl/opero/05-rekordy/obiekty-singletonowe). |
+| | **Dokument** | Rekordy otwierają się jako dokument na całą stronę. **Pole treści** to pole tekstu sformatowanego wyświetlane jako treść strony; **Pole tytułu strony** to opcjonalne pole tekstowe wyświetlane jako tytuł. |
+| | **Podrzędny** | Wiersze należące do rekordu innego obiektu. Tylko przy tworzeniu obiektu; obiekt zachowuje ten typ. Zobacz [Obiekty podrzędne](/docs/pl/opero/05-rekordy/obiekty-podrzedne). |
+| **Własność rekordów** | **Każda firma ma własne rekordy** | Rekord należy do firmy, w której został utworzony; inne firmy go nie widzą. |
+| | **Wspólne dla organizacji** | Jeden zbiór rekordów dla każdej firmy, w której obiekt jest dostępny. Każdy rekord pamięta firmę, która go utworzyła. |
+| **Dostęp** | **Wszyscy widzą wszystkie rekordy** | Każdy, kto może otworzyć obiekt, widzi wszystkie rekordy. |
+| | **Tylko wskazane osoby** | Członkowie widzą tylko rekordy, których są właścicielami. **Właściciel** to **Twórca rekordu** albo pole **Użytkownik** lub **Użytkownik portalu** obiektu; **Przez pole** sięga do osoby w powiązanym rekordzie. |
+| **Dostępność** | **Aktywny** | Wyłącz, aby wycofać obiekt bez usuwania go ani jego rekordów. |
+| | **Pokazuj w nawigacji** | Po wyłączeniu obiekt znika z menu i list obiektów. Rekordy i bezpośrednie linki nadal działają. |
+| | **Rejestrowanie czasu** | Rekordy można wybierać podczas rejestrowania czasu. Wymaga modułu Ewidencja czasu. |
+| **Tłumaczenie** | **Źródłowy język treści** | Język, w którym zapisane są wartości obiektu. Widoczne, gdy organizacja ma języki treści. Zobacz [Języki i wersje treści](/docs/pl/opero/11-konto-i-dostep/jezyki-i-lokalizacja). |
+
+Przy **Tylko wskazane osoby** wszystkie rekordy zawsze widzą: administratorzy systemu i właściciel organizacji, członkowie ról ze wszystkimi uprawnieniami, odbiorcy z dostępem do wszystkich rekordów tego obiektu, tokeny API i automatyzacje. Pozostali widzą rekord również wtedy, gdy mają w nim otwarte zadanie procesu.
+
+Połączenia rekordów we **Wspólne dla organizacji** nie można cofnąć, gdy obiekt ma już rekordy: „Obiekt może przestać być wspólny tylko wtedy, gdy nie ma rekordów.”
+
+## Etykieta referencji [#the-reference-label]
+
+**Etykieta referencji** nazywa rekord wszędzie, gdzie jest przywoływany: w wyborze rekordów, tabelach relacji i linkach. Zbuduj ją z wartości pól przyciskiem **Wstaw pole**, na przykład z imienia i nazwiska pracownika.
+
+## Zmień opublikowany obiekt [#change-a-published-object]
+
+Otwórz obiekt (jego wiersz w sekcji **Obiekty**). Strona ma zakładki **Pola**, **Formularze** i **Reguły** (**Reguły** są wyłączone dla obiektów podrzędnych).
+
+1. Na zakładce **Pola** zmień schemat: dodawaj, edytuj, przestawiaj lub usuwaj pola i zmieniaj ustawienia obiektu. Kreator oznacza zmiany jako **Nowy**, **Edytowane** albo **Oczekuje na usunięcie**; **Pokaż zmiany w szkicu** je wymienia.
+2. Kliknij **Publikuj**. Zmiana, która usuwa zapisane dane, wymaga potwierdzenia w sekcji **Zmiany destrukcyjne**, na przykład „Potwierdź usunięcie zapisanych wartości dla …”. Pole użyte w układach formularzy jest z nich usuwane automatycznie.
+3. Gdy opublikowany schemat zmienił się od zapisania Twojego szkicu, szkic jest **Nieaktualne**: przejrzyj go, zapisz, a potem opublikuj.
+
+Menu ⋯ obiektu oferuje **Domyślne formularze**, **Zarządzaj dostępem** i **Usuń obiekt**. **Usuń obiekt** najpierw pokazuje, co zostanie usunięte (rekordy, pola, formularze, listy, relacje), i prosi o wpisanie klucza obiektu; jest zablokowane, dopóki inne obiekty mają pola powiązań wskazujące na ten obiekt.
+
+## Udostępnij go [#make-it-available]
+
+**Zarządzaj dostępem** w menu ⋯ modułu decyduje, w których firmach moduł jest dostępny: **Wszystkie firmy** albo **Wybrane firmy**, z przełącznikiem dla każdej firmy na wyjątki. Każdy obiekt podąża za modułem (**Tak jak moduł**), chyba że ustawisz inaczej w jego własnym **Zarządzaj dostępem**, które ma zakładki:
+
+| Zakładka | Co ustawiasz |
+| --- | --- |
+| **Firmy** | Gdzie obiekt jest dostępny. |
+| **Dostęp do rekordów** | **Odbiorców z dostępem do wszystkich rekordów**: role i osoby, które widzą wszystkie rekordy, nawet gdy widoczność jest ograniczona do właścicieli. |
+| **Członkowie portalu** | Kto widzi obiekt w portalach i które rekordy widzą użytkownicy portalu. |
+
+## Pokaż rekordy członkom [#show-the-records-to-members]
+
+Moduł własny nigdy nie pojawia się sam na pulpicie. Aby dać członkom jego rekordy:
+
+1. Utwórz listę obiektu w **Zarządzanie** → **Konfiguracja** → **Interfejs** → **Listy**. Zobacz [Konfiguracja list](/docs/pl/opero/04-listy-rekordow/konfiguracja-list).
+2. Umieść listę na stronie jako blok **Lista niestandardowa** i opublikuj stronę. Zobacz [Konfiguracja stron](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-stron).
+3. Dodaj stronę do menu. Zobacz [Konfiguracja menu](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-menu).
+
+Formularz, którym członkowie tworzą i edytują rekordy, ustawiasz na zakładce **Formularze** obiektu. Zobacz [Konfiguracja formularzy](/docs/pl/opero/05-rekordy/konfiguracja-formularzy).
+
+## Uwagi i ograniczenia [#notes-and-limits]
+
+- Kluczy modułu i obiektu nie można zmienić po utworzeniu.
+- Rekordy ograniczone do właścicieli są w całości zwracane przez zapytania SQL, listy SQL i raporty; kreator ostrzega o tym.
+- Rekordy utworzone przez token API lub system nie mają twórcy, więc gdy właścicielem jest **Twórca rekordu**, otworzą je tylko osoby widzące wszystkie rekordy.
+
+## Powiązane [#related]
+
+- [Moduły własne](/docs/pl/opero/03-poruszanie-sie-po-systemie/moduly-wlasne)
+- [Obiekty własne](/docs/pl/opero/04-listy-rekordow/obiekty-wlasne)
+- [Konfiguracja pól](/docs/pl/opero/05-rekordy/konfiguracja-pol)
+- [Konfiguracja formularzy](/docs/pl/opero/05-rekordy/konfiguracja-formularzy)
+- [Konfiguracja list](/docs/pl/opero/04-listy-rekordow/konfiguracja-list)
+- [Konfiguracja stron](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-stron)
+- [Firmy i zasoby](/docs/pl/opero/11-konto-i-dostep/firmy-i-zasoby)
+- [Wersje robocze i publikacja](/docs/pl/opero/11-konto-i-dostep/wersje-robocze-i-publikacja)

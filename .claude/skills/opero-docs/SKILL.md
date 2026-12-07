@@ -27,6 +27,27 @@ URLs from it.
 **Never invent a fact.** Every label, button, menu path, URL, permission, limit and behaviour on a page
 comes from the code or the running app. If neither settles something, leave it out and tell the user.
 
+## The rule: write against the UI
+
+Every page describes what a person **sees and does in the Opero UI**. The opero-front and opero-back
+repositories are sources of truth for checking it (exact labels, conditions, limits, permissions), but
+the page is never a description of the code: no component names, API endpoints, database fields or
+internal keys as the way to do something. Write what the screen shows and how to get there.
+
+Every page therefore has, and a review fails without them:
+
+- **References to the UI**: the screen's name and menu path with exact bold labels
+  (**Manage** → **Configuration** → **Rules**), the buttons, tabs, fields and messages a reader meets,
+  quoted as the UI shows them in the page's language.
+- **Links**: the URL pattern of each screen in code (`/manage/<orgId>/rules`,
+  `/dashboard/<company>/pages/<slug>`), links to the related docs pages (end-user ↔ administrator page,
+  concepts, next steps), and a **Related** list.
+- **Screenshots**: cropped EN and PL screenshots of the screens the page walks through (section 4).
+  Only pure concept pages (a glossary, an introduction) may go without; say why in your report.
+
+Permission keys (`org.rules.update`) and module names may appear in a "Before you start" table, since
+administrators grant them in **Roles**; label them as what the Roles screen shows.
+
 ## 1. Find the truth
 
 Sources, in this order:
@@ -112,8 +133,9 @@ and their PL twins.
 
 ## 4. Screenshots
 
-Add cropped screenshots where a reader has to find something on screen: a menu, a dialog to fill, a
-panel with tabs, an editor, a status. Usually 1–4 per page; none on concept pages.
+Every page that walks through a screen gets cropped screenshots of it: where the reader has to find
+something (a menu, a button), a dialog to fill, a panel with tabs, an editor, a status. Usually 1–4 per
+page; only pure concept pages go without.
 
 - One file per locale: `public/docs/_assets/opero/<section-folder>/<name>.<en|pl>.webp`. The EN page uses
   `.en.webp`, the PL page `.pl.webp`, same name.
@@ -145,8 +167,10 @@ export OPERO_DOCS_EMAIL=<local test account> OPERO_DOCS_PASSWORD=<its password>
   (session kept in the git-ignored `.state/`), opens a path (`$ORG`, `$C` are replaced) and prints the
   page text or its ARIA tree. Use it to read labels and states live.
 - `node .claude/skills/opero-docs/scripts/shot.mjs spec.json`: cropped screenshots in EN and PL. The spec
-  format is in the script header: `out`, `url`, `steps` (click, fill, press, hover, waitFor, waitGone,
-  sleep), `clip` selectors, `pad`, `maxHeight`, `viewport`, `highlight`, `locales`. Keep spec files out
+  format is in the script header: `out`, `url`, `steps` (click, fill, type, press, hover, scrollTo, goto,
+  waitFor, waitGone, sleep; `optional`, `nth`), `clip` selectors, `xFrom`, `pad`, `maxHeight`, `maxWidth`,
+  `viewport`, `highlight`, `locales`. The Next.js dev badge is hidden. The app scrolls inside its own panes, so
+  use a tall `viewport` rather than scrolling to fit a long section. Keep spec files out
   of the repo.
 - `node .claude/skills/opero-docs/scripts/check.mjs [files…]`: checks frontmatter (missing, wrong
   language), body H1, PL anchors against EN headings, EN/PL heading and image counts, unescaped braces,

@@ -10,9 +10,9 @@ This documentation covers both sides of Opero: the daily work in the company wor
 | Pages for | They describe | Where the work happens |
 | --- | --- | --- |
 | Everyone working in Opero | What you see and do in the company workspace: the menu, pages, records, tasks, notifications, your account. | `/dashboard/<company>/...` |
-| Administrators | How to set things up in **Manage**: custom modules and objects, forms, lists, pages, menus, workflows, rules, reports, templates, members and roles. | `/manage/<organization>/...` |
+| Administrators | How to set things up in **Manage**: [custom modules and objects](/docs/en/opero/03-poruszanie-sie-po-systemie/konfiguracja-modulow-wlasnych), [forms](/docs/en/opero/05-rekordy/konfiguracja-formularzy), [lists](/docs/en/opero/04-listy-rekordow/konfiguracja-list), [pages](/docs/en/opero/03-poruszanie-sie-po-systemie/konfiguracja-stron), [menus](/docs/en/opero/03-poruszanie-sie-po-systemie/konfiguracja-menu), [workflows](/docs/en/opero/06-procesy-i-zadania/projektowanie-procesu), [rules](/docs/en/opero/07-automatyzacja/konfiguracja-reguly), [reports](/docs/en/opero/08-raporty-i-dokumenty/konfiguracja-raportow), [templates](/docs/en/opero/08-raporty-i-dokumenty/konfiguracja-szablonow-dokumentow), [members](/docs/en/opero/11-konto-i-dostep/czlonkowie) and [roles](/docs/en/opero/11-konto-i-dostep/konfiguracja-rol). | `/manage/<organization>/...` |
 
-Both kinds sit in the same sections, next to each other: a page about using menus and a page about building them belong to the same topic. When something on an end-user page depends on configuration, the page says which Manage screen sets it.
+Both kinds sit in the same sections, next to each other: a page about using menus and a page about building them belong to the same topic. When something on an end-user page depends on configuration, the page says which Manage screen sets it and links the administrator page. Most administrator page titles start with "Set up". In **Manage**, administrators can also ask Kajtek how to set something up: see [Kajtek, the assistant](/docs/en/opero/03-poruszanie-sie-po-systemie/kajtek).
 
 ## How a page is built
 
@@ -32,15 +32,15 @@ Labels are quoted the way the app shows them in your language. The documentation
 | --- | --- |
 | [01. Introduction](/docs/en/opero/01-wprowadzenie/czym-jest-opero) | What Opero is and how these pages are organized |
 | [02. First steps](/docs/en/opero/02-pierwsze-kroki/pierwsze-kroki) | The invitation and sign-in, the workspace screen, the vocabulary, the daily routine |
-| [03. Getting around](/docs/en/opero/03-poruszanie-sie-po-systemie/menu-wlasne) | The menu, custom modules, pages and the home page |
-| [04. Record lists](/docs/en/opero/04-listy-rekordow/obiekty-wlasne) | Objects, lists placed on pages, the List, Split, Board and Calendar views, filtering and sorting, SQL lists, where you can export data |
-| [05. Records](/docs/en/opero/05-rekordy/tworzenie-i-edycja-rekordu) | Creating and editing a record, the record page, fields, relations, files, comments, history, forms and layouts |
-| [06. Workflows and tasks](/docs/en/opero/06-procesy-i-zadania/procesy-wprowadzenie) | Workflows, stages and transitions, tasks and reassigning, the board, workflow history |
-| [07. Automation](/docs/en/opero/07-automatyzacja/reguly-wprowadzenie) | Rules, triggers, steps, notifications, scripts, testing rules |
-| [08. Reports and documents](/docs/en/opero/08-raporty-i-dokumenty/raporty-wprowadzenie) | Reports on pages, pivot tables and charts, report filters, document templates |
-| [09. Built-in modules](/docs/en/opero/09-moduly-gotowe/kontrahenci) | Contractors, service catalog, sales and cost invoices |
-| [10. Integrations](/docs/en/opero/10-integracje/integracje-wprowadzenie) | Data exchange with other systems, KSeF |
-| [11. Account and access](/docs/en/opero/11-konto-i-dostep/uzytkownicy-i-konta) | Your account, roles and permissions, working across companies, languages, drafts and publishing, reporting problems |
+| [03. Getting around](/docs/en/opero/03-poruszanie-sie-po-systemie/menu-wlasne) | The menu, custom modules, pages and the home page; setting up menus, pages, custom modules and objects; Kajtek, the assistant |
+| [04. Record lists](/docs/en/opero/04-listy-rekordow/obiekty-wlasne) | Objects, lists placed on pages, the List, Split, Board and Calendar views, filtering and sorting, SQL lists, where you can export data; setting up lists, SQL lists and SQL queries |
+| [05. Records](/docs/en/opero/05-rekordy/tworzenie-i-edycja-rekordu) | Creating and editing a record, the record page, fields, relations, files, comments, history, forms and layouts; setting up fields, form layouts, blocks and forms |
+| [06. Workflows and tasks](/docs/en/opero/06-procesy-i-zadania/procesy-wprowadzenie) | Workflows, stages and transitions, tasks and reassigning, the board, workflow history; setting up workflows, the workflow task list, business calendars |
+| [07. Automation](/docs/en/opero/07-automatyzacja/reguly-wprowadzenie) | Rules, triggers, steps, notifications, scripts, testing rules; setting up rules, the notification policy and scripts |
+| [08. Reports and documents](/docs/en/opero/08-raporty-i-dokumenty/raporty-wprowadzenie) | Reports on pages, pivot tables and charts, report filters, document templates; setting up reports, document templates and e-mail templates |
+| [09. Built-in modules](/docs/en/opero/09-moduly-gotowe/kontrahenci) | Contractors, service catalog, sales and cost invoices, budgets, the e-mail client, helpdesk, the customer portal, reservations; setting up accounting and helpdesk |
+| [10. Integrations](/docs/en/opero/10-integracje/integracje-wprowadzenie) | Data exchange with other systems, KSeF, e-Doręczenia; setting up KSeF, e-mail accounts, credentials, single sign-on, API tokens and connected apps |
+| [11. Account and access](/docs/en/opero/11-konto-i-dostep/uzytkownicy-i-konta) | Your account, roles and permissions, working across companies, languages, drafts and publishing, reporting problems; setting up members, roles, companies and assets, organization details and theme, two-step verification, monitoring |
 
 ## Where to start
 
@@ -54,6 +54,10 @@ Labels are quoted the way the app shows them in your language. The documentation
 | Issuing invoices | [Sales invoices](/docs/en/opero/09-moduly-gotowe/faktury-sprzedazy) |
 | Reading reports | [Reports in Opero](/docs/en/opero/08-raporty-i-dokumenty/raporty-wprowadzenie) |
 | Something does not work | [Reporting problems](/docs/en/opero/11-konto-i-dostep/diagnostyka-i-zgloszenia) |
+| Setting up a new object as an administrator | [Set up custom modules and objects](/docs/en/opero/03-poruszanie-sie-po-systemie/konfiguracja-modulow-wlasnych) |
+| Inviting people and giving them access | [Set up members and invitations](/docs/en/opero/11-konto-i-dostep/czlonkowie), then [Set up roles](/docs/en/opero/11-konto-i-dostep/konfiguracja-rol) |
+| Automating a step | [Set up a rule](/docs/en/opero/07-automatyzacja/konfiguracja-reguly) |
+| Not sure which Manage screen sets something | [Kajtek, the assistant](/docs/en/opero/03-poruszanie-sie-po-systemie/kajtek) |
 
 ## Names in the documentation are examples
 
@@ -74,3 +78,4 @@ The labels of Opero itself, such as **Save changes** or **Manage access**, are t
 - [Basic concepts](/docs/en/opero/02-pierwsze-kroki/podstawowe-pojecia)
 - [The workspace screen](/docs/en/opero/02-pierwsze-kroki/orientacja-w-systemie)
 - [Reporting problems](/docs/en/opero/11-konto-i-dostep/diagnostyka-i-zgloszenia)
+- [Kajtek, the assistant](/docs/en/opero/03-poruszanie-sie-po-systemie/kajtek)

@@ -7,7 +7,7 @@ After its trigger, a rule runs steps. A step reads or changes data, makes a file
 
 ## Where to find it
 
-In the rule editor, **Manage** → **Configuration** → **Logic** → **Rules** → the rule, section **Pipeline**. The canvas shows the trigger and the steps joined by arrows. **Add Step** opens **Choose step type**. Click a step to set it up.
+In the rule editor, **Manage** → **Configuration** → **Logic** → **Rules** → the rule (`/manage/<orgId>/rules/<id>`), section **Pipeline**. The canvas shows the trigger and the steps joined by arrows. **Add Step** opens **Choose step type**. Click a step to set it up; see [Set up a rule](/docs/en/opero/07-automatyzacja/konfiguracja-reguly#add-and-connect-steps).
 
 ![The rule Wygeneruj kartę umowy: a manual trigger followed by Run query, Generate document and Attach file](/docs/_assets/opero/07-automatyzacja/rule-editor-canvas.en.webp)
 
@@ -22,7 +22,7 @@ The list depends on the modules and integrations your organization has.
 | Step | What it does |
 | --- | --- |
 | **Fetch records** | Reads records of a custom object, with filters, order and a limit. |
-| **Run query** | Runs a saved SQL query and keeps its result. |
+| **Run query** | Runs a saved SQL query and keeps its result. See [SQL queries](/docs/en/opero/04-listy-rekordow/zapytania-sql). |
 | **Create record** | Creates a record of a custom object. |
 | **Update record** | Sets fields on a record. |
 | **Update user**, **Update organization**, **Update contractor**, **Update custom field** | Change built-in entities or a custom field value. |
@@ -55,16 +55,16 @@ The list depends on the modules and integrations your organization has.
 | --- | --- |
 | **Send notification** | Sends an in-app notification, and an email where the notification policy allows it. **Recipients**: **Specific people**, **Company roles** (with **Company**), or **Everyone in the organization**. Also **Notification type**, **Title**, **Message**, **Link** and **Repeat handling**. See [Notifications](/docs/en/opero/07-automatyzacja/powiadomienia-z-regul). |
 | **Send email** | Sends an email, from an email template or your own content, with attachments. |
-| Mailbox steps | Reply to, update, find, link or unlink email messages (Email client module). |
+| Mailbox steps | Reply to, update, find, link or unlink email messages (Email client module). See [E-mail client](/docs/en/opero/09-moduly-gotowe/klient-e-mail). |
 
 ### Integrations
 
 | Step | What it does |
 | --- | --- |
-| **Call webhook** | Sends an HTTP request to another system. Secrets come from **Manage** → **Organization** → **Credentials**. |
+| **Call webhook** | Sends an HTTP request to another system. Secrets come from **Manage** → **Organization** → **Credentials**; see [Credentials](/docs/en/opero/10-integracje/poswiadczenia). |
 | **AI** | Produces text or JSON from the rule's data, when an AI integration is set up. |
 
-Active integrations add their own steps, for example e-Doręczenia's **Send letter**.
+Active integrations add their own steps, for example e-Doręczenia's **Send letter** (see [e-Doręczenia](/docs/en/opero/10-integracje/e-doreczenia#build-the-mailroom-with-rules)).
 
 ### Flow control
 
@@ -77,7 +77,7 @@ Active integrations add their own steps, for example e-Doręczenia's **Send lett
 | **Respond to webhook** | Answers the caller of a **Webhook received** rule. |
 | **Stop** | Ends the run. |
 
-Helpdesk and Portal add their steps, for example creating a ticket or adding a portal user.
+Helpdesk and Portal add their steps, for example creating a ticket or adding a portal user; see [Set up helpdesk](/docs/en/opero/09-moduly-gotowe/konfiguracja-helpdesku) and [Customer portal](/docs/en/opero/09-moduly-gotowe/portal-klienta).
 
 ## Branches and errors
 
@@ -99,3 +99,7 @@ To see which branch a run took and what data each step had, open the run in **Ex
 - [Scripts and code](/docs/en/opero/07-automatyzacja/skrypty-wlasne)
 - [Testing and diagnosing rules](/docs/en/opero/07-automatyzacja/testowanie-regul)
 - [PDF documents from templates](/docs/en/opero/08-raporty-i-dokumenty/szablony-dokumentow)
+- [Set up a rule](/docs/en/opero/07-automatyzacja/konfiguracja-reguly)
+- [SQL queries](/docs/en/opero/04-listy-rekordow/zapytania-sql)
+- [Credentials](/docs/en/opero/10-integracje/poswiadczenia)
+- [e-Doręczenia](/docs/en/opero/10-integracje/e-doreczenia)

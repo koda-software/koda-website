@@ -1,0 +1,97 @@
+---
+title: "Kalendarze robocze"
+description: "Jak administrator konfiguruje kalendarze robocze w Zarządzaniu: strefa czasowa, tygodniowe godziny pracy, święta państwowe, dni wolne i otwarte, podgląd czasu pracy oraz gdzie korzystają z nich zasady SLA, rezerwacje i reguły."
+---
+
+Ta strona jest dla administratorów organizacji. Kalendarz roboczy mówi, kiedy organizacja pracuje: tygodniowe godziny pracy, święta państwowe i daty specjalne, w jednej strefie czasowej. Zasady SLA helpdesku mierzą według niego czas, kalendarze rezerwacji zacieniają czas poza nim, a kroki reguł liczą z nim dni robocze. Ta strona pokazuje, jak utworzyć i zmienić kalendarz oraz gdzie jest używany.
+
+## Zanim zaczniesz [#before-you-start]
+
+| Potrzebujesz | Do czego |
+| --- | --- |
+| `org.businessCalendars.read` | Otwierania listy i kalendarza. |
+| `org.businessCalendars.create` | **Nowy kalendarz roboczy**. |
+| `org.businessCalendars.update` | Zmieniania kalendarza, **Archiwizuj kalendarz roboczy** i **Przywróć**. |
+| `org.businessCalendars.delete` | **Usuń**. |
+
+Moduł nie jest potrzebny: kalendarze robocze należą do platformy.
+
+## Gdzie to znaleźć [#where-to-find-it]
+
+**Zarządzanie** → **Moduły** → **Kalendarze robocze** (w grupie **Platforma**) (`/manage/<orgId>/business-calendars`). Strona mówi: „Godziny pracy, święta i dni wolne do mierzenia SLA.”
+
+- Nowy kalendarz otwiera się pod adresem `/manage/<orgId>/business-calendars/new`, istniejący pod `/manage/<orgId>/business-calendars/<id>`.
+- Lista pokazuje **Nazwę**, **Klucz**, **Strefę czasową (IANA)**, **Święta** i **Godziny tygodniowo**. **Pokaż zarchiwizowane kalendarze** dodaje zarchiwizowane.
+
+## Tworzenie kalendarza [#create-a-calendar]
+
+<Steps>
+<Step>
+### Rozpocznij [#start-it]
+
+Naciśnij **Nowy kalendarz roboczy**.
+</Step>
+<Step>
+### Ogólne [#general]
+
+Nadaj kalendarzowi **Nazwę**. **Klucz** uzupełnia się z nazwy: małe litery, cyfry i podkreślenia; nie można go później zmienić. Jeśli chcesz, dodaj **Opis**. Sprawdź **Strefę czasową (IANA)** (domyślnie `Europe/Warsaw`). W **Święta państwowe** wybierz kraj, którego ustawowe święta są dniami wolnymi, albo **Bez świąt państwowych**.
+</Step>
+<Step>
+### Harmonogram tygodniowy [#weekly-schedule]
+
+Dla każdego dnia tygodnia ustaw przedziały pracy. Nowy kalendarz zaczyna od poniedziałku do piątku 09:00–17:00 i weekendu **Zamknięte**. **Dodaj przedział** dodaje kolejny przedział w danym dniu (do 6 dziennie); **Kopiuj poniedziałek na dni robocze** kopiuje godziny poniedziałku na wtorek–piątek. Suma wyświetla się jako „… tygodniowo”. Nocna zmiana to dwa przedziały: 22:00–24:00 i 00:00–06:00 następnego dnia.
+</Step>
+<Step>
+### Daty specjalne [#special-dates]
+
+Na karcie **Dni wolne** użyj **Dodaj dzień wolny** dla dodatkowych dni wolnych („W te dni nie ma czasu pracy.”). Na karcie **Dni otwarte** użyj **Dodaj dzień otwarty** dla dni, które pracują według własnych przedziałów, „także w święto lub weekend”. Każda data może mieć **Nazwę (opcjonalnie)**.
+</Step>
+<Step>
+### Sprawdź i utwórz [#check-and-create]
+
+**Podgląd czasu pracy** z boku pokazuje **Najbliższe przedziały pracy** i kiedy upłynąłby licznik uruchomiony teraz („Licznik … h uruchomiony teraz upłynąłby …”). Naciśnij **Utwórz**. Zobaczysz „Zapisano kalendarz roboczy.”
+</Step>
+</Steps>
+
+![Edytor kalendarza roboczego: harmonogram tygodniowy od poniedziałku do piątku 9:00–17:00, kopiowanie poniedziałku na dni robocze i podgląd czasu roboczego](/docs/_assets/opero/06-procesy-i-zadania/business-calendar-editor.pl.webp)
+
+## Ustawienia [#settings]
+
+| Ustawienie | Co robi | Domyślnie |
+| --- | --- | --- |
+| **Nazwa** | Nazwa kalendarza w polach wyboru. Wymagana. | – |
+| **Klucz** | Stały identyfikator, używany przez kroki reguł. Małe litery, cyfry i podkreślenia, na początku litera. Nie można go zmienić. | Z nazwy |
+| **Opis** | Notatka dla administratorów. | Pusty |
+| **Strefa czasowa (IANA)** | Strefa czasowa wszystkich przedziałów i dat. | `Europe/Warsaw` |
+| **Święta państwowe** | Ustawowe święta tego kraju są dniami wolnymi. Dostępna jest Polska. | **Bez świąt państwowych** |
+| **Harmonogram tygodniowy** | Przedziały pracy dla każdego dnia tygodnia, do 6 dziennie. W tygodniu wymagany jest co najmniej jeden przedział („Dodaj w harmonogramie tygodniowym co najmniej jeden przedział pracy.”). | Pon.–pt. 09:00–17:00 |
+| **Daty specjalne** | **Dni wolne** (do 1000) i **Dni otwarte** (do 200). Dzień otwarty ma pierwszeństwo przed świętem i harmonogramem. Data nie może być jednocześnie dniem wolnym i otwartym. | Brak |
+
+## Zmiana, archiwizacja i usuwanie kalendarza [#change-archive-or-delete-a-calendar]
+
+- **Zmiana**: otwórz kalendarz, zmień go i naciśnij **Zapisz zmiany**. Jeśli w międzyczasie ktoś inny go zapisał, zobaczysz **Zmieniono w innym miejscu**: odśwież i edytuj ponownie.
+- **Archiwizacja**: **Archiwizuj kalendarz roboczy** w akcjach wiersza albo na stronie kalendarza; potwierdź „Zarchiwizować „…”? Istniejące odwołania nadal z niego korzystają.” Zarchiwizowanego kalendarza nie można już wybrać, a jego strona mówi „Ten kalendarz jest zarchiwizowany. Przywróć go, aby edytować; istniejące odwołania nadal z niego korzystają.” **Przywróć** go przywraca.
+- **Usuwanie**: **Usuń** pyta „Trwale usunąć „…”?”. Kalendarza, który jest używany, nie można usunąć: okno mówi „Ten kalendarz jest używany i nie można go usunąć. Najpierw zmień:” i wymienia zasady SLA, kalendarze rezerwacji i reguły, które z niego korzystają.
+
+## Gdzie używane są kalendarze [#where-calendars-are-used]
+
+| Gdzie | Jak |
+| --- | --- |
+| Zasady SLA helpdesku | **Zarządzanie** → **Moduły** → **Helpdesk** → **Zasady SLA**: pole **Kalendarz roboczy** zasady. Liczniki SLA biegną tylko w czasie pracy. **Bez kalendarza (24/7)** liczy każdą godzinę. Zobacz [Konfiguracja helpdesku](/docs/pl/opero/09-moduly-gotowe/konfiguracja-helpdesku#sla-policies). |
+| Kalendarze rezerwacji | Pole **Kalendarz roboczy** kalendarza rezerwacji: „Godziny otwarcia, święta i dni zamknięte. Czas poza nim jest zacieniony i oznaczany przy rezerwacji.” Zobacz [Rezerwacje](/docs/pl/opero/09-moduly-gotowe/rezerwacje). |
+| Reguły | Kroki **Sprawdź dzień roboczy**, **Dodaj czas roboczy**, **Następny dzień roboczy**, **Policz czas roboczy** i **Lista dni wolnych lub roboczych** (sekcja **Czas pracy**) przyjmują kalendarz albo jego klucz. Zobacz [Konfiguracja reguły](/docs/pl/opero/07-automatyzacja/konfiguracja-reguly). |
+
+Krok reguły, który wskazuje kalendarz przez szablon, nie jest liczony jako użycie; jeśli ten kalendarz zostanie usunięty, krok kończy się błędem przy uruchomieniu reguły.
+
+## Uwagi [#notes]
+
+- **Termin wykonania** etapu procesu liczony jest w dniach kalendarzowych, nie według kalendarza roboczego.
+- Zmiany obowiązują od zapisania; kalendarze robocze nie mają wersji roboczej.
+
+## Powiązane [#related]
+
+- [Konfiguracja helpdesku](/docs/pl/opero/09-moduly-gotowe/konfiguracja-helpdesku)
+- [Rezerwacje](/docs/pl/opero/09-moduly-gotowe/rezerwacje)
+- [Konfiguracja reguły](/docs/pl/opero/07-automatyzacja/konfiguracja-reguly)
+- [Lista zadań procesów](/docs/pl/opero/06-procesy-i-zadania/zadania-procesow)
+- [Konfiguracja procesu](/docs/pl/opero/06-procesy-i-zadania/projektowanie-procesu)

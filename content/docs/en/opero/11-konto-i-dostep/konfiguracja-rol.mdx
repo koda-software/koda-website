@@ -1,0 +1,116 @@
+---
+title: "Set up roles"
+description: "How an administrator creates and edits organization roles and company roles in Manage → Roles: the built-in roles, the permission grid, limiting a company role to companies, assigning roles to members, and the delegation and owner rules."
+---
+
+This page is for organization administrators. It shows how to create and change roles on **Manage** → **Organization** → **Roles** and how to give them to people. Why two members see different screens, from the member's side, is in [Roles and permissions](/docs/en/opero/11-konto-i-dostep/role-i-uprawnienia).
+
+## Before you start
+
+| You need | For |
+| --- | --- |
+| `org.roles.read` | The **Organization roles** tab. |
+| `org.roles.create`, `org.roles.update`, `org.roles.delete` | Creating, editing and deleting organization roles. |
+| `org.companies.read` | The **Company roles** tab. |
+| `org.companies.update` | Creating, editing and deleting company roles. |
+| `org.members.update` | Assigning roles to members. |
+
+The **Roles** menu item shows when you have `org.roles.read` or `org.companies.read`.
+
+## Where to find it
+
+**Manage** → **Organization** → **Roles** (`/manage/<orgId>/roles`). The page has two tabs:
+
+- **Organization roles** (`/manage/<orgId>/roles`): what a member may do in **Manage**, that is, configure the system.
+- **Company roles** (`/manage/<orgId>/roles?tab=company`): what a member may do with the data of a company they belong to.
+
+The table shows **Role** (with its key), **Permissions** (a count, or **All permissions**), **Companies** (company roles only), **Assignments** and the status icons **Protected** and **All access**. The **Protected** filter shows only protected or only editable roles.
+
+As the role form says: "Organization permissions configure the system. Working with records comes from the company role and from access to the object's forms."
+
+![The Company roles tab with the built-in roles and a custom role](/docs/_assets/opero/11-konto-i-dostep/roles-company.en.webp)
+
+## Built-in roles
+
+A new organization starts with these roles:
+
+| Role | On **Organization roles** | On **Company roles** |
+| --- | --- | --- |
+| Owner | All permissions. Protected. | All permissions. Protected. |
+| Administrator | All organization permissions. | All company permissions. |
+| Accountant | – | Invoices, payments, budget links and exchange rates. |
+| Member | Reads the companies. | Day-to-day work: contractors, files, comments, budgets, email, creating helpdesk tickets. |
+| Viewer | Reads settings, companies and members. | Reads company data. |
+
+Only **Owner** is locked: "Protected roles are managed by the system and cannot be edited here." You can edit, rename or delete the others. Role names are stored as you type them and are not translated, so the built-in names show in English in the Polish interface.
+
+## Create a role
+
+<Steps>
+<Step>
+Open the tab for the kind of role you need and press **Create**. **New role** opens.
+</Step>
+<Step>
+Fill in **Name**, and choose an **Icon** and a **Color** if you want; they mark the role in lists and pickers.
+</Step>
+<Step>
+For a company role, tick the **Companies** in which it can be assigned: "Choose where this role can be assigned."
+</Step>
+<Step>
+Under **Permissions**, tick what the role may do. The permissions are grouped by resource, with one column per action: **Read**, **Create**, **Update**, **Delete**, **Execute**, **Mutate**, **Manage**, **Publish**, **Reporting** and **Allowed**. Use the search (**Search permissions by key, name, or description…**) to find one. A write permission needs **Read** first ("Select Read first.").
+</Step>
+<Step>
+Press **Create**.
+</Step>
+</Steps>
+
+![New role dialog with the name Kierownik biura, icon, color, the companies where it can be assigned and the top of the Permissions grid](/docs/_assets/opero/11-konto-i-dostep/role-form.en.webp)
+
+Packages installed as extensions add their own permissions; you give them to company roles here. See [Run an installed extension](/docs/en/extensions/after-install).
+
+## Edit or delete a role
+
+In a role's row menu:
+
+- **Edit role** opens the same form; press **Save changes**. The change applies to everyone who has the role.
+- **Delete role** asks "Delete role?". An organization role is deleted even while people hold it: the people who had it simply lose it. A company role is refused while a workflow uses it or a pending invitation offers it; first pick another role in the workflow or cancel the invitation. **Owner** cannot be deleted.
+
+## Assign roles to members
+
+| Where | What you change |
+| --- | --- |
+| **Manage** → **Organization** → **Members** → member → **Access** | **Organization roles** with **Edit roles**, and per company **Edit roles**, **Add to company**, **Remove from company**. |
+| **Manage** → **Organization** → **Members**, row menu → **Edit roles** | Organization roles. |
+| **Manage** → **Organization** → **Companies** → company → **Members** | **Edit roles** for each person in that company. |
+| **Add user** and **Edit invitation** | Roles of a new member or a pending invitation. |
+
+In the role picker, choose the roles and press **Use these roles**. **Show permissions** lists what a role includes; a permission marked **Included, you don’t have it** is one you lack.
+
+Step-by-step instructions are on [Set up members and invitations](/docs/en/opero/11-konto-i-dostep/czlonkowie#change-roles-and-companies).
+
+## Rules for granting roles
+
+- You can grant a role only when you hold all its permissions: "You can't grant this role because you don't have \{permissions\}". For company roles this is checked in that company.
+- "Only organization owners can grant Owner."
+- "Every organization needs at least one owner." and "Every company needs at least one owner." The last owner's role cannot be taken away.
+
+## What else decides access
+
+A role is one of three layers. A member can open a custom module, workflow, page, menu or other configuration asset only when:
+
+1. their company role in the active company has the permission;
+2. the asset is available in that company;
+3. they are in the asset's audience.
+
+The second and third layers are set per company on **Assets**, with **Manage access**; see [Companies and assets](/docs/en/opero/11-konto-i-dostep/firmy-i-zasoby). An audience never grants a permission the role lacks.
+
+Approving is not a permission: approvals are workflow tasks assigned to a person or a role; see [Set up a workflow](/docs/en/opero/06-procesy-i-zadania/projektowanie-procesu).
+
+## Related
+
+- [Roles and permissions](/docs/en/opero/11-konto-i-dostep/role-i-uprawnienia)
+- [Set up members and invitations](/docs/en/opero/11-konto-i-dostep/czlonkowie)
+- [Companies and assets](/docs/en/opero/11-konto-i-dostep/firmy-i-zasoby)
+- [Two-step verification](/docs/en/opero/11-konto-i-dostep/weryfikacja-dwuetapowa)
+- [Run an installed extension](/docs/en/extensions/after-install)
+- [Set up a workflow](/docs/en/opero/06-procesy-i-zadania/projektowanie-procesu)

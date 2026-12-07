@@ -1,0 +1,121 @@
+---
+title: "e-Doręczenia"
+description: "Connect each company's e-Doręczenia (e-Delivery) mailbox in Manage → Integrations → e-Doręczenia: certificate, environment, receiving letters, rule triggers and steps for receiving and sending registered letters, and back-filling letters to rules."
+---
+
+e-Doręczenia is Poland's registered electronic delivery. The e-Doręczenia integration connects each company's e-Delivery mailbox to Opero: incoming letters become rule triggers, rule steps receive and send letters, and their proofs of delivery are stored as company files. This page covers connecting the mailboxes and building the mailroom with rules.
+
+## Before you start
+
+| You need | For |
+| --- | --- |
+| The e-Doręczenia integration granted to the organization | Seeing it at all. The operator of the installation grants it. |
+| `org.integrations.read` | Opening the e-Doręczenia page. |
+| `org.integrations.update` | Saving, testing, activating and running integration actions. |
+| For each company: its mailbox address (ADE), the system name Opero was registered under in the mailbox, and the system's certificate and private key | Connecting that company's mailbox. |
+| The **Rules** module | The triggers and steps that make letters visible to members. |
+
+Opero has no built-in letter register. Letters reach members only through objects, lists and rules that you set up. Without a rule on the triggers below, nothing appears anywhere.
+
+## Where to find it
+
+Admin bar: **Integrations** → **e-Doręczenia** (`/manage/<orgId>/integrations/edoreczenia`). The page has the tabs **Configuration** and **Diagnostics**. **Configuration** has the sections **Credentials** (**Where credentials come from**), **Settings** (**How the integration behaves**) and **Integration actions** (**One-off commands**).
+
+![e-Doręczenia integration: Active status in the header, Connection verified, and the Credentials section with Company scope and a verified entry with Test connection for each company](/docs/_assets/opero/10-integracje/edoreczenia-configuration.en.webp)
+
+## Connect a company's mailbox
+
+Credentials always belong to a company: **Credential scope** is fixed to **Company**, because every company connects its own mailbox.
+
+<Steps>
+<Step>
+### Add the company's credentials
+
+In **Credentials**, press **Add company credential** and choose the company. Fill in **Mailbox address (ADE)** (for example `AE:PL-12345-67890-ABCDE-12`) and **System name** (the name the mailbox administrator gave Opero under Permissions → Systems in the mailbox).
+</Step>
+<Step>
+### Upload the system certificate
+
+Choose **Certificate and key (two files)** and upload **Private key (.pem / .key)** (unencrypted) and **Certificate (.pem / .crt / .cer)**, or choose **PKCS#12 bundle (one file)** with **PKCS#12 bundle (.p12 / .pfx)** and its **PKCS#12 password**. A PKCS#12 bundle works only with RSA keys.
+
+No certificate yet? Use the integration action **Generate a certificate request** (see below).
+</Step>
+<Step>
+### Set the behavior
+
+In **Settings**, choose the **Environment** and how letters are received (see the table). Press **Save changes**.
+</Step>
+<Step>
+### Test and activate
+
+Press **Test connection** next to the company. It shows "Verified" with the time. Switch the status control in the header to **Active**.
+</Step>
+</Steps>
+
+The credentials list shows "Connected companies: \{count\}" and each company with its last verification. **Remove** deletes a company's credentials; that company's letters stop until you add them again.
+
+## Integration settings
+
+| Setting | What it does | Default |
+| --- | --- | --- |
+| **Environment** | **Integration (test)** is the government test environment, reachable only from registered addresses during an access window. **Production** delivers letters with full legal effect; switching to it asks for confirmation. | none, required |
+| **Receiving letters** | **Only through a rule step**: a letter is received only when a rule runs **Receive letter (legal receipt)**. **Automatically, as soon as a notice arrives**: every notice is received the moment Opero sees it; you must also tick **I understand that automatic receiving is legal receipt**. | Only through a rule step |
+| **Seconds between mailbox checks** | How often Opero checks the mailbox. At least 60. | 120 |
+| **Days of warning before deemed delivery** | An unreceived notice from a public sender counts as delivered after 14 days; rules get the trigger **Deemed delivery approaching** this many days before. 1 to 14. | 3 |
+| **Delete letters from the mailbox after import** | Not available yet. | Off |
+
+<Callout type="warn">
+Opening a notice is legal receipt: the sender gets proof of receipt and the letter's deadlines start. Choose automatic receiving only if you want every letter received as soon as it arrives.
+</Callout>
+
+## Integration actions
+
+| Action | What it does |
+| --- | --- |
+| **Generate a certificate request** | Creates a key pair in Opero and a certificate signing request with the company's name and NIP. Upload the request in the mailbox (test environment) or to a qualified provider (production). |
+| **Complete certificate enrollment** | Stores the issued certificate with the key generated for the pending request and verifies the connection, or discards the pending request. |
+| **Announce letters to rules again** | Fires the triggers again for letters that arrived before your rules existed. Filter by **Direction**, **Statuses**, **Letters since** and **At most (letters)**. Letters a rule already handled are skipped unless you tick **Include letters already announced**; then every rule on the trigger runs again, so such rules must find their record by the letter's id and update it. |
+
+Press **Run** next to an action, fill in the values and confirm. Actions need an active integration.
+
+## Build the mailroom with rules
+
+Set up the objects for incoming and outgoing letters (subject, sender, the letter's id, files for attachments and proofs), then rules on the e-Doręczenia triggers. See [Set up a rule](/docs/en/opero/07-automatyzacja/konfiguracja-reguly).
+
+| Trigger | When it fires |
+| --- | --- |
+| **Notice of a letter received** | A letter arrived and waits to be received. Nothing is received yet. |
+| **Letter received** | The letter's content is available: received through Opero, read in the government web app, or delivered readable. Carries attachments and proofs. |
+| **Letter sent** | An outgoing letter got its mailbox id. |
+| **Letter delivered** | An outgoing letter was received or deemed delivered. |
+| **Letter failed** | An outgoing letter was rejected or could not be delivered, with the reason. |
+| **Deemed delivery approaching** | An unreceived letter will soon count as delivered without receipt. |
+| **Letter deemed delivered** | An unreceived letter counts as delivered from today. |
+
+| Step | What it does |
+| --- | --- |
+| **Receive letter (legal receipt)** | Opens an incoming letter: legal receipt, recorded as received by whoever runs the rule. Needs the box **I understand that running this step is legal receipt**. Stores attachments and proofs as company files. |
+| **Get letter** | Returns a letter that is already received or was sent. Refuses an unreceived notice. |
+| **Send letter** | Queues a letter from the company's mailbox to one e-Delivery address, with company files as attachments (text up to 5000 characters). The result arrives through **Letter sent**, **Letter delivered** or **Letter failed**. Company to company letters are refused unless the recipient has paid additional services. |
+| **Get mailbox status** | Mailbox capacity, last sync and the number of unreceived notices. |
+
+To let members receive a letter themselves, put **Receive letter (legal receipt)** in a manual rule and add a button for it on the incoming letter's form. Then the member who presses the button is recorded as the recipient.
+
+The field type **E-delivery address** and the step **Look up e-delivery address** work without this integration.
+
+## Diagnostics
+
+The **Diagnostics** tab lists **Unreceived notices** (ordered by the day they count as delivered anyway) and **Notices no rule listened to**: notices that arrived while no active rule listened to **Notice of a letter received**. Receive them, or add the rule and run **Announce letters to rules again**.
+
+## Notes and limits
+
+- Opero does not fetch the content of a notice once it is deemed delivered; read it in the government web app.
+- At 98% capacity a mailbox can neither send nor receive letters. **Test connection** warns when the mailbox is filling up.
+
+## Related
+
+- [Integrations](/docs/en/opero/10-integracje/integracje-wprowadzenie)
+- [Set up a rule](/docs/en/opero/07-automatyzacja/konfiguracja-reguly)
+- [Rule triggers](/docs/en/opero/07-automatyzacja/wyzwalacze)
+- [Rule steps](/docs/en/opero/07-automatyzacja/akcje)
+- [PDF documents from templates](/docs/en/opero/08-raporty-i-dokumenty/szablony-dokumentow)

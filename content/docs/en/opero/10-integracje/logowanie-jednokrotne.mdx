@@ -1,0 +1,89 @@
+---
+title: "Single sign-on"
+description: "Set up single sign-on in Manage → Organization → Single sign-on: connect an OpenID Connect identity provider (Microsoft Entra ID, Google Workspace, Okta or another), verify email domains with DNS, run a test sign-in, turn it on, create accounts at first sign-in and require it."
+---
+
+Single sign-on lets your people sign in to Opero with your organization's identity provider instead of a password. Opero supports OpenID Connect providers. This page takes you through the four setup steps, the settings of a live connection and how to turn it off.
+
+## Before you start
+
+| You need | For |
+| --- | --- |
+| The **Single Sign-On** module | Everything on this page. When the plan does not include it, the menu item shows a padlock. |
+| `org.sso.read` | Opening the page. |
+| `org.sso.update` | Changing anything on it. |
+| `org.members.create` or `org.members.update` | Setting the roles and companies of accounts created at first sign-in. |
+| Admin access to your identity provider | Registering Opero as an app and copying its client ID and secret. |
+| Access to your domain's DNS | Verifying the email domains. |
+
+## Where to find it
+
+**Manage** → **Organization** → **Single sign-on** (`/manage/<orgId>/sso`).
+
+## Set it up
+
+The page shows the steps in order; each one becomes available when the previous one is done ("Available once step \{n\} is done.").
+
+<Steps>
+<Step>
+### Connect your identity provider
+
+Under **Which provider do you use?**, choose **Microsoft Entra ID**, **Google Workspace**, **Okta** or **Other provider**. **At your provider** shows what to do there, with the **Redirect URI** to copy (**Copy the redirect URI**); Opero asks for the `openid`, `email` and `profile` scopes.
+
+Then fill in the provider's fields: **Directory (tenant) ID** for Microsoft Entra ID, **Okta domain** for Okta, the **Issuer URL** for another provider (Google needs none), plus **Client ID**, **Client secret** and the **Button label** shown at sign-in ("Continue with …"). Save. The client secret is stored encrypted and never shown again.
+</Step>
+<Step>
+### Verify your email domains
+
+Press **Add email domain** and enter the part after @, such as `acme.com` (a subdomain needs its own entry; free email domains cannot be used). At your DNS provider, add the TXT record shown (**Copy the record name**, **Copy the record value**), then press **Check now**. DNS changes can take up to 48 hours. A domain verified by another organization cannot be added.
+</Step>
+<Step>
+### Test sign-in
+
+Press **Run test sign-in** and sign in once through your provider. The test signs nobody in and links nobody. "Test sign-in passed" unlocks the last step; **Show what the provider sent** lists the claims received.
+</Step>
+<Step>
+### Choose who signs in, then turn it on
+
+Under **Who can get in**, choose **Only existing members and invited people** or **Anyone on a verified domain** (an account is created at the first sign-in, with the **Starting roles** and **Company access** you set). Under **Multi-factor authentication**, decide whether to **Trust the provider's MFA**. Press **Turn on single sign-on**.
+</Step>
+</Steps>
+
+From then on, people with an address on a verified domain see **Continue with \{name\}** at sign-in.
+
+![Single sign-on setup: the four steps on the left and step 1, Connect your identity provider, with the provider picker, the redirect URI and the client fields](/docs/_assets/opero/10-integracje/sso-setup.en.webp)
+
+## A live connection
+
+Once it is on, the page has these sections:
+
+| Section | What it holds |
+| --- | --- |
+| **Connection status** | "Members sign in with \{name\}", the last test, verified domains and the **Requirement** ("Passwords allowed" or required). |
+| **Identity provider** | The connection settings; **Edit connection** changes them. After saving, run the test again. Changing the provider unlinks every member, who signs in again. |
+| **Email domains** | Domains and their DNS status (**Waiting for DNS**, **Record doesn't match**, verified). **Remove domain**: people on it sign in with a password again. |
+| **Sign-in rules** | **Require single sign-on** and **Trust the provider's MFA**. |
+| **New accounts** | What happens at someone's first sign-in: **Who can get in**, **Starting organization roles** (the Owner role cannot be granted this way) and **Companies they join**. |
+| **Turn off or delete** | **Turn off single sign-on** and **Delete single sign-on**. |
+
+## Require single sign-on
+
+In **Sign-in rules**, switch on **Require single sign-on** and confirm with **Require**. Members can then no longer use a password for this organization, and existing password sessions stop working. Owners keep their password as a fallback.
+
+You can require it only when the connection is on, at least one domain is verified, and a test of the current settings passed. Saving connection changes stops the requirement until a new test passes.
+
+## Trust the provider's MFA
+
+**Trust the provider's MFA**: when the provider reports that the person used multi-factor authentication, Opero does not ask for its own second step; otherwise the organization's two-step verification policy applies. **Accepted amr values** and **Accepted acr values** say which values count; the test sign-in shows what your provider sends. See [Two-step verification](/docs/en/opero/11-konto-i-dostep/weryfikacja-dwuetapowa).
+
+## Turn off or delete
+
+- **Turn off single sign-on**: nobody can sign in with it, and it stops being required. Settings and domains are kept.
+- **Delete single sign-on**: removes every member's link to the identity provider. This cannot be undone. Stop requiring single sign-on first.
+
+## Related
+
+- [Two-step verification](/docs/en/opero/11-konto-i-dostep/weryfikacja-dwuetapowa)
+- [Set up members and invitations](/docs/en/opero/11-konto-i-dostep/czlonkowie)
+- [User account and profile](/docs/en/opero/11-konto-i-dostep/uzytkownicy-i-konta)
+- [Roles and permissions](/docs/en/opero/11-konto-i-dostep/role-i-uprawnienia)

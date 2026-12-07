@@ -1,0 +1,171 @@
+---
+title: "Set up members and invitations"
+description: "How an administrator adds people to the organization in Manage → Members: invitations, accounts with a temporary password, roles and company access, password and two-step resets, deactivating and removing a member with a hand-over of open work."
+---
+
+This page is for organization administrators. It shows how to add people on **Manage** → **Organization** → **Members**, manage pending invitations, change a member's roles and companies, help a member who cannot sign in, and end someone's access. What members do on their own account is in [User account and profile](/docs/en/opero/11-konto-i-dostep/uzytkownicy-i-konta).
+
+## Before you start
+
+| You need | For |
+| --- | --- |
+| `org.members.read` | Opening **Members** and a member's page. Without it the menu item is hidden. |
+| `org.members.create` | **Add user**. |
+| `org.members.update` | **Edit roles**, **Add to company**, **Remove from company**. |
+| `org.members.delete` | **Remove member** and managing pending invitations. |
+| `org.activityEvents.read` or `org.securityAudit.read` | The member's **Activity** tab. |
+
+Roles and companies you give must already exist; see [Set up roles](/docs/en/opero/11-konto-i-dostep/konfiguracja-rol) and [Companies and assets](/docs/en/opero/11-konto-i-dostep/firmy-i-zasoby).
+
+## Where to find it
+
+**Manage** → **Organization** → **Members** (`/manage/<orgId>/members`).
+
+- The page shows the seat usage of your licence, the members table and, below it, the pending invitations.
+- The table has the columns **Name**, **Email**, **Status**, **Role**, **Companies**, **Last sign-in** and **Joined**, a search box (**Search members…**) and filters by company and status.
+- Click a member to open their page at `/manage/<orgId>/members/<userId>`, with the tabs **Overview**, **Access**, **Assets**, **Activity** and **Security**. **Assets**, **Activity** and **Security** show only when you have the access they need.
+
+![Members list with the Active users capacity, the members table with status, role and companies, and the Add user button](/docs/_assets/opero/11-konto-i-dostep/members-list.en.webp)
+
+## Add people
+
+Press **Add user**. The dialog has up to three tabs:
+
+| Tab | What it does | When you see it |
+| --- | --- | --- |
+| **Invite by email** | Sends an invitation link. The person sets their own password when they accept. | Always. |
+| **Create with password** | Creates the account at once with a temporary password that you hand over. | Not while the organization requires single sign-on. |
+| **Add existing user** | Adds an account that already exists in this Opero installation. | System administrators only. |
+
+![The Add user dialog with Invite by email selected](/docs/_assets/opero/11-konto-i-dostep/members-add-user.en.webp)
+
+### Invite by email
+
+<Steps>
+<Step>
+In **Email addresses**, type one or more addresses, separated by commas or new lines. You can invite up to 25 at once. With a single address you can also fill in **First name** and **Last name**.
+</Step>
+<Step>
+Choose the **Language** of the invitation and, if you want, write a **Note to the invitee** (plain text, up to 500 characters, links are not clickable).
+</Step>
+<Step>
+Under **Organization roles**, choose roles for the Manage side. They are optional: members and invitations can have no organization role.
+</Step>
+<Step>
+Under **Company access**, press **Add company**, pick the company and choose at least one role in it ("Roles in \{company\}"). Repeat for each company, up to 50. Without company access the person sees no company data; you can add it later on their page.
+</Step>
+<Step>
+Press **Send invitation**. **Invitation results** shows each address as **Invitation sent**, **Already a member** or **Could not be sent**.
+</Step>
+</Steps>
+
+If an address already has an Opero account, Opero sends an invitation instead of creating a new account. If the installation cannot send email, the invitation is saved but not sent.
+
+### Create an account with a temporary password
+
+On **Create with password**, fill in **Email**, **First name**, **Last name**, **Phone** (required only when your organization requires a phone number), **Language**, and the roles and company access as above, then press **Create user**. **User created** shows the sign-in details with the temporary password and the date it is **Valid until**, once, with **Print**. Hand them to the person: at the first sign-in they choose their own password. When another organization has verified the address's domain, Opero sends an invitation instead.
+
+## Manage pending invitations
+
+The invitations table below the members shows **Email**, **Roles**, **Status**, **Sent**, **Valid until** and **Companies**. Statuses are **Pending invite**, **Expired**, **Accepted** and **Cancelled**. In a row's menu:
+
+- **Resend invitation** sends the email again.
+- **Edit invitation** changes the name, language, roles and company access. "Changes apply when \{email\} accepts. The invitation link stays the same."
+- **Cancel invitation** withdraws it.
+
+What the invited person sees when they accept is in [User account and profile](/docs/en/opero/11-konto-i-dostep/uzytkownicy-i-konta#accept-an-invitation).
+
+## Change roles and companies
+
+<Steps>
+<Step>
+Open the member and go to the **Access** tab (`/manage/<orgId>/members/<userId>/access`).
+</Step>
+<Step>
+Under **Organization roles**, press **Edit roles**, choose the roles and press **Use these roles**.
+</Step>
+<Step>
+Under **Companies**, use a company row's menu: **Edit roles** changes the roles in that company ("Roles in \{company\}"), **Remove from company** takes away access to that company and its records. The account and other access stay.
+</Step>
+<Step>
+To give access to another company, press **Add to company**, pick the **Company** and its roles.
+</Step>
+</Steps>
+
+You can also change organization roles straight from the members table (row menu → **Edit roles**), and company roles from the company's **Members** page; see [Companies and assets](/docs/en/opero/11-konto-i-dostep/firmy-i-zasoby).
+
+Limits Opero enforces:
+
+- You can grant only roles whose permissions you hold yourself ("You can't grant this role because you don't have \{permissions\}"). Only organization owners can grant **Owner**.
+- "Every organization needs at least one owner." and "Every company needs at least one owner."
+- You cannot change your own access. On your own member page Opero says so and points you to **My account**.
+
+What roles mean is on [Set up roles](/docs/en/opero/11-konto-i-dostep/konfiguracja-rol). The **Assets** tab shows, for one company at a time, which configuration assets the member can use, with an **Access to \{asset\}** switch for a personal grant.
+
+## Help a member who cannot sign in
+
+Open the member's **Security** tab. The **Sign-in** section has one row per item:
+
+| Row | Action | What happens |
+| --- | --- | --- |
+| **Last sign-in** | – | When the member last signed in, or **Never signed in**. |
+| **Sign-in address** | **Change address** | Sends a confirmation link to the new address and a notice to the current one. Nothing changes until the new address confirms, and confirming signs the member out everywhere. |
+| **Password** | **Send reset email** | Sends a reset link. The current password and sessions keep working until the link is used. |
+| **Password** | **Set temporary password** | Signs the member out everywhere and replaces the password. API tokens, connected apps, calendar feeds and remembered browsers stop working. The password is shown only once, with **Print**. |
+| **Two-step verification** | **Reset** | For a member who lost every sign-in method. Turns off every method, clears recovery codes and trusted browsers, ends every session. You must enter a **Reason for the reset**. If the organization requires two-step verification, the member sets it up again at the next sign-in. |
+| **Trusted browsers** | **Forget all** | Every browser asks for the second step again. |
+| **Sessions** | **Sign out everywhere** | Ends every session on every device, including connected apps and calendar feeds. |
+
+Below, **API tokens** lists the member's API tokens in this organization.
+
+A button is disabled, with the reason shown, when you may not use it, for example:
+
+- the member is an owner or has more access than you;
+- the account also belongs to another organization (then only a system administrator can do it; you can still send a reset email);
+- the member signs in through single sign-on, so a password would not work;
+- the installation cannot send email.
+
+Every action here is recorded in **Manage** → **Monitoring** → **Security history**; see [Monitoring: logs, security history, performance](/docs/en/opero/11-konto-i-dostep/monitorowanie).
+
+![Security tab of a member, Sign-in section: last sign-in, sign-in address, password, two-step verification with Reset, trusted browsers and sessions](/docs/_assets/opero/11-konto-i-dostep/member-security.en.webp)
+
+## Deactivate or remove a member
+
+| Action | Where | Effect |
+| --- | --- | --- |
+| **Deactivate in \{organization\}** | Status control in the member page header | Access to the organization ends at once and the member's API tokens there are revoked. Roles and company access are kept. **Reactivate** restores them, if a licence seat is free. |
+| **Remove from \{organization\}** | ⋯ menu in the member page header | Access to the organization and all its companies ends. The Opero account stays, and you can add the person again later. |
+| **Remove member** | Row menu in the members table | The same removal, from the list. |
+| **Remove from company** | **Access** tab, company row | Access to one company ends. |
+
+Before you deactivate or remove someone on their page, Opero checks their open work: "\{name\} still has open work" with the count of open tasks, running workflows and helpdesk tickets.
+
+<Steps>
+<Step>
+Choose a person in **Reassign to** and press **Reassign**. The open work moves to that person.
+</Step>
+<Step>
+Confirm the deactivation or removal.
+</Step>
+</Steps>
+
+If you continue without reassigning, removed members' work is left unassigned, and deactivated members' work stays assigned to them although they cannot act on it. Records and their history stay in both cases. You cannot remove the only owner of the organization or of a company: make someone else owner first.
+
+Opero has no substitution setting. To move a single task, use the task list; see [Workflow task list](/docs/en/opero/06-procesy-i-zadania/zadania-procesow).
+
+## Other things on the member page
+
+- **Overview** shows the account facts and profile fields; **Edit** changes them. Details shared with another organization, or of someone with more access than you, can be changed only by the member or a system administrator.
+- **Activity** lists what the member did and, under **Changes to this account**, what administrators changed on it.
+- ⋯ → **Copy user ID** copies the ID, for example for support.
+- The custom fields and the layout of account pages are set in **Manage** → **Modules** → **User accounts** (`/manage/<orgId>/modules/users`).
+
+## Related
+
+- [User account and profile](/docs/en/opero/11-konto-i-dostep/uzytkownicy-i-konta)
+- [Set up roles](/docs/en/opero/11-konto-i-dostep/konfiguracja-rol)
+- [Companies and assets](/docs/en/opero/11-konto-i-dostep/firmy-i-zasoby)
+- [Two-step verification](/docs/en/opero/11-konto-i-dostep/weryfikacja-dwuetapowa)
+- [Single sign-on](/docs/en/opero/10-integracje/logowanie-jednokrotne)
+- [Monitoring: logs, security history, performance](/docs/en/opero/11-konto-i-dostep/monitorowanie)
+- [Workflow task list](/docs/en/opero/06-procesy-i-zadania/zadania-procesow)

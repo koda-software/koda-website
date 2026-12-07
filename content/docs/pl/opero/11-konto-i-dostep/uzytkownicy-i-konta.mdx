@@ -18,7 +18,7 @@ Ta strona opisuje logowanie do Opero i strony **Konto**, na których ustawiasz j
 Otwórz stronę logowania (`/login`), wpisz adres e-mail i kliknij **Kontynuuj**.
 </Step>
 <Step>
-Wpisz **Hasło** i kliknij **Zaloguj się**. Jeśli twoja organizacja loguje się przez dostawcę tożsamości, kliknij zamiast tego **Kontynuuj przez \{dostawca\}**.
+Wpisz **Hasło** i kliknij **Zaloguj się**. Jeśli twoja organizacja loguje się przez dostawcę tożsamości, kliknij zamiast tego **Kontynuuj przez \{dostawca\}** (zobacz [Logowanie jednokrotne](/docs/pl/opero/10-integracje/logowanie-jednokrotne)).
 </Step>
 <Step>
 Jeśli masz drugi krok, potwierdź go: **Użyj passkeya**, kod z aplikacji uwierzytelniającej, kod SMS albo kod odzyskiwania. **Użyj innej metody** zmienia metodę. Zaznacz **Zapamiętaj tę przeglądarkę na \{days\} dni**, aby do tego czasu pomijać drugi krok w tej przeglądarce.
@@ -62,14 +62,14 @@ Adresu e-mail nie zmienisz w tym formularzu, a numer telefonu zmieniasz przez we
 | **Kody odzyskiwania** | Jednorazowe kody na wypadek, gdy żadna metoda nie działa. Dostajesz je razem z pierwszą metodą. Karta pokazuje „Pozostało \{remaining\} z \{total\} kodów”; **Pobierz nowe kody** unieważnia stare. |
 | **Zapamiętane przeglądarki** | Przeglądarki, które pomijają drugi krok do czasu wygaśnięcia. **Zapomnij** usuwa jedną, **Zapomnij wszystkie** usuwa wszystkie. |
 
-Drugi krok może dodać każdy członek organizacji. Organizacja może go też wymagać; wtedy konfigurujesz go przy następnym logowaniu.
+Drugi krok może dodać każdy członek organizacji. Organizacja może go też wymagać ([Weryfikacja dwuetapowa](/docs/pl/opero/11-konto-i-dostep/weryfikacja-dwuetapowa)); wtedy konfigurujesz go przy następnym logowaniu.
 
 Jeśli podejrzewasz, że ktoś inny użył twojego konta, zmień hasło, kliknij **Zapomnij wszystkie** w sekcji **Zapamiętane przeglądarki** i powiedz o tym administratorowi, który może wylogować cię wszędzie (zobacz [Co zmienia administrator](#what-an-administrator-changes)).
 
 ## Powiadomienia i połączone aplikacje [#notifications-and-connected-apps]
 
-- **Powiadomienia** to tabela typów powiadomień z kolumnami **W aplikacji** i **E-mail**. Możesz wyłączyć wszystko, na co pozwala organizacja, ale nie włączysz tego, co ona wyłączyła; niektórych powiadomień nie da się wyłączyć. Zobacz [Powiadomienia](/docs/pl/opero/07-automatyzacja/powiadomienia-z-regul).
-- **Połączone aplikacje** to lista aplikacji działających w Opero w twoim imieniu, na przykład asystentów AI, z przyciskiem **Odłącz**.
+- **Powiadomienia** to tabela typów powiadomień z kolumnami **W aplikacji** i **E-mail**. Możesz wyłączyć wszystko, na co pozwala organizacja, ale nie włączysz tego, co ona wyłączyła; niektórych powiadomień nie da się wyłączyć. Zobacz [Powiadomienia](/docs/pl/opero/07-automatyzacja/powiadomienia-z-regul); to, na co pozwala organizacja, ustalają jej [zasady powiadomień](/docs/pl/opero/07-automatyzacja/polityka-powiadomien).
+- **Połączone aplikacje** to lista aplikacji działających w Opero w twoim imieniu, na przykład asystentów AI, z przyciskiem **Odłącz**. Zobacz [Połączone aplikacje](/docs/pl/opero/10-integracje/tokeny-api-i-aplikacje#manage-connected-apps).
 
 ## Nie udostępniaj konta [#dont-share-an-account]
 
@@ -77,9 +77,9 @@ Każda zmiana w historii rekordu ma nazwę konta, które ją wprowadziło. Konto
 
 ## Co zmienia administrator [#what-an-administrator-changes]
 
-Te działania są po stronie administratora, w **Zarządzanie** → **Organizacja** → **Członkowie** (`/manage/<orgId>/members`):
+Te działania są po stronie administratora, w **Zarządzanie** → **Organizacja** → **Członkowie** (`/manage/<orgId>/members`); zobacz [Członkowie i zaproszenia](/docs/pl/opero/11-konto-i-dostep/czlonkowie):
 
-- **Dodaj użytkownika** zaprasza osoby e-mailem (do 25 naraz), z językiem, rolami w organizacji i dostępem do firm. Jeśli instalacja na to pozwala, okno ma też opcję **Utwórz z hasłem**, która tworzy konto z hasłem tymczasowym zamiast zaproszenia.
+- **Dodaj użytkownika** zaprasza osoby e-mailem (do 25 naraz), z językiem, rolami w organizacji i dostępem do firm. Okno ma też opcję **Utwórz z hasłem**, która tworzy konto z hasłem tymczasowym zamiast zaproszenia; jest ukryta, gdy organizacja wymaga logowania jednokrotnego.
 - Na stronie członka zakładka **Dostęp** zmienia role i firmy (**Edytuj role**, **Dodaj do firmy**, **Usuń z firmy**). Role nie zmieniają się same, gdy zmieniają się twoje obowiązki; zobacz [Role i uprawnienia](/docs/pl/opero/11-konto-i-dostep/role-i-uprawnienia).
 - Zakładka **Bezpieczeństwo** wysyła e-mail z resetem hasła, ustawia hasło tymczasowe, resetuje weryfikację dwuetapową, zapomina zaufane przeglądarki i wylogowuje członka wszędzie.
 - **Dezaktywuj w \{organizacja\}** od razu odbiera dostęp i unieważnia tokeny API członka; role i dostęp do firm zostają na wypadek **Aktywuj ponownie**. **Usuń z \{organizacja\}** usuwa członkostwo; konto Opero zostaje. Przed każdą z tych akcji Opero pokazuje otwarte zadania, uruchomione procesy i zgłoszenia helpdesk tej osoby do przekazania.
@@ -97,3 +97,8 @@ Opero nie ma ustawienia zastępstwa ani nieobecności. Przed dłuższą nieobecn
 - [Moje zadania](/docs/pl/opero/06-procesy-i-zadania/moje-zadania)
 - [Przypisania i akceptacje](/docs/pl/opero/06-procesy-i-zadania/przypisania-i-akceptacje)
 - [Powiadomienia](/docs/pl/opero/07-automatyzacja/powiadomienia-z-regul)
+- [Członkowie i zaproszenia](/docs/pl/opero/11-konto-i-dostep/czlonkowie)
+- [Weryfikacja dwuetapowa](/docs/pl/opero/11-konto-i-dostep/weryfikacja-dwuetapowa)
+- [Zasady powiadomień](/docs/pl/opero/07-automatyzacja/polityka-powiadomien)
+- [Tokeny API i połączone aplikacje](/docs/pl/opero/10-integracje/tokeny-api-i-aplikacje)
+- [Logowanie jednokrotne](/docs/pl/opero/10-integracje/logowanie-jednokrotne)

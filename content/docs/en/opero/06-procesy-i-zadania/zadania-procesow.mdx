@@ -1,0 +1,87 @@
+---
+title: "Workflow task list"
+description: "The administrator's Workflow task list in Manage: every workflow task of the organization's default company, with filters, opening the record, Reassign and Configure workflow."
+---
+
+This page is for organization administrators. The **Workflow task list** shows every workflow task of the company, whoever holds it: people, roles or nobody. From it you open the record, reassign a task and jump to the workflow's settings. Members see only their own tasks in [My tasks](/docs/en/opero/06-procesy-i-zadania/moje-zadania).
+
+## Before you start
+
+| You need | For |
+| --- | --- |
+| The **Workflows** module | The screen. When your plan does not include it, the menu item shows a padlock. |
+| `org.workflows.update` | The **Task list** tab. Without it the tab is hidden and its address answers "not found". |
+
+## Where to find it
+
+**Manage** → **Configuration** → **Logic** → **Workflows** → tab **Task list** (`/manage/<orgId>/workflows/tasks`). The page is titled **Workflow task list**: "Review and reassign workflow tasks available to you in the active company."
+
+The list shows the tasks of the organization's default company; when the organization has none marked as default, it shows the tasks of the company you work in.
+
+![Workflow task list with the Task list tab selected: open tasks with their record, workflow, stage, status and assignee](/docs/_assets/opero/06-procesy-i-zadania/workflow-task-list.en.webp)
+
+## What the list shows
+
+| Column | What it shows |
+| --- | --- |
+| **Task** | The task's title: the stage's **Task title**, or the stage's name. |
+| **Record** | The record the task is about. |
+| **Workflow** | The workflow's name. |
+| **Stage** | The stage the record is at. |
+| **Status** | **Open**, **Completed** or **Cancelled**. |
+| **Assignee** | The person or role holding the task, or nobody. |
+| **Due date** | **Overdue**, **Due today**, the due date, or **No due date**. |
+| **Opened** | When the task was opened. |
+
+You can also show **Completed** and **Created**. Each column has a filter under its header, for example **All task statuses**, **All target types** (**Sales invoice**, **Cost invoice**, **Contractor**, **Custom record**) and **Any assignee**. The toolbar has the same **Filter**, **Display** and **Layouts** as other lists; see [List, Split, Board and Calendar](/docs/en/opero/04-listy-rekordow/widoki-listy).
+
+## Work with a task
+
+- **Open the record**: click the row. The record opens in the company workspace, where you can run the transition in the side panel.
+- **Reassign**: in the row's actions of an open task. See below.
+- **Configure workflow**: in the row's actions. It opens the workflow in its editor; see [Set up a workflow](/docs/en/opero/06-procesy-i-zadania/projektowanie-procesu).
+
+## Reassign a task
+
+<Steps>
+<Step>
+### Open the dialog
+
+In the task's row choose **Reassign**. The dialog **Reassign task** opens.
+</Step>
+<Step>
+### Pick the new assignee
+
+Under **New assignee** pick people or roles.
+</Step>
+<Step>
+### Confirm
+
+Press **Reassign**. You see "Task reassigned." The record stays at the same stage.
+</Step>
+</Steps>
+
+![Reassign task dialog with the New assignee picker open, listing members and roles](/docs/_assets/opero/06-procesy-i-zadania/workflow-task-reassign.en.webp)
+
+The task list gives no extra right to reassign. The same rule applies as everywhere:
+
+- an assigned task can be reassigned by its assignee or a member of its assigned role, or by anyone when the stage has **Others with reassignment access may reassign the task** on;
+- a task with no assignee can be assigned by whoever may edit the record at that stage;
+- the new assignee must be among the stage's **Who can be assigned**.
+
+Otherwise you see "Only the current assignee, or someone who can edit this stage, can reassign this task." Change the stage's **Assignment** settings in the workflow editor; see [Set up a workflow](/docs/en/opero/06-procesy-i-zadania/projektowanie-procesu#stage-settings).
+
+## Notes
+
+- Only **Open** tasks can be reassigned ("This task is no longer open, so it cannot be reassigned.").
+- Opero has no deputies. When someone is away, reassign their tasks, or assign the stage to a role so any of its members can act. When someone leaves, deactivating or removing them can hand all their open work to another person; see [Set up members and invitations](/docs/en/opero/11-konto-i-dostep/czlonkowie#deactivate-or-remove-a-member).
+- Due dates are counted in calendar days from the stage's **Due** setting. They are reminders only.
+
+## Related
+
+- [My tasks](/docs/en/opero/06-procesy-i-zadania/moje-zadania)
+- [Assignments and approvals](/docs/en/opero/06-procesy-i-zadania/przypisania-i-akceptacje)
+- [Set up a workflow](/docs/en/opero/06-procesy-i-zadania/projektowanie-procesu)
+- [Workflows: introduction](/docs/en/opero/06-procesy-i-zadania/procesy-wprowadzenie)
+- [List, Split, Board and Calendar](/docs/en/opero/04-listy-rekordow/widoki-listy)
+- [Set up members and invitations](/docs/en/opero/11-konto-i-dostep/czlonkowie)

@@ -8,7 +8,7 @@ A form's layout decides how the body of a record page is arranged: which fields 
 ## Where to find it
 
 - You see the layout on every record page, create page and edit page. Each form has its own layout. See [Forms](/docs/en/opero/05-rekordy/formularze).
-- Administrators arrange it on the form page: **Manage** → **Configuration** → **Custom Modules** → module → object → **Forms** tab → form (`/manage/<orgId>/dynamic-modules/<module>/objects/<object>/forms/<formId>`). On a record page, **Edit this layout** in the admin bar opens the same editor.
+- Administrators arrange it on the form page: **Manage** → **Configuration** → **Data** → **Custom Modules** → module → object → **Forms** tab → form (`/manage/<orgId>/dynamic-modules/<module>/objects/<object>/forms/<formId>`). On a record page, **Edit this layout** in the admin bar opens the same editor. See [Arrange a form layout](/docs/en/opero/05-rekordy/konfiguracja-ukladu-formularza).
 
 ## Regions
 
@@ -49,13 +49,13 @@ Without these options the table is read-only. See [Subordinate objects](/docs/en
 
 - **Mode.** A block limited with **Show in modes** shows only on the create, view or edit page it is set for. A list block on a create page shows "Save the record first to see this list."
 - **Availability.** A block with an **Availability** condition shows only when the condition holds when the page loads: on saved values, the workflow stage or your roles. Changing a field while you edit does not reveal it until the page is loaded again.
-- **Form scripts.** A form script can show, hide or lock fields while you type.
+- **Form scripts.** A form script can show, hide or lock fields while you type. Scripts are written in [Set up scripts](/docs/en/opero/07-automatyzacja/konfiguracja-skryptow).
 
 ## How a change reaches you
 
 An administrator edits a draft of the layout; drafts save by themselves. Nothing changes on record pages until the administrator presses **Publish** ("The published version replaces the current one for everyone using this layout."). From then on, everyone using the form sees the new layout.
 
-The editor has the block palette on the left, a toolbar with the region selector (**Main** or **Sidebar**), the preview mode (**Edit/Create** or **View**), screen-size previews, **Undo**, **Redo**, **Version history** and **Form scripts**, and the properties of the selected block on the right.
+The editor has the block palette on the left, a toolbar with the region selector (**Main** or **Sidebar**), the preview mode (**Edit/Create** or **View**), screen-size previews, **Undo**, **Redo**, **Version history** and **Form scripts**, and the properties of the selected block on the right. How to use the editor: [Arrange a form layout](/docs/en/opero/05-rekordy/konfiguracja-ukladu-formularza).
 
 ![The form layout editor: block palette on the left, canvas with the toolbar in the middle, form settings on the right](/docs/_assets/opero/05-rekordy/layout-editor.en.webp)
 
@@ -68,3 +68,5 @@ The editor has the block palette on the left, a toolbar with the region selector
 - [Related records](/docs/en/opero/05-rekordy/powiazane-rekordy)
 - [Scripts and code](/docs/en/opero/07-automatyzacja/skrypty-wlasne)
 - [Drafts and publishing](/docs/en/opero/11-konto-i-dostep/wersje-robocze-i-publikacja)
+- [Arrange a form layout](/docs/en/opero/05-rekordy/konfiguracja-ukladu-formularza)
+- [Set up scripts](/docs/en/opero/07-automatyzacja/konfiguracja-skryptow)

@@ -9,8 +9,8 @@ description: "Interface language and time zone versus content languages: how tra
 
 - **Interface language and time zone:** user menu → **Account** → **Edit account** (`/dashboard/<company>/account/edit`).
 - **Content language of a record:** the **Content language** switcher at the top of the record form, on objects with translatable fields.
-- **Content languages of the organization** (administrator): **Manage** → **Organization** → **Organization details** → **Edit** (`/manage/<orgId>/edit`), section **Content languages**. Saving needs `org.settings.update`.
-- **Translatable fields** (administrator): **Manage** → **Configuration** → **Custom Modules**, in the object's settings and on each field.
+- **Content languages of the organization** (administrator): **Manage** → **Organization** → **Organization details** → **Edit** (`/manage/<orgId>/edit`), section **Content languages**. Saving needs `org.settings.update`. See [Organization details and theme](/docs/en/opero/11-konto-i-dostep/organizacja-i-motyw#set-the-content-languages).
+- **Translatable fields** (administrator): **Manage** → **Configuration** → **Data** → **Custom Modules**, in the object's settings and on each field; see [Set up custom modules and objects](/docs/en/opero/03-poruszanie-sie-po-systemie/konfiguracja-modulow-wlasnych) and [Set up fields](/docs/en/opero/05-rekordy/konfiguracja-pol).
 
 ## Two different languages
 
@@ -34,7 +34,7 @@ When a field expects a date, pick it from the calendar to avoid mixing up day an
 
 An administrator sets up content translation in three steps:
 
-1. Adds the **Content languages** in the organization details. The first one on the list is marked **First**.
+1. Adds the [**Content languages**](/docs/en/opero/11-konto-i-dostep/organizacja-i-motyw#set-the-content-languages) in the organization details. The first one on the list is marked **First**.
 2. Sets each object's **Content source language**: the language its field values are written in. **Not localized** means the object has no translations.
 3. Marks fields **Translatable**. Only text, long text and rich text fields can be translatable.
 
@@ -83,3 +83,6 @@ Do not overwrite the source value with a translation. The source value is what e
 - [Basic fields](/docs/en/opero/05-rekordy/pola-podstawowe)
 - [Dictionaries](/docs/en/opero/05-rekordy/slowniki)
 - [Creating and editing a record](/docs/en/opero/05-rekordy/tworzenie-i-edycja-rekordu)
+- [Organization details and theme](/docs/en/opero/11-konto-i-dostep/organizacja-i-motyw)
+- [Set up custom modules and objects](/docs/en/opero/03-poruszanie-sie-po-systemie/konfiguracja-modulow-wlasnych)
+- [Set up fields](/docs/en/opero/05-rekordy/konfiguracja-pol)

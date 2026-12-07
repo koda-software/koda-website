@@ -9,7 +9,7 @@ Strona to ekran, który administrator buduje z bloków: pulpit działu, rejestr 
 
 Stronę otwierasz z pozycji typu **Strona** w menu albo z linku lub przycisku na innej stronie. Jej adres to `/dashboard/<firma>/pages/<strona>`. Strona nie ma pozycji w menu, dopóki administrator jej nie doda; zobacz [Menu własne](/docs/pl/opero/03-poruszanie-sie-po-systemie/menu-wlasne).
 
-Administratorzy budują strony w **Zarządzanie** → **Konfiguracja** → **Interfejs** → **Strony** (`/manage/<organizacja>/pages`), z uprawnieniem `org.pages.read` do podglądu, `org.pages.create` do tworzenia i `org.pages.update` do edycji. Na stronie w pulpicie pasek administracyjny ma skrót **Edytuj tę stronę**.
+Administratorzy budują strony w **Zarządzanie** → **Konfiguracja** → **Interfejs** → **Strony** (`/manage/<organizacja>/pages`), z uprawnieniem `org.pages.read` do podglądu, `org.pages.create` do tworzenia i `org.pages.update` do edycji. Na stronie w pulpicie pasek administracyjny ma skrót **Edytuj tę stronę**. Jak zbudować stronę: [Konfiguracja stron](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-stron).
 
 ## Co może być na stronie [#what-can-be-on-a-page]
 
@@ -18,11 +18,11 @@ Kreator stron oferuje te bloki, pogrupowane jak w jego palecie:
 | Grupa | Bloki |
 | --- | --- |
 | **Układ** | **Karta**, **Kolumny**, **Zakładki**, **Separator** |
-| **Zawartość** | **Nagłówek**, **Blok** (blok zbudowany przez organizację w Zarządzanie → Bloki) |
-| **Dane i raporty** | **Licznik**, **Lista niestandardowa** (rekordy obiektu), **Lista SQL**, **Raport**, **Kalendarz**; z odpowiednimi modułami także **Budżet**, **Ewidencja czasu** i **Moja ewidencja czasu** |
+| **Zawartość** | **Nagłówek**, **Blok** (blok zbudowany przez organizację w **Zarządzanie** → **Konfiguracja** → **Interfejs** → **Bloki**; zobacz [Konfiguracja bloków](/docs/pl/opero/05-rekordy/bloki)) |
+| **Dane i raporty** | **Licznik**, **Lista niestandardowa** (rekordy obiektu), **Lista SQL**, **Raport**, **Kalendarz** (zobacz [Rezerwacje](/docs/pl/opero/09-moduly-gotowe/rezerwacje)); z odpowiednimi modułami także **Budżet** (zobacz [Budżety](/docs/pl/opero/09-moduly-gotowe/budzety)), **Ewidencja czasu** i **Moja ewidencja czasu** |
 | **Akcje i formularze** | **Formularz**, **Szybkie linki**, **Przycisk**; z modułem ewidencji czasu także **Zarejestruj czas** |
 | **Współpraca** | **Zadania**, **Komentarze**, **Pliki**, **Aktywność** |
-| **Komponenty** | Z modułem helpdesk: **Kolejka zgłoszeń**, **Wskaźniki helpdesk**, **Moje zgłoszenia**, **Formularz helpdesk** |
+| **Komponenty** | Z modułem helpdesk: **Kolejka zgłoszeń**, **Wskaźniki helpdesk**, **Moje zgłoszenia**, **Formularz helpdesk**; zobacz [Helpdesk](/docs/pl/opero/09-moduly-gotowe/helpdesk) |
 
 ![Kreator stron: paleta bloków z grupami Układ, Zawartość, Dane i raporty, Akcje i formularze oraz Współpraca, obok obszaru strony](/docs/_assets/opero/03-poruszanie-sie-po-systemie/page-builder-palette.pl.webp)
 
@@ -41,7 +41,7 @@ Niektóre strony odczytują wartości z adresu, na przykład `?status=open`, aby
 
 Strona nie przechowuje własnych danych rekordów; każdy blok ma własną definicję:
 
-- **Licznik** wykonuje własne zapisane zapytanie SQL;
+- **Licznik** wykonuje własne zapisane zapytanie SQL (zobacz [Zapytania SQL](/docs/pl/opero/04-listy-rekordow/zapytania-sql));
 - **Lista niestandardowa** pokazuje rekordy według filtrów listy;
 - **Raport** pokazuje swój raport.
 
@@ -60,3 +60,6 @@ Bloki nie odświeżają się same, gdy wracasz na stronę. Użyj przycisku odśw
 - [Raporty w Opero](/docs/pl/opero/08-raporty-i-dokumenty/raporty-wprowadzenie)
 - [Moje zadania](/docs/pl/opero/06-procesy-i-zadania/moje-zadania)
 - [Formularze](/docs/pl/opero/05-rekordy/formularze)
+- [Konfiguracja stron](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-stron)
+- [Konfiguracja bloków](/docs/pl/opero/05-rekordy/bloki)
+- [Zapytania SQL](/docs/pl/opero/04-listy-rekordow/zapytania-sql)

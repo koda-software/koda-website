@@ -68,7 +68,7 @@ Read the dialog "Assign a number and lock this invoice?" and press **Confirm num
 
 Opero assigns the next number from the numbering series and locks the invoice: **Edit** disappears and the invoice cannot be deleted. Issuing does not send the invoice to KSeF.
 
-When no numbering series is configured, the invoice says "No numbering series is configured, so this invoice cannot be issued." Administrators see **Configure numbering** there.
+When no numbering series is configured, the invoice says "No numbering series is configured, so this invoice cannot be issued." Administrators see **Configure numbering** there; see [Set up accounting](/docs/en/opero/09-moduly-gotowe/ustawienia-ksiegowosci#create-a-numbering-series).
 
 ## Send it to KSeF
 
@@ -111,12 +111,12 @@ For advance invoices, the side panel offers **New advance** and **Create settlem
 
 - A PDF of the invoice is produced by a rule or the API, not by a button on the invoice. See [PDF documents from templates](/docs/en/opero/08-raporty-i-dokumenty/szablony-dokumentow).
 - The invoice keeps the contractor's data from the moment it was created. Later changes to the contractor do not reach it.
-- **Budget assignments** at the bottom of the invoice assign its amount to budgets.
+- **Budget assignments** at the bottom of the invoice assign its amount to budgets; see [Budgets](/docs/en/opero/09-moduly-gotowe/budzety#attribute-documents).
 - ⋯ → **Changes history** shows who changed what.
 
 ## Set it up
 
-An administrator configures sales invoices in **Manage** → **Modules** → **Accounting** (`/manage/<orgId>/modules/accounting`): **Invoice numbering** (`/manage/<orgId>/modules/accounting/invoice-numbering`), **Lines source**, **Custom fields** and **Forms**. Corrections need their own numbering series. The exchange-rate policy is in the user menu → **Company settings** → **Accounting settings**. Switching sales invoices on is done by the operator of the installation.
+An administrator configures sales invoices in **Manage** → **Modules** → **Accounting** (`/manage/<orgId>/modules/accounting`; see [Set up accounting](/docs/en/opero/09-moduly-gotowe/ustawienia-ksiegowosci)): [**Invoice numbering**](/docs/en/opero/09-moduly-gotowe/ustawienia-ksiegowosci#create-a-numbering-series) (`/manage/<orgId>/modules/accounting/invoice-numbering`), **Lines source**, **Custom fields** and **Forms**. Corrections need their own numbering series. The exchange-rate policy is in the user menu → **Company settings** → **Accounting settings**. Switching sales invoices on is done by the operator of the installation.
 
 ## Related
 
@@ -125,3 +125,5 @@ An administrator configures sales invoices in **Manage** → **Modules** → **A
 - [Cost invoices](/docs/en/opero/09-moduly-gotowe/faktury-kosztowe)
 - [KSeF: sending and receiving invoices](/docs/en/opero/10-integracje/ksef-i-eksport-ksiegowy)
 - [The side panel](/docs/en/opero/05-rekordy/panel-boczny)
+- [Set up accounting](/docs/en/opero/09-moduly-gotowe/ustawienia-ksiegowosci)
+- [Budgets](/docs/en/opero/09-moduly-gotowe/budzety)

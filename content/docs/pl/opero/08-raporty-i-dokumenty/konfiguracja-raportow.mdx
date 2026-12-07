@@ -1,0 +1,159 @@
+---
+title: "Konfiguracja raportów"
+description: "Jak administrator buduje raport w Zarządzanie → Raporty: wybiera zapytanie SQL i zakres wykonania, ustawia parametry i filtry, kształtuje tabelę przestawną lub wykres w kreatorze, aktywuje raport i umieszcza go jako blok Raport na stronie."
+---
+
+Raport zamienia wiersze zapytania SQL w tabelę przestawną albo wykres. Ta strona jest dla administratorów: opisuje tworzenie raportu w **Zarządzaniu**, jego parametry i filtry, kreator oraz udostępnienie raportu użytkownikom. To, co użytkownicy mogą zrobić z raportem, opisuje strona [Raporty w Opero](/docs/pl/opero/08-raporty-i-dokumenty/raporty-wprowadzenie).
+
+## Zanim zaczniesz [#before-you-start]
+
+| Potrzebujesz | Do czego |
+| --- | --- |
+| Modułu **Raportowanie** | Ekranów raportów. Bez niego pozycja **Raporty** ma w menu kłódkę. |
+| `org.reports.read` | Wyświetlania listy. |
+| `org.reports.create` | **Utwórz raport** oraz podglądu w edytorze. |
+| `org.reports.update` | Otwierania edytora raportu i zapisywania go. |
+| `org.reports.delete` | **Archiwizuj**. |
+| `org.companyData.readAll` | Wyboru zakresu **Cała organizacja**. |
+| Zapisanego zapytania SQL typu FETCH | Danych raportu. Zobacz [Zapytania SQL](/docs/pl/opero/04-listy-rekordow/zapytania-sql). |
+
+## Gdzie to znaleźć [#where-to-find-it]
+
+**Zarządzanie** → **Konfiguracja** → **Dokumenty i raporty** → **Raporty** (`/manage/<orgId>/reports`): „Raporty przestawne i wykresy zbudowane na zapytaniach SQL.” Lista pokazuje **Typ**, **Zakres** i **Status** raportu. Nowy raport otwiera się pod `/manage/<orgId>/reports/new`, istniejący akcją wiersza **Edytuj** pod `/manage/<orgId>/reports/<id>/edit`.
+
+Edytor ma sekcje **Szczegóły raportu**, **Źródło danych**, **Parametry** (tylko gdy zapytanie ma parametry), **Linki wierszy w szczegółach** i **Kreator**, a na pasku na dole **Zapisz zmiany**.
+
+## Tworzenie raportu [#create-a-report]
+
+<Steps>
+<Step>
+### Rozpocznij [#start-it]
+
+Na liście **Raporty** naciśnij **Utwórz raport**: „Wybierz źródło danych i nazwij raport - kształt nadasz mu w kreatorze.”
+</Step>
+<Step>
+### Wypełnij formularz [#fill-in-the-form]
+
+| Pole | Co robi |
+| --- | --- |
+| **Nazwa** | Nazwa raportu. |
+| **Klucz** | „Stały klucz maszynowy, unikalny w organizacji.” |
+| **Opis** | Opcjonalny. Widoczny tylko w Zarządzaniu. |
+| **Typ raportu** | **Tabela przestawna** albo **Wykres**. Nie da się go później zmienić. |
+| **Zapytanie SQL** | Źródło danych. „Raporty mogą korzystać tylko z zapytań FETCH ze znanym schematem wyników.” |
+| **Zakres wykonania** | **Firma** (domyślnie): każda firma widzi własne dane. **Cała organizacja**: dane wszystkich firm razem. |
+</Step>
+<Step>
+### Utwórz [#create-it]
+
+Naciśnij **Utwórz raport**. Raport powstaje ze statusem **Szkic** i otwiera się jego edytor.
+</Step>
+</Steps>
+
+## Źródło danych i zakres [#choose-the-data-source-and-scope]
+
+W **Źródle danych** możesz zmienić **Zapytanie SQL** i **Zakres wykonania** oraz zobaczyć **Dostępne kolumny** zapytania. „Zmiana źródła resetuje układ raportu”: wymiary, kolumny i miary zostają wyczyszczone.
+
+Zakres **Cała organizacja** wybieraj świadomie. Taki raport pokazuje liczby wszystkich firm każdemu, kto może otworzyć stronę z raportem, a jego wiersze nie mogą prowadzić do rekordów.
+
+## Parametry [#set-the-parameters]
+
+**Parametry** to parametry zapytania SQL. Dla każdego wybierz:
+
+| Opcja | Co robi |
+| --- | --- |
+| **Wartość stała** | Ty ustalasz wartość; może korzystać ze zmiennych Liquid. Jest wyliczana na serwerze i ukryta przed odbiorcami, którzy nie mogą jej zmienić. Używaj jej do wszystkiego, co ma ograniczać, co widzą odbiorcy. |
+| **Filtr runtime** | Odbiorcy ustawiają wartość na pasku raportu. Wybierz kontrolkę (**Tekst**, **Liczba**, **Data**, **Przełącznik**, **Lista**), etykietę i wartość domyślną. |
+
+Wymagany parametr pozostawiony bez ustawienia musi wypełnić odbiorca, zanim raport się wykona.
+
+## Budowanie raportu [#build-the-report]
+
+**Kreator** pokazuje **Dostępne pola** (kolumny zapytania) i raport tak, jak będzie wyglądał. Przeciągaj pola do obszarów albo użyj menu pola (dodanie do wierszy, miar itd.).
+
+**Tabela przestawna:**
+
+| Obszar lub opcja | Co robi |
+| --- | --- |
+| **Wymiary wierszowe**, **Wymiary kolumnowe** | Grupują wiersze i kolumny według pola. Pole daty może mieć **Grupowanie dat**: **Dokładna wartość**, **Rok**, **Kwartał**, **Miesiąc**, **Tydzień**, **Dzień**. |
+| **Miary** | Wartości w komórkach. **Agregacja**: **Suma**, **Średnia**, **Min**, **Maks**, **Liczba**, **Liczba unikalnych**. **Miara wyliczana** dodaje formułę z innych miar. |
+| **Sumy** | **Sumy częściowe**, **Sumy kolumn**, **Suma całkowita**. |
+| **Układ wierszy** | **Grupowany** (zwijane grupy) albo **Płaski** (każde pole wiersza w osobnej kolumnie, jak w arkuszu). |
+| **Formatowanie komórek** | Wyróżnienia, skale kolorów albo paski danych dla miary. |
+
+**Wykres:**
+
+| Obszar lub opcja | Co robi |
+| --- | --- |
+| **Typ wykresu** | **Słupkowy**, **Liniowy**, **Warstwowy**, **Kołowy**, **Pierścieniowy**, **Punktowy**. |
+| **Oś X** | Kategoria wzdłuż osi. |
+| **Serie** | Rysowane miary. **Kołowy** i **Pierścieniowy** przyjmują jedną serię. |
+| **Grupowanie** | Dzieli każdą serię według pola (wymaga **Osi X**). |
+| **Skumulowany** | Układa serie jedna na drugiej, w typach, które na to pozwalają. |
+
+**Konfiguruj** w menu pola ustawia jego **Etykietę**, **Agregację**, **Grupowanie dat** i **Sortowanie**.
+
+W raporcie o zakresie **Firma** wybierz firmę w **Podgląd jako firma**: podgląd działa na danych tej firmy.
+
+![Kreator raportu: dostępne pola, wymiary wierszowe i kolumnowe, miary i filtry po lewej, podgląd tabeli przestawnej dla wybranej firmy po prawej](/docs/_assets/opero/08-raporty-i-dokumenty/report-builder.pl.webp)
+
+## Filtry dla odbiorców [#let-viewers-filter]
+
+Przeciągnij pole do **Filtrów**, aby odbiorcy mogli według niego filtrować. Pole nie musi być wymiarem. Dla każdego filtra ustaw:
+
+| Ustawienie | Co robi |
+| --- | --- |
+| **Etykieta** | Nazwa widoczna dla odbiorców. |
+| **Operatory** | Warunki, które odbiorcy mogą wybrać. |
+| **Domyślny warunek** | Warunek, od którego filtr startuje. |
+| **Źródło wartości** | **Dowolna wartość** (odbiorca wpisuje wartość) albo **Dane raportu** (lista wartości występujących w danych). |
+| **Wymagany** | Filtr zawsze ma wartość; potrzebuje **Wartości domyślnej**. |
+| **Wartość domyślna** | Wartość, od której filtr startuje. |
+
+Przy **Danych raportu** „Każdy, kto widzi ten raport, będzie mógł wyświetlić listę wartości tej kolumny.” Filtry nie są zabezpieczeniem: dane ograniczaj zakresem i wartościami stałymi parametrów.
+
+## Wiersze prowadzące do rekordów [#link-rows-to-records]
+
+W **Linkach wierszy w szczegółach** przycisk **Dodaj link** dodaje przycisk „otwórz rekord” do każdego wiersza okna **Wiersze źródłowe**. Ustaw **Typ rekordu** (**Stały typ** albo **Z kolumny**) i **Kolumnę identyfikatora**; zapytanie SQL musi zwracać identyfikator rekordu. **Ukryj kolumny linków w szczegółach** chowa te kolumny przed odbiorcami.
+
+## Aktywacja i umieszczenie raportu [#activate-and-place-the-report]
+
+<Steps>
+<Step>
+### Aktywuj [#activate]
+
+W **Szczegółach raportu** ustaw **Status** na **Aktywny** i naciśnij **Zapisz zmiany**. „Tylko aktywne raporty są widoczne w przestrzeniach firm.”
+</Step>
+<Step>
+### Dodaj go do strony [#add-it-to-a-page]
+
+W **Zarządzanie** → **Konfiguracja** → **Interfejs** → **Strony** otwórz stronę i dodaj blok **Raport** z grupy **Dane i raporty**. W oknie **Wybierz raport** wskaż raport. **Pokaż kontrolki** decyduje, czy odbiorcy dostają filtry, przestawianie i drążenie; po wyłączeniu widoczna jest tylko tabela lub wykres z odświeżaniem i eksportem. Opublikuj stronę. Zobacz [Konfiguracja stron](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-stron).
+</Step>
+<Step>
+### Udostępnij stronę [#make-the-page-reachable]
+
+Dodaj stronę do menu. Zobacz [Konfiguracja menu](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-menu).
+</Step>
+</Steps>
+
+Ten sam blok można umieścić w układzie formularza rekordu. Raport nie ma własnych ustawień dostępu: widzi go każdy, kto może otworzyć stronę lub rekord.
+
+## Archiwizacja raportu [#archive-a-report]
+
+**⋯** → **Archiwizuj**: „Zarchiwizować raport \{name\}? Zniknie z przestrzeni firm.” Archiwizacji nie da się cofnąć w Zarządzaniu, a bloki Raport wskazujące ten raport przestają go pokazywać.
+
+## Uwagi i ograniczenia [#notes-and-limits]
+
+- Użytkownicy widzą zapamiętany wynik do 5 minut; **Odśwież** na pasku raportu wykonuje zapytanie ponownie.
+- Wynik z większą liczbą komórek niż limit (domyślnie 50 000) zostaje przycięty z ostrzeżeniem.
+- Gdy zapytanie SQL później się zmieni, edytor pokazuje „Zapytanie SQL nie pasuje już do definicji raportu:” z kolumnami do poprawienia. Raport w tym czasie dalej się wczytuje.
+
+## Powiązane [#related]
+
+- [Raporty w Opero](/docs/pl/opero/08-raporty-i-dokumenty/raporty-wprowadzenie)
+- [Tabela przestawna](/docs/pl/opero/08-raporty-i-dokumenty/tabela-przestawna)
+- [Wykresy](/docs/pl/opero/08-raporty-i-dokumenty/wykresy)
+- [Filtry i parametry raportu](/docs/pl/opero/08-raporty-i-dokumenty/filtry-i-parametry-raportu)
+- [Zapytania SQL](/docs/pl/opero/04-listy-rekordow/zapytania-sql)
+- [Konfiguracja stron](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-stron)
+- [Konfiguracja menu](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-menu)

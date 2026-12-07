@@ -1,0 +1,150 @@
+---
+title: "Set up custom modules and objects"
+description: "Create a custom module and its objects in Manage → Configuration → Data → Custom Modules: module settings, object kinds, the reference label, record ownership and visibility, drafts and publishing the schema, Manage access, and showing the records on a page."
+---
+
+A custom module groups the objects your organization defines for its own work, such as an HR module with Employee and Leave request. Each object is one kind of record with its own fields. This page covers creating a module, adding objects in the schema builder, publishing them, choosing where they are available and getting their records in front of members.
+
+## Before you start
+
+| You need | For |
+| --- | --- |
+| The **Objects** module | Everything on this page. Without it, **Custom Modules** shows a padlock. |
+| `org.customModules.read` | Seeing **Custom Modules**, a module and its objects. |
+| `org.customModules.create` | **Create** (a new module) and new objects. |
+| `org.customModules.update` | Changing modules and objects, publishing a schema, forms and **Manage access**. |
+| `org.customModules.delete` | Deleting a module or an object. |
+
+## Where to find it
+
+**Manage** → **Configuration** → **Data** → **Custom Modules** (`/manage/<orgId>/dynamic-modules`). A module opens at `/manage/<orgId>/dynamic-modules/<moduleKey>`, an object at `/manage/<orgId>/dynamic-modules/<moduleKey>/objects/<objectKey>`.
+
+The list shows the organization's own modules. Modules installed by an extension are listed on the extension's page and are read-only.
+
+## Create a module
+
+<Steps>
+<Step>
+### Open the dialog
+
+On **Custom Modules**, press **Create**. The **Create Custom Module** dialog opens.
+</Step>
+<Step>
+### Fill in the module
+
+Enter **Name**, **Key** ("Immutable after creation"), and optionally **Description**, **Icon** and **Color**. Module keys starting with `x-` are reserved for extensions.
+</Step>
+<Step>
+### Create
+
+Press **Create**. The module's page opens with its **Objects** and **Rules** sections.
+</Step>
+</Steps>
+
+The module's ⋯ menu offers **Edit** (the **Module Settings** dialog: **Name**, **Description**, **Icon**, **Color**, **Active** and **Hidden from navigation**), **Drafts** (**Object drafts**, unpublished new objects), **Manage access** and **Delete**. Deleting a module permanently removes the module with all its objects and data.
+
+## Add an object
+
+<Steps>
+<Step>
+### Start the object
+
+On the module's page, under **Objects**, press **Create object**, or **New document object** for records that open as a full-page document. The schema builder opens.
+</Step>
+<Step>
+### Name it
+
+Under **Name**, enter **Object name** and **Plural name**. **Object key** follows the name until you edit it; it is fixed after creation and is used by integrations, scripts and the API. Set the icon and color, and the **Reference label** (see [The reference label](#the-reference-label)).
+</Step>
+<Step>
+### Add fields
+
+Under **Fields**, add the fields each record holds and set each one in the field inspector. See [Set up fields](/docs/en/opero/05-rekordy/konfiguracja-pol).
+</Step>
+<Step>
+### Choose the object kind and access
+
+Set **Object kind**, **Record ownership**, **Access** and **Availability** (see [Object settings](#object-settings)). Under **On creation**, **Create default form automatically** makes a form with all fields the object has when it is first published.
+</Step>
+<Step>
+### Save or publish
+
+In the bar at the bottom, press **Publish** to create the object, or **More actions** → **Save draft** to keep working later. A saved draft appears under the module's **Drafts**.
+</Step>
+</Steps>
+
+**Add object** in the schema builder adds another object to the same draft, so you can publish several related objects at once.
+
+![Create object editor: the settings rail (Name, Fields, Object kind, Record ownership, Access, Availability), the Name and Fields sections, the Field inspector and Publish in the bottom bar](/docs/_assets/opero/03-poruszanie-sie-po-systemie/schema-builder-object.en.webp)
+
+## Object settings
+
+| Section | Setting | What it does |
+| --- | --- | --- |
+| **Object kind** | **List of records** | Many records, shown in a table. The usual choice. |
+| | **Single record** | One page of values, such as company settings. See [Single-record objects](/docs/en/opero/05-rekordy/obiekty-singletonowe). |
+| | **Document** | Records open as a full-page document. **Content field** is the rich-text field shown as the page body; **Page title field** is an optional text field shown as the title. |
+| | **Subordinate** | Rows that belong to a record of another object. Only when creating the object; it keeps its type. See [Subordinate objects](/docs/en/opero/05-rekordy/obiekty-podrzedne). |
+| **Record ownership** | **Each company has its own records** | A record belongs to the company it was created in; other companies never see it. |
+| | **Shared by the organization** | One set of records for every company the object is available in. Each record remembers the company that created it. |
+| **Access** | **Everyone sees every record** | Everyone who can open the object sees every record. |
+| | **Only the people named** | Members see only the records they own. **Owner** is the **Record creator** or a **User** or **Portal user** field of the object; **Through the field** reaches a person in a linked record. |
+| **Availability** | **Active** | Turn off to retire the object without deleting it or its records. |
+| | **Show in navigation** | When off, the object leaves menus and object lists. Records and direct links keep working. |
+| | **Time trackable** | Records can be selected when users log time. Requires the Timesheet module. |
+| **Translation** | **Content source language** | The language the object's values are written in. Shown when the organization has content languages. See [Languages and content versions](/docs/en/opero/11-konto-i-dostep/jezyki-i-lokalizacja). |
+
+With **Only the people named**, these always see every record: system administrators and the organization owner, members of roles with all permissions, the read-all audience of the object, API tokens and automation. Anyone else also sees a record while they have an open workflow task on it.
+
+Merging records into **Shared by the organization** cannot be undone once the object has records: "An object can stop sharing only while it has no records."
+
+## The reference label
+
+**Reference label** names a record wherever it is referenced: record pickers, relation tables and links. Build it from field values with **Insert field**, for example the first and last name of an employee.
+
+## Change a published object
+
+Open the object (its row under **Objects**). The page has the tabs **Fields**, **Forms** and **Rules** (**Rules** is disabled for subordinate objects).
+
+1. On **Fields**, change the schema: add, edit, reorder or delete fields, and change the object's settings. The builder marks changes as **New**, **Edited** or **Pending delete**; **View draft changes** lists them.
+2. Press **Publish**. A change that deletes stored data asks you to confirm it under **Destructive changes**, for example "Confirm deleting stored values for …". A field used in form layouts is removed from them automatically.
+3. When the published schema changed since your draft was saved, the draft is **Outdated**: review it, save it, then publish.
+
+The object's ⋯ menu offers **Default forms**, **Manage access** and **Delete Object**. **Delete Object** first shows what will be removed (records, fields, forms, lists, relationships) and asks you to type the object key; it is blocked while other objects have relation fields pointing to it.
+
+## Make it available
+
+**Manage access** on the module's ⋯ menu decides in which companies the module is available: **All companies** or **Selected companies**, with a switch per company for exceptions. Each object follows its module (**Same as module**) unless you set it otherwise in the object's own **Manage access**, which has the tabs:
+
+| Tab | What you set |
+| --- | --- |
+| **Companies** | Where the object is available. |
+| **Record access** | The **Read-all audience**: roles and people who see every record even when visibility is restricted to owners. |
+| **Portal members** | Who sees the object in portals and which records portal users see. |
+
+## Show the records to members
+
+A custom module never appears in the workspace by itself. To give members its records:
+
+1. Create a list of the object in **Manage** → **Configuration** → **Interface** → **Lists**. See [Set up lists](/docs/en/opero/04-listy-rekordow/konfiguracja-list).
+2. Put the list on a page as a **List** block and publish the page. See [Set up pages](/docs/en/opero/03-poruszanie-sie-po-systemie/konfiguracja-stron).
+3. Add the page to a menu. See [Set up menus](/docs/en/opero/03-poruszanie-sie-po-systemie/konfiguracja-menu).
+
+The form members use to create and edit records is set up on the object's **Forms** tab. See [Set up object forms](/docs/en/opero/05-rekordy/konfiguracja-formularzy).
+
+## Notes and limits
+
+- Module and object keys cannot change after creation.
+- Records restricted to their owners are still returned in full by SQL queries, SQL lists and reports; the builder warns about it.
+- Records created through an API token or by the system have no creator, so with **Record creator** as the owner only the people who see every record can open them.
+
+## Related
+
+- [Custom modules](/docs/en/opero/03-poruszanie-sie-po-systemie/moduly-wlasne)
+- [Custom objects](/docs/en/opero/04-listy-rekordow/obiekty-wlasne)
+- [Set up fields](/docs/en/opero/05-rekordy/konfiguracja-pol)
+- [Set up object forms](/docs/en/opero/05-rekordy/konfiguracja-formularzy)
+- [Set up lists](/docs/en/opero/04-listy-rekordow/konfiguracja-list)
+- [Set up pages](/docs/en/opero/03-poruszanie-sie-po-systemie/konfiguracja-stron)
+- [Companies and assets](/docs/en/opero/11-konto-i-dostep/firmy-i-zasoby)
+- [Drafts and publishing](/docs/en/opero/11-konto-i-dostep/wersje-robocze-i-publikacja)

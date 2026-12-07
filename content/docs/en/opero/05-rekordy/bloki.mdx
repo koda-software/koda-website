@@ -1,0 +1,109 @@
+---
+title: "Set up blocks"
+description: "Build a reusable block in Manage → Configuration → Interface → Blocks: start from a template, write its HTML, CSS and JavaScript, attach SQL queries, read records, declare inputs, set refresh, save it, and place it on pages and form layouts."
+---
+
+A block is a piece of a screen you build once, in HTML, CSS and JavaScript, and place on any page or form layout: a card with figures, a table from a query, a warning on a record. Saving a block updates every place that uses it. This page covers building a block in the block editor and placing it.
+
+## Before you start
+
+| You need | For |
+| --- | --- |
+| The **Blocks** module | Everything on this page. Without it, **Blocks** shows a padlock. |
+| `org.customBlocks.read` | Seeing **Blocks** and choosing a block when you place it. |
+| `org.customBlocks.create` and `org.customHtml.update` | **New block**. |
+| `org.customBlocks.update` and `org.customHtml.update` | Changing a block's code and settings. |
+| Saved queries | A block reads data from queries saved in **SQL queries** (module **SQL queries**). See [SQL queries](/docs/en/opero/04-listy-rekordow/zapytania-sql). |
+
+## Where to find it
+
+**Manage** → **Configuration** → **Interface** → **Blocks** (`/manage/<orgId>/custom-blocks`): "Blocks you build once and place on any page." The library lists each block with **Used on** (the pages that place it), **Changed** and **Changed by**; **Find a block** searches it. A block opens at `/manage/<orgId>/custom-blocks/<blockId>`.
+
+## Create a block
+
+<Steps>
+<Step>
+### Choose a start
+
+Press **New block**. Under **What should this block show?**, pick **A list from a SQL query** (choose a query; a loop over its rows is added), **Numbers at a glance** (stat tiles from the record or a query) or **Blank** (empty HTML). You can change everything afterwards.
+</Step>
+<Step>
+### Name it
+
+Enter **Name** and **Key**. "Other blocks render it by this key. It can't be changed later." A key starts with a lowercase letter and uses lowercase letters, digits and `_`; keys starting with `x_` belong to extensions.
+</Step>
+<Step>
+### Create
+
+Press **Create block**. The block editor opens; for a list from a query, the query drawer is open.
+</Step>
+</Steps>
+
+## Write the block
+
+The editor is split into panes. Each pane shows **HTML**, **CSS**, **JavaScript**, **Data**, **Preview** or **Console**; switch what a pane shows from its header, and use **Split right**, **Split down**, **Close this pane** and **Reset to default layout** to arrange them.
+
+![Block editor of a DOCS-TEST block built from A list from a SQL query: the HTML pane, the Data pane with one attached SQL query, and the Preview with its rows](/docs/_assets/opero/05-rekordy/block-editor.en.webp)
+
+| Pane | What you do there |
+| --- | --- |
+| **HTML** | The block's markup, with Liquid tags for data. **Insert** adds ready snippets: **Card**, **Stat tiles**, **Key / value list**, **Table from query**, **Empty and error state**, **Show when…**. Problems are listed with their line (**Go to**). |
+| **CSS** | The block's styles. |
+| **JavaScript** | A script that runs with the block on the page. It can run a query again with parameters it sets, run an action, open an address or show a notification. |
+| **Data** | What the block can read: attached queries, record reads, inputs, and the values of the user, company and page (**User and company**). **Search data** filters them; **Insert** puts a value into the HTML. |
+| **Preview** | The block with example values. **Reset example values**, **Preview width** (**Fit**, **Phone width**) and **Preview theme**. "Example values for the preview. They aren't saved." |
+| **Console** | `console.log` output and script errors of the preview. |
+
+### Attach a SQL query
+
+1. In **Data**, press **Attach a SQL query** and choose a saved query.
+2. Set **Parameter values**: a fixed value, a value from the page (**Page › field**), or **Set by the script**.
+3. Set **Name in HTML** (how the HTML refers to the rows) and **Rows to load**.
+4. Press **Attach**. **Insert a loop over the rows at the cursor** adds the loop to the HTML.
+
+"Everyone who can open this layout sees all rows these queries return." A query's rows are not filtered by the viewer's record access.
+
+### Read records
+
+**Read records** reads records of a custom object instead of a query: choose the object and its fields, a filter, **Sort order** and **Records to read**. Each viewer gets only the records they may see. A block on a public form cannot read records.
+
+### Declare inputs
+
+An input is a value the page or form that places the block fills in, read in the HTML as `inputs.<key>`. Under **Inputs**, press **Add an input** and set its key, label and type: **Text**, **Number**, **Boolean**, **Date**, **Select**, **Record Reference**, **Object** or **List of rows**. Press **Apply input**.
+
+### Set the refresh
+
+The refresh button in the editor sets **Fetch again**: **Only when the page opens**, every few seconds or minutes, and **When its records change** ("Fetches again when a record its queries read changes.").
+
+## Save the block
+
+Press **Save changes** (⌘↵). The bar says how many pages the save reaches, for example "saving updates the 3 pages that use it". A change that would break pages that use the block is refused ("This change would break pages that use the block."), with the places to update first.
+
+## Place the block
+
+On a page or a form layout:
+
+1. In the builder's palette, drag **Block** (group **Content**) onto the canvas.
+2. In **Properties**, **Choose a Block** from the library.
+3. Fill in the block's inputs. A required one shows "This page must fill this input."
+
+**Edit block** opens the block editor from the placement; **Remove from this page** takes it off. See [Set up pages](/docs/en/opero/03-poruszanie-sie-po-systemie/konfiguracja-stron) and [Arrange a form layout](/docs/en/opero/05-rekordy/konfiguracja-ukladu-formularza).
+
+## Archive or copy a block
+
+- **Archive block** (⋯ menu): the block leaves the library list and cannot be placed until you **Restore** it. A block still placed on pages cannot be archived: "The block is still placed on pages. Remove it there first."
+- A block installed by an extension is read-only. **Copy to own** creates your own block with its code; later updates of the extension do not change the copy.
+
+## Notes and limits
+
+- Links do not open from the preview, and outside sources the page blocks are listed in the preview; a system administrator can allow them.
+- When someone else saved the block after you opened it, reload it to see their changes.
+
+## Related
+
+- [Extra elements on the form](/docs/en/opero/05-rekordy/komponenty-ukladu)
+- [Custom pages](/docs/en/opero/03-poruszanie-sie-po-systemie/strony-wlasne)
+- [Set up pages](/docs/en/opero/03-poruszanie-sie-po-systemie/konfiguracja-stron)
+- [Arrange a form layout](/docs/en/opero/05-rekordy/konfiguracja-ukladu-formularza)
+- [SQL queries](/docs/en/opero/04-listy-rekordow/zapytania-sql)
+- [Scripts and code](/docs/en/opero/07-automatyzacja/skrypty-wlasne)

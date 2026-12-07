@@ -1,0 +1,137 @@
+---
+title: "Set up fields"
+description: "Add and change the fields of a custom object in the schema builder (Manage → Configuration → Data → Custom Modules → object): every field type and its settings, Default Value, Speed up lists and filters, Translatable, Generated code, saving a draft and publishing."
+---
+
+The fields of a custom object are defined in the object's schema builder in Manage. Each field has a type, a name, a key and options; changes collect in a draft and go live when you publish. This page covers adding a field, the settings common to every field, the settings of each field type, and changing or deleting fields. How fields appear on a form (label, required, read only, display) is set per form; see [Arrange a form layout](/docs/en/opero/05-rekordy/konfiguracja-ukladu-formularza).
+
+## Before you start
+
+| You need | For |
+| --- | --- |
+| The **Objects** module (`objects`) | Custom modules and objects. When the plan does not include it, the menu item shows a padlock. |
+| `org.customModules.read` | Opening the module and the object. |
+| `org.customModules.update` | Adding and changing fields, saving drafts and publishing. |
+| An object | The fields live on an object. See [Set up custom modules and objects](/docs/en/opero/03-poruszanie-sie-po-systemie/konfiguracja-modulow-wlasnych). |
+| Content languages and the object's **Content source language** | Only for **Translatable** fields. See [Languages and content versions](/docs/en/opero/11-konto-i-dostep/jezyki-i-lokalizacja). |
+| The module behind a field type | Some types: **Lines** needs Accounting; references to contractors, budgets, helpdesk tickets and portal users need those modules; the **SQL Query** option source needs the SQL queries module. Unavailable choices show a padlock. |
+
+Objects installed by an extension are read-only: you cannot add or change their fields.
+
+## Where to find it
+
+**Manage** → **Configuration** → **Data** → **Custom Modules** → the module → the object in the **Objects** table. The object page (`/manage/<orgId>/dynamic-modules/<moduleKey>/objects/<objectKey>`) has the tabs **Fields**, **Forms** and **Rules**. The **Fields** tab shows the field table (**Field**, **Key**, **Type**, **Flags**, **Form coverage**) and the **Field inspector** on the right.
+
+The custom fields of built-in records (contractors, invoices, users and so on) are set in a different editor, **Manage** → **Modules** → the module → **Custom fields**, with partly different type names. This page covers custom objects.
+
+![Fields section of an object with the Add field button and the Field inspector of a Select field: type, properties and its choices](/docs/_assets/opero/05-rekordy/field-inspector.en.webp)
+
+## Add a field
+
+<Steps>
+<Step>
+### Add the field
+
+On the **Fields** tab, press **Add field**. A new row ("New field 1") appears in the table, marked **New**, and opens in the **Field inspector**.
+</Step>
+<Step>
+### Choose the type
+
+In **Field type**, open **Type** and pick the type. The list is grouped; see [Field types](#field-types).
+</Step>
+<Step>
+### Name the field
+
+In **Properties**, enter the **Field name**. The **Field key** follows the name until you edit it. A key starts with a lowercase letter and uses lowercase letters, digits and underscores (`due_date`). Forms, lists, queries, scripts, rules and integrations refer to the field by its key, so after publishing it shows as **Field key (immutable)**.
+</Step>
+<Step>
+### Set the options
+
+In **Field options**, set the type's settings and the common options: **Default Value**, **Speed up lists and filters** and **Translatable** (see [Settings of every field](#settings-of-every-field)).
+</Step>
+<Step>
+### Publish
+
+Press **Publish** in the bar at the bottom. To keep working later, choose **Save draft** from **More actions** next to it instead. If the draft deletes or clears data, the **Destructive changes** dialog asks you to confirm each change, then press **Publish** in the dialog.
+</Step>
+<Step>
+### Put the field on the forms
+
+A new field is not added to existing forms. **Form coverage** in the inspector shows the forms that miss the field ("This field is missing in …"). Add it in each form's layout; see [Arrange a form layout](/docs/en/opero/05-rekordy/konfiguracja-ukladu-formularza).
+</Step>
+</Steps>
+
+## Settings of every field
+
+| Setting | Section | What it does | Default |
+| --- | --- | --- | --- |
+| **Type** | **Field type** | What the field stores and how it is entered. | – |
+| **Field name** | **Properties** | The name people see, for example as the default label on forms and as a list column name. | "New field N" |
+| **Field key** | **Properties** | The stable identifier. Cannot change after publishing. | From the name |
+| **Default Value** | **Field options** | The value a new record starts with. Not offered for Rich text, HTML Field, Generated code field, VAT identifier, Signature, Geo point or multiple references; Select and Multi-Select pick the default from their choices. | None |
+| **Speed up lists and filters** | **Field options** | Indexes the field, so lists filter and sort by it faster. Turn it on for statuses, dates, owners, categories, amounts and IDs; leave it off for notes, long text and files. It makes saving records a little heavier. Not available on subordinate objects or for types it does not help. | Off |
+| **Translatable** | **Field options** | Keeps one value per content language; the field's own value stays the source-language value. For Text, Textarea and Rich text only, once the object has a **Content source language**. Select fields are translated in their dictionary instead. | Off |
+
+**Required**, **Read only**, **Label**, **Placeholder** and **Help text** are not field settings: you set them per form in the form layout editor.
+
+## Field types
+
+| Group | Type | Settings in the inspector |
+| --- | --- | --- |
+| **Text fields** | **Text** | Default Value. |
+| | **Textarea** | Default Value. The number of rows is set per form. |
+| | **Email** | Default Value. The address format is not checked. |
+| | **Phone** | Default Value. The number is checked and normalized on save. |
+| | **VAT identifier** | **VAT ID settings**: the VAT format (country code with the number, or one country), **Verification** (checks the number in the registry; EU numbers need the VAT verification module) and **Lookup result mapping** (copies registry data into other fields). |
+| | **e-Doręczenia address** | **E-delivery address settings**: address search, which addresses to suggest, and fields to fill from the chosen address. |
+| | **URL** | Default Value. The format is not checked. |
+| **Content blocks** | **Rich text** | **Allow mentions** (on by default). Not available on subordinate objects. |
+| | **HTML Field** | None in the inspector. Shows content prepared with the record's data; people cannot edit it. |
+| **Generated field types** | **Generated code field** | **Generated code settings**: **Template**, **Sequence scope** (**Per organization**, **Per company**, **Per module**, **Per object**, **Per field**, **Per field and year** or **Custom**), **Start**, **Step**, **Read-only after create** (on) and **Allow manual value on create** (off). See [Numbers and computed fields](/docs/en/opero/05-rekordy/pola-wyliczane). |
+| **Numeric fields** | **Number** | Default Value. Whole numbers only. |
+| | **Decimal** | Default Value. Stored with 4 decimal places. |
+| | **Monetary value** | Default Value; **Validation**: **Currency** (required, fixed for the field), **Decimal places**, **Currency display** and **Use grouping separators**. |
+| | **Boolean** | Default Value (**Enabled** or **Disabled**); **Boolean control**: **Two-state switch** or **Tri-state checkbox** (adds a "not set" state). |
+| **Date fields** | **Date** | Default Value. A calendar day without a time zone. |
+| | **Date & Time** | Default Value. Shown in each viewer's time zone. |
+| **Choice fields** | **Select** | **Choices** → **Options**: **Inline choices** (**Add choice**, a key and a label, optionally a color or icon), **From dictionary** (a **Dictionary**) or **SQL Query** (a saved query with **Option mapping**, **Value mapping** and **Label mapping**). See [Select fields](/docs/en/opero/05-rekordy/pola-wyboru-i-slowniki). |
+| | **Multi-Select** | As Select. Checkboxes or a dropdown is chosen per form. |
+| **Appearance** | **Color** | None. Stores `#RRGGBB`. |
+| **Location** | **Geo point** | None. A point on the map. |
+| **Object links** | **Another object** | **Target Module** (a custom module, or users, contractors, budgets, helpdesk tickets or portal users), the object, and **Relationship Type**: **One record** or **Multiple records**. A Portal user reference also has **Limit per target**. See [Relation fields](/docs/en/opero/05-rekordy/pola-referencyjne). |
+| | **Subordinate object** | The subordinate object and the relationship type. Rows can go up to 3 levels below the main record. See [Subordinate objects](/docs/en/opero/05-rekordy/obiekty-podrzedne). |
+| | **Lines** | Accounting line items. Needs the Accounting module. |
+| **File uploads** | **File** | **Accepted File Types**, for example `.pdf,.jpg,.png`. |
+| | **Files** | **Accepted File Types**. |
+| | **Signature** | **Pen color**, **Background color**, **Canvas aspect ratio** (0.5 to 10, default 3), **Require signer name** (on) and **Lock once signed** (on). See [File and signature fields](/docs/en/opero/05-rekordy/pola-plikow). |
+
+There is no computed or lookup field type. A value computed from other fields comes from a form script (**Computed field value**) or a rule step; see [Numbers and computed fields](/docs/en/opero/05-rekordy/pola-wyliczane).
+
+## Change or delete a field
+
+- **Rename** a field by changing its **Field name**. The key stays.
+- **Change the type** of a published field only when you accept losing its data: you confirm with **Change type & delete values**, and publishing clears the stored values.
+- **Delete** a field with its delete button in the table. The row shows **Pending delete** until you publish, and **Restore** brings it back. Publishing deletes the stored values and removes the field from form layouts. A List that shows the field becomes unavailable until you edit the list.
+- Turning **Translatable** off deletes the stored translations; the source-language value is kept.
+- A field cannot be deleted or change type while it is the owner field of the object's record visibility, or the page body or title of a document object. Choose another field there first.
+
+Every confirmation is collected in the **Destructive changes** dialog when you publish. Some changes cannot be rolled back automatically if publishing fails part-way; the builder then says "Publishing stopped part-way" and offers **Repair this draft**.
+
+## Drafts
+
+Changes you have not published are a draft of the module. The bar shows **Unsaved** or **Saved**, and the table marks rows **New**, **Edited** or **Moved**; **View draft changes** in the inspector shows what changes in a field. If someone publishes the object in the meantime, the draft becomes **Outdated**: review it, save it, then publish.
+
+## Related
+
+- [Set up custom modules and objects](/docs/en/opero/03-poruszanie-sie-po-systemie/konfiguracja-modulow-wlasnych)
+- [Set up object forms](/docs/en/opero/05-rekordy/konfiguracja-formularzy)
+- [Arrange a form layout](/docs/en/opero/05-rekordy/konfiguracja-ukladu-formularza)
+- [Basic fields](/docs/en/opero/05-rekordy/pola-podstawowe)
+- [Select fields](/docs/en/opero/05-rekordy/pola-wyboru-i-slowniki)
+- [Relation fields](/docs/en/opero/05-rekordy/pola-referencyjne)
+- [Numbers and computed fields](/docs/en/opero/05-rekordy/pola-wyliczane)
+- [File and signature fields](/docs/en/opero/05-rekordy/pola-plikow)
+- [Rich text fields](/docs/en/opero/05-rekordy/pola-tekstu-sformatowanego)
+- [Subordinate objects](/docs/en/opero/05-rekordy/obiekty-podrzedne)
+- [Dictionaries](/docs/en/opero/05-rekordy/slowniki)
+- [Drafts and publishing](/docs/en/opero/11-konto-i-dostep/wersje-robocze-i-publikacja)

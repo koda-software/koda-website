@@ -68,7 +68,7 @@ Przeczytaj okno „Nadać numer i zablokować tę fakturę?” i naciśnij **Pot
 
 Opero nadaje kolejny numer z serii numeracji i blokuje fakturę: znika przycisk **Edytuj** i faktury nie można usunąć. Wystawienie nie wysyła faktury do KSeF.
 
-Gdy nie skonfigurowano serii numeracji, faktura pokazuje komunikat „Nie skonfigurowano żadnej serii numeracji, więc tej faktury nie można wystawić.”. Administratorzy widzą tam przycisk **Skonfiguruj numerację**.
+Gdy nie skonfigurowano serii numeracji, faktura pokazuje komunikat „Nie skonfigurowano żadnej serii numeracji, więc tej faktury nie można wystawić.”. Administratorzy widzą tam przycisk **Skonfiguruj numerację**; zobacz [Konfiguracja księgowości](/docs/pl/opero/09-moduly-gotowe/ustawienia-ksiegowosci#create-a-numbering-series).
 
 ## Wysyłka do KSeF [#send-it-to-ksef]
 
@@ -111,12 +111,12 @@ Dla faktur zaliczkowych panel boczny oferuje **Nowa zaliczka** i **Utwórz rozli
 
 - PDF faktury tworzy reguła albo API, a nie przycisk na fakturze. Zobacz [Dokumenty PDF z szablonów](/docs/pl/opero/08-raporty-i-dokumenty/szablony-dokumentow).
 - Faktura zachowuje dane kontrahenta z chwili utworzenia. Późniejsze zmiany kontrahenta do niej nie trafiają.
-- **Przypisania do budżetów** na dole faktury przypisują jej kwotę do budżetów.
+- **Przypisania do budżetów** na dole faktury przypisują jej kwotę do budżetów; zobacz [Budżety](/docs/pl/opero/09-moduly-gotowe/budzety#attribute-documents).
 - ⋯ → **Historia zmian** pokazuje, kto co zmienił.
 
 ## Konfiguracja [#set-it-up]
 
-Administrator konfiguruje faktury sprzedaży w **Zarządzanie** → **Moduły** → **Księgowość** (`/manage/<orgId>/modules/accounting`): **Numeracja faktur** (`/manage/<orgId>/modules/accounting/invoice-numbering`), **Źródła pozycji**, **Pola własne** i **Formularze**. Korekty potrzebują własnej serii numeracji. Politykę kursów walutowych ustawia się w menu użytkownika → **Ustawienia firmy** → **Ustawienia księgowe**. Faktury sprzedaży włącza operator instalacji.
+Administrator konfiguruje faktury sprzedaży w **Zarządzanie** → **Moduły** → **Księgowość** (`/manage/<orgId>/modules/accounting`; zobacz [Konfiguracja księgowości](/docs/pl/opero/09-moduly-gotowe/ustawienia-ksiegowosci)): [**Numeracja faktur**](/docs/pl/opero/09-moduly-gotowe/ustawienia-ksiegowosci#create-a-numbering-series) (`/manage/<orgId>/modules/accounting/invoice-numbering`), **Źródła pozycji**, **Pola własne** i **Formularze**. Korekty potrzebują własnej serii numeracji. Politykę kursów walutowych ustawia się w menu użytkownika → **Ustawienia firmy** → **Ustawienia księgowe**. Faktury sprzedaży włącza operator instalacji.
 
 ## Powiązane [#related]
 
@@ -125,3 +125,5 @@ Administrator konfiguruje faktury sprzedaży w **Zarządzanie** → **Moduły** 
 - [Faktury kosztowe](/docs/pl/opero/09-moduly-gotowe/faktury-kosztowe)
 - [KSeF: wysyłanie i odbieranie faktur](/docs/pl/opero/10-integracje/ksef-i-eksport-ksiegowy)
 - [Panel boczny](/docs/pl/opero/05-rekordy/panel-boczny)
+- [Konfiguracja księgowości](/docs/pl/opero/09-moduly-gotowe/ustawienia-ksiegowosci)
+- [Budżety](/docs/pl/opero/09-moduly-gotowe/budzety)
