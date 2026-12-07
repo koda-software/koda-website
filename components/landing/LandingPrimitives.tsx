@@ -47,8 +47,6 @@ type LandingHeroProps = {
   scrollTarget?: string;
   secondaryCta: string;
   secondaryHref: string;
-  /** Short proof lines under the buttons. */
-  support?: string[];
   title: string;
   visualMode?: "column" | "edge";
 };
@@ -271,7 +269,6 @@ export function LandingHero({
   scrollTarget,
   secondaryCta,
   secondaryHref,
-  support,
   title,
   visualMode = "column",
 }: LandingHeroProps) {
@@ -303,16 +300,6 @@ export function LandingHero({
             ]}
           />
           </div>
-          {support?.length ? (
-            <ul data-gsap-reveal className="mt-7 grid max-w-[760px] list-none gap-2 p-0 text-[0.98rem] leading-[1.45] text-white/72">
-              {support.map((line) => (
-                <li className="flex items-start gap-2.5" key={line}>
-                  <span aria-hidden="true" className="mt-[0.55em] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-blue-soft)]" />
-                  {line}
-                </li>
-              ))}
-            </ul>
-          ) : null}
         </div>
         {edgeVisual ? (
           <div aria-hidden="true" />
