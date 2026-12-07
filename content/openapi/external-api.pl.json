@@ -940,22 +940,21 @@
                 "USER",
                 "CONTRACTOR",
                 "BUDGET",
+                "HELPDESK_TICKET",
+                "PORTAL_USER",
                 "REFERENCE",
+                "EMAIL",
                 "LINES",
                 "TEXT",
                 "TEXTAREA",
                 "CUSTOM_HTML",
                 "RICH_TEXT",
                 "NUMBER",
+                "DECIMAL",
                 "CURRENCY",
                 "BOOLEAN",
                 "DATE",
                 "DATETIME",
-                "EMAIL",
-                "PHONE",
-                "VAT_ID",
-                "URL",
-                "GENERATED_CODE",
                 "MULTI_SELECT",
                 "FILE",
                 "FILES",
@@ -963,9 +962,14 @@
                 "GEO_POINT",
                 "USER_MULTI",
                 "CONTRACTOR_MULTI",
-                "DECIMAL",
+                "PHONE",
+                "VAT_ID",
+                "E_DELIVERY_ADDRESS",
+                "URL",
+                "GENERATED_CODE",
                 "SUBORDINATE_OBJECT_REFERENCE",
-                "BUDGET_MULTI"
+                "BUDGET_MULTI",
+                "HELPDESK_TICKET_MULTI"
               ],
               "type": "string"
             }
@@ -1466,6 +1470,7 @@
     },
     "/v1/custom-modules/{moduleKey}/objects/{objectKey}/records": {
       "get": {
+        "description": "expand przyjmuje też pola właściciela (SUBORDINATE_OBJECT_REFERENCE): każde zwraca wiersze podrzędne, najwyżej 200 na rekord, uporządkowane według pozycji, a następnie id, z polami czytelnymi w profilu obiektu podrzędnego. expandedTruncated oznacza pole, którego wiersze zostały obcięte.",
         "operationId": "listaRekordowWlasnych",
         "parameters": [
           {
@@ -1575,7 +1580,7 @@
             "name": "expand",
             "required": false,
             "in": "query",
-            "description": "Rozdzielone przecinkami klucze pól rozwijanych dołączane w odpowiedzi pod _expanded. Obsługuje pola REFERENCE, USER, USER_MULTI, CONTRACTOR, CONTRACTOR_MULTI, BUDGET i BUDGET_MULTI. Np. \"equipment_id,site_id\". Nieistniejące referencje zwracają null.",
+            "description": "Rozdzielone przecinkami klucze pól rozwijanych dołączane w odpowiedzi pod _expanded. Obsługuje pola REFERENCE, USER, USER_MULTI, CONTRACTOR, CONTRACTOR_MULTI, BUDGET, BUDGET_MULTI, HELPDESK_TICKET, HELPDESK_TICKET_MULTI i PORTAL_USER. Np. \"equipment_id,site_id\". Nieistniejące referencje zwracają null.",
             "schema": {
               "example": "equipment_id",
               "type": "string"
@@ -1645,6 +1650,7 @@
         ]
       },
       "post": {
+        "description": "Rekord jest korzeniem agregatu: subordinateObjects tworzy jego wiersze podrzędne (jeden poziom) w tej samej transakcji. Każde pole właściciela musi być zapisywalne w tym obiekcie, a wiersze muszą spełniać profil obiektu podrzędnego. Operacja nie jest idempotentna: ponowione żądanie tworzy kolejny rekord.",
         "operationId": "utworzRekordWlasny",
         "parameters": [
           {
@@ -1680,7 +1686,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/DataOfExternalCustomRecordDto"
+                  "$ref": "#/components/schemas/DataOfExternalCustomRecordWriteResponseDto"
                 }
               }
             }
@@ -1749,6 +1755,7 @@
     },
     "/v1/custom-modules/{moduleKey}/objects/{objectKey}/records/{recordId}": {
       "get": {
+        "description": "expand przyjmuje też pola właściciela (SUBORDINATE_OBJECT_REFERENCE): każde zwraca wiersze podrzędne, najwyżej 200 na rekord, uporządkowane według pozycji, a następnie id, z polami czytelnymi w profilu obiektu podrzędnego. expandedTruncated oznacza pole, którego wiersze zostały obcięte.",
         "operationId": "pobierzRekordWlasny",
         "parameters": [
           {
@@ -1868,6 +1875,7 @@
         ]
       },
       "patch": {
+        "description": "Rekord jest korzeniem agregatu: subordinateObjects tworzy, aktualizuje i usuwa jego wiersze podrzędne (jeden poziom) w tej samej transakcji. Każde pole właściciela musi być zapisywalne w tym obiekcie, a wiersze muszą spełniać profil obiektu podrzędnego. expectedVersion jest wymagane, gdy przesłano subordinateObjects.",
         "operationId": "zaktualizujRekordWlasny",
         "parameters": [
           {
@@ -1900,7 +1908,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ExternalCustomRecordMutationDto"
+                "$ref": "#/components/schemas/ExternalCustomRecordUpdateDto"
               }
             }
           }
@@ -1911,7 +1919,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/DataOfExternalCustomRecordDto"
+                  "$ref": "#/components/schemas/DataOfExternalCustomRecordWriteResponseDto"
                 }
               }
             }
@@ -2063,6 +2071,7 @@
     },
     "/v1/custom-modules/{moduleKey}/objects/{objectKey}/record": {
       "get": {
+        "description": "expand przyjmuje też pola właściciela (SUBORDINATE_OBJECT_REFERENCE): każde zwraca wiersze podrzędne, najwyżej 200 na rekord, uporządkowane według pozycji, a następnie id, z polami czytelnymi w profilu obiektu podrzędnego. expandedTruncated oznacza pole, którego wiersze zostały obcięte.",
         "operationId": "pobierzPojedynczyRekordWlasny",
         "parameters": [
           {
@@ -2174,6 +2183,7 @@
         ]
       },
       "patch": {
+        "description": "Rekord jest korzeniem agregatu: subordinateObjects tworzy, aktualizuje i usuwa jego wiersze podrzędne (jeden poziom) w tej samej transakcji. Każde pole właściciela musi być zapisywalne w tym obiekcie, a wiersze muszą spełniać profil obiektu podrzędnego. expectedVersion jest wymagane, gdy przesłano subordinateObjects.",
         "operationId": "zaktualizujPojedynczyRekordWlasny",
         "parameters": [
           {
@@ -2198,7 +2208,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ExternalCustomRecordMutationDto"
+                "$ref": "#/components/schemas/ExternalCustomSingletonUpdateDto"
               }
             }
           }
@@ -2209,7 +2219,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/DataOfExternalCustomRecordDto"
+                  "$ref": "#/components/schemas/DataOfExternalCustomRecordWriteResponseDto"
                 }
               }
             }
@@ -2362,6 +2372,16 @@
             "schema": {
               "example": "[\"firstName\",\"lastName\",\"email\",\"status\",\"createdAt\"]",
               "type": "string"
+            }
+          },
+          {
+            "name": "excludeManaged",
+            "required": false,
+            "in": "query",
+            "description": "Gdy true, pomija wiersze zainstalowane przez rozszerzenie (te z managedBy). Ekrany zarządzania przekazują ten parametr; listy wyboru go pomijają.",
+            "schema": {
+              "default": false,
+              "type": "boolean"
             }
           }
         ],
@@ -3507,14 +3527,15 @@
         ]
       }
     },
-    "/v1/companies/{companyId}/pages/{slug}": {
-      "get": {
-        "operationId": "rozwiazStroneWlasnaPoSlugu",
+    "/v1/companies/{companyId}/forms/{formId}/record": {
+      "patch": {
+        "operationId": "utworzLubZaktualizujRekordObiektuPojedynczegoPrzezFormularzDynamiczny",
         "parameters": [
           {
-            "name": "slug",
+            "name": "formId",
             "required": true,
             "in": "path",
+            "description": "ID formularza dynamicznego",
             "schema": {
               "type": "string"
             }
@@ -3528,13 +3549,33 @@
             }
           }
         ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveDynamicSingletonFormRecordDto"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/DataOfExternalResolvedCustomPageDto"
+                  "$ref": "#/components/schemas/DataOfExternalDynamicFormRecordSaveResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
                 }
               }
             }
@@ -3568,6 +3609,16 @@
                 }
               }
             }
+          },
+          "409": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
           }
         },
         "security": [
@@ -3575,9 +3626,9 @@
             "api-token": []
           }
         ],
-        "summary": "Rozwiąż stronę własną po slugu",
+        "summary": "Utwórz lub zaktualizuj rekord obiektu pojedynczego przez formularz dynamiczny",
         "tags": [
-          "Custom Pages"
+          "Dynamic Forms"
         ]
       }
     },
@@ -7439,7 +7490,8 @@
                 "COST_INVOICE",
                 "CONTRACTOR",
                 "DYNAMIC_OBJECT_RECORD",
-                "BUDGET"
+                "BUDGET",
+                "HELPDESK_TICKET"
               ]
             }
           },
@@ -7529,7 +7581,8 @@
                 "COST_INVOICE",
                 "CONTRACTOR",
                 "DYNAMIC_OBJECT_RECORD",
-                "BUDGET"
+                "BUDGET",
+                "HELPDESK_TICKET"
               ],
               "type": "string"
             }
@@ -7639,7 +7692,8 @@
                 "COST_INVOICE",
                 "CONTRACTOR",
                 "DYNAMIC_OBJECT_RECORD",
-                "BUDGET"
+                "BUDGET",
+                "HELPDESK_TICKET"
               ],
               "type": "string"
             }
@@ -8051,6 +8105,16 @@
             }
           },
           "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "409": {
             "description": "",
             "content": {
               "application/json": {
@@ -9904,6 +9968,1067 @@
         ]
       }
     },
+    "/v1/companies/{companyId}/helpdesk/desks": {
+      "get": {
+        "operationId": "listaBiurekHelpdesku",
+        "parameters": [
+          {
+            "name": "companyId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataArrayOfExternalHelpdeskDeskV1Dto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api-token": []
+          }
+        ],
+        "summary": "Lista biurek helpdesku",
+        "tags": [
+          "Helpdesk"
+        ],
+        "description": "Aktywne biurka udostępnione firmie tokenu; zgłoszenia tworzy się na jednym z nich."
+      }
+    },
+    "/v1/companies/{companyId}/helpdesk/tickets": {
+      "get": {
+        "operationId": "listaZgloszenHelpdesku",
+        "parameters": [
+          {
+            "name": "companyId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "Numer strony (liczony od 1)",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Liczba elementów na stronie. Maksymalnie 100.",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "deskId",
+            "required": false,
+            "in": "query",
+            "description": "Tylko zgłoszenia tego biurka.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "statusCategory",
+            "required": false,
+            "in": "query",
+            "description": "Tylko zgłoszenia w tej kategorii statusu.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "NEW",
+                "OPEN",
+                "WAITING_ON_REQUESTER",
+                "ON_HOLD",
+                "SOLVED",
+                "CLOSED"
+              ]
+            }
+          },
+          {
+            "name": "requesterEmail",
+            "required": false,
+            "in": "query",
+            "description": "Tylko zgłoszenia zgłaszającego o tym adresie e-mail.",
+            "schema": {
+              "format": "email",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updatedSince",
+            "required": false,
+            "in": "query",
+            "description": "Tylko zgłoszenia zmienione w tej chwili ISO 8601 lub później.",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListOfExternalHelpdeskTicketV1Dto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api-token": []
+          }
+        ],
+        "summary": "Lista zgłoszeń helpdesku",
+        "tags": [
+          "Helpdesk"
+        ],
+        "description": "Zgłoszenia firmy tokenu na udostępnionych jej biurkach, od ostatnio zmienionych, w projekcji zgłaszającego: bez notatek wewnętrznych, SLA, etapu i przypisanych osób. Spam i scalone zgłoszenia są ukryte."
+      },
+      "post": {
+        "operationId": "utworzZgloszenieHelpdesku",
+        "parameters": [
+          {
+            "name": "companyId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateExternalHelpdeskTicketV1Dto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataOfExternalHelpdeskTicketV1Dto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api-token": []
+          }
+        ],
+        "summary": "Utwórz zgłoszenie helpdesku",
+        "tags": [
+          "Helpdesk"
+        ],
+        "description": "Otwiera zgłoszenie dla adresu e-mail zgłaszającego (kontakt helpdesku jest wyszukiwany lub tworzony) kanałem API. Błędy: HELPDESK_DESK_NOT_EXPOSED (404), HELPDESK_DESK_ARCHIVED (409), HELPDESK_INTAKE_INVALID (422). Powtórzony clientMutationId z tą samą treścią zwraca pierwsze zgłoszenie."
+      }
+    },
+    "/v1/companies/{companyId}/helpdesk/tickets/{ticketId}": {
+      "get": {
+        "operationId": "odczytajZgloszenieHelpdesku",
+        "parameters": [
+          {
+            "name": "companyId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ticketId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataOfExternalHelpdeskTicketV1Dto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api-token": []
+          }
+        ],
+        "summary": "Odczytaj zgłoszenie helpdesku",
+        "tags": [
+          "Helpdesk"
+        ],
+        "description": "Jedno zgłoszenie w projekcji zgłaszającego. Zgłoszenie innej firmy, z nieudostępnionego biurka, spam lub scalone daje HELPDESK_TICKET_NOT_FOUND (404)."
+      }
+    },
+    "/v1/companies/{companyId}/helpdesk/tickets/{ticketId}/messages": {
+      "get": {
+        "operationId": "listaPublicznychWiadomosciZgloszeniaHelpdesku",
+        "parameters": [
+          {
+            "name": "companyId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ticketId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cursor",
+            "required": false,
+            "in": "query",
+            "description": "Identyfikator ostatniej wiadomości poprzedniej strony.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Wiadomości na stronę. Maksymalnie 100.",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100,
+              "default": 50,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExternalHelpdeskMessageListV1Dto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api-token": []
+          }
+        ],
+        "summary": "Lista publicznych wiadomości zgłoszenia helpdesku",
+        "tags": [
+          "Helpdesk"
+        ],
+        "description": "Tylko publiczne odpowiedzi, od najstarszej; notatki wewnętrzne i wiadomości systemowe nigdy się nie pojawiają."
+      },
+      "post": {
+        "operationId": "dodajPublicznaWiadomoscJakoZglaszajacy",
+        "parameters": [
+          {
+            "name": "companyId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ticketId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateExternalHelpdeskMessageV1Dto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataOfExternalHelpdeskMessageResultV1Dto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api-token": []
+          }
+        ],
+        "summary": "Dodaj publiczną wiadomość jako zgłaszający",
+        "tags": [
+          "Helpdesk"
+        ],
+        "description": "Dodaje publiczną odpowiedź w imieniu kontaktu zgłaszającego, z tymi samymi automatycznymi przejściami i skutkami SLA co odpowiedź e-mail zgłaszającego. Zamknięte zgłoszenie (lub rozwiązane po oknie ponownego otwarcia) dostaje zamiast tego powiązane zgłoszenie kontynuacji. Powtórzony clientMutationId z tą samą treścią zwraca pierwszy wynik."
+      }
+    },
+    "/v1/companies/{companyId}/portals": {
+      "get": {
+        "operationId": "listaPortali",
+        "parameters": [
+          {
+            "name": "companyId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataArrayOfExternalPortalV1Dto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api-token": []
+          }
+        ],
+        "summary": "Lista portali",
+        "tags": [
+          "Portals"
+        ],
+        "description": "Portale udostępnione firmie tokenu, wraz z ich rolami. Dodawaj użytkowników do jednego z nich."
+      }
+    },
+    "/v1/companies/{companyId}/portals/{portalId}/users": {
+      "get": {
+        "operationId": "listaUzytkownikowPortalu",
+        "parameters": [
+          {
+            "name": "companyId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "portalId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "Numer strony (liczony od 1)",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Liczba elementów na stronie. Maksymalnie 100.",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "email",
+            "required": false,
+            "in": "query",
+            "description": "Tylko użytkownik portalu z tym adresem e-mail.",
+            "schema": {
+              "format": "email",
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "description": "Tylko użytkownicy portalu w tym statusie.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "INVITED",
+                "ACTIVE",
+                "DISABLED"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListOfExternalPortalUserV1Dto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api-token": []
+          }
+        ],
+        "summary": "Lista użytkowników portalu",
+        "tags": [
+          "Portals"
+        ],
+        "description": "Użytkownicy portalu udostępnionego firmie tokenu, od najstarszych. Nieudostępniony lub nieznany portal to PORTAL_NOT_FOUND (404)."
+      },
+      "post": {
+        "operationId": "dodajUzytkownikaPortalu",
+        "parameters": [
+          {
+            "name": "companyId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "portalId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateExternalPortalUserV1Dto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataOfExternalPortalUserV1Dto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api-token": []
+          }
+        ],
+        "summary": "Dodaj użytkownika portalu",
+        "tags": [
+          "Portals"
+        ],
+        "description": "Dodaje osobę do portalu z rolą (domyślnie: rola domyślna portalu) i, o ile notify nie jest false, wysyła jej e-mailem link do logowania. Odpowiedź jest taka sama niezależnie od tego, czy adres miał już konto Opero. Błędy: PORTAL_NOT_FOUND (404), PORTAL_ROLE_INVALID (400), PORTAL_USER_EXISTS (409, adres jest już członkiem: znajdź go filtrem email)."
+      }
+    },
+    "/v1/companies/{companyId}/portals/{portalId}/users/{membershipId}": {
+      "patch": {
+        "operationId": "zaktualizujUzytkownikaPortalu",
+        "parameters": [
+          {
+            "name": "companyId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "portalId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "membershipId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateExternalPortalUserV1Dto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataOfExternalPortalUserV1Dto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api-token": []
+          }
+        ],
+        "summary": "Zaktualizuj użytkownika portalu",
+        "tags": [
+          "Portals"
+        ],
+        "description": "Zmienia imię, nazwisko, telefon, rolę lub status (ACTIVE / DISABLED). Adres e-mail nigdy się nie zmienia. Błędy: PORTAL_USER_NOT_FOUND (404), PORTAL_ROLE_INVALID (400)."
+      },
+      "delete": {
+        "operationId": "usunUzytkownikaPortalu",
+        "parameters": [
+          {
+            "name": "companyId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "portalId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "membershipId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api-token": []
+          }
+        ],
+        "summary": "Usuń użytkownika portalu",
+        "tags": [
+          "Portals"
+        ],
+        "description": "Usuwa członkostwo. Konto wyłącznie portalowe, które straciło wszelki dostęp, zostaje wymazane; pozostali tracą tylko ten portal."
+      }
+    },
     "/v1/rules/{id}/execute": {
       "post": {
         "operationId": "wykonajRegule",
@@ -9974,6 +11099,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Reguła jest poddana kwarantannie i wymaga naprawy odwołań.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RuleQuarantineErrorDto"
                 }
               }
             }
@@ -10163,9 +11298,6 @@
       "name": "Moduły własne"
     },
     {
-      "name": "Custom Pages"
-    },
-    {
       "name": "Słowniki"
     },
     {
@@ -10188,6 +11320,12 @@
     },
     {
       "name": "Status usługi"
+    },
+    {
+      "name": "Helpdesk"
+    },
+    {
+      "name": "Portals"
     },
     {
       "name": "Dane referencyjne"
@@ -10238,11 +11376,15 @@
           },
           "organizationId": {
             "type": "string"
+          },
+          "companyId": {
+            "type": "string"
           }
         },
         "required": [
           "apiTokenId",
-          "organizationId"
+          "organizationId",
+          "companyId"
         ]
       },
       "DataOfPingResponseDto": {
@@ -10297,6 +11439,9 @@
               "objects",
               "fields",
               "recordVisibility",
+              "recordTenancy",
+              "documentDesignators",
+              "documentLayouts",
               "defaultForms",
               "externalProfiles",
               "layoutCleanup",
@@ -10379,6 +11524,16 @@
               ]
             }
           },
+          "formErrors": {
+            "description": "Komunikaty na poziomie formularza dla odrzuconego zapisu. Obecne przy FORM_VALIDATION_FAILED (skrypt walidacji formularza odrzucił zapis).",
+            "example": [
+              "A valid membership is required to sign up."
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
           "unavailableMutationScopes": {
             "description": "Zakresy mutacji odrzucone, ponieważ odpowiadający im blok View Layout nie jest dostępny w bieżącym kontrakcie runtime.",
             "example": [
@@ -10427,7 +11582,7 @@
           },
           "impacts": {
             "type": "array",
-            "description": "Ustrukturyzowane dane o skutkach operacji. Obecne przy mutacjach wymagających potwierdzenia, które odrzucono, ponieważ zniszczyłyby dane — każdy wpis opisuje jeden objęty rekord i powód.",
+            "description": "Ustrukturyzowane dane o skutkach operacji. Obecne przy mutacjach wymagających potwierdzenia, które odrzucono, ponieważ zniszczyłyby dane - każdy wpis opisuje jeden objęty rekord i powód.",
             "items": {
               "type": "object",
               "additionalProperties": true
@@ -11039,12 +12194,16 @@
           "EMAIL",
           "PHONE",
           "VAT_ID",
+          "E_DELIVERY_ADDRESS",
           "URL",
           "COLOR",
           "GENERATED_CODE",
           "SUBORDINATE_OBJECT_REFERENCE",
           "BUDGET",
-          "BUDGET_MULTI"
+          "BUDGET_MULTI",
+          "HELPDESK_TICKET",
+          "HELPDESK_TICKET_MULTI",
+          "PORTAL_USER"
         ]
       },
       "RichTextAttrDescriptorDto": {
@@ -11064,7 +12223,7 @@
             "description": "Prawda, gdy atrybut musi być obecny. Pozostałe można pominąć."
           },
           "enum": {
-            "description": "Zamknięty zbiór wartości. Obecny dla atrybutów wyliczeniowych, takich jak image.align i paragraph.textAlign — zbuduj pasek narzędzi na jego podstawie, zamiast wpisywać wartości na sztywno.",
+            "description": "Zamknięty zbiór wartości. Obecny dla atrybutów wyliczeniowych, takich jak image.align i paragraph.textAlign - zbuduj pasek narzędzi na jego podstawie, zamiast wpisywać wartości na sztywno.",
             "type": "array",
             "items": {
               "type": "string"
@@ -11135,7 +12294,7 @@
           "schemaVersion": {
             "type": "number",
             "default": 1,
-            "description": "Wersja przechowywanej koperty, a nie tej listy dozwolonych. Addytywne zmiany listy jej nie zwiększają — odczytaj `nodes`/`marks`, aby poznać akceptowany zestaw."
+            "description": "Wersja przechowywanej koperty, a nie tej listy dozwolonych. Addytywne zmiany listy jej nie zwiększają - odczytaj `nodes`/`marks`, aby poznać akceptowany zestaw."
           },
           "format": {
             "type": "string",
@@ -11246,7 +12405,7 @@
             }
           },
           "capabilities": {
-            "description": "Tylko RICH_TEXT. Lista dozwolonych węzłów, znaczników i atrybutów akceptowanych przez to wdrożenie, generowana z walidatora. Edytor tekstu sformatowanego nie degraduje się łagodnie — nieznany węzeł oznacza odrzucony zapis, a nie usunięty fragment — więc odczytaj to przed udostępnieniem kontrolki, zamiast poznawać ograniczenie przez błąd 400.",
+            "description": "Tylko RICH_TEXT. Lista dozwolonych węzłów, znaczników i atrybutów akceptowanych przez to wdrożenie, generowana z walidatora. Edytor tekstu sformatowanego nie degraduje się łagodnie - nieznany węzeł oznacza odrzucony zapis, a nie usunięty fragment - więc odczytaj to przed udostępnieniem kontrolki, zamiast poznawać ograniczenie przez błąd 400.",
             "allOf": [
               {
                 "$ref": "#/components/schemas/RichTextCapabilitiesDto"
@@ -11389,8 +12548,26 @@
             "type": "boolean"
           },
           "defaultValue": {
-            "type": "string",
-            "nullable": true
+            "nullable": true,
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "array",
+                "items": {}
+              },
+              {
+                "type": "object",
+                "additionalProperties": true
+              }
+            ]
           },
           "localizable": {
             "type": "boolean",
@@ -11589,8 +12766,8 @@
           },
           "operation": {
             "enum": [
-              "CREATE",
-              "UPDATE"
+              "UPDATE",
+              "CREATE"
             ],
             "type": "string"
           },
@@ -11658,12 +12835,16 @@
               "EMAIL",
               "PHONE",
               "VAT_ID",
+              "E_DELIVERY_ADDRESS",
               "URL",
               "COLOR",
               "GENERATED_CODE",
               "SUBORDINATE_OBJECT_REFERENCE",
               "BUDGET",
-              "BUDGET_MULTI"
+              "BUDGET_MULTI",
+              "HELPDESK_TICKET",
+              "HELPDESK_TICKET_MULTI",
+              "PORTAL_USER"
             ],
             "type": "string"
           },
@@ -11813,7 +12994,8 @@
         "type": "object",
         "properties": {
           "id": {
-            "type": "string"
+            "type": "string",
+            "nullable": true
           },
           "createdAt": {
             "format": "date-time",
@@ -11824,6 +13006,12 @@
             "format": "date-time",
             "type": "string",
             "nullable": true
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "example": 3,
+            "description": "Wersja rekordu. Zaczyna się od 1 i rośnie przy każdym zapisie danych rekordu; odeślij ją jako expectedVersion."
           },
           "values": {
             "type": "object",
@@ -11860,6 +13048,16 @@
             },
             "description": "Rozwinięte wartości relacji pogrupowane według klucza pola."
           },
+          "expandedTruncated": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "boolean"
+            },
+            "example": {
+              "lines": false
+            },
+            "description": "Obecne, gdy rozwinięto pole właściciela typu jeden-do-wielu; klucz to klucz pola: true, gdy rekord ma więcej wierszy podrzędnych niż 200 zwróconych (uporządkowanych według pozycji, a następnie id)."
+          },
           "files": {
             "type": "object",
             "additionalProperties": true,
@@ -11891,6 +13089,43 @@
           "meta"
         ]
       },
+      "SubordinateObjectCreateRowDto": {
+        "type": "object",
+        "properties": {
+          "clientId": {
+            "type": "string",
+            "maxLength": 128,
+            "example": "tmp_1"
+          },
+          "values": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "clientId",
+          "values"
+        ]
+      },
+      "CreateSubordinateObjectMutationDto": {
+        "type": "object",
+        "properties": {
+          "set": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Payload podrzędny jeden-do-jednego. Tworzy posiadany wiersz podczas tworzenia rodzica."
+          },
+          "create": {
+            "maxItems": 200,
+            "default": [],
+            "description": "Wiersze podrzędne jeden-do-wielu tworzone podczas tworzenia rodzica.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SubordinateObjectCreateRowDto"
+            }
+          }
+        }
+      },
       "ExternalCustomRecordMutationDto": {
         "type": "object",
         "properties": {
@@ -11902,10 +13137,199 @@
               "name": "Deal A",
               "status": "open"
             }
+          },
+          "workflowId": {
+            "type": "string",
+            "description": "Workflow uruchamiany dla nowego rekordu: dowolny aktywny workflow, który dotyczy tego obiektu w firmie tokenu. Bez niego rekord uruchamia jedyny workflow wymagany przy tworzeniu, jeśli dotyczy dokładnie jeden; gdy dotyczy kilka wymaganych, żądanie kończy się błędem 400 WORKFLOW_ID_REQUIRED (meta.workflowIds)."
+          },
+          "subordinateObjects": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/CreateSubordinateObjectMutationDto"
+            },
+            "description": "Zagnieżdżone mutacje obiektów podrzędnych pogrupowane kluczem pola SUBORDINATE_OBJECT_REFERENCE. Zwykłe referencje nie mogą używać tej koperty."
           }
         },
         "required": [
           "values"
+        ]
+      },
+      "ExternalOwnedRowCreatedResponseDto": {
+        "type": "object",
+        "properties": {
+          "clientId": {
+            "type": "string",
+            "example": "tmp_1"
+          },
+          "record": {
+            "$ref": "#/components/schemas/ExternalCustomRecordDto"
+          }
+        },
+        "required": [
+          "clientId",
+          "record"
+        ]
+      },
+      "ExternalOwnedRowUpdatedResponseDto": {
+        "type": "object",
+        "properties": {
+          "recordId": {
+            "type": "string",
+            "example": "rec_existing_1"
+          },
+          "record": {
+            "$ref": "#/components/schemas/ExternalCustomRecordDto"
+          }
+        },
+        "required": [
+          "recordId",
+          "record"
+        ]
+      },
+      "ExternalOwnedRowDeletedResponseDto": {
+        "type": "object",
+        "properties": {
+          "recordId": {
+            "type": "string",
+            "example": "rec_deleted_1"
+          }
+        },
+        "required": [
+          "recordId"
+        ]
+      },
+      "ExternalOwnedCollectionMutationResponseDto": {
+        "type": "object",
+        "properties": {
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "created": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExternalOwnedRowCreatedResponseDto"
+            }
+          },
+          "updated": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExternalOwnedRowUpdatedResponseDto"
+            }
+          },
+          "deleted": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExternalOwnedRowDeletedResponseDto"
+            }
+          }
+        },
+        "required": [
+          "ids",
+          "created",
+          "updated",
+          "deleted"
+        ]
+      },
+      "ExternalCustomRecordWriteResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "nullable": true
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "example": 3,
+            "description": "Wersja rekordu. Zaczyna się od 1 i rośnie przy każdym zapisie danych rekordu; odeślij ją jako expectedVersion."
+          },
+          "values": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Wartości rekordu dozwolone przez profil ekspozycji API obiektu."
+          },
+          "contentLocale": {
+            "type": "string",
+            "example": "de",
+            "description": "Język treści, w którym zwrócono wartości. Obecny tylko wtedy, gdy podano contentLocale."
+          },
+          "i18n": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Zapisane tłumaczenia, kluczowane językiem treści, a następnie kluczem pola. Obecne tylko przy includeI18n=true."
+          },
+          "expanded": {
+            "type": "object",
+            "additionalProperties": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/DynamicExpandedReferenceDto"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DynamicExpandedReferenceDto"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "description": "Rozwinięte wartości relacji pogrupowane według klucza pola."
+          },
+          "expandedTruncated": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "boolean"
+            },
+            "example": {
+              "lines": false
+            },
+            "description": "Obecne, gdy rozwinięto pole właściciela typu jeden-do-wielu; klucz to klucz pola: true, gdy rekord ma więcej wierszy podrzędnych niż 200 zwróconych (uporządkowanych według pozycji, a następnie id)."
+          },
+          "files": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Metadane plików pogrupowane według klucza pola FILE/FILES."
+          },
+          "subordinateObjects": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/ExternalOwnedCollectionMutationResponseDto"
+            },
+            "description": "Wiersze podrzędne zapisane w tej operacji, pogrupowane według klucza pola właściciela. Obecne tylko wtedy, gdy żądanie zawierało subordinateObjects. Rekordy podrzędne zawierają tylko pola, które profil API obiektu podrzędnego udostępnia do odczytu."
+          }
+        },
+        "required": [
+          "id",
+          "createdAt",
+          "updatedAt",
+          "values"
+        ]
+      },
+      "DataOfExternalCustomRecordWriteResponseDto": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/ExternalCustomRecordWriteResponseDto"
+          }
+        },
+        "required": [
+          "data"
         ]
       },
       "DataOfExternalCustomRecordDto": {
@@ -11917,6 +13341,149 @@
         },
         "required": [
           "data"
+        ]
+      },
+      "SubordinateObjectUpdateRowDto": {
+        "type": "object",
+        "properties": {
+          "recordId": {
+            "type": "string",
+            "example": "rec_existing_1"
+          },
+          "values": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "recordId",
+          "values"
+        ]
+      },
+      "SaveSubordinateObjectMutationDto": {
+        "type": "object",
+        "properties": {
+          "set": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Payload podrzędny jeden-do-jednego. Tworzy posiadany wiersz podczas tworzenia rodzica."
+          },
+          "create": {
+            "maxItems": 200,
+            "default": [],
+            "description": "Wiersze podrzędne jeden-do-wielu tworzone podczas tworzenia rodzica.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SubordinateObjectCreateRowDto"
+            }
+          },
+          "remove": {
+            "type": "boolean",
+            "default": false,
+            "description": "Usunięcie podrzędne jeden-do-jednego. Nie może być łączone z set."
+          },
+          "update": {
+            "maxItems": 200,
+            "default": [],
+            "description": "Wiersze podrzędne jeden-do-wielu do aktualizacji. Każdy wiersz musi już należeć do tego pola rodzica.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SubordinateObjectUpdateRowDto"
+            }
+          },
+          "removeIds": {
+            "maxItems": 200,
+            "default": [],
+            "description": "ID wierszy podrzędnych jeden-do-wielu do usunięcia. Każdy wiersz musi już należeć do tego pola rodzica.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "ExternalCustomRecordUpdateDto": {
+        "type": "object",
+        "properties": {
+          "values": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Zapisywalne wartości pól niestandardowych obiektu docelowego. Pole lokalizowalne może dodatkowo przenosić tłumaczenia pod zarezerwowanym kluczem `$i18n`, kluczowanym językiem treści, a następnie kluczem pola; samo pole zawsze przechowuje wartość w języku źródłowym.",
+            "example": {
+              "name": "Deal A",
+              "status": "open"
+            }
+          },
+          "expectedVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "example": 3,
+            "description": "Optymistyczna kontrola współbieżności, zalecana. Wersja rekordu wczytana przez klienta. Jeśli rekord został od tego czasu zapisany, aktualizacja jest odrzucana z kodem 409 RECORD_VERSION_CONFLICT i nic nie jest zapisywane. Pomiń, aby wygrał ostatni zapis."
+          },
+          "clear": {
+            "maxItems": 50,
+            "example": [
+              "assignee"
+            ],
+            "description": "Klucze pól do wyczyszczenia. Pola wielowartościowe stają się puste, a pozostałe przyjmują wartość null. Klucz musi być zapisywalny i nie może jednocześnie występować w values. Wartość null wewnątrz values jest ignorowana, więc to jedyny sposób na wyczyszczenie pola. Nie można łączyć z subordinateObjects.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "subordinateObjects": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/SaveSubordinateObjectMutationDto"
+            },
+            "description": "Zagnieżdżone mutacje obiektów podrzędnych pogrupowane kluczem pola SUBORDINATE_OBJECT_REFERENCE. Zwykłe referencje nie mogą używać tej koperty."
+          }
+        },
+        "required": [
+          "values"
+        ]
+      },
+      "ExternalCustomSingletonUpdateDto": {
+        "type": "object",
+        "properties": {
+          "values": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Zapisywalne wartości pól niestandardowych obiektu docelowego. Pole lokalizowalne może dodatkowo przenosić tłumaczenia pod zarezerwowanym kluczem `$i18n`, kluczowanym językiem treści, a następnie kluczem pola; samo pole zawsze przechowuje wartość w języku źródłowym.",
+            "example": {
+              "name": "Deal A",
+              "status": "open"
+            }
+          },
+          "expectedVersion": {
+            "type": "integer",
+            "minimum": 0,
+            "example": 3,
+            "description": "Optymistyczna kontrola współbieżności, zalecana. Wersja rekordu singleton wczytana przez klienta, 0 gdy wczytano niezapisany rekord domyślny. Jeśli od tego czasu został zapisany, aktualizacja jest odrzucana z kodem 409 RECORD_VERSION_CONFLICT i nic nie jest zapisywane. Pomiń, aby wygrał ostatni zapis."
+          },
+          "subordinateObjects": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/SaveSubordinateObjectMutationDto"
+            },
+            "description": "Zagnieżdżone mutacje obiektów podrzędnych pogrupowane kluczem pola SUBORDINATE_OBJECT_REFERENCE. Zwykłe referencje nie mogą używać tej koperty."
+          }
+        },
+        "required": [
+          "values"
+        ]
+      },
+      "ExtensionManagedByDto": {
+        "type": "object",
+        "properties": {
+          "extensionKey": {
+            "type": "string",
+            "description": "Klucz rozszerzenia, które zainstalowało ten wiersz i nim zarządza.",
+            "example": "parcelhub"
+          }
+        },
+        "required": [
+          "extensionKey"
         ]
       },
       "DynamicFormLayoutWarningDto": {
@@ -11954,6 +13521,37 @@
           "message"
         ]
       },
+      "DynamicFormEditorDocumentDto": {
+        "type": "object",
+        "properties": {
+          "contentFieldKey": {
+            "type": "string"
+          },
+          "titleFieldKey": {
+            "type": "string",
+            "nullable": true
+          },
+          "contentNodeId": {
+            "type": "string",
+            "enum": [
+              "doc-content"
+            ]
+          },
+          "titleNodeId": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "doc-title"
+            ]
+          }
+        },
+        "required": [
+          "contentFieldKey",
+          "titleFieldKey",
+          "contentNodeId",
+          "titleNodeId"
+        ]
+      },
       "DynamicFormEditorDomainContextDto": {
         "type": "object",
         "properties": {
@@ -11982,6 +13580,15 @@
                 "CREATE"
               ]
             }
+          },
+          "document": {
+            "nullable": true,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DynamicFormEditorDocumentDto"
+              }
+            ]
           }
         },
         "required": [
@@ -11989,7 +13596,8 @@
           "formId",
           "moduleKey",
           "objectKey",
-          "formTypes"
+          "formTypes",
+          "document"
         ]
       },
       "CustomPageEditorDomainContextDto": {
@@ -12014,6 +13622,28 @@
           "slug"
         ]
       },
+      "HelpdeskFormEditorDomainContextDto": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "HELPDESK_FORM"
+            ]
+          },
+          "formId": {
+            "type": "string"
+          },
+          "deskId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "formId",
+          "deskId"
+        ]
+      },
       "EntityPresentationEditorDomainContextDto": {
         "type": "object",
         "properties": {
@@ -12035,7 +13665,9 @@
               "CONTRACTOR",
               "SALES_INVOICE",
               "COST_INVOICE",
-              "BUDGET"
+              "BUDGET",
+              "HELPDESK_TICKET",
+              "HELPDESK_TICKET_REQUESTER"
             ],
             "type": "string",
             "description": "Typ obiektu docelowego obsługiwany przez API. Dozwolone wartości: `contractor` (kontrahent)."
@@ -12059,7 +13691,8 @@
               "ORGANIZATION",
               "COMPANY",
               "PUBLIC",
-              "SYSTEM"
+              "SYSTEM",
+              "PORTAL"
             ],
             "type": "string"
           },
@@ -12086,7 +13719,8 @@
               "CUSTOM_PAGE",
               "ENTITY_PRESENTATION",
               "ORGANIZATION_PROFILE",
-              "USER_ACCOUNT"
+              "USER_ACCOUNT",
+              "HELPDESK_FORM"
             ],
             "type": "string"
           },
@@ -12142,6 +13776,9 @@
                 "$ref": "#/components/schemas/CustomPageEditorDomainContextDto"
               },
               {
+                "$ref": "#/components/schemas/HelpdeskFormEditorDomainContextDto"
+              },
+              {
                 "$ref": "#/components/schemas/EntityPresentationEditorDomainContextDto"
               }
             ]
@@ -12165,6 +13802,19 @@
         "properties": {
           "id": {
             "type": "string"
+          },
+          "key": {
+            "type": "string",
+            "nullable": true,
+            "description": "Nazwa formularza w pakiecie rozszerzenia, które go zainstalowało, unikalna w obrębie obiektu; null dla własnych formularzy organizacji."
+          },
+          "managedBy": {
+            "description": "Ustawione, gdy formularz zainstalowało rozszerzenie: jego definicja i układ są tylko do odczytu; dostęp i domyślne przypisania pozostają edytowalne.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ExtensionManagedByDto"
+              }
+            ]
           },
           "presentationConsumerId": {
             "type": "string"
@@ -12274,6 +13924,18 @@
           "isDefaultCreate": {
             "type": "boolean"
           },
+          "isDefaultPortalView": {
+            "type": "boolean",
+            "description": "Domyślny formularz VIEW strony rekordu w portalu."
+          },
+          "isDefaultPortalEdit": {
+            "type": "boolean",
+            "description": "Domyślny formularz EDIT strony rekordu w portalu."
+          },
+          "portalAccessCount": {
+            "type": "number",
+            "description": "W ilu portalach formularz jest udostępniony (liczba jego wpisów dostępu portalowego)."
+          },
           "createdAt": {
             "format": "date-time",
             "type": "string"
@@ -12346,6 +14008,19 @@
         "properties": {
           "id": {
             "type": "string"
+          },
+          "key": {
+            "type": "string",
+            "nullable": true,
+            "description": "Nazwa formularza w pakiecie rozszerzenia, które go zainstalowało, unikalna w obrębie obiektu; null dla własnych formularzy organizacji."
+          },
+          "managedBy": {
+            "description": "Ustawione, gdy formularz zainstalowało rozszerzenie: jego definicja i układ są tylko do odczytu; dostęp i domyślne przypisania pozostają edytowalne.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ExtensionManagedByDto"
+              }
+            ]
           },
           "presentationConsumerId": {
             "type": "string"
@@ -12509,6 +14184,10 @@
           "objectKey": {
             "type": "string"
           },
+          "objectName": {
+            "type": "string",
+            "example": "Ticket"
+          },
           "recordId": {
             "type": "string",
             "nullable": true
@@ -12529,6 +14208,7 @@
           "moduleKey",
           "objectId",
           "objectKey",
+          "objectName",
           "recordId",
           "capability"
         ]
@@ -12556,7 +14236,7 @@
             "type": "string",
             "nullable": true,
             "example": "en",
-            "description": "Własny język źródłowy obiektu — ten, w którym zapisane są wartości pól bazowych. Pola wymagane są egzekwowane wyłącznie w tym języku."
+            "description": "Własny język źródłowy obiektu - ten, w którym zapisane są wartości pól bazowych. Pola wymagane są egzekwowane wyłącznie w tym języku."
           },
           "localizableFieldKeys": {
             "example": [
@@ -12575,6 +14255,21 @@
           "languages",
           "sourceLanguage",
           "localizableFieldKeys"
+        ]
+      },
+      "EntityActionConfirmDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "message"
         ]
       },
       "EntityActionReasonDto": {
@@ -12609,6 +14304,27 @@
             "type": "string",
             "description": "Jak klient uruchamia akcję: `command` wywołuje jej punkt końcowy polecenia; `link` otwiera `payload.href` (bezwzględny adres URL https) w nowej karcie."
           },
+          "execution": {
+            "enum": [
+              "generic",
+              "custom"
+            ],
+            "type": "string",
+            "description": "Jak uruchamia się `command`: `generic` przez wspólną trasę uruchamiania akcji encji, z opcjonalnym formularzem `inputSchema` i krokiem `confirm`; `custom` przez własną trasę domeny. Dla `link` zawsze `custom`."
+          },
+          "inputSchema": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Tylko polecenia ogólne: JSON Schema formularza danych wejściowych, zlokalizowany. Brak, gdy polecenie nie przyjmuje danych."
+          },
+          "confirm": {
+            "description": "Tylko polecenia ogólne: potwierdzenie wyświetlane przed uruchomieniem. Brak, gdy polecenie uruchamia się od razu.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EntityActionConfirmDto"
+              }
+            ]
+          },
           "ownerKind": {
             "enum": [
               "module",
@@ -12618,6 +14334,10 @@
           },
           "ownerKey": {
             "type": "string"
+          },
+          "ownerLabel": {
+            "type": "string",
+            "description": "Wyświetlana nazwa właściciela, zlokalizowana: nazwa integracji z katalogu albo nazwa modułu."
           },
           "label": {
             "type": "string"
@@ -12671,14 +14391,38 @@
         "required": [
           "key",
           "kind",
+          "execution",
           "ownerKind",
           "ownerKey",
+          "ownerLabel",
           "label",
           "intent",
           "group",
           "position",
           "state",
           "reasons"
+        ]
+      },
+      "DynamicFormRenderFallbackDto": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string",
+            "enum": [
+              "EDIT"
+            ]
+          },
+          "reason": {
+            "enum": [
+              "READ_ONLY_STAGE",
+              "NOT_STAGE_EDITOR"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "from",
+          "reason"
         ]
       },
       "AuthorizedWorkflowPresentationContextDto": {
@@ -12714,7 +14458,8 @@
             "enum": [
               "DYNAMIC_FORM",
               "ENTITY_PRESENTATION",
-              "CUSTOM_PAGE"
+              "CUSTOM_PAGE",
+              "HELPDESK_FORM"
             ],
             "type": "string"
           },
@@ -12723,7 +14468,8 @@
               "ORGANIZATION",
               "COMPANY",
               "PUBLIC",
-              "SYSTEM"
+              "SYSTEM",
+              "PORTAL"
             ],
             "type": "string"
           },
@@ -13865,7 +15611,24 @@
           }
         }
       },
-      "ViewLayoutDataRequirementDto": {
+      "ViewLayoutRequirementReadObjectDto": {
+        "type": "object",
+        "properties": {
+          "moduleKey": {
+            "type": "string",
+            "example": "crm"
+          },
+          "objectKey": {
+            "type": "string",
+            "example": "deal"
+          }
+        },
+        "required": [
+          "moduleKey",
+          "objectKey"
+        ]
+      },
+      "ViewLayoutResolvedDataRequirementDto": {
         "type": "object",
         "properties": {
           "nodeId": {
@@ -13876,20 +15639,20 @@
           "type": {
             "type": "string",
             "enum": [
-              "entity",
-              "record",
               "custom_fields",
               "dynamic_fields",
               "related_records",
               "counter",
-              "saved_query",
-              "page_widget",
               "workflow_tasks",
-              "integration_status",
               "dynamic_form",
               "activity_feed",
               "entity_binding",
-              "module_block"
+              "contributed_block",
+              "custom_block",
+              "sql_list",
+              "custom_list",
+              "report",
+              "calendar"
             ],
             "example": "related_records"
           },
@@ -13919,10 +15682,33 @@
             "example": {
               "nodeId": "node_order_lines"
             }
+          },
+          "load": {
+            "enum": [
+              "inline",
+              "deferred"
+            ],
+            "type": "string",
+            "description": "`inline`: dane są w odpowiedzi (`data[nodeId]`). `deferred`: pobierz je przez trasę runtime-data danej powierzchni. Custom Page odracza każdy blok z danymi; pozostałe powierzchnie otrzymują dane bloków inline."
+          },
+          "readObjects": {
+            "description": "Obiekty dynamiczne, które wymaganie odczytuje (przez swoje zapisane zapytania), dla każdego wymagania danych: zapis do jednego z nich powinien odświeżyć to wymaganie. Puste, gdy nie odczytuje żadnego.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ViewLayoutRequirementReadObjectDto"
+            }
+          },
+          "shareGroup": {
+            "type": "string",
+            "nullable": true,
+            "description": "Nieprzezroczysty. Odroczone wymagania uruchamiające to samo zapisane zapytanie należą do jednej grupy: pobieraj je razem w jednym wywołaniu runtime-data (i razem odświeżaj), a zapytanie wykona się raz. Każde odroczone wymaganie ma grupę (jednoelementową, gdy niczego nie współdzieli); null dla wymagania inline."
           }
         },
         "required": [
-          "type"
+          "type",
+          "load",
+          "readObjects",
+          "shareGroup"
         ]
       },
       "ViewLayoutRenderDataDto": {
@@ -13976,15 +15762,6 @@
               "objectKey": "case",
               "formId": "form_case_edit"
             }
-          },
-          "data": {
-            "type": "object",
-            "additionalProperties": true,
-            "example": {
-              "node_order_lines": {
-                "state": "deferred"
-              }
-            }
           }
         },
         "required": [
@@ -14020,6 +15797,20 @@
       "CustomScriptDependenciesDto": {
         "type": "object",
         "properties": {
+          "requestHosts": {
+            "description": "Hosty z dosłownych adresów URL znalezionych w kodzie skryptu.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "declaredRequestHosts": {
+            "description": "Hosty podane przez autora dla adresów URL budowanych w trakcie działania.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
           "scripts": {
             "type": "array",
             "items": {
@@ -14217,6 +16008,10 @@
           "isReadOnly": {
             "type": "boolean"
           },
+          "category": {
+            "type": "string",
+            "nullable": true
+          },
           "parameters": {
             "type": "object",
             "additionalProperties": true,
@@ -14262,6 +16057,7 @@
           "isInitial",
           "isTerminal",
           "isReadOnly",
+          "category",
           "actionAccessConfig",
           "isActive"
         ]
@@ -14522,6 +16318,10 @@
             "type": "string",
             "nullable": true
           },
+          "category": {
+            "type": "string",
+            "nullable": true
+          },
           "assignmentMode": {
             "enum": [
               "single",
@@ -14536,6 +16336,36 @@
           "key",
           "name",
           "assignmentMode"
+        ]
+      },
+      "WorkflowAutoAssignConfigDto": {
+        "type": "object",
+        "properties": {
+          "roleId": {
+            "type": "string",
+            "description": "Rola firmowa, której członkowie są przydzielani po kolei. Członek musi mieć aktywne członkostwo w organizacji i w firmie z tą rolą."
+          },
+          "strategy": {
+            "enum": [
+              "round_robin",
+              "least_loaded"
+            ],
+            "type": "string",
+            "description": "\"round_robin\" wybiera członka po ostatnio wybranym; \"least_loaded\" wybiera członka z najmniejszą liczbą otwartych instancji tego procesu w firmie, a przy remisie rotuje."
+          },
+          "fallback": {
+            "enum": [
+              "role",
+              "none"
+            ],
+            "type": "string",
+            "default": "role",
+            "description": "Gdy żaden członek się nie kwalifikuje: \"role\" przypisuje samą rolę (jeśli dopuszczają ją kandydaci etapu), \"none\" pozostawia pracę bez przypisania."
+          }
+        },
+        "required": [
+          "roleId",
+          "strategy"
         ]
       },
       "WorkflowAssigneeDto": {
@@ -14579,6 +16409,13 @@
             "items": {
               "type": "string"
             }
+          },
+          "sources": {
+            "description": "Klucze źródeł kandydatów dostarczanych przez inne moduły (na przykład \"helpdesk.agents\"), wymienione dla każdego typu celu w metadanych typów celów procesu. Każde dodaje członkostwa i role, które moduł wyznacza przy każdym proponowaniu lub sprawdzaniu kandydata.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       },
@@ -14589,10 +16426,19 @@
             "enum": [
               "none",
               "fixed",
-              "select"
+              "select",
+              "auto"
             ],
             "type": "string",
             "description": "Sposób rozwiązywania przypisania przy wykonaniu przejścia. FE powinien wymagać wyboru przypisanego tylko dla trybu \"select\"."
+          },
+          "autoAssign": {
+            "description": "Rotacja wybierająca przypisanego, gdy tryb to \"auto\" (z przejścia lub domyślna dla etapu docelowego).",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WorkflowAutoAssignConfigDto"
+              }
+            ]
           },
           "assignee": {
             "description": "Rozwiązany automatyczny przypisany dla stałego przypisania przejścia lub domyślnego przypisania etapu docelowego, gdy istnieje dokładnie jeden przypisany. Pole zgodności.",
@@ -14650,7 +16496,7 @@
         "properties": {
           "canExecute": {
             "type": "boolean",
-            "description": "False, gdy przejście jest widoczne, ale zablokowane — przez ustawienie transitionAccessConfig etapu (użytkownik nie jest osobą przypisaną) albo przez warunki przejścia. Wyświetl je jako nieaktywne z blockedReason zamiast je ukrywać."
+            "description": "False, gdy przejście jest widoczne, ale zablokowane - przez ustawienie transitionAccessConfig etapu (użytkownik nie jest osobą przypisaną) albo przez warunki przejścia. Wyświetl je jako nieaktywne z blockedReason zamiast je ukrywać."
           },
           "blockedReason": {
             "type": "string",
@@ -14865,20 +16711,22 @@
             "enum": [
               "EDIT_PERMISSION_REQUIRED",
               "READ_ONLY_STAGE",
-              "NOT_STAGE_EDITOR"
+              "NOT_STAGE_EDITOR",
+              "READ_ONLY_RECORD"
             ],
             "type": "string"
           },
           "canTransition": {
             "type": "boolean",
-            "description": "Czy użytkownik może wykonać przejście z etapu, na którym obecnie znajduje się rekord, zgodnie z ustawieniem transitionAccessConfig tego etapu. True, gdy żaden workflow nie jest uruchomiony."
+            "description": "Czy użytkownik może wykonać przejście z etapu, na którym obecnie znajduje się rekord, zgodnie z ustawieniem transitionAccessConfig tego etapu. False z `READ_ONLY_RECORD`, gdy użytkownik nie może zapisywać rekordu. True, gdy żaden workflow nie jest uruchomiony."
           },
           "transitionBlockedReason": {
-            "type": "string",
             "nullable": true,
             "enum": [
-              "NOT_ASSIGNEE"
-            ]
+              "NOT_ASSIGNEE",
+              "READ_ONLY_RECORD"
+            ],
+            "type": "string"
           },
           "canDelete": {
             "type": "boolean"
@@ -14889,7 +16737,8 @@
               "DELETE_PERMISSION_REQUIRED",
               "DELETE_DISABLED_ON_INITIAL_STAGE",
               "DELETE_DISABLED_ON_SUBSEQUENT_STAGE",
-              "NOT_CREATOR_AUTHOR_OR_ASSIGNEE"
+              "NOT_CREATOR_AUTHOR_OR_ASSIGNEE",
+              "READ_ONLY_RECORD"
             ],
             "type": "string"
           },
@@ -14993,7 +16842,8 @@
               "COST_INVOICE",
               "CONTRACTOR",
               "DYNAMIC_OBJECT_RECORD",
-              "BUDGET"
+              "BUDGET",
+              "HELPDESK_TICKET"
             ],
             "type": "string"
           },
@@ -15115,7 +16965,8 @@
               "COST_INVOICE",
               "CONTRACTOR",
               "DYNAMIC_OBJECT_RECORD",
-              "BUDGET"
+              "BUDGET",
+              "HELPDESK_TICKET"
             ],
             "type": "string"
           },
@@ -15152,6 +17003,10 @@
           "description": {
             "type": "string",
             "nullable": true
+          },
+          "requiredOnCreate": {
+            "type": "boolean",
+            "description": "Wymagany przy tworzeniu: rekordu obiektu docelowego nie można utworzyć bez tego workflow."
           },
           "targets": {
             "type": "array",
@@ -15209,6 +17064,7 @@
           "organizationId",
           "key",
           "name",
+          "requiredOnCreate",
           "targets",
           "status",
           "isSystemTemplateCopy",
@@ -15241,7 +17097,8 @@
               "COST_INVOICE",
               "CONTRACTOR",
               "DYNAMIC_OBJECT_RECORD",
-              "BUDGET"
+              "BUDGET",
+              "HELPDESK_TICKET"
             ],
             "type": "string"
           },
@@ -15348,6 +17205,10 @@
           "config": {
             "type": "object",
             "additionalProperties": true
+          },
+          "enforceOnServer": {
+            "type": "boolean",
+            "description": "Tylko formValidate: serwer również uruchamia skrypt przy każdym zapisie przez formularz i odrzuca zapis, który nie przejdzie walidacji (422 FORM_VALIDATION_FAILED). Publikacja wymaga aktywnego, poprawnego skryptu bez helperów działających tylko w przeglądarce. Ignorowane przy innych hookach."
           }
         },
         "required": [
@@ -15397,7 +17258,7 @@
           "data": {
             "type": "object",
             "additionalProperties": true,
-            "description": "Ładunek runtime dla każdego węzła, kluczowany po id węzła. Dla węzła pola dynamicznego lub tabeli relacji `data[nodeId].field` to ViewLayoutDynamicFieldRuntimeDto. Nie ma tam wymagalności — jest ona właściwością węzła układu (`required`)."
+            "description": "Ładunek runtime dla każdego węzła, kluczowany po id węzła. Dla węzła pola dynamicznego lub tabeli relacji `data[nodeId].field` to ViewLayoutDynamicFieldRuntimeDto. Nie ma tam wymagalności - jest ona właściwością węzła układu (`required`). Dla węzła layout.sqlList z powiązanymi `config.params` `data[nodeId].sqlList` to `{ state: \"ready\", params, boundParams }` lub `{ state: \"error\", reason, message, boundParams }`: wysyłaj `params` jako parametry runtime każdego wywołania tej listy i ukryj pola dla `boundParams`."
           },
           "policy": {
             "type": "object",
@@ -15430,12 +17291,15 @@
                 },
                 "params": {
                   "nodeId": "node_order_lines"
-                }
+                },
+                "load": "deferred",
+                "readObjects": [],
+                "shareGroup": "sg:node_order_lines"
               }
             ],
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/ViewLayoutDataRequirementDto"
+              "$ref": "#/components/schemas/ViewLayoutResolvedDataRequirementDto"
             }
           },
           "renderData": {
@@ -15494,6 +17358,9 @@
               "$ref": "#/components/schemas/EntityActionDto"
             }
           },
+          "fallback": {
+            "$ref": "#/components/schemas/DynamicFormRenderFallbackDto"
+          },
           "consumer": {
             "$ref": "#/components/schemas/ExternalPresentationContextDto"
           },
@@ -15520,6 +17387,83 @@
           "data"
         ]
       },
+      "ViewLayoutDataRequirementDto": {
+        "type": "object",
+        "properties": {
+          "nodeId": {
+            "type": "string",
+            "nullable": true,
+            "example": "node_order_lines"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "custom_fields",
+              "dynamic_fields",
+              "related_records",
+              "counter",
+              "workflow_tasks",
+              "dynamic_form",
+              "activity_feed",
+              "entity_binding",
+              "contributed_block",
+              "custom_block",
+              "sql_list",
+              "custom_list",
+              "report",
+              "calendar"
+            ],
+            "example": "related_records"
+          },
+          "key": {
+            "type": "string",
+            "nullable": true,
+            "example": "lines"
+          },
+          "target": {
+            "nullable": true,
+            "example": {
+              "moduleKey": "crm",
+              "objectKey": "case",
+              "formId": "form_case_edit"
+            },
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ViewLayoutTargetDto"
+              }
+            ]
+          },
+          "params": {
+            "type": "object",
+            "additionalProperties": true,
+            "nullable": true,
+            "example": {
+              "nodeId": "node_order_lines"
+            }
+          },
+          "load": {
+            "enum": [
+              "inline",
+              "deferred"
+            ],
+            "type": "string"
+          },
+          "readObjects": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ViewLayoutRequirementReadObjectDto"
+            }
+          },
+          "shareGroup": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
       "ViewLayoutRuntimeDataRequestDto": {
         "type": "object",
         "properties": {
@@ -15535,38 +17479,18 @@
             "additionalProperties": true,
             "nullable": true,
             "description": "Opcjonalny kontekst klienta dla leniwych loaderów. Backend traktuje go pomocniczo i ponownie rozwiązuje autorytatywny kontekst układu."
+          },
+          "params": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "example": {
+              "week": "2026-W44"
+            },
+            "description": "Parametry URL strony niestandardowej, tak jak przy rozwiązywaniu strony (`params[week]=2026-W44`). Wymagania są rozwiązywane względem nich dokładnie tak, jak przy renderowaniu strony; inne środowiska uruchomieniowe je ignorują."
           }
         }
-      },
-      "ViewLayoutRuntimeContextDto": {
-        "type": "object",
-        "properties": {
-          "variables": {
-            "type": "object",
-            "additionalProperties": true,
-            "example": {
-              "workflow": {
-                "activeInstanceId": "workflow_instance_123",
-                "stage": {
-                  "key": "review",
-                  "parameters": {
-                    "canEditFinance": false
-                  }
-                }
-              },
-              "actor": {
-                "userId": "user_123",
-                "membershipId": "membership_123",
-                "roleIds": [
-                  "role_finance"
-                ]
-              }
-            }
-          }
-        },
-        "required": [
-          "variables"
-        ]
       },
       "ViewLayoutRuntimeDataUnavailableRequirementDto": {
         "type": "object",
@@ -15590,13 +17514,10 @@
           "renderContext": {
             "$ref": "#/components/schemas/PresentationRenderContextDto"
           },
-          "runtimeContext": {
-            "$ref": "#/components/schemas/ViewLayoutRuntimeContextDto"
-          },
           "requirements": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/ViewLayoutDataRequirementDto"
+              "$ref": "#/components/schemas/ViewLayoutResolvedDataRequirementDto"
             }
           },
           "data": {
@@ -15618,7 +17539,6 @@
         },
         "required": [
           "renderContext",
-          "runtimeContext",
           "requirements",
           "data"
         ]
@@ -15786,43 +17706,6 @@
             "type": "array",
             "items": {
               "type": "string"
-            }
-          }
-        }
-      },
-      "SubordinateObjectCreateRowDto": {
-        "type": "object",
-        "properties": {
-          "clientId": {
-            "type": "string",
-            "maxLength": 128,
-            "example": "tmp_1"
-          },
-          "values": {
-            "type": "object",
-            "additionalProperties": true
-          }
-        },
-        "required": [
-          "clientId",
-          "values"
-        ]
-      },
-      "CreateSubordinateObjectMutationDto": {
-        "type": "object",
-        "properties": {
-          "set": {
-            "type": "object",
-            "additionalProperties": true,
-            "description": "Payload podrzędny jeden-do-jednego. Tworzy posiadany wiersz podczas tworzenia rodzica."
-          },
-          "create": {
-            "default": [],
-            "maxItems": 200,
-            "description": "Wiersze podrzędne jeden-do-wielu tworzone podczas tworzenia rodzica.",
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/SubordinateObjectCreateRowDto"
             }
           }
         }
@@ -16056,6 +17939,11 @@
             "type": "string",
             "nullable": true,
             "example": "ACME"
+          },
+          "vatId": {
+            "type": "string",
+            "nullable": true,
+            "example": "5250001122"
           }
         },
         "required": [
@@ -16150,6 +18038,12 @@
             "nullable": true,
             "example": "rules"
           },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "example": 3,
+            "description": "Wersja rekordu. Zaczyna się od 1 i rośnie przy każdym zapisie danych rekordu; odeślij ją jako expectedVersion."
+          },
           "displayLabel": {
             "type": "string",
             "example": "Acme Corp",
@@ -16224,7 +18118,7 @@
                 }
               ]
             },
-            "description": "Obecne tylko przy użyciu ?expand. Klucze to rozwijalne klucze pól: REFERENCE, USER, USER_MULTI, CONTRACTOR, CONTRACTOR_MULTI, BUDGET albo BUDGET_MULTI. Rozwinięte rekordy dynamiczne REFERENCE zawierają id, displayLabel, moduleKey, objectKey, objectName, color i icon. Rozwinięte wbudowane referencje użytkownika/kontrahenta zawierają id, type, displayLabel i metadane źródłowe, np. email, fullName lub acronym. Pola ONE_TO_ONE: wartością jest rekord referencji albo null dla nieistniejącej referencji. Pola ONE_TO_MANY: wartością jest tablica rekordów referencji z null dla brakujących referencji. Odczyty ograniczone formularzem mogą redukować wartości ONE_TO_MANY form FIELD config.displayMode=\"table\" do lekkich podsumowań referencji, aby custom HTML mógł renderować etykiety, gdy wiersze tabeli są ładowane przez endpointy tabel relacji.",
+            "description": "Obecne tylko przy użyciu ?expand. Klucze to rozwijalne klucze pól: REFERENCE, USER, USER_MULTI, CONTRACTOR, CONTRACTOR_MULTI, BUDGET, BUDGET_MULTI, HELPDESK_TICKET, HELPDESK_TICKET_MULTI albo PORTAL_USER. Rozwinięte rekordy dynamiczne REFERENCE zawierają id, displayLabel, moduleKey, objectKey, objectName, color i icon. Rozwinięte wbudowane referencje użytkownika/kontrahenta zawierają id, type, displayLabel i metadane źródłowe, np. email, fullName lub acronym. Pola ONE_TO_ONE: wartością jest rekord referencji albo null dla nieistniejącej referencji. Pola ONE_TO_MANY: wartością jest tablica rekordów referencji z null dla brakujących referencji. Odczyty ograniczone formularzem mogą redukować wartości ONE_TO_MANY form FIELD config.displayMode=\"table\" do lekkich podsumowań referencji, aby custom HTML mógł renderować etykiety, gdy wiersze tabeli są ładowane przez endpointy tabel relacji.",
             "example": {
               "company_id": {
                 "id": "company-uuid",
@@ -16303,7 +18197,7 @@
                 "$ref": "#/components/schemas/DynamicRecordMentionDto"
               }
             },
-            "description": "Obecne w odczytach szczegółowych, gdy rekord ma pola RICH_TEXT zawierające wzmianki. Klucze to klucze pól. Rozwiązywane w czasie odczytu i nieprzechowywane: połącz węzły wzmianek z dokumentu po kind + id, aby uzyskać aktualną etykietę, a gdy cel jest nieobecny lub `active` ma wartość false — użyj zamrożonej etykiety z węzła. Punkty końcowe list pomijają to pole i zwracają wyłącznie plainText."
+            "description": "Obecne w odczytach szczegółowych, gdy rekord ma pola RICH_TEXT zawierające wzmianki. Klucze to klucze pól. Rozwiązywane w czasie odczytu i nieprzechowywane: połącz węzły wzmianek z dokumentu po kind + id, aby uzyskać aktualną etykietę, a gdy cel jest nieobecny lub `active` ma wartość false - użyj zamrożonej etykiety z węzła. Punkty końcowe list pomijają to pole i zwracają wyłącznie plainText."
           },
           "workflowState": {
             "$ref": "#/components/schemas/WorkflowListStateDto"
@@ -16319,6 +18213,7 @@
           "created_by_actor_type",
           "created_by_api_token_id",
           "created_by_system_actor_id",
+          "version",
           "displayLabel"
         ]
       },
@@ -16456,65 +18351,6 @@
           }
         }
       },
-      "SubordinateObjectUpdateRowDto": {
-        "type": "object",
-        "properties": {
-          "recordId": {
-            "type": "string",
-            "example": "rec_existing_1"
-          },
-          "values": {
-            "type": "object",
-            "additionalProperties": true
-          }
-        },
-        "required": [
-          "recordId",
-          "values"
-        ]
-      },
-      "SaveSubordinateObjectMutationDto": {
-        "type": "object",
-        "properties": {
-          "set": {
-            "type": "object",
-            "additionalProperties": true,
-            "description": "Payload podrzędny jeden-do-jednego. Tworzy posiadany wiersz podczas tworzenia rodzica."
-          },
-          "create": {
-            "default": [],
-            "maxItems": 200,
-            "description": "Wiersze podrzędne jeden-do-wielu tworzone podczas tworzenia rodzica.",
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/SubordinateObjectCreateRowDto"
-            }
-          },
-          "remove": {
-            "type": "boolean",
-            "default": false,
-            "description": "Usunięcie podrzędne jeden-do-jednego. Nie może być łączone z set."
-          },
-          "update": {
-            "default": [],
-            "maxItems": 200,
-            "description": "Wiersze podrzędne jeden-do-wielu do aktualizacji. Każdy wiersz musi już należeć do tego pola rodzica.",
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/SubordinateObjectUpdateRowDto"
-            }
-          },
-          "removeIds": {
-            "default": [],
-            "maxItems": 200,
-            "description": "ID wierszy podrzędnych jeden-do-wielu do usunięcia. Każdy wiersz musi już należeć do tego pola rodzica.",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          }
-        }
-      },
       "SaveDynamicFormRecordDto": {
         "type": "object",
         "properties": {
@@ -16538,6 +18374,12 @@
             "type": "object",
             "additionalProperties": true,
             "description": "Optymistyczna kontrola współbieżności. Wartości, które klient uważa za aktualne w rekordzie, kluczowane kluczem pola. Jeśli którakolwiek z nich uległa zmianie, aktualizacja jest odrzucana kodem 409 RECORD_VALUE_CONFLICT, aby klient mógł odświeżyć dane zamiast nadpisać cudzą zmianę. Sprawdzane są wyłącznie wskazane klucze; pomiń, aby zachować zasadę „wygrywa ostatni zapis”."
+          },
+          "expectedVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "example": 3,
+            "description": "Optymistyczna kontrola współbieżności, zalecana. Wersja rekordu wczytana przez klienta. Jeśli rekord został od tego czasu zapisany, aktualizacja jest odrzucana z kodem 409 RECORD_VERSION_CONFLICT i nic nie jest zapisywane. Pomiń, aby wygrał ostatni zapis."
           },
           "clear": {
             "uniqueItems": true,
@@ -16647,7 +18489,10 @@
               "COST_INVOICE",
               "BUDGET",
               "CUSTOM_PAGE",
-              "USER"
+              "PORTAL_PAGE",
+              "USER",
+              "HELPDESK_TICKET",
+              "HELPDESK_TICKET_REQUESTER"
             ],
             "type": "string",
             "example": "DYNAMIC_OBJECT"
@@ -16731,12 +18576,16 @@
               "EMAIL",
               "PHONE",
               "VAT_ID",
+              "E_DELIVERY_ADDRESS",
               "URL",
               "COLOR",
               "GENERATED_CODE",
               "SUBORDINATE_OBJECT_REFERENCE",
               "BUDGET",
-              "BUDGET_MULTI"
+              "BUDGET_MULTI",
+              "HELPDESK_TICKET",
+              "HELPDESK_TICKET_MULTI",
+              "PORTAL_USER"
             ],
             "type": "string"
           },
@@ -16748,7 +18597,7 @@
           "resolvedOptions": {
             "type": "object",
             "additionalProperties": true,
-            "description": "Wiersze opcji rozwiązane po stronie serwera dla pola SELECT/MULTI_SELECT, którego `options` wskazuje zapisane zapytanie — klient nie może go samodzielnie wykonać. Nieobecne dla pól statycznych, opartych na słowniku i pól innych niż select, które klient rozwiązuje na podstawie `options`.",
+            "description": "Wiersze opcji rozwiązane po stronie serwera dla pola SELECT/MULTI_SELECT, którego `options` wskazuje zapisane zapytanie - klient nie może go samodzielnie wykonać. Nieobecne dla pól statycznych, opartych na słowniku i pól innych niż select, które klient rozwiązuje na podstawie `options`.",
             "example": {
               "state": "ready",
               "source": "sql_query",
@@ -16825,12 +18674,16 @@
               "EMAIL",
               "PHONE",
               "VAT_ID",
+              "E_DELIVERY_ADDRESS",
               "URL",
               "COLOR",
               "GENERATED_CODE",
               "SUBORDINATE_OBJECT_REFERENCE",
               "BUDGET",
-              "BUDGET_MULTI"
+              "BUDGET_MULTI",
+              "HELPDESK_TICKET",
+              "HELPDESK_TICKET_MULTI",
+              "PORTAL_USER"
             ],
             "type": "string"
           },
@@ -17034,6 +18887,55 @@
           "radiusKm"
         ]
       },
+      "RelativeDateDto": {
+        "type": "object",
+        "properties": {
+          "unit": {
+            "enum": [
+              "day",
+              "week",
+              "month",
+              "year"
+            ],
+            "type": "string",
+            "example": "month"
+          },
+          "offset": {
+            "type": "number",
+            "minimum": -3660,
+            "maximum": 3660,
+            "example": 0,
+            "description": "Liczba okresów od bieżącego: 0 to ten miesiąc, -1 poprzedni miesiąc."
+          },
+          "span": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 3660,
+            "example": 1,
+            "description": "Ile okresów obejmuje. Domyślnie 1."
+          },
+          "timeZone": {
+            "type": "string",
+            "example": "Europe/Warsaw",
+            "description": "Strefa IANA, w której wyznaczane są granice okresu. Domyślnie UTC."
+          }
+        },
+        "required": [
+          "unit",
+          "offset"
+        ]
+      },
+      "RelativeDateFilterValueDto": {
+        "type": "object",
+        "properties": {
+          "relativeDate": {
+            "$ref": "#/components/schemas/RelativeDateDto"
+          }
+        },
+        "required": [
+          "relativeDate"
+        ]
+      },
       "ListFilterConditionDto": {
         "type": "object",
         "properties": {
@@ -17068,7 +18970,7 @@
             "example": "eq"
           },
           "value": {
-            "description": "Wartość warunku. Dla `in`/`notIn` podaj tablicę. Dla `between` podaj tablicę 2-elementową. Pomiń dla `isNull`/`isNotNull`. Dla `near` (tylko pola punktu geograficznego) podaj `{ lat, lng, radiusKm }` — jedyną wartość obiektową.",
+            "description": "Wartość warunku. Dla `in`/`notIn` podaj tablicę. Dla `between` podaj tablicę 2-elementową. Pomiń dla `isNull`/`isNotNull`. Dla `near` (tylko pola punktu geograficznego) podaj `{ lat, lng, radiusKm }`. Na polu daty `eq`, `between`, `gt`, `gte`, `lt` i `lte` przyjmują też `{ relativeDate: { unit, offset, span?, timeZone? } }`, czyli okres wyznaczany przy odczycie listy.",
             "oneOf": [
               {
                 "type": "string"
@@ -17099,6 +19001,9 @@
               },
               {
                 "$ref": "#/components/schemas/GeoPointNearFilterValueDto"
+              },
+              {
+                "$ref": "#/components/schemas/RelativeDateFilterValueDto"
               }
             ],
             "example": "ACTIVE"
@@ -17290,67 +19195,71 @@
           "data"
         ]
       },
-      "CustomPageRuntimeDescriptorDto": {
+      "SaveDynamicSingletonFormRecordDto": {
         "type": "object",
         "properties": {
-          "id": {
-            "type": "string"
-          },
-          "consumerId": {
-            "type": "string"
-          },
-          "slug": {
-            "type": "string"
-          },
-          "title": {
+          "lineCollections": {
             "type": "object",
             "additionalProperties": {
-              "type": "string"
+              "$ref": "#/components/schemas/RecordLineCollectionInputDto"
             }
           },
-          "description": {
+          "values": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "expectedValues": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Optymistyczna kontrola współbieżności. Wartości, które klient uważa za aktualne w rekordzie, kluczowane kluczem pola. Jeśli którakolwiek z nich uległa zmianie, aktualizacja jest odrzucana kodem 409 RECORD_VALUE_CONFLICT, aby klient mógł odświeżyć dane zamiast nadpisać cudzą zmianę. Sprawdzane są wyłącznie wskazane klucze; pomiń, aby zachować zasadę „wygrywa ostatni zapis”."
+          },
+          "clear": {
+            "uniqueItems": true,
+            "maxItems": 50,
+            "example": [
+              "assignee"
+            ],
+            "description": "Klucze pól do wyczyszczenia. Pola wielowartościowe stają się puste, a pozostałe przyjmują wartość null. Klucz musi być edytowalny w formularzu, nie może być wymagany i nie może jednocześnie występować w values. Wartość null wewnątrz values jest nadal ignorowana.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 120
+            }
+          },
+          "relationTables": {
             "type": "object",
             "additionalProperties": {
-              "type": "string"
+              "$ref": "#/components/schemas/RelationTableMutationDto"
+            }
+          },
+          "subordinateObjects": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/SaveSubordinateObjectMutationDto"
             },
-            "nullable": true
-          }
-        },
-        "required": [
-          "id",
-          "consumerId",
-          "slug",
-          "title"
-        ]
-      },
-      "ExternalResolvedCustomPageDto": {
-        "type": "object",
-        "properties": {
-          "page": {
-            "$ref": "#/components/schemas/CustomPageRuntimeDescriptorDto"
+            "description": "Zagnieżdżone mutacje obiektów podrzędnych pogrupowane kluczem pola SUBORDINATE_OBJECT_REFERENCE. Zwykłe referencje nie mogą używać tej koperty."
           },
-          "consumer": {
-            "$ref": "#/components/schemas/ExternalPresentationContextDto"
+          "clientMutationId": {
+            "type": "string",
+            "maxLength": 128,
+            "example": "019f2e3a-7c8b-7a33-9fc8-90db2b5b1e50",
+            "description": "Wymagane dla idempotencji zapisu obiektu pojedynczego. Zakres to organizacja + moduł/obiekt nadrzędny + formularz + clientMutationId."
           },
-          "presentation": {
-            "$ref": "#/components/schemas/ExternalResolvedPresentationResponseDto"
+          "expectedVersion": {
+            "type": "integer",
+            "minimum": 0,
+            "example": 0,
+            "description": "Optymistyczna kontrola współbieżności. Wersja obiektu pojedynczego wczytana przez klienta, 0 gdy rekord jeszcze nie istniał. Jeśli obiekt pojedynczy został od tego czasu zapisany (lub utworzony), zapis jest odrzucany z 409 RECORD_VERSION_CONFLICT i nic nie zostaje zapisane."
+          },
+          "workflowId": {
+            "type": "string",
+            "maxLength": 160,
+            "description": "Workflow uruchamiany natychmiast po utworzeniu nadrzędnego rekordu dynamicznego. Wymagany, gdy co najmniej jeden aktywny workflow dotyczy obiektu docelowego; pomiń tylko, gdy żaden nie dotyczy."
           }
         },
         "required": [
-          "page",
-          "consumer",
-          "presentation"
-        ]
-      },
-      "DataOfExternalResolvedCustomPageDto": {
-        "type": "object",
-        "properties": {
-          "data": {
-            "$ref": "#/components/schemas/ExternalResolvedCustomPageDto"
-          }
-        },
-        "required": [
-          "data"
+          "clientMutationId",
+          "expectedVersion"
         ]
       },
       "ExternalSavedQueryScope": {
@@ -17541,6 +19450,7 @@
               "number",
               "boolean",
               "date",
+              "datetime",
               "uuid",
               "json",
               "array",
@@ -17926,7 +19836,7 @@
           },
           "location": {
             "nullable": true,
-            "description": "Opcjonalna lokalizacja tego adresu: wartość GEO_POINT { lat, lng, source, placeId?, provider?, expiresAt? } (accuracyM nie jest zapisywane dla adresów). W wierszu z id: pomiń, aby zachować zapisaną lokalizację, chyba że zmieniono street, buildingNumber, postalCode, city lub country — wtedy zostaje wyczyszczona; null ją czyści; wartość ją zastępuje. Zapisy przez External API i MCP są zapisywane jako IMPORTED, a ich expiresAt jest pomijane.",
+            "description": "Opcjonalna lokalizacja tego adresu: wartość GEO_POINT { lat, lng, source, placeId?, provider?, expiresAt? } (accuracyM nie jest zapisywane dla adresów). W wierszu z id: pomiń, aby zachować zapisaną lokalizację, chyba że zmieniono street, buildingNumber, postalCode, city lub country - wtedy zostaje wyczyszczona; null ją czyści; wartość ją zastępuje. Zapisy przez External API i MCP są zapisywane jako IMPORTED, a ich expiresAt jest pomijane.",
             "allOf": [
               {
                 "type": "object",
@@ -18278,10 +20188,14 @@
         "properties": {
           "fieldDefinitionId": {
             "type": "string",
-            "description": "ID definicji pola własnego"
+            "description": "ID definicji pola własnego. Podaj dokładnie jedno z pól fieldDefinitionId i key."
+          },
+          "key": {
+            "type": "string",
+            "description": "Klucz pola własnego, rozwiązywany względem definicji pól encji; alternatywa dla fieldDefinitionId. Nieznany klucz jest odrzucany."
           },
           "value": {
-            "description": "Wartość — przekaż null, aby wyczyścić pole. MULTI_SELECT, FILES, USER_MULTI, CONTRACTOR_MULTI i CUSTOM_OBJECT_MULTI oczekują tablic tekstów. FILE, USER, CONTRACTOR i CUSTOM_OBJECT oczekują identyfikatorów tekstowych. CUSTOM_HTML oczekuje { html, css? }; html/css obsługują szablony {{ path | filter }}. Bloki niestandardowego HTML służące wyłącznie do układu należą do View Layouts. SIGNATURE oczekuje { fileId, signedAt?, signedByName?, signedByUserId? }; najpierw prześlij plik PNG i przekaż zwrócony identyfikator pliku. COLOR oczekuje koloru heksadecymalnego, np. #3DBBFD; skrót #RGB jest rozwijany, a wartość jest zapisywana wielkimi literami, kanał alfa jest odrzucany, a wyczyścić pole można wyłącznie przez null. GEO_POINT oczekuje { lat, lng, source, accuracyM?, placeId?, provider?, expiresAt? }; capturedAt ustawia serwer. RICH_TEXT oczekuje { doc } — dokumentu Tiptap/ProseMirror. Pola format, schemaVersion, plainText, referencedFileIds i mentionRefs są wyliczane po stronie serwera i odrzucane, jeśli zostaną przesłane. Obrazy wskazują fileId z trasy przesyłania obrazów tekstu sformatowanego, nigdy adres URL.",
+            "description": "Wartość - przekaż null, aby wyczyścić pole. MULTI_SELECT, FILES, USER_MULTI, CONTRACTOR_MULTI, BUDGET_MULTI i CUSTOM_OBJECT_MULTI oczekują tablic tekstów. FILE, USER, CONTRACTOR, BUDGET i CUSTOM_OBJECT oczekują identyfikatorów tekstowych. CUSTOM_HTML oczekuje { html, css? }; html/css obsługują szablony {{ path | filter }}. HTML służący wyłącznie do układu należy do Bloku umieszczonego w View Layout. SIGNATURE oczekuje { fileId, signedAt?, signedByName?, signedByUserId? }; najpierw prześlij plik PNG i przekaż zwrócony identyfikator pliku. COLOR oczekuje koloru heksadecymalnego, np. #3DBBFD; skrót #RGB jest rozwijany, a wartość jest zapisywana wielkimi literami, kanał alfa jest odrzucany, a wyczyścić pole można wyłącznie przez null. GEO_POINT oczekuje { lat, lng, source, accuracyM?, placeId?, provider?, expiresAt? }; capturedAt ustawia serwer. RICH_TEXT oczekuje { doc } - dokumentu Tiptap/ProseMirror. Pola format, schemaVersion, plainText, referencedFileIds i mentionRefs są wyliczane po stronie serwera i odrzucane, jeśli zostaną przesłane. Obrazy wskazują fileId z trasy przesyłania obrazów tekstu sformatowanego, nigdy adres URL.",
             "nullable": true,
             "oneOf": [
               {
@@ -18470,7 +20384,6 @@
           }
         },
         "required": [
-          "fieldDefinitionId",
           "value"
         ]
       },
@@ -18536,6 +20449,11 @@
           "documents": {
             "$ref": "#/components/schemas/ReplaceContractorDocumentsDto"
           },
+          "workflowId": {
+            "type": "string",
+            "nullable": true,
+            "description": "Workflow uruchamiany natychmiast po utworzeniu kontrahenta. Wymagany, gdy do kontrahentów pasuje jeden lub więcej aktywnych workflow; pomiń tylko wtedy, gdy nie pasuje żaden aktywny workflow."
+          },
           "customFields": {
             "description": "Wartości pól własnych ustawiane podczas tworzenia kontrahenta. Pomiń, aby zostawić pola własne puste.",
             "allOf": [
@@ -18543,11 +20461,6 @@
                 "$ref": "#/components/schemas/SetCustomFieldValuesDto"
               }
             ]
-          },
-          "workflowId": {
-            "type": "string",
-            "nullable": true,
-            "description": "Workflow uruchamiany natychmiast po utworzeniu kontrahenta. Wymagany, gdy do kontrahentów pasuje jeden lub więcej aktywnych workflow; pomiń tylko wtedy, gdy nie pasuje żaden aktywny workflow."
           }
         },
         "required": [
@@ -19067,6 +20980,10 @@
           "acronym": {
             "type": "string",
             "nullable": true
+          },
+          "vatId": {
+            "type": "string",
+            "nullable": true
           }
         },
         "required": [
@@ -19132,7 +21049,7 @@
           },
           "icon": {
             "type": "string",
-            "description": "Token ikony tej opcji. Nieprzezroczysty dla backendu — klienci mapują go na własny zestaw ikon.",
+            "description": "Token ikony tej opcji. Nieprzezroczysty dla backendu - klienci mapują go na własny zestaw ikon.",
             "example": "check",
             "maxLength": 64
           }
@@ -19230,6 +21147,7 @@
               "EMAIL",
               "PHONE",
               "VAT_ID",
+              "E_DELIVERY_ADDRESS",
               "URL",
               "COLOR",
               "GENERATED_CODE",
@@ -19243,6 +21161,8 @@
               "USER_MULTI",
               "CONTRACTOR",
               "CONTRACTOR_MULTI",
+              "BUDGET",
+              "BUDGET_MULTI",
               "CUSTOM_OBJECT",
               "CUSTOM_OBJECT_MULTI",
               "SUBORDINATE_OBJECT",
@@ -19254,7 +21174,7 @@
             "type": "object",
             "additionalProperties": true,
             "nullable": true,
-            "description": "Konfiguracja walidacji zależna od typu. VAT_ID zawiera format, weryfikację UX i metadane mapowania wyniku. displayMode dla FILE może mieć wartość \"any\" albo \"image\"; displayMode dla FILES może mieć wartość \"any\" albo \"gallery\". Statyczne listy opcji SELECT/MULTI_SELECT znajdują się w validationConfig.options i używają kształtu CustomFieldSelectOptionDto: { value, label, color?, icon? }. color to #RRGGBB wielkimi literami (#RGB jest rozwijany przy zapisie, kanał alfa odrzucany); icon to nieprzezroczysty token klienta. Pola oparte na słowniku nie przechowują ich tutaj — kolor i ikona pochodzą z wpisu słownika. źródła opcji oparte na SQL nie obsługują żadnego z nich."
+            "description": "Konfiguracja walidacji zależna od typu. VAT_ID zawiera format, weryfikację UX i metadane mapowania wyniku. E_DELIVERY_ADDRESS zawiera wyszukiwanie adresu, jego kategorie (public, companies, all) i metadane mapowania wyniku. displayMode dla FILE może mieć wartość \"any\" albo \"image\"; displayMode dla FILES może mieć wartość \"any\" albo \"gallery\". Statyczne listy opcji SELECT/MULTI_SELECT znajdują się w validationConfig.options i używają kształtu CustomFieldSelectOptionDto: { value, label, color?, icon? }. color to #RRGGBB wielkimi literami (#RGB jest rozwijany przy zapisie, kanał alfa odrzucany); icon to nieprzezroczysty token klienta. Pola oparte na słowniku nie przechowują ich tutaj - kolor i ikona pochodzą z wpisu słownika. źródła opcji oparte na SQL nie obsługują żadnego z nich."
           },
           "presentation": {
             "nullable": true,
@@ -19470,7 +21390,7 @@
           },
           "mentions": {
             "type": "array",
-            "description": "Tylko RICH_TEXT. Cele wzmianek rozwiązywane w czasie odczytu — nieprzechowywane. Dokument zachowuje etykietę zamrożoną w chwili zapisu; ta tablica zawiera aktualną etykietę oraz `active`, dzięki czemu zmieniona nazwa renderuje się poprawnie, a usunięty cel jako nieaktywny. Łącz po kind + id. Punkty końcowe list pomijają to pole i zwracają wyłącznie plainText.",
+            "description": "Tylko RICH_TEXT. Cele wzmianek rozwiązywane w czasie odczytu - nieprzechowywane. Dokument zachowuje etykietę zamrożoną w chwili zapisu; ta tablica zawiera aktualną etykietę oraz `active`, dzięki czemu zmieniona nazwa renderuje się poprawnie, a usunięty cel jako nieaktywny. Łącz po kind + id. Punkty końcowe list pomijają to pole i zwracają wyłącznie plainText.",
             "items": {
               "type": "object",
               "additionalProperties": false,
@@ -19493,7 +21413,7 @@
                 },
                 "label": {
                   "type": "string",
-                  "description": "Aktualna nazwa wyświetlana. Pusta, gdy active ma wartość false — użyj wtedy zamrożonej etykiety z dokumentu."
+                  "description": "Aktualna nazwa wyświetlana. Pusta, gdy active ma wartość false - użyj wtedy zamrożonej etykiety z dokumentu."
                 },
                 "active": {
                   "type": "boolean"
@@ -19595,6 +21515,12 @@
           "updatedAt": {
             "format": "date-time",
             "type": "string"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "example": 3,
+            "description": "Wersja rekordu. Zaczyna się od 1 i rośnie przy każdym zapisie danych rekordu; odeślij ją jako expectedVersion."
           },
           "uniqueId": {
             "type": "string"
@@ -19767,6 +21693,12 @@
             "format": "date-time",
             "type": "string"
           },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "example": 3,
+            "description": "Wersja rekordu. Zaczyna się od 1 i rośnie przy każdym zapisie danych rekordu; odeślij ją jako expectedVersion."
+          },
           "uniqueId": {
             "type": "string"
           },
@@ -19905,7 +21837,9 @@
               "CONTRACTOR",
               "SALES_INVOICE",
               "COST_INVOICE",
-              "BUDGET"
+              "BUDGET",
+              "HELPDESK_TICKET",
+              "HELPDESK_TICKET_REQUESTER"
             ],
             "type": "string",
             "description": "Typ obiektu docelowego obsługiwany przez API. Dozwolone wartości: `contractor` (kontrahent)."
@@ -19958,13 +21892,10 @@
           "renderContext": {
             "$ref": "#/components/schemas/PresentationRenderContextDto"
           },
-          "runtimeContext": {
-            "$ref": "#/components/schemas/ViewLayoutRuntimeContextDto"
-          },
           "requirements": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/ViewLayoutDataRequirementDto"
+              "$ref": "#/components/schemas/ViewLayoutResolvedDataRequirementDto"
             }
           },
           "data": {
@@ -19986,7 +21917,6 @@
         },
         "required": [
           "renderContext",
-          "runtimeContext",
           "requirements",
           "data"
         ]
@@ -20135,6 +22065,12 @@
                 "$ref": "#/components/schemas/SetCustomFieldValuesDto"
               }
             ]
+          },
+          "expectedVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "example": 3,
+            "description": "Optymistyczna kontrola współbieżności, zalecana. Wersja rekordu wczytana przez klienta. Jeśli rekord został od tego czasu zapisany, aktualizacja jest odrzucana z kodem 409 RECORD_VERSION_CONFLICT i nic nie jest zapisywane. Pomiń, aby wygrał ostatni zapis."
           }
         }
       },
@@ -20427,6 +22363,12 @@
           "updatedAt": {
             "format": "date-time",
             "type": "string"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "example": 3,
+            "description": "Wersja rekordu. Zaczyna się od 1 i rośnie przy każdym zapisie danych rekordu; odeślij ją jako expectedVersion."
           },
           "code": {
             "type": "string"
@@ -20796,6 +22738,12 @@
                 "$ref": "#/components/schemas/SetCustomFieldValuesDto"
               }
             ]
+          },
+          "expectedVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "example": 3,
+            "description": "Optymistyczna kontrola współbieżności, zalecana. Wersja rekordu wczytana przez klienta. Jeśli rekord został od tego czasu zapisany, aktualizacja jest odrzucana z kodem 409 RECORD_VERSION_CONFLICT i nic nie jest zapisywane. Pomiń, aby wygrał ostatni zapis."
           }
         }
       },
@@ -21380,7 +23328,7 @@
             "type": "string"
           },
           "content": {
-            "description": "Zapisany dokument tiptap. Struktura, której zapis zwykłym tekstem nie wyrazi — listy, linki, wzmianki, obrazy — jest widoczna tutaj.",
+            "description": "Zapisany dokument tiptap. Struktura, której zapis zwykłym tekstem nie wyrazi - listy, linki, wzmianki, obrazy - jest widoczna tutaj.",
             "allOf": [
               {
                 "$ref": "#/components/schemas/EntityCommentContentResponseDto"
@@ -21560,10 +23508,142 @@
           "data"
         ]
       },
-      "RuleScope": {
+      "RuleStatus": {
         "type": "string",
         "enum": [
-          "ORGANIZATION"
+          "ACTIVE",
+          "INACTIVE",
+          "QUARANTINED"
+        ],
+        "description": "ACTIVE, INACTIVE lub QUARANTINED. Reguła poddana kwarantannie wymaga naprawy odwołań przed włączeniem lub uruchomieniem."
+      },
+      "RuleQuarantineReason": {
+        "type": "string",
+        "enum": [
+          "OBJECT_DELETED",
+          "MODULE_DELETED",
+          "RECORD_DELETED",
+          "CALLED_RULE_DELETED",
+          "FIELD_DELETED",
+          "SUBORDINATE_TRIGGER_OBJECT",
+          "EXTENSION_UNINSTALLED",
+          "WORKFLOW_REQUIRED_ON_CREATE",
+          "FIELD_LOCALIZATION_DISABLED"
+        ]
+      },
+      "RuleQuarantineTargetDto": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "enum": [
+              "object",
+              "module",
+              "record",
+              "field",
+              "rule",
+              "extension",
+              "workflow"
+            ],
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string"
+          },
+          "moduleKey": {
+            "type": "string"
+          },
+          "objectKey": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string",
+            "maxLength": 500
+          }
+        },
+        "required": [
+          "kind",
+          "id",
+          "label"
+        ]
+      },
+      "RuleQuarantineActorDto": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "enum": [
+              "USER",
+              "API_TOKEN",
+              "SYSTEM"
+            ],
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ]
+      },
+      "RuleQuarantineDetailsDto": {
+        "type": "object",
+        "properties": {
+          "v": {
+            "type": "number",
+            "enum": [
+              1
+            ]
+          },
+          "target": {
+            "$ref": "#/components/schemas/RuleQuarantineTargetDto"
+          },
+          "stepIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "triggerAffected": {
+            "type": "boolean"
+          },
+          "deletedBy": {
+            "$ref": "#/components/schemas/RuleQuarantineActorDto"
+          }
+        },
+        "required": [
+          "v",
+          "target",
+          "stepIds",
+          "triggerAffected",
+          "deletedBy"
+        ]
+      },
+      "RuleQuarantineDto": {
+        "type": "object",
+        "properties": {
+          "reason": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RuleQuarantineReason"
+              }
+            ]
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "details": {
+            "$ref": "#/components/schemas/RuleQuarantineDetailsDto"
+          }
+        },
+        "required": [
+          "reason",
+          "at",
+          "details"
         ]
       },
       "ExternalRuleListItemTriggerDto": {
@@ -21574,18 +23654,43 @@
             "description": "Wartość wbudowana lub typ dostarczony przez integrację \"<integracja>.<nazwa>\". To nie jest enum: reguły organizacji mogą używać typów dostarczonych przez integracje, więc zbiór jest otwarty. Zobacz wewnętrzny katalog reguł, aby sprawdzić, co dana organizacja może tworzyć.",
             "example": "RECORD_CREATED"
           },
+          "eventTypes": {
+            "description": "Każde wybrane zdarzenie triggera w kanonicznej kolejności rodziny.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
           "objectId": {
             "type": "string",
             "nullable": true
           }
         },
         "required": [
-          "type"
+          "type",
+          "eventTypes"
         ]
       },
       "ExternalRuleListItemDto": {
         "type": "object",
         "properties": {
+          "status": {
+            "description": "ACTIVE, INACTIVE lub QUARANTINED. Reguła poddana kwarantannie wymaga naprawy odwołań przed włączeniem lub uruchomieniem.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RuleStatus"
+              }
+            ]
+          },
+          "quarantine": {
+            "nullable": true,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RuleQuarantineDto"
+              }
+            ]
+          },
           "id": {
             "type": "string"
           },
@@ -21601,13 +23706,6 @@
           },
           "isActive": {
             "type": "boolean"
-          },
-          "scope": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/RuleScope"
-              }
-            ]
           },
           "createdAt": {
             "format": "date-time",
@@ -21634,11 +23732,12 @@
           }
         },
         "required": [
+          "status",
+          "quarantine",
           "id",
           "name",
           "category",
           "isActive",
-          "scope",
           "createdAt",
           "updatedAt",
           "stepCount",
@@ -21674,6 +23773,13 @@
             "description": "Wartość wbudowana lub typ dostarczony przez integrację \"<integracja>.<nazwa>\". To nie jest enum: reguły organizacji mogą używać typów dostarczonych przez integracje, więc zbiór jest otwarty. Zobacz wewnętrzny katalog reguł, aby sprawdzić, co dana organizacja może tworzyć.",
             "example": "RECORD_CREATED"
           },
+          "eventTypes": {
+            "description": "Każde wybrane zdarzenie triggera w kanonicznej kolejności rodziny.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
           "objectId": {
             "type": "string",
             "nullable": true
@@ -21686,6 +23792,7 @@
         "required": [
           "id",
           "type",
+          "eventTypes",
           "config"
         ]
       },
@@ -21751,6 +23858,23 @@
       "ExternalRuleDetailDto": {
         "type": "object",
         "properties": {
+          "status": {
+            "description": "ACTIVE, INACTIVE lub QUARANTINED. Reguła poddana kwarantannie wymaga naprawy odwołań przed włączeniem lub uruchomieniem.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RuleStatus"
+              }
+            ]
+          },
+          "quarantine": {
+            "nullable": true,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RuleQuarantineDto"
+              }
+            ]
+          },
           "id": {
             "type": "string"
           },
@@ -21774,13 +23898,6 @@
           },
           "isActive": {
             "type": "boolean"
-          },
-          "scope": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/RuleScope"
-              }
-            ]
           },
           "trigger": {
             "nullable": true,
@@ -21811,13 +23928,14 @@
           }
         },
         "required": [
+          "status",
+          "quarantine",
           "id",
           "createdAt",
           "updatedAt",
           "name",
           "category",
           "isActive",
-          "scope",
           "steps",
           "edges"
         ]
@@ -21894,6 +24012,14 @@
           "message": {
             "type": "string",
             "description": "Komunikat błędu, skrócony do 500 znaków. Nigdy nie zawiera stosu wywołań."
+          },
+          "httpStatus": {
+            "type": "number",
+            "description": "Status HTTP, którym odpowiedziała usługa zdalna, gdy wywołanie HTTP (CALL_WEBHOOK) zakończyło się odpowiedzią spoza 2xx."
+          },
+          "retryAfterSeconds": {
+            "type": "number",
+            "description": "Liczba sekund oczekiwania, o którą poprosił nagłówek Retry-After usługi zdalnej (od 0 do 86400), jeśli dało się go odczytać."
           }
         },
         "required": [
@@ -21962,7 +24088,7 @@
                 "type": "boolean"
               }
             ],
-            "description": "Wartość opublikowana pod contextKey przez te odwiedziny — różnica kontekstu. Nieobecna, gdy krok nic nie opublikował. Zbyt duża wartość jest zastępowana przez { __truncated: true, kind, size }."
+            "description": "Wartość opublikowana pod contextKey przez te odwiedziny - różnica kontekstu. Nieobecna, gdy krok nic nie opublikował. Zbyt duża wartość jest zastępowana przez { __truncated: true, kind, size }."
           },
           "loop": {
             "description": "Ustawiane dla odwiedzin wewnątrz ciała LOOP, wskazuje iterację.",
@@ -21977,7 +24103,7 @@
           },
           "captured": {
             "type": "boolean",
-            "description": "True, gdy przebieg próbny przechwycił ten krok zamiast go wykonać — wtedy output jest znacznikiem przechwycenia."
+            "description": "True, gdy przebieg próbny przechwycił ten krok zamiast go wykonać - wtedy output jest znacznikiem przechwycenia."
           }
         },
         "required": [
@@ -22059,7 +24185,7 @@
             "description": "Wycofane; zawsze null. Użyj failedStepId."
           },
           "steps": {
-            "description": "Historia odwiedzin z zamaskowanymi danymi poufnymi, ograniczona do 200 wpisów i 512 KiB; wyniki mogą zawierać znaczniki obcięcia. Złóż entries[0..k] na contextSnapshot.trigger/organization — przypisując entry.output do entry.contextKey zawsze, gdy output jest obecny — aby odtworzyć stan na kroku k. Zwracane wyłącznie przez punkt końcowy szczegółów wykonania; nieobecne dla wykonań zapisanych przed wprowadzeniem dziennika.",
+            "description": "Historia odwiedzin z zamaskowanymi danymi poufnymi, ograniczona do 200 wpisów i 512 KiB; wyniki mogą zawierać znaczniki obcięcia. Złóż entries[0..k] na contextSnapshot.trigger/organization - przypisując entry.output do entry.contextKey zawsze, gdy output jest obecny - aby odtworzyć stan na kroku k. Zwracane wyłącznie przez punkt końcowy szczegółów wykonania; nieobecne dla wykonań zapisanych przed wprowadzeniem dziennika.",
             "allOf": [
               {
                 "$ref": "#/components/schemas/ExternalRuleExecutionJournalDto"
@@ -22119,12 +24245,17 @@
           "description": {
             "type": "string",
             "nullable": true
+          },
+          "requiredOnCreate": {
+            "type": "boolean",
+            "description": "True, gdy ten workflow musi wystartować przy tworzeniu: jeden wymagany workflow startuje bez wyboru, kilka wymaga wskazania jednego. Opcjonalne workflow startują tylko po wybraniu."
           }
         },
         "required": [
           "id",
           "key",
-          "name"
+          "name",
+          "requiredOnCreate"
         ]
       },
       "ExternalWorkflowCreateOptionsDto": {
@@ -22136,7 +24267,8 @@
               "COST_INVOICE",
               "CONTRACTOR",
               "DYNAMIC_OBJECT_RECORD",
-              "BUDGET"
+              "BUDGET",
+              "HELPDESK_TICKET"
             ],
             "type": "string"
           },
@@ -22145,7 +24277,8 @@
             "additionalProperties": true
           },
           "required": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "True, gdy co najmniej jeden pasujący workflow jest wymagany przy tworzeniu."
           },
           "workflows": {
             "type": "array",
@@ -22181,7 +24314,8 @@
               "COST_INVOICE",
               "CONTRACTOR",
               "DYNAMIC_OBJECT_RECORD",
-              "BUDGET"
+              "BUDGET",
+              "HELPDESK_TICKET"
             ],
             "type": "string"
           },
@@ -22269,7 +24403,8 @@
               "COST_INVOICE",
               "CONTRACTOR",
               "DYNAMIC_OBJECT_RECORD",
-              "BUDGET"
+              "BUDGET",
+              "HELPDESK_TICKET"
             ],
             "type": "string"
           },
@@ -22612,7 +24747,8 @@
               "COST_INVOICE",
               "CONTRACTOR",
               "DYNAMIC_OBJECT_RECORD",
-              "BUDGET"
+              "BUDGET",
+              "HELPDESK_TICKET"
             ],
             "type": "string"
           },
@@ -22676,6 +24812,10 @@
             "nullable": true
           },
           "icon": {
+            "type": "string",
+            "nullable": true
+          },
+          "category": {
             "type": "string",
             "nullable": true
           },
@@ -23120,7 +25260,8 @@
               "COST_INVOICE",
               "CONTRACTOR",
               "DYNAMIC_OBJECT_RECORD",
-              "BUDGET"
+              "BUDGET",
+              "HELPDESK_TICKET"
             ],
             "type": "string"
           },
@@ -23826,12 +25967,6 @@
       "EmailSearchResponseDto": {
         "type": "object",
         "properties": {
-          "items": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/EmailSearchHitResponseDto"
-            }
-          },
           "nextCursor": {
             "type": "string",
             "nullable": true
@@ -23844,11 +25979,17 @@
             "enum": [
               "unavailable"
             ]
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EmailSearchHitResponseDto"
+            }
           }
         },
         "required": [
-          "items",
-          "hasMore"
+          "hasMore",
+          "items"
         ]
       },
       "DataOfEmailSearchResponseDto": {
@@ -23890,7 +26031,8 @@
             "type": "string"
           },
           "clientMutationId": {
-            "type": "string"
+            "type": "string",
+            "maxLength": 200
           },
           "expectedVersion": {
             "type": "number",
@@ -24055,26 +26197,31 @@
         "type": "object",
         "properties": {
           "add": {
+            "default": [],
             "uniqueItems": true,
             "maxItems": 50,
             "type": "array",
             "items": {
-              "type": "string"
+              "type": "string",
+              "maxLength": 255
             }
           },
           "remove": {
+            "default": [],
             "uniqueItems": true,
             "maxItems": 50,
             "type": "array",
             "items": {
-              "type": "string"
+              "type": "string",
+              "maxLength": 255
             }
           },
           "sourceOccurrenceId": {
             "type": "string"
           },
           "clientMutationId": {
-            "type": "string"
+            "type": "string",
+            "maxLength": 200
           },
           "expectedVersion": {
             "type": "number",
@@ -24082,8 +26229,6 @@
           }
         },
         "required": [
-          "add",
-          "remove",
           "sourceOccurrenceId",
           "clientMutationId",
           "expectedVersion"
@@ -24093,6 +26238,7 @@
         "type": "object",
         "properties": {
           "sourceOccurrenceIds": {
+            "minItems": 1,
             "uniqueItems": true,
             "maxItems": 100,
             "type": "array",
@@ -24101,7 +26247,8 @@
             }
           },
           "clientMutationId": {
-            "type": "string"
+            "type": "string",
+            "maxLength": 200
           },
           "expectedVersion": {
             "type": "number",
@@ -24434,7 +26581,8 @@
             "enum": [
               "SYNC",
               "COMPOSE",
-              "RULE"
+              "RULE",
+              "SYSTEM"
             ],
             "type": "string"
           },
@@ -24536,7 +26684,7 @@
           },
           "compositionContext": {
             "nullable": true,
-            "description": "Wszystko, co jest dołączane do treści przy wysyłce: zapisane podpis i cytat oraz informacja, czy cytat jest włączony. Obecne dla każdej wersji roboczej utworzonej w Opero, nieobecne dla poczty przychodzącej. Wyświetl je jako kontekst tylko do odczytu i nie odsyłaj z powrotem — serwer dołącza je przy każdym zapisie, więc kopia w Twojej treści zostałaby wysłana dwukrotnie.",
+            "description": "Wszystko, co jest dołączane do treści przy wysyłce: zapisane podpis i cytat oraz informacja, czy cytat jest włączony. Obecne dla każdej wersji roboczej utworzonej w Opero, nieobecne dla poczty przychodzącej. Wyświetl je jako kontekst tylko do odczytu i nie odsyłaj z powrotem - serwer dołącza je przy każdym zapisie, więc kopia w Twojej treści zostałaby wysłana dwukrotnie.",
             "type": "object",
             "allOf": [
               {
@@ -24589,10 +26737,13 @@
         "type": "object",
         "properties": {
           "address": {
-            "type": "string"
+            "type": "string",
+            "maxLength": 320,
+            "format": "email"
           },
           "name": {
-            "type": "string"
+            "type": "string",
+            "maxLength": 320
           }
         },
         "required": [
@@ -24606,31 +26757,36 @@
             "type": "string"
           },
           "clientMutationId": {
-            "type": "string"
+            "type": "string",
+            "maxLength": 200
           },
           "sendIdentityId": {
             "type": "string"
           },
           "to": {
+            "maxItems": 100,
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/EmailAddressDto"
             }
           },
           "cc": {
+            "maxItems": 100,
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/EmailAddressDto"
             }
           },
           "bcc": {
+            "maxItems": 100,
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/EmailAddressDto"
             }
           },
           "subject": {
-            "type": "string"
+            "type": "string",
+            "maxLength": 998
           },
           "text": {
             "type": "string"
@@ -24702,18 +26858,21 @@
             "type": "string"
           },
           "to": {
+            "maxItems": 100,
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/EmailAddressDto"
             }
           },
           "cc": {
+            "maxItems": 100,
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/EmailAddressDto"
             }
           },
           "bcc": {
+            "maxItems": 100,
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/EmailAddressDto"
@@ -24754,7 +26913,8 @@
         "type": "object",
         "properties": {
           "clientMutationId": {
-            "type": "string"
+            "type": "string",
+            "maxLength": 200
           },
           "expectedVersion": {
             "type": "number",
@@ -24850,6 +27010,7 @@
             "type": "string"
           },
           "to": {
+            "maxItems": 100,
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/EmailAddressDto"
@@ -24931,6 +27092,7 @@
             "type": "string"
           },
           "recipients": {
+            "maxItems": 100,
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/EmailAddressDto"
@@ -25131,6 +27293,696 @@
           "data"
         ]
       },
+      "ExternalHelpdeskDeskV1Dto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "id",
+          "key",
+          "name",
+          "description"
+        ]
+      },
+      "DataArrayOfExternalHelpdeskDeskV1Dto": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExternalHelpdeskDeskV1Dto"
+            }
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "ExternalHelpdeskTicketDeskV1Dto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ]
+      },
+      "ExternalHelpdeskTicketRequesterV1Dto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "email",
+          "name"
+        ]
+      },
+      "ExternalHelpdeskTicketV1Dto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "reference": {
+            "type": "string",
+            "example": "IT-42"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "priority": {
+            "enum": [
+              "LOW",
+              "NORMAL",
+              "HIGH",
+              "URGENT"
+            ],
+            "type": "string"
+          },
+          "statusCategory": {
+            "enum": [
+              "NEW",
+              "OPEN",
+              "WAITING_ON_REQUESTER",
+              "ON_HOLD",
+              "SOLVED",
+              "CLOSED"
+            ],
+            "type": "string"
+          },
+          "channel": {
+            "enum": [
+              "IN_APP",
+              "WEB_FORM",
+              "PORTAL",
+              "EMAIL",
+              "BUG_REPORT",
+              "API",
+              "AUTOMATION"
+            ],
+            "type": "string",
+            "description": "Kanał, którym wpłynęło zgłoszenie."
+          },
+          "typeKey": {
+            "type": "string",
+            "nullable": true
+          },
+          "desk": {
+            "$ref": "#/components/schemas/ExternalHelpdeskTicketDeskV1Dto"
+          },
+          "requester": {
+            "$ref": "#/components/schemas/ExternalHelpdeskTicketRequesterV1Dto"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "solvedAt": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time"
+          },
+          "closedAt": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "reference",
+          "subject",
+          "priority",
+          "statusCategory",
+          "channel",
+          "typeKey",
+          "desk",
+          "requester",
+          "createdAt",
+          "updatedAt",
+          "solvedAt",
+          "closedAt"
+        ]
+      },
+      "ListOfExternalHelpdeskTicketV1Dto": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExternalHelpdeskTicketV1Dto"
+            }
+          },
+          "meta": {
+            "$ref": "#/components/schemas/PaginationMetaDto"
+          }
+        },
+        "required": [
+          "data",
+          "meta"
+        ]
+      },
+      "ExternalHelpdeskRequesterV1InputDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "maxLength": 320,
+            "format": "email",
+            "description": "Adres e-mail zgłaszającego; według niego kontakt helpdesku jest wyszukiwany lub tworzony."
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Nazwa zgłaszającego, używana, gdy kontakt jeszcze jej nie ma."
+          }
+        },
+        "required": [
+          "email"
+        ]
+      },
+      "CreateExternalHelpdeskTicketV1Dto": {
+        "type": "object",
+        "properties": {
+          "deskId": {
+            "type": "string",
+            "description": "Biurko z listy biurek (udostępnione firmie, aktywne)."
+          },
+          "subject": {
+            "type": "string",
+            "maxLength": 250
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 50000,
+            "description": "Zwykły tekst; jeden akapit na linię."
+          },
+          "priority": {
+            "enum": [
+              "LOW",
+              "NORMAL",
+              "HIGH",
+              "URGENT"
+            ],
+            "type": "string",
+            "description": "Domyślnie: domyślny priorytet biurka."
+          },
+          "typeKey": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "Klucz typu zgłoszenia biurka; domyślnie: typ biurka."
+          },
+          "requester": {
+            "$ref": "#/components/schemas/ExternalHelpdeskRequesterV1InputDto"
+          },
+          "clientMutationId": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "Klucz ponowienia klienta: powtórzone żądanie z tym samym kluczem i treścią zwraca pierwszy wynik; ten sam klucz z inną treścią daje 409."
+          }
+        },
+        "required": [
+          "deskId",
+          "subject",
+          "requester"
+        ]
+      },
+      "DataOfExternalHelpdeskTicketV1Dto": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/ExternalHelpdeskTicketV1Dto"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "ExternalHelpdeskMessageV1Dto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "side": {
+            "enum": [
+              "REQUESTER",
+              "AGENT"
+            ],
+            "type": "string"
+          },
+          "channel": {
+            "enum": [
+              "IN_APP",
+              "WEB_FORM",
+              "PORTAL",
+              "EMAIL",
+              "BUG_REPORT",
+              "API",
+              "AUTOMATION"
+            ],
+            "type": "string",
+            "description": "Kanał, którym wpłynęła wiadomość."
+          },
+          "authorName": {
+            "type": "string",
+            "description": "Nazwa autora widoczna dla zgłaszającego; odpowiedzi agentów mają postać „<imię> z <biurko>”."
+          },
+          "text": {
+            "type": "string",
+            "description": "Wiadomość jako zwykły tekst."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "side",
+          "channel",
+          "authorName",
+          "text",
+          "createdAt"
+        ]
+      },
+      "ExternalHelpdeskMessagesMetaV1Dto": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "number"
+          },
+          "nextCursor": {
+            "type": "string",
+            "nullable": true,
+            "description": "Przekaż jako `cursor` po następną stronę; null na ostatniej stronie."
+          }
+        },
+        "required": [
+          "limit",
+          "nextCursor"
+        ]
+      },
+      "ExternalHelpdeskMessageListV1Dto": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExternalHelpdeskMessageV1Dto"
+            }
+          },
+          "meta": {
+            "$ref": "#/components/schemas/ExternalHelpdeskMessagesMetaV1Dto"
+          }
+        },
+        "required": [
+          "data",
+          "meta"
+        ]
+      },
+      "CreateExternalHelpdeskMessageV1Dto": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 50000,
+            "description": "Zwykły tekst; jeden akapit na linię."
+          },
+          "clientMutationId": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "Klucz ponowienia klienta: powtórzone żądanie z tym samym kluczem i treścią zwraca pierwszy wynik; ten sam klucz z inną treścią daje 409."
+          }
+        },
+        "required": [
+          "text"
+        ]
+      },
+      "ExternalHelpdeskFollowUpV1Dto": {
+        "type": "object",
+        "properties": {
+          "ticketId": {
+            "type": "string"
+          },
+          "reference": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ticketId",
+          "reference"
+        ]
+      },
+      "ExternalHelpdeskMessageResultV1Dto": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "nullable": true,
+            "description": "Dodana wiadomość; null, gdy utworzono zgłoszenie kontynuacji.",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ExternalHelpdeskMessageV1Dto"
+              }
+            ]
+          },
+          "followUp": {
+            "nullable": true,
+            "description": "Ustawione, gdy zgłoszenie było zamknięte (lub rozwiązane po oknie ponownego otwarcia): wiadomość otworzyła zamiast tego to powiązane zgłoszenie kontynuacji.",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ExternalHelpdeskFollowUpV1Dto"
+              }
+            ]
+          }
+        },
+        "required": [
+          "message",
+          "followUp"
+        ]
+      },
+      "DataOfExternalHelpdeskMessageResultV1Dto": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/ExternalHelpdeskMessageResultV1Dto"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "ExternalPortalStatusV1": {
+        "type": "string",
+        "enum": [
+          "DRAFT",
+          "ACTIVE",
+          "DISABLED"
+        ]
+      },
+      "ExternalPortalRoleV1Dto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "isDefault": {
+            "type": "boolean",
+            "description": "Rola, którą otrzymuje nowy użytkownik portalu, gdy nie podano roleId."
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "isDefault"
+        ]
+      },
+      "ExternalPortalV1Dto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string",
+            "description": "Segment adresu portalu."
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ExternalPortalStatusV1"
+              }
+            ]
+          },
+          "roles": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExternalPortalRoleV1Dto"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "slug",
+          "status",
+          "roles"
+        ]
+      },
+      "DataArrayOfExternalPortalV1Dto": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExternalPortalV1Dto"
+            }
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "ExternalPortalUserStatusV1": {
+        "type": "string",
+        "enum": [
+          "INVITED",
+          "ACTIVE",
+          "DISABLED"
+        ],
+        "description": "INVITED: nigdy się nie zalogował. ACTIVE: zalogował się co najmniej raz. DISABLED: dostęp wyłączony."
+      },
+      "ExternalPortalUserSourceV1": {
+        "type": "string",
+        "enum": [
+          "MANUAL",
+          "RULE",
+          "API",
+          "HELPDESK"
+        ],
+        "description": "Jak dodano użytkownika portalu."
+      },
+      "ExternalPortalUserV1Dto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Identyfikator członkostwa w portalu."
+          },
+          "portalId": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "firstName": {
+            "type": "string"
+          },
+          "lastName": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string",
+            "nullable": true
+          },
+          "roleId": {
+            "type": "string"
+          },
+          "roleName": {
+            "type": "string"
+          },
+          "status": {
+            "description": "INVITED: nigdy się nie zalogował. ACTIVE: zalogował się co najmniej raz. DISABLED: dostęp wyłączony.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ExternalPortalUserStatusV1"
+              }
+            ]
+          },
+          "source": {
+            "description": "Jak dodano użytkownika portalu.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ExternalPortalUserSourceV1"
+              }
+            ]
+          },
+          "lastSeenAt": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "portalId",
+          "userId",
+          "email",
+          "firstName",
+          "lastName",
+          "phone",
+          "roleId",
+          "roleName",
+          "status",
+          "source",
+          "lastSeenAt",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "ListOfExternalPortalUserV1Dto": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExternalPortalUserV1Dto"
+            }
+          },
+          "meta": {
+            "$ref": "#/components/schemas/PaginationMetaDto"
+          }
+        },
+        "required": [
+          "data",
+          "meta"
+        ]
+      },
+      "CreateExternalPortalUserV1Dto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "maxLength": 254,
+            "format": "email",
+            "description": "Porównywany bez rozróżniania wielkości liter. Adres, który ma już konto, zostaje do niego dołączony bez zmian; odpowiedź jest w obu przypadkach taka sama."
+          },
+          "firstName": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "lastName": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "phone": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "roleId": {
+            "type": "string",
+            "description": "Jedna z ról portalu; pominięcie oznacza rolę domyślną portalu."
+          },
+          "notify": {
+            "type": "boolean",
+            "default": true,
+            "description": "Wyślij użytkownikowi e-mailem link do strony logowania portalu. Nic nie jest wysyłane, dopóki portal nie jest ACTIVE."
+          },
+          "language": {
+            "enum": [
+              "en",
+              "pl"
+            ],
+            "type": "string",
+            "description": "Język nowego konta i jego wiadomości e-mail. Istniejące konto zachowuje swój język."
+          }
+        },
+        "required": [
+          "email",
+          "firstName",
+          "lastName"
+        ]
+      },
+      "DataOfExternalPortalUserV1Dto": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/ExternalPortalUserV1Dto"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "UpdateExternalPortalUserV1Dto": {
+        "type": "object",
+        "properties": {
+          "firstName": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "lastName": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "phone": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 40,
+            "description": "null usuwa numer telefonu."
+          },
+          "roleId": {
+            "type": "string",
+            "description": "Jedna z ról portalu."
+          },
+          "status": {
+            "enum": [
+              "ACTIVE",
+              "DISABLED"
+            ],
+            "type": "string",
+            "description": "DISABLED wyłącza dostęp do portalu. ACTIVE włącza go ponownie: użytkownik, który nigdy się nie zalogował, wraca do INVITED."
+          }
+        }
+      },
       "ManualInvocationContextRefDto": {
         "type": "object",
         "properties": {
@@ -25141,6 +27993,8 @@
               "SALES_INVOICE",
               "COST_INVOICE",
               "BUDGET",
+              "HELPDESK_TICKET",
+              "HELPDESK_TICKET_REQUESTER",
               "ORGANIZATION",
               "USER",
               "CUSTOM_PAGE"
@@ -25180,6 +28034,70 @@
             "description": "Dane wejściowe dostępne w kontekście reguły jako trigger.data."
           }
         }
+      },
+      "RuleDependencyIssueDto": {
+        "type": "object",
+        "properties": {
+          "stepId": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "reference": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "reference"
+        ]
+      },
+      "RuleQuarantineErrorMetaDto": {
+        "type": "object",
+        "properties": {
+          "missing": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RuleDependencyIssueDto"
+            }
+          }
+        },
+        "required": [
+          "missing"
+        ]
+      },
+      "RuleQuarantineErrorDetailDto": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "rule_quarantined"
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/RuleQuarantineErrorMetaDto"
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ]
+      },
+      "RuleQuarantineErrorDto": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/RuleQuarantineErrorDetailDto"
+          }
+        },
+        "required": [
+          "error"
+        ]
       },
       "ManualRuleRuntimeDescriptorDto": {
         "type": "object",

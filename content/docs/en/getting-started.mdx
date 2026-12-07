@@ -46,24 +46,35 @@ The token list shows when each token was last used and when it expires. **Edit t
 
 The API base URL is your Opero web app address followed by `/api`, for example `https://opero.kodasoft.pl/api` in Opero cloud or `https://<your Opero address>/api` on a self-hosted installation. The **Company API tokens** page shows it in the **Connection details** card as **REST API base URL**, with a copy button.
 
-Use it as the prefix for every API path:
+Use it as the prefix for every API path: `https://opero.kodasoft.pl/api` + `/v1/ping` = `https://opero.kodasoft.pl/api/v1/ping`.
 
-```txt
-{API_BASE_URL}/v1/ping
-```
-
-Replace `{API_BASE_URL}` with the REST API base URL shown on the Company API tokens page.
+The **API documentation** card on the same page has an **Open documentation** button that opens these docs.
 
 ## First request
 
-Use the ping endpoint to confirm that the base URL and token are valid:
+Use the ping endpoint to confirm that the base URL and token are valid. Put your REST API base URL and token in two shell variables, then send the request:
 
 ```bash
-curl "{API_BASE_URL}/v1/ping" \
-  -H "Authorization: Bearer ek_..."
+OPERO_API_URL="https://opero.kodasoft.pl/api"
+OPERO_API_TOKEN="ek_..."
+
+curl "$OPERO_API_URL/v1/ping" \
+  -H "Authorization: Bearer $OPERO_API_TOKEN"
 ```
 
-If the request succeeds, your token can authenticate against the API. The response names the token, the organization and the company the token belongs to. A missing or invalid token gets `401`.
+A valid token gets `200` with the IDs of the token, the organization and the company it belongs to:
+
+```json
+{
+  "data": {
+    "apiTokenId": "...",
+    "organizationId": "...",
+    "companyId": "..."
+  }
+}
+```
+
+A missing, invalid, expired or revoked token gets `401`. [Authentication](/docs/en/api/authentication) lists the errors and what a token can access.
 
 ## API Reference
 
@@ -74,3 +85,10 @@ Use the [Opero API reference](/docs/en/api) when you want to check available API
 Open the [Opero API reference](/docs/en/api) to inspect available endpoints and execute requests from the playground.
 
 To manage tokens later, connect an AI assistant or review connected apps, see [API tokens and connected apps](/docs/en/opero/10-integracje/tokeny-api-i-aplikacje).
+
+## Related
+
+- [Authentication](/docs/en/api/authentication)
+- [API tokens and connected apps](/docs/en/opero/10-integracje/tokeny-api-i-aplikacje)
+- [Open API](/docs/en/api/open-api)
+- [Language](/docs/en/api/language)

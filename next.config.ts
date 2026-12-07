@@ -143,6 +143,17 @@ const nextConfig: NextConfig = {
         destination: "/docs/:locale/api/:path*",
         permanent: true,
       },
+      // Opero's "Open documentation" button (company API tokens page) links to /en/docs.
+      {
+        source: "/:locale(en|pl)/docs",
+        destination: "/docs/:locale",
+        permanent: true,
+      },
+      {
+        source: "/:locale(en|pl)/docs/:path*",
+        destination: "/docs/:locale/:path*",
+        permanent: true,
+      },
       ...movedGuideRedirects(),
       // The Extensions docs moved into the developer portal (D16), except the section's index and its
       // "Use extensions" pages, which stayed in the product docs at /docs/:locale/extensions.

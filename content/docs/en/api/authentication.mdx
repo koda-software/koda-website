@@ -1,25 +1,73 @@
 ---
 title: Authentication
-description: "Authenticate Opero API requests with ek_ bearer tokens in the Authorization header: organization and company token scopes, and the API playground."
+description: "Authenticate Opero API requests with a company API token (ek_ prefix) sent as Authorization: Bearer: where the token comes from, what it can access, how to check it with /v1/ping, and the 401, 403 and 429 errors."
 ---
 
-Opero API requests are authenticated with API tokens. Tokens use the `ek_` prefix and must be sent in the `Authorization` header.
+Every Opero API request, except the [health check](/docs/en/api/health/liveness-and-database-health-check), is authenticated with a company API token. Tokens start with `ek_` and are sent in the `Authorization` header with the `Bearer` scheme.
 
 ```txt
 Authorization: Bearer ek_...
 ```
 
-## Token scope
+## Where tokens come from
 
-Create and manage API tokens from the Opero application. Treat each token like a password and rotate it if it is exposed.
+You create tokens in Opero on the **Company API tokens** page: user menu → **Company settings** → **Company API tokens** → **Open settings** (`/dashboard/<company>/settings/api-tokens`). Creating, editing and revoking tokens needs the `company.apiTokens.update` permission in that company. [API tokens and connected apps](/docs/en/opero/10-integracje/tokeny-api-i-aplikacje) walks through the page, and [Getting Started](/docs/en/getting-started) takes you from a new token to a first request.
 
-Opero has two API token scopes:
+The token is shown only once, when you create it. Treat it like a password: keep it out of source code and browser code, and revoke it on the **Company API tokens** page if it is exposed.
 
-- Organization tokens are for organization-level configuration and reporting APIs.
-- Company tokens are for operational APIs tied to one company.
+## What a token can access
 
-The token scope is selected when the token is created and is not changed afterwards. Use the narrowest scope that fits the integration.
+- **One company.** A token is created in one company and works only with that company's data, inside the company's organization.
+- **The permissions you choose.** When you create the token you choose its permissions (at least one). An endpoint that needs a permission the token does not have answers `403`. Change the permissions with **Edit token**.
+- **While it is valid.** A token stops working when it expires (**Expires in days**, unless you chose **Never expires**), when it is revoked, when the member who created it is deactivated, or when its company is no longer active. Requests with such a token get `401`.
+
+## Check a token
+
+`GET /v1/ping` checks that the base URL and the token work. It needs no permission beyond a valid token.
+
+```bash
+curl "https://opero.kodasoft.pl/api/v1/ping" \
+  -H "Authorization: Bearer ek_..."
+```
+
+On self-hosted Opero, replace `https://opero.kodasoft.pl/api` with the **REST API base URL** shown on the **Company API tokens** page. A valid token gets `200` with the IDs of the token, its organization and its company:
+
+```json
+{
+  "data": {
+    "apiTokenId": "...",
+    "organizationId": "...",
+    "companyId": "..."
+  }
+}
+```
+
+## Errors
+
+Errors have the same shape on every endpoint: an `error` object with a machine-readable `code` and a `message`.
+
+```json
+{
+  "error": {
+    "code": "UNAUTHORIZED",
+    "message": "..."
+  }
+}
+```
+
+| Status | When |
+| --- | --- |
+| `401` | The `Authorization` header is missing, is not `Bearer`, or the token is unknown, expired or revoked, or its company is no longer active. |
+| `403` | The token is valid but lacks the permission the endpoint needs, or the organization's licence does not include API access (code `license_restricted`). |
+| `429` | Too many requests in a short time. Wait and retry. |
 
 ## API playground
 
-The API reference includes an interactive playground. Paste the token into the bearer authentication field before executing requests.
+Each operation in the [API reference](/docs/en/api) has an interactive playground. Paste the token into its bearer authentication field before sending a request. The playground sends real requests to the base URL shown on the page, with the token's permissions.
+
+## Related
+
+- [Getting Started](/docs/en/getting-started)
+- [API tokens and connected apps](/docs/en/opero/10-integracje/tokeny-api-i-aplikacje)
+- [Open API](/docs/en/api/open-api)
+- [Language](/docs/en/api/language)

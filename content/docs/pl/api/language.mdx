@@ -17,3 +17,16 @@ Obsługiwane języki:
 - `pl`
 
 Gdy wybrany język jest obsługiwany, API zwraca zlokalizowaną treść tam, gdzie dany endpoint ją udostępnia. Jeśli nagłówek zostanie pominięty albo język nie jest obsługiwany, używany jest angielski.
+
+Dodaj nagłówek do dowolnego zapytania, na przykład:
+
+```bash
+curl "https://opero.kodasoft.pl/api/v1/dictionaries" \
+  -H "Authorization: Bearer ek_..." \
+  -H "Accept-Language: pl"
+```
+
+## Powiązane [#related]
+
+- [Uwierzytelnianie](/docs/pl/api/authentication)
+- [Pierwsze kroki](/docs/pl/getting-started)

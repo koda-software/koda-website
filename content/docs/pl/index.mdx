@@ -7,17 +7,20 @@ Opero to przestrzeń robocza do zarządzania operacjami biznesowymi, zespołem, 
 
 Ta dokumentacja jest przeznaczona dla zespołów, które chcą połączyć Opero z własnymi systemami. Opero API pozwala aplikacjom pracować z wybranymi zasobami Opero przez uwierzytelniane tokenem zapytania HTTP.
 
-## Co możesz integrować
+## Co możesz integrować [#what-you-can-integrate]
 
-Pierwszy zakres API obejmuje dane operacyjne przydatne w integracjach:
+Z tokenem API firmy API pracuje na danych tej firmy:
 
-- kontrahentów, dostawców i klientów
-- słowniki oraz dane referencyjne
-- pozycje katalogu usług
-- sprawdzanie uwierzytelniania tokenem API
-- sprawdzanie zdrowia i dostępności API
+- kontrahenci, pozycje katalogu usług, pliki, załączniki i komentarze
+- moduły własne, ich obiekty i rekordy oraz formularze
+- zapisane zapytania, reguły i procesy (uruchamianie instancji, przejścia, praca z zadaniami)
+- konta e-mail, wątki i wersje robocze, zgłoszenia helpdesku i użytkownicy portali
+- słowniki i dane referencyjne, takie jak waluty i języki
+- sprawdzanie tokenu (`/v1/ping`) i stanu API (`/v1/health`)
 
-## Zacznij tutaj
+Opis [Opero API](/docs/pl/api) zawiera wszystkie operacje.
+
+## Zacznij tutaj [#start-here]
 
 Czytaj dokumentację w tej kolejności:
 

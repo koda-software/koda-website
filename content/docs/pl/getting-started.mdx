@@ -31,7 +31,7 @@ Otwórz menu użytkownika (awatar w prawym górnym rogu) → **Ustawienia firmy*
 <Step>
 ### Utwórz token [#create-the-token]
 
-Kliknij **Utwórz token**, wpisz **Nazwę tokenu**, wybierz jego uprawnienia (co najmniej jedno) i ustaw **Wygasa za dni** albo wybierz **Nigdy nie wygasa**.
+Kliknij **Utwórz token**, wypełnij pole **Nazwa tokenu**, wybierz jego uprawnienia (co najmniej jedno) i ustaw **Wygasa za dni** albo wybierz **Nigdy nie wygasa**.
 </Step>
 <Step>
 ### Skopiuj go [#copy-it]
@@ -46,24 +46,35 @@ Lista tokenów pokazuje, kiedy każdy token był ostatnio użyty i kiedy wygaśn
 
 Adres bazowy API to adres aplikacji webowej Opero z dopiskiem `/api`, na przykład `https://opero.kodasoft.pl/api` w Opero w chmurze lub `https://<adres Twojego Opero>/api` w instalacji własnej. Strona **Tokeny API firmy** pokazuje go na karcie **Dane połączenia** jako **Adres bazowy REST API**, z przyciskiem kopiowania.
 
-Używaj go jako prefiksu dla każdej ścieżki API:
+Używaj go jako prefiksu dla każdej ścieżki API: `https://opero.kodasoft.pl/api` + `/v1/ping` = `https://opero.kodasoft.pl/api/v1/ping`.
 
-```txt
-{API_BASE_URL}/v1/ping
-```
-
-Zastąp `{API_BASE_URL}` adresem bazowym REST API pokazanym na stronie Tokeny API firmy.
+Karta **Dokumentacja API** na tej samej stronie ma przycisk **Otwórz dokumentację**, który otwiera tę dokumentację.
 
 ## Pierwsze zapytanie [#first-request]
 
-Użyj endpointu ping, aby sprawdzić, czy adres bazowy i token są poprawne:
+Użyj endpointu ping, aby sprawdzić, czy adres bazowy i token są poprawne. Wpisz adres bazowy REST API i token do dwóch zmiennych powłoki, a potem wyślij zapytanie:
 
 ```bash
-curl "{API_BASE_URL}/v1/ping" \
-  -H "Authorization: Bearer ek_..."
+OPERO_API_URL="https://opero.kodasoft.pl/api"
+OPERO_API_TOKEN="ek_..."
+
+curl "$OPERO_API_URL/v1/ping" \
+  -H "Authorization: Bearer $OPERO_API_TOKEN"
 ```
 
-Jeśli zapytanie się powiedzie, token poprawnie uwierzytelnia się w API. Odpowiedź podaje token oraz organizację i firmę, do których token należy. Brakujący lub błędny token dostaje `401`.
+Ważny token dostaje `200` z identyfikatorami tokenu oraz organizacji i firmy, do których należy:
+
+```json
+{
+  "data": {
+    "apiTokenId": "...",
+    "organizationId": "...",
+    "companyId": "..."
+  }
+}
+```
+
+Brakujący, błędny, wygasły lub unieważniony token dostaje `401`. [Uwierzytelnianie](/docs/pl/api/authentication) opisuje błędy i to, do czego token ma dostęp.
 
 ## Opis API [#api-reference]
 
@@ -74,3 +85,10 @@ Użyj [opisu Opero API](/docs/pl/api), gdy chcesz sprawdzić dostępne operacje 
 Przejdź do [opisu Opero API](/docs/pl/api), aby sprawdzić dostępne endpointy i wykonać zapytania z poziomu playgroundu.
 
 Zarządzanie tokenami, podłączenie asystenta AI i przegląd połączonych aplikacji opisuje strona [Tokeny API i połączone aplikacje](/docs/pl/opero/10-integracje/tokeny-api-i-aplikacje).
+
+## Powiązane [#related]
+
+- [Uwierzytelnianie](/docs/pl/api/authentication)
+- [Tokeny API i połączone aplikacje](/docs/pl/opero/10-integracje/tokeny-api-i-aplikacje)
+- [Open API](/docs/pl/api/open-api)
+- [Język](/docs/pl/api/language)

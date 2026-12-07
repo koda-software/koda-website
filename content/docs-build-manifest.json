@@ -2,17 +2,17 @@
   "formatVersion": 1,
   "fetchedAt": "2026-10-02T00:24:28.244Z",
   "sourceRevision": "fed9eaca844d44382bc0602ad73c5ef1c8683d28",
-  "contentHash": "42d6d4d26fc4448cfc89b0ff715c6fb8e8e78a609a350b60e43fcdc3adc62576",
+  "contentHash": "09f21daf007fad6bbd76be378a8f8233a6cc9d55d60cdf5e9969dd8554c178ab",
   "counts": {
     "en": {
-      "pages": 244,
+      "pages": 255,
       "operoPages": 102,
-      "apiOperations": 114
+      "apiOperations": 125
     },
     "pl": {
-      "pages": 244,
+      "pages": 255,
       "operoPages": 102,
-      "apiOperations": 114
+      "apiOperations": 125
     }
   },
   "urls": [
@@ -24,6 +24,7 @@
     "/docs/en/api/companies/delete-companies-companyid-email-threads-threadid-links-linkid",
     "/docs/en/api/companies/delete-companies-companyid-entity-attachments-id",
     "/docs/en/api/companies/delete-companies-companyid-entity-comments-comments-id",
+    "/docs/en/api/companies/delete-companies-companyid-portals-portalid-users-membershipid",
     "/docs/en/api/companies/get-companies-companyid-contractors",
     "/docs/en/api/companies/get-companies-companyid-contractors-id",
     "/docs/en/api/companies/get-companies-companyid-contractors-id-presentation",
@@ -47,7 +48,12 @@
     "/docs/en/api/companies/get-companies-companyid-files-id-download",
     "/docs/en/api/companies/get-companies-companyid-forms-formid-relation-tables-relationfieldkey-target-layout",
     "/docs/en/api/companies/get-companies-companyid-forms-formid-render",
-    "/docs/en/api/companies/get-companies-companyid-pages-slug",
+    "/docs/en/api/companies/get-companies-companyid-helpdesk-desks",
+    "/docs/en/api/companies/get-companies-companyid-helpdesk-tickets",
+    "/docs/en/api/companies/get-companies-companyid-helpdesk-tickets-ticketid",
+    "/docs/en/api/companies/get-companies-companyid-helpdesk-tickets-ticketid-messages",
+    "/docs/en/api/companies/get-companies-companyid-portals",
+    "/docs/en/api/companies/get-companies-companyid-portals-portalid-users",
     "/docs/en/api/companies/get-companies-companyid-sales-invoices-id-presentation",
     "/docs/en/api/companies/get-companies-companyid-service-catalog-items",
     "/docs/en/api/companies/get-companies-companyid-service-catalog-items-id",
@@ -57,7 +63,9 @@
     "/docs/en/api/companies/patch-companies-companyid-email-messages-messageid",
     "/docs/en/api/companies/patch-companies-companyid-entity-attachments-id",
     "/docs/en/api/companies/patch-companies-companyid-entity-comments-comments-id",
+    "/docs/en/api/companies/patch-companies-companyid-forms-formid-record",
     "/docs/en/api/companies/patch-companies-companyid-forms-formid-records-recordid",
+    "/docs/en/api/companies/patch-companies-companyid-portals-portalid-users-membershipid",
     "/docs/en/api/companies/patch-companies-companyid-service-catalog-items-id",
     "/docs/en/api/companies/patch-companies-companyid-service-catalog-items-id-archive",
     "/docs/en/api/companies/patch-companies-companyid-service-catalog-items-id-restore",
@@ -81,6 +89,9 @@
     "/docs/en/api/companies/post-companies-companyid-forms-formid-records-recordid-relation-tables-relationfieldkey-query",
     "/docs/en/api/companies/post-companies-companyid-forms-formid-relation-tables-table-layout",
     "/docs/en/api/companies/post-companies-companyid-forms-formid-runtime-data",
+    "/docs/en/api/companies/post-companies-companyid-helpdesk-tickets",
+    "/docs/en/api/companies/post-companies-companyid-helpdesk-tickets-ticketid-messages",
+    "/docs/en/api/companies/post-companies-companyid-portals-portalid-users",
     "/docs/en/api/companies/post-companies-companyid-sales-invoices-id-presentation-runtime-data",
     "/docs/en/api/companies/post-companies-companyid-service-catalog-items",
     "/docs/en/api/custom-modules/get-custom-module",
@@ -268,6 +279,7 @@
     "/docs/pl/api/companies/delete-companies-companyid-email-threads-threadid-links-linkid",
     "/docs/pl/api/companies/delete-companies-companyid-entity-attachments-id",
     "/docs/pl/api/companies/delete-companies-companyid-entity-comments-comments-id",
+    "/docs/pl/api/companies/delete-companies-companyid-portals-portalid-users-membershipid",
     "/docs/pl/api/companies/get-companies-companyid-contractors",
     "/docs/pl/api/companies/get-companies-companyid-contractors-id",
     "/docs/pl/api/companies/get-companies-companyid-contractors-id-presentation",
@@ -291,7 +303,12 @@
     "/docs/pl/api/companies/get-companies-companyid-files-id-download",
     "/docs/pl/api/companies/get-companies-companyid-forms-formid-relation-tables-relationfieldkey-target-layout",
     "/docs/pl/api/companies/get-companies-companyid-forms-formid-render",
-    "/docs/pl/api/companies/get-companies-companyid-pages-slug",
+    "/docs/pl/api/companies/get-companies-companyid-helpdesk-desks",
+    "/docs/pl/api/companies/get-companies-companyid-helpdesk-tickets",
+    "/docs/pl/api/companies/get-companies-companyid-helpdesk-tickets-ticketid",
+    "/docs/pl/api/companies/get-companies-companyid-helpdesk-tickets-ticketid-messages",
+    "/docs/pl/api/companies/get-companies-companyid-portals",
+    "/docs/pl/api/companies/get-companies-companyid-portals-portalid-users",
     "/docs/pl/api/companies/get-companies-companyid-sales-invoices-id-presentation",
     "/docs/pl/api/companies/get-companies-companyid-service-catalog-items",
     "/docs/pl/api/companies/get-companies-companyid-service-catalog-items-id",
@@ -301,7 +318,9 @@
     "/docs/pl/api/companies/patch-companies-companyid-email-messages-messageid",
     "/docs/pl/api/companies/patch-companies-companyid-entity-attachments-id",
     "/docs/pl/api/companies/patch-companies-companyid-entity-comments-comments-id",
+    "/docs/pl/api/companies/patch-companies-companyid-forms-formid-record",
     "/docs/pl/api/companies/patch-companies-companyid-forms-formid-records-recordid",
+    "/docs/pl/api/companies/patch-companies-companyid-portals-portalid-users-membershipid",
     "/docs/pl/api/companies/patch-companies-companyid-service-catalog-items-id",
     "/docs/pl/api/companies/patch-companies-companyid-service-catalog-items-id-archive",
     "/docs/pl/api/companies/patch-companies-companyid-service-catalog-items-id-restore",
@@ -325,6 +344,9 @@
     "/docs/pl/api/companies/post-companies-companyid-forms-formid-records-recordid-relation-tables-relationfieldkey-query",
     "/docs/pl/api/companies/post-companies-companyid-forms-formid-relation-tables-table-layout",
     "/docs/pl/api/companies/post-companies-companyid-forms-formid-runtime-data",
+    "/docs/pl/api/companies/post-companies-companyid-helpdesk-tickets",
+    "/docs/pl/api/companies/post-companies-companyid-helpdesk-tickets-ticketid-messages",
+    "/docs/pl/api/companies/post-companies-companyid-portals-portalid-users",
     "/docs/pl/api/companies/post-companies-companyid-sales-invoices-id-presentation-runtime-data",
     "/docs/pl/api/companies/post-companies-companyid-service-catalog-items",
     "/docs/pl/api/custom-modules/get-custom-module",
@@ -507,7 +529,7 @@
   ],
   "files": {
     "content/docs/en/api/authentication.mdx": {
-      "sha256": "0b78d4ce3eb33e8812775b7c3dab415de83e9e443b11f54e23493beefef3f557",
+      "sha256": "a3892a051d901e417c5417296f46adb36f00c3f1023b7ab7b223abe2e9560ea3",
       "owner": "manual"
     },
     "content/docs/en/api/companies/delete-companies-companyid-contractors-id.mdx": {
@@ -528,6 +550,10 @@
     },
     "content/docs/en/api/companies/delete-companies-companyid-entity-comments-comments-id.mdx": {
       "sha256": "71ebaccbb830e05f6efd56e883e2c8b495a251046076f3ffdace0402a400580c",
+      "owner": "generated"
+    },
+    "content/docs/en/api/companies/delete-companies-companyid-portals-portalid-users-membershipid.mdx": {
+      "sha256": "f546d5e694e9be716eccffbd3126b401b0c55707e4c58f7d8d633eaf302c4422",
       "owner": "generated"
     },
     "content/docs/en/api/companies/get-companies-companyid-contractors-id-presentation.mdx": {
@@ -622,8 +648,28 @@
       "sha256": "56058bdbb18eabd4e8012f6cd639dc3a46c1fd9e76c462b7059a4676329259d4",
       "owner": "generated"
     },
-    "content/docs/en/api/companies/get-companies-companyid-pages-slug.mdx": {
-      "sha256": "30edfe20c01ba6aaba6c8a62bf59cb6f25a4cd884a72545b859f596851c48700",
+    "content/docs/en/api/companies/get-companies-companyid-helpdesk-desks.mdx": {
+      "sha256": "917f3f8af5bda84720eb79ee93430af886c871380317b2787dfa9ab960c81cdd",
+      "owner": "generated"
+    },
+    "content/docs/en/api/companies/get-companies-companyid-helpdesk-tickets-ticketid-messages.mdx": {
+      "sha256": "5f23bb35a31cc5ed6fa2c366e179f8eb0979eb32910a1c5e20719a7ab700efe8",
+      "owner": "generated"
+    },
+    "content/docs/en/api/companies/get-companies-companyid-helpdesk-tickets-ticketid.mdx": {
+      "sha256": "c6d75e806d28b0ab38b202183c80262377156be653e2744356b7c57407723877",
+      "owner": "generated"
+    },
+    "content/docs/en/api/companies/get-companies-companyid-helpdesk-tickets.mdx": {
+      "sha256": "d4ab4f77c948433e9f27e3eeb0b60729bbf84bbda19806bd2dcc5eb685d36b9c",
+      "owner": "generated"
+    },
+    "content/docs/en/api/companies/get-companies-companyid-portals-portalid-users.mdx": {
+      "sha256": "a629ef36f8d6b81cc48bfb33266f5663449a9fa18deca23b8a0681ef81900741",
+      "owner": "generated"
+    },
+    "content/docs/en/api/companies/get-companies-companyid-portals.mdx": {
+      "sha256": "a72b21830f8645c1eb4eb31ed715b96ce99cf83e5f5d303dc6a0d7c4075b70ba",
       "owner": "generated"
     },
     "content/docs/en/api/companies/get-companies-companyid-sales-invoices-id-presentation.mdx": {
@@ -639,7 +685,7 @@
       "owner": "generated"
     },
     "content/docs/en/api/companies/meta.json": {
-      "sha256": "1e52ef2c549ef0bb314044cb8770560ce90c506df2bc570ba4fc29fc4332208f",
+      "sha256": "ff47de752c69d1d0ae1e2d7b8a0ececfbf5bce07f1f8fce1bba744192d2199ff",
       "owner": "generated"
     },
     "content/docs/en/api/companies/patch-companies-companyid-contractors-id-status.mdx": {
@@ -666,8 +712,16 @@
       "sha256": "e6edbc411c6ac114df266c36dcb9113dff5f814cad56baa53d2b30aa89311057",
       "owner": "generated"
     },
+    "content/docs/en/api/companies/patch-companies-companyid-forms-formid-record.mdx": {
+      "sha256": "7f6e7c300e3acc2652087d7572daa977cf9a769264ec277c86fcb6e1d2ef1747",
+      "owner": "generated"
+    },
     "content/docs/en/api/companies/patch-companies-companyid-forms-formid-records-recordid.mdx": {
       "sha256": "776d03dacf0613b1b8cf34c5ba0c215c7a0ff8c84ff578d39c4ddfdf6e2a06f3",
+      "owner": "generated"
+    },
+    "content/docs/en/api/companies/patch-companies-companyid-portals-portalid-users-membershipid.mdx": {
+      "sha256": "eed4a6c4c11156447deec6774dad5ca392070c0478aa1344c486856a94f26e28",
       "owner": "generated"
     },
     "content/docs/en/api/companies/patch-companies-companyid-service-catalog-items-id-archive.mdx": {
@@ -762,6 +816,18 @@
       "sha256": "ab51ac3418bf6040a00285723d8cd8f1a64a92ac6c18278580ceb27c84824909",
       "owner": "generated"
     },
+    "content/docs/en/api/companies/post-companies-companyid-helpdesk-tickets-ticketid-messages.mdx": {
+      "sha256": "b1854d276e3c10d09e43cc1546bfd3e199f4f49277af2dc342d0e8e4dd891b77",
+      "owner": "generated"
+    },
+    "content/docs/en/api/companies/post-companies-companyid-helpdesk-tickets.mdx": {
+      "sha256": "6ce9925a80d1d229010e8446f983c7e66c58af6a459b1dd1e1d804692546c5a9",
+      "owner": "generated"
+    },
+    "content/docs/en/api/companies/post-companies-companyid-portals-portalid-users.mdx": {
+      "sha256": "52fa781fb744e6044a11260ade67639cb8d5986212efd0418ac42d2353a5f624",
+      "owner": "generated"
+    },
     "content/docs/en/api/companies/post-companies-companyid-sales-invoices-id-presentation-runtime-data.mdx": {
       "sha256": "4c7af097051aaef564290a6a34e5ed264c1cd72bc199fdf31ee35f9c327cd6d3",
       "owner": "generated"
@@ -819,7 +885,7 @@
       "owner": "manual"
     },
     "content/docs/en/api/custom-objects/create-custom-record.mdx": {
-      "sha256": "b79fbfc721405fdb972978993a87ec6b5b73530bf3cee6f5218725fe9e1cb795",
+      "sha256": "0b1cc5320e5a2b5bf575c19cd2161045cd8a2df6a689587b1fd7f336df5fa5d4",
       "owner": "generated"
     },
     "content/docs/en/api/custom-objects/delete-custom-record.mdx": {
@@ -839,11 +905,11 @@
       "owner": "generated"
     },
     "content/docs/en/api/custom-objects/get-custom-record.mdx": {
-      "sha256": "e931db54ccd2c04aadfa8f7b9a259d8455f6936ad1267fc18fb574b300024117",
+      "sha256": "963aa8e78ef500ef3378574c459d920ed3c8c69ba234dd85c9d76fe6c0ce9ade",
       "owner": "generated"
     },
     "content/docs/en/api/custom-objects/get-singleton-custom-record.mdx": {
-      "sha256": "4ce9ced364ed103f418ea33261d4395bf96133b6df277062cdfde275618675cd",
+      "sha256": "b38555e3d2a2ae14f75190524fa9ccc87d23c548d26b16a767f7a4bc118dbaa0",
       "owner": "generated"
     },
     "content/docs/en/api/custom-objects/list-custom-objects.mdx": {
@@ -851,7 +917,7 @@
       "owner": "generated"
     },
     "content/docs/en/api/custom-objects/list-custom-records.mdx": {
-      "sha256": "0be7baa0707a1162767bfbc945dadbb97a8094016352026953b237a934fa9278",
+      "sha256": "af6b06c55331c166ce27fd87425bd4f7758252b5e5d30e7da17007e6ea161ab3",
       "owner": "generated"
     },
     "content/docs/en/api/custom-objects/meta.json": {
@@ -859,11 +925,11 @@
       "owner": "generated"
     },
     "content/docs/en/api/custom-objects/update-custom-record.mdx": {
-      "sha256": "a533a08c0f829e05fbb89304ba46af73bab62463dce3edeb1c81987b7164b3cc",
+      "sha256": "a85928cdea7e0d4ea1e05531670b2b84e58df9fee91be0de4999c13512b2fbe9",
       "owner": "generated"
     },
     "content/docs/en/api/custom-objects/update-singleton-custom-record.mdx": {
-      "sha256": "c93bbfdbd30065461832417dcb83bfeadfcd6b9bea14be97317dcf59e77173b4",
+      "sha256": "e727db12af068bc6645c94a2935acbbd8739fd1aa0ecba6d26d2e3654ed3ccd4",
       "owner": "generated"
     },
     "content/docs/en/api/dictionaries/get-dictionaries-dictionaryid-entries-entryid.mdx": {
@@ -911,7 +977,7 @@
       "owner": "generated"
     },
     "content/docs/en/api/language.mdx": {
-      "sha256": "250aaa7ad5fcf7501728244535673c770375e501825fa58228bdb43fd04e527b",
+      "sha256": "7b8e5d1cad614bd32cb9f44c6b6f371428d4f87f43cf4ab77a1e9c26fb0412b9",
       "owner": "manual"
     },
     "content/docs/en/api/languages/get-languages.mdx": {
@@ -927,7 +993,7 @@
       "owner": "generated"
     },
     "content/docs/en/api/open-api.mdx": {
-      "sha256": "ba4d0ffe187ca72383421b215e4635acd9767a3ce363e638c1ced1117a2f2878",
+      "sha256": "e04634f1295a13f67902bd4e5362a516e411497715dabda2b21f2e3a4d676bb1",
       "owner": "manual"
     },
     "content/docs/en/api/queries/execute-query.mdx": {
@@ -1127,11 +1193,11 @@
       "owner": "manual"
     },
     "content/docs/en/getting-started.mdx": {
-      "sha256": "1ea4092f1754fa1e01aaa155553387c151b8dbc0c8b39367bd03d6175dcac866",
+      "sha256": "ae40035fbe738b48f2d0ff7ca0d10010a534488589d945893971d986399d50c7",
       "owner": "manual"
     },
     "content/docs/en/index.mdx": {
-      "sha256": "a865d545621fcdfdb538e5e7b65e093acf75ecae746d4038392fbd6a26baae6e",
+      "sha256": "bb1ea9231a91541f7dd3b40007de354d0b25ceafdb59fc00ac263279f5e7ce70",
       "owner": "manual"
     },
     "content/docs/en/meta.json": {
@@ -1535,7 +1601,7 @@
       "owner": "generated"
     },
     "content/docs/en/opero/10-integracje/tokeny-api-i-aplikacje.mdx": {
-      "sha256": "50f23132ef50cf730c8636c0a58d7ee7b246375e40c3250c2a1eb5d4c7f85aca",
+      "sha256": "972ce01af2c5b5fffc3ab242a071cb5ff61dae3dd1855ff6b47d75f0104debdc",
       "owner": "generated"
     },
     "content/docs/en/opero/11-konto-i-dostep/czlonkowie.mdx": {
@@ -1599,7 +1665,7 @@
       "owner": "generated"
     },
     "content/docs/pl/api/authentication.mdx": {
-      "sha256": "854c6faf7dc2a01bab2d24a60e6df9c9b74959f64ede1bd9b4bc29ba335375f8",
+      "sha256": "a6c87effacb84d3b8df4dfc7a6da61ec1a1568764d16a2ed0155aa05e00ff826",
       "owner": "manual"
     },
     "content/docs/pl/api/companies/delete-companies-companyid-contractors-id.mdx": {
@@ -1620,6 +1686,10 @@
     },
     "content/docs/pl/api/companies/delete-companies-companyid-entity-comments-comments-id.mdx": {
       "sha256": "d49eeef8b9b4f79f44a7bbf7abdfde69e83e9d806913e9f8134e4411f347b88c",
+      "owner": "generated"
+    },
+    "content/docs/pl/api/companies/delete-companies-companyid-portals-portalid-users-membershipid.mdx": {
+      "sha256": "00be419ccfce6ae07ea4dc62ed7e493dc095ea85f03e39f2f8360fc6cb70ff31",
       "owner": "generated"
     },
     "content/docs/pl/api/companies/get-companies-companyid-contractors-id-presentation.mdx": {
@@ -1714,8 +1784,28 @@
       "sha256": "aa8f55423a294819e00a3d47062e0e3948a7267d085b134d087aaea5bcdc47b6",
       "owner": "generated"
     },
-    "content/docs/pl/api/companies/get-companies-companyid-pages-slug.mdx": {
-      "sha256": "95874082e01bfe3f586ffbc6e8edac5752ea8498abde717c393b6b8c20a78141",
+    "content/docs/pl/api/companies/get-companies-companyid-helpdesk-desks.mdx": {
+      "sha256": "9bdd02cf5ac32e021d1c294cf9656c1d4ae1069b80434ae8f8fe8dd63bb7be21",
+      "owner": "generated"
+    },
+    "content/docs/pl/api/companies/get-companies-companyid-helpdesk-tickets-ticketid-messages.mdx": {
+      "sha256": "6d182e41a12dfe6959dcf41d22f402649545eb582fe3d1221c829c979a161fe0",
+      "owner": "generated"
+    },
+    "content/docs/pl/api/companies/get-companies-companyid-helpdesk-tickets-ticketid.mdx": {
+      "sha256": "cb6b91d2d0d82786d2e3fc0765e38c510451eb097f5ace35d2e321ab4f64a6cc",
+      "owner": "generated"
+    },
+    "content/docs/pl/api/companies/get-companies-companyid-helpdesk-tickets.mdx": {
+      "sha256": "e3cc36674013b3c40fdc70628a3721580fd0a31ac47d7a43d1fff6c095a14588",
+      "owner": "generated"
+    },
+    "content/docs/pl/api/companies/get-companies-companyid-portals-portalid-users.mdx": {
+      "sha256": "bc254e061241f06c2d58f189d3315ab2332e97a96e5db34cdca4a5bdc0d2aa2a",
+      "owner": "generated"
+    },
+    "content/docs/pl/api/companies/get-companies-companyid-portals.mdx": {
+      "sha256": "cca747863fdeaee8bf7ace1894284cd8e723702a88f270d3ecfdbd79ad03e91d",
       "owner": "generated"
     },
     "content/docs/pl/api/companies/get-companies-companyid-sales-invoices-id-presentation.mdx": {
@@ -1731,7 +1821,7 @@
       "owner": "generated"
     },
     "content/docs/pl/api/companies/meta.json": {
-      "sha256": "1e52ef2c549ef0bb314044cb8770560ce90c506df2bc570ba4fc29fc4332208f",
+      "sha256": "ff47de752c69d1d0ae1e2d7b8a0ececfbf5bce07f1f8fce1bba744192d2199ff",
       "owner": "generated"
     },
     "content/docs/pl/api/companies/patch-companies-companyid-contractors-id-status.mdx": {
@@ -1758,8 +1848,16 @@
       "sha256": "5b893a477887405c12fadf082bf188d27444c01b11e66921cc7a117d091d5bb1",
       "owner": "generated"
     },
+    "content/docs/pl/api/companies/patch-companies-companyid-forms-formid-record.mdx": {
+      "sha256": "ee7d071155cc9e9afcf2984048a711129c8f7f825887d06f80d1e75e773176ec",
+      "owner": "generated"
+    },
     "content/docs/pl/api/companies/patch-companies-companyid-forms-formid-records-recordid.mdx": {
       "sha256": "eec7de51e6e4a21de69a4e8e2da745c4167f0473da99970364ecb53d696d91ff",
+      "owner": "generated"
+    },
+    "content/docs/pl/api/companies/patch-companies-companyid-portals-portalid-users-membershipid.mdx": {
+      "sha256": "0dfc506ab7165c38d23cb3134c7c1962f94b937344ae38ad6fee5b621c6aa3e7",
       "owner": "generated"
     },
     "content/docs/pl/api/companies/patch-companies-companyid-service-catalog-items-id-archive.mdx": {
@@ -1854,6 +1952,18 @@
       "sha256": "68509b739d5b71b1338c5b6252d0586a75e5145f2776926a57e8864829833782",
       "owner": "generated"
     },
+    "content/docs/pl/api/companies/post-companies-companyid-helpdesk-tickets-ticketid-messages.mdx": {
+      "sha256": "f556e343d64c7fb5dbfbbc49f808f0cd639c8c75bf16172f6652e254101b2a90",
+      "owner": "generated"
+    },
+    "content/docs/pl/api/companies/post-companies-companyid-helpdesk-tickets.mdx": {
+      "sha256": "4d641439d77430894068fed054b9b82e88c87ab0d75b5fc3f7815ea0c385bd62",
+      "owner": "generated"
+    },
+    "content/docs/pl/api/companies/post-companies-companyid-portals-portalid-users.mdx": {
+      "sha256": "70ac9db45a5808a8d6fc71900096bdefcd87abd78d0eb697b58a85c1b2168090",
+      "owner": "generated"
+    },
     "content/docs/pl/api/companies/post-companies-companyid-sales-invoices-id-presentation-runtime-data.mdx": {
       "sha256": "77c062b9a848033dbd75143b68ec8a93a898e96c7d61232c1f0eac84bc1abb30",
       "owner": "generated"
@@ -1911,7 +2021,7 @@
       "owner": "manual"
     },
     "content/docs/pl/api/custom-objects/create-custom-record.mdx": {
-      "sha256": "8bb65b3942fcf4ae888c18c10816c8674b6141b71db5cf32bc70ff335d50cfff",
+      "sha256": "44a309a734fa6bf6ebaba16ba2e1c5e330493020579baa5339f9bb0710fe9422",
       "owner": "generated"
     },
     "content/docs/pl/api/custom-objects/delete-custom-record.mdx": {
@@ -1931,11 +2041,11 @@
       "owner": "generated"
     },
     "content/docs/pl/api/custom-objects/get-custom-record.mdx": {
-      "sha256": "d0d5086cf43a54b117a82db04b78024705b9fe1d4a64485e837b72885ebcd7b7",
+      "sha256": "1a0154e2236795187d14c43512b38e97c431ab164b0a9d714166c076bd046f81",
       "owner": "generated"
     },
     "content/docs/pl/api/custom-objects/get-singleton-custom-record.mdx": {
-      "sha256": "30500ed13253424ae13d3397a4d4a31c71e6c3e9f5994a5cb88667e0a07cd0b7",
+      "sha256": "2256464e960717533067724a0c420ea9ae1c4c543f915de847f13f50fb3b0b15",
       "owner": "generated"
     },
     "content/docs/pl/api/custom-objects/list-custom-objects.mdx": {
@@ -1943,7 +2053,7 @@
       "owner": "generated"
     },
     "content/docs/pl/api/custom-objects/list-custom-records.mdx": {
-      "sha256": "90ea3b67c5e17977f593decb70a0114e49e455ef1b84d27bd07bc9162cb121f8",
+      "sha256": "c40eef394c9d2cfed143824b7a600809710fcb8b8648066fd1c607dd27445f2a",
       "owner": "generated"
     },
     "content/docs/pl/api/custom-objects/meta.json": {
@@ -1951,11 +2061,11 @@
       "owner": "generated"
     },
     "content/docs/pl/api/custom-objects/update-custom-record.mdx": {
-      "sha256": "22fd55a148ea2eb384d7a8661e86df4b7b5c4326a29a6d78d04b02ef7612e280",
+      "sha256": "264b32a834f1b2f9f75ebf339604d59bd7404f5cbc23e7eaee0fdd5ba39cd80e",
       "owner": "generated"
     },
     "content/docs/pl/api/custom-objects/update-singleton-custom-record.mdx": {
-      "sha256": "f737a1abe72d57704775cd69e36a2c2d3426490e6b3489aa0ea8f8e292975fb7",
+      "sha256": "e43b8d7d43c9eb70fa47b53a753df4d710c040c66a1f2db4503d5c7158eb385a",
       "owner": "generated"
     },
     "content/docs/pl/api/dictionaries/get-dictionaries-dictionaryid-entries-entryid.mdx": {
@@ -2003,7 +2113,7 @@
       "owner": "generated"
     },
     "content/docs/pl/api/language.mdx": {
-      "sha256": "a6bbc6bd059fff73baae5d664c6b501c8eba08055285074137381fe52f6efa0a",
+      "sha256": "9368c42c71c3625cf8fb5123eb8d8b444d63cb79c483158db0106721dc2c5b0b",
       "owner": "manual"
     },
     "content/docs/pl/api/languages/get-languages.mdx": {
@@ -2019,7 +2129,7 @@
       "owner": "generated"
     },
     "content/docs/pl/api/open-api.mdx": {
-      "sha256": "274269d4cfb2815554b26be68e5810900473cb4e0e97dd5ef9d3478444f8d724",
+      "sha256": "67a38d1378bcf9158751244b72e8d2e12ef56f9829123bfd7473158578404b69",
       "owner": "manual"
     },
     "content/docs/pl/api/queries/execute-query.mdx": {
@@ -2219,11 +2329,11 @@
       "owner": "manual"
     },
     "content/docs/pl/getting-started.mdx": {
-      "sha256": "1bd8605cf50e3d71de822bf0f535e3ee66fa4d408cc41de1c50cb8a20a68b5f6",
+      "sha256": "76efac5a5951f0e93c23154b3d96a34bcb71f906461904351387c59fdc8a2755",
       "owner": "manual"
     },
     "content/docs/pl/index.mdx": {
-      "sha256": "faf6ea47d99a1b40289d1a61cdc65cc58cd8e9a24237c8b6c2a0e8ed252753a9",
+      "sha256": "563d594d982821dd16635ae1bad5ccc8fab124a21332c73a5685efd8fe2cc22c",
       "owner": "manual"
     },
     "content/docs/pl/meta.json": {
@@ -2627,7 +2737,7 @@
       "owner": "generated"
     },
     "content/docs/pl/opero/10-integracje/tokeny-api-i-aplikacje.mdx": {
-      "sha256": "c838c3e1804b31c2dad68ef8729b9fcc0d45bde9e97c53927e0277557ea7d24c",
+      "sha256": "78d815fdf4337b364c6ffb9c051f3f4d67da278f0462df0f8f7cfdd2f1cddba6",
       "owner": "generated"
     },
     "content/docs/pl/opero/11-konto-i-dostep/czlonkowie.mdx": {
@@ -2691,11 +2801,11 @@
       "owner": "generated"
     },
     "content/openapi/external-api.en.json": {
-      "sha256": "5dcde31b3b66cec58324241b51e6ae6b70d881fc2c8e54b0ef16978f7bf24fcf",
+      "sha256": "0cc0a4ebd2553aaa5bcc3582a9a0cda90f3170a508342828a5fdc25ec89788be",
       "owner": "generated"
     },
     "content/openapi/external-api.pl.json": {
-      "sha256": "78e8848efdab13220430eb6edc4bca10e4dae355ef626c91121bf5b4990b07b3",
+      "sha256": "6f99c1ba08d61fd8f277ea9f534dc1bd0e5e9d763aa48c9860ac1bb5831f876a",
       "owner": "generated"
     }
   }

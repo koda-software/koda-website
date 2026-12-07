@@ -1,25 +1,73 @@
 ---
 title: Uwierzytelnianie
-description: "Uwierzytelniaj zapytania do API Opero tokenami ek_ w nagłówku Authorization: zakresy tokenów organizacji i firmy oraz playground API."
+description: "Uwierzytelniaj zapytania do Opero API tokenem API firmy (prefiks ek_) w nagłówku Authorization: Bearer: skąd wziąć token, do czego ma dostęp, jak sprawdzić go przez /v1/ping oraz błędy 401, 403 i 429."
 ---
 
-Zapytania do Opero API są uwierzytelniane tokenami API. Tokeny używają prefiksu `ek_` i muszą być przekazywane w nagłówku `Authorization`.
+Każde zapytanie do Opero API, poza [sprawdzeniem stanu API](/docs/pl/api/health/liveness-and-database-health-check), jest uwierzytelniane tokenem API firmy. Tokeny zaczynają się od `ek_` i przekazuje się je w nagłówku `Authorization` w schemacie `Bearer`.
 
 ```txt
 Authorization: Bearer ek_...
 ```
 
-## Zakres tokenu
+## Skąd wziąć token [#where-tokens-come-from]
 
-Twórz i zarządzaj tokenami API w aplikacji Opero. Traktuj każdy token jak hasło i wymień go, jeśli zostanie ujawniony.
+Tokeny tworzysz w Opero na stronie **Tokeny API firmy**: menu użytkownika → **Ustawienia firmy** → **Tokeny API firmy** → **Otwórz ustawienia** (`/dashboard/<firma>/settings/api-tokens`). Tworzenie, edycja i unieważnianie tokenów wymaga uprawnienia `company.apiTokens.update` w tej firmie. Stronę opisuje [Tokeny API i połączone aplikacje](/docs/pl/opero/10-integracje/tokeny-api-i-aplikacje), a [Pierwsze kroki](/docs/pl/getting-started) prowadzą od nowego tokenu do pierwszego zapytania.
 
-Opero ma dwa zakresy tokenów API:
+Token jest pokazywany tylko raz, przy tworzeniu. Traktuj go jak hasło: nie umieszczaj go w kodzie źródłowym ani w kodzie przeglądarki, a jeśli wycieknie, unieważnij go na stronie **Tokeny API firmy**.
 
-- Tokeny organizacji służą do API konfiguracji i raportowania na poziomie organizacji.
-- Tokeny firmy służą do API operacyjnych powiązanych z jedną firmą.
+## Do czego token ma dostęp [#what-a-token-can-access]
 
-Zakres tokenu wybiera się podczas tworzenia i nie zmienia się go później. Używaj najwęższego zakresu pasującego do integracji.
+- **Jedna firma.** Token powstaje w jednej firmie i działa tylko na danych tej firmy, w ramach jej organizacji.
+- **Wybrane uprawnienia.** Przy tworzeniu tokenu wybierasz jego uprawnienia (co najmniej jedno). Endpoint, który wymaga uprawnienia, którego token nie ma, odpowiada `403`. Uprawnienia zmienisz przez **Edytuj token**.
+- **Tylko póki jest ważny.** Token przestaje działać, gdy wygaśnie (**Wygasa za dni**, chyba że wybrano **Nigdy nie wygasa**), gdy zostanie unieważniony, gdy członek, który go utworzył, zostanie dezaktywowany, albo gdy jego firma nie jest już aktywna. Zapytania z takim tokenem dostają `401`.
 
-## Playground API
+## Sprawdź token [#check-a-token]
 
-Opis API zawiera interaktywny playground. Wklej token w polu uwierzytelniania bearer przed wykonaniem zapytań.
+`GET /v1/ping` sprawdza, czy adres bazowy i token działają. Wystarczy ważny token, bez dodatkowych uprawnień.
+
+```bash
+curl "https://opero.kodasoft.pl/api/v1/ping" \
+  -H "Authorization: Bearer ek_..."
+```
+
+W Opero na własnym serwerze zastąp `https://opero.kodasoft.pl/api` **Adresem bazowym REST API** ze strony **Tokeny API firmy**. Ważny token dostaje `200` z identyfikatorami tokenu, jego organizacji i firmy:
+
+```json
+{
+  "data": {
+    "apiTokenId": "...",
+    "organizationId": "...",
+    "companyId": "..."
+  }
+}
+```
+
+## Błędy [#errors]
+
+Błędy mają ten sam kształt na każdym endpoincie: obiekt `error` z kodem `code` do obsługi w programie i komunikatem `message`.
+
+```json
+{
+  "error": {
+    "code": "UNAUTHORIZED",
+    "message": "..."
+  }
+}
+```
+
+| Status | Kiedy |
+| --- | --- |
+| `401` | Brakuje nagłówka `Authorization`, nie jest to `Bearer` albo token jest nieznany, wygasł lub został unieważniony, albo jego firma nie jest już aktywna. |
+| `403` | Token jest ważny, ale nie ma uprawnienia wymaganego przez endpoint albo licencja organizacji nie obejmuje dostępu przez API (kod `license_restricted`). |
+| `429` | Za dużo zapytań w krótkim czasie. Odczekaj i ponów. |
+
+## Playground API [#api-playground]
+
+Każda operacja w [opisie API](/docs/pl/api) ma interaktywny playground. Przed wysłaniem zapytania wklej token w pole uwierzytelniania bearer. Playground wysyła prawdziwe zapytania na adres bazowy pokazany na stronie, z uprawnieniami tokenu.
+
+## Powiązane [#related]
+
+- [Pierwsze kroki](/docs/pl/getting-started)
+- [Tokeny API i połączone aplikacje](/docs/pl/opero/10-integracje/tokeny-api-i-aplikacje)
+- [Open API](/docs/pl/api/open-api)
+- [Język](/docs/pl/api/language)

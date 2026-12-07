@@ -17,3 +17,16 @@ Supported languages:
 - `pl`
 
 When the requested language is supported, localized content is returned where the endpoint provides it. If the header is omitted or the requested language is not supported, English is used.
+
+Add the header to any request, for example:
+
+```bash
+curl "https://opero.kodasoft.pl/api/v1/dictionaries" \
+  -H "Authorization: Bearer ek_..." \
+  -H "Accept-Language: pl"
+```
+
+## Related
+
+- [Authentication](/docs/en/api/authentication)
+- [Getting Started](/docs/en/getting-started)
