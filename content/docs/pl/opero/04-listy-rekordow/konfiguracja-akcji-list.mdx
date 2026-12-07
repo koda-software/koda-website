@@ -1,0 +1,69 @@
+---
+title: "Konfiguracja akcji list"
+description: "Wybierz akcje listy w sekcji Akcje jej edytora: akcje wbudowane źródła (Utwórz, Otwórz, Edytuj, Usuń i inne) i miejsce, w którym się pojawiają, formularz otwierany przy tworzeniu oraz skonfigurowane akcje wiersza, które uruchamiają regułę ręczną, skrypt własny albo otwierają odnośnik."
+---
+
+Sekcja **Akcje** listy decyduje, co użytkownicy mogą zrobić z jej wierszami: akcje wbudowane źródła i własne akcje wiersza, które uruchamiają regułę, skrypt albo otwierają odnośnik. Budowę samej listy opisuje strona [Konfiguracja list](/docs/pl/opero/04-listy-rekordow/konfiguracja-list).
+
+## Zanim zaczniesz [#before-you-start]
+
+| Potrzebujesz | Do czego |
+| --- | --- |
+| `org.customLists.update` | Zapisania akcji listy. |
+| Aktywnej reguły ręcznej albo skryptu własnego | Skonfigurowanej akcji wiersza tego typu. Zobacz [Konfiguracja reguły](/docs/pl/opero/07-automatyzacja/konfiguracja-reguly) i [Konfiguracja skryptów](/docs/pl/opero/07-automatyzacja/konfiguracja-skryptow). |
+
+## Gdzie to znaleźć [#where-to-find-it]
+
+**Zarządzanie** → **Konfiguracja** → **Interfejs** → **Listy**, otwórz listę (`/manage/<orgId>/custom-lists/<listId>`) i wybierz **Akcje** na pasku sekcji. Zapisz przez **Zapisz zmiany** (albo **Utwórz** przy nowej liście).
+
+![Sekcja Akcje listy: akcje wbudowane pogrupowane według miejsca, formularz otwierany przy tworzeniu oraz akcja wiersza uruchamiająca regułę ręczną z trybem uruchomienia](/docs/_assets/opero/04-listy-rekordow/lists-actions-section.pl.webp)
+
+## Akcje wbudowane [#built-in-actions]
+
+**Akcje wbudowane** to własne akcje źródła, pogrupowane według miejsca: **Nad listą**, **Menu wiersza** i **Na zaznaczonych wierszach**. Włącz te, które mają dostać użytkownicy, i ustaw ich kolejność strzałkami. Uwagi przy akcji opisują jej ograniczenia:
+
+| Uwaga | Znaczenie |
+| --- | --- |
+| **Pyta przed wykonaniem** | Użytkownik najpierw potwierdza. |
+| **Tylko właściciele organizacji** | Uruchomić ją mogą tylko właściciele organizacji, na przykład Usuń w obiekcie własnym. |
+| **Tylko gdy pozwala na to proces rekordu** | Musi na to pozwalać etap procesu rekordu. |
+
+Każda akcja działa przez własną ścieżkę, która nadal sprawdza użytkownika i rekord, więc lista nigdy nie nadaje uprawnień do akcji. Wiersze otwierają swój rekord tylko wtedy, gdy włączona jest akcja **Otwórz**.
+
+Przy włączonym tworzeniu **Tworzenie otwiera** wybiera formularz dla nowych rekordów obiektu własnego: **Formularz wybrany przez obiekt** albo jeden z formularzy obiektu, które mogą tworzyć rekordy w firmie.
+
+Akcje wbudowane poszczególnych źródeł:
+
+| Źródło listy | Akcje wbudowane |
+| --- | --- |
+| **Obiekt niestandardowy** | Utwórz, Otwórz, Edytuj, Usuń, Usuń zaznaczone |
+| **Kontrahenci** | Utwórz, Otwórz, Edytuj, Usuń, Usuń zaznaczone |
+| **Faktury sprzedaży** | Utwórz, Otwórz, Edytuj, Usuń (tylko faktury niewystawione) |
+| **Faktury kosztowe** | Utwórz, Otwórz, Edytuj, Usuń |
+| **Budżety** | Utwórz budżet, Otwórz, Edytuj, Duplikuj budżet, Archiwizuj budżet |
+| **Katalog usług** | Utwórz, Importuj JSON, Eksportuj JSON, Otwórz, Archiwizuj, Przywróć pozycję |
+| **Zgłoszenia helpdesk** | Nowe zgłoszenie, Otwórz zgłoszenie, Oznacz jako spam, To nie spam |
+
+## Reguły, skrypty i linki [#rules-scripts-and-links]
+
+W **Reguły, skrypty i linki** kliknij **Dodaj akcję wiersza** i wypełnij:
+
+| Pole | Co robi |
+| --- | --- |
+| **Etykieta akcji** | Tekst przycisku lub pozycji menu, którą klikają użytkownicy. |
+| **Typ akcji** | **Uruchom regułę ręczną**, **Uruchom skrypt własny** albo **Otwórz odnośnik**. |
+| **Cel akcji** | Aktywna reguła ręczna albo skrypt własny, który się uruchamia. |
+| **Tryb uruchomienia** | **Raz dla całego zaznaczenia** albo **Dla każdego wiersza osobno**. |
+| **Aktywny** | Wyłącz, aby zachować akcję, ale ukryć ją przed użytkownikami. |
+
+Dla **Otwórz odnośnik** wpisz **Szablon URL** (może używać wartości wiersza), wybierz **Otwórz w** (**Ta sama karta** albo **Otwórz w nowej karcie**) i opcjonalnie zaznacz **Główny odnośnik**. Brakujące lub puste wartości powodują niedostępność odnośnika. Lista ma najwyżej 50 skonfigurowanych akcji.
+
+Reguła działa jako zaufana automatyzacja: użytkownik z dostępem do odczytu zaznaczonego wiersza może uruchomić działania wykraczające poza jego własne uprawnienia do edycji. Skrypty i linki działają z uprawnieniami użytkownika. Użytkownik zaznacza najwyżej 100 wierszy; jeśli któregoś z nich już nie widzi, akcja w ogóle się nie wykonuje. To, co widzą użytkownicy, opisuje strona [Lista rekordów](/docs/pl/opero/04-listy-rekordow/lista-rekordow#row-menu-and-row-actions).
+
+## Powiązane [#related]
+
+- [Konfiguracja list](/docs/pl/opero/04-listy-rekordow/konfiguracja-list)
+- [Lista rekordów](/docs/pl/opero/04-listy-rekordow/lista-rekordow)
+- [Konfiguracja list SQL](/docs/pl/opero/04-listy-rekordow/konfiguracja-list-sql)
+- [Konfiguracja reguły](/docs/pl/opero/07-automatyzacja/konfiguracja-reguly)
+- [Konfiguracja skryptów](/docs/pl/opero/07-automatyzacja/konfiguracja-skryptow)

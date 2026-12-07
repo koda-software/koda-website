@@ -1,0 +1,104 @@
+---
+title: "Set up the timesheet"
+description: "Set up the Timesheet module in Manage: mark custom objects as Time trackable, set the workday length, the comment mode and the entry type dictionary in Manage → Modules → Timesheet, place the Log time, Timesheet and My timesheet blocks, and grant the company.timesheet permissions."
+---
+
+The Timesheet module lets people log time on records. As an administrator you decide which records accept time, how entries are filled in, where people log and see time, and who can see and correct other people's entries. How people use it is on [Timesheet: log time](/docs/en/opero/09-moduly/ewidencja-czasu/ewidencja-czasu).
+
+## Before you start
+
+| You need | For |
+| --- | --- |
+| The **Timesheet** module available to the organization | Everything on this page. It comes with the organization's plan. |
+| `org.modules.read` | Opening **Modules** and the **Timesheet** page. |
+| `org.settings.update` | Changing the module settings. |
+| `org.customModules.update` | Turning on **Time trackable** on an object. |
+| `org.pages.update` | Placing the timesheet blocks on a page. |
+
+## Where to find it
+
+| Screen | Where |
+| --- | --- |
+| Module settings | **Manage** → **Modules** → **Timesheet** (`/manage/<orgId>/modules/timesheet`) |
+| Time trackable objects | **Manage** → **Configuration** → **Data** → **Custom Modules** → module → object (`/manage/<orgId>/dynamic-modules/<moduleKey>/objects/<objectKey>`), section **Availability** |
+| Pages with timesheet blocks | **Manage** → **Configuration** → **Interface** → **Pages** (`/manage/<orgId>/pages`) |
+| Permissions | **Manage** → **Organization** → **Roles**, tab **Company roles** (`/manage/<orgId>/roles?tab=company`) |
+
+## Choose what accepts time
+
+Time is logged on records of custom objects marked **Time trackable**, and on helpdesk tickets when the Helpdesk module is also on.
+
+![The Availability section of an object with the Active, Show in navigation and Time trackable switches; Time trackable is on](/docs/_assets/opero/09-moduly-gotowe/timesheet-time-trackable.en.webp)
+
+<Steps>
+<Step>
+Open the object in **Custom Modules** and go to the **Availability** section.
+</Step>
+<Step>
+Turn on **Time trackable**: "Allows records of this custom object to be selected when users log time." The switch shows only while the Timesheet module is on, and a subordinate object cannot be time trackable.
+</Step>
+<Step>
+Press **Publish**.
+</Step>
+</Steps>
+
+From then on, the records of the object show the **Timesheet** section in the side panel, for everyone who can open the record and has `company.timesheet.log`. See [Set up custom modules and objects](/docs/en/opero/03-poruszanie-sie-po-systemie/konfiguracja-modulow-wlasnych).
+
+## Module settings
+
+![Manage → Modules → Timesheet: Entry type dictionary under Classification, Workday minutes 480 and Comment mode Comments optional under General](/docs/_assets/opero/09-moduly-gotowe/timesheet-settings.en.webp)
+
+| Setting | What it does | Default |
+| --- | --- | --- |
+| **Entry type dictionary** | A dictionary whose active entries people pick as the **Type** of an entry. Leave it empty and the **Type** field is not shown. | Empty |
+| **Workday minutes** | How many minutes one day (`1d`) means when people type a duration, from 1 to 1440. It also sets the working time the **My timesheet** strip compares against. | 480 |
+| **Comment mode** | **Comments off** (no comment field), **Comments optional** or **Comments required**. | **Comments optional** |
+
+The number saves with **Save**; the lists save at once. Dictionaries are created in **Manage** → **Configuration** → **Data** → **Dictionaries**; see [Dictionaries](/docs/en/opero/05-rekordy/slowniki).
+
+## Place the timesheet blocks
+
+People log and see time in the record side panel without any setup. For pages and forms, the builders offer three blocks while the module is on:
+
+| Block | Where | What it shows |
+| --- | --- | --- |
+| **Log time** (group **Actions & forms**) | A page or a record form | The log time form. On a page, people choose the object and the record, or you fix the object; on a form, it logs time on the record. **Display mode**: **Embedded form** or **Button + dialog**. |
+| **Timesheet** (group **Data & reports**) | A page or a record form | The entries of one object or one record (on a form: of the current record or the current object), starting on the person's own entries or everyone's. |
+| **My timesheet** (group **Data & reports**) | A page, once | The signed-in person's entries with the week and month navigation, starting as a list or a calendar. |
+
+<Steps>
+<Step>
+In **Manage** → **Configuration** → **Interface** → **Pages**, create a page (for example "Timesheet", slug `ewidencja-czasu`) or open one; see [Set up pages](/docs/en/opero/03-poruszanie-sie-po-systemie/konfiguracja-stron).
+</Step>
+<Step>
+Add **My timesheet** and, if people should log time from the page, **Log time**. Set their properties in **Properties**.
+</Step>
+<Step>
+Press **Publish** and add the page to the company menu.
+</Step>
+</Steps>
+
+For a record form, add the blocks in the form layout editor; see [Arrange a form layout](/docs/en/opero/05-rekordy/konfiguracja-ukladu-formularza).
+
+With the module on, a reservation calendar can also show **Time entries** as an event source; see [Reservations](/docs/en/opero/09-moduly/rezerwacje/rezerwacje).
+
+## Permissions
+
+The timesheet permissions are company permissions, granted in **Company roles**:
+
+| Permission | Lets a member |
+| --- | --- |
+| `company.timesheet.log` | Log time, and edit and delete their own entries. |
+| `company.timesheet.readAll` | See other people's entries (**All people**). |
+| `company.timesheet.updateAll` | Edit other people's entries. |
+| `company.timesheet.deleteAll` | Delete other people's entries. |
+
+The built-in company roles **Member** and **Viewer** have `company.timesheet.log`; **Administrator** and **Owner** have all four. A member logs time only on records they can open. See [Set up roles](/docs/en/opero/11-konto-i-dostep/konfiguracja-rol).
+
+## Related
+
+- [Timesheet: log time](/docs/en/opero/09-moduly/ewidencja-czasu/ewidencja-czasu)
+- [Set up custom modules and objects](/docs/en/opero/03-poruszanie-sie-po-systemie/konfiguracja-modulow-wlasnych)
+- [Set up pages](/docs/en/opero/03-poruszanie-sie-po-systemie/konfiguracja-stron)
+- [Set up roles](/docs/en/opero/11-konto-i-dostep/konfiguracja-rol)
+- [Modules](/docs/en/opero/09-moduly)

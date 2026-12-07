@@ -3,7 +3,7 @@ title: "Set up members and invitations"
 description: "How an administrator adds people to the organization in Manage → Members: invitations, accounts with a temporary password, roles and company access, password and two-step resets, deactivating and removing a member with a hand-over of open work."
 ---
 
-This page is for organization administrators. It shows how to add people on **Manage** → **Organization** → **Members**, manage pending invitations, change a member's roles and companies, help a member who cannot sign in, and end someone's access. What members do on their own account is in [User account and profile](/docs/en/opero/11-konto-i-dostep/uzytkownicy-i-konta).
+This page is for organization administrators. It shows how to add people on **Manage** → **Organization** → **Members**, manage pending invitations, change a member's roles and companies, and end someone's access. What members do on their own account is in [User account and profile](/docs/en/opero/11-konto-i-dostep/uzytkownicy-i-konta).
 
 ## Before you start
 
@@ -104,30 +104,7 @@ What roles mean is on [Set up roles](/docs/en/opero/11-konto-i-dostep/konfigurac
 
 ## Help a member who cannot sign in
 
-Open the member's **Security** tab. The **Sign-in** section has one row per item:
-
-| Row | Action | What happens |
-| --- | --- | --- |
-| **Last sign-in** | – | When the member last signed in, or **Never signed in**. |
-| **Sign-in address** | **Change address** | Sends a confirmation link to the new address and a notice to the current one. Nothing changes until the new address confirms, and confirming signs the member out everywhere. |
-| **Password** | **Send reset email** | Sends a reset link. The current password and sessions keep working until the link is used. |
-| **Password** | **Set temporary password** | Signs the member out everywhere and replaces the password. API tokens, connected apps, calendar feeds and remembered browsers stop working. The password is shown only once, with **Print**. |
-| **Two-step verification** | **Reset** | For a member who lost every sign-in method. Turns off every method, clears recovery codes and trusted browsers, ends every session. You must enter a **Reason for the reset**. If the organization requires two-step verification, the member sets it up again at the next sign-in. |
-| **Trusted browsers** | **Forget all** | Every browser asks for the second step again. |
-| **Sessions** | **Sign out everywhere** | Ends every session on every device, including connected apps and calendar feeds. |
-
-Below, **API tokens** lists the member's API tokens in this organization.
-
-A button is disabled, with the reason shown, when you may not use it, for example:
-
-- the member is an owner or has more access than you;
-- the account also belongs to another organization (then only a system administrator can do it; you can still send a reset email);
-- the member signs in through single sign-on, so a password would not work;
-- the installation cannot send email.
-
-Every action here is recorded in **Manage** → **Monitoring** → **Security history**; see [Monitoring: logs, security history, performance](/docs/en/opero/11-konto-i-dostep/monitorowanie).
-
-![Security tab of a member, Sign-in section: last sign-in, sign-in address, password, two-step verification with Reset, trusted browsers and sessions](/docs/_assets/opero/11-konto-i-dostep/member-security.en.webp)
+The member's **Security** tab has **Send reset email**, **Set temporary password**, two-step verification **Reset**, **Forget all** trusted browsers and **Sign out everywhere**. See [Help a member who cannot sign in](/docs/en/opero/11-konto-i-dostep/pomoc-w-logowaniu).
 
 ## Deactivate or remove a member
 
@@ -165,6 +142,7 @@ Opero has no substitution setting. To move a single task, use the task list; see
 - [User account and profile](/docs/en/opero/11-konto-i-dostep/uzytkownicy-i-konta)
 - [Set up roles](/docs/en/opero/11-konto-i-dostep/konfiguracja-rol)
 - [Companies and assets](/docs/en/opero/11-konto-i-dostep/firmy-i-zasoby)
+- [Help a member who cannot sign in](/docs/en/opero/11-konto-i-dostep/pomoc-w-logowaniu)
 - [Two-step verification](/docs/en/opero/11-konto-i-dostep/weryfikacja-dwuetapowa)
 - [Single sign-on](/docs/en/opero/09-moduly/logowanie-jednokrotne/logowanie-jednokrotne)
 - [Monitoring: logs, security history, performance](/docs/en/opero/11-konto-i-dostep/monitorowanie)

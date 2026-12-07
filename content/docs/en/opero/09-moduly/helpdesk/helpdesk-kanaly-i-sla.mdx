@@ -1,0 +1,148 @@
+---
+title: "Set up helpdesk channels, SLA policies and canned responses"
+description: "Set up how tickets reach a helpdesk desk and how they are handled: intake forms (who can submit, public link), mailboxes that turn e-mail into tickets, SLA policies with targets and escalation levels, shared canned responses, customer contacts (merge, block, anonymize) and the helpdesk settings (public intake, report pack)."
+---
+
+This page is for the organization administrator. It covers a desk's intake forms and mailboxes, the SLA policies, shared canned responses, customer contacts and the module's settings. Creating and configuring the desk itself is on [Set up helpdesk](/docs/en/opero/09-moduly/helpdesk/konfiguracja-helpdesku).
+
+## Before you start
+
+| You need | For |
+| --- | --- |
+| The Helpdesk module | Everything on this page. |
+| `org.helpdeskDesks.read` | Seeing SLA policies, canned responses and customer contacts. |
+| `org.helpdeskDesks.update` | Changing intake forms, mailboxes, SLA policies and canned responses, blocking and merging contacts, installing the report pack. |
+| `org.helpdesk.anonymize` | Anonymizing customer contacts. |
+| The E-mail client module and a shared e-mail account | Mailboxes. |
+| The Portal module | Intake forms for portal members. |
+
+## Where to find it
+
+**Manage** → **Modules** → **Helpdesk** (`/manage/<orgId>/modules/helpdesk`).
+
+| Screen | URL |
+| --- | --- |
+| A desk's **Channels** section (intake forms, mailboxes) | `/manage/<orgId>/helpdesks/<deskId>?tab=channels` |
+| An intake form | `/manage/<orgId>/helpdesks/<deskId>/intake-forms/<formId>` |
+| **SLA policies** tab | `/manage/<orgId>/modules/helpdesk/sla-policies` |
+| **Canned responses** tab | `/manage/<orgId>/modules/helpdesk/canned-responses` |
+| **Customer contacts** tab | `/manage/<orgId>/modules/helpdesk/contacts` |
+
+## Intake forms
+
+Intake forms are the forms requesters use to open tickets on a desk. They are listed in the desk's **Channels** section with their **Name**, **Key**, **Who can submit**, **Preset values** and **Status**. Each form is saved on its own screen.
+
+<Steps>
+<Step>
+Under **Intake forms**, press **New intake form**, enter the **Name** and **Key**, and create it.
+</Step>
+<Step>
+Open the form. In **Form settings** set its name and the values it fills in for fields it does not show: **Preset priority**, **Preset ticket type** and **Preset tags**.
+</Step>
+<Step>
+Arrange the form's fields in its layout editor and publish it (see [Arrange a form layout](/docs/en/opero/05-rekordy/konfiguracja-ukladu-formularza)).
+</Step>
+<Step>
+Press **Edit access** (or **Access & link…** in the forms table). Choose who can submit: **Company members**, **Portal members** (then the **Portals and roles**) or **Anyone with the link**. Pick the **Receiving company**: only companies the desk is available in are listed.
+</Step>
+<Step>
+For **Anyone with the link**, keep **Require email confirmation** on: a request becomes a ticket only after the sender confirms the e-mail address. Copy the address under **Form link**; **Generate a new link** replaces it and the old link stops working.
+</Step>
+</Steps>
+
+A form for customers cannot use fields that need the company directory or record search (people, references), line tables, files or signatures. **Archive form** stops new submissions. Every new desk starts with the intake form "New request".
+
+## Mailboxes
+
+A mailbox turns e-mail sent to a shared account into tickets of the desk. It is added in the desk's **Channels** section and saved in its own dialog.
+
+<Steps>
+<Step>
+Under **Mailboxes**, press **Add mailbox**.
+</Step>
+<Step>
+Choose the **Shared email account** and the company the tickets are created in.
+</Step>
+<Step>
+Optionally turn on **Default for notifications** (replies and notifications for this company's tickets go out from this address) and **Send an automatic "we received your request" reply**.
+</Step>
+<Step>
+List **Ignored senders**, one per line: an address (`noreply@example.com`) or a whole domain (`@example.com`), up to 200. Their e-mails never become tickets. Save.
+</Step>
+</Steps>
+
+The **Health** column shows problems, for example "Turn on automation for this account." or "This account is not shared with \{company\}.", with links to fix them. Shared accounts are set up in [E-mail accounts](/docs/en/opero/09-moduly/klient-e-mail/konta-e-mail).
+
+## SLA policies
+
+SLA policies set response and resolution targets. Policies are tried in **Match order**; the first whose conditions match a ticket applies, and a desk's own fallback is always tried last (set in the desk's [SLA section](/docs/en/opero/09-moduly/helpdesk/konfiguracja-helpdesku#sla)).
+
+<Steps>
+<Step>
+On the **SLA policies** tab, press **New policy**.
+</Step>
+<Step>
+Enter the **Name** and **Key** (cannot change later). Pick a **Business calendar** so targets count only working time, or keep **24/7 (no calendar)**; see [Business calendars](/docs/en/opero/06-procesy-i-zadania/kalendarze-robocze). Under **Pause the clock while the ticket is**, choose the categories that pause the timers.
+</Step>
+<Step>
+Set the conditions: **Desks**, **Companies**, **Priorities**, **Ticket types**, **Channels**, **Any of these tags** and **Contractors**. All filled conditions must match; several values in one condition mean any of them. Empty conditions match every ticket.
+</Step>
+<Step>
+Under **Targets**, enter hours or minutes per **Priority level** and metric (**First response**, **Next response**, **Resolution**). Leave a cell empty for no target.
+</Step>
+<Step>
+Optionally add **Escalation levels** (**Add escalation level**): a **Level key**, the **SLA metric**, an **Offset in minutes** and **Before or after the due time**. Each level fires the SLA warning or breached trigger; add rules on those triggers to act on it (**Go to rules**).
+</Step>
+<Step>
+Press **Create**.
+</Step>
+</Steps>
+
+An organization can have up to 100 active policies. A policy that is some desk's fallback cannot be archived; choose another fallback on those desks first. Archived policies stop matching tickets on their next change; running timers keep their targets.
+
+## Canned responses
+
+Shared canned responses are reply templates every agent of a desk can insert from the composer. Agents keep their personal responses themselves.
+
+<Steps>
+<Step>
+On the **Canned responses** tab, press **New response**.
+</Step>
+<Step>
+Enter the **Response title** (up to 200 characters) and pick the **Desk**, or keep **All desks**.
+</Step>
+<Step>
+Optionally enter a **Shortcut**: 1 to 40 lowercase letters, digits, hyphens or underscores. Agents type a slash and the shortcut in the composer.
+</Step>
+<Step>
+Write the **Response text**. **Variables you can use** lists the ticket values you can insert, such as the ticket reference, subject and priority, the requester's name and e-mail, the agent's name and the desk name. Images and record links are not allowed. Save.
+</Step>
+</Steps>
+
+**Archive response** removes it from agents' pickers. Archived responses cannot be restored.
+
+## Customer contacts
+
+**Customer contacts** lists the people who wrote to your desks by e-mail, forms or the portal. Search by name or e-mail. Row actions:
+
+- **Merge into…**: pick the **Surviving contact**; this contact's tickets move to it and this contact disappears.
+- **Block sender** / **Unblock sender**: e-mails and forms from a blocked address are ignored and the contact's ticket links stop working.
+- **Anonymize…**: removes the contact's name and e-mail address, deletes files they attached and stops their ticket links. Copies in the connected mailbox, ticket subjects and history are not touched. Optionally **Also remove email addresses from messages** and **Block future messages**. Type the address to confirm and press **Anonymize contact**. This cannot be undone and needs `org.helpdesk.anonymize`.
+
+Contacts that are organization members are managed through the member's account.
+
+## Settings, fields and forms
+
+- **Settings**: **Public intake** allows public forms and e-mail verification to open new tickets; conversations already running keep working when it is off. **Install report pack** on the **Report pack** card adds SQL queries, reports and a published "Helpdesk dashboard" page; installing again only adds what is missing.
+- **Custom fields** adds fields to tickets ([Set up fields](/docs/en/opero/05-rekordy/konfiguracja-pol)).
+- **Forms** holds the ticket's layouts, including the **Requester ticket page** ([Arrange a form layout](/docs/en/opero/05-rekordy/konfiguracja-ukladu-formularza)).
+
+## Related
+
+- [Set up helpdesk](/docs/en/opero/09-moduly/helpdesk/konfiguracja-helpdesku)
+- [Helpdesk](/docs/en/opero/09-moduly/helpdesk/helpdesk)
+- [Business calendars](/docs/en/opero/06-procesy-i-zadania/kalendarze-robocze)
+- [E-mail accounts](/docs/en/opero/09-moduly/klient-e-mail/konta-e-mail)
+- [Customer portal](/docs/en/opero/09-moduly/portal/portal-klienta)
+- [Arrange a form layout](/docs/en/opero/05-rekordy/konfiguracja-ukladu-formularza)
+- [Set up a rule](/docs/en/opero/07-automatyzacja/konfiguracja-reguly)

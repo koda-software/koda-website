@@ -1,9 +1,9 @@
 ---
 title: "Konfiguracja formularzy"
-description: "Jak administrator tworzy i konfiguruje formularze obiektu własnego w Zarządzaniu: obsługiwane typy, Aktywny i Publiczny, Domyślne formularze i Tryb domyślny, dostęp do formularza, Diagnostyka dostępu i publiczne linki."
+description: "Jak administrator tworzy i konfiguruje formularze obiektu własnego w Zarządzaniu: obsługiwane typy, Aktywny i Publiczny, Domyślne formularze i Tryb domyślny, publiczne linki i usuwanie formularza."
 ---
 
-Ta strona jest dla administratorów organizacji. Formularz decyduje, czy rekordy obiektu własnego można tworzyć, oglądać i edytować, kto może to robić oraz z jakim tytułem i komunikatami. Ta strona pokazuje, jak utworzyć formularz, ustawić jego typy i dostęp, wybrać domyślne formularze obiektu i udostępnić formularz publiczny. Układanie pól formularza opisuje strona [Układanie formularza](/docs/pl/opero/05-rekordy/konfiguracja-ukladu-formularza).
+Ta strona jest dla administratorów organizacji. Formularz decyduje, czy rekordy obiektu własnego można tworzyć, oglądać i edytować, kto może to robić oraz z jakim tytułem i komunikatami. Ta strona pokazuje, jak utworzyć formularz, ustawić jego typy, wybrać domyślne formularze obiektu i udostępnić formularz publiczny. Układanie pól formularza opisuje strona [Układanie formularza](/docs/pl/opero/05-rekordy/konfiguracja-ukladu-formularza).
 
 ## Zanim zaczniesz [#before-you-start]
 
@@ -14,7 +14,6 @@ Ta strona jest dla administratorów organizacji. Formularz decyduje, czy rekordy
 | `org.customModules.create` | **Utwórz** formularz. |
 | `org.customModules.update` | Otwierania i zmieniania strony formularza, **Domyślne formularze**, **Zarządzaj dostępem**. Bez niego strona formularza odpowiada „nie znaleziono”. |
 | `org.customModules.delete` | **Usuń** formularz. |
-| `org.customModules.update`, `org.members.read` i `org.companies.read` | **Diagnostyka dostępu**. |
 
 Obiekt musi być udostępniony firmie, w której ludzie będą używać formularza: **Zarządzanie** → **Organizacja** → **Firmy** → firma → **Zasoby**. Formularze nie mają własnego udostępniania; idą za swoim obiektem. Zobacz [Firmy i zasoby](/docs/pl/opero/11-konto-i-dostep/firmy-i-zasoby).
 
@@ -27,13 +26,7 @@ Obiekt musi być udostępniony firmie, w której ludzie będą używać formular
 
 Karta **Formularze** pokazuje wszystkie formularze obiektu z kolumnami **Nazwa**, **Typy**, **Układy**, **Status**, **Pola**, **Dostęp użytkowników**, **Dostęp ról**, **Domyślne** i **Aktualizacja**.
 
-| Kolumna | Co pokazuje |
-| --- | --- |
-| **Typy** | Które z typów Podgląd, Edycja i Tworzenie obsługuje formularz. |
-| **Układy** | Stan układu formularza: **Układ opublikowany**, **Układ w szkicu** (trzeba go opublikować, zanim zacznie działać), **Brak układu** albo **Układ niepoprawny**. |
-| **Status** | **Aktywny** albo **Nieaktywny**; ikona globu oznacza formularz publiczny. |
-| **Dostęp użytkowników**, **Dostęp ról** | Ile osób i ról firmowych dodano do dostępu formularza. |
-| **Domyślne** | Ikony typów, dla których ten formularz jest domyślnym formularzem obiektu. |
+**Układy** pokazuje **Układ opublikowany**, **Układ w szkicu** (trzeba go opublikować, zanim zacznie działać), **Brak układu** albo **Układ niepoprawny**; **Status** to **Aktywny** albo **Nieaktywny**, z ikoną globu dla formularza publicznego; **Domyślne** pokazuje typy, dla których ten formularz jest domyślny w obiekcie.
 
 ![Zakładka Formularze obiektu z trzema formularzami, ich typami i statusem oraz przyciskiem Utwórz](/docs/_assets/opero/05-rekordy/forms-tab.pl.webp)
 
@@ -112,59 +105,9 @@ Naciśnij **Zapisz domyślne**. Zobaczysz „Zaktualizowano domyślne formularze
 - Nie można usunąć formularza, który jest domyślny. Najpierw wybierz inny.
 - Nowe obiekty zaczynają z **Trybem domyślnym** **Edycja**.
 
-## Kto może używać formularza [#set-who-may-use-a-form]
+## Dostęp do formularza [#form-access]
 
-Każdy obsługiwany typ formularza ma własnych odbiorców.
-
-<Steps>
-<Step>
-### Otwórz dostęp do formularza [#open-form-access]
-
-Na stronie formularza otwórz menu **⋯** w nagłówku i wybierz **Zarządzaj dostępem**. Okno **Dostęp do formularza** ma osobną sekcję dla każdego typu, który formularz obsługuje.
-</Step>
-<Step>
-### Wybierz odbiorców dla typu [#choose-the-audience-per-type]
-
-Dla każdego typu wybierz **Wszyscy członkowie firmy** albo **Wybrane role i osoby**. Przy wybranych rolach i osobach dodaj role firmowe (**Dodaj rolę**) i osoby (**Dodaj osobę**); bezpośrednio można dodać tylko aktywnych członków firmy.
-</Step>
-<Step>
-### Dostęp z portalu (opcjonalnie) [#portal-access-optional]
-
-W sekcji **Członkowie portalu** wybierz portale i ich role, których użytkownicy mogą używać tego formularza. Potrzebują też dostępu portalu do obiektu. Użytkownicy portalu widzą pola umieszczone w formularzu i wypełniają tylko te edytowalne.
-</Step>
-<Step>
-### Zapisz dostęp [#save-the-access]
-
-Naciśnij **Zapisz dostęp**. Zobaczysz „Zaktualizowano dostęp do formularza”.
-</Step>
-</Steps>
-
-Osoba, która może używać kilku formularzy tego samego typu, widzi na stronie rekordu pole wyboru **Formularz**. Zobacz [Formularze](/docs/pl/opero/05-rekordy/formularze#which-form-you-get).
-
-## Dlaczego ktoś nie może otworzyć formularza [#check-why-someone-cannot-open-a-form]
-
-**⋯** → **Diagnostyka dostępu** sprawdza dostęp jednego członka jednej firmy.
-
-<Steps>
-<Step>
-### Wybierz firmę i członka [#pick-the-company-and-the-member]
-
-Wybierz **Firmę**, a potem **Członka organizacji**.
-</Step>
-<Step>
-### Uruchom sprawdzenie [#run-the-check]
-
-Naciśnij **Sprawdź dostęp**. Wynik ma kolumnę dla każdego typu (Tworzenie, Podgląd, Edycja) i takie kontrole:
-
-| Kontrola | Co sprawdza |
-| --- | --- |
-| **Stan formularza** | Formularz jest aktywny i poprawnie połączony z dostępem i układem. |
-| **Dostęp obiektu w firmie** | Moduł i obiekt są aktywne, obiekt jest udostępniony firmie, a członek należy do odbiorców obiektu. |
-| **Odbiorcy formularza** | Członek jest aktywnym członkiem firmy i pasuje do odbiorców formularza dla tego typu. |
-
-Czerwony krzyżyk oznacza odmowę dostępu; najedź na niego, aby zobaczyć przyczynę i sposób naprawy. **Nie sprawdzono** oznacza, że wcześniejsza kontrola w kolumnie już się nie powiodła. **Tryb wyłączony** oznacza, że formularz nie obsługuje tego typu.
-</Step>
-</Steps>
+Każdy typ obsługiwany przez formularz ma własnych odbiorców, ustawianych w **⋯** → **Zarządzaj dostępem**; **⋯** → **Diagnostyka dostępu** pokazuje, dlaczego członek nie może otworzyć formularza. Zobacz [Konfiguracja dostępu do formularzy](/docs/pl/opero/05-rekordy/dostep-do-formularzy).
 
 ## Udostępnianie formularza publicznego [#share-a-public-form]
 
@@ -205,6 +148,7 @@ Na stronie formularza wybierz **⋯** → **Usuń** albo **Usuń** w wierszu for
 ## Powiązane [#related]
 
 - [Układanie formularza](/docs/pl/opero/05-rekordy/konfiguracja-ukladu-formularza)
+- [Konfiguracja dostępu do formularzy](/docs/pl/opero/05-rekordy/dostep-do-formularzy)
 - [Formularze](/docs/pl/opero/05-rekordy/formularze)
 - [Układ formularza](/docs/pl/opero/05-rekordy/uklady-formularzy)
 - [Strona rekordu](/docs/pl/opero/05-rekordy/formularz-rekordu)

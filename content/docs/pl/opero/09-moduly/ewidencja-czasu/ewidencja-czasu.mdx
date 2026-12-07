@@ -1,0 +1,108 @@
+---
+title: "Ewidencja czasu: rejestrowanie czasu"
+description: "Rejestrowanie czasu na rekordzie albo zgłoszeniu helpdesk z sekcji Ewidencja czasu w panelu bocznym lub z bloku Zarejestruj czas, przeglądanie swoich wpisów w Mojej ewidencji czasu tygodniami lub miesiącami, jako listy albo kalendarza, oraz edycja, usuwanie i historia wpisu."
+---
+
+Moduł Ewidencja czasu zapisuje, ile czasu ludzie poświęcają rekordom: umowie, projektowi, zgłoszeniu helpdesk. Każdy wpis czasu ma czas trwania, moment rozpoczęcia i, zależnie od ustawień, typ i komentarz. Ta strona opisuje rejestrowanie czasu, szukanie swoich wpisów i ich poprawianie. Konfigurację modułu opisuje strona [Konfiguracja ewidencji czasu](/docs/pl/opero/09-moduly/ewidencja-czasu/konfiguracja-ewidencji-czasu).
+
+## Gdzie to znaleźć [#where-to-find-it]
+
+| Gdzie | Co widzisz |
+| --- | --- |
+| Rekord obiektu z rejestrowaniem czasu albo zgłoszenie helpdesk | Sekcję **Ewidencja czasu** na karcie **Ogólne** panelu bocznego: sumy, ostatnie wpisy i **+** do rejestrowania czasu. |
+| Strona firmy (`/dashboard/<firma>/pages/<slug>`) | Bloki, które umieścił na niej administrator: **Zarejestruj czas** (formularz), **Moja ewidencja czasu** (Twoje wpisy) albo **Ewidencja czasu** (wpisy jednego obiektu lub rekordu). |
+| Formularz rekordu | Te same bloki **Zarejestruj czas** i **Ewidencja czasu**, gdy administrator dodał je do układu formularza. |
+
+Które obiekty przyjmują czas, które strony pokazują bloki i jakie masz uprawnienia, ustala administrator; zobacz [Konfiguracja ewidencji czasu](/docs/pl/opero/09-moduly/ewidencja-czasu/konfiguracja-ewidencji-czasu).
+
+| Potrzebujesz | Do czego |
+| --- | --- |
+| Modułu Ewidencja czasu | Wszystkiego, co opisuje ta strona. |
+| `company.timesheet.log` | Rejestrowania czasu. Swoje wpisy zawsze możesz edytować i usuwać. |
+| Dostępu do odczytu rekordu | Rejestrowania na nim czasu: czas może zarejestrować każdy, kto może otworzyć rekord. |
+| `company.timesheet.readAll` | **Wszyscy użytkownicy**: oglądania wpisów innych osób. |
+| `company.timesheet.updateAll`, `company.timesheet.deleteAll` | Edycji i usuwania wpisów innych osób. |
+
+## Rejestrowanie czasu na rekordzie [#log-time-on-a-record]
+
+![Rekord umowy z otwartą sekcją Ewidencja czasu w panelu bocznym: Czas 1h, szybki wybór czasu, Rozpoczęcie, Komentarz i przycisk Zarejestruj czas](/docs/_assets/opero/09-moduly-gotowe/timesheet-record-sidebar.pl.webp)
+
+<Steps>
+<Step>
+Otwórz rekord i na karcie **Ogólne** panelu bocznego znajdź sekcję **Ewidencja czasu**. Naciśnij **+** (**Zarejestruj czas**).
+</Step>
+<Step>
+Wpisz **Czas**, na przykład `45m`, `1h 30m` albo `1d`, albo naciśnij jeden z przycisków szybkiego wyboru **15m**, **30m**, **1h**, **2h**. Jeden dzień (`d`) to długość dnia roboczego ustawiona przez administratora; podpowiedź pod polem ją pokazuje (domyślnie „1 dzień = 480 min”). Formularz pokazuje, kiedy praca się kończy („Koniec: …”).
+</Step>
+<Step>
+Sprawdź **Rozpoczęcie**. Jest ustawione na bieżącą datę i godzinę; zmień je, gdy rejestrujesz pracę wykonaną wcześniej.
+</Step>
+<Step>
+Wypełnij **Typ** i **Komentarz**, gdy formularz je pokazuje. Komentarz może być oznaczony **(opcjonalny)**, być wymagany albo go nie być, zależnie od ustawień.
+</Step>
+<Step>
+Naciśnij **Zarejestruj czas**. Opero pokaże „Zarejestrowano czas.”, a wpis pojawi się w sekcji.
+</Step>
+</Steps>
+
+Sekcja pokazuje **Suma** (wszystkie widoczne dla Ciebie wpisy na rekordzie) oraz, gdy widzisz wpisy innych osób, **Moje**, a pod nimi trzy najnowsze wpisy. **Wszystkie wpisy (n)** otwiera pełną listę wpisów rekordu.
+
+Gdy etap procesu rekordu nie pozwala rejestrować czasu, Opero pokazuje „Rejestrowanie czasu nie jest dostępne dla tego rekordu na obecnym etapie procesu.”
+
+## Rejestrowanie czasu ze strony [#log-time-from-a-page]
+
+Blok **Zarejestruj czas** na stronie to ten sam formularz z wyborem, na czym rejestrujesz czas.
+
+<Steps>
+<Step>
+W polu **Rejestruj czas na** wybierz **Rekordy obiektów niestandardowych** albo **Zgłoszenie helpdesk**.
+</Step>
+<Step>
+Dla rekordów obiektów wybierz **Obiekt** (lista pokazuje tylko dostępne dla Ciebie obiekty z rejestrowaniem czasu) i **Rejestrowany rekord**. Administrator może ustalić obiekt na stałe; wtedy wybierasz tylko rekord.
+</Step>
+<Step>
+Wypełnij **Czas**, **Rozpoczęcie** oraz, gdy są widoczne, **Typ** i **Komentarz**, a potem naciśnij **Zarejestruj czas**.
+</Step>
+</Steps>
+
+Administrator decyduje, czy blok pokazuje formularz na stronie, czy przycisk **Zarejestruj czas**, który otwiera go w oknie dialogowym.
+
+## Twoja ewidencja czasu [#your-timesheet]
+
+Blok **Moja ewidencja czasu** pokazuje Twoje wpisy; blok **Ewidencja czasu** pokazuje wpisy jednego obiektu albo jednego rekordu.
+
+![Moja ewidencja czasu: Moje wpisy i Wszyscy użytkownicy, Zarejestruj czas, nawigacja tygodnia, sumy dni wobec 40h i lista wpisów z kolumnami Rozpoczęcie, Czas, Osoba, Rekord i Komentarz](/docs/_assets/opero/09-moduly-gotowe/timesheet-my-timesheet.pl.webp)
+
+| Część | Co robi |
+| --- | --- |
+| Nagłówek | Łączny czas i liczba wpisów („12h 15m · 4 wpisy czasu”). |
+| **Moje wpisy** / **Wszyscy użytkownicy** | Twoje wpisy albo wpisy wszystkich. **Wszyscy użytkownicy** wymaga `company.timesheet.readAll`. |
+| **Zarejestruj czas** | Otwiera formularz rejestrowania czasu w oknie dialogowym. |
+| Okres (Moja ewidencja czasu) | Strzałki przechodzą do poprzedniego albo następnego okresu, **Dzisiaj** wraca do bieżącego, **Tydzień** i **Miesiąc** zmieniają okres. Pasek pokazuje sumę każdego dnia i sumę okresu wobec czasu pracy („12h 15m z 40h · 4 wpisy”). |
+| Lista | Kolumny **Rozpoczęcie**, **Czas**, **Osoba**, **Rekord**, **Komentarz** i **Utworzono**; przycisk **Wyświetlanie** dodaje kolejne kolumny (**Obiekt**, **Typ**, **Zaktualizowano**) i przełącza między **Lista** a **Kalendarz**. Wiersz filtrów pod nazwami kolumn zawęża wpisy. |
+
+Gdy zakres kalendarza ma zbyt wiele wpisów, Opero pokazuje „Ten zakres zawiera zbyt wiele wpisów. Zawęź widoczny okres lub filtry.”
+
+## Edycja i usuwanie wpisu [#edit-or-delete-an-entry]
+
+Otwórz menu ⋯ wpisu na liście albo w panelu bocznym:
+
+| Pozycja | Co robi |
+| --- | --- |
+| **Edytuj** | Otwiera **Edytuj wpis czasu**. Zmień pola i naciśnij **Zapisz**; Opero pokaże „Zaktualizowano wpis czasu.” |
+| **Historia** | Pokazuje zmiany wpisu: **Utworzono wpis**, **Zapisano zmiany wpisu**, **Usunięto**, ze **Zmienione pola**. Edytowany wpis pokazuje, ile razy go zmieniono („Zmieniono raz”, „Zmieniono 3 razy”). |
+| **Usuń** | Pyta „Usunąć wpis czasu?”: „Wpis zniknie z aktywnej ewidencji. Jego historia audytowa zostanie zachowana.” |
+
+**Edytuj** i **Usuń** są dostępne przy Twoich wpisach, a przy wpisach innych osób, gdy masz `company.timesheet.updateAll` albo `company.timesheet.deleteAll`.
+
+## Limity [#limits]
+
+- Czas wpisujesz w dniach (`d`), godzinach (`h`) i minutach (`m`). Inny zapis daje „Nie rozpoznano czasu. Wpisz np. 1h 30m.”
+- Czas musi być większy od zera i wynosić najwyżej 525 600 minut (365 dni).
+
+## Powiązane [#related]
+
+- [Konfiguracja ewidencji czasu](/docs/pl/opero/09-moduly/ewidencja-czasu/konfiguracja-ewidencji-czasu)
+- [Helpdesk](/docs/pl/opero/09-moduly/helpdesk/helpdesk)
+- [Strony własne](/docs/pl/opero/03-poruszanie-sie-po-systemie/strony-wlasne)
+- [Moduły](/docs/pl/opero/09-moduly)

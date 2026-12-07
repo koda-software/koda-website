@@ -1,0 +1,49 @@
+---
+title: "Konfiguracja formularzy modułów wbudowanych"
+description: "Jak administrator edytuje formularze modułów wbudowanych (kontrahenci, faktury, budżety, zgłoszenia helpdesk i inne) w Zarządzanie → Moduły → moduł → Formularze: edycja i publikacja układu, wariant dla grupy odbiorców, odbiorcy i dostęp wariantu, archiwizacja wariantu."
+---
+
+Kontrahenci, faktury, budżety, zgłoszenia helpdesk i inne rekordy wbudowane też mają formularze. Ich układy układa się w tym samym edytorze co formularze obiektów własnych ([Układanie formularza](/docs/pl/opero/05-rekordy/konfiguracja-ukladu-formularza)); ta strona opisuje, gdzie je znaleźć, i ich warianty.
+
+## Zanim zaczniesz [#before-you-start]
+
+| Potrzebujesz | Do czego |
+| --- | --- |
+| Modułu wbudowanego | Jego karty **Formularze**. |
+| `org.settings.read` | Otwierania formularza modułu wbudowanego; bez `org.settings.update` edytor jest tylko do odczytu. |
+| `org.settings.update` | Edytowania i publikowania formularza modułu wbudowanego. |
+| `org.settings.create` i `org.settings.update` | **Nowy formularz** dla modułu wbudowanego. |
+| `org.settings.delete` | **Archiwizuj** wariant. |
+
+## Gdzie to znaleźć [#where-to-find-it]
+
+**Zarządzanie** → **Moduły** → moduł → karta **Formularze** (`/manage/<orgId>/modules/<key>/layouts`). **Edytuj układ** w wierszu otwiera edytor pod adresem `/manage/<orgId>/presentations/<id>`.
+
+## Edycja formularza modułu [#edit-a-modules-form]
+
+<Steps>
+<Step>
+### Otwórz formularze modułu [#open-the-modules-forms]
+
+**Zarządzanie** → **Moduły** → moduł → karta **Formularze**. Tabela pokazuje **Nazwę**, **Klucz wariantu** (**Domyślny** dla domyślnego układu organizacji) i **Obsługiwane tryby**.
+</Step>
+<Step>
+### Edytuj układ [#edit-a-layout]
+
+Wybierz **Edytuj układ** w wierszu. Edytor otwiera się pod adresem `/manage/<orgId>/presentations/<id>`. Ułóż bloki i naciśnij **Opublikuj** (zobacz [Układanie formularza](/docs/pl/opero/05-rekordy/konfiguracja-ukladu-formularza)).
+</Step>
+<Step>
+### Dodaj wariant (opcjonalnie) [#add-a-variant-optional]
+
+**Nowy formularz** tworzy **Nowy wariant układu widoku**: „Tworzy kopię domyślnego układu organizacji dla wybranej grupy odbiorców.” Nadaj mu **Klucz wariantu**, **Nazwę**, **Tryby wyświetlania** i odbiorców. Osoby spoza odbiorców wszystkich wariantów korzystają z domyślnego układu organizacji.
+</Step>
+</Steps>
+
+Na stronie wariantu menu **⋯** ma **Edytuj**, **Edytuj odbiorców** i **Zarządzaj dostępem** (osobno dla każdego trybu). **Edytuj ustawienia** w wierszu zmienia te same ustawienia. **Archiwizuj** w wierszu archiwizuje wariant („Wariant przestanie obowiązywać swoją grupę odbiorców, która wróci do domyślnego układu organizacji. Historia wersji zostaje zachowana.”); domyślnego układu organizacji nie można zarchiwizować i musi on mieć włączony tryb podglądu.
+
+## Powiązane [#related]
+
+- [Układanie formularza](/docs/pl/opero/05-rekordy/konfiguracja-ukladu-formularza)
+- [Konfiguracja formularzy](/docs/pl/opero/05-rekordy/konfiguracja-formularzy)
+- [Układ formularza](/docs/pl/opero/05-rekordy/uklady-formularzy)
+- [Wersje robocze i publikacja](/docs/pl/opero/11-konto-i-dostep/wersje-robocze-i-publikacja)

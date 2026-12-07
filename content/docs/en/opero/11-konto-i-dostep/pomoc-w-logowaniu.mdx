@@ -1,0 +1,52 @@
+---
+title: "Help a member who cannot sign in"
+description: "How an administrator helps a member who cannot sign in, on the member's Security tab in Manage → Members: change the sign-in address, send a password reset email, set a temporary password, reset two-step verification, forget trusted browsers and sign out everywhere."
+---
+
+When a member forgot their password, lost their two-step verification device or must be signed out, an administrator acts on the member's **Security** tab. What members can do themselves is on [Two-step verification](/docs/en/opero/11-konto-i-dostep/weryfikacja-dwuetapowa) and [User account and profile](/docs/en/opero/11-konto-i-dostep/uzytkownicy-i-konta).
+
+## Before you start
+
+| You need | For |
+| --- | --- |
+| `org.members.read` | Opening **Members** and the member's page. The **Security** tab shows only when you have the access it needs. |
+
+Confirm the person's identity outside Opero first, for example by phone.
+
+## Where to find it
+
+**Manage** → **Organization** → **Members** (`/manage/<orgId>/members`) → the member → tab **Security**.
+
+## Sign-in actions
+
+Open the member's **Security** tab. The **Sign-in** section has one row per item:
+
+| Row | Action | What happens |
+| --- | --- | --- |
+| **Last sign-in** | – | When the member last signed in, or **Never signed in**. |
+| **Sign-in address** | **Change address** | Sends a confirmation link to the new address and a notice to the current one. Nothing changes until the new address confirms, and confirming signs the member out everywhere. |
+| **Password** | **Send reset email** | Sends a reset link. The current password and sessions keep working until the link is used. |
+| **Password** | **Set temporary password** | Signs the member out everywhere and replaces the password. API tokens, connected apps, calendar feeds and remembered browsers stop working. The password is shown only once, with **Print**. |
+| **Two-step verification** | **Reset** | For a member who lost every sign-in method. Turns off every method, clears recovery codes and trusted browsers, ends every session. You must enter a **Reason for the reset**. If the organization requires two-step verification, the member sets it up again at the next sign-in. |
+| **Trusted browsers** | **Forget all** | Every browser asks for the second step again. |
+| **Sessions** | **Sign out everywhere** | Ends every session on every device, including connected apps and calendar feeds. |
+
+Below, **API tokens** lists the member's API tokens in this organization.
+
+A button is disabled, with the reason shown, when you may not use it, for example:
+
+- the member is an owner or has more access than you;
+- the account also belongs to another organization (then only a system administrator can do it; you can still send a reset email);
+- the member signs in through single sign-on, so a password would not work;
+- the installation cannot send email.
+
+Every action here is recorded in **Manage** → **Monitoring** → **Security history**; see [Monitoring: logs, security history, performance](/docs/en/opero/11-konto-i-dostep/monitorowanie).
+
+![Security tab of a member, Sign-in section: last sign-in, sign-in address, password, two-step verification with Reset, trusted browsers and sessions](/docs/_assets/opero/11-konto-i-dostep/member-security.en.webp)
+
+## Related
+
+- [Set up members and invitations](/docs/en/opero/11-konto-i-dostep/czlonkowie)
+- [Two-step verification](/docs/en/opero/11-konto-i-dostep/weryfikacja-dwuetapowa)
+- [Single sign-on](/docs/en/opero/09-moduly/logowanie-jednokrotne/logowanie-jednokrotne)
+- [Monitoring: logs, security history, performance](/docs/en/opero/11-konto-i-dostep/monitorowanie)

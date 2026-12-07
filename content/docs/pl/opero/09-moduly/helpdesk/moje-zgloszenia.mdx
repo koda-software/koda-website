@@ -1,0 +1,45 @@
+---
+title: "Moje zgłoszenia: otwieranie i śledzenie zgłoszeń helpdesk"
+description: "Jak otworzyć zgłoszenie helpdesk i śledzić je w Moich zgłoszeniach (formularze według działów, odpowiedzi, oznaczanie jako rozwiązane, ponowne otwarcie, zgłoszenia następcze) i co widzą zgłaszający bez konta w Opero: formularz publiczny, link do zgłoszenia z e-maila, ankieta satysfakcji i portal."
+---
+
+Ta strona jest dla osób, które proszą helpdesk o pomoc: członków otwierających własne zgłoszenia w **Moje zgłoszenia** i zgłaszających spoza Opero. Pracę agentów ze zgłoszeniami opisuje strona [Helpdesk](/docs/pl/opero/09-moduly/helpdesk/helpdesk).
+
+## Gdzie to znaleźć [#where-to-find-it]
+
+Pozycja menu **Moje zgłoszenia** albo **Helpdesk** → **Moje zgłoszenia** (`/dashboard/<firma>/modules/helpdesk/my/tickets`). Widzi ją każdy członek; tworzenie zgłoszeń wymaga `company.helpdeskTickets.create`, a moduł Helpdesk musi być włączony. Pozycję menu dodaje administrator jako wbudowany element ([Konfiguracja menu](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-menu)).
+
+## Otwieranie i śledzenie zgłoszeń [#open-and-follow-your-tickets]
+
+**Moje zgłoszenia** pokazuje otwarte przez ciebie zgłoszenia z ich **Numer zgłoszenia** i **Nazwa działu pomocy**; **Dowolny status zgłoszenia** filtruje je według statusu.
+
+<Steps>
+<Step>
+Naciśnij **Utwórz nowe zgłoszenie**. Strona **Utwórz zgłoszenie do pomocy technicznej** pokazuje formularze, z których możesz skorzystać, pogrupowane według działów; gdy jest tylko jeden, otwiera się od razu.
+</Step>
+<Step>
+Wypełnij formularz, na przykład **Krótkie podsumowanie**, **Opis problemu**, **Jak pilna jest sprawa?**, **Tagi zgłoszenia** i **Pliki do załączenia**, i wyślij go. Komunikat brzmi „Utworzono zgłoszenie \{reference\}”.
+</Step>
+<Step>
+Otwórz zgłoszenie, aby je śledzić. Odpowiadasz w polu **Odpowiedź do pomocy technicznej** przyciskiem **Wyślij odpowiedź**. **Oznacz jako rozwiązane** oznacza je jako rozwiązane; **Otwórz ponownie** otwiera ponownie rozwiązane zgłoszenie.
+</Step>
+</Steps>
+
+Odpowiedź na zgłoszenie, którego nie można już ponownie otworzyć, tworzy zgłoszenie następcze: „To zgłoszenie było zamknięte, więc dla Twojej odpowiedzi utworzyliśmy \{reference\}.”
+
+## Zgłaszający bez konta [#requesters-without-an-account]
+
+Osoby spoza Opero trafiają do helpdesku przez e-mail, publiczny link do formularza albo portal:
+
+- Formularz publiczny (`/helpdesk/f/<token>`) prosi o **Twój adres e-mail** i **Imię i nazwisko** i wysyła zgłoszenie przyciskiem **Prześlij zgłoszenie**. Gdy formularz wymaga potwierdzenia adresu, zgłoszenie powstaje dopiero wtedy, gdy nadawca otworzy link z wiadomości („Sprawdź skrzynkę”, link działa 24 godziny) i naciśnie **Potwierdź zgłoszenie**.
+- E-maile helpdesku zawierają link do zgłoszenia (`/helpdesk/t/<token>`), pod którym zgłaszający czyta rozmowę, wysyła odpowiedź i może użyć **Oznacz jako rozwiązane** albo **Otwórz ponownie**. Przy wygasłym linku jest przycisk **Wyślij mi nowy link**.
+- Po rozwiązaniu zgłoszenia ankieta (`/helpdesk/csat/<token>`) pyta „Jak nam poszło?” z odpowiedziami **Dobrze, wszystko w porządku** / **Źle, coś poszło nie tak** albo skalą od 1 do 5 i opcjonalnym komentarzem.
+- Członkowie portalu korzystają z **Nowe zgłoszenie** i **Moje zgłoszenia** w portalu; zobacz [Portal klienta](/docs/pl/opero/09-moduly/portal/portal-klienta).
+
+To, jakie formularze istnieją, kto może je wysłać i czy wymagają potwierdzenia adresu, ustawia administrator w [formularzach zgłoszeniowych](/docs/pl/opero/09-moduly/helpdesk/helpdesk-kanaly-i-sla#intake-forms).
+
+## Powiązane [#related]
+
+- [Helpdesk](/docs/pl/opero/09-moduly/helpdesk/helpdesk)
+- [Konfiguracja kanałów helpdesku, zasad SLA i gotowych odpowiedzi](/docs/pl/opero/09-moduly/helpdesk/helpdesk-kanaly-i-sla)
+- [Portal klienta](/docs/pl/opero/09-moduly/portal/portal-klienta)

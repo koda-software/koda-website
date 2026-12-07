@@ -1,0 +1,86 @@
+---
+title: "Konfiguracja dostępu do formularzy"
+description: "Ustal, kto może używać formularza obiektu własnego dla każdego typu (Podgląd, Edycja, Tworzenie): wszyscy członkowie firmy albo wybrane role i osoby, członkowie portalu, i sprawdź w Diagnostyce dostępu, dlaczego członek nie może otworzyć formularza."
+---
+
+Każdy typ obsługiwany przez formularz (Podgląd, Edycja, Tworzenie) ma własnych odbiorców. Ta strona pokazuje, jak ich ustawić i jak sprawdzić, dlaczego ktoś nie może otworzyć formularza. Tworzenie formularzy i ich pozostałe ustawienia opisuje strona [Konfiguracja formularzy](/docs/pl/opero/05-rekordy/konfiguracja-formularzy).
+
+## Zanim zaczniesz [#before-you-start]
+
+| Potrzebujesz | Do czego |
+| --- | --- |
+| `org.customModules.update` | **Zarządzaj dostępem**. |
+| `org.customModules.update`, `org.members.read` i `org.companies.read` | **Diagnostyka dostępu**. |
+
+Obiekt musi być udostępniony firmie, w której ludzie będą używać formularza (**Zarządzanie** → **Organizacja** → **Firmy** → firma → **Zasoby**); formularze idą za swoim obiektem. Zobacz [Firmy i zasoby](/docs/pl/opero/11-konto-i-dostep/firmy-i-zasoby).
+
+## Gdzie to znaleźć [#where-to-find-it]
+
+**Zarządzanie** → **Konfiguracja** → **Dane** → **Moduły własne** → moduł → obiekt → karta **Formularze** → formularz (`/manage/<orgId>/dynamic-modules/<module>/objects/<object>/forms/<formId>`), a potem menu **⋯** w nagłówku.
+
+## Kto może używać formularza [#set-who-may-use-a-form]
+
+Każdy obsługiwany typ formularza ma własnych odbiorców.
+
+<Steps>
+<Step>
+### Otwórz dostęp do formularza [#open-form-access]
+
+Na stronie formularza otwórz menu **⋯** w nagłówku i wybierz **Zarządzaj dostępem**. Okno **Dostęp do formularza** ma osobną sekcję dla każdego typu, który formularz obsługuje.
+</Step>
+<Step>
+### Wybierz odbiorców dla typu [#choose-the-audience-per-type]
+
+Dla każdego typu wybierz **Wszyscy członkowie firmy** albo **Wybrane role i osoby**. Przy wybranych rolach i osobach dodaj role firmowe (**Dodaj rolę**) i osoby (**Dodaj osobę**); bezpośrednio można dodać tylko aktywnych członków firmy.
+</Step>
+<Step>
+### Dostęp z portalu (opcjonalnie) [#portal-access-optional]
+
+W sekcji **Członkowie portalu** wybierz portale i ich role, których użytkownicy mogą używać tego formularza. Potrzebują też dostępu portalu do obiektu. Użytkownicy portalu widzą pola umieszczone w formularzu i wypełniają tylko te edytowalne.
+</Step>
+<Step>
+### Zapisz dostęp [#save-the-access]
+
+Naciśnij **Zapisz dostęp**. Zobaczysz „Zaktualizowano dostęp do formularza”.
+</Step>
+</Steps>
+
+Osoba, która może używać kilku formularzy tego samego typu, widzi na stronie rekordu pole wyboru **Formularz**. Zobacz [Formularze](/docs/pl/opero/05-rekordy/formularze#which-form-you-get).
+
+## Dlaczego ktoś nie może otworzyć formularza [#check-why-someone-cannot-open-a-form]
+
+**⋯** → **Diagnostyka dostępu** sprawdza dostęp jednego członka jednej firmy.
+
+<Steps>
+<Step>
+### Wybierz firmę i członka [#pick-the-company-and-the-member]
+
+Wybierz **Firmę**, a potem **Członka organizacji**.
+</Step>
+<Step>
+### Uruchom sprawdzenie [#run-the-check]
+
+Naciśnij **Sprawdź dostęp**. Wynik ma kolumnę dla każdego typu (Tworzenie, Podgląd, Edycja) i takie kontrole:
+
+| Kontrola | Co sprawdza |
+| --- | --- |
+| **Stan formularza** | Formularz jest aktywny i poprawnie połączony z dostępem i układem. |
+| **Dostęp obiektu w firmie** | Moduł i obiekt są aktywne, obiekt jest udostępniony firmie, a członek należy do odbiorców obiektu. |
+| **Odbiorcy formularza** | Członek jest aktywnym członkiem firmy i pasuje do odbiorców formularza dla tego typu. |
+
+Czerwony krzyżyk oznacza odmowę dostępu; najedź na niego, aby zobaczyć przyczynę i sposób naprawy. **Nie sprawdzono** oznacza, że wcześniejsza kontrola w kolumnie już się nie powiodła. **Tryb wyłączony** oznacza, że formularz nie obsługuje tego typu.
+</Step>
+</Steps>
+
+## Uwagi i ograniczenia [#notes-and-limits]
+
+- Domyślny formularz nie nadaje dostępu; wybiera tylko formularz dla osób, które mogą go używać.
+- Formularze obiektu podrzędnego nie mają ustawień dostępu: „Ten formularz dziedziczy dostęp z rekordu nadrzędnego.”
+
+## Powiązane [#related]
+
+- [Konfiguracja formularzy](/docs/pl/opero/05-rekordy/konfiguracja-formularzy)
+- [Formularze](/docs/pl/opero/05-rekordy/formularze)
+- [Firmy i zasoby](/docs/pl/opero/11-konto-i-dostep/firmy-i-zasoby)
+- [Konfiguracja ról](/docs/pl/opero/11-konto-i-dostep/konfiguracja-rol)
+- [Portal klienta](/docs/pl/opero/09-moduly/portal/portal-klienta)

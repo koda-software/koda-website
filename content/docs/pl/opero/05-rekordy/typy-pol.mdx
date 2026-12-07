@@ -1,0 +1,54 @@
+---
+title: "Typy pól i ich ustawienia"
+description: "Każdy typ pola obiektu własnego (Tekst, Pole tekstowe, E-mail, Telefon, Identyfikator VAT, Adres e-Doręczeń, URL, Tekst sformatowany, Pole HTML, Pole kodu generowanego, Liczba, Liczba dziesiętna, Wartość pieniężna, Tak/Nie, Data, Data i godzina, Wybór, Wiele wyborów, Kolor, Punkt geograficzny, odwołania, obiekty podrzędne, Pozycje, Plik, Pliki, Podpis) i jego ustawienia w panelu Inspektor pola kreatora schematu."
+---
+
+Co przechowuje każdy typ pola i jakie ma ustawienia w panelu **Inspektor pola**. Dodawanie pola, ustawienia wspólne dla wszystkich pól i publikację opisuje strona [Konfiguracja pól](/docs/pl/opero/05-rekordy/konfiguracja-pol).
+
+## Gdzie to znaleźć [#where-to-find-it]
+
+**Zarządzanie** → **Konfiguracja** → **Dane** → **Moduły własne** → moduł → obiekt (`/manage/<orgId>/dynamic-modules/<moduleKey>/objects/<objectKey>`), karta **Pola**: zaznacz pole, potem **Typ pola** → **Typ** w panelu **Inspektor pola**. Ustawienia typu są w sekcji **Opcje pola**.
+
+## Typy pól [#field-types]
+
+| Grupa | Typ | Ustawienia w inspektorze |
+| --- | --- | --- |
+| **Pola tekstowe** | **Tekst** | Wartość domyślna. |
+| | **Pole tekstowe** | Wartość domyślna. Liczbę wierszy ustawia się w formularzu. |
+| | **E-mail** | Wartość domyślna. Format adresu nie jest sprawdzany. |
+| | **Telefon** | Wartość domyślna. Numer jest sprawdzany i normalizowany przy zapisie. |
+| | **Identyfikator VAT** | **Ustawienia NIP/VAT**: format numeru (z kodem kraju albo dla jednego kraju), **Weryfikacja** (sprawdza numer w rejestrze; numery z UE wymagają modułu weryfikacji VAT) i **Mapowanie wyniku wyszukiwania** (kopiuje dane z rejestru do innych pól). |
+| | **Adres e-Doręczeń** | **Ustawienia adresu do e-Doręczeń**: wyszukiwanie adresów, jakie adresy podpowiadać i pola wypełniane z wybranego adresu. |
+| | **URL** | Wartość domyślna. Format nie jest sprawdzany. |
+| **Bloki treści** | **Tekst sformatowany** | **Zezwalaj na wzmianki** (domyślnie włączone). Niedostępny w obiektach podrzędnych. |
+| | **Pole HTML** | Brak ustawień w inspektorze. Pokazuje treść przygotowaną z danymi rekordu; nie da się jej edytować. |
+| **Typy pól generowanych** | **Pole kodu generowanego** | **Ustawienia kodu generowanego**: **Szablon**, **Zakres sekwencji** (**Według organizacji**, **Według firmy**, **Według modułu**, **Według obiektu**, **Według pola**, **Według pola i roku** albo **Własny**), **Start**, **Krok**, **Tylko do odczytu po utworzeniu** (włączone) i **Zezwalaj na ręczną wartość przy tworzeniu** (wyłączone). Zobacz [Numery i pola wyliczane](/docs/pl/opero/05-rekordy/pola-wyliczane). |
+| **Pola liczbowe** | **Liczba** | Wartość domyślna. Tylko liczby całkowite. |
+| | **Liczba dziesiętna** | Wartość domyślna. Zapisywana z 4 miejscami po przecinku. |
+| | **Wartość pieniężna** | Wartość domyślna; **Walidacja**: **Waluta** (wymagana, stała dla pola), **Miejsca dziesiętne**, **Wyświetlanie waluty** i **Używaj separatorów grupowania**. |
+| | **Tak/Nie** | Wartość domyślna (**Włączone** albo **Wyłączone**); **Sterowanie boolean**: **Przełącznik dwustanowy** albo **Checkbox trójstanowy** (dodaje stan „nie ustawiono”). |
+| **Pola dat** | **Data** | Wartość domyślna. Dzień kalendarzowy bez strefy czasowej. |
+| | **Data i godzina** | Wartość domyślna. Pokazywana w strefie czasowej oglądającego. |
+| **Pola wyboru** | **Wybór** | **Opcje wyboru** → **Opcje**: **Opcje wbudowane** (**Dodaj opcję**, klucz i etykieta, opcjonalnie kolor lub ikona), **Ze słownika** (**Słownik**) albo **Zapytanie SQL** (zapisane zapytanie z **Mapowanie opcji**, **Mapowanie wartości** i **Mapowanie etykiety**). Zobacz [Pola wyboru](/docs/pl/opero/05-rekordy/pola-wyboru-i-slowniki). |
+| | **Wiele wyborów** | Jak Wybór. Pola wyboru czy lista rozwijana ustawia się w formularzu. |
+| **Wygląd** | **Kolor** | Brak. Przechowuje `#RRGGBB`. |
+| **Lokalizacja** | **Punkt geograficzny** | Brak. Punkt na mapie. |
+| **Połączenia z obiektami** | **Inny obiekt** | **Moduł docelowy** (moduł własny albo użytkownicy, kontrahenci, budżety, zgłoszenia helpdesku lub użytkownicy portalu), obiekt i **Typ relacji**: **Jeden rekord** albo **Wiele rekordów**. Odwołanie do użytkownika portalu ma też **Limit na rekord docelowy**. Zobacz [Pola powiązań](/docs/pl/opero/05-rekordy/pola-referencyjne). |
+| | **Obiekt podrzędny** | Obiekt podrzędny i typ relacji. Wiersze mogą sięgać do 3 poziomów poniżej rekordu głównego. Zobacz [Obiekty podrzędne](/docs/pl/opero/05-rekordy/obiekty-podrzedne). |
+| | **Pozycje** | Pozycje księgowe. Wymaga modułu Księgowość. |
+| **Przesyłanie plików** | **Plik** | **Akceptowane typy plików**, na przykład `.pdf,.jpg,.png`. |
+| | **Pliki** | **Akceptowane typy plików**. |
+| | **Podpis** | **Kolor pióra**, **Kolor tła**, **Proporcje obszaru podpisu** (od 0,5 do 10, domyślnie 3), **Wymagaj imienia i nazwiska** (włączone) i **Zablokuj po podpisaniu** (włączone). Zobacz [Pola plików i podpisu](/docs/pl/opero/05-rekordy/pola-plikow). |
+
+Nie ma typu pola wyliczanego ani pola przeglądowego. Wartość wyliczana z innych pól pochodzi ze skryptu formularza (**Wyliczana wartość pola**) albo z kroku reguły; zobacz [Numery i pola wyliczane](/docs/pl/opero/05-rekordy/pola-wyliczane).
+
+## Powiązane [#related]
+
+- [Konfiguracja pól](/docs/pl/opero/05-rekordy/konfiguracja-pol)
+- [Pola podstawowe](/docs/pl/opero/05-rekordy/pola-podstawowe)
+- [Pola wyboru](/docs/pl/opero/05-rekordy/pola-wyboru-i-slowniki)
+- [Pola powiązań](/docs/pl/opero/05-rekordy/pola-referencyjne)
+- [Numery i pola wyliczane](/docs/pl/opero/05-rekordy/pola-wyliczane)
+- [Pola plików i podpisu](/docs/pl/opero/05-rekordy/pola-plikow)
+- [Pola tekstu sformatowanego](/docs/pl/opero/05-rekordy/pola-tekstu-sformatowanego)
+- [Obiekty podrzędne](/docs/pl/opero/05-rekordy/obiekty-podrzedne)

@@ -1,0 +1,54 @@
+---
+title: "Field types and their settings"
+description: "Every field type of a custom object (Text, Textarea, Email, Phone, VAT identifier, e-Doręczenia address, URL, Rich text, HTML Field, Generated code field, Number, Decimal, Monetary value, Boolean, Date, Date & Time, Select, Multi-Select, Color, Geo point, references, subordinate objects, Lines, File, Files, Signature) and its settings in the schema builder's Field inspector."
+---
+
+What each field type stores and which settings it has in the **Field inspector**. Adding a field, the settings every field has, and publishing are on [Set up fields](/docs/en/opero/05-rekordy/konfiguracja-pol).
+
+## Where to find it
+
+**Manage** → **Configuration** → **Data** → **Custom Modules** → the module → the object (`/manage/<orgId>/dynamic-modules/<moduleKey>/objects/<objectKey>`), tab **Fields**: select a field, then **Field type** → **Type** in the **Field inspector**. Type-specific settings are in **Field options**.
+
+## Field types
+
+| Group | Type | Settings in the inspector |
+| --- | --- | --- |
+| **Text fields** | **Text** | Default Value. |
+| | **Textarea** | Default Value. The number of rows is set per form. |
+| | **Email** | Default Value. The address format is not checked. |
+| | **Phone** | Default Value. The number is checked and normalized on save. |
+| | **VAT identifier** | **VAT ID settings**: the VAT format (country code with the number, or one country), **Verification** (checks the number in the registry; EU numbers need the VAT verification module) and **Lookup result mapping** (copies registry data into other fields). |
+| | **e-Doręczenia address** | **E-delivery address settings**: address search, which addresses to suggest, and fields to fill from the chosen address. |
+| | **URL** | Default Value. The format is not checked. |
+| **Content blocks** | **Rich text** | **Allow mentions** (on by default). Not available on subordinate objects. |
+| | **HTML Field** | None in the inspector. Shows content prepared with the record's data; people cannot edit it. |
+| **Generated field types** | **Generated code field** | **Generated code settings**: **Template**, **Sequence scope** (**Per organization**, **Per company**, **Per module**, **Per object**, **Per field**, **Per field and year** or **Custom**), **Start**, **Step**, **Read-only after create** (on) and **Allow manual value on create** (off). See [Numbers and computed fields](/docs/en/opero/05-rekordy/pola-wyliczane). |
+| **Numeric fields** | **Number** | Default Value. Whole numbers only. |
+| | **Decimal** | Default Value. Stored with 4 decimal places. |
+| | **Monetary value** | Default Value; **Validation**: **Currency** (required, fixed for the field), **Decimal places**, **Currency display** and **Use grouping separators**. |
+| | **Boolean** | Default Value (**Enabled** or **Disabled**); **Boolean control**: **Two-state switch** or **Tri-state checkbox** (adds a "not set" state). |
+| **Date fields** | **Date** | Default Value. A calendar day without a time zone. |
+| | **Date & Time** | Default Value. Shown in each viewer's time zone. |
+| **Choice fields** | **Select** | **Choices** → **Options**: **Inline choices** (**Add choice**, a key and a label, optionally a color or icon), **From dictionary** (a **Dictionary**) or **SQL Query** (a saved query with **Option mapping**, **Value mapping** and **Label mapping**). See [Select fields](/docs/en/opero/05-rekordy/pola-wyboru-i-slowniki). |
+| | **Multi-Select** | As Select. Checkboxes or a dropdown is chosen per form. |
+| **Appearance** | **Color** | None. Stores `#RRGGBB`. |
+| **Location** | **Geo point** | None. A point on the map. |
+| **Object links** | **Another object** | **Target Module** (a custom module, or users, contractors, budgets, helpdesk tickets or portal users), the object, and **Relationship Type**: **One record** or **Multiple records**. A Portal user reference also has **Limit per target**. See [Relation fields](/docs/en/opero/05-rekordy/pola-referencyjne). |
+| | **Subordinate object** | The subordinate object and the relationship type. Rows can go up to 3 levels below the main record. See [Subordinate objects](/docs/en/opero/05-rekordy/obiekty-podrzedne). |
+| | **Lines** | Accounting line items. Needs the Accounting module. |
+| **File uploads** | **File** | **Accepted File Types**, for example `.pdf,.jpg,.png`. |
+| | **Files** | **Accepted File Types**. |
+| | **Signature** | **Pen color**, **Background color**, **Canvas aspect ratio** (0.5 to 10, default 3), **Require signer name** (on) and **Lock once signed** (on). See [File and signature fields](/docs/en/opero/05-rekordy/pola-plikow). |
+
+There is no computed or lookup field type. A value computed from other fields comes from a form script (**Computed field value**) or a rule step; see [Numbers and computed fields](/docs/en/opero/05-rekordy/pola-wyliczane).
+
+## Related
+
+- [Set up fields](/docs/en/opero/05-rekordy/konfiguracja-pol)
+- [Basic fields](/docs/en/opero/05-rekordy/pola-podstawowe)
+- [Select fields](/docs/en/opero/05-rekordy/pola-wyboru-i-slowniki)
+- [Relation fields](/docs/en/opero/05-rekordy/pola-referencyjne)
+- [Numbers and computed fields](/docs/en/opero/05-rekordy/pola-wyliczane)
+- [File and signature fields](/docs/en/opero/05-rekordy/pola-plikow)
+- [Rich text fields](/docs/en/opero/05-rekordy/pola-tekstu-sformatowanego)
+- [Subordinate objects](/docs/en/opero/05-rekordy/obiekty-podrzedne)

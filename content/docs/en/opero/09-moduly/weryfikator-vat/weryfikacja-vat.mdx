@@ -1,0 +1,84 @@
+---
+title: "VAT ID lookup and the VAT Verificator"
+description: "Check a NIP or an EU VAT ID with the Verify button on contractor, company and organization forms and fill in the name, REGON, KRS and address from the registry: Polish lookups in GUS and CEIDG are always available, EU and other foreign VAT IDs need the VAT Verificator module."
+---
+
+Next to a NIP or VAT ID field, Opero offers a **Verify** button. It looks the number up in the company registry, marks it as verified or not registered, and fills in the company's details. Polish numbers are looked up in GUS (REGON) and CEIDG; foreign VAT IDs (VIES for the EU) need the **VAT Verificator** module. This page covers where the lookup appears, what it fills in, its messages and what the module adds.
+
+## Where to find it
+
+| Where | Field |
+| --- | --- |
+| A contractor (`/dashboard/<company>/modules/contractors/new`, or editing one) | **NIP** (for Poland) or **VAT ID** (for another country), in **Contractor details**, when **Company** is on. See [Contractors](/docs/en/opero/09-moduly/kontrahenci/kontrahenci). |
+| A company in **Manage** → **Organization** → **Companies** (`/manage/<orgId>/companies/new`, or editing one) | The company NIP under the tax identifiers. See [Companies and assets](/docs/en/opero/11-konto-i-dostep/firmy-i-zasoby). |
+| The organization's details (`/manage/<orgId>/edit`) | The organization NIP. See [Organization details and theme](/docs/en/opero/11-konto-i-dostep/organizacja-i-motyw). |
+| A **VAT identifier** field on a record | When the administrator turned on **Verification** for the field. See [Basic fields](/docs/en/opero/05-rekordy/pola-podstawowe). |
+| A rule | The step **Look up company by VAT ID**. See [Rule steps](/docs/en/opero/07-automatyzacja/akcje). |
+
+**Verify** appears once a number is entered and the country is supported. On a contractor, typing a number with a country prefix, such as `DE123456789`, also sets **Country**.
+
+| You need | For |
+| --- | --- |
+| Nothing extra | Looking up Polish NIPs in GUS and CEIDG. |
+| The **VAT Verificator** module | Looking up VAT IDs of other countries, and the rule step **Look up company by VAT ID**. |
+| Permission to edit the form | Using **Verify** on it (for contractors `company.contractors.create` or `company.contractors.update`). |
+
+## Check a number
+
+![A new contractor after Verify: the NIP with a green check, and Full name, REGON and KRS filled in from the registry](/docs/_assets/opero/09-moduly-gotowe/vat-verify-contractor.en.webp)
+
+<Steps>
+<Step>
+Choose the **Country** and enter the number in **NIP** or **VAT ID**. Spaces, dots and hyphens are ignored.
+</Step>
+<Step>
+Press **Verify**.
+</Step>
+<Step>
+Read the result next to the number: a green check ("This VAT ID is verified") or a red cross ("This is not a registered VAT ID").
+</Step>
+<Step>
+Check the filled-in details and save the form.
+</Step>
+</Steps>
+
+A number counts as not registered when the registry does not know it, when it is malformed, or when the company has ended its activity.
+
+## What the lookup fills in
+
+| Form | Filled in |
+| --- | --- |
+| Contractor | **Full name**, **REGON**, **KRS**, and the registered address when the contractor has no address yet. |
+| Company, organization | The name, REGON, KRS and the primary address. |
+
+Only details the registry returned are written: a REGON you typed stays when the registry does not return one. When the registry returns an address Opero could not split into street, number, postal code and city, it shows it as text to check: "Registry address: … - please check it." When the registry returns no address: "Verified. No address data returned."
+
+## Messages
+
+| Message | Meaning |
+| --- | --- |
+| "EU VAT lookup is not available" | Shown instead of **Verify** for a foreign VAT ID when the organization does not have the VAT Verificator module. Polish companies can still be looked up in GUS and CEIDG. |
+| "Company registry lookup is not configured for this country." | The installation has no registry connection for that country. |
+| "VAT lookup is not supported for this country." | No registry covers the country. |
+| "The registry is temporarily unavailable. Try again later." | The registry did not answer. |
+| "The registry is busy right now. Try again in a moment." | The registry asked Opero to slow down. |
+| "VAT lookup failed. Please try again." | Any other failure. |
+
+## The VAT Verificator module
+
+The module adds lookups outside Poland, through Vatly: the EU countries through VIES, plus the United Kingdom, Switzerland, Liechtenstein, Norway and Australia. It also makes the rule step **Look up company by VAT ID** available. It has no settings in **Manage** and is not listed under **Manage** → **Modules**: it comes with the organization's plan.
+
+The lookup on contractor forms and the lookup on company and organization forms can each be switched off for an organization by the operator of the installation; both are on by default.
+
+## Notes and limits
+
+- A confirmed result is kept for a year and reused by later lookups of the same number, including the rule step; only confirmed results are kept.
+- Opero does not stop two contractors with the same NIP. Search for the contractor before creating one.
+
+## Related
+
+- [Contractors](/docs/en/opero/09-moduly/kontrahenci/kontrahenci)
+- [Basic fields](/docs/en/opero/05-rekordy/pola-podstawowe)
+- [Rule steps](/docs/en/opero/07-automatyzacja/akcje)
+- [Companies and assets](/docs/en/opero/11-konto-i-dostep/firmy-i-zasoby)
+- [Modules](/docs/en/opero/09-moduly)

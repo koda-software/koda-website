@@ -1,25 +1,25 @@
 ---
 title: "Helpdesk"
-description: "Obsługa zgłoszeń helpdesk w Opero: obszar roboczy agenta z kolejkami, odpowiedzi i notatki wewnętrzne, właściwości zgłoszenia, przenoszenie, scalanie i spam, własne zgłoszenia w Moich zgłoszeniach, domeny kontrahentów, raporty helpdesku z eksportem i publiczny link zgłaszającego."
+description: "Obsługa zgłoszeń helpdesk w Opero przez agenta: role w dziale, obszar roboczy agenta z kolejkami, odpowiedzi i notatki wewnętrzne, właściwości zgłoszenia, przenoszenie, scalanie i spam, tworzenie zgłoszeń, domeny kontrahentów i raporty helpdesku z eksportem."
 ---
 
-Helpdesk zbiera prośby klientów i współpracowników jako zgłoszenia, pogrupowane w działy, na przykład „Wsparcie IT”. Agenci odpowiadają na nie w obszarze roboczym agenta; każdy, kto ma do tego prawo, otwiera własne zgłoszenia w **Moje zgłoszenia**. Ta strona opisuje obie strony, raporty oraz to, co widzi zgłaszający bez konta. Tworzenie i ustawienia działów opisuje strona [Konfiguracja helpdesku](/docs/pl/opero/09-moduly/helpdesk/konfiguracja-helpdesku).
+Helpdesk zbiera prośby klientów i współpracowników jako zgłoszenia, pogrupowane w działy, na przykład „Wsparcie IT”. Agenci odpowiadają na nie w obszarze roboczym agenta; każdy, kto ma do tego prawo, otwiera własne zgłoszenia w **Moje zgłoszenia**. Otwieranie i śledzenie własnych zgłoszeń opisuje strona [Moje zgłoszenia: otwieranie i śledzenie zgłoszeń helpdesk](/docs/pl/opero/09-moduly/helpdesk/moje-zgloszenia), ustawienia działów strona [Konfiguracja helpdesku](/docs/pl/opero/09-moduly/helpdesk/konfiguracja-helpdesku).
 
 ## Gdzie to znaleźć [#where-to-find-it]
 
 | Ekran | Gdzie | Kto go widzi |
 | --- | --- | --- |
-| Obszar roboczy agenta | Pozycja menu **Helpdesk** albo we wbudowanej nawigacji Opero **Helpdesk** → **Obszar roboczy agenta**. `/dashboard/<firma>/modules/helpdesk` | Osoby z rolą w dziale albo z `company.helpdeskTickets.readAll`. Ktoś, kto może tylko tworzyć zgłoszenia, trafia do **Moje zgłoszenia**. |
-| Zgłoszenie | `/dashboard/<firma>/modules/helpdesk/tickets/<id>` | Agenci działu zgłoszenia. |
-| Moje zgłoszenia | Pozycja menu **Moje zgłoszenia** albo **Helpdesk** → **Moje zgłoszenia**. `/dashboard/<firma>/modules/helpdesk/my/tickets` | Każdy członek; tworzenie wymaga `company.helpdeskTickets.create`. |
-| Raporty helpdesku | **Raporty helpdesku** w obszarze roboczym agenta albo **Helpdesk** → **Raporty**. `/dashboard/<firma>/modules/helpdesk/reports` | Liderzy działów i osoby z `company.helpdeskTickets.readAll`. |
-| Domeny kontrahentów | Menu ⋯ obszaru roboczego agenta → **Domeny kontrahentów**. `/dashboard/<firma>/modules/helpdesk/contractor-domains` | Agenci oglądają; liderzy zmieniają. |
+| Obszar roboczy agenta | Pozycja menu **Helpdesk** albo **Helpdesk** → **Obszar roboczy agenta**. `/dashboard/<firma>/modules/helpdesk` | Osoby z rolą w dziale albo z `company.helpdeskTickets.readAll`; pozostali trafiają do **Moje zgłoszenia**. |
+| Zgłoszenie | `.../helpdesk/tickets/<id>` | Agenci działu zgłoszenia. |
+| Moje zgłoszenia | Pozycja menu **Moje zgłoszenia** albo **Helpdesk** → **Moje zgłoszenia**. `.../helpdesk/my/tickets` | Każdy członek; tworzenie wymaga `company.helpdeskTickets.create`. |
+| Raporty helpdesku | **Raporty helpdesku** w obszarze roboczym agenta albo **Helpdesk** → **Raporty**. `.../helpdesk/reports` | Liderzy działów i osoby z `company.helpdeskTickets.readAll`. |
+| Domeny kontrahentów | Menu ⋯ obszaru roboczego agenta → **Domeny kontrahentów**. `.../helpdesk/contractor-domains` | Agenci oglądają; liderzy zmieniają. |
 
-Pozycje menu **Helpdesk** i **Moje zgłoszenia** to wbudowane elementy menu, które administrator dodaje zgodnie ze stroną [Konfiguracja menu](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-menu). Wszystko wymaga modułu Helpdesk.
+Pozycje menu **Helpdesk** i **Moje zgłoszenia** to wbudowane elementy, które dodaje administrator ([Konfiguracja menu](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-menu)). Wszystko wymaga modułu Helpdesk.
 
 ## Role w dziale [#desk-roles]
 
-Twoja rola w dziale wynika z uprawnień twojej roli w firmie, zawężonych przez ustawienia dostępu działu:
+Rola w dziale wynika z uprawnień twojej roli w firmie, zawężonych przez dostęp działu:
 
 | Rola | Uprawnienie | Może |
 | --- | --- | --- |
@@ -32,19 +32,7 @@ Role nadaje się w rolach firmy; zobacz [Role i uprawnienia](/docs/pl/opero/11-k
 
 ## Obszar roboczy agenta [#the-agent-workspace]
 
-Obszar roboczy otwiera się na jednym dziale; **Przełącz dział helpdesku** zmienia dział. Po lewej **Kolejki zgłoszeń** pokazują wbudowane kolejki z liczbą zgłoszeń:
-
-| Kolejka | Zgłoszenia |
-| --- | --- |
-| **Moje otwarte zgłoszenia** | Otwarte zgłoszenia przypisane do ciebie. |
-| **Nieprzypisane** | Zgłoszenia bez przypisanej osoby. |
-| **Moje role** | Zgłoszenia przypisane do twoich ról. |
-| **Oczekujące na zgłaszającego** | Zgłoszenia czekające na odpowiedź zgłaszającego. |
-| **Bliskie przekroczenia SLA** | Zgłoszenia bliskie przekroczenia celu SLA. |
-| **Ostatnio rozwiązane** | Niedawno rozwiązane zgłoszenia. |
-| **Wszystkie otwarte zgłoszenia** | Każde otwarte zgłoszenie działu. |
-
-Obok kolejek są karty **Zapisane widoki**. Lista otwiera się w widoku **Podgląd**: lista zgłoszeń z jednej strony i wybrane zgłoszenie z drugiej. Szukaj polem **Szukaj po numerze lub temacie**. Kolumny to między innymi **Numer**, **Temat**, **Zgłaszający**, **Etap**, **Kategoria**, **Priorytet**, **SLA**, **Tagi**, **Kanał** i **Ostatnia wiadomość**.
+Obszar roboczy otwiera się na jednym dziale; **Przełącz dział helpdesku** zmienia dział. Po lewej **Kolejki zgłoszeń** pokazują wbudowane kolejki z liczbą zgłoszeń: **Moje otwarte zgłoszenia**, **Nieprzypisane**, **Moje role** (przypisane do twoich ról), **Oczekujące na zgłaszającego**, **Bliskie przekroczenia SLA**, **Ostatnio rozwiązane** i **Wszystkie otwarte zgłoszenia**. Obok nich są karty **Zapisane widoki**. Lista otwiera się w widoku **Podgląd** (lista i wybrane zgłoszenie obok siebie). Szukaj polem **Szukaj po numerze lub temacie**. Kolumny to między innymi **Numer**, **Temat**, **Zgłaszający**, **Etap**, **Kategoria**, **Priorytet**, **SLA**, **Tagi**, **Kanał** i **Ostatnia wiadomość**.
 
 ![Przestrzeń agenta helpdesku: liczniki kolejek, lista zgłoszeń ze statusem, priorytetem i SLA oraz przycisk Nowe zgłoszenie](/docs/_assets/opero/09-moduly-gotowe/helpdesk-workspace.pl.webp)
 
@@ -67,7 +55,7 @@ Naciśnij **Wyślij do zgłaszającego** (albo **Dodaj notatkę** dla notatki). 
 </Step>
 </Steps>
 
-Jeśli w trakcie pisania przyszły nowe wiadomości, Opero pokazuje „Podczas pisania pojawiły się nowe wiadomości. Przeczytaj je i wyślij ponownie.” z przyciskami **Pisz dalej** i **Wyślij mimo to**. Jeśli współpracownik pisze już odpowiedź publiczną, Opero ostrzega cię, zanim też odpowiesz.
+Jeśli w trakcie pisania przyszły nowe wiadomości, Opero pokazuje „Podczas pisania pojawiły się nowe wiadomości. Przeczytaj je i wyślij ponownie.” z przyciskami **Pisz dalej** i **Wyślij mimo to**; ostrzega też, gdy współpracownik pisze już odpowiedź publiczną.
 
 **Lista DW** dodaje do kopii agentów działu (**Dodaj DW…**) albo osoby spoza działu (**Dodaj po e-mailu**): widzą one publiczną rozmowę przez e-mail lub w portalu. **Makra** → **Uruchom makro** uruchamia regułę makra dla zgłoszenia.
 
@@ -87,11 +75,11 @@ Menu ⋯ w nagłówku zawiera:
 | Działanie | Co robi |
 | --- | --- |
 | **Przenieś** | Przenosi zgłoszenie do innego działu, w którym pracujesz. SLA i proces zaczynają się tam od nowa. |
-| **Scal** | Scala z tym zgłoszeniem inne zgłoszenie tego samego zgłaszającego: jego wiadomości, DW i powiązania przechodzą tutaj, a ono zostaje zamknięte. Tylko liderzy. |
+| **Scal** | Scala z tym zgłoszeniem inne zgłoszenie tego samego zgłaszającego (wiadomości, DW i powiązania przechodzą tutaj, ono zostaje zamknięte). Tylko liderzy. |
 | **Utwórz zgłoszenie podrzędne** | Otwiera nowe zgłoszenie powiązane z tym jako podrzędne. |
-| **Drukuj** | Tworzy PDF zgłoszenia i jego publicznych odpowiedzi według wybranego **Szablon wydruku**. Notatki wewnętrzne nigdy nie są drukowane. |
+| **Drukuj** | PDF zgłoszenia i publicznych odpowiedzi według **Szablon wydruku** (nigdy notatek wewnętrznych). |
 | **Oznacz jako spam** | Zamyka zgłoszenie i ukrywa je we wszystkich widokach; opcjonalnie **Zablokuj też** nadawcę. **To nie spam** cofa tę zmianę. |
-| **Wyślij ankietę zadowolenia** | Wysyła teraz ankietę zadowolenia do zgłaszającego. |
+| **Wyślij ankietę zadowolenia** | Wysyła teraz ankietę do zgłaszającego. |
 | **Historia zmian** | Historia zmian zgłoszenia. |
 
 Blok **Ocena obsługi** pokazuje stan i ocenę każdej ankiety, z przyciskiem **Wyślij ankietę ponownie**.
@@ -102,27 +90,9 @@ W obszarze roboczym agenta naciśnij **Nowe zgłoszenie**. Wypełnij **Podsumowa
 
 Na stronie rekordu blok **Zgłoszenia helpdesk** pokazuje „Zgłoszenia dotyczące tego rekordu” z przyciskiem **Utwórz zgłoszenie helpdesk**, który wiąże nowe zgłoszenie z rekordem.
 
-## Moje zgłoszenia: zgłoszenia, które otwierasz [#my-tickets-tickets-you-opened]
-
-**Moje zgłoszenia** pokazuje otwarte przez ciebie zgłoszenia z ich **Numer zgłoszenia** i **Nazwa działu pomocy**; **Dowolny status zgłoszenia** filtruje je według statusu.
-
-<Steps>
-<Step>
-Naciśnij **Utwórz nowe zgłoszenie**. Strona **Utwórz zgłoszenie do pomocy technicznej** pokazuje formularze, z których możesz skorzystać, pogrupowane według działów; gdy jest tylko jeden, otwiera się od razu.
-</Step>
-<Step>
-Wypełnij formularz, na przykład **Krótkie podsumowanie**, **Opis problemu**, **Jak pilna jest sprawa?**, **Tagi zgłoszenia** i **Pliki do załączenia**, i wyślij go. Komunikat brzmi „Utworzono zgłoszenie \{reference\}”.
-</Step>
-<Step>
-Otwórz zgłoszenie, aby je śledzić. Odpowiadasz w polu **Odpowiedź do pomocy technicznej** przyciskiem **Wyślij odpowiedź**. **Oznacz jako rozwiązane** oznacza je jako rozwiązane; **Otwórz ponownie** otwiera ponownie rozwiązane zgłoszenie.
-</Step>
-</Steps>
-
-Odpowiedź na zgłoszenie, którego nie można już ponownie otworzyć, tworzy zgłoszenie następcze: „To zgłoszenie było zamknięte, więc dla Twojej odpowiedzi utworzyliśmy \{reference\}.”
-
 ## Domeny kontrahentów [#contractor-domains]
 
-**Domeny kontrahentów** przypisują domeny e-mail do kontrahentów. Gdy e-mail przychodzi z adresu, który nie jest znanym kontaktem kontrahenta, o kontrahencie decyduje jego domena. Liderzy naciskają **Dodaj domenę**, wpisują **Domena e-mail** (na przykład `acme.pl`) i **Przypisany kontrahent**. Domen darmowych dostawców poczty nie można dodać. Karta zgłaszającego proponuje też „Przypisuj kolejne e-maile z @domena” z przyciskiem **Dodaj regułę**.
+**Domeny kontrahentów** przypisują domeny e-mail do kontrahentów: e-mail z adresu, który nie jest znanym kontaktem kontrahenta, dostaje kontrahenta według domeny. Liderzy naciskają **Dodaj domenę**, wpisują **Domena e-mail** (na przykład `acme.pl`) i **Przypisany kontrahent**. Domen darmowych dostawców poczty nie można dodać. Karta zgłaszającego proponuje też „Przypisuj kolejne e-maile z @domena” z przyciskiem **Dodaj regułę**.
 
 ## Raporty helpdesku [#helpdesk-reports]
 
@@ -130,7 +100,7 @@ Odpowiedź na zgłoszenie, którego nie można już ponownie otworzyć, tworzy z
 
 | Karta | Pokazuje |
 | --- | --- |
-| **Przegląd** | **Utworzone zgłoszenia**, **Rozwiązane zgłoszenia**, **Otwarte zaległości**, **Mediana pierwszej odpowiedzi**, **Mediana czasu rozwiązania**, **Zgodność z SLA**, utworzone a rozwiązane, otwarte zgłoszenia według kategorii, aktywność agentów. |
+| **Przegląd** | **Utworzone zgłoszenia**, **Rozwiązane zgłoszenia**, **Otwarte zaległości**, **Mediana pierwszej odpowiedzi**, **Mediana czasu rozwiązania**, **Zgodność z SLA**, trendy i aktywność agentów. |
 | **Satysfakcja** | Oceny, udział pozytywnych, średnią i satysfakcję w okresach. |
 | **SLA wg zasad** | Dotrzymane i przekroczone cele według zasady i miary. |
 | **Wiek zaległości** | Otwarte zgłoszenia według wieku. |
@@ -138,18 +108,11 @@ Odpowiedź na zgłoszenie, którego nie można już ponownie otworzyć, tworzy z
 
 **Eksportuj zgłoszenia** pobiera zgłoszenia jako **Excel (.xlsx)** albo **CSV**. Okres może mieć najwyżej 366 dni.
 
-## Zgłaszający bez konta [#requesters-without-an-account]
-
-Osoby spoza Opero trafiają do helpdesku przez e-mail, publiczny link do formularza albo portal:
-
-- Formularz publiczny (`/helpdesk/f/<token>`) prosi o **Twój adres e-mail** i **Imię i nazwisko** i wysyła zgłoszenie przyciskiem **Prześlij zgłoszenie**. Gdy formularz wymaga potwierdzenia adresu, zgłoszenie powstaje dopiero wtedy, gdy nadawca otworzy link z wiadomości („Sprawdź skrzynkę”, link działa 24 godziny) i naciśnie **Potwierdź zgłoszenie**.
-- E-maile helpdesku zawierają link do zgłoszenia (`/helpdesk/t/<token>`), pod którym zgłaszający czyta rozmowę, wysyła odpowiedź i może użyć **Oznacz jako rozwiązane** albo **Otwórz ponownie**. Przy wygasłym linku jest przycisk **Wyślij mi nowy link**.
-- Po rozwiązaniu zgłoszenia ankieta (`/helpdesk/csat/<token>`) pyta „Jak nam poszło?” z odpowiedziami **Dobrze, wszystko w porządku** / **Źle, coś poszło nie tak** albo skalą od 1 do 5 i opcjonalnym komentarzem.
-- Członkowie portalu korzystają z **Nowe zgłoszenie** i **Moje zgłoszenia** w portalu; zobacz [Portal klienta](/docs/pl/opero/09-moduly/portal/portal-klienta).
-
 ## Powiązane [#related]
 
+- [Moje zgłoszenia: otwieranie i śledzenie zgłoszeń helpdesk](/docs/pl/opero/09-moduly/helpdesk/moje-zgloszenia)
 - [Konfiguracja helpdesku](/docs/pl/opero/09-moduly/helpdesk/konfiguracja-helpdesku)
+- [Konfiguracja kanałów helpdesku, zasad SLA i gotowych odpowiedzi](/docs/pl/opero/09-moduly/helpdesk/helpdesk-kanaly-i-sla)
 - [Portal klienta](/docs/pl/opero/09-moduly/portal/portal-klienta)
 - [Eksport danych](/docs/pl/opero/04-listy-rekordow/eksport-danych)
 - [Dokumenty PDF z szablonów](/docs/pl/opero/08-raporty-i-dokumenty/szablony-dokumentow)

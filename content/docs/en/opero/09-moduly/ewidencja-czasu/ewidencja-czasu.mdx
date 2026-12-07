@@ -1,0 +1,108 @@
+---
+title: "Timesheet: log time"
+description: "Log time on a record or a helpdesk ticket from the Timesheet section of its side panel or from a Log time block, see your entries in My timesheet by week or month, as a list or a calendar, and edit, delete or check the history of an entry."
+---
+
+The Timesheet module records how much time people spend on records: a contract, a project, a helpdesk ticket. Each time entry has a duration, a start time and, depending on the settings, a type and a comment. This page covers logging time, finding your entries and correcting them. Setting the module up is on [Set up the timesheet](/docs/en/opero/09-moduly/ewidencja-czasu/konfiguracja-ewidencji-czasu).
+
+## Where to find it
+
+| Where | What you see |
+| --- | --- |
+| A record of a time-trackable object, or a helpdesk ticket | The **Timesheet** section on the **General** tab of the side panel: the totals, the latest entries and **+** to log time. |
+| A company page (`/dashboard/<company>/pages/<slug>`) | The blocks your administrator placed on it: **Log time** (a form), **My timesheet** (your entries) or **Timesheet** (the entries of one object or record). |
+| A record form | The same **Log time** and **Timesheet** blocks, when your administrator added them to the form layout. |
+
+Which objects accept time, which pages show the blocks and which permissions you have are set by your administrator; see [Set up the timesheet](/docs/en/opero/09-moduly/ewidencja-czasu/konfiguracja-ewidencji-czasu).
+
+| You need | For |
+| --- | --- |
+| The Timesheet module | Everything on this page. |
+| `company.timesheet.log` | Logging time. You can always edit and delete your own entries. |
+| Read access to the record | Logging time on it: anyone who can open the record can log time on it. |
+| `company.timesheet.readAll` | **All people**: seeing other people's entries. |
+| `company.timesheet.updateAll`, `company.timesheet.deleteAll` | Editing and deleting other people's entries. |
+
+## Log time on a record
+
+![A contract record with the Timesheet section open in the side panel: Duration 1h, the quick durations, Start, Comment and the Log time button](/docs/_assets/opero/09-moduly-gotowe/timesheet-record-sidebar.en.webp)
+
+<Steps>
+<Step>
+Open the record and, on the **General** tab of the side panel, find the **Timesheet** section. Press **+** (**Log time**).
+</Step>
+<Step>
+Enter the **Duration**, such as `45m`, `1h 30m` or `1d`, or press one of the quick durations **15m**, **30m**, **1h**, **2h**. One day (`d`) equals the workday length set by the administrator; the hint under the field shows it ("1 day = 480 min" by default). The form shows when the work ends ("Ends at …").
+</Step>
+<Step>
+Check **Start**. It is set to the current date and time; change it when you log work done earlier.
+</Step>
+<Step>
+Fill in **Type** and **Comment** when the form shows them. The comment can be marked **(optional)**, be required, or be absent, depending on the settings.
+</Step>
+<Step>
+Press **Log time**. Opero shows "Time logged." and the entry appears in the section.
+</Step>
+</Steps>
+
+The section shows **Total** (all entries on the record you can see) and, when you can see other people's entries, **Mine**, followed by the three newest entries. **All entries (n)** opens the full list for the record.
+
+When the record's workflow stage does not allow logging time, Opero says "Logging time is not available for this record in its current workflow stage."
+
+## Log time from a page
+
+The **Log time** block on a page is the same form with a choice of what you log time on.
+
+<Steps>
+<Step>
+Under **Log time on**, choose **Custom object records** or **Helpdesk ticket**.
+</Step>
+<Step>
+For custom object records, choose the **Object** (only time-trackable objects you can access are listed) and the **Subject record**. The administrator can fix the object, in which case you only choose the record.
+</Step>
+<Step>
+Fill in **Duration**, **Start** and, when shown, **Type** and **Comment**, then press **Log time**.
+</Step>
+</Steps>
+
+The administrator chooses whether the block shows the form on the page or as a **Log time** button that opens it in a dialog.
+
+## Your timesheet
+
+The **My timesheet** block shows your entries; the **Timesheet** block shows the entries of one object or one record.
+
+![My timesheet: My entries and All people, Log time, the week navigation, the day totals against 40h and the list of entries with Start, Duration, Person, Record and Comment](/docs/_assets/opero/09-moduly-gotowe/timesheet-my-timesheet.en.webp)
+
+| Part | What it does |
+| --- | --- |
+| Header | The total time and the number of entries ("12h 15m · 4 time entries"). |
+| **My entries** / **All people** | Your entries or everyone's. **All people** needs `company.timesheet.readAll`. |
+| **Log time** | Opens the log time form in a dialog. |
+| Period (My timesheet) | The arrows move to the previous or next period, **Today** returns to the current one, **Week** and **Month** switch the period. The strip shows each day's total and the period's total against the working time ("12h 15m of 40h · 4 entries"). |
+| The list | Columns **Start**, **Duration**, **Person**, **Record**, **Comment** and **Created**; the **Display** button adds more columns (**Object**, **Type**, **Updated**) and switches between **List** and **Calendar**. The filter row under the column names narrows the entries. |
+
+When a calendar range has too many entries, Opero says "This range contains too many entries. Narrow the visible period or filters."
+
+## Edit or delete an entry
+
+Open the ⋯ menu of an entry in the list or the side panel:
+
+| Item | What it does |
+| --- | --- |
+| **Edit** | Opens **Edit time entry**. Change the fields and press **Save**; Opero shows "Time entry updated." |
+| **History** | Shows the entry's changes: **Entry created**, **Entry changes saved**, **Deleted**, with the **Changed fields**. An edited entry shows how often it was changed ("Changed once", "Changed 3 times"). |
+| **Delete** | Asks "Delete time entry?": "The entry will be removed from active timesheets. Its audit history is retained." |
+
+**Edit** and **Delete** appear on your own entries, and on other people's when you have `company.timesheet.updateAll` or `company.timesheet.deleteAll`.
+
+## Limits
+
+- A duration is written in days (`d`), hours (`h`) and minutes (`m`). Anything else gives "Could not read this duration. Type, for example, 1h 30m."
+- A duration must be more than zero and at most 525,600 minutes (365 days).
+
+## Related
+
+- [Set up the timesheet](/docs/en/opero/09-moduly/ewidencja-czasu/konfiguracja-ewidencji-czasu)
+- [Helpdesk](/docs/en/opero/09-moduly/helpdesk/helpdesk)
+- [Custom pages](/docs/en/opero/03-poruszanie-sie-po-systemie/strony-wlasne)
+- [Modules](/docs/en/opero/09-moduly)

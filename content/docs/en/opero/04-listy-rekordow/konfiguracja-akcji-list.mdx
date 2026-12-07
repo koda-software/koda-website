@@ -1,0 +1,69 @@
+---
+title: "Set up list actions"
+description: "Choose a List's actions in its editor's Actions section: the source's built-in actions (Create, Open, Edit, Delete and others) and where they appear, the form Create opens, and configured row actions that run a manual rule, run a custom script or open a link."
+---
+
+A List's **Actions** section decides what viewers can do with its rows: the source's built-in actions and your own row actions that run a rule, run a script or open a link. Building the list itself is on [Set up lists](/docs/en/opero/04-listy-rekordow/konfiguracja-list).
+
+## Before you start
+
+| You need | For |
+| --- | --- |
+| `org.customLists.update` | Saving the list's actions. |
+| An active manual rule or custom script | A configured row action of that type. See [Set up a rule](/docs/en/opero/07-automatyzacja/konfiguracja-reguly) and [Set up scripts](/docs/en/opero/07-automatyzacja/konfiguracja-skryptow). |
+
+## Where to find it
+
+**Manage** → **Configuration** → **Interface** → **Lists**, open the list (`/manage/<orgId>/custom-lists/<listId>`) and choose **Actions** in the section rail. Save with **Save changes** (or **Create** for a new list).
+
+![Actions section of a list: built-in actions grouped by where they appear, the form Create opens, and a row action that runs a manual rule with its Run mode](/docs/_assets/opero/04-listy-rekordow/lists-actions-section.en.webp)
+
+## Built-in actions
+
+**Built-in actions** are the source's own actions, grouped by where they appear: **Above the list**, **Row menu** and **On selected rows**. Turn on the ones viewers should get and order them with the arrows. Notes on an action tell you its limits:
+
+| Note | Meaning |
+| --- | --- |
+| **Asks before running** | The viewer confirms first. |
+| **Organization owners only** | Only organization owners can run it, for example Delete on a custom object. |
+| **Only where the record's workflow allows it** | The record's workflow stage must allow it. |
+
+Each action runs through its own route, which still checks the viewer and the record, so a list never grants an action. Rows open their record only when **Open** is turned on.
+
+With Create on, **Create opens** picks the form for new records of a custom object: **The object's own form choice** or one of the object's forms that can create records in a company.
+
+The built-in actions each source offers:
+
+| List source | Built-in actions it offers |
+| --- | --- |
+| **Custom object** | Create, Open, Edit, Delete, Delete selected |
+| **Contractors** | Create, Open, Edit, Delete, Delete selected |
+| **Sales invoices** | Create, Open, Edit, Delete (unissued invoices only) |
+| **Cost invoices** | Create, Open, Edit, Delete |
+| **Budgets** | Create budget, Open, Edit, Duplicate budget, Archive budget |
+| **Service catalog** | Create, Import JSON, Export JSON, Open, Archive, Restore item |
+| **Helpdesk tickets** | New ticket, Open ticket, Mark as spam, Not spam |
+
+## Rules, scripts and links
+
+Under **Rules, scripts and links**, press **Add row action** and fill in:
+
+| Field | What it does |
+| --- | --- |
+| **Action label** | The button or menu item viewers click. |
+| **Action type** | **Run a manual rule**, **Run a custom script** or **Open a link**. |
+| **Action target** | The active manual rule or custom script that runs. |
+| **Run mode** | **Once for whole selection** or **For each row separately**. |
+| **Active** | Turn it off to keep the action but hide it from viewers. |
+
+For **Open a link**, enter the **URL template** (it can use the row's values), choose **Open in** (**Same tab** or **Open in new tab**) and optionally mark it **Primary link**. Missing or blank values make the link unavailable. A list has at most 50 configured actions.
+
+A rule runs as trusted automation: a viewer who can read a selected row may run effects beyond their own edit permissions. Scripts and links run with the viewer's own access. Viewers select up to 100 rows; if one of them is no longer visible to them, the action does not run at all. What viewers see is described in [Record list](/docs/en/opero/04-listy-rekordow/lista-rekordow#row-menu-and-row-actions).
+
+## Related
+
+- [Set up lists](/docs/en/opero/04-listy-rekordow/konfiguracja-list)
+- [Record list](/docs/en/opero/04-listy-rekordow/lista-rekordow)
+- [Set up SQL lists](/docs/en/opero/04-listy-rekordow/konfiguracja-list-sql)
+- [Set up a rule](/docs/en/opero/07-automatyzacja/konfiguracja-reguly)
+- [Set up scripts](/docs/en/opero/07-automatyzacja/konfiguracja-skryptow)

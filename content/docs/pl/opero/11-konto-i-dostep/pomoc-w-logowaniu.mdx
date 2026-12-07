@@ -1,0 +1,52 @@
+---
+title: "Pomoc członkowi, który nie może się zalogować"
+description: "Jak administrator pomaga członkowi, który nie może się zalogować, na karcie Bezpieczeństwo w Zarządzanie → Członkowie: zmiana adresu logowania, e-mail z resetem hasła, hasło tymczasowe, reset weryfikacji dwuetapowej, zapomnienie zaufanych przeglądarek i wylogowanie wszędzie."
+---
+
+Gdy członek zapomniał hasła, stracił urządzenie do weryfikacji dwuetapowej albo trzeba go wylogować, administrator działa na karcie **Bezpieczeństwo** członka. To, co członkowie mogą zrobić sami, opisują strony [Weryfikacja dwuetapowa](/docs/pl/opero/11-konto-i-dostep/weryfikacja-dwuetapowa) i [Konto użytkownika i profil](/docs/pl/opero/11-konto-i-dostep/uzytkownicy-i-konta).
+
+## Zanim zaczniesz [#before-you-start]
+
+| Potrzebujesz | Do czego |
+| --- | --- |
+| `org.members.read` | Otwierania ekranu **Członkowie** i strony członka. Karta **Bezpieczeństwo** pojawia się tylko, gdy masz potrzebny do niej dostęp. |
+
+Najpierw potwierdź tożsamość osoby poza Opero, na przykład telefonicznie.
+
+## Gdzie to znaleźć [#where-to-find-it]
+
+**Zarządzanie** → **Organizacja** → **Członkowie** (`/manage/<orgId>/members`) → członek → karta **Bezpieczeństwo**.
+
+## Akcje logowania [#sign-in-actions]
+
+Otwórz kartę **Bezpieczeństwo** członka. Sekcja **Logowanie** ma jeden wiersz na każdy element:
+
+| Wiersz | Akcja | Co się dzieje |
+| --- | --- | --- |
+| **Ostatnie zalogowanie** | – | Kiedy członek ostatnio się zalogował albo **Jeszcze się nie logowano**. |
+| **Adres logowania** | **Zmień adres** | Wysyła link potwierdzający na nowy adres i powiadomienie na obecny. Nic się nie zmienia, dopóki nowy adres nie zostanie potwierdzony, a potwierdzenie wylogowuje członka ze wszystkich urządzeń. |
+| **Hasło** | **Wyślij e-mail z resetem** | Wysyła link do resetu hasła. Dotychczasowe hasło i sesje działają do czasu użycia linku. |
+| **Hasło** | **Ustaw hasło tymczasowe** | Wylogowuje członka ze wszystkich urządzeń i zastępuje hasło. Tokeny API, połączone aplikacje, kanały kalendarza i zapamiętane przeglądarki przestają działać. Hasło widać tylko raz, z przyciskiem **Drukuj**. |
+| **Weryfikacja dwuetapowa** | **Zresetuj** | Dla osoby, która straciła dostęp do wszystkich metod logowania. Wyłącza wszystkie metody, usuwa kody odzyskiwania i zaufane przeglądarki, kończy wszystkie sesje. Musisz podać **Powód resetu**. Jeśli organizacja wymaga weryfikacji dwuetapowej, członek skonfiguruje ją ponownie przy następnym logowaniu. |
+| **Zaufane przeglądarki** | **Zapomnij wszystkie** | Każda przeglądarka znów poprosi o drugi krok. |
+| **Sesje** | **Wyloguj wszędzie** | Kończy wszystkie sesje na każdym urządzeniu, łącznie z połączonymi aplikacjami i kanałami kalendarza. |
+
+Niżej **Tokeny API** pokazują tokeny API członka w tej organizacji.
+
+Przycisk jest nieaktywny, z podanym powodem, gdy nie możesz go użyć, na przykład:
+
+- członek jest właścicielem albo ma szerszy dostęp niż Ty;
+- konto należy też do innej organizacji (wtedy może to zrobić tylko administrator systemu; nadal możesz wysłać e-mail z resetem);
+- członek loguje się przez logowanie jednokrotne, więc hasło by nie zadziałało;
+- instalacja nie może wysyłać e-maili.
+
+Każda z tych akcji trafia do **Zarządzanie** → **Monitorowanie** → **Historia bezpieczeństwa**; zobacz [Monitorowanie: dzienniki, historia bezpieczeństwa, wydajność](/docs/pl/opero/11-konto-i-dostep/monitorowanie).
+
+![Karta Bezpieczeństwo członka, sekcja Logowanie: ostatnie logowanie, adres logowania, hasło, weryfikacja dwuetapowa z przyciskiem Zresetuj, zaufane przeglądarki i sesje](/docs/_assets/opero/11-konto-i-dostep/member-security.pl.webp)
+
+## Powiązane [#related]
+
+- [Członkowie i zaproszenia](/docs/pl/opero/11-konto-i-dostep/czlonkowie)
+- [Weryfikacja dwuetapowa](/docs/pl/opero/11-konto-i-dostep/weryfikacja-dwuetapowa)
+- [Logowanie jednokrotne](/docs/pl/opero/09-moduly/logowanie-jednokrotne/logowanie-jednokrotne)
+- [Monitorowanie: dzienniki, historia bezpieczeństwa, wydajność](/docs/pl/opero/11-konto-i-dostep/monitorowanie)

@@ -1,0 +1,148 @@
+---
+title: "Konfiguracja kanałów helpdesku, zasad SLA i gotowych odpowiedzi"
+description: "Jak zgłoszenia trafiają do działu helpdesku i jak są obsługiwane: formularze zgłoszeniowe (kto może wysłać, publiczny link), skrzynki zamieniające e-maile w zgłoszenia, zasady SLA z celami i poziomami eskalacji, wspólne gotowe odpowiedzi, kontakty klientów (scalanie, blokowanie, anonimizacja) i ustawienia helpdesku (zgłoszenia publiczne, pakiet raportów)."
+---
+
+Ta strona jest dla administratora organizacji. Opisuje formularze zgłoszeniowe i skrzynki działu, zasady SLA, wspólne gotowe odpowiedzi, kontakty klientów i ustawienia modułu. Tworzenie i ustawienia samego działu opisuje strona [Konfiguracja helpdesku](/docs/pl/opero/09-moduly/helpdesk/konfiguracja-helpdesku).
+
+## Zanim zaczniesz [#before-you-start]
+
+| Potrzebujesz | Do czego |
+| --- | --- |
+| Modułu Helpdesk | Wszystkiego, co opisuje ta strona. |
+| `org.helpdeskDesks.read` | Oglądania zasad SLA, gotowych odpowiedzi i kontaktów klientów. |
+| `org.helpdeskDesks.update` | Zmian w formularzach zgłoszeniowych, skrzynkach, zasadach SLA i gotowych odpowiedziach, blokowania i scalania kontaktów, instalacji pakietu raportów. |
+| `org.helpdesk.anonymize` | Anonimizacji kontaktów klientów. |
+| Modułu Klient e-mail i wspólnego konta e-mail | Skrzynek. |
+| Modułu Portal | Formularzy zgłoszeniowych dla użytkowników portalu. |
+
+## Gdzie to znaleźć [#where-to-find-it]
+
+**Zarządzanie** → **Moduły** → **Helpdesk** (`/manage/<orgId>/modules/helpdesk`).
+
+| Ekran | Adres |
+| --- | --- |
+| Sekcja **Kanały** działu (formularze zgłoszeniowe, skrzynki) | `/manage/<orgId>/helpdesks/<deskId>?tab=channels` |
+| Formularz zgłoszeniowy | `/manage/<orgId>/helpdesks/<deskId>/intake-forms/<formId>` |
+| Karta **Zasady SLA** | `/manage/<orgId>/modules/helpdesk/sla-policies` |
+| Karta **Gotowe odpowiedzi** | `/manage/<orgId>/modules/helpdesk/canned-responses` |
+| Karta **Kontakty klientów** | `/manage/<orgId>/modules/helpdesk/contacts` |
+
+## Formularze zgłoszeniowe [#intake-forms]
+
+Formularze zgłoszeniowe to formularze, przez które zgłaszający otwierają zgłoszenia w dziale. Sekcja **Kanały** działu pokazuje je z kolumnami **Nazwa**, **Klucz**, **Kto może wysłać**, **Ustawienia wstępne** i **Status**. Każdy formularz zapisuje się na jego własnym ekranie.
+
+<Steps>
+<Step>
+W części **Formularze zgłoszeniowe** naciśnij **Nowy formularz zgłoszeniowy**, wpisz **Nazwa** i **Klucz** i utwórz formularz.
+</Step>
+<Step>
+Otwórz formularz. W **Ustawienia formularza** ustaw nazwę i wartości, które formularz wpisuje za pola, których nie pokazuje: **Wstępny priorytet**, **Wstępny typ zgłoszenia** i **Wstępne tagi**.
+</Step>
+<Step>
+Ułóż pola formularza w jego edytorze układu i opublikuj go (zobacz [Układanie formularza](/docs/pl/opero/05-rekordy/konfiguracja-ukladu-formularza)).
+</Step>
+<Step>
+Naciśnij **Edytuj dostęp** (albo **Dostęp i link…** w tabeli formularzy). Wybierz, kto może wysłać formularz: **Członkowie firmy**, **Użytkownicy portalu** (wtedy także **Portale i role**) albo **Każdy z linkiem**. Wybierz **Firma otrzymująca zgłoszenia**: na liście są tylko firmy, w których dział jest dostępny.
+</Step>
+<Step>
+Przy **Każdy z linkiem** zostaw włączone **Wymagaj potwierdzenia adresu e-mail**: zgłoszenie powstaje dopiero po potwierdzeniu adresu przez nadawcę. Skopiuj adres z **Link do formularza**; **Wygeneruj nowy link do formularza** zastępuje go, a stary link przestaje działać.
+</Step>
+</Steps>
+
+Formularz dla klientów nie może używać pól, które wymagają katalogu firmy lub wyszukiwania rekordów (osoby, odwołania), tabel pozycji, plików ani podpisów. **Archiwizuj formularz** wstrzymuje nowe zgłoszenia przez ten formularz. Każdy nowy dział zaczyna z formularzem „Nowe zgłoszenie”.
+
+## Skrzynki pocztowe [#mailboxes]
+
+Skrzynka zamienia e-maile wysłane na wspólne konto w zgłoszenia działu. Dodaje się ją w sekcji **Kanały** działu i zapisuje w jej własnym oknie.
+
+<Steps>
+<Step>
+W części **Skrzynki pocztowe** naciśnij **Dodaj skrzynkę**.
+</Step>
+<Step>
+Wybierz **Wspólne konto e-mail** i firmę, w której powstają zgłoszenia.
+</Step>
+<Step>
+Opcjonalnie włącz **Domyślna dla powiadomień** (odpowiedzi i powiadomienia do zgłoszeń tej firmy wychodzą z tego adresu) i **Wysyłaj automatyczną odpowiedź "otrzymaliśmy Twoje zgłoszenie"**.
+</Step>
+<Step>
+Wpisz **Ignorowani nadawcy**, po jednym w wierszu: adres (`noreply@example.com`) albo całą domenę (`@example.com`), najwyżej 200. Ich e-maile nigdy nie stają się zgłoszeniami. Zapisz.
+</Step>
+</Steps>
+
+Kolumna **Stan** pokazuje problemy, na przykład „Włącz automatyzację dla tego konta.” albo „To konto nie jest udostępnione firmie \{company\}.”, z linkami do ich naprawy. Wspólne konta konfiguruje się zgodnie ze stroną [Konta e-mail](/docs/pl/opero/09-moduly/klient-e-mail/konta-e-mail).
+
+## Zasady SLA [#sla-policies]
+
+Zasady SLA wyznaczają cele czasu odpowiedzi i rozwiązania. Zasady są sprawdzane według **Kolejność dopasowania**; obowiązuje pierwsza, której warunki pasują do zgłoszenia, a własna zasada rezerwowa działu jest zawsze sprawdzana na końcu (ustawia się ją w [sekcji SLA działu](/docs/pl/opero/09-moduly/helpdesk/konfiguracja-helpdesku#sla)).
+
+<Steps>
+<Step>
+Na karcie **Zasady SLA** naciśnij **Nowa polityka**.
+</Step>
+<Step>
+Wpisz **Nazwa** i **Klucz** (nie można go później zmienić). Wybierz **Kalendarz roboczy**, aby cele liczyły tylko czas pracy, albo zostaw **24/7 (bez kalendarza)**; zobacz [Kalendarze robocze](/docs/pl/opero/06-procesy-i-zadania/kalendarze-robocze). W **Wstrzymuj zegar, gdy zgłoszenie ma status** wybierz kategorie, które wstrzymują liczniki.
+</Step>
+<Step>
+Ustaw warunki: **Działy**, **Firmy**, **Priorytety**, **Typy zgłoszeń**, **Kanały**, **Dowolny z tagów** i **Kontrahenci**. Wszystkie wypełnione warunki muszą być spełnione; kilka wartości w jednym warunku oznacza dowolną z nich. Puste warunki pasują do każdego zgłoszenia.
+</Step>
+<Step>
+W **Cele** wpisz godziny lub minuty dla każdego **Poziom priorytetu** i miary (**Pierwsza odpowiedź**, **Kolejna odpowiedź**, **Rozwiązanie**). Zostaw pole puste, jeśli nie ma celu.
+</Step>
+<Step>
+Opcjonalnie dodaj **Poziomy eskalacji** (**Dodaj poziom eskalacji**): **Klucz poziomu**, **Miara SLA**, **Przesunięcie w minutach** oraz **Przed terminem lub po nim**. Każdy poziom uruchamia wyzwalacz ostrzeżenia lub przekroczenia SLA; dodaj reguły na tych wyzwalaczach, aby na niego zareagować (**Przejdź do reguł**).
+</Step>
+<Step>
+Naciśnij **Utwórz**.
+</Step>
+</Steps>
+
+Organizacja może mieć najwyżej 100 aktywnych zasad. Zasady, która jest zasadą rezerwową jakiegoś działu, nie można zarchiwizować; najpierw wybierz w tych działach inną. Zarchiwizowana zasada przestaje pasować do zgłoszeń przy ich najbliższej zmianie; trwające liczniki zachowują swoje cele.
+
+## Gotowe odpowiedzi [#canned-responses]
+
+Wspólne gotowe odpowiedzi to szablony odpowiedzi, które każdy agent działu może wstawić w edytorze. Własnymi, osobistymi odpowiedziami agenci zarządzają sami.
+
+<Steps>
+<Step>
+Na karcie **Gotowe odpowiedzi** naciśnij **Nowa odpowiedź**.
+</Step>
+<Step>
+Wpisz **Tytuł odpowiedzi** (najwyżej 200 znaków) i wybierz **Dział helpdesku** albo zostaw **Wszystkie działy**.
+</Step>
+<Step>
+Opcjonalnie wpisz **Skrót**: od 1 do 40 małych liter, cyfr, łączników lub podkreśleń. Agenci wpisują w edytorze ukośnik, a po nim skrót.
+</Step>
+<Step>
+Napisz **Treść odpowiedzi**. **Zmienne, których możesz użyć** pokazuje wartości zgłoszenia, które możesz wstawić, takie jak numer, temat i priorytet zgłoszenia, imię i nazwisko oraz e-mail zgłaszającego, imię i nazwisko agenta i nazwa działu. Obrazy i linki do rekordów są niedozwolone. Zapisz.
+</Step>
+</Steps>
+
+**Archiwizuj odpowiedź** usuwa ją z wyboru agentów. Zarchiwizowanych odpowiedzi nie można przywrócić.
+
+## Kontakty klientów [#customer-contacts]
+
+**Kontakty klientów** pokazuje osoby, które pisały do działów e-mailem, przez formularze lub portal. Szukaj po nazwie lub adresie e-mail. Działania wiersza:
+
+- **Scal z…**: wybierz **Kontakt docelowy**; zgłoszenia tego kontaktu przechodzą do niego, a ten kontakt znika z listy.
+- **Zablokuj nadawcę** / **Odblokuj nadawcę**: e-maile i formularze z zablokowanego adresu są ignorowane, a linki do zgłoszeń kontaktu przestają działać.
+- **Anonimizuj…**: usuwa imię, nazwisko i adres e-mail kontaktu, usuwa dołączone przez niego pliki i wyłącza jego linki do zgłoszeń. Kopie w podłączonej skrzynce, tematy zgłoszeń i historia zostają. Opcjonalnie **Usuń też adresy e-mail z wiadomości** i **Blokuj przyszłe wiadomości**. Wpisz adres, aby potwierdzić, i naciśnij **Anonimizuj kontakt**. Tego nie można cofnąć; wymaga `org.helpdesk.anonymize`.
+
+Kontaktami, które są członkami organizacji, zarządza się przez konto członka.
+
+## Ustawienia, pola i formularze [#settings-fields-and-forms]
+
+- **Ustawienia**: **Zgłoszenia publiczne** pozwala otwierać nowe zgłoszenia przez formularze publiczne z weryfikacją adresu e-mail; trwające rozmowy działają dalej, gdy ta opcja jest wyłączona. **Zainstaluj pakiet raportów** na karcie **Pakiet raportów** dodaje zapytania SQL, raporty i opublikowaną stronę „Panel helpdesku”; ponowna instalacja dodaje tylko brakujące elementy.
+- **Pola własne** dodaje pola do zgłoszeń ([Konfiguracja pól](/docs/pl/opero/05-rekordy/konfiguracja-pol)).
+- **Formularze** zawiera układy zgłoszenia, w tym **Strona zgłoszenia dla zgłaszającego** ([Układanie formularza](/docs/pl/opero/05-rekordy/konfiguracja-ukladu-formularza)).
+
+## Powiązane [#related]
+
+- [Konfiguracja helpdesku](/docs/pl/opero/09-moduly/helpdesk/konfiguracja-helpdesku)
+- [Helpdesk](/docs/pl/opero/09-moduly/helpdesk/helpdesk)
+- [Kalendarze robocze](/docs/pl/opero/06-procesy-i-zadania/kalendarze-robocze)
+- [Konta e-mail](/docs/pl/opero/09-moduly/klient-e-mail/konta-e-mail)
+- [Portal klienta](/docs/pl/opero/09-moduly/portal/portal-klienta)
+- [Układanie formularza](/docs/pl/opero/05-rekordy/konfiguracja-ukladu-formularza)
+- [Konfiguracja reguły](/docs/pl/opero/07-automatyzacja/konfiguracja-reguly)

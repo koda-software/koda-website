@@ -1,0 +1,104 @@
+---
+title: "Konfiguracja ewidencji czasu"
+description: "Konfiguracja modułu Ewidencja czasu w Zarządzaniu: włączanie Rejestrowania czasu w obiektach własnych, długość dnia roboczego, tryb komentarza i słownik typów wpisów w Zarządzanie → Moduły → Ewidencja czasu, bloki Zarejestruj czas, Ewidencja czasu i Moja ewidencja czasu oraz uprawnienia company.timesheet."
+---
+
+Moduł Ewidencja czasu pozwala rejestrować czas na rekordach. Jako administrator decydujesz, które rekordy przyjmują czas, jak wypełnia się wpisy, gdzie ludzie rejestrują i oglądają czas oraz kto widzi i poprawia wpisy innych osób. Jak z modułu korzystają członkowie, opisuje strona [Ewidencja czasu: rejestrowanie czasu](/docs/pl/opero/09-moduly/ewidencja-czasu/ewidencja-czasu).
+
+## Zanim zaczniesz [#before-you-start]
+
+| Potrzebujesz | Do czego |
+| --- | --- |
+| Modułu **Ewidencja czasu** dostępnego dla organizacji | Wszystkiego, co opisuje ta strona. Moduł wynika z planu organizacji. |
+| `org.modules.read` | Otwierania **Moduły** i strony **Ewidencja czasu**. |
+| `org.settings.update` | Zmiany ustawień modułu. |
+| `org.customModules.update` | Włączania **Rejestrowanie czasu** w obiekcie. |
+| `org.pages.update` | Umieszczania bloków ewidencji czasu na stronie. |
+
+## Gdzie to znaleźć [#where-to-find-it]
+
+| Ekran | Gdzie |
+| --- | --- |
+| Ustawienia modułu | **Zarządzanie** → **Moduły** → **Ewidencja czasu** (`/manage/<orgId>/modules/timesheet`) |
+| Obiekty z rejestrowaniem czasu | **Zarządzanie** → **Konfiguracja** → **Dane** → **Moduły własne** → moduł → obiekt (`/manage/<orgId>/dynamic-modules/<moduleKey>/objects/<objectKey>`), sekcja **Dostępność** |
+| Strony z blokami ewidencji | **Zarządzanie** → **Konfiguracja** → **Interfejs** → **Strony** (`/manage/<orgId>/pages`) |
+| Uprawnienia | **Zarządzanie** → **Organizacja** → **Role**, karta **Role firmowe** (`/manage/<orgId>/roles?tab=company`) |
+
+## Wybór tego, co przyjmuje czas [#choose-what-accepts-time]
+
+Czas rejestruje się na rekordach obiektów własnych z włączonym **Rejestrowanie czasu** oraz na zgłoszeniach helpdesk, gdy włączony jest też moduł Helpdesk.
+
+![Sekcja Dostępność obiektu z przełącznikami Aktywny, Pokazuj w nawigacji i Rejestrowanie czasu; Rejestrowanie czasu jest włączone](/docs/_assets/opero/09-moduly-gotowe/timesheet-time-trackable.pl.webp)
+
+<Steps>
+<Step>
+Otwórz obiekt w **Moduły własne** i przejdź do sekcji **Dostępność**.
+</Step>
+<Step>
+Włącz **Rejestrowanie czasu**: „Pozwala wybierać rekordy tego obiektu własnego podczas rejestrowania czasu.” Przełącznik jest widoczny tylko przy włączonym module Ewidencja czasu, a obiekt podrzędny nie może mieć rejestrowania czasu.
+</Step>
+<Step>
+Naciśnij **Publikuj**.
+</Step>
+</Steps>
+
+Od tej chwili rekordy obiektu pokazują w panelu bocznym sekcję **Ewidencja czasu** każdemu, kto może otworzyć rekord i ma `company.timesheet.log`. Zobacz [Konfiguracja modułów własnych](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-modulow-wlasnych).
+
+## Ustawienia modułu [#module-settings]
+
+![Zarządzanie → Moduły → Ewidencja czasu: Słownik typów wpisów w grupie Klasyfikacja, Minuty dnia roboczego 480 i Tryb komentarza Komentarze opcjonalne w grupie Ogólne](/docs/_assets/opero/09-moduly-gotowe/timesheet-settings.pl.webp)
+
+| Ustawienie | Co robi | Domyślnie |
+| --- | --- | --- |
+| **Słownik typów wpisów** | Słownik, którego aktywne pozycje ludzie wybierają jako **Typ** wpisu. Gdy jest pusty, pole **Typ** nie jest pokazywane. | Pusty |
+| **Minuty dnia roboczego** | Ile minut oznacza jeden dzień (`1d`) we wpisywanym czasie, od 1 do 1440. Ustala też czas pracy, z którym porównuje pasek **Mojej ewidencji czasu**. | 480 |
+| **Tryb komentarza** | **Komentarze wyłączone** (bez pola komentarza), **Komentarze opcjonalne** albo **Komentarze wymagane**. | **Komentarze opcjonalne** |
+
+Liczbę zapisujesz przyciskiem **Zapisz**; listy zapisują się od razu. Słowniki tworzysz w **Zarządzanie** → **Konfiguracja** → **Dane** → **Słowniki**; zobacz [Słowniki](/docs/pl/opero/05-rekordy/slowniki).
+
+## Umieszczanie bloków ewidencji czasu [#place-the-timesheet-blocks]
+
+W panelu bocznym rekordu ludzie rejestrują i oglądają czas bez żadnej konfiguracji. Na stronach i formularzach kreatory oferują trzy bloki, gdy moduł jest włączony:
+
+| Blok | Gdzie | Co pokazuje |
+| --- | --- | --- |
+| **Zarejestruj czas** (grupa **Akcje i formularze**) | Strona albo formularz rekordu | Formularz rejestrowania czasu. Na stronie ludzie wybierają obiekt i rekord albo ustalasz obiekt na stałe; na formularzu rejestruje czas na tym rekordzie. **Sposób wyświetlania**: **Osadzony formularz** albo **Przycisk i okno dialogowe**. |
+| **Ewidencja czasu** (grupa **Dane i raporty**) | Strona albo formularz rekordu | Wpisy jednego obiektu albo jednego rekordu (na formularzu: bieżącego rekordu albo bieżącego obiektu), zaczynając od wpisów własnych albo wszystkich. |
+| **Moja ewidencja czasu** (grupa **Dane i raporty**) | Strona, jeden raz | Wpisy zalogowanej osoby z nawigacją tygodni i miesięcy, na start jako lista albo kalendarz. |
+
+<Steps>
+<Step>
+W **Zarządzanie** → **Konfiguracja** → **Interfejs** → **Strony** utwórz stronę (na przykład „Ewidencja czasu”, slug `ewidencja-czasu`) albo otwórz istniejącą; zobacz [Konfiguracja stron](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-stron).
+</Step>
+<Step>
+Dodaj **Moja ewidencja czasu** oraz, jeśli ludzie mają rejestrować czas ze strony, **Zarejestruj czas**. Ustaw ich właściwości w panelu **Właściwości**.
+</Step>
+<Step>
+Naciśnij **Publikuj** i dodaj stronę do menu firmy.
+</Step>
+</Steps>
+
+Na formularzu rekordu dodaj bloki w edytorze układu formularza; zobacz [Układanie formularza](/docs/pl/opero/05-rekordy/konfiguracja-ukladu-formularza).
+
+Przy włączonym module kalendarz rezerwacji może też pokazywać **Wpisy czasu pracy** jako źródło wydarzeń; zobacz [Rezerwacje](/docs/pl/opero/09-moduly/rezerwacje/rezerwacje).
+
+## Uprawnienia [#permissions]
+
+Uprawnienia ewidencji czasu są uprawnieniami firmy, nadawanymi w **Role firmowe**:
+
+| Uprawnienie | Pozwala członkowi |
+| --- | --- |
+| `company.timesheet.log` | Rejestrować czas oraz edytować i usuwać własne wpisy. |
+| `company.timesheet.readAll` | Oglądać wpisy innych osób (**Wszyscy użytkownicy**). |
+| `company.timesheet.updateAll` | Edytować wpisy innych osób. |
+| `company.timesheet.deleteAll` | Usuwać wpisy innych osób. |
+
+Wbudowane role firmowe **Member** i **Viewer** mają `company.timesheet.log`; **Administrator** i **Owner** mają wszystkie cztery. Członek rejestruje czas tylko na rekordach, które może otworzyć. Zobacz [Konfiguracja ról](/docs/pl/opero/11-konto-i-dostep/konfiguracja-rol).
+
+## Powiązane [#related]
+
+- [Ewidencja czasu: rejestrowanie czasu](/docs/pl/opero/09-moduly/ewidencja-czasu/ewidencja-czasu)
+- [Konfiguracja modułów własnych](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-modulow-wlasnych)
+- [Konfiguracja stron](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-stron)
+- [Konfiguracja ról](/docs/pl/opero/11-konto-i-dostep/konfiguracja-rol)
+- [Moduły](/docs/pl/opero/09-moduly)

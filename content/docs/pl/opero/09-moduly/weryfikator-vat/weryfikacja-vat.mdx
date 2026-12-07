@@ -1,0 +1,84 @@
+---
+title: "Wyszukiwanie po NIP i Weryfikator VAT"
+description: "Sprawdzanie NIP albo unijnego numeru VAT przyciskiem Weryfikuj w formularzach kontrahenta, firmy i organizacji oraz uzupełnianie nazwy, REGON, KRS i adresu z rejestru: polskie wyszukiwanie w GUS i CEIDG jest zawsze dostępne, numery VAT z UE i innych krajów wymagają modułu Weryfikator VAT."
+---
+
+Obok pola NIP albo numeru VAT Opero pokazuje przycisk **Weryfikuj**. Wyszukuje on numer w rejestrze firm, oznacza go jako zweryfikowany albo niezarejestrowany i uzupełnia dane firmy. Polskie numery są wyszukiwane w GUS (REGON) i CEIDG; zagraniczne numery VAT (VIES dla UE) wymagają modułu **Weryfikator VAT**. Ta strona opisuje, gdzie jest wyszukiwanie, co uzupełnia, jakie pokazuje komunikaty i co dodaje moduł.
+
+## Gdzie to znaleźć [#where-to-find-it]
+
+| Gdzie | Pole |
+| --- | --- |
+| Kontrahent (`/dashboard/<firma>/modules/contractors/new` albo edycja kontrahenta) | **NIP** (dla Polski) albo numer VAT (dla innego kraju) w **Dane kontrahenta**, gdy włączone jest **Firma**. Zobacz [Kontrahenci](/docs/pl/opero/09-moduly/kontrahenci/kontrahenci). |
+| Firma w **Zarządzanie** → **Organizacja** → **Firmy** (`/manage/<orgId>/companies/new` albo edycja firmy) | NIP firmy wśród identyfikatorów podatkowych. Zobacz [Firmy i zasoby](/docs/pl/opero/11-konto-i-dostep/firmy-i-zasoby). |
+| Dane organizacji (`/manage/<orgId>/edit`) | NIP organizacji. Zobacz [Organizacja i motyw](/docs/pl/opero/11-konto-i-dostep/organizacja-i-motyw). |
+| Pole **Identyfikator VAT** w rekordzie | Gdy administrator włączył dla pola **Weryfikacja**. Zobacz [Pola podstawowe](/docs/pl/opero/05-rekordy/pola-podstawowe). |
+| Reguła | Krok **Wyszukaj firmę po numerze VAT**. Zobacz [Kroki reguły](/docs/pl/opero/07-automatyzacja/akcje). |
+
+**Weryfikuj** pojawia się, gdy numer jest wpisany, a kraj jest obsługiwany. W kontrahencie wpisanie numeru z prefiksem kraju, na przykład `DE123456789`, ustawia też **Kraj**.
+
+| Potrzebujesz | Do czego |
+| --- | --- |
+| Niczego dodatkowego | Wyszukiwania polskich numerów NIP w GUS i CEIDG. |
+| Modułu **Weryfikator VAT** | Wyszukiwania numerów VAT innych krajów oraz kroku reguły **Wyszukaj firmę po numerze VAT**. |
+| Uprawnienia do edycji formularza | Używania w nim **Weryfikuj** (dla kontrahentów `company.contractors.create` albo `company.contractors.update`). |
+
+## Sprawdzanie numeru [#check-a-number]
+
+![Nowy kontrahent po weryfikacji: NIP z zielonym znacznikiem oraz Pełna nazwa, REGON i KRS uzupełnione z rejestru](/docs/_assets/opero/09-moduly-gotowe/vat-verify-contractor.pl.webp)
+
+<Steps>
+<Step>
+Wybierz **Kraj** i wpisz numer w polu **NIP** albo numeru VAT. Spacje, kropki i myślniki są pomijane.
+</Step>
+<Step>
+Naciśnij **Weryfikuj**.
+</Step>
+<Step>
+Odczytaj wynik obok numeru: zielony znacznik („Numer VAT zweryfikowany”) albo czerwony krzyżyk („Numer VAT nie jest zarejestrowany”).
+</Step>
+<Step>
+Sprawdź uzupełnione dane i zapisz formularz.
+</Step>
+</Steps>
+
+Numer jest uznawany za niezarejestrowany, gdy rejestr go nie zna, gdy ma błędny format albo gdy firma zakończyła działalność.
+
+## Co uzupełnia wyszukiwanie [#what-the-lookup-fills-in]
+
+| Formularz | Uzupełniane dane |
+| --- | --- |
+| Kontrahent | **Pełna nazwa**, **REGON**, **KRS** oraz adres siedziby, gdy kontrahent nie ma jeszcze adresu. |
+| Firma, organizacja | Nazwa, REGON, KRS i adres główny. |
+
+Zapisywane są tylko dane zwrócone przez rejestr: wpisany przez Ciebie REGON zostaje, gdy rejestr go nie zwrócił. Gdy rejestr zwraca adres, którego Opero nie umie podzielić na ulicę, numer, kod pocztowy i miasto, pokazuje go jako tekst do sprawdzenia: „Adres z rejestru: … - sprawdź go.” Gdy rejestr nie zwraca adresu: „Zweryfikowano. Brak danych adresowych.”
+
+## Komunikaty [#messages]
+
+| Komunikat | Znaczenie |
+| --- | --- |
+| „Wyszukiwanie unijnego numeru VAT jest niedostępne” | Pokazywany zamiast **Weryfikuj** dla zagranicznego numeru VAT, gdy organizacja nie ma modułu Weryfikator VAT. Polskie firmy nadal można wyszukać w GUS i CEIDG. |
+| „Wyszukiwanie w rejestrach firm nie jest skonfigurowane dla tego kraju.” | Instalacja nie ma połączenia z rejestrem dla tego kraju. |
+| „Wyszukiwanie VAT nie jest obsługiwane dla tego kraju.” | Żaden rejestr nie obejmuje tego kraju. |
+| „Rejestr jest chwilowo niedostępny. Spróbuj później.” | Rejestr nie odpowiedział. |
+| „Rejestr jest teraz przeciążony. Spróbuj ponownie za chwilę.” | Rejestr poprosił Opero o zwolnienie tempa. |
+| „Weryfikacja VAT nie powiodła się. Spróbuj ponownie.” | Każdy inny błąd. |
+
+## Moduł Weryfikator VAT [#the-vat-verificator-module]
+
+Moduł dodaje wyszukiwanie poza Polską, przez usługę Vatly: kraje UE przez VIES oraz Wielką Brytanię, Szwajcarię, Liechtenstein, Norwegię i Australię. Udostępnia też krok reguły **Wyszukaj firmę po numerze VAT**. Nie ma ustawień w **Zarządzaniu** i nie jest wymieniony w **Zarządzanie** → **Moduły**: wynika z planu organizacji.
+
+Wyszukiwanie w formularzach kontrahentów i wyszukiwanie w formularzach firm i organizacji operator instalacji może wyłączyć dla organizacji osobno; domyślnie oba są włączone.
+
+## Uwagi i limity [#notes-and-limits]
+
+- Potwierdzony wynik jest przechowywany przez rok i używany przy kolejnych wyszukiwaniach tego samego numeru, także w kroku reguły; przechowywane są tylko wyniki potwierdzone.
+- Opero nie blokuje dwóch kontrahentów z tym samym NIP. Zanim utworzysz kontrahenta, wyszukaj go.
+
+## Powiązane [#related]
+
+- [Kontrahenci](/docs/pl/opero/09-moduly/kontrahenci/kontrahenci)
+- [Pola podstawowe](/docs/pl/opero/05-rekordy/pola-podstawowe)
+- [Kroki reguły](/docs/pl/opero/07-automatyzacja/akcje)
+- [Firmy i zasoby](/docs/pl/opero/11-konto-i-dostep/firmy-i-zasoby)
+- [Moduły](/docs/pl/opero/09-moduly)

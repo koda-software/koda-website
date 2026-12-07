@@ -1,0 +1,49 @@
+---
+title: "Set up built-in module forms"
+description: "How an administrator edits the forms of built-in modules (contractors, invoices, budgets, helpdesk tickets and others) in Manage → Modules → the module → Forms: edit and publish the layout, add a variant for an audience, edit its audience and access, archive a variant."
+---
+
+Contractors, invoices, budgets, helpdesk tickets and other built-in records have forms too. Their layouts are arranged in the same editor as custom object forms ([Arrange a form layout](/docs/en/opero/05-rekordy/konfiguracja-ukladu-formularza)); this page covers where they live and their variants.
+
+## Before you start
+
+| You need | For |
+| --- | --- |
+| The built-in module | Its **Forms** tab. |
+| `org.settings.read` | Opening a built-in module's form; without `org.settings.update` the editor is read-only. |
+| `org.settings.update` | Editing and publishing a built-in module's form. |
+| `org.settings.create` and `org.settings.update` | **New form** for a built-in module. |
+| `org.settings.delete` | **Archive** a variant. |
+
+## Where to find it
+
+**Manage** → **Modules** → the module → tab **Forms** (`/manage/<orgId>/modules/<key>/layouts`). **Edit layout** on a row opens the editor at `/manage/<orgId>/presentations/<id>`.
+
+## Edit a module's form
+
+<Steps>
+<Step>
+### Open the module's forms
+
+**Manage** → **Modules** → the module → tab **Forms**. The table shows **Name**, **Variant key** (**Default** for the organization's default) and **Supported modes**.
+</Step>
+<Step>
+### Edit a layout
+
+Choose **Edit layout** on a row. The editor opens at `/manage/<orgId>/presentations/<id>`. Arrange the blocks and press **Publish** (see [Arrange a form layout](/docs/en/opero/05-rekordy/konfiguracja-ukladu-formularza)).
+</Step>
+<Step>
+### Add a variant (optional)
+
+**New form** creates a **New view layout variant**: "Creates a copy of the organization default for a specific audience." Give it a **Variant key**, a **Name**, its **Render modes** and the audience. People outside every variant's audience use the organization default.
+</Step>
+</Steps>
+
+On a variant's page, **⋯** has **Edit**, **Edit audience** and **Manage access** (one per mode). **Edit settings** on a row changes the same settings. **Archive** on a row archives a variant ("The variant stops resolving for its audience, who fall back to the organization default. Version history is kept."); the organization default cannot be archived and must keep the View mode.
+
+## Related
+
+- [Arrange a form layout](/docs/en/opero/05-rekordy/konfiguracja-ukladu-formularza)
+- [Set up object forms](/docs/en/opero/05-rekordy/konfiguracja-formularzy)
+- [Form layout](/docs/en/opero/05-rekordy/uklady-formularzy)
+- [Drafts and publishing](/docs/en/opero/11-konto-i-dostep/wersje-robocze-i-publikacja)

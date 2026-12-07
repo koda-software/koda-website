@@ -1,9 +1,9 @@
 ---
 title: "Set up object forms"
-description: "How an administrator creates and configures a custom object's forms in Manage: supported types, Active and Public, Default forms and Default mode, form access, Access diagnostics and public form links."
+description: "How an administrator creates and configures a custom object's forms in Manage: supported types, Active and Public, Default forms and Default mode, public form links and deleting a form."
 ---
 
-This page is for organization administrators. A form decides whether a custom object's records can be created, viewed or edited, by whom, and with what title and messages. This page shows how to create a form, set its types and access, choose the object's default forms and share a public form. Arranging the fields of a form is on [Arrange a form layout](/docs/en/opero/05-rekordy/konfiguracja-ukladu-formularza).
+This page is for organization administrators. A form decides whether a custom object's records can be created, viewed or edited, by whom, and with what title and messages. This page shows how to create a form, set its types, choose the object's default forms and share a public form. Arranging the fields of a form is on [Arrange a form layout](/docs/en/opero/05-rekordy/konfiguracja-ukladu-formularza).
 
 ## Before you start
 
@@ -14,7 +14,6 @@ This page is for organization administrators. A form decides whether a custom ob
 | `org.customModules.create` | **Create** a form. |
 | `org.customModules.update` | Opening a form's page and changing it, **Default forms**, **Manage access**. Without it, a form's page answers "not found". |
 | `org.customModules.delete` | **Delete** a form. |
-| `org.customModules.update`, `org.members.read` and `org.companies.read` | **Access diagnostics**. |
 
 The object must be shared with the company where people will use the form: **Manage** → **Organization** → **Companies** → the company → **Assets**. Forms have no sharing of their own; they follow their object. See [Companies and assets](/docs/en/opero/11-konto-i-dostep/firmy-i-zasoby).
 
@@ -27,13 +26,7 @@ The object must be shared with the company where people will use the form: **Man
 
 The **Forms** tab lists every form of the object with the columns **Name**, **Types**, **Layouts**, **Status**, **Fields**, **User access**, **Role access**, **Defaults** and **Updated**.
 
-| Column | What it shows |
-| --- | --- |
-| **Types** | Which of View, Edit and Create the form supports. |
-| **Layouts** | The state of the form's layout: **Published layout**, **Draft layout** (it must be published before it is used), **Missing layout** or **Invalid layout**. |
-| **Status** | **Active** or **Inactive**; a globe icon marks a public form. |
-| **User access**, **Role access** | How many people and company roles were added to the form's access. |
-| **Defaults** | Icons for the types this form is the object's default for. |
+**Layouts** shows **Published layout**, **Draft layout** (it must be published before it is used), **Missing layout** or **Invalid layout**; **Status** is **Active** or **Inactive**, with a globe icon for a public form; **Defaults** shows the types this form is the object's default for.
 
 ![Forms tab of an object with three forms, their types and status, and the Create button](/docs/_assets/opero/05-rekordy/forms-tab.en.webp)
 
@@ -112,59 +105,9 @@ Press **Save defaults**. You see "Default forms updated".
 - You cannot delete a form that is a default. Pick another default first.
 - New objects start with **Default mode** **Edit**.
 
-## Set who may use a form
+## Form access
 
-Each supported type of a form has its own audience.
-
-<Steps>
-<Step>
-### Open form access
-
-On the form's page, open the header's **⋯** menu and choose **Manage access**. The dialog **Form access** has one section per type the form supports.
-</Step>
-<Step>
-### Choose the audience per type
-
-For each type choose **All company members** or **Selected roles and users**. With selected roles and users, add company roles (**Add a role**) and people (**Add a person**); only active company members can be added directly.
-</Step>
-<Step>
-### Portal access (optional)
-
-Under **Portal members**, choose the portals, and their roles, whose users may use this form. They also need the object's portal access. Portal users see the fields the form places and fill in only its editable ones.
-</Step>
-<Step>
-### Save the access
-
-Press **Save access**. You see "Form access updated".
-</Step>
-</Steps>
-
-A person allowed to use several forms of the same type gets the **Form** picker on the record page. See [Forms](/docs/en/opero/05-rekordy/formularze#which-form-you-get).
-
-## Check why someone cannot open a form
-
-**⋯** → **Access diagnostics** tests the access of one member of one company.
-
-<Steps>
-<Step>
-### Pick the company and the member
-
-Choose the **Company**, then the **Organization member**.
-</Step>
-<Step>
-### Run the check
-
-Press **Test runtime access**. The result has one column per type (Create, View, Edit) and these checks:
-
-| Check | What it tests |
-| --- | --- |
-| **Form status** | The form is active and correctly linked to its access and layout. |
-| **Object access in company** | The module and object are active, the object is shared with the company, and the member is within the object's audience. |
-| **Form audience** | The member is an active member of the company and matches the form's audience for that type. |
-
-A red cross means access was denied; hover it for the reason and the fix. **Not checked** means an earlier check in the column already failed. **Mode turned off** means the form does not support that type.
-</Step>
-</Steps>
+Each type a form supports has its own audience, set in **⋯** → **Manage access**; **⋯** → **Access diagnostics** shows why a member cannot open the form. See [Set up form access](/docs/en/opero/05-rekordy/dostep-do-formularzy).
 
 ## Share a public form
 
@@ -205,6 +148,7 @@ On the form's page choose **⋯** → **Delete**, or **Delete** in the form's ro
 ## Related
 
 - [Arrange a form layout](/docs/en/opero/05-rekordy/konfiguracja-ukladu-formularza)
+- [Set up form access](/docs/en/opero/05-rekordy/dostep-do-formularzy)
 - [Forms](/docs/en/opero/05-rekordy/formularze)
 - [Form layout](/docs/en/opero/05-rekordy/uklady-formularzy)
 - [The record page](/docs/en/opero/05-rekordy/formularz-rekordu)

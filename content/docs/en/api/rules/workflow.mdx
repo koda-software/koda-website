@@ -1,0 +1,121 @@
+---
+title: Rules API workflow
+description: "Build, test and debug Opero automation rules through the API step by step: a minimal token, builder metadata, the rule draft, context schemas, script validation, inactive-first creation, manual execution with input data, execution history and related rules, with request examples."
+---
+
+The recommended order for an integration that authors or runs rules. Base path, permissions, the rule model and the endpoint list are in [Rules API introduction](/docs/en/api/rules/introduction).
+
+## Create A Minimal Token
+
+A read-only monitoring tool needs `api.rules.read`; a rule authoring tool needs `api.rules.read` and `api.rules.manage`. Add `api.rules.execute` only when the integration runs manual rules itself. Use separate tokens for separate jobs: an integration that only executes a known manual rule should not share a token with an admin tool that can create and delete rules.
+
+## Load Builder Metadata
+
+Load the organization's building blocks instead of hard-coding triggers, steps and fields (available fields depend on the organization's configuration):
+
+- `GET /v1/rules/config`: trigger metadata, including which triggers require a custom object.
+- `GET /v1/rules/step-types`: step types, categories, labels and capabilities.
+- `GET /v1/rules/entity-fields`: fields usable by triggers and steps, including custom fields and dynamic record fields.
+
+## Build The Rule Draft
+
+A draft is the rule definition before it is saved: metadata (`name`, `category`, `description`, `isActive`), an optional `trigger` and ordered `steps`. Send it to the API only when it is internally consistent.
+
+The trigger decides when the rule starts. A `MANUAL` trigger starts only when [`POST /v1/rules/{id}/execute`](/docs/en/api/rules/execute-rule) is called; record triggers start from matching record changes.
+
+Steps run in `position` order. Each step has a type and a type-specific `config`. A step can store its output under a `contextKey` for later steps: one step fetches rows into `contextKey: "rows"`, a later script step reads `context.rows`. Use clear positions and stable context keys, and never reuse a key for a different meaning.
+
+## Compute Context Before Saving
+
+`POST /v1/rules/context-schemas` saves nothing: it calculates the context available before each step of a draft, from the trigger and the earlier steps. Use it to suggest template paths (such as `trigger.data.amount`), to catch steps that reference values that do not exist yet, and to show script authors what `context` holds before a `RUN_SCRIPT` step.
+
+The base context includes `trigger` and `organization`; a step's `contextKey` becomes available to later steps after it runs. The schema for a step shows the context before that step starts. For a saved rule, use `GET /v1/rules/{id}/context-schema`.
+
+## Validate Scripts
+
+For `RUN_SCRIPT` steps, call `POST /v1/rules/validate-script` with the JavaScript code before saving the rule. It catches invalid or unsafe code early. It checks the code only, not that every runtime value will exist; combine it with context schemas.
+
+## Create Rules Inactive First
+
+Start new rules, especially ones with side effects, with `isActive: false`:
+
+1. Create the rule with `POST /v1/rules`.
+2. Read it back with [`GET /v1/rules/{id}`](/docs/en/api/rules/get-rule).
+3. Confirm the trigger, step order, configs, context keys and branching were saved as expected.
+4. Activate it after review and testing with `PATCH /v1/rules/{id}`.
+
+This avoids sending e-mails, calling webhooks, updating records, generating documents or calling other rules before the definition is checked.
+
+## Test Manual Rules With Input Data
+
+For a `MANUAL` rule, call [`POST /v1/rules/{id}/execute`](/docs/en/api/rules/execute-rule) with a small `data` object (see the example below). Inside the rule it is `trigger.data`, so templates and scripts read `trigger.data.source`, `trigger.data.recordId` and so on. This lets integrations start an Opero automation with data collected outside Opero, and lets you test with input you control.
+
+Manual execution works only for active rules with the `MANUAL` trigger type. `data` must be an object within the request size limit documented for the execute endpoint.
+
+## Inspect Execution History
+
+[`GET /v1/rules/{id}/executions`](/docs/en/api/rules/list-rule-executions) lists recent runs; [`GET /v1/rules/{id}/executions/{execId}`](/docs/en/api/rules/get-rule-execution) returns one run in detail. Start with `status`. A failed execution includes `error` and may include `failedStepId` and `failedStepPosition`. The `contextSnapshot` shows what the rule saw at runtime, including trigger data and values from earlier steps.
+
+To debug a failure:
+
+1. Find the failed execution and read `failedStepPosition`.
+2. Fetch the rule with [`GET /v1/rules/{id}`](/docs/en/api/rules/get-rule) and find the step with that `position`.
+3. Compare the step's templates or script with the execution's `contextSnapshot`.
+4. Patch the rule with `PATCH /v1/rules/{id}` (inactive if needed) and run another manual test.
+
+## Check Related Rules Before Changing Data Structures
+
+Before deleting or changing a custom module, custom object or custom field, find the rules that depend on it with the related-rule endpoints (see [Related Rules](/docs/en/api/rules/introduction#related-rules)). A custom field may be used by a trigger, condition, script or record update step; update those rules first.
+
+## Examples
+
+Create an inactive manual rule:
+
+```http
+POST /v1/rules
+Authorization: Bearer ek_...
+Content-Type: application/json
+
+{
+  "name": "Manual webhook test",
+  "category": "integration",
+  "isActive": false,
+  "trigger": { "type": "MANUAL" },
+  "steps": [
+    {
+      "type": "CALL_WEBHOOK",
+      "position": 0,
+      "config": {
+        "url": "https://example.com/webhook",
+        "method": "POST",
+        "body": {
+          "source": "{{ trigger.data.source }}",
+          "recordId": "{{ trigger.data.recordId }}"
+        }
+      }
+    }
+  ]
+}
+```
+
+Activate it after review with `PATCH /v1/rules/{id}` and the body `{ "isActive": true }`, then execute it with input data:
+
+```http
+POST /v1/rules/{id}/execute
+Authorization: Bearer ek_...
+Content-Type: application/json
+
+{
+  "data": {
+    "source": "external-system",
+    "recordId": "rec_123"
+  }
+}
+```
+
+Check recent executions:
+
+```http
+GET /v1/rules/{id}/executions?page=1&limit=10&sort=[{"field":"executedAt","direction":"desc"}]
+Authorization: Bearer ek_...
+```

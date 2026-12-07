@@ -1,0 +1,45 @@
+---
+title: "My tickets: open and follow helpdesk tickets"
+description: "Open a helpdesk ticket and follow it in My tickets (forms per desk, replies, mark as solved, reopen, follow-up tickets), and what requesters without an Opero account see: the public form, the ticket link from e-mail, the satisfaction survey and the portal."
+---
+
+This page is for people who ask the helpdesk for help: members opening their own tickets in **My tickets**, and requesters outside Opero. How agents work tickets is on [Helpdesk](/docs/en/opero/09-moduly/helpdesk/helpdesk).
+
+## Where to find it
+
+Menu item **My tickets**, or **Helpdesk** → **My tickets** (`/dashboard/<company>/modules/helpdesk/my/tickets`). Every member sees it; creating tickets needs `company.helpdeskTickets.create`, and the Helpdesk module must be on. The menu item is a built-in item an administrator adds ([Set up menus](/docs/en/opero/03-poruszanie-sie-po-systemie/konfiguracja-menu)).
+
+## Open and follow your tickets
+
+**My tickets** lists the tickets you opened with their **Ticket number** and **Help desk name**; **Any ticket status** filters them by status.
+
+<Steps>
+<Step>
+Press **Open a new ticket**. The page **Open a support ticket** lists the forms you may use, grouped by desk; with only one, it opens directly.
+</Step>
+<Step>
+Fill in the form, for example **Short summary**, **Problem description**, **How urgent is it?**, **Ticket tags** and **Files to attach**, and send it. The toast reads "Ticket \{reference\} created".
+</Step>
+<Step>
+Open the ticket to follow it. Answer with **Reply to support** and **Send reply**. **Mark as solved** marks it solved; **Reopen ticket** reopens a solved ticket.
+</Step>
+</Steps>
+
+A reply to a ticket that can no longer be reopened opens a follow-up ticket: "This ticket was closed, so we opened \{reference\} for your reply."
+
+## Requesters without an account
+
+People outside Opero reach the helpdesk by e-mail, a public form link or a portal:
+
+- A public form (`/helpdesk/f/<token>`) asks for **Your email** and **Your name** and sends with **Send request**. When the form requires e-mail confirmation, the request becomes a ticket only after the sender opens the link in "Check your inbox" (valid 24 hours) and presses **Confirm my request**.
+- Helpdesk e-mails carry a link to the ticket (`/helpdesk/t/<token>`) where the requester reads the conversation, sends a reply, and can **Mark as solved** or **Reopen ticket**. An expired link offers **Email me a fresh link**.
+- After a ticket is solved, the satisfaction survey (`/helpdesk/csat/<token>`) asks "How did we do?" with **Good, I'm satisfied** / **Bad, I'm not satisfied** or a 1 to 5 scale, and an optional comment.
+- Portal members use **New request** and **My requests** in the portal; see [Customer portal](/docs/en/opero/09-moduly/portal/portal-klienta).
+
+Which forms exist, who may submit them and whether e-mail confirmation is required is set by the administrator in [Intake forms](/docs/en/opero/09-moduly/helpdesk/helpdesk-kanaly-i-sla#intake-forms).
+
+## Related
+
+- [Helpdesk](/docs/en/opero/09-moduly/helpdesk/helpdesk)
+- [Set up helpdesk channels, SLA policies and canned responses](/docs/en/opero/09-moduly/helpdesk/helpdesk-kanaly-i-sla)
+- [Customer portal](/docs/en/opero/09-moduly/portal/portal-klienta)

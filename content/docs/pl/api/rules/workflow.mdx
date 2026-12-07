@@ -1,0 +1,121 @@
+---
+title: Przebieg pracy z API reguł
+description: "Jak krok po kroku budować, testować i debugować reguły automatyzacji Opero przez API: minimalny token, metadane buildera, wersja robocza reguły, schematy kontekstu, walidacja skryptów, tworzenie reguł jako nieaktywnych, ręczne uruchamianie z danymi wejściowymi, historia wykonań i powiązane reguły, z przykładami zapytań."
+---
+
+Zalecana kolejność pracy dla integracji, która tworzy albo uruchamia reguły. Ścieżkę bazową, uprawnienia, model reguły i listę endpointów opisuje strona [Wprowadzenie do API reguł](/docs/pl/api/rules/introduction).
+
+## Utwórz minimalny token
+
+Narzędzie tylko do monitorowania potrzebuje `api.rules.read`; narzędzie do tworzenia reguł potrzebuje `api.rules.read` i `api.rules.manage`. Dodaj `api.rules.execute` tylko wtedy, gdy integracja ma sama uruchamiać reguły manualne. Używaj osobnych tokenów do różnych zadań: integracja, która tylko uruchamia znaną regułę manualną, nie powinna dzielić tokenu z narzędziem administracyjnym, które może tworzyć i usuwać reguły.
+
+## Wczytaj metadane buildera
+
+Wczytaj elementy konfiguracji organizacji zamiast wpisywać na stałe wyzwalacze, kroki i pola (dostępne pola zależą od konfiguracji organizacji):
+
+- `GET /v1/rules/config`: metadane wyzwalaczy, w tym informacja, które wyzwalacze wymagają obiektu własnego.
+- `GET /v1/rules/step-types`: typy kroków, kategorie, etykiety i możliwości.
+- `GET /v1/rules/entity-fields`: pola, których mogą używać wyzwalacze i kroki, w tym pola własne i dynamiczne pola rekordów.
+
+## Zbuduj wersję roboczą reguły
+
+Wersja robocza to definicja reguły przed zapisaniem: metadane (`name`, `category`, `description`, `isActive`), opcjonalny `trigger` i uporządkowane `steps`. Wyślij ją do API dopiero wtedy, gdy jest wewnętrznie spójna.
+
+Wyzwalacz decyduje, kiedy reguła się uruchamia. Wyzwalacz `MANUAL` uruchamia się tylko po wywołaniu [`POST /v1/rules/{id}/execute`](/docs/pl/api/rules/execute-rule); wyzwalacze rekordów uruchamiają się po pasujących zmianach rekordów.
+
+Kroki uruchamiają się w kolejności `position`. Każdy krok ma typ i właściwy dla niego `config`. Krok może zapisać wynik pod `contextKey` dla kolejnych kroków: jeden krok pobiera wiersze do `contextKey: "rows"`, późniejszy krok skryptowy odczytuje `context.rows`. Używaj czytelnych pozycji i stabilnych kluczy kontekstu i nigdy nie używaj jednego klucza do różnych znaczeń.
+
+## Oblicz kontekst przed zapisaniem
+
+`POST /v1/rules/context-schemas` niczego nie zapisuje: oblicza kontekst dostępny przed każdym krokiem wersji roboczej na podstawie wyzwalacza i wcześniejszych kroków. Użyj go, aby podpowiadać ścieżki szablonów (takie jak `trigger.data.amount`), wychwytywać kroki odwołujące się do wartości, które jeszcze nie istnieją, i pokazać autorom skryptów, co zawiera `context` przed krokiem `RUN_SCRIPT`.
+
+Podstawowy kontekst obejmuje `trigger` i `organization`; `contextKey` kroku staje się dostępny dla późniejszych kroków po jego wykonaniu. Schemat dla kroku pokazuje kontekst przed uruchomieniem tego kroku. Dla zapisanej reguły użyj `GET /v1/rules/{id}/context-schema`.
+
+## Waliduj skrypty
+
+Dla kroków `RUN_SCRIPT` wywołaj `POST /v1/rules/validate-script` z kodem JavaScript przed zapisaniem reguły. Wychwytuje to nieprawidłowy albo niedozwolony kod wcześniej. Walidacja sprawdza tylko kod, a nie to, czy każda wartość runtime będzie istnieć; łącz ją ze schematami kontekstu.
+
+## Najpierw twórz reguły jako nieaktywne
+
+Nowe reguły, zwłaszcza z efektami ubocznymi, zaczynaj od `isActive: false`:
+
+1. Utwórz regułę przez `POST /v1/rules`.
+2. Odczytaj ją przez [`GET /v1/rules/{id}`](/docs/pl/api/rules/get-rule).
+3. Sprawdź, czy wyzwalacz, kolejność kroków, konfiguracje, klucze kontekstu i rozgałęzienia zapisały się zgodnie z oczekiwaniami.
+4. Aktywuj ją po przeglądzie i testach przez `PATCH /v1/rules/{id}`.
+
+Pozwala to uniknąć wysłania e-maili, wywołania webhooków, aktualizacji rekordów, wygenerowania dokumentów albo uruchomienia innych reguł przed sprawdzeniem definicji.
+
+## Testuj reguły manualne z danymi wejściowymi
+
+Dla reguły `MANUAL` wywołaj [`POST /v1/rules/{id}/execute`](/docs/pl/api/rules/execute-rule) z małym obiektem `data` (zobacz przykład niżej). W regule jest on dostępny jako `trigger.data`, więc szablony i skrypty odczytują `trigger.data.source`, `trigger.data.recordId` i tak dalej. Pozwala to integracjom uruchomić automatyzację Opero z danymi zebranymi poza Opero i testować na danych, które kontrolujesz.
+
+Ręczne uruchomienie działa tylko dla aktywnych reguł z wyzwalaczem typu `MANUAL`. `data` musi być obiektem i mieścić się w limicie rozmiaru zapytania opisanym dla endpointu uruchomienia.
+
+## Sprawdź historię wykonań
+
+[`GET /v1/rules/{id}/executions`](/docs/pl/api/rules/list-rule-executions) listuje ostatnie uruchomienia; [`GET /v1/rules/{id}/executions/{execId}`](/docs/pl/api/rules/get-rule-execution) zwraca szczegóły jednego. Zacznij od `status`. Nieudane wykonanie zawiera `error` i może zawierać `failedStepId` oraz `failedStepPosition`. `contextSnapshot` pokazuje, co reguła widziała w runtime, w tym dane wyzwalacza i wartości z wcześniejszych kroków.
+
+Aby zdebugować błąd:
+
+1. Znajdź nieudane wykonanie i odczytaj `failedStepPosition`.
+2. Pobierz regułę przez [`GET /v1/rules/{id}`](/docs/pl/api/rules/get-rule) i znajdź krok z tym `position`.
+3. Porównaj szablony albo skrypt kroku z `contextSnapshot` wykonania.
+4. Zaktualizuj regułę przez `PATCH /v1/rules/{id}` (w razie potrzeby nieaktywną) i uruchom kolejny test manualny.
+
+## Sprawdź powiązane reguły przed zmianą struktur danych
+
+Przed usunięciem albo zmianą modułu własnego, obiektu własnego lub pola własnego znajdź zależne od nich reguły przez endpointy powiązanych reguł (zobacz [Wprowadzenie do API reguł](/docs/pl/api/rules/introduction)). Pole własne może być użyte przez wyzwalacz, warunek, skrypt albo krok aktualizacji rekordu; najpierw zaktualizuj te reguły.
+
+## Przykłady
+
+Utwórz nieaktywną regułę manualną:
+
+```http
+POST /v1/rules
+Authorization: Bearer ek_...
+Content-Type: application/json
+
+{
+  "name": "Manual webhook test",
+  "category": "integration",
+  "isActive": false,
+  "trigger": { "type": "MANUAL" },
+  "steps": [
+    {
+      "type": "CALL_WEBHOOK",
+      "position": 0,
+      "config": {
+        "url": "https://example.com/webhook",
+        "method": "POST",
+        "body": {
+          "source": "{{ trigger.data.source }}",
+          "recordId": "{{ trigger.data.recordId }}"
+        }
+      }
+    }
+  ]
+}
+```
+
+Po przeglądzie aktywuj ją przez `PATCH /v1/rules/{id}` z ciałem `{ "isActive": true }`, a potem uruchom z danymi wejściowymi:
+
+```http
+POST /v1/rules/{id}/execute
+Authorization: Bearer ek_...
+Content-Type: application/json
+
+{
+  "data": {
+    "source": "external-system",
+    "recordId": "rec_123"
+  }
+}
+```
+
+Sprawdź ostatnie wykonania:
+
+```http
+GET /v1/rules/{id}/executions?page=1&limit=10&sort=[{"field":"executedAt","direction":"desc"}]
+Authorization: Bearer ek_...
+```

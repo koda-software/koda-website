@@ -3,7 +3,7 @@ title: "Członkowie i zaproszenia"
 description: "Jak administrator dodaje osoby do organizacji w Zarządzanie → Członkowie: zaproszenia, konta z hasłem tymczasowym, role i dostęp do firm, reset hasła i weryfikacji dwuetapowej, dezaktywacja i usunięcie członka z przekazaniem otwartej pracy."
 ---
 
-Ta strona jest dla administratorów organizacji. Pokazuje, jak dodawać osoby na ekranie **Zarządzanie** → **Organizacja** → **Członkowie**, zarządzać oczekującymi zaproszeniami, zmieniać role i firmy członka, pomóc komuś, kto nie może się zalogować, i odebrać dostęp. To, co członkowie robią na własnym koncie, opisuje strona [Konto użytkownika i profil](/docs/pl/opero/11-konto-i-dostep/uzytkownicy-i-konta).
+Ta strona jest dla administratorów organizacji. Pokazuje, jak dodawać osoby na ekranie **Zarządzanie** → **Organizacja** → **Członkowie**, zarządzać oczekującymi zaproszeniami, zmieniać role i firmy członka i odebrać dostęp. To, co członkowie robią na własnym koncie, opisuje strona [Konto użytkownika i profil](/docs/pl/opero/11-konto-i-dostep/uzytkownicy-i-konta).
 
 ## Zanim zaczniesz [#before-you-start]
 
@@ -104,30 +104,7 @@ Co oznaczają role, opisuje strona [Konfiguracja ról](/docs/pl/opero/11-konto-i
 
 ## Pomoc osobie, która nie może się zalogować [#help-a-member-who-cannot-sign-in]
 
-Otwórz kartę **Bezpieczeństwo** członka. Sekcja **Logowanie** ma jeden wiersz na każdy element:
-
-| Wiersz | Akcja | Co się dzieje |
-| --- | --- | --- |
-| **Ostatnie zalogowanie** | – | Kiedy członek ostatnio się zalogował albo **Jeszcze się nie logowano**. |
-| **Adres logowania** | **Zmień adres** | Wysyła link potwierdzający na nowy adres i powiadomienie na obecny. Nic się nie zmienia, dopóki nowy adres nie zostanie potwierdzony, a potwierdzenie wylogowuje członka ze wszystkich urządzeń. |
-| **Hasło** | **Wyślij e-mail z resetem** | Wysyła link do resetu hasła. Dotychczasowe hasło i sesje działają do czasu użycia linku. |
-| **Hasło** | **Ustaw hasło tymczasowe** | Wylogowuje członka ze wszystkich urządzeń i zastępuje hasło. Tokeny API, połączone aplikacje, kanały kalendarza i zapamiętane przeglądarki przestają działać. Hasło widać tylko raz, z przyciskiem **Drukuj**. |
-| **Weryfikacja dwuetapowa** | **Zresetuj** | Dla osoby, która straciła dostęp do wszystkich metod logowania. Wyłącza wszystkie metody, usuwa kody odzyskiwania i zaufane przeglądarki, kończy wszystkie sesje. Musisz podać **Powód resetu**. Jeśli organizacja wymaga weryfikacji dwuetapowej, członek skonfiguruje ją ponownie przy następnym logowaniu. |
-| **Zaufane przeglądarki** | **Zapomnij wszystkie** | Każda przeglądarka znów poprosi o drugi krok. |
-| **Sesje** | **Wyloguj wszędzie** | Kończy wszystkie sesje na każdym urządzeniu, łącznie z połączonymi aplikacjami i kanałami kalendarza. |
-
-Niżej **Tokeny API** pokazują tokeny API członka w tej organizacji.
-
-Przycisk jest nieaktywny, z podanym powodem, gdy nie możesz go użyć, na przykład:
-
-- członek jest właścicielem albo ma szerszy dostęp niż Ty;
-- konto należy też do innej organizacji (wtedy może to zrobić tylko administrator systemu; nadal możesz wysłać e-mail z resetem);
-- członek loguje się przez logowanie jednokrotne, więc hasło by nie zadziałało;
-- instalacja nie może wysyłać e-maili.
-
-Każda z tych akcji trafia do **Zarządzanie** → **Monitorowanie** → **Historia bezpieczeństwa**; zobacz [Monitorowanie: dzienniki, historia bezpieczeństwa, wydajność](/docs/pl/opero/11-konto-i-dostep/monitorowanie).
-
-![Karta Bezpieczeństwo członka, sekcja Logowanie: ostatnie logowanie, adres logowania, hasło, weryfikacja dwuetapowa z przyciskiem Zresetuj, zaufane przeglądarki i sesje](/docs/_assets/opero/11-konto-i-dostep/member-security.pl.webp)
+Karta **Bezpieczeństwo** członka ma **Wyślij e-mail z resetem**, **Ustaw hasło tymczasowe**, **Zresetuj** weryfikację dwuetapową, **Zapomnij wszystkie** zaufane przeglądarki i **Wyloguj wszędzie**. Zobacz [Pomoc członkowi, który nie może się zalogować](/docs/pl/opero/11-konto-i-dostep/pomoc-w-logowaniu).
 
 ## Dezaktywacja i usunięcie członka [#deactivate-or-remove-a-member]
 
@@ -165,6 +142,7 @@ Opero nie ma ustawienia zastępstw. Pojedyncze zadanie przekażesz na liście za
 - [Konto użytkownika i profil](/docs/pl/opero/11-konto-i-dostep/uzytkownicy-i-konta)
 - [Konfiguracja ról](/docs/pl/opero/11-konto-i-dostep/konfiguracja-rol)
 - [Firmy i zasoby](/docs/pl/opero/11-konto-i-dostep/firmy-i-zasoby)
+- [Pomoc członkowi, który nie może się zalogować](/docs/pl/opero/11-konto-i-dostep/pomoc-w-logowaniu)
 - [Weryfikacja dwuetapowa](/docs/pl/opero/11-konto-i-dostep/weryfikacja-dwuetapowa)
 - [Logowanie jednokrotne](/docs/pl/opero/09-moduly/logowanie-jednokrotne/logowanie-jednokrotne)
 - [Monitorowanie: dzienniki, historia bezpieczeństwa, wydajność](/docs/pl/opero/11-konto-i-dostep/monitorowanie)

@@ -1,9 +1,9 @@
 ---
 title: "Konfiguracja list"
-description: "Zbuduj listę w Zarządzanie → Konfiguracja → Interfejs → Listy: wybierz źródło, kolumny, parametry, ukryte filtry warunkowe, rodzaje widoków i układy, akcje wbudowane i skonfigurowane, a potem umieść ją na stronie blokiem listy."
+description: "Zbuduj listę w Zarządzanie → Konfiguracja → Interfejs → Listy: wybierz źródło, kolumny, parametry, ukryte filtry warunkowe, rodzaje widoków i układy, wypróbuj ją, a potem umieść na stronie blokiem listy."
 ---
 
-**Lista** pokazuje rekordy jednego źródła (obiektu własnego, kontrahentów, faktur, budżetów, katalogu usług albo zgłoszeń helpdesk) jako tabelę, podgląd, tablicę albo kalendarz. Budujesz ją raz w Zarządzaniu i umieszczasz jako blok na stronach i w układach rekordów; nie ma własnej strony ani pozycji menu. Ta strona opisuje tworzenie listy, każdą sekcję edytora list, wypróbowanie listy i umieszczenie jej na stronie. Gdy wiersze mają łączyć kilka źródeł albo użytkownicy mają je edytować w tabeli, użyj [listy SQL](/docs/pl/opero/04-listy-rekordow/konfiguracja-list-sql).
+**Lista** pokazuje rekordy jednego źródła (obiektu własnego, kontrahentów, faktur, budżetów, katalogu usług albo zgłoszeń helpdesk) jako tabelę, podgląd, tablicę albo kalendarz. Budujesz ją raz w Zarządzaniu i umieszczasz jako blok na stronach i w układach rekordów; nie ma własnej strony ani pozycji menu. Akcje wierszy opisuje strona [Konfiguracja akcji list](/docs/pl/opero/04-listy-rekordow/konfiguracja-akcji-list). Gdy wiersze mają łączyć kilka źródeł albo użytkownicy mają je edytować w tabeli, użyj [listy SQL](/docs/pl/opero/04-listy-rekordow/konfiguracja-list-sql).
 
 ## Zanim zaczniesz [#before-you-start]
 
@@ -13,11 +13,10 @@ description: "Zbuduj listę w Zarządzanie → Konfiguracja → Interfejs → Li
 | `org.customLists.create` | **Nowa lista**. Bez tego uprawnienia `/custom-lists/new` zwraca „nie znaleziono”. |
 | `org.customLists.update` | Zapisywania zmian, **Archiwizuj listę** i **Przywróć**. |
 | Opublikowanego obiektu albo włączonego modułu wbudowanego | Źródła. Wybór źródła pokazuje tylko źródła, których moduł jest dostępny. Same listy nie wymagają modułu. |
-| Reguły ręcznej albo skryptu własnego | Skonfigurowanej akcji wiersza tego typu. Zobacz [Konfiguracja reguły](/docs/pl/opero/07-automatyzacja/konfiguracja-reguly) i [Konfiguracja skryptów](/docs/pl/opero/07-automatyzacja/konfiguracja-skryptow). |
 
 ## Gdzie to znaleźć [#where-to-find-it]
 
-**Zarządzanie** → **Konfiguracja** → **Interfejs** → **Listy** (`/manage/<orgId>/custom-lists`). Strona pokazuje wszystkie listy z ich źródłem; **Nowa lista** otwiera `/manage/<orgId>/custom-lists/new`. Kliknięcie listy otwiera jej edytor pod adresem `/manage/<orgId>/custom-lists/<listId>`: nie ma osobnej strony szczegółów.
+**Zarządzanie** → **Konfiguracja** → **Interfejs** → **Listy** (`/manage/<orgId>/custom-lists`). **Nowa lista** otwiera `/manage/<orgId>/custom-lists/new`. Kliknięcie listy otwiera jej edytor (`/manage/<orgId>/custom-lists/<listId>`).
 
 Na stronie w przestrzeni roboczej administrator dociera do edytora listy także z jej menu ⋯ **Akcje bloku** → **Edytuj tę listę**.
 
@@ -41,12 +40,7 @@ W sekcji **Źródło i nazwa** wybierz **Źródło listy**. Dla **Obiekt niestan
 <Step>
 ### Dodaj kolumny [#add-columns]
 
-W sekcji **Kolumny listy** użyj **Dodaj kolumnę listy**, aby dodawać pola po jednym, albo **Dodaj wszystkie pola**. Przeciągnij kolumny w odpowiedniej kolejności i nadaj każdej etykietę. Użytkownicy mogą filtrować, sortować i grupować tylko po tych kolumnach.
-</Step>
-<Step>
-### Ustaw filtry, układy i akcje [#set-filters-layouts-and-actions]
-
-Wypełnij pozostałe sekcje, jak opisano niżej. Wszystko jest opcjonalne poza co najmniej jedną kolumną.
+W sekcji **Kolumny listy** użyj **Dodaj kolumnę listy**, aby dodawać pola po jednym, albo **Dodaj wszystkie pola**. Przeciągnij kolumny w odpowiedniej kolejności i nadaj każdej etykietę. Pozostałe sekcje, opisane niżej, są opcjonalne.
 </Step>
 <Step>
 ### Wypróbuj i zapisz [#try-it-and-save]
@@ -54,18 +48,6 @@ Wypełnij pozostałe sekcje, jak opisano niżej. Wszystko jest opcjonalne poza c
 W panelu **Wypróbuj listę** po prawej wybierz **Firma podglądu** i kliknij **Uruchom na przykładzie** (zobacz [Wypróbuj listę](#try-the-list)). Potem kliknij **Utwórz**. Lista działa od razu po zapisaniu: nie ma wersji roboczej ani publikacji.
 </Step>
 </Steps>
-
-## Źródła [#sources]
-
-| Źródło listy | Akcje wbudowane |
-| --- | --- |
-| **Obiekt niestandardowy** | Utwórz, Otwórz, Edytuj, Usuń, Usuń zaznaczone |
-| **Kontrahenci** | Utwórz, Otwórz, Edytuj, Usuń, Usuń zaznaczone |
-| **Faktury sprzedaży** | Utwórz, Otwórz, Edytuj, Usuń (tylko faktury niewystawione) |
-| **Faktury kosztowe** | Utwórz, Otwórz, Edytuj, Usuń |
-| **Budżety** | Utwórz budżet, Otwórz, Edytuj, Duplikuj budżet, Archiwizuj budżet |
-| **Katalog usług** | Utwórz, Importuj JSON, Eksportuj JSON, Otwórz, Archiwizuj, Przywróć pozycję |
-| **Zgłoszenia helpdesk** | Nowe zgłoszenie, Otwórz zgłoszenie, Oznacz jako spam, To nie spam |
 
 ## Kolumny listy [#list-columns]
 
@@ -75,9 +57,7 @@ Kolumny to to, co widzą użytkownicy, w tej kolejności, i jedyne pola, po któ
 
 Parametry to wartości, które każda strona przekazuje liście, na przykład oglądany rekord, dzięki czemu jedna lista może stać na wielu stronach. Kliknij **Dodaj parametr**, wpisz **Etykieta** i **Klucz** i włącz **Wymagane**, jeśli lista nie może działać bez tej wartości. W filtrach warunkowych używaj parametru jako `params.<klucz>`, na przykład `{{ params.status }}`.
 
-- Warunek z opcjonalnym parametrem bez wartości jest pomijany.
-- Wymagany parametr bez wartości sprawia, że lista na tej stronie jest niedostępna.
-- Bez parametrów („Brak parametrów. Każda strona pokazuje tę listę tak samo.”) każda strona pokazuje te same wiersze.
+Warunek z opcjonalnym parametrem bez wartości jest pomijany; wymagany parametr bez wartości sprawia, że lista na tej stronie jest niedostępna. Bez parametrów („Brak parametrów. Każda strona pokazuje tę listę tak samo.”) każda strona pokazuje te same wiersze.
 
 ## Filtry warunkowe [#conditional-filters]
 
@@ -113,12 +93,12 @@ Lista nigdy nie pokazuje więcej, niż użytkownik może zobaczyć: źródła wb
 
 **Rodzaje widoków** określają, na co użytkownicy mogą się przełączać, w układach listy i we własnych:
 
-| Rodzaj widoku | Co pokazuje | Dostępny, gdy |
-| --- | --- | --- |
-| **Lista** | Wiersze i kolumny z filtrami i sortowaniem. | Zawsze. |
-| **Podgląd** | Listę obok otwartego rekordu. | Rekordy źródła mogą się otwierać obok listy. |
-| **Tablica** | Karty w kolumnach, według statusu lub etapu. | Źródło ma pole wyboru albo kieruje do niego opublikowany proces. |
-| **Kalendarz** | Rekordy ułożone według dat. | Źródło ma pole daty. |
+| Rodzaj widoku | Dostępny, gdy |
+| --- | --- |
+| **Lista** (wiersze i kolumny) | Zawsze. |
+| **Podgląd** (lista obok otwartego rekordu) | Rekordy źródła mogą się otwierać obok listy. |
+| **Tablica** (karty według statusu lub etapu) | Źródło ma pole wyboru albo kieruje do niego opublikowany proces. |
+| **Kalendarz** (rekordy według dat) | Źródło ma pole daty. |
 
 Rodzaj widoku, którego źródło nie może zaoferować, jest wyszarzony z podanym powodem.
 
@@ -128,41 +108,11 @@ Użytkownicy mogą przypiąć gotowy układ, ustawić go jako domyślny albo sko
 
 ## Akcje [#actions]
 
-![Sekcja Akcje listy: akcje wbudowane pogrupowane według miejsca, formularz otwierany przy tworzeniu oraz akcja wiersza uruchamiająca regułę ręczną z trybem uruchomienia](/docs/_assets/opero/04-listy-rekordow/lists-actions-section.pl.webp)
-
-### Akcje wbudowane [#built-in-actions]
-
-**Akcje wbudowane** to własne akcje źródła, pogrupowane według miejsca: **Nad listą**, **Menu wiersza** i **Na zaznaczonych wierszach**. Włącz te, które mają dostać użytkownicy, i ustaw ich kolejność strzałkami. Uwagi przy akcji opisują jej ograniczenia:
-
-| Uwaga | Znaczenie |
-| --- | --- |
-| **Pyta przed wykonaniem** | Użytkownik najpierw potwierdza. |
-| **Tylko właściciele organizacji** | Uruchomić ją mogą tylko właściciele organizacji, na przykład Usuń w obiekcie własnym. |
-| **Tylko gdy pozwala na to proces rekordu** | Musi na to pozwalać etap procesu rekordu. |
-
-Każda akcja działa przez własną ścieżkę, która nadal sprawdza użytkownika i rekord, więc lista nigdy nie nadaje uprawnień do akcji. Wiersze otwierają swój rekord tylko wtedy, gdy włączona jest akcja **Otwórz**.
-
-Przy włączonym tworzeniu **Tworzenie otwiera** wybiera formularz dla nowych rekordów obiektu własnego: **Formularz wybrany przez obiekt** albo jeden z formularzy obiektu, które mogą tworzyć rekordy w firmie.
-
-### Reguły, skrypty i linki [#rules-scripts-and-links]
-
-W **Reguły, skrypty i linki** kliknij **Dodaj akcję wiersza** i wypełnij:
-
-| Pole | Co robi |
-| --- | --- |
-| **Etykieta akcji** | Tekst przycisku lub pozycji menu, którą klikają użytkownicy. |
-| **Typ akcji** | **Uruchom regułę ręczną**, **Uruchom skrypt własny** albo **Otwórz odnośnik**. |
-| **Cel akcji** | Aktywna reguła ręczna albo skrypt własny, który się uruchamia. |
-| **Tryb uruchomienia** | **Raz dla całego zaznaczenia** albo **Dla każdego wiersza osobno**. |
-| **Aktywny** | Wyłącz, aby zachować akcję, ale ukryć ją przed użytkownikami. |
-
-Dla **Otwórz odnośnik** wpisz **Szablon URL** (może używać wartości wiersza), wybierz **Otwórz w** (**Ta sama karta** albo **Otwórz w nowej karcie**) i opcjonalnie zaznacz **Główny odnośnik**. Brakujące lub puste wartości powodują niedostępność odnośnika. Lista ma najwyżej 50 skonfigurowanych akcji.
-
-Reguła działa jako zaufana automatyzacja: użytkownik z dostępem do odczytu zaznaczonego wiersza może uruchomić działania wykraczające poza jego własne uprawnienia do edycji. Skrypty i linki działają z uprawnieniami użytkownika. Użytkownik zaznacza najwyżej 100 wierszy; jeśli któregoś z nich już nie widzi, akcja w ogóle się nie wykonuje. To, co widzą użytkownicy, opisuje strona [Lista rekordów](/docs/pl/opero/04-listy-rekordow/lista-rekordow#row-menu-and-row-actions).
+Sekcja **Akcje** włącza akcje wbudowane źródła (Utwórz, Otwórz, Edytuj, Usuń i inne) i dodaje akcje wiersza, które uruchamiają regułę ręczną, skrypt własny albo otwierają odnośnik. Wiersze otwierają swój rekord tylko przy włączonej akcji **Otwórz**. Zobacz [Konfiguracja akcji list](/docs/pl/opero/04-listy-rekordow/konfiguracja-akcji-list).
 
 ## Wypróbuj listę [#try-the-list]
 
-**Wypróbuj listę** uruchamia niezapisaną listę jako Ty, w jednej z Twoich firm. Nic nie jest zapisywane.
+**Wypróbuj listę** uruchamia niezapisaną listę jako Ty, w jednej z Twoich firm, bez zapisywania.
 
 1. Wybierz **Firma podglądu**.
 2. Jeśli lista ma parametry, wpisz przykładowe wartości (szablon, któremu brakuje wartości, poinformuje o tym).
@@ -174,7 +124,7 @@ Reguła działa jako zaufana automatyzacja: użytkownik z dostępem do odczytu z
 
 1. W **Zarządzanie** → **Konfiguracja** → **Interfejs** → **Strony** otwórz stronę i dodaj blok listy (w palecie bloków: **Lista niestandardowa**). Zobacz [Konfiguracja stron](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-stron).
 2. W **Wybierz listę** wskaż swoją listę.
-3. Jeśli lista ma parametry, uzupełnij je w bloku. Są wypełniane z tej strony, na przykład identyfikatorem rekordu, i niewidoczne dla użytkowników.
+3. Uzupełnij parametry listy, jeśli je ma, wartościami ze strony (na przykład identyfikatorem rekordu); użytkownicy ich nie widzą.
 4. Opublikuj stronę i dodaj ją do menu ([Konfiguracja menu](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-menu)).
 
 Blok listy działa też w układzie rekordu, gdzie parametr powiązany z otwartym rekordem zawęża listę do niego. Zobacz [Układanie formularza](/docs/pl/opero/05-rekordy/konfiguracja-ukladu-formularza).
@@ -182,18 +132,16 @@ Blok listy działa też w układzie rekordu, gdzie parametr powiązany z otwarty
 ## Zmiana lub archiwizacja listy [#change-or-archive-a-list]
 
 - Otwórz listę, zmień ją i kliknij **Zapisz zmiany**. Jeśli ktoś inny zapisał listę od czasu, gdy ją otworzyłeś, zobaczysz „Ktoś inny zapisał tę listę, odkąd ją otworzyłeś.” i **Wczytaj listę ponownie**.
-- **Archiwizuj listę** prosi o potwierdzenie. Strony i układy, które pokazują listę, pokazują ją jako niedostępną („Lista nie istnieje lub została zarchiwizowana.”), dopóki nie klikniesz **Przywróć**.
+- **Archiwizuj listę** prosi o potwierdzenie. Strony i układy pokazują ją jako niedostępną („Lista nie istnieje lub została zarchiwizowana.”), dopóki nie klikniesz **Przywróć**.
 - Pole usunięte później ze źródła sprawia, że lista jest niedostępna, dopóki jej nie poprawisz. Usunięcie obiektu własnego usuwa jego listy.
 - Listy zainstalowane przez rozszerzenie mają oznaczenie zarządzania przez rozszerzenie i są tylko do odczytu. Po odinstalowaniu rozszerzenia są archiwizowane i wracają tylko po jego ponownej instalacji.
 
 ## Powiązane [#related]
 
+- [Konfiguracja akcji list](/docs/pl/opero/04-listy-rekordow/konfiguracja-akcji-list)
 - [Lista rekordów](/docs/pl/opero/04-listy-rekordow/lista-rekordow)
 - [Lista, podgląd, tablica i kalendarz](/docs/pl/opero/04-listy-rekordow/widoki-listy)
 - [Filtrowanie i sortowanie](/docs/pl/opero/04-listy-rekordow/wyszukiwanie-i-filtrowanie)
 - [Konfiguracja list SQL](/docs/pl/opero/04-listy-rekordow/konfiguracja-list-sql)
 - [Konfiguracja stron](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-stron)
-- [Konfiguracja menu](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-menu)
 - [Konfiguracja modułów własnych](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-modulow-wlasnych)
-- [Konfiguracja reguły](/docs/pl/opero/07-automatyzacja/konfiguracja-reguly)
-- [Konfiguracja skryptów](/docs/pl/opero/07-automatyzacja/konfiguracja-skryptow)

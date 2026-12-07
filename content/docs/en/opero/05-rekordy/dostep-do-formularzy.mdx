@@ -1,0 +1,86 @@
+---
+title: "Set up form access"
+description: "Set who may use a custom object's form for each type (View, Edit, Create): all company members or selected roles and people, portal members, and use Access diagnostics to check why a member cannot open a form."
+---
+
+Each type a form supports (View, Edit, Create) has its own audience. This page shows how to set it and how to find out why someone cannot open a form. Creating forms and their other settings is on [Set up object forms](/docs/en/opero/05-rekordy/konfiguracja-formularzy).
+
+## Before you start
+
+| You need | For |
+| --- | --- |
+| `org.customModules.update` | **Manage access**. |
+| `org.customModules.update`, `org.members.read` and `org.companies.read` | **Access diagnostics**. |
+
+The object must be shared with the company where people will use the form (**Manage** → **Organization** → **Companies** → the company → **Assets**); forms follow their object. See [Companies and assets](/docs/en/opero/11-konto-i-dostep/firmy-i-zasoby).
+
+## Where to find it
+
+**Manage** → **Configuration** → **Data** → **Custom Modules** → the module → the object → tab **Forms** → the form (`/manage/<orgId>/dynamic-modules/<module>/objects/<object>/forms/<formId>`), then the header's **⋯** menu.
+
+## Set who may use a form
+
+Each supported type of a form has its own audience.
+
+<Steps>
+<Step>
+### Open form access
+
+On the form's page, open the header's **⋯** menu and choose **Manage access**. The dialog **Form access** has one section per type the form supports.
+</Step>
+<Step>
+### Choose the audience per type
+
+For each type choose **All company members** or **Selected roles and users**. With selected roles and users, add company roles (**Add a role**) and people (**Add a person**); only active company members can be added directly.
+</Step>
+<Step>
+### Portal access (optional)
+
+Under **Portal members**, choose the portals, and their roles, whose users may use this form. They also need the object's portal access. Portal users see the fields the form places and fill in only its editable ones.
+</Step>
+<Step>
+### Save the access
+
+Press **Save access**. You see "Form access updated".
+</Step>
+</Steps>
+
+A person allowed to use several forms of the same type gets the **Form** picker on the record page. See [Forms](/docs/en/opero/05-rekordy/formularze#which-form-you-get).
+
+## Check why someone cannot open a form
+
+**⋯** → **Access diagnostics** tests the access of one member of one company.
+
+<Steps>
+<Step>
+### Pick the company and the member
+
+Choose the **Company**, then the **Organization member**.
+</Step>
+<Step>
+### Run the check
+
+Press **Test runtime access**. The result has one column per type (Create, View, Edit) and these checks:
+
+| Check | What it tests |
+| --- | --- |
+| **Form status** | The form is active and correctly linked to its access and layout. |
+| **Object access in company** | The module and object are active, the object is shared with the company, and the member is within the object's audience. |
+| **Form audience** | The member is an active member of the company and matches the form's audience for that type. |
+
+A red cross means access was denied; hover it for the reason and the fix. **Not checked** means an earlier check in the column already failed. **Mode turned off** means the form does not support that type.
+</Step>
+</Steps>
+
+## Notes and limits
+
+- A default form grants no access; it only chooses the form for people who may use it.
+- A subordinate object's forms have no access settings: "This form inherits access from its root record."
+
+## Related
+
+- [Set up object forms](/docs/en/opero/05-rekordy/konfiguracja-formularzy)
+- [Forms](/docs/en/opero/05-rekordy/formularze)
+- [Companies and assets](/docs/en/opero/11-konto-i-dostep/firmy-i-zasoby)
+- [Set up roles](/docs/en/opero/11-konto-i-dostep/konfiguracja-rol)
+- [Customer portal](/docs/en/opero/09-moduly/portal/portal-klienta)
