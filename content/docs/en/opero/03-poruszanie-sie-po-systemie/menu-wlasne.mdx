@@ -1,48 +1,65 @@
 ---
 title: "Custom menu"
-description: "Menu to lewa nawigacja systemu. Pokazuje obszary pracy firmy w kolejności i pod nazwami, które ustalił administrator, a nie sztywną listę wbudowanych ekranów."
+description: "The sidebar menu your administrator builds: pages, built-in items, web links and folders, the home page, and why your menu can differ from a colleague's."
 ---
 
-## What the menu is for
+The menu in the left sidebar is built by your organization's administrator, so its items, names and order follow how your company works. This page explains what a menu item can lead to, which menu you see, and what the menu does not do.
 
-The menu is a list of entries into everything you work on: lists, documents, reports, and summary screens. In Opero it is not a fixed part of the program. The organization's administrator builds it, so the names of the entries and their order match how the company works, not how the mechanisms in the system are named.
+## Where to find it
 
-In practice this means the menu at your company may look completely different from another Opero client's. This is normal and intended.
+The menu is the navigation in the left sidebar of every workspace screen (`/dashboard/<company>/...`). When no menu is assigned to you, the sidebar shows Opero's built-in navigation instead; see [The workspace screen](/docs/en/opero/02-pierwsze-kroki/orientacja-w-systemie).
 
-## Contents of the menu
+Administrators build menus in **Manage** → **Configuration** → **Interface** → **Menus** (`/manage/<organization>/menus`), with the permission `org.menus.read` to view and `org.menus.update` to save changes.
 
-Menu entries lead to several kinds of places.
+## What a menu item can be
 
-| The entry leads to | What you see after clicking |
+A menu has four kinds of items:
+
+| Item | What it opens |
 | --- | --- |
-| An object's list | a list of records of a single object, for example contracts, tickets, or clients |
-| A built-in module | a ready area of the system: contractors, sales invoices, cost invoices, service catalog, reports |
-| A report | a summary with a chart or a table, prepared for the company |
-| A custom page | a summary screen built by the administrator, for example a department dashboard |
-| An external address | a page outside Opero, for example an intranet or a manual |
+| **Page** | A page your administrator built from blocks: lists of records, reports, counters, calendars, forms, tasks. Record lists, contractors and invoices reach you this way. See [Custom pages](/docs/en/opero/03-poruszanie-sie-po-systemie/strony-wlasne). |
+| **Built-in item** | A screen of Opero itself: **My tasks**, **Inbox** (the e-mail client), **Helpdesk**, **My tickets**, **Invoices from KSeF** or **Stuck KSeF submissions**. |
+| **Web link** | An address inside or outside Opero, for example an intranet; it can open in a new tab. |
+| **Folder** | Groups other items. A folder opens no screen; pressing it expands or collapses its contents. |
 
-Entries can be grouped into folders. A folder itself opens no screen; it only expands the list of entries inside it. Folders can be nested, but no deeper than three levels, so the menu never turns into a bottomless tree.
+![The menu editor: items with their type, and the Add navigation item choices Page, Built-in item, Web link and Folder](/docs/_assets/opero/03-poruszanie-sie-po-systemie/menu-add-item.en.webp)
 
-> **Example.** At a construction company the menu has a Sales folder with the entries Inquiries, Offers, and Contracts, a Delivery folder with the entries Projects and Handover reports, and a Finance folder with sales and cost invoices. An employee in the offer department uses one folder all day and does not see the screens that do not concern them.
+A menu holds up to 200 items, with folders nested up to three levels.
 
-## Navigation
+## The home page
 
-Clicking an entry opens its screen. Clicking a folder expands and collapses its contents. One entry in the menu can be marked as the **start screen**: it appears right after signing in.
+One item of the menu can be the **Home page**: it opens first when you open the workspace (`/dashboard`). The home page can be a page, a built-in item or a web link inside Opero, never a folder or an outside address. When the menu has no home page, Opero shows its built-in **Dashboard** with your tasks and the available modules.
 
-The menu shows labels in the language you have set in your profile. If the administrator described an entry in Polish and in English, you will see the version matching your setting. If they gave only one name, it will be visible regardless of the language.
+## Labels and language
 
-## Reasons for differences in the menu
+Each item has a label in English and in Polish. You see the label in the interface language set in your account (**Account** → **Edit** → **Language**). Page items and built-in items show the name of their page or screen unless the administrator overrides it. When a label is missing in your language, Opero shows another one that exists.
 
-There are three reasons, and all of them are intended.
+## Which menu you see
 
-- **Permissions.** An entry leading to data you do not have access to makes no sense for the user, so you will not see it.
-- **Company.** In organizations running several companies, some areas are shared with only selected ones. After switching the company, the menu may therefore look different.
-- **Role.** An organization may have more than one menu and direct different menus to different audiences, for example a separate one for the management and a separate one for the warehouse.
+An organization can have several menus, for example one for the office and one for the warehouse. In each company you see exactly one of them:
 
-## Limitations of the menu
+1. an active menu that names you directly;
+2. otherwise, an active menu given to one of your roles;
+3. otherwise, an active menu for **All company members**.
 
-The menu grants no permissions and takes away no access. It is only a list of entries. Hiding an entry does not secure data, and showing it will not open a screen you have no right to. Access is governed by roles and permissions, described separately.
+A menu that is not the organization's **Default menu** wins over the default one; the default menu is the fallback for everyone else. A menu must also be available in the company you work in. An inactive menu shows nowhere. That is why your menu can differ from a colleague's, and why it can change when you switch the company.
 
-## Gaps in the menu and how to report them
+## What the menu does not do
 
-If you use a screen daily that you reach by a roundabout route, report it to the instance administrator. Adding an entry to the menu, changing its name, or moving it to a different folder is a configuration change of a few minutes, without a system update.
+The menu grants no permissions and takes none away. Roles and permissions decide what you can open.
+
+- **Built-in items** are hidden when their module is not available in the company, and some (helpdesk, KSeF) also when you lack the permission.
+- **Page items are not hidden** when you cannot open the page: pressing such an item shows a "not found" page. Tell your administrator when this happens, so they can remove the item from your menu or give you access to the page.
+
+## Asking for a change
+
+Adding an item, renaming it or moving it to another folder is a change in **Manage** → **Configuration** → **Interface** → **Menus**, saved with **Save changes**, without any update of Opero. When you reach a screen you use every day by a roundabout route, ask your administrator for a menu item.
+
+## Related
+
+- [The workspace screen](/docs/en/opero/02-pierwsze-kroki/orientacja-w-systemie)
+- [Custom pages](/docs/en/opero/03-poruszanie-sie-po-systemie/strony-wlasne)
+- [Custom modules](/docs/en/opero/03-poruszanie-sie-po-systemie/moduly-wlasne)
+- [Roles and permissions](/docs/en/opero/11-konto-i-dostep/role-i-uprawnienia)
+- [Working across companies](/docs/en/opero/11-konto-i-dostep/wielofirmowosc)
+- [Languages and content versions](/docs/en/opero/11-konto-i-dostep/jezyki-i-lokalizacja)

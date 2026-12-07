@@ -1,35 +1,107 @@
 ---
 title: "Contractors"
-description: "Kontrahent to firma albo osoba, z którą prowadzicie interesy: klient, dostawca, podwykonawca. Jeden rekord kontrahenta obsługuje wszystkie sprawy z nim związane."
+description: "A contractor is a company's record of a client or supplier: identifiers, addresses, contacts, bank accounts, status and documents, picked on invoices."
 ---
 
-## One file for all matters
+A contractor is the record of a client, supplier or other party your company works with. Invoices, contracts and other records point to it. This page covers finding, creating and editing contractors, their status and what changes reach existing documents.
 
-A contractor is a built-in record describing a company or a person you work with. You do not create a separate "client" for sales and a separate "supplier" for purchases: **one contractor handles both roles**, and who they are in a given matter follows from the document's context.
+## Where to find it
 
-Thanks to this, a company's data is in one place. An address change is fixed once, and it is seen by all the contracts, invoices, and tickets related to it.
+| What | Where |
+| --- | --- |
+| The list | The **Contractors** item in the company menu: a page with the contractors list, at `/dashboard/<company>/pages/contractors`. The administrator may rename or move it. |
+| A contractor | `/dashboard/<company>/modules/contractors/<id>`. Open it from the list, from a record that points to it, or from the search in the top bar (result type **Contractor**). |
+| A new contractor | **Create** in the list toolbar, or `/dashboard/<company>/modules/contractors/new`. |
 
-## Contents of a contractor's file
+Contractors belong to one company: each company has its own list.
 
-- **Identification data**: name, tax identification number, address.
-- **Contact data**: phone, e-mail, contact people.
-- **Related documents**: invoices, contracts, tickets, and other matters pointing to this contractor.
-- **Comments and attachments**, just as on any other record.
+| You need | For |
+| --- | --- |
+| The contractors module | Everything on this page. Without it the page shows that the module is not available. |
+| `company.contractors.read` | Seeing contractors. |
+| `company.contractors.create`, `company.contractors.update`, `company.contractors.delete` | Creating, editing and deleting them. |
 
-> **Example.** A client calls with a question about a settlement. You open their file and see at once the issued invoices, the open tickets, and the notes from the latest arrangements, without jumping between lists.
+## The contractor page
 
-## Using the file in daily work
+![A blocked contractor: the status in the header, the banner with the block reason and the Unblock button, and the contractor details](/docs/_assets/opero/09-moduly-gotowe/contractor-page.en.webp)
 
-- **You point to it on a document**: an invoice, an offer, or a contract points to the contractor instead of repeating their data.
-- **From it you enter the history of cooperation**: from the file you move to everything connected with them.
-- **You keep the data in one place**: you fix it once, it applies everywhere.
+| Section | Contents |
+| --- | --- |
+| **Contractor details** | **Acronym**, **Type**, **Full name**, **Company** (a company or a person), **Country**, **Risk status**, **NIP** (VAT ID), **REGON**, **KRS** or **PESEL**, **Phone**, **Email**, **Website**. |
+| **Addresses** | Addresses by type, one of them marked **Default**. |
+| **Bank accounts** | The contractor's accounts. |
+| **Contacts** | People at the contractor, with their role, email and phone. |
+| **Subscriptions** | Recurring arrangements with the contractor. |
+| **External IDs** | The contractor's identifiers in other systems. |
+| **Documents** | Files uploaded to the contractor, each with a **Document type**: up to 10 MB, PDF, images or spreadsheets. |
 
-## Checking before creating a record
+The side panel has the tabs **General**, **Files** and **Comments**. The header's ⋯ menu has **Changes history** and **Delete**.
 
-The most common problem in the contractor file is **duplicates**: the same company created twice, once with the full name, once with an abbreviation. The consequence is painful, because the history splits across two records and neither shows the full picture.
+The sections are the contractor's default layout. The administrator can change it, add custom fields or add a list of the contractor's invoices or other records to it. Without such a list, the contractor page does not show the invoices that point to it.
 
-That is why **before you add a contractor, look for them**: by a fragment of the name or by the tax identification number. If they exist, use the existing record instead of creating another.
+## Create a contractor
 
-## Statuses and archive
+<Steps>
+<Step>
+On the contractors list, press **Create**.
+</Step>
+<Step>
+Fill in **Contractor details**. **Acronym** is a short name that must be unique in the company. Set **Company** for a company or clear it for a person.
+</Step>
+<Step>
+For a Polish company, enter the **NIP** and press the button next to it. Opero looks the number up in GUS and CEIDG and offers to fill in the name and address; press **Apply** to take the data. Looking up EU VAT numbers (VIES) needs the VAT verification module.
+</Step>
+<Step>
+Add addresses, bank accounts and contacts in their sections, then press **Create**.
+</Step>
+</Steps>
 
-A contractor you no longer work with is usually not deleted, only marked as inactive. This is deliberate: historical documents must still point to an existing record. If a contractor disappeared from the list, check whether they were deactivated, instead of creating them anew.
+Opero does not stop a second contractor with the same NIP. Search for the contractor before creating one.
+
+## Change the status
+
+| Status | Meaning |
+| --- | --- |
+| **Active** | Normal work. |
+| **Inactive** | No longer used. The contractor stays in the records. |
+| **Blocked** | Sales to the contractor are blocked. The page shows "Sales are blocked for this contractor." with the reason. |
+
+<Steps>
+<Step>
+Click the status next to the contractor's name in the header and choose the new status.
+</Step>
+<Step>
+For **Blocked**, enter the **Block reason**; it is required.
+</Step>
+<Step>
+Press **Change status**.
+</Step>
+</Steps>
+
+To lift a block, press **Unblock** in the banner.
+
+An inactive or blocked contractor cannot be chosen in a contractor field of a record. Whether inactive contractors show on the list depends on the list's filters.
+
+![The status menu in the contractor's header: Active, Inactive, Blocked](/docs/_assets/opero/09-moduly-gotowe/contractor-status.en.webp)
+
+## Delete a contractor
+
+⋯ → **Delete** removes the contractor and all its data permanently. It cannot be undone. To keep the history, set the status to **Inactive** instead.
+
+## Changes and existing documents
+
+Editing a contractor does not change documents already issued. An invoice keeps the contractor's data from the moment it was issued, so a new address appears only on new invoices.
+
+On invoices you pick the contractor from a list that searches by name, acronym or VAT ID.
+
+## Set it up
+
+An administrator configures contractors in **Manage** → **Modules** → **Contractors** (`/manage/<orgId>/modules/contractors`): the dictionaries (contractor types, risk statuses, address types, document types and more), **Custom fields** and **Forms**. The list page is set up in **Manage** → **Configuration** → **Lists**, **Pages** and **Menus**.
+
+## Related
+
+- [Sales invoices](/docs/en/opero/09-moduly-gotowe/faktury-sprzedazy)
+- [Cost invoices](/docs/en/opero/09-moduly-gotowe/faktury-kosztowe)
+- [The side panel](/docs/en/opero/05-rekordy/panel-boczny)
+- [Record change history](/docs/en/opero/05-rekordy/historia-zmian)
+- [Record list](/docs/en/opero/04-listy-rekordow/lista-rekordow)

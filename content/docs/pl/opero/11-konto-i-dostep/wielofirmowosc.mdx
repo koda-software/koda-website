@@ -1,49 +1,68 @@
 ---
 title: "Praca w wielu firmach"
-description: "Jak działa kontekst firmy w Opero: dlaczego te same listy pokazują różne dane, jak przełączać firmę, na co uważać przy tworzeniu rekordów i skąd biorą się różnice między firmami."
+description: "Jak działa kontekst firmy w Opero: przełączanie firmy, co jest wspólne dla organizacji, a co należy do jednej firmy."
 ---
 
-## Jedna instancja, kilka firm
+Jedna organizacja w Opero może mieć kilka firm. Logujesz się raz i przełączasz się między firmami; aktywna firma decyduje, jakie dane widzisz. Ta strona opisuje przełączanie, to, co jest wspólne dla organizacji, i to, co należy do jednej firmy.
 
-Jeżeli organizacja prowadzi kilka firm, wszystkie mieszczą się w jednym Opero. Nie logujesz się osobno do każdej: **przełączasz kontekst firmy** wewnątrz systemu.
+## Gdzie to znaleźć [#where-to-find-it]
 
-Kontekst firmy decyduje o tym, jakie dane widzisz. Lista umów w jednej firmie pokazuje jej umowy, a w drugiej jej własne. To ten sam ekran, ale inne dane, bo **dane biznesowe należą do konkretnej firmy**.
+- Przełącznik firm jest na górze bocznego menu, pod logo („Zmień firmę (bieżąca: \{company\})”). Nie ma go, gdy należysz tylko do jednej firmy.
+- Administratorzy zarządzają firmami w **Zarządzanie** → **Organizacja** → **Firmy** (`/manage/<orgId>/companies`); do oglądania potrzeba `org.companies.read`, do zmian `org.companies.create`, `org.companies.update` albo `org.companies.delete`.
 
-## Zawsze wiedz, w której firmie jesteś
+## Przełączanie firmy [#switch-company]
 
-To podstawowy nawyk przy pracy wielofirmowej. Zanim wprowadzisz rekord, sprawdź, jaka firma jest aktywna.
+<Steps>
+<Step>
+Kliknij nazwę firmy na górze bocznego menu.
+</Step>
+<Step>
+Wpisz nazwę w **Znajdź firmę…** albo wybierz firmę z grupy **Ostatnia** lub z listy pogrupowanej według organizacji.
+</Step>
+<Step>
+Opero pokazuje „Przełączanie…” i otwiera stronę startową wybranej firmy.
+</Step>
+</Steps>
 
-Najczęstsza pomyłka wygląda zawsze tak samo: ktoś wraca do systemu po przerwie, tworzy fakturę albo zgłoszenie, i dopiero po fakcie okazuje się, że dokument trafił nie do tej firmy. Poprawienie tego zwykle wymaga usunięcia rekordu i wprowadzenia go ponownie, bo **rekord nie przenosi się między firmami jednym kliknięciem**.
+Nie ma osobnego przełącznika organizacji: aby pracować w innej organizacji, wybierz jedną z jej firm.
 
-> **Sprawdź przed zapisem, nie po.** Dwie sekundy na spojrzenie, która firma jest aktywna, oszczędzają kwadrans porządków. Szczególnie przy dokumentach z numeracją, bo numer nadany w złej firmie zostaje w jej liście.
+## Sprawdź firmę przed zapisem [#check-the-company-before-you-save]
 
-## Przyczyny różnic między firmami
+Rekord należy do firmy, w której go utworzono. Nie ma akcji przenoszącej rekord do innej firmy: jeśli utworzysz go w złej firmie, usuń go i utwórz ponownie we właściwej. Numer nadany w złej firmie pozostaje tam wykorzystany.
 
-Firmy nie muszą mieć identycznego zestawu obszarów. Administrator decyduje, **które moduły są włączone w której firmie**, więc różnice są normalne.
+## Co jest wspólne, a co osobne dla firm [#what-is-shared-and-what-is-per-company]
 
-| Co bywa różne | Dlaczego |
-| --- | --- |
-| Dostępne obszary w menu | moduł włączony tylko w części firm |
-| Numeracja dokumentów | osobne serie numerów dla każdej firmy |
-| Procesy i akceptacje | inny sposób pracy w różnych firmach |
-| Uprawnienia | zakres może być inny w każdej firmie |
+| | Wspólne dla organizacji | Osobne dla każdej firmy |
+| --- | --- | --- |
+| Dane biznesowe (rekordy, kontrahenci, faktury, zgłoszenia) | – | Każda firma ma własne. |
+| Obiekty, pola, formularze, listy | Definiowane raz dla organizacji. | Administrator decyduje, w których firmach dostępny jest każdy moduł własny lub obiekt. |
+| Procesy, reguły, strony, menu | Definiowane raz. | Każdy element jest dostępny we wszystkich firmach albo w wybranych, więc firmy mogą korzystać z różnych procesów. |
+| Moduły wbudowane (kontrahenci, faktury, helpdesk…) | Włączane dla całej organizacji. | – |
+| Role | Definiowane raz. | Role firmowe dostajesz osobno w każdej firmie; zobacz [Role i uprawnienia](/docs/pl/opero/11-konto-i-dostep/role-i-uprawnienia). |
+| Numeracja faktur | Każda seria faktur ma **Zasięg licznika**: **Jeden dla całej organizacji** albo **Osobny dla każdej firmy**. | |
+| Strefa czasowa | | Każda firma ma własną strefę czasową, która decyduje, do którego dnia, miesiąca i kwartału liczy się rekord. |
 
-Jeżeli czegoś nie znajdujesz, pierwsze pytanie brzmi zawsze: **czy jestem we właściwej firmie**. Drugie: czy ten obszar w ogóle działa w tej firmie.
+Ponieważ definicje są wspólne, nowe pole albo kolumna pojawia się od razu we wszystkich firmach, w których obiekt jest dostępny.
 
-## Elementy wspólne
+![Zasoby firmy: każdy moduł własny z trybem udostępniania, odbiorcami, przełącznikiem Dostępne tutaj i opcją Zarządzaj dostępem](/docs/_assets/opero/11-konto-i-dostep/company-assets.pl.webp)
 
-Część rzeczy jest ustawiana raz dla całej organizacji, więc wygląda tak samo wszędzie: budowa list, układ formularzy, definicje procesów. To dlatego nowa kolumna albo nowe pole pojawia się we wszystkich firmach naraz.
+## Wyszukiwanie i listy działają w jednej firmie [#search-and-lists-stay-in-one-company]
 
-Dane pozostają rozdzielone. **Wspólna jest budowa systemu, osobne są dane.** Ta zasada tłumaczy większość pytań o to, dlaczego coś zmieniło się „wszędzie", a coś innego tylko u jednej firmy.
+- Listy i wyszukiwanie globalne obejmują tylko aktywną firmę. Jeśli nie możesz znaleźć dokumentu, najpierw sprawdź przełącznik firm.
+- Lista nigdy nie łączy rekordów z kilku firm.
+- Raporty pokazują bieżącą firmę. Raport ustawiony do działania w całej organizacji może sumować kilka firm; jego oglądanie wymaga uprawnienia do odczytu danych wszystkich firm. Zobacz [Raporty w Opero](/docs/pl/opero/08-raporty-i-dokumenty/raporty-wprowadzenie).
 
-## Praca z kilkoma firmami naraz
+## Co ustawia administrator [#what-an-administrator-sets-up]
 
-- **Rekordy z różnych firm nie mieszają się na jednej liście.** Zestawienie zbiorcze z kilku firm to zadanie dla raportu, a nie dla zwykłej listy.
-- **Wyszukiwarka działa w bieżącym kontekście.** Nie znajdzie dokumentu z innej firmy, dopóki się do niej nie przełączysz.
-- **Powiązania prowadzą wewnątrz firmy.** Rekord jednej firmy nie wskazuje na rekord innej.
+W **Zarządzanie** → **Organizacja** → **Firmy**:
 
-> **Przykład.** Kolega prosi o „tę umowę z zeszłego miesiąca". Podaje numer, ale wyszukiwarka nic nie znajduje. Zwykle nie chodzi o skasowany dokument, tylko o inną firmę, w której umowa została wystawiona.
+- **Utwórz firmę**, a w każdym wierszu **Otwórz firmę**, **Edytuj dane**, **Ustawienia firmy** i **Usuń firmę**. Jedna firma jest domyślna; nie można jej usunąć, podobnie jak firmy, która ma jeszcze członków.
+- Strony firmy to **Szczegóły**, **Członkowie**, **Zasoby** i **Motyw**.
+- **Zasoby** pokazują każdy rodzaj konfiguracji (moduły własne, procesy, reguły, menu, strony i inne) z trybem udostępniania (**Wszystkie firmy**, **Wybrane firmy**), kolumną **Odbiorcy** i przełącznikiem **Dostępne tutaj**. Przycisk z kołem zębatym obok przełącznika, **Zarządzaj dostępem**, ogranicza zasób do wybranych ról lub osób zamiast wszystkich w firmie.
 
-## Powiązane
+## Powiązane [#related]
 
-Role i uprawnienia opisują, dlaczego zakres uprawnień bywa różny w różnych firmach. Lista rekordów opisuje listy, które pokazują dane bieżącej firmy. Wyszukiwanie i filtrowanie opisuje zakres wyszukiwania. Raporty opisują zestawienia, które potrafią sięgnąć szerzej niż jedna firma.
+- [Role i uprawnienia](/docs/pl/opero/11-konto-i-dostep/role-i-uprawnienia)
+- [Ekran pulpitu](/docs/pl/opero/02-pierwsze-kroki/orientacja-w-systemie)
+- [Menu własne](/docs/pl/opero/03-poruszanie-sie-po-systemie/menu-wlasne)
+- [Raporty w Opero](/docs/pl/opero/08-raporty-i-dokumenty/raporty-wprowadzenie)

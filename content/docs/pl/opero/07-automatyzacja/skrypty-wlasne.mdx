@@ -1,24 +1,80 @@
 ---
-title: "Kroki skryptowe"
-description: "Część automatyzacji korzysta z krótkiego kawałka kodu napisanego przez administratora. Znajomość kodu nie jest wymagana, ale warto wiedzieć, że istnieje, oraz jakie ma to znaczenie w codziennej pracy."
+title: "Skrypty i kod"
+description: "Kod w Opero: krok reguły Uruchom skrypt na serwerze i skrypty wielokrotnego użytku, które sterują formularzami, układami i przejściami procesu w przeglądarce."
 ---
 
-## Skrypt w regule
+Większość automatyzacji składa się z gotowych kroków. Gdy to nie wystarcza, administrator może dodać JavaScript w dwóch miejscach: w kroku reguły **Uruchom skrypt**, który działa na serwerze, i w **Skryptach** wielokrotnego użytku, które działają w przeglądarce na formularzach, układach i przejściach procesu. Ta strona wyjaśnia różnicę i to, co potrafi każdy z nich.
 
-Większość automatyzacji w Opero da się złożyć z gotowych klocków: sprawdź warunek, ustaw pole, wyślij powiadomienie. Czasem jednak potrzebna jest reguła licząca coś nietypowego albo składająca dane w sposób, którego klockami nie da się wyrazić. Wtedy administrator dokłada **skrypt**, czyli krótki fragment logiki napisany dla firmy.
+## Gdzie to znaleźć [#where-to-find-it]
 
-Jako użytkownik nie masz z nim styczności wprost. Widzisz tylko efekt: pole wypełnia się samo, rekord dostaje wyliczoną wartość, sprawa trafia we właściwe miejsce. Skrypt jest pod maską, nie na desce rozdzielczej.
+| Rodzaj | Gdzie | Kto |
+| --- | --- | --- |
+| Krok reguły **Uruchom skrypt** | **Przebieg** reguły → **Dodaj krok** → **Uruchom skrypt**, w **Zarządzanie** → **Konfiguracja** → **Logika** → **Reguły** | Administratorzy, którzy mogą zmieniać reguły (`org.rules.update`) |
+| **Skrypty** | **Zarządzanie** → **Konfiguracja** → **Logika** → **Skrypty** (`/manage/<orgId>/scripts`) | Moduł **Skrypty**; `org.customScripts.read` do podglądu, `org.customScripts.update` do zmian |
 
-## Źródło informacji
+Użytkownicy nie otwierają skryptów. Widzą efekt: pole, które samo się wypełnia, ukrywa albo blokuje, sprawdzenie przed zapisem albo wartość wyliczoną przez regułę.
 
-Warto rozumieć, że część zachowań systemu jest napisana specjalnie dla Was, bo to zmienia sposób zgłaszania problemów.
+## Krok reguły Uruchom skrypt [#the-rule-step-run-script]
 
-- Jeżeli coś liczy się **inaczej, niż się spodziewasz**, to nie zawsze błąd systemu. Bywa, że to reguła policzyła według ustalonej kiedyś zasady, która wymaga odświeżenia.
-- Zgłaszając problem z automatycznie wyliczaną wartością, **podaj rekord i to, jaki wynik był**, a jaki powinien być. Administrator odczyta z przebiegu reguły, co się policzyło i dlaczego.
-- Skrypt działa na danych, które ma w rekordzie. Jeżeli pole źródłowe jest puste albo błędne, wynik też będzie, choćby sam skrypt był poprawny. Zanim zgłosisz, sprawdź dane wejściowe.
+**Uruchom skrypt** wykonuje JavaScript wewnątrz reguły, na serwerze, po wcześniejszych krokach.
 
-> **Przykład.** Reguła przy zamknięciu projektu liczy premię z sumy zafakturowanych pozycji i wpisuje ją w pole. Gdy wynik wydaje się zaniżony, najczęściej okazuje się, że jedna pozycja nie została oznaczona jako zafakturowana, więc skrypt jej nie policzył. Wynik jest poprawny wobec danych, tylko dane były niepełne.
+- Odczytuje dane reguły: dane wyzwalacza i wyniki wcześniejszych kroków. Nie może ich zmienić bezpośrednio; to, co zwraca, staje się wynikiem kroku dla kolejnych kroków.
+- Nie może wywoływać innych systemów: nie ma `fetch`. Aby coś wysłać, reguła używa osobnego kroku, na przykład **Wywołaj webhook** albo **Wyślij e-mail**.
+- Musi zakończyć się w 5 sekund.
 
-## Ograniczenia skryptu
+Najpierw użyj gotowych kroków ([Kroki reguły](/docs/pl/opero/07-automatyzacja/akcje)), a **Uruchom skrypt** dodaj tylko dla logiki, której nie da się nimi wyrazić.
 
-Skrypt uruchamiany przez regułę działa w wąskich granicach. Nie sięga poza organizację, nie wysyła danych na zewnątrz sam z siebie i ma ograniczony czas działania. To celowe: automat ma pomagać przy codziennej pracy, a nie robić rzeczy, o których nikt nie wie. Jeżeli reguła ma wysłać coś na zewnątrz, robi to jawnie osobnym krokiem, który administrator świadomie dołożył.
+## Skrypty wielokrotnego użytku [#reusable-scripts]
+
+Skrypt w **Skryptach** piszesz raz i używasz na formularzach, układach i przejściach procesu. Jego typ mówi, gdzie działa:
+
+| Typ | Do czego |
+| --- | --- |
+| **Widoczność pola**, **Pole tylko do odczytu**, **Domyślna wartość pola**, **Wyliczana wartość pola**, **Dynamiczne opcje pola**, **Filtr opcji**, **Przy zmianie pola** | Zachowanie pola na formularzu. |
+| **Walidacja formularza** | Sprawdzenie przed zapisem formularza. |
+| **Przy renderowaniu** | Działa, gdy wyświetla się układ. |
+| **Przed akcją**, **Po akcji** | Wokół akcji. |
+| **Przed przejściem procesu**, **Po przejściu procesu** | **Automatyzacja** przejścia (**Przed przejściem** / **Po przejściu**). Skrypt przed przejściem, który zakończy się błędem, zatrzymuje przejście. |
+| **Funkcja Liquid** | Funkcja do szablonów. |
+| **Własny skrypt** | Inne zastosowania. |
+
+Te skrypty działają w przeglądarce użytkownika. Skrypt może wywoływać zewnętrzne hosty, które administrator dla niego wpisze w **Hosty, które skrypt może wywołać**.
+
+## Tworzenie skryptu [#create-a-script]
+
+<Steps>
+<Step>
+### Rozpocznij [#start-it]
+
+W **Skryptach** naciśnij **Utwórz skrypt**. Otwiera się **Nowy skrypt**.
+</Step>
+<Step>
+### Nazwij go i wybierz typ [#name-it-and-pick-its-type]
+
+Podaj nazwę, klucz i typ oraz hosty, które może wywoływać, jeśli są potrzebne.
+</Step>
+<Step>
+### Napisz i sprawdź kod [#write-and-test-the-code]
+
+Napisz kod i sprawdź go przyciskiem **Waliduj skrypt**. Potem zapisz.
+</Step>
+<Step>
+### Użyj go [#use-it]
+
+Podłącz skrypt tam, gdzie ma działać: w formularzu lub układzie albo w **Automatyzacji** przejścia procesu.
+</Step>
+</Steps>
+
+**Archiwizuj skrypt** wyłącza skrypt z użycia. Formularze i przejścia, które nadal z niego korzystają, zgłaszają błędy walidacji do czasu przywrócenia lub zastąpienia skryptu.
+
+## Gdy wyliczona wartość wygląda źle [#when-a-computed-value-looks-wrong]
+
+Skrypt albo reguła liczy na danych, które dostaje. Zanim zgłosisz błędną wartość, sprawdź pola wejściowe. W zgłoszeniu podaj rekord, wartość, którą widzisz, i wartość oczekiwaną; administrator prześledzi przebieg reguły krok po kroku w [Testowaniu i diagnostyce reguł](/docs/pl/opero/07-automatyzacja/testowanie-regul).
+
+## Powiązane [#related]
+
+- [Kroki reguły](/docs/pl/opero/07-automatyzacja/akcje)
+- [Testowanie i diagnostyka reguł](/docs/pl/opero/07-automatyzacja/testowanie-regul)
+- [Formularze](/docs/pl/opero/05-rekordy/formularze)
+- [Układ formularza](/docs/pl/opero/05-rekordy/uklady-formularzy)
+- [Konfiguracja procesu](/docs/pl/opero/06-procesy-i-zadania/projektowanie-procesu)

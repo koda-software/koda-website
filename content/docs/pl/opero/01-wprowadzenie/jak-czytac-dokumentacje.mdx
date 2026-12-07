@@ -1,71 +1,76 @@
 ---
 title: "Zakres i układ dokumentacji"
-description: "Spis sekcji dokumentacji z zakresem każdej z nich, punkt wyjścia w zależności od rodzaju zadania, znaczenie powtarzających się elementów oraz to, czego te strony nie opisują."
+description: "Jak zorganizowana jest dokumentacja Opero: sekcje, od czego zacząć przy danym zadaniu i które strony są dla administratorów."
 ---
 
-## Sposób korzystania z dokumentacji
+Ta dokumentacja obejmuje obie strony Opero: codzienną pracę na pulpicie firmy i konfigurację w Zarządzaniu. Ta strona wyjaśnia, jak zbudowane są strony, co obejmuje każda sekcja i od czego zacząć.
 
-Ta dokumentacja jest **materiałem do sięgania**, a nie podręcznikiem do przeczytania w całości. Każdy temat jest osobną, zamkniętą całością: dowolny da się otworzyć i zrozumieć bez czytania poprzednich.
+## Dwa rodzaje stron [#two-kinds-of-pages]
 
-Na start wystarczy sekcja Pierwsze kroki. Resztę czyta się wtedy, gdy pojawi się potrzeba.
+| Strony dla | Opisują | Gdzie odbywa się praca |
+| --- | --- | --- |
+| Wszystkich pracujących w Opero | To, co widzisz i robisz na pulpicie firmy: menu, strony, rekordy, zadania, powiadomienia, Twoje konto. | `/dashboard/<firma>/...` |
+| Administratorów | Jak skonfigurować system w **Zarządzaniu**: moduły własne i obiekty, formularze, listy, strony, menu, procesy, reguły, raporty, szablony, członków i role. | `/manage/<organizacja>/...` |
 
-## Sekcje dokumentacji
+Oba rodzaje są w tych samych sekcjach, obok siebie: strona o korzystaniu z menu i strona o jego budowaniu należą do tego samego tematu. Gdy coś na stronie dla użytkownika zależy od konfiguracji, strona podaje, który ekran Zarządzania to ustawia.
 
-Sekcje idą w kolejności, w jakiej system poznaje się w praktyce: najpierw poruszanie się po ekranach, potem praca na danych, na końcu obszary używane rzadziej.
+## Jak zbudowana jest strona [#how-a-page-is-built]
+
+Każda strona jest samodzielna: możesz otworzyć dowolną bez czytania poprzednich. Większość stron ma ten sam porządek:
+
+1. **Krótki wstęp**: czego dotyczy strona.
+2. **Gdzie to znaleźć**: ścieżka w menu z dokładnymi etykietami, adres ekranu i kto go widzi (potrzebne uprawnienie lub moduł).
+3. **Kroki**: ponumerowane, z etykietami, które klikasz.
+4. **Uwagi i ograniczenia**: fakty, o których warto pamiętać.
+5. **Powiązane**: linki do sąsiednich stron.
+
+Etykiety są cytowane tak, jak pokazuje je aplikacja w Twoim języku. Dokumentacja jest dostępna po polsku i po angielsku.
+
+## Sekcje dokumentacji [#documentation-sections]
 
 | Sekcja | Zakres |
 | --- | --- |
-| 01. Wprowadzenie | czym jest Opero i jak czytać te strony |
-| 02. Pierwsze kroki | pierwszy dzień pracy, układ ekranu, słownictwo, rytm dnia |
-| 03. Poruszanie się po systemie | menu, moduły, strony własne i pulpity |
-| 04. Listy rekordów | lista obiektu i jej widoki, wyszukiwanie, filtry, eksport do Excela |
-| 05. Rekordy | zakładanie i edycja rekordu, formularz, pola, powiązania, załączniki, komentarze, historia |
-| 06. Procesy i zadania | obieg spraw, etapy, przejścia, akceptacje, zadania, tablica kanban |
-| 07. Automatyzacja | reguły, wyzwalacze, powiadomienia wysyłane przez system |
-| 08. Raporty i dokumenty | zestawienia, wykresy, filtry raportu, szablony dokumentów |
-| 09. Moduły gotowe | kontrahenci, katalog usług, faktury sprzedaży i kosztowe |
-| 10. Integracje | wymiana danych z innymi systemami, KSeF |
-| 11. Konto i dostęp | profil, role, praca w wielu firmach, języki, zgłaszanie problemów |
+| [01. Wprowadzenie](/docs/pl/opero/01-wprowadzenie/czym-jest-opero) | Czym jest Opero i jak zorganizowane są te strony |
+| [02. Pierwsze kroki](/docs/pl/opero/02-pierwsze-kroki/pierwsze-kroki) | Zaproszenie i logowanie, ekran pulpitu, słownictwo, rytm dnia |
+| [03. Poruszanie się po systemie](/docs/pl/opero/03-poruszanie-sie-po-systemie/menu-wlasne) | Menu, moduły własne, strony i strona startowa |
+| [04. Listy rekordów](/docs/pl/opero/04-listy-rekordow/obiekty-wlasne) | Obiekty, listy umieszczane na stronach, widoki Lista, Podgląd, Tablica i Kalendarz, filtrowanie i sortowanie, listy SQL, gdzie można eksportować dane |
+| [05. Rekordy](/docs/pl/opero/05-rekordy/tworzenie-i-edycja-rekordu) | Tworzenie i edycja rekordu, strona rekordu, pola, powiązania, pliki, komentarze, historia, formularze i układy |
+| [06. Procesy i zadania](/docs/pl/opero/06-procesy-i-zadania/procesy-wprowadzenie) | Procesy, etapy i przejścia, zadania i ich przekazywanie, tablica, historia procesu |
+| [07. Automatyzacja](/docs/pl/opero/07-automatyzacja/reguly-wprowadzenie) | Reguły, wyzwalacze, kroki, powiadomienia, skrypty, testowanie reguł |
+| [08. Raporty i dokumenty](/docs/pl/opero/08-raporty-i-dokumenty/raporty-wprowadzenie) | Raporty na stronach, tabele przestawne i wykresy, filtry raportów, szablony dokumentów |
+| [09. Moduły wbudowane](/docs/pl/opero/09-moduly-gotowe/kontrahenci) | Kontrahenci, katalog usług, faktury sprzedaży i kosztowe |
+| [10. Integracje](/docs/pl/opero/10-integracje/integracje-wprowadzenie) | Wymiana danych z innymi systemami, KSeF |
+| [11. Konto i dostęp](/docs/pl/opero/11-konto-i-dostep/uzytkownicy-i-konta) | Twoje konto, role i uprawnienia, praca w wielu firmach, języki, wersje robocze i publikacja, zgłaszanie problemów |
 
-## Punkt wyjścia zależnie od zadania
+## Od czego zacząć [#where-to-start]
 
-| Sytuacja | Punkt wyjścia |
+| Sytuacja | Zacznij od |
 | --- | --- |
-| Pierwszy dzień w systemie | Pierwsze kroki, potem Orientacja w systemie |
-| Nieznane słownictwo | Podstawowe pojęcia |
-| Szukanie konkretnej sprawy | sekcja Listy rekordów |
-| Wprowadzanie i uzupełnianie danych | sekcja Rekordy |
-| Prowadzenie spraw w obiegu | sekcja Procesy i zadania |
-| Wystawianie faktur i dokumentów | sekcja Moduły gotowe |
-| Czytanie zestawień | sekcja Raporty i dokumenty |
-| Wystąpił problem | Zgłaszanie problemów |
+| Pierwszy dzień w Opero | [Pierwsze kroki w Opero](/docs/pl/opero/02-pierwsze-kroki/pierwsze-kroki), potem [Ekran pulpitu](/docs/pl/opero/02-pierwsze-kroki/orientacja-w-systemie) |
+| Nieznane słowo | [Podstawowe pojęcia](/docs/pl/opero/02-pierwsze-kroki/podstawowe-pojecia) |
+| Szukasz rekordu | [Lista rekordów](/docs/pl/opero/04-listy-rekordow/lista-rekordow) |
+| Wprowadzanie i uzupełnianie danych | [Tworzenie i edycja rekordu](/docs/pl/opero/05-rekordy/tworzenie-i-edycja-rekordu) |
+| Prowadzenie rekordu przez proces | [Moje zadania](/docs/pl/opero/06-procesy-i-zadania/moje-zadania) |
+| Wystawianie faktur | [Faktury sprzedaży](/docs/pl/opero/09-moduly-gotowe/faktury-sprzedazy) |
+| Czytanie raportów | [Raporty w Opero](/docs/pl/opero/08-raporty-i-dokumenty/raporty-wprowadzenie) |
+| Coś nie działa | [Zgłaszanie problemów](/docs/pl/opero/11-konto-i-dostep/diagnostyka-i-zgloszenia) |
 
-## Powtarzające się elementy
+## Nazwy w dokumentacji to przykłady [#names-in-the-documentation-are-examples]
 
-W tematach wracają te same rodzaje treści. Warto je rozpoznawać, bo przyspiesza to czytanie.
+Administrator Twojej organizacji nadaje nazwy obiektom, polom, etapom, stronom i pozycjom menu, więc Twoje ekrany używają słów Twojej organizacji. Przykłady w dokumentacji używają nazw takich jak umowy czy zgłoszenia. Gdy w Twoim Opero ta sama rzecz nazywa się „kontrakty”, wszystko na stronie nadal obowiązuje.
 
-- **Przykład** pokazuje rzecz na konkretnej sytuacji i jest w niemal każdym temacie. Jeżeli opis brzmi abstrakcyjnie, przeskocz do przykładu i wróć do opisu.
-- **Wyróżnienie** oznacza rzecz, której pominięcie kosztuje najwięcej: pułapkę, granicę albo zasadę, o której łatwo zapomnieć.
-- **Tabela objawów** zestawia objaw, przyczynę i rozwiązanie. Pojawia się w tematach, w których jest co diagnozować, i wtedy jest najszybszą drogą do odpowiedzi.
-- **Powiązane** na końcu tematu wskazuje sąsiednie tematy.
+Etykiety samego Opero, takie jak **Zapisz zmiany** czy **Zarządzaj dostępem**, są takie same w każdej organizacji.
 
-Dwa ostatnie elementy są tam, gdzie mają sens, a nie w każdym temacie.
+## Czego dokumentacja nie obejmuje [#what-the-documentation-does-not-cover]
 
-> **Przykład.** Przy problemie z fakturą otwórz temat o fakturach i sprawdź najpierw tabelę objawów, jeżeli temat ją zawiera. To zwykle trzydzieści sekund zamiast dziesięciu minut czytania całości.
+- **Procedur Twojej organizacji.** To, który proces dotyczy której sprawy i kto co zatwierdza, ustala Twoja organizacja.
+- **Spraw księgowych i podatkowych.** Opero prowadzi obieg dokumentów, a nie rozliczenia.
+- **Backoffice.** Ekrany operatora instalacji nie są tu opisane.
 
-## Nazwy w dokumentacji są przykładowe
+## Powiązane [#related]
 
-Te strony opisują możliwości systemu, a instancja jest zbudowana pod potrzeby organizacji. Obiekty, pola i etapy mogą w danej instancji nazywać się inaczej niż w przykładach.
-
-**Zasada działania pozostaje ta sama.** Gdy w dokumentacji jest mowa o umowach, a w danej instancji to samo nazywa się kontraktami, wszystko z tego tematu nadal obowiązuje.
-
-## Zakres nieobjęty dokumentacją
-
-- **Konfiguracja systemu.** Te strony opisują pracę w systemie: co zrobić, czego się spodziewać, na co uważać. Pytanie „jak to ustawić" kieruj do osoby odpowiedzialnej za system w firmie.
-- **Instrukcja krok po kroku dla każdego ekranu.** Ekrany różnią się między instancjami, więc opisujemy zasady, a nie kolejność kliknięć.
-- **Opis procesów obowiązujących w danej instancji.** Powstają one na wdrożeniu i zna je osoba prowadząca system w firmie.
-- **Sprawy księgowe i podatkowe.** Opero prowadzi obieg dokumentów, a nie rozliczenia.
-
-## Powiązane
-
-Czym jest Opero opisuje system w całości. Pierwsze kroki opisują pierwszy dzień pracy. Podstawowe pojęcia wyjaśniają słownictwo. Orientacja w systemie opisuje układ ekranu. Zgłaszanie problemów opisuje tryb postępowania w razie usterki.
+- [Czym jest Opero](/docs/pl/opero/01-wprowadzenie/czym-jest-opero)
+- [Pierwsze kroki w Opero](/docs/pl/opero/02-pierwsze-kroki/pierwsze-kroki)
+- [Podstawowe pojęcia](/docs/pl/opero/02-pierwsze-kroki/podstawowe-pojecia)
+- [Ekran pulpitu](/docs/pl/opero/02-pierwsze-kroki/orientacja-w-systemie)
+- [Zgłaszanie problemów](/docs/pl/opero/11-konto-i-dostep/diagnostyka-i-zgloszenia)

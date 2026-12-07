@@ -1,34 +1,88 @@
 ---
 title: "Forms"
-description: "Formularz decyduje o tym, które pola rekordu są widoczne i które podlegają zmianie. Ten sam rekord bywa pokazany inaczej przy zakładaniu, przy podglądzie i w edycji."
+description: "What an object's form decides: which records you can create, view or edit, with which fields, and public forms."
 ---
 
-## A form as a view of a record
+A form is how an object's records are shown and filled in. It decides whether you can create, view or edit a record, and which fields and blocks you see. This page explains form types, the form picker, why fields hide or lock, and public forms.
 
-A record is a collection of information, but not all of it needs to be seen at every moment. When creating a matter you need a few fields, when viewing the whole, and when editing only what may be changed. The **form** is responsible for this: a way of showing the record, prepared by the administrator.
+## Where to find it
 
-## Three situations, three views
+- On a record page you work in a form; its name is in the side panel under **Details** → **Form**. When more than one form is available to you, the **Form** picker appears on the record page.
+- A public form opens at `/forms/<token>`, without signing in.
+- Administrators manage forms in **Manage** → **Configuration** → **Custom Modules** → module → object → **Forms** tab (`/manage/<orgId>/dynamic-modules/<module>/objects/<object>`). Opening the tab needs the organization permission `org.customModules.read`, changing a form `org.customModules.update`.
 
-| When | What you usually see |
+## Form types
+
+Each form has **Supported types**: **View**, **Edit** and **Create**. A form owns one layout, and that layout serves every type the form supports. It is the same arrangement of fields in all three; an administrator can limit any block to some types with **Show in modes**, for example a list of related records shown in View and Edit but not in Create.
+
+![The form settings panel with Name, Supported types, Active and Public](/docs/_assets/opero/05-rekordy/form-settings.en.webp)
+
+| Type | Used for |
 | --- | --- |
-| Creating a record | the fields essential at the start, without those filled in later in the process |
-| Viewing | the whole of the information, without the option to edit |
-| Editing | the fields that may be changed at the current stage of the matter |
+| **View** | The record's view page `…/<recordId>`. |
+| **Edit** | The edit page `…/<recordId>/edit`. |
+| **Create** | The create page `…/new`. |
 
-This is not the same screen with fields locked: these are three separate views, each prepared separately. That is why a field visible when viewing sometimes does not appear when creating.
+## Which form you get
 
-## Reasons for differences in the scope of visibility
+An object can have several forms. For each type, access is set per form: **All company members** or **Selected roles and users**.
 
-An object may have more than one form, and different roles get different ones. A typical example from HR: an employee sees their request in a simplified version, and a person from the HR department in the full version, together with the settlement fields.
+- When you may use one form for a type, Opero uses it.
+- When you may use several, the record page shows the **Form** picker. Your choice is kept in the URL as `?formId=`.
+- The object's **Default forms** name one form per type that is used when nothing else is picked. A default does not grant access.
+- The object's **Default mode**, **View** or **Edit**, decides whether a record opens on its view page or straight on its edit page.
 
-Besides this, some fields are hidden depending on the values of other fields. Choosing the kind of matter can reveal a section that previously made no sense.
+When no form is available to you, the record shows **Form unavailable** or "No form is available to open this record. An administrator can create one on the object."
 
-> **Example.** On a ticket form the Warranty number field appears only after you mark that the ticket concerns equipment under warranty. Before that it is not on the screen, because it would be only noise.
+## Why a field is hidden
 
-## Locked fields
+| Mechanism | When it acts | What it can use |
+| --- | --- | --- |
+| **Show in modes** on a block | Always | The page type: Create, View or Edit. |
+| **Availability** condition on a block | When the page loads, on the server. A hidden block is never sent to the browser. Changing a field while you edit does not show or hide it until the page is loaded again. | Saved record values, the workflow stage, your roles. |
+| A form script | While you type | Any logic the script contains, including the values you are entering now. |
 
-A read-only field usually has one of three reasons: automation computes it, the system assigned it, or the process stage does not allow it to be changed. If you must change such a value, the way is a process transition or a report to the administrator, not a workaround through another field.
+A field that is not on the form at all is still part of the record. Fields added to an object later are not added to existing forms by themselves.
+
+## Why a field is locked
+
+- The layout marks the field **Read only**.
+- The field is a generated code set to **Read-only after create**.
+- A form script makes the field read-only.
+- The workflow stage is read-only, which locks the whole record.
+
+See [Creating and editing a record](/docs/en/opero/05-rekordy/tworzenie-i-edycja-rekordu#fields-you-cannot-change).
 
 ## Public forms
 
-Some forms are shared externally, under their own address. A client or a contractor without an account in the system fills them in, and a record in the appropriate list arises from the submitted form. They are described in a separate chapter.
+A form marked **Public** can be opened without signing in. Public forms are for creating records only.
+
+<Steps>
+<Step>
+The administrator copies the form's link with ⋯ → **Copy public URL** and shares it. The link has the form `/forms/<token>`.
+</Step>
+<Step>
+The visitor fills in the fields and presses **Submit**.
+</Step>
+<Step>
+The visitor sees "Thank you! Your submission has been received." or the form's own message, or is redirected to the form's redirect address.
+</Step>
+</Steps>
+
+The record is created in the company chosen under **Submissions go to** (**Default company** unless the administrator picks another). When the form cannot be used, the page shows **This form is not available** or **Form not found** ("This form is no longer available or has been removed."). Document objects cannot have public forms, and a public form cannot hold relation tables.
+
+Portal users reach a form only through the form's portal access, on top of the object's portal access.
+
+## For administrators
+
+The form page holds the form's settings (**Name**, **Supported types**, **Active**, **Public**, **Form Title**, **Description**) and its layout editor. The form's ⋯ menu has **Manage access**, **Access diagnostics**, **Copy public URL** and **Delete**. The object's ⋯ menu has **Default forms**. To arrange fields and blocks, see [Form layout](/docs/en/opero/05-rekordy/uklady-formularzy).
+
+## Related
+
+- [The record page](/docs/en/opero/05-rekordy/formularz-rekordu)
+- [Form layout](/docs/en/opero/05-rekordy/uklady-formularzy)
+- [Creating and editing a record](/docs/en/opero/05-rekordy/tworzenie-i-edycja-rekordu)
+- [Single-record objects](/docs/en/opero/05-rekordy/obiekty-singletonowe)
+- [Scripts and code](/docs/en/opero/07-automatyzacja/skrypty-wlasne)
+- [Roles and permissions](/docs/en/opero/11-konto-i-dostep/role-i-uprawnienia)
+- [Custom objects](/docs/en/opero/04-listy-rekordow/obiekty-wlasne)

@@ -1,37 +1,125 @@
 ---
 title: "Lista rekordów"
-description: "Lista to zestawienie rekordów jednego obiektu: umów, zgłoszeń, klientów. To punkt wyjścia każdej pracy na danych: przeglądania, otwierania i dodawania rekordów."
+description: "Lista rekordów to blok Lista na stronie: wiersze jednego źródła z układami, filtrami i akcjami ustawionymi przez administratora."
 ---
 
-## Definicja listy
+Lista rekordów pokazuje rekordy jednego źródła, na przykład umowy, kontrahentów albo zgłoszenia helpdesk, jako wiersze tabeli. Ta strona opisuje, gdzie pojawiają się listy, do czego służy pasek narzędzi, jak otwierać rekordy i jak uruchamiać akcje na jednym lub kilku wierszach.
 
-Lista to zestawienie wszystkich rekordów jednego obiektu, na przykład wszystkich umów albo wszystkich zgłoszeń. Każdy wiersz to jeden rekord, a kolumny pokazują jego najważniejsze pola. Lista jest punktem wyjścia do pracy na danych: stąd otwierasz pojedynczą sprawę, stąd dodajesz nową i tu wracasz, kiedy szukasz czegoś, co już istnieje.
+## Gdzie to znaleźć [#where-to-find-it]
 
-Do listy wchodzisz z menu. Jedna pozycja menu prowadzi do jednej listy, więc `Umowy` w menu otwierają listę umów, a nie pojedynczą umowę.
+Każda lista rekordów to blok **Lista** umieszczony na stronie. Do strony prowadzi menu organizacji, a strona pokazuje listę pod jej własnym nagłówkiem.
 
-## Zawartość listy
+- Otwórz pozycję menu nazwaną przez administratora, na przykład **Umowy** albo **Kontrahenci**. Strona otwiera się pod adresem `/dashboard/<firma>/pages/<strona>`.
+- Jedna strona może zawierać kilka list, każdą pod własnym nagłówkiem. Ta sama lista może też być na innych stronach i na stronach rekordów, gdzie pokazuje tylko wiersze powiązane z otwartym rekordem.
+- Lista nie ma własnego adresu. Jeśli twoja firma nie ma menu organizacji, w panelu bocznym nie ma stron z listami.
+- Widzisz listę, gdy możesz otworzyć stronę, na której się znajduje. To, które wiersze widzisz, zależy od twoich uprawnień (zobacz [Dlaczego dwie osoby widzą różne wiersze](#why-two-people-see-different-rows)).
 
-- **Wiersze** to rekordy. Ile ich jest, tyle spraw danego rodzaju istnieje w tej firmie.
-- **Kolumny** to wybrane pola, dobrane tak, żeby dało się rozpoznać rekord bez otwierania: numer, nazwa, status, data, kwota. Nie widać wszystkich pól, tylko te istotne na liście.
-- **Stronicowanie**: długie listy dzielą się na strony, więc przewijasz albo przechodzisz dalej, zamiast ładować wszystko naraz.
+Gdy zostaną włączone niektóre moduły wbudowane (kontrahenci, faktury sprzedaży, faktury kosztowe, budżety, helpdesk), Opero tworzy dla każdego stronę z listą i dodaje ją do domyślnego menu **Menu główne**.
 
-Kliknięcie wiersza otwiera formularz rekordu, czyli pełny widok jednej sprawy ze wszystkimi polami.
+## Pasek narzędzi listy [#the-list-toolbar]
 
-> **Przykład.** Na liście zgłoszeń serwisowych widzisz kolumny Numer, Klient, Temat, Status i Data przyjęcia. Jednym rzutem oka rozpoznajesz, które zgłoszenia są nowe, a które w toku, i otwierasz to, którym masz się zająć.
+![Lista Umowy: zakładki układów, przyciski Układy, Filtruj, Wyświetlanie i Akcje bloku, przycisk Utwórz i wiersz filtrów](/docs/_assets/opero/04-listy-rekordow/list-toolbar.pl.webp)
 
-## Praca z poziomu listy
+Od lewej do prawej:
 
-Lista nie służy tylko do patrzenia. Z jej poziomu:
+| Element | Do czego służy |
+| --- | --- |
+| Zakładki układów | Zapisane układy tej listy. Gwiazdka oznacza twój układ domyślny. **+** (**Nowy układ**) zapisuje nowy. Zobacz [Lista, podgląd, tablica i kalendarz](/docs/pl/opero/04-listy-rekordow/widoki-listy#layouts). |
+| **Układy** | Wszystkie układy listy, przypięte i nieprzypięte. |
+| **Filtruj** (ikona) | Dodaje filtr. Zobacz [Filtrowanie i sortowanie](/docs/pl/opero/04-listy-rekordow/wyszukiwanie-i-filtrowanie). |
+| **Wyświetlanie** (ikona) | Przełącza między listą, podglądem, tablicą i kalendarzem oraz ustawia kolumny, grupowanie i liczbę wierszy na stronie. |
+| ⋯ **Akcje bloku** | **Edytuj tę listę**, widoczne tylko dla administratorów, którzy mogą edytować listy. |
+| Przyciski akcji | Akcje nad listą, na przykład **Utwórz**. |
 
-- **otwierasz rekord**, żeby przeczytać szczegóły albo coś zmienić,
-- **dodajesz nowy rekord** przyciskiem dodawania, który otwiera formularz,
-- **szukasz i filtrujesz**, żeby zawęzić listę do wybranego zakresu (opisane osobno),
-- **sortujesz**, żeby ustawić kolejność, na przykład od najnowszych.
+Pod nagłówkami wiersz filtrów ma jedno pole na każdą kolumnę. Listy nie mają pola wyszukiwania; aby znaleźć rekord po tekście, użyj wiersza filtrów albo wyszukiwania globalnego na górnym pasku.
 
-## Przyczyny różnic w widocznych rekordach
+## Wiersze i kolumny [#rows-and-columns]
 
-Lista pokazuje to, do czego masz dostęp, i to w firmie, w której aktualnie pracujesz. Dwie osoby patrzące na tę samą listę mogą więc widzieć różną liczbę rekordów, jeżeli mają różne uprawnienia albo są w różnych firmach. To zamierzone, nie usterka.
+- Każdy wiersz to jeden rekord. Kolumny to te, które oferuje lista; możesz je ukrywać, pokazywać i zmieniać ich kolejność w **Wyświetlanie** → **Kolumny** albo kliknąć nagłówek prawym przyciskiem i wybrać **Ukryj kolumnę** lub **Wstaw kolumnę…**. Nie dodasz kolumny, której lista nie ma.
+- Na dole widzisz liczbę wierszy („13 wyników”) i **Na stronie**, gdzie ustawiasz 25, 50 albo 100.
+- Gdy nic nie pasuje, lista pokazuje komunikat „Brak rekordów do wyświetlenia.”.
 
-## Braki w liście
+Administrator dodaje kolumny do listy w **Zarządzanie** → **Konfiguracja** → **Interfejs** → **Listy** → lista → **Kolumny listy**.
 
-Jeżeli na liście brakuje kolumny, która pomogłaby rozpoznawać rekordy, albo kolejność kolumn jest niewygodna, zgłoś to administratorowi instancji. Układ kolumn listy jest konfigurowalny i zmiana zajmuje chwilę.
+## Otwieranie rekordu [#open-a-record]
+
+Kliknij wiersz, aby otworzyć stronę rekordu. Wiersze otwierają rekordy tylko wtedy, gdy lista oferuje akcję **Otwórz**. Strona rekordu pokazuje formularz obiektu do podglądu, więc może zawierać pola, których nie ma na liście, i pomijać inne.
+
+W widokach tablicy, kalendarza i podglądu kliknięcie otwiera rekord obok listy albo w oknie. Zobacz [Lista, podgląd, tablica i kalendarz](/docs/pl/opero/04-listy-rekordow/widoki-listy).
+
+## Tworzenie rekordu [#create-a-record]
+
+Kliknij **Utwórz** nad listą. Przycisk pojawia się tylko wtedy, gdy lista go oferuje i możesz tworzyć rekordy tego rodzaju. Niektóre źródła mają własną etykietę, na przykład **Utwórz budżet** albo **Nowe zgłoszenie**. Przycisk otwiera formularz tworzenia ustawiony dla listy.
+
+## Menu wiersza i akcje wiersza [#row-menu-and-row-actions]
+
+Kliknij wiersz prawym przyciskiem albo kliknij **Akcje** na końcu wiersza, aby otworzyć jego menu.
+
+![Menu wiersza umowy: Otwórz, Otwórz w nowej karcie, Kopiuj link, akcja reguły, Edytuj, Usuń i Zaznacz](/docs/_assets/opero/04-listy-rekordow/row-menu.pl.webp)
+
+| Pozycja | Do czego służy |
+| --- | --- |
+| **Otwórz** | Otwiera rekord. |
+| **Otwórz w nowej karcie** | Otwiera rekord w nowej karcie przeglądarki. |
+| **Kopiuj link** | Kopiuje adres rekordu. |
+| Akcje listy | Akcje wbudowane, takie jak **Edytuj** i **Usuń**, oraz akcje dodane przez administratora: reguła ręczna, skrypt albo link. W przykładzie „Wygeneruj kartę umowy” uruchamia regułę. |
+| **Zaznacz** / **Odznacz** | Dodaje wiersz do zaznaczenia. Kliknięcie z Shift zaznacza zakres. |
+
+Akcja, która pyta przed wykonaniem, pokazuje „Wykonać akcję „\{action\}” na tym rekordzie?”. Po jej zakończeniu widzisz „Akcja „\{action\}” wykonana.”.
+
+**Usuń** i **Usuń zaznaczone** dla rekordów obiektów własnych są dostępne tylko dla właścicieli organizacji.
+
+## Akcja na kilku wierszach [#run-an-action-on-several-rows]
+
+<Steps>
+<Step>
+### Zaznacz wiersze [#select-the-rows]
+
+Kliknij wiersz prawym przyciskiem i wybierz **Zaznacz**. Pojawia się kolumna pól wyboru; zaznacz kolejne wiersze albo pole w nagłówku (**Zaznacz wszystkie wiersze na stronie**).
+</Step>
+<Step>
+### Uruchom akcję [#run-the-action]
+
+Pasek nad tabelą pokazuje „Zaznaczono: \{count\}” i akcje dla zaznaczonych wierszy, takie jak **Usuń zaznaczone** albo akcja dodana przez administratora. Kliknij akcję. Jeśli zapyta, potwierdź „Wykonać akcję „\{action\}” na \{n\} zaznaczonych rekordach?”.
+</Step>
+<Step>
+### Wyczyść zaznaczenie [#clear-the-selection]
+
+Gdy skończysz, kliknij **Wyczyść zaznaczenie**.
+</Step>
+</Steps>
+
+![Dwie zaznaczone umowy: pasek pokazuje Zaznaczono: 2, akcję dla zaznaczonych wierszy i Wyczyść zaznaczenie](/docs/_assets/opero/04-listy-rekordow/bulk-selection.pl.webp)
+
+Zaznaczanie działa tylko w widokach listy i podglądu.
+
+## Dlaczego dwie osoby widzą różne wiersze [#why-two-people-see-different-rows]
+
+Lista pokazuje tylko rekordy, które spełniają wszystkie te warunki:
+
+- **Warunki samej listy.** Administrator może ustawić filtry warunkowe, które działają dla każdego użytkownika i nigdy nie są widoczne, na przykład „tylko moje umowy” na podstawie bieżącego użytkownika.
+- **Twoje uprawnienia.** Źródła wbudowane podlegają twoim uprawnieniom w firmie. Obiekt własny można ustawić tak, aby każdy widział tylko rekordy, których jest właścicielem.
+- **Firma.** Rekordy obiektu z ustawieniem „Każda firma ma własne rekordy” są widoczne tylko w firmie, w której je utworzono. Obiekt „Wspólne dla organizacji” pokazuje jeden zbiór rekordów w każdej firmie, w której jest dostępny.
+
+## Gdy lista się nie wyświetla [#when-a-list-does-not-show]
+
+| Komunikat | Znaczenie |
+| --- | --- |
+| „Nie masz dostępu do rekordów tej listy.” | Nie masz dostępu do rekordów źródła. |
+| „Źródło tej listy jest wyłączone lub niedostępne.” | Moduł, z którego pochodzi lista, jest wyłączony albo nieobjęty licencją. |
+| „Lista nie istnieje lub została zarchiwizowana.” | Lista została zarchiwizowana lub usunięta, a strona nadal na nią wskazuje. |
+| „Najpierw zapisz rekord, aby zobaczyć tę listę.” | Lista jest w formularzu tworzenia i potrzebuje zapisanego rekordu. |
+
+## Konfiguracja [#set-it-up]
+
+Administrator tworzy listy w **Zarządzanie** → **Konfiguracja** → **Interfejs** → **Listy** (`/manage/<orgId>/custom-lists`, uprawnienie `org.customLists.read`, a do zmian tworzenie i aktualizacja), umieszcza je na stronie blokiem **Lista** w **Zarządzanie** → **Konfiguracja** → **Interfejs** → **Strony** i dodaje stronę do menu w **Zarządzanie** → **Konfiguracja** → **Interfejs** → **Menu**. Administratorzy widzą **Edytuj tę listę** w menu ⋯ listy i **Edytuj tę stronę** u góry strony.
+
+## Powiązane [#related]
+
+- [Lista, podgląd, tablica i kalendarz](/docs/pl/opero/04-listy-rekordow/widoki-listy)
+- [Filtrowanie i sortowanie](/docs/pl/opero/04-listy-rekordow/wyszukiwanie-i-filtrowanie)
+- [Listy SQL](/docs/pl/opero/04-listy-rekordow/listy-wlasne)
+- [Strony własne](/docs/pl/opero/03-poruszanie-sie-po-systemie/strony-wlasne)
+- [Menu własne](/docs/pl/opero/03-poruszanie-sie-po-systemie/menu-wlasne)
+- [Strona rekordu](/docs/pl/opero/05-rekordy/formularz-rekordu)
+- [Panel boczny](/docs/pl/opero/05-rekordy/panel-boczny)

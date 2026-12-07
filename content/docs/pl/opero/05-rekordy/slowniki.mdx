@@ -1,26 +1,72 @@
 ---
 title: "Słowniki"
-description: "Słownik to wspólna lista dozwolonych wartości, z której korzystają pola wyboru w całym systemie. Dzięki niemu wszyscy nazywają te same rzeczy tak samo."
+description: "Słownik to wspólna lista wartości używana przez pola wyboru w całej organizacji; dodanie albo wycofanie wpisu zmienia je wszystkie naraz."
 ---
 
-## Zastosowanie słownika
+Słownik to jedna lista wartości używana przez wiele pól wyboru: rodzaje umów, kategorie kosztów, priorytety. Wartość dodana do słownika od razu pojawia się w każdym polu, które z niego korzysta. Ta strona wyjaśnia, co widzisz jako użytkownik i jak administrator zarządza słownikami.
 
-Statusy spraw, rodzaje dokumentów, kategorie kosztów, priorytety. To wartości, które powtarzają się w wielu miejscach i muszą brzmieć wszędzie tak samo, inaczej raport przestaje mieć sens. Taką listę trzyma **słownik**: jeden zbiór wartości, z którego korzysta wiele pól wyboru.
+## Gdzie to znaleźć [#where-to-find-it]
 
-Różnica wobec zwykłej listy przy polu jest praktyczna. Wartość dopisana do słownika pojawia się od razu we wszystkich polach, które z niego korzystają, a nie tylko w jednym.
+- Jako użytkownik spotykasz słownik w polu wyboru na formularzu rekordu. Wygląda jak każde inne pole wyboru; zobacz [Pola wyboru](/docs/pl/opero/05-rekordy/pola-wyboru-i-slowniki).
+- Administratorzy zarządzają słownikami w **Zarządzanie** → **Konfiguracja** → **Dane** → **Słowniki** (`/manage/<orgId>/dictionaries`): „Współdzielone listy wartości używane w polach wyboru w tej organizacji.”
 
-## Rozpoznanie pola słownikowego
+| Potrzebujesz | Do czego |
+| --- | --- |
+| `org.dictionaries.read` | Oglądania słowników i ich wpisów. |
+| `org.dictionaries.create` | **Nowy słownik**. |
+| `org.dictionaries.update` | Zmiany wpisów, ich kolejności i ustawień słownika. |
+| `org.dictionaries.delete` | Usunięcia słownika. |
 
-Z perspektywy użytkownika pole słownikowe wygląda jak każde inne pole wyboru: rozwijasz listę i wybierasz wartość. Różnica jest niewidoczna i taka ma być. Ważne jest tylko to, że wartości są wspólne, więc ich pilnowanie ma sens dla całej firmy, nie dla pojedynczego rekordu.
+## Wpisy [#entries]
 
-## Brak wartości
+Każdy wpis ma:
 
-Jeżeli potrzebnej pozycji nie ma na liście, zgłoś to administratorowi zamiast wpisywać coś przybliżonego w innym polu. Dopisanie wartości do słownika to zmiana na minutę i **działa od razu**, bez aktualizacji systemu i bez czekania na publikację.
+| Część | Znaczenie |
+| --- | --- |
+| **Klucz** | Zapisywany w rekordach. Wpisywany ręcznie, generowany z wartości albo numerowany, zależnie od **Trybu klucza wpisu**. |
+| **Wartość** | To, co widzą użytkownicy. |
+| **Pola** | Dodatkowe dane wpisu, zdefiniowane dla całego słownika, na przykład liczba godzin. Pole wyboru może pokazywać pole wpisu zamiast wartości (**Nadpisz etykietę**). |
+| **Aktywny** | Nieaktywne wpisy nie są proponowane w polach wyboru. Rekordy, które już ich używają, nadal je pokazują. |
+| Kolor i ikona | Pokazywane przy wartości w polach wyboru. |
 
-Pamiętaj przy tym, że listy bywają celowo krótkie. Kategoria, której świadomie nie dodajemy, też jest decyzją, zwykle po to, żeby zestawienia się nie rozsypały.
+## Brakujące i wycofane wartości [#missing-or-retired-values]
 
-## Kolejność i wycofane wartości
+- Nowy wpis pojawia się w każdym polu korzystającym ze słownika zaraz po zapisaniu słownika. Nie ma kroku publikacji.
+- Jeśli wartość zniknęła z nowych rekordów, a stare rekordy nadal ją pokazują, wpis został oznaczony jako nieaktywny. Stare rekordy pozostają czytelne.
 
-Kolejność na liście ustawia administrator, zwykle tak, żeby najczęstsze wartości były na górze. Jeżeli wartość znika z listy przy nowych rekordach, ale widać ją na starych, to znaczy, że została **wycofana**: nie da się jej już wybrać, ale historia zostaje czytelna.
+## Dla administratorów [#for-administrators]
 
-> **Przykład.** W słowniku rodzajów spraw dochodzi pozycja Reklamacja gwarancyjna. Od tej chwili widać ją w każdej liście, który korzysta z tego słownika, bez żadnej dodatkowej zmiany w polach.
+### Utwórz słownik [#create-a-dictionary]
+
+<Steps>
+<Step>
+Na ekranie **Słowniki** naciśnij **Nowy słownik**.
+</Step>
+<Step>
+Wpisz nazwę i klucz (kebab-case, na przykład `rodzaje-umow`; nie można go później zmienić; klucze zaczynające się od `x-` są zarezerwowane dla rozszerzeń) i wybierz **Tryb klucza wpisu**: **Własny klucz**, **Generowany automatycznie (kebab-case)** albo **Autoinkrementacja**.
+</Step>
+<Step>
+Dodaj wpisy przyciskiem **Dodaj wpis**, a potem **Zapisz zmiany**.
+</Step>
+</Steps>
+
+### Zmień wpisy [#change-entries]
+
+- Na stronie słownika otwórz **Edytuj**, aby zmienić wpisy, zdefiniować **Pola** wpisów i przeciągnąć wpisy w nowej kolejności. **Odrzuć** porzuca niezapisane zmiany.
+- Zamiast usuwać wpisy, oznaczaj je jako nieaktywne: „Jeśli słownik jest używany przez pola własne, dezaktywuj wpisy zamiast je usuwać.” Usunięty wpis zostawia w rekordach wartość, która już nie istnieje.
+- **Importuj** wczytuje wpisy z pliku JSON albo CSV albo z wklejonego tekstu, w **Trybie importu** **Scalaj** (dodaj i zaktualizuj, zachowaj pozostałe) albo **Zastąp** (najpierw usuń wszystkie bieżące wpisy). **Eksportuj** pobiera wpisy.
+
+### Użyj go w polu [#use-it-in-a-field]
+
+W polu typu **Wybór** albo **Wiele wyborów** wybierz **Ze słownika** i wskaż słownik; zobacz [Pola wyboru](/docs/pl/opero/05-rekordy/pola-wyboru-i-slowniki).
+
+## Uwagi [#notes]
+
+- **Słowniki systemowe** to listy tylko do odczytu dostarczane przez platformę. W wyborze słownika dla pola są w grupie **Systemowe**.
+- Słownik zainstalowany przez rozszerzenie jest tylko do odczytu; zobacz [Instalacja rozszerzenia](/docs/pl/extensions/install).
+
+## Powiązane [#related]
+
+- [Pola wyboru](/docs/pl/opero/05-rekordy/pola-wyboru-i-slowniki)
+- [Role i uprawnienia](/docs/pl/opero/11-konto-i-dostep/role-i-uprawnienia)
+- [Instalacja rozszerzenia](/docs/pl/extensions/install)

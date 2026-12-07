@@ -1,71 +1,76 @@
 ---
 title: "Scope and layout of the documentation"
-description: "Spis sekcji dokumentacji z zakresem każdej z nich, punkt wyjścia w zależności od rodzaju zadania, znaczenie powtarzających się elementów oraz to, czego te strony nie opisują."
+description: "How the Opero documentation is organized: sections, where to start for a given task, and which pages are for administrators."
 ---
 
-## How to use the documentation
+This documentation covers both sides of Opero: the daily work in the company workspace and setting things up in Manage. This page explains how the pages are built, what each section covers and where to start.
 
-This documentation is **reference material**, not a manual to be read from cover to cover. Every topic is a separate, self-contained whole: any one of them can be opened and understood without reading the previous ones.
+## Two kinds of pages
 
-To begin, the First steps section is enough. Read the rest when the need arises.
+| Pages for | They describe | Where the work happens |
+| --- | --- | --- |
+| Everyone working in Opero | What you see and do in the company workspace: the menu, pages, records, tasks, notifications, your account. | `/dashboard/<company>/...` |
+| Administrators | How to set things up in **Manage**: custom modules and objects, forms, lists, pages, menus, workflows, rules, reports, templates, members and roles. | `/manage/<organization>/...` |
+
+Both kinds sit in the same sections, next to each other: a page about using menus and a page about building them belong to the same topic. When something on an end-user page depends on configuration, the page says which Manage screen sets it.
+
+## How a page is built
+
+Each page is self-contained: you can open any page without reading the previous ones. Most pages follow the same order:
+
+1. **A short lead**: what the page covers.
+2. **Where to find it**: the menu path with the exact labels, the address of the screen, and who sees it (the permission or the module it needs).
+3. **Steps**: numbered, quoting the labels you click.
+4. **Notes and limits**: facts to keep in mind.
+5. **Related**: links to the neighboring pages.
+
+Labels are quoted the way the app shows them in your language. The documentation is available in English and Polish.
 
 ## Documentation sections
 
-The sections follow the order in which the system is learned in practice: first getting around the screens, then working with data, and finally the areas used less often.
-
 | Section | Scope |
 | --- | --- |
-| 01. Introduction | what Opero is and how to read these pages |
-| 02. First steps | the first day of work, the screen layout, vocabulary, the rhythm of the day |
-| 03. Getting around the system | menu, modules, custom pages, and dashboards |
-| 04. Record lists | an object's list and its views, searching, filters, export to Excel |
-| 05. Records | creating and editing a record, the form, fields, relations, attachments, comments, history |
-| 06. Processes and tasks | the flow of matters, stages, transitions, approvals, tasks, the kanban board |
-| 07. Automation | rules, triggers, notifications sent by the system |
-| 08. Reports and documents | summaries, charts, report filters, document templates |
-| 09. Built-in modules | contractors, service catalog, sales and cost invoices |
-| 10. Integrations | data exchange with other systems, KSeF |
-| 11. Account and access | profile, roles, working across companies, languages, reporting problems |
+| [01. Introduction](/docs/en/opero/01-wprowadzenie/czym-jest-opero) | What Opero is and how these pages are organized |
+| [02. First steps](/docs/en/opero/02-pierwsze-kroki/pierwsze-kroki) | The invitation and sign-in, the workspace screen, the vocabulary, the daily routine |
+| [03. Getting around](/docs/en/opero/03-poruszanie-sie-po-systemie/menu-wlasne) | The menu, custom modules, pages and the home page |
+| [04. Record lists](/docs/en/opero/04-listy-rekordow/obiekty-wlasne) | Objects, lists placed on pages, the List, Split, Board and Calendar views, filtering and sorting, SQL lists, where you can export data |
+| [05. Records](/docs/en/opero/05-rekordy/tworzenie-i-edycja-rekordu) | Creating and editing a record, the record page, fields, relations, files, comments, history, forms and layouts |
+| [06. Workflows and tasks](/docs/en/opero/06-procesy-i-zadania/procesy-wprowadzenie) | Workflows, stages and transitions, tasks and reassigning, the board, workflow history |
+| [07. Automation](/docs/en/opero/07-automatyzacja/reguly-wprowadzenie) | Rules, triggers, steps, notifications, scripts, testing rules |
+| [08. Reports and documents](/docs/en/opero/08-raporty-i-dokumenty/raporty-wprowadzenie) | Reports on pages, pivot tables and charts, report filters, document templates |
+| [09. Built-in modules](/docs/en/opero/09-moduly-gotowe/kontrahenci) | Contractors, service catalog, sales and cost invoices |
+| [10. Integrations](/docs/en/opero/10-integracje/integracje-wprowadzenie) | Data exchange with other systems, KSeF |
+| [11. Account and access](/docs/en/opero/11-konto-i-dostep/uzytkownicy-i-konta) | Your account, roles and permissions, working across companies, languages, drafts and publishing, reporting problems |
 
-## Where to start depending on the task
+## Where to start
 
-| Situation | Starting point |
+| Situation | Start with |
 | --- | --- |
-| First day in the system | First steps, then Getting oriented in the system |
-| Unfamiliar vocabulary | Basic concepts |
-| Looking for a specific matter | the Record lists section |
-| Entering and completing data | the Records section |
-| Running matters through the flow | the Processes and tasks section |
-| Issuing invoices and documents | the Built-in modules section |
-| Reading summaries | the Reports and documents section |
-| A problem occurred | Reporting problems |
-
-## Recurring elements
-
-The same kinds of content recur across topics. It is worth recognizing them, because it speeds up reading.
-
-- **An example** shows a thing in a concrete situation and appears in almost every topic. If a description reads abstractly, skip to the example and come back to the description.
-- **A highlight** marks the thing whose omission costs the most: a trap, a boundary, or a principle that is easy to forget.
-- **A symptom table** lays out the symptom, the cause, and the fix. It appears in topics where there is something to diagnose, and is then the fastest route to an answer.
-- **Related**, at the end of a topic, points to neighboring topics.
-
-The last two elements appear where they make sense, not in every topic.
-
-> **Example.** With an invoice problem, open the invoices topic and first check the symptom table, if the topic has one. This is usually thirty seconds instead of ten minutes of reading the whole thing.
+| Your first day in Opero | [First steps in Opero](/docs/en/opero/02-pierwsze-kroki/pierwsze-kroki), then [The workspace screen](/docs/en/opero/02-pierwsze-kroki/orientacja-w-systemie) |
+| An unfamiliar word | [Basic concepts](/docs/en/opero/02-pierwsze-kroki/podstawowe-pojecia) |
+| Looking for a record | [Record list](/docs/en/opero/04-listy-rekordow/lista-rekordow) |
+| Entering and completing data | [Creating and editing a record](/docs/en/opero/05-rekordy/tworzenie-i-edycja-rekordu) |
+| Moving a record through a workflow | [My tasks](/docs/en/opero/06-procesy-i-zadania/moje-zadania) |
+| Issuing invoices | [Sales invoices](/docs/en/opero/09-moduly-gotowe/faktury-sprzedazy) |
+| Reading reports | [Reports in Opero](/docs/en/opero/08-raporty-i-dokumenty/raporty-wprowadzenie) |
+| Something does not work | [Reporting problems](/docs/en/opero/11-konto-i-dostep/diagnostyka-i-zgloszenia) |
 
 ## Names in the documentation are examples
 
-These pages describe the system's capabilities, while an instance is built for the organization's needs. Objects, fields, and stages may be named differently in a given instance than in the examples.
+Your organization's administrator names the objects, fields, stages, pages and menu items, so your screens use your organization's words. The examples here use sample names such as contracts or tickets. When your Opero calls the same thing "agreements", everything on the page still applies.
 
-**The principle stays the same.** When the documentation talks about contracts and the same thing is called agreements in a given instance, everything in that topic still applies.
+The labels of Opero itself, such as **Save changes** or **Manage access**, are the same in every organization.
 
 ## What the documentation does not cover
 
-- **System configuration.** These pages describe working in the system: what to do, what to expect, what to watch for. Direct the question "how do I set this up" to the person responsible for the system at your company.
-- **A step-by-step guide for every screen.** Screens differ between instances, so we describe the principles, not the sequence of clicks.
-- **A description of the processes in force in a given instance.** These arise during the implementation and are known to the person running the system at the company.
+- **Your organization's own procedures.** Which workflow applies to which matter, and who approves what, is decided in your organization.
 - **Accounting and tax matters.** Opero runs the document flow, not the settlements.
+- **Backoffice.** The installation operator's screens are not described here.
 
 ## Related
 
-What Opero is describes the system as a whole. First steps describes the first day of work. Basic concepts explains the vocabulary. Getting oriented in the system describes the screen layout. Reporting problems describes what to do in case of a fault.
+- [What Opero is](/docs/en/opero/01-wprowadzenie/czym-jest-opero)
+- [First steps in Opero](/docs/en/opero/02-pierwsze-kroki/pierwsze-kroki)
+- [Basic concepts](/docs/en/opero/02-pierwsze-kroki/podstawowe-pojecia)
+- [The workspace screen](/docs/en/opero/02-pierwsze-kroki/orientacja-w-systemie)
+- [Reporting problems](/docs/en/opero/11-konto-i-dostep/diagnostyka-i-zgloszenia)

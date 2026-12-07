@@ -1,41 +1,68 @@
 ---
 title: "Rich text fields"
-description: "Pole tekstu sformatowanego to edytor osadzony w rekordzie: nagłówki, listy, tabele, obrazy i wzmianki o współpracownikach. Służy do opisów, protokołów i notatek, które muszą być czytelne."
+description: "The rich text editor in a record: headings, lists, tables, images, callouts, record links and mentions."
 ---
 
-## What the field is for
+A rich text field is an editor inside the record form, for descriptions, minutes and notes that need headings, lists, tables or images. This page lists what the editor can do and what to watch for when you paste text.
 
-A plain text field is enough for a name or a short remark. When you need to describe the outcome of a meeting, a matter description, or a procedure, you need text with paragraph breaks, bullet points, and highlights. The **rich text field** is for this: an editor embedded in the record form.
+## Where to find it
 
-## Available actions
+Rich text fields are on record forms: `/dashboard/<company>/custom/<module>/<object>/<recordId>`. They are also the body of document objects. Rows of a subordinate object cannot have a rich text field.
 
-| Element | What for |
+![A rich text field with its toolbar and a heading, a numbered list and bold text](/docs/_assets/opero/05-rekordy/rich-text-editor.en.webp)
+
+## The toolbar
+
+| Control | What it does |
 | --- | --- |
-| Headings of six levels | dividing long text into parts |
-| Bulleted and numbered lists | enumerations and the order of steps |
-| A task list with checkboxes | a simple checklist inside the description |
-| A table | a summary of values, including merged cells |
-| A quote and a divider line | highlighting a fragment, dividing the content |
-| A code block | a fragment of a configuration or a technical message |
-| An image with a caption | a screenshot or a photo within the description |
-| A person mention | tagging a coworker in the content |
+| **Text style** | **Paragraph** or **Heading 1** to **Heading 6**. |
+| **Bold**, **Italic** | Bold and italic text. |
+| **More formatting** | **Strikethrough**, **Underline**, **Inline code**, **Highlight**, **Superscript**, **Subscript**. |
+| **Text color** | Default, **Gray**, **Red**, **Orange**, **Yellow**, **Green**, **Blue**, **Purple**. |
+| **Highlight** | A background color behind the text. |
+| Lists and blocks | **Bullet list**, **Numbered list**, **Checklist**, **Quote**, **Code block**, **Divider**, **Callout**, **Table of contents**, **Record link**. |
+| **Text alignment** | **Align left**, **Align center**, **Align right**, **Justify**. |
+| **Insert table** | A table. In a table you can insert and delete rows and columns, **Merge cells**, **Split cell** and turn the **Header row** on or off. |
+| **Link** | A link to a web address. Only `http`, `https` and `mailto` addresses are accepted. |
+| **Insert image** | An image from your device: PNG, JPEG, GIF or WebP. |
+| Emoji | An emoji. |
+| **Mention** | Tags a person or a role in the text. |
+| **Undo**, **Redo** | Undo or repeat the last change. |
 
-For formatting the text itself you have bold, italic, underline, strikethrough, inline code, superscript and subscript, text color and background highlight in seven colors, and a link to an external address.
+You can also type `/` to insert a block ("Type / for blocks").
+
+## Blocks
+
+| Block | What it is |
+| --- | --- |
+| **Callout** | A highlighted box in one of five styles: info, note, success, warning, error. |
+| **Table of contents** | An outline built from the headings of the text. |
+| **Record link** | A link to a contractor, an invoice or a record. Up to 100 per field. A record you cannot open shows as "Restricted record". |
 
 ## Images
 
-An image inserted into the content is **saved in the system together with the record**, not linked from the internet. Thanks to this it will not disappear when someone deletes it elsewhere. You can give an image a caption, set its width and alignment, including text wrapping.
+An inserted image is uploaded and saved with the record; it does not depend on an outside address. Drag the corner to resize it, add a **Caption**, and choose the alignment: **Align left**, **Align center**, **Align right**, **Wrap text right** or **Wrap text left**. Images from rich text fields also show in the record's **Files** tab, marked "From content · \{field\}".
 
 ## Mentions
 
-A mention tags a person or a role directly in the content. It is used the same way as in comments: the tagged person gets a signal that they are needed on the matter.
+A mention tags a person or a role directly in the text, the same way as in comments. The administrator can turn mentions off for a field (**Allow mentions**); then new mentions cannot be added. A mention in a rich text field of a built-in record, such as a contractor or an invoice, notifies the person. For mentions that notify on any record, use a comment; see [Comments and mentions](/docs/en/opero/05-rekordy/komentarze-i-wzmianki).
 
-Mentions are not available in every field. In content meant for publication, for example a product description or an article, the administrator usually disables them, because an employee's name must not go outside together with the content.
+## Pasting text
 
-> **Example.** In a handover report you describe reservations in points, paste a photo of the fault with a caption, and tag the site manager with a mention. All the information stays at the record instead of circulating in e-mails.
+When you paste from Word or a web page, formatting the editor does not support is dropped. Check the result after pasting.
 
-## What to watch for
+## Tips
 
-- **Do not paste whole documents.** If the content is a contract or a report in a ready file, attach the file as an attachment, and leave a summary in the description.
-- **Do not build the page layout with tables.** A table is meant to contain data, not to arrange text in columns.
-- **Pasting from Word can be capricious.** Some formatting has no equivalent in the editor and will be rejected. It is safer to paste the text without formatting and format it in place.
+- Attach whole documents as files and keep a summary in the text. See [File and signature fields](/docs/en/opero/05-rekordy/pola-plikow).
+- Use tables for data, not to arrange text in columns.
+
+## For administrators
+
+An administrator adds the field in **Manage** → **Configuration** → **Data** → **Custom Modules** → module → object → **Add field** → type **Rich text** (group **Content blocks**). Its one option is **Allow mentions**, on by default. Turning it off refuses new mentions; existing ones stay.
+
+## Related
+
+- [Comments and mentions](/docs/en/opero/05-rekordy/komentarze-i-wzmianki)
+- [File and signature fields](/docs/en/opero/05-rekordy/pola-plikow)
+- [Files](/docs/en/opero/05-rekordy/zalaczniki)
+- [Related records](/docs/en/opero/05-rekordy/powiazane-rekordy)

@@ -1,31 +1,98 @@
 ---
-title: "Diagnosing rules"
-description: "Co zrobić, gdy automatyzacja zadziałała niezgodnie z oczekiwaniem lub nie uruchomiła się. Jak zgłosić problem, żeby dało się go szybko zdiagnozować, i czego się spodziewać."
+title: "Testing and diagnosing rules"
+description: "How an administrator tests a rule with a dry run, runs it for real on a record, and reads past executions step by step."
 ---
 
-## An automation can need fixing too
+This page is for administrators who build rules. It shows how to try a rule without changing anything, how to run it for real on one record, and how to find out what a past run did. At the end it says what users should report when a rule misbehaves.
 
-A rule does exactly what it was set to. If it behaved differently than you expected, it usually means one of two things: either a case the rule does not cover came up, or the rule itself needs a correction. In both situations it can be fixed, and the starting point is a report.
+## Before you start
 
-## Rules for reporting
+| You need | For |
+| --- | --- |
+| The **Rules** module | The rules screens. |
+| `org.rules.read` | Opening a rule and its **Executions**. |
+| `org.rules.execute` | **Run**: **Dry run** and **Execute rule**. |
 
-The administrator can see what the rule actually did step by step, but needs to know where to look. So give:
+## Where to find it
 
-- **Which record**, and preferably its number.
-- **When** it happened, even roughly.
-- **What happened** and **what you expected**.
-- **What you did just before**, for example you approved the matter or changed a field.
+**Manage** → **Configuration** → **Logic** → **Rules** → the rule (`/manage/<orgId>/rules/<id>`). The **Run** button is in the bar at the bottom of the editor, next to **Save changes**. Past runs are in the section **Executions** ("Recent runs and results"); a link to one run is `?tab=executions&executionId=<id>`.
 
-The more specific, the faster the administrator finds the right run of the rule and sees where the behavior deviates from the intent.
+## Try a rule with a dry run
 
-> **Example.** Instead of "the automation did not send an e-mail", write: "order ZAM/2026/88, yesterday after approval, the client did not get a confirmation, and usually does". That is enough to reconstruct the run.
+<Steps>
+<Step>
+### Open the Run dialog
 
-## How a report is handled
+Press **Run**. The dialog **Run this rule** opens. The rule is saved first; with unsaved changes you see "Save your changes first - the run uses the saved rule."
+</Step>
+<Step>
+### Choose the company
 
-- **Effects cannot always be undone.** If a rule sent a message, you will not recall the sending. The fix concerns future cases, and the current one is straightened out by hand.
-- **A rule correction works from the moment it is introduced.** Old records usually do not recompute themselves, unless the administrator runs it deliberately.
-- **Some reports end with an explanation that this is how it is meant to be.** A rule is sometimes narrowed deliberately, for example only to matters above an amount.
+In **Company**, pick the company to run against (**Run against…**), or **No company (organization-scoped)**. "Steps that read or write company data resolve their scope from this."
+</Step>
+<Step>
+### Fill in the test data
 
-## Actions that require a report
+Under **Test data**, pick what the trigger would deliver: a record under **Records**, or an earlier run under **Past runs**. Its data fills **Trigger payload** (JSON), which you can also edit by hand.
+</Step>
+<Step>
+### Press Dry run
 
-Do not try to work around an automation by moving fields by hand or creating records meant to fake the rule's effect. This usually muddles the data more than it helps. It is better to report and wait for a fix.
+**Dry run** shows **Dry run result**: "What the rule would have done. Nothing was performed or saved." **Captured effects** lists the emails, notifications, record changes and other effects it would have made. The run is marked **Not saved to history**.
+</Step>
+</Steps>
+
+![The Run this rule dialog with company, test data and the Dry run button](/docs/_assets/opero/07-automatyzacja/rule-run-dialog.en.webp)
+
+## Run a rule for real
+
+In the same dialog, open the button's other actions and choose **Execute rule**. The rule runs with every effect and the run is recorded in **Executions**. Use this to run a rule once for an existing record: pick the record under **Records**, then **Execute rule**.
+
+For an inactive rule the dialog warns: "This rule is not active. Running it for real still performs every effect and records the run in history."
+
+## Read past runs
+
+The **Executions** section lists the rule's runs, newest first. Filter them with **All statuses**: **Success**, **Failed**, **Skipped**.
+
+Each run shows when it ran, who started it (for example "Run by the system" or "Run by \{name\}"), the company, **Duration**, the **Event**, the **Record** (with **Copy record ID**) and, for a failed run, **Failed at step**.
+
+![Executions of a rule with a successful and a failed run](/docs/_assets/opero/07-automatyzacja/rule-executions.en.webp)
+
+Press **Replay** to open **Execution replay**: "See the whole path the run took, then click a step for its state."
+
+- The diagram marks every step and branch the run went through.
+- **Steps** lists the visits in order; click one to see **Context at this step**, and **Show data** for its details.
+- **Final context** shows the data at the end of the run.
+
+![Execution replay: the path of a run through the rule's steps](/docs/_assets/opero/07-automatyzacja/rule-replay.en.webp)
+
+## Other tools in the editor
+
+The header's **⋯** menu has **Changes history** (who changed the rule and when) and **Performance**.
+
+A rule that uses something deleted, such as a field or a called rule, is **Quarantined**. The editor names the cause and offers **Repair rule** ("Repair the rule and save to activate it again.") or **Acknowledge and leave inactive**.
+
+## What to ask users to report
+
+When a user reports that a rule did something wrong or nothing at all, ask for:
+
+- the record, preferably its number, for example **UM/004/2026**;
+- when it happened;
+- what they did just before, for example ran a transition or saved a field;
+- what happened, and what they expected.
+
+With the record and the time you find the run in **Executions** and replay it. Users can also report through [Reporting problems](/docs/en/opero/11-konto-i-dostep/diagnostyka-i-zgloszenia).
+
+## Notes
+
+- A rule never re-runs on old records by itself after you change it. Run it for them with **Execute rule**.
+- Effects that left Opero, such as a sent email, cannot be undone. Put the current case right by hand.
+- A run that ended on a **Condition**'s other branch did what the rule says. Check the condition before changing anything.
+- Do not create records or change fields by hand to imitate a rule. It creates data the rule never checked.
+
+## Related
+
+- [Rules: introduction](/docs/en/opero/07-automatyzacja/reguly-wprowadzenie)
+- [Rule triggers](/docs/en/opero/07-automatyzacja/wyzwalacze)
+- [Rule steps](/docs/en/opero/07-automatyzacja/akcje)
+- [Reporting problems](/docs/en/opero/11-konto-i-dostep/diagnostyka-i-zgloszenia)

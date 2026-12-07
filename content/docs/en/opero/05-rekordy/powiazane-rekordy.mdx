@@ -1,35 +1,58 @@
 ---
 title: "Related records"
-description: "Rekordy w Opero łączą się ze sobą: umowa wskazuje klienta, zamówienie wskazuje umowę. Powiązania pozwalają przechodzić między sprawami i widzieć je w kontekście."
+description: "How linked records show on a record: reference links, relation tables and lists filtered by the current record."
 ---
 
-## Relations between records
+Records link to one another: a contract points to a client, a training lists its participants. A record page can show these links in three ways: as a link in a relation field, as a relation table, and as a list of the records that point to this one. This page explains each and how to move between linked records.
 
-Matters in a company link to one another. A contract concerns a client, an order arises from a contract, an invoice refers to an order. In Opero these are not loose notes "this has something to do with that", but real **relations**: a record points to another record, and you move between them with a single click.
+## Where to find it
 
-Thanks to this, from a client's form you see their contracts, and from a contract you go back to the client, without searching for anything by name.
+On the record page, wherever the form layout places them: `/dashboard/<company>/custom/<module>/<object>/<recordId>`. What a form shows is set by an administrator; see [Form layout](/docs/en/opero/05-rekordy/uklady-formularzy).
 
-## How relations are shown on the form
+## Three ways a link shows
 
-- **A relation field** shows the pointed-to record as a link. Clicking opens its form. A contract has a Client field; clicking opens that client's form.
-- **A related-records list** shows the records that point to the current one. On a client's form you see the list of their contracts, even though it is the contracts that "know" about the client, not the other way around.
-- **Relations are in the side panel or in a section of the main area**, depending on how the administrator arranged the form.
+| On the form | Shows | Direction |
+| --- | --- | --- |
+| A relation field | The record (or records) this record points to, as a link or chips. | From this record outward. See [Relation fields](/docs/en/opero/05-rekordy/pola-referencyjne). |
+| **Relation table** | The records held in one of this record's own fields: a field with **Multiple records**, or the rows of a subordinate object. | From this record outward. |
+| A **List** or **SQL list** block | Records of another object that point to this one, for example all contracts of a client. | Toward this record. |
 
-> **Example.** You open a client's form. In the Contracts section you see three related contracts, in the Tickets section five service tickets. You click a contract and you are on its form; from it you return to the client with one click. You move around the connected matters as if on a map.
+A relation table does not list records that point to this one. A client's contracts appear on the client only through a List or SQL list block filtered by the current record.
 
-## What it is for
+## Work with a relation table
 
-Relations give three things at once:
+- **Add existing** links a record that already exists. **Create** makes a new record and links it. Which of them you see depends on the form (**Allow adding existing**, **Allow creating**).
+- In a row's **Actions** menu, **View record** opens the record and **Unlink** removes it from the field: "This will unlink the record from this field. The record itself will not be deleted." Unlink is shown when the form has **Allow removing**.
+- An empty table shows "No related records yet."
+- The table can show columns of the linked records and of their own links (**Expanded relations**).
+- Changes are saved with the record when you press **Save changes**.
 
-- **Context.** You see a matter together with what it links to, not in isolation.
-- **Navigation.** You move between related records without returning to lists and searching.
-- **Consistency.** A client is saved once, and all their contracts point to the same record, so a correction to the client's data is visible everywhere.
+![A relation table with the rows of a subordinate object and the Actions column](/docs/_assets/opero/05-rekordy/subordinate-table.en.webp)
 
-## Practices not recommended
+## Move between linked records
 
-- **Do not duplicate data instead of linking.** If you retype the client's name and address into every contract separately, you lose consistency: after an address change you would have to fix it in many places. That is what a relation is for, so that data lives in one place.
-- **Do not search for a related record by name when you have a link.** Clicking a relation field is faster and more reliable than searching for the same matter in a list.
+- In a relation field, **Go to record** opens the linked record.
+- In a relation table, open the row's record.
+- To get back, use the browser's Back button, or the relation field on the other record if its form shows one.
 
-## A missing relation
+A record you cannot open shows "You do not have access to this record". A link grants no permissions.
 
-If you often need to move from one matter to another and there is no link between them, report it to the administrator. Adding a relation field is a configuration change that later saves daily searching.
+## Tips
+
+- Link instead of retyping. If you copy a client's name and address into every contract, an address change has to be fixed in many places.
+- If you often move between two kinds of records that have no link, ask the administrator for a relation field or a list block.
+
+## For administrators
+
+An administrator sets this up in the form layout editor: **Manage** → **Configuration** → **Data** → **Custom Modules** → module → object → **Forms** tab → form.
+
+- Relation table: add a field with **Relationship Type** **Multiple records** (or a **Subordinate object** field) to the object, place it on the form with **Display mode** **Table**, and set **Allow creating**, **Allow adding existing** and **Allow removing**.
+- Records that point here: add a **List** or **SQL list** block and bind its filter to the current record (**This record › \{field\}**). See [Extra elements on the form](/docs/en/opero/05-rekordy/komponenty-ukladu).
+
+## Related
+
+- [Relation fields](/docs/en/opero/05-rekordy/pola-referencyjne)
+- [Subordinate objects](/docs/en/opero/05-rekordy/obiekty-podrzedne)
+- [Form layout](/docs/en/opero/05-rekordy/uklady-formularzy)
+- [Extra elements on the form](/docs/en/opero/05-rekordy/komponenty-ukladu)
+- [SQL lists](/docs/en/opero/04-listy-rekordow/listy-wlasne)

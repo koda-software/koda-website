@@ -1,24 +1,80 @@
 ---
-title: "Script steps"
-description: "Część automatyzacji korzysta z krótkiego kawałka kodu napisanego przez administratora. Znajomość kodu nie jest wymagana, ale warto wiedzieć, że istnieje, oraz jakie ma to znaczenie w codziennej pracy."
+title: "Scripts and code"
+description: "Code in Opero: the rule step Run script on the server, and reusable scripts that shape forms, layouts and workflow transitions in the browser."
 ---
 
-## A script in a rule
+Most automation is built from ready steps. Where they are not enough, an administrator can add JavaScript in two places: the rule step **Run script**, which runs on the server, and reusable **Scripts**, which run in the browser on forms, layouts and workflow transitions. This page explains the difference and what each can do.
 
-Most automation in Opero can be assembled from ready blocks: check a condition, set a field, send a notification. Sometimes, however, a rule is needed that computes something unusual or assembles data in a way the blocks cannot express. Then the administrator adds a **script**, that is, a short piece of logic written for the company.
+## Where to find it
 
-As a user you do not deal with it directly. You see only the effect: a field fills in by itself, a record gets a computed value, a matter goes to the right place. The script is under the hood, not on the dashboard.
+| Kind | Where | Who |
+| --- | --- | --- |
+| Rule step **Run script** | A rule's **Pipeline** → **Add Step** → **Run script**, in **Manage** → **Configuration** → **Logic** → **Rules** | Administrators who can change rules (`org.rules.update`) |
+| **Scripts** | **Manage** → **Configuration** → **Logic** → **Scripts** (`/manage/<orgId>/scripts`) | **Scripts** module; `org.customScripts.read` to view, `org.customScripts.update` to change |
 
-## What this means for you
+Users do not open scripts. They see the effect: a field that fills in, hides or becomes read-only, a check before saving, or a value a rule computed.
 
-It is worth understanding that some of the system's behavior is written specifically for you, because it changes how problems are reported.
+## The rule step Run script
 
-- If something computes **differently than you expect**, it is not always a system error. Sometimes a rule computed according to a principle set at some point that needs refreshing.
-- When reporting a problem with an automatically computed value, **give the record and what the result was**, and what it should be. The administrator will read from the rule's run what was computed and why.
-- A script acts on the data it has in the record. If a source field is empty or wrong, the result will be too, even if the script itself is correct. Before you report, check the input data.
+**Run script** runs JavaScript inside a rule, on the server, after the steps before it.
 
-> **Example.** A rule at project close computes a bonus from the sum of invoiced items and enters it in a field. When the result seems too low, it most often turns out that one item was not marked as invoiced, so the script did not count it. The result is correct against the data; the data was just incomplete.
+- It reads the rule's data: the trigger's data and the results of earlier steps. It cannot change that data directly; what it returns becomes the step's result for the next steps.
+- It cannot call other systems: there is no `fetch`. To send something out, the rule uses a separate step such as **Call webhook** or **Send email**.
+- It must finish within 5 seconds.
 
-## Limitations of a script
+Use the ready steps first ([Rule steps](/docs/en/opero/07-automatyzacja/akcje)) and add **Run script** only for logic they cannot express.
 
-A script run by a rule acts within narrow bounds. It does not reach outside the organization, does not send data outside by itself, and has a limited running time. This is deliberate: an automation is to help with daily work, not to do things no one knows about. If a rule is to send something outside, it does so openly in a separate step that the administrator deliberately added.
+## Reusable scripts
+
+A script in **Scripts** is written once and used on forms, layouts and workflow transitions. Its type says where it runs:
+
+| Type | Used for |
+| --- | --- |
+| **Field visibility**, **Readonly field**, **Default field value**, **Computed field value**, **Dynamic field options**, **Option filter**, **On field change** | Behavior of a field on a form. |
+| **Form validation** | Checks before a form is saved. |
+| **On render** | Runs when a layout is shown. |
+| **Before action**, **After action** | Around an action. |
+| **Before workflow transition**, **After workflow transition** | A transition's **Automation** (**Before the move** / **After the move**). A failing script before the move stops the transition. |
+| **Liquid function** | A function for templates. |
+| **Custom script** | Other uses. |
+
+These scripts run in the user's browser. A script can call outside hosts that the administrator lists for it in **Hosts the script may call**.
+
+## Create a script
+
+<Steps>
+<Step>
+### Start it
+
+In **Scripts**, press **Create script**. **New script** opens.
+</Step>
+<Step>
+### Name it and pick its type
+
+Fill in the name, key and type, and the hosts it may call, if any.
+</Step>
+<Step>
+### Write and test the code
+
+Write the code and use **Validate script** to check it. Then save.
+</Step>
+<Step>
+### Use it
+
+Attach the script where it should run: in a form or layout, or in a workflow transition's **Automation**.
+</Step>
+</Steps>
+
+**Archive script** removes a script from use. Forms and transitions that still use it report validation issues until the script is restored or replaced.
+
+## When a computed value looks wrong
+
+A script or rule computes from the data it gets. Before you report a wrong value, check the input fields. When you report it, give the record, the value you see and the value you expected; the administrator can follow the rule's run step by step in [Testing and diagnosing rules](/docs/en/opero/07-automatyzacja/testowanie-regul).
+
+## Related
+
+- [Rule steps](/docs/en/opero/07-automatyzacja/akcje)
+- [Testing and diagnosing rules](/docs/en/opero/07-automatyzacja/testowanie-regul)
+- [Forms](/docs/en/opero/05-rekordy/formularze)
+- [Form layout](/docs/en/opero/05-rekordy/uklady-formularzy)
+- [Set up a workflow](/docs/en/opero/06-procesy-i-zadania/projektowanie-procesu)

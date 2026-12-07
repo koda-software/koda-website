@@ -1,30 +1,60 @@
 ---
-title: "Rules - introduction"
-description: "Reguła to automat, który sam robi rutynową czynność: wysyła powiadomienie, przelicza wartość, tworzy dokument. Dzięki temu nie trzeba pamiętać o powtarzalnych krokach."
+title: "Rules: introduction"
+description: "A rule runs a set of steps on its own when an event happens: a record changes, a workflow moves, a schedule ticks or someone clicks a button."
 ---
 
-## Actions performed by a rule
+A rule does routine work for you. It waits for an event, such as a new record or a workflow transition, and then runs its steps: it updates fields, creates records, generates documents, or sends emails and notifications. This page explains how rules work and how you recognize what a rule did.
 
-Some actions repeat on every matter: send a notification after approval, recompute the sum of items, mark an overdue invoice, generate a document from a record. In Opero such repetitive steps are performed by a **rule**: an automation that starts by itself when a set event occurs.
+## Where to find it
 
-The effect is simple: certain things happen without the user's involvement and always the same way. That is less to remember and fewer places for a mistake.
+Users do not open rules. You see what they do: a changed field, a new document, a notification, or a button that runs a rule.
 
-## When a rule runs
+Administrators build rules in **Manage** → **Configuration** → **Logic** → **Rules** (`/manage/<orgId>/rules`). This needs the **Rules** module and the permission `org.rules.read`; changing rules needs `org.rules.update`, running them by hand `org.rules.execute`.
 
-A rule does not run all the time. It starts in reaction to an **event**, for example the creation of a record, a change to a field, the performing of a transition in a process, or a set time. Only then does it do what it was built for.
+![The Rules list in Manage: name, category, trigger, steps, executions and status of each rule](/docs/_assets/opero/07-automatyzacja/rules-list.en.webp)
 
-> **Example.** After a leave request is approved, a rule sends a notification to HR by itself and adds the leave to the absence calendar. No one has to remember it or inform anyone by hand.
+## How a rule works
 
-## Recognizing that a rule acted
+| Part | What it is |
+| --- | --- |
+| **Trigger** | The event that starts the rule, for example **Record created**, **Workflow transitioned**, **Cron job** or **Manual**. See [Rule triggers](/docs/en/opero/07-automatyzacja/wyzwalacze). |
+| **Steps** | What the rule does, in order, with branches and loops. See [Rule steps](/docs/en/opero/07-automatyzacja/akcje). |
+| **Active** | Only an active rule runs on its own. "Inactive rules are saved but do not run automatically." |
+| **Executions** | Every run is recorded with its result: **Success**, **Failed** or **Skipped**. See [Testing and diagnosing rules](/docs/en/opero/07-automatyzacja/testowanie-regul). |
 
-Usually by the effect: a notification appeared, a field value changed, a document was produced that you did not create by hand. This is normal. If something in a record changes by itself, a rule is most often behind it, not a fault.
+The rule editor shows the trigger and the steps as a diagram in the **Pipeline** section.
 
-## Limitations of rules
+Examples from the sample module **DOCS-TEST Umowy**:
 
-- **It will not make a decision that requires human judgment.** A rule performs a set step; it does not replace an approval.
-- **It will not fix wrong data.** If it computes something on bad data, the result will be bad too.
-- **It does not act retroactively by itself.** A change to a rule usually concerns events from now on, not old records.
+| Rule | Trigger | Steps |
+| --- | --- | --- |
+| Powiadom opiekuna o nowej umowie | **Record created** on a contract | **Send notification** to the contract's owner |
+| Wygeneruj kartę umowy | **Manual**, from a row action on the list | **Run query** → **Generate document** → **Attach file** |
+| Przypomnienie o kończących się umowach | **Cron job**, Mondays at 8:00 | **Fetch records** → **Condition** → **Send notification** to a role |
 
-## Incorrect automation behavior
+## Recognize what a rule did
 
-If a rule did something unexpected or failed to do something, report it specifically: which record, when, what you expected. The administrator can see what the rule actually did step by step, so it is usually quick to see where the cause lies.
+- A field changed while you have the record open: a banner says "Rule \{rule\} updated \{fields\} a moment ago."
+- A file or document appeared on the record that nobody attached by hand.
+- You got a notification from a rule (type **Automation notification**, or the type the rule chose).
+- A button or list action ran a rule: you see its result straight away.
+
+## What rules do not do
+
+- A rule runs only for events after it is saved and active. It never goes back over old records by itself. An administrator can run it for one existing record from **Run**; see [Testing and diagnosing rules](/docs/en/opero/07-automatyzacja/testowanie-regul#run-a-rule-for-real).
+- A rule does not replace an approval. To let a person decide, use a workflow transition.
+- A rule works with the data it gets. If a field is empty or wrong, the result is too.
+
+When something a rule uses is deleted, for example a field, the rule is **Quarantined** and stops, and Opero sends the notification **Rule quarantined**.
+
+## Report a problem with a rule
+
+Give the administrator the record (its number), the time, what you did just before, what happened and what you expected. With that they find the run in **Executions** and see each step's data.
+
+## Related
+
+- [Rule triggers](/docs/en/opero/07-automatyzacja/wyzwalacze)
+- [Rule steps](/docs/en/opero/07-automatyzacja/akcje)
+- [Testing and diagnosing rules](/docs/en/opero/07-automatyzacja/testowanie-regul)
+- [Notifications](/docs/en/opero/07-automatyzacja/powiadomienia-z-regul)
+- [Workflows: introduction](/docs/en/opero/06-procesy-i-zadania/procesy-wprowadzenie)

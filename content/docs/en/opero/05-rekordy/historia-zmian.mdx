@@ -1,27 +1,75 @@
 ---
 title: "Record change history"
-description: "Rekord pamięta, co się z nim działo: kto go założył, kto i kiedy zmienił pole, jak sprawa przechodziła przez etapy. Historia pozwala odtworzyć bieg sprawy."
+description: "See who changed a record and when in ⋯ → Changes history, and restore an earlier version of a rich-text field."
 ---
 
-## A record remembers its flow
+Every record keeps a history of what happened to it: field changes, stage changes, comments and files, with who made each change and when. This page shows where to open the history, how to read and filter it, and how to bring back an earlier version of a rich-text field.
 
-Every record keeps a trace of what happened to it. You can see who created it and when, who changed fields, and how the matter moved through the successive process stages. This is not extra work on the user's part; it happens by itself during ordinary work on the record.
+## Where to find it
 
-The history is there so that the course of a matter can be reconstructed: what was agreed, when something changed, where a field's current value came from.
+On the record page (or in the record dialog), open the **⋯** menu and choose **Changes history**. The history opens in a dialog.
 
-## Uses of the history
+You need the company permission `company.activityEvents.read` (shown in the role editor as "Read company activity events"). Without it, the menu has no **Changes history** item.
 
-- **Taking over someone else's matter.** Instead of asking around, you read what happened and enter the subject with context.
-- **Clearing up a misunderstanding.** "The amount was different" is settled by looking at who changed it and when, without looking for someone to blame.
-- **Reconstructing a decision.** You can see when a matter moved to the next stage and in what order.
+Stage moves are also shown step by step on the workflow graph: ⋯ → **Workflow history**. See [Workflow history](/docs/en/opero/06-procesy-i-zadania/historia-przebiegu).
 
-> **Example.** A client claims the deadline was different. You open the ticket's history and see that the deadline changed a week ago during an arrangement with the client, with the person and date given. The matter is cleared up in a minute, without guessing.
+![The history timeline of the Workflow history dialog: each transition with its stages and comment](/docs/_assets/opero/05-rekordy/workflow-history.en.webp)
 
-## Limitations of the history
+## Read the history
 
-- **The history is not comments.** It shows what changed, but not always why. If a decision needs a justification, add it in a comment; the history remembers the fact of the change, the comment remembers the reason.
-- **The history is not a trash bin.** It is a record of what happened, not an undo mechanism. Restoring data is handled by the administrator, if it is possible at all.
+![The Changes history dialog: the user filter, the No background jobs chip and the entries of one day](/docs/_assets/opero/05-rekordy/changes-history.en.webp)
 
-## Additional notes
+Entries are grouped by day, newest first. Each entry shows who made the change, the time, and what changed:
 
-Since a record remembers changes, it is worth working as if someone might one day look at it, because they usually will. This is not surveillance, but transparency: everyone sees the same, reliable record of the matter's course, and no one has to rely solely on someone's memory.
+| Entry | What it shows |
+| --- | --- |
+| **Record created** | The values the record started with, each as **Empty** → value. Long lists end with "+\{count\} additional changes". |
+| **Record updated** | Each changed field with its value before → after. |
+| **Workflow stage changed** | **Stage** with the previous and the new stage. |
+| **Comment added** | A new comment. See [Comments and mentions](/docs/en/opero/05-rekordy/komentarze-i-wzmianki). |
+| **Attachment added** | The name of the added file. See [Files](/docs/en/opero/05-rekordy/zalaczniki). |
+
+Who made the change is a person, a rule (marked **Automation rule**) or a connected app ("via \{client\}", "on behalf of \{name\}"). The history records who or what made a change; the reason belongs in a comment.
+
+Click an entry to open **Activity details**: every changed field with **Before** and **After**. **Previous event** and **Next event** move through the history.
+
+## Filter the history
+
+- **Filter by user** (**Any user** by default) shows the changes of one person.
+- **Filter** adds more conditions.
+- The **No background jobs** chip is on by default and hides changes made by background jobs. Remove it to see them.
+- **Per page** at the bottom sets how many entries you see at a time; the full-screen button enlarges the dialog.
+
+## Restore an earlier version of a rich-text field
+
+For a long rich-text value, Opero keeps the full text of earlier versions. Such an entry has **View version**.
+
+<Steps>
+<Step>
+In **Changes history**, press **View version** on the change. The dialog **Version of \{field\}** opens with the tabs **Changes** and **This version**.
+</Step>
+<Step>
+Press **Restore into editor**. The record's edit page opens with the old text in the field and the banner "Restored the version from \{date\}. Save to keep it, or discard."
+</Step>
+<Step>
+Press **Save changes** to keep the restored text, or **Discard restored version** to drop it.
+</Step>
+</Steps>
+
+**Restore into editor** is offered only to people who can edit the record, and only for the record's own fields; translations and subordinate rows can be viewed but not restored. When the full text was not kept, you see "The full text of this version wasn't kept." Other fields have no restore: enter the earlier value again by hand, using **Before** in the details.
+
+## Changes made at the same time
+
+When two people edit the same record, the second save is refused and nothing is overwritten: "This record was saved by someone else since you opened it." When a rule changes the record you have open, the notice offers **Show changes**, which opens the history at that change.
+
+## For administrators
+
+Give the permission `company.activityEvents.read` to a company role in **Manage** → **Organization** → **Roles**; see [Roles and permissions](/docs/en/opero/11-konto-i-dostep/role-i-uprawnienia). The organization-wide log of changes is in **Manage** → **Monitoring** → **Logs** (`/manage/<orgId>/activity-logs`).
+
+## Related
+
+- [The record page](/docs/en/opero/05-rekordy/formularz-rekordu)
+- [Comments and mentions](/docs/en/opero/05-rekordy/komentarze-i-wzmianki)
+- [Rich text fields](/docs/en/opero/05-rekordy/pola-tekstu-sformatowanego)
+- [Workflow history](/docs/en/opero/06-procesy-i-zadania/historia-przebiegu)
+- [Roles and permissions](/docs/en/opero/11-konto-i-dostep/role-i-uprawnienia)

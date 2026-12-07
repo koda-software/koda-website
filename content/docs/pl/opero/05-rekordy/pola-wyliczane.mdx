@@ -1,31 +1,78 @@
 ---
 title: "Numery i pola wyliczane"
-description: "Skąd bierze się numer rekordu, dlaczego pojawia się dopiero po zapisaniu i czemu części pól nie da się edytować, choć widać w nich wartość."
+description: "Skąd biorą się numery rekordów, kiedy się pojawiają i zaczynają od nowa, skąd luki w numeracji i jak powstają inne wartości wyliczane."
 ---
 
-## Numer nadaje system
+Rekordy obiektu własnego dostają numer z **Pola kodu generowanego**; faktury sprzedaży dostają go z serii numeracji. W Opero nie ma typu pola z formułą: sumy i inne wartości wyliczane pochodzą ze skryptów formularza albo z reguł. Ta strona wyjaśnia wszystkie trzy przypadki.
 
-Rekordy, które muszą mieć jednoznaczne oznaczenie, dostają je automatycznie: zgłoszenie dostaje numer zgłoszenia, faktura numer faktury, umowa numer umowy. Numer powstaje według wzoru ustalonego przy wdrożeniu i zwykle zawiera symbol rodzaju, rok i kolejną liczbę, na przykład ZG/2026/0117.
+## Gdzie to znaleźć [#where-to-find-it]
 
-Dwie rzeczy wynikają z tego wprost.
+- Numer to pole na stronie rekordu, na przykład **SZK/2026/002**. Ma format ustalony przez administratora.
+- Numer faktury sprzedaży jest na fakturze; zobacz [Faktury sprzedaży](/docs/pl/opero/09-moduly-gotowe/faktury-sprzedazy).
 
-- **Numer pojawia się dopiero po zapisaniu rekordu.** Zanim rekord istnieje, nie ma czego numerować, więc podczas wypełniania formularza pole numeru jest puste.
-- **Numeru zwykle nie da się zmienić.** Jest identyfikatorem sprawy w rozmowach, mailach i dokumentach, więc jego edycja jest celowo zablokowana.
+![Formularz rekordu z wyróżnionym Polem kodu generowanego: SZK/2026/002, wyszarzone i tylko do odczytu](/docs/_assets/opero/05-rekordy/record-number.pl.webp)
 
-## Numeracja zaczyna się od nowa co rok
+## Jak rekord dostaje numer [#how-a-record-gets-its-number]
 
-Jeżeli wzór numeru zawiera rok, licznik startuje od jedynki po zmianie roku. Nie jest to usterka, tylko standardowa praktyka: numer ma być krótki i czytelny w obrębie roku.
+<Steps>
+<Step>
+Przy tworzeniu rekordu Pole kodu generowanego jest ukryte. Niczego nie wpisujesz. Jeśli administrator włączył **Zezwalaj na ręczną wartość przy tworzeniu**, pole jest widoczne i możesz wpisać własny kod.
+</Step>
+<Step>
+Przy zapisie Opero buduje numer z **Szablonu** pola, na przykład `SZK/{{ now.year }}/{{ seq.number | pad: 3 }}` daje `SZK/2026/002`.
+</Step>
+<Step>
+Po utworzeniu rekordu pole jest tylko do odczytu. To ustawienie **Tylko do odczytu po utworzeniu**, domyślnie włączone; administrator może je wyłączyć.
+</Step>
+</Steps>
 
-> **Przykład.** Ostatnie zgłoszenie grudnia to ZG/2026/0117, a pierwsze styczniowe to ZG/2027/0001. Oba są poprawne i oba są jednoznaczne, bo rok jest częścią numeru.
+## Kiedy numeracja zaczyna się od nowa [#when-numbering-starts-again]
 
-## Przerwy w numeracji
+Licznik nie zeruje się dlatego, że w numerze jest rok. Decyduje **Zakres sekwencji** pola, czyli to, które rekordy dzielą jeden licznik:
 
-Zdarza się, że po numerze 0042 następny rekord dostaje 0044. Numer bywa rezerwowany w chwili zakładania rekordu, więc gdy zapis się nie powiedzie albo rekord zostanie usunięty, numer zostaje wykorzystany i nie wraca do puli. To normalne działanie, a nie zagubiony dokument.
+| Zakres sekwencji | Jeden licznik dla |
+| --- | --- |
+| **Według organizacji** | Całej organizacji. |
+| **Według firmy** | Każdej firmy. |
+| **Według modułu** | Każdego modułu w każdej firmie. |
+| **Według obiektu** | Każdego obiektu w każdej firmie. |
+| **Według pola** | Tego pola w każdej firmie. |
+| **Według pola i roku** | Tego pola w każdej firmie, od nowa w każdym roku kalendarzowym. |
+| **Własny** | Tego, co określa szablon **Własny zakres sekwencji**. |
 
-Jeżeli w firmie ciągłość numeracji jest wymagana przepisami, zgłoście to administratorowi: to temat na osobne ustalenie, a nie coś, co da się poprawić klikając.
+Na przykład przy **Według pola i roku** ostatnie szkolenie 2026 roku może mieć numer SZK/2026/117, a pierwsze w 2027 SZK/2027/001. **Start** pola ustala pierwszy numer, a **Krok** to, o ile licznik rośnie za każdym razem.
 
-## Pola liczone automatycznie
+## Luki w numeracji [#gaps-in-numbering]
 
-Poza numerem rekord ma zwykle wartości, których nikt nie wpisuje ręcznie: suma pozycji, liczba dni do terminu, wartość po rabacie, saldo. Wylicza je system, zwykle przy zapisie rekordu, i dlatego takie pola są tylko do odczytu.
+Numer jest pobierany przy zapisie rekordu, w tej samej operacji. Nieudany zapis nie zużywa numeru. Luka powstaje, gdy:
 
-Jeżeli wyliczona wartość wygląda na błędną, nie obchodź tego przez wpisanie poprawki gdzie indziej. Zgłoś to administratorowi razem z numerem rekordu, bo najczęściej chodzi o warunek w regule, który nie obejmuje danego przypadku.
+- rekord zostanie usunięty: jego numer nie jest nadawany ponownie;
+- **Krok** jest większy niż 1: numery celowo są przeskakiwane.
+
+## Numery faktur sprzedaży [#sales-invoice-numbers]
+
+Faktura sprzedaży dostaje numer z serii numeracji w chwili wystawienia, a nie przy tworzeniu szkicu. Serie ustawia administrator w **Zarządzanie** → **Moduły** → **Księgowość** → **Numeracja faktur** (`/manage/<orgId>/modules/accounting/invoice-numbering`). **Zasięg licznika** to jeden licznik dla całej organizacji albo jeden na firmę, a seria może się zerować co rok albo co miesiąc. Zobacz [Faktury sprzedaży](/docs/pl/opero/09-moduly-gotowe/faktury-sprzedazy).
+
+## Wartości wyliczane [#computed-values]
+
+Nie ma typu pola, który sam liczy wartość. Suma pozycji, liczba dni do terminu czy wartość po rabacie powstaje na jeden z dwóch sposobów:
+
+| Źródło | Kiedy wartość się zmienia |
+| --- | --- |
+| Skrypt formularza typu **Wyliczana wartość pola** | Na bieżąco, podczas wypełniania formularza. |
+| Krok reguły **Zaktualizuj rekord** | Po wyzwalaczu reguły, na przykład po zapisaniu rekordu. Zobacz [Kroki reguły](/docs/pl/opero/07-automatyzacja/akcje). |
+
+Takie pole jest tylko do odczytu tylko wtedy, gdy ustawi to formularz albo skrypt. Jeśli wartość wyliczana wygląda źle, podaj administratorowi numer rekordu i nazwę pola: przyczyna jest w skrypcie albo w regule.
+
+## Dla administratorów [#for-administrators]
+
+- Numer: **Zarządzanie** → **Konfiguracja** → **Dane** → **Moduły własne** → moduł → obiekt → **Dodaj pole** → typ **Pole kodu generowanego**. W **Ustawieniach kodu generowanego** ustaw **Szablon** i **Zakres sekwencji** (dla zerowania co rok **Według pola i roku**), opcjonalnie **Start**, **Krok**, **Tylko do odczytu po utworzeniu** i **Zezwalaj na ręczną wartość przy tworzeniu**. Następnie **Opublikuj**.
+- Wartość wyliczana: skrypt formularza typu **Wyliczana wartość pola** (**Zarządzanie** → **Konfiguracja** → **Logika** → **Skrypty**) albo reguła z krokiem **Zaktualizuj rekord**; zobacz [Skrypty i kod](/docs/pl/opero/07-automatyzacja/skrypty-wlasne) i [Kroki reguły](/docs/pl/opero/07-automatyzacja/akcje).
+
+## Powiązane [#related]
+
+- [Pola podstawowe](/docs/pl/opero/05-rekordy/pola-podstawowe)
+- [Obiekty podrzędne](/docs/pl/opero/05-rekordy/obiekty-podrzedne)
+- [Faktury sprzedaży](/docs/pl/opero/09-moduly-gotowe/faktury-sprzedazy)
+- [Kroki reguły](/docs/pl/opero/07-automatyzacja/akcje)
+- [Skrypty i kod](/docs/pl/opero/07-automatyzacja/skrypty-wlasne)

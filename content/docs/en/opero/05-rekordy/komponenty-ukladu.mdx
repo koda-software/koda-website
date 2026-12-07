@@ -1,34 +1,63 @@
 ---
 title: "Extra elements on the form"
-description: "Przyciski, zestawienia, listy i bloki informacyjne osadzone na formularzu rekordu: co robią i czego się po nich spodziewać."
+description: "Blocks besides fields on a record form: separator, heading, Block, List, SQL list, report, calendar, button and comments."
 ---
 
-## Form content beyond fields
+Besides fields, a form's layout can hold blocks that show something or start something. This page lists the blocks you can meet on a record page, what each does, and the messages a block shows when it cannot display its content.
 
-Besides fields, a record form may contain elements that do not store information but show something or start something. It is worth recognizing them, because they behave differently from fields.
+## Where to find it
 
-| Element | What it does |
-| --- | --- |
-| Divider line | organizes a long section, does nothing beyond that |
-| Information block | shows content prepared by the administrator: an instruction, a warning, a summary |
-| Button | starts an action, for example generates a document or opens a related screen |
-| List | shows a summary of records related to the one you are on |
-| Summary | shows a chart or a table built on the record's data |
+- You see these blocks in the body of a record page or in the side panel's **General** tab, wherever the form's layout puts them.
+- Administrators add them from the block palette of the form layout editor: **Manage** → **Configuration** → **Custom Modules** → module → object → **Forms** tab → form. See [Form layout](/docs/en/opero/05-rekordy/uklady-formularzy).
+
+![The block palette with the Layout, Fields, Content and Data & reports groups](/docs/_assets/opero/05-rekordy/layout-palette.en.webp)
+
+## Blocks
+
+| Block | Palette group | What you see on the record |
+| --- | --- | --- |
+| **Separator** | Layout | A dividing line. |
+| **Heading** | Content | A heading text. |
+| **Block** | Content | A custom block built by an administrator in **Manage** → **Configuration** → **Blocks**. It can show data of the record, for example a balance or a warning. |
+| **List** | Data & reports | A record list from **Manage** → **Configuration** → **Lists**, limited to records related to this one. It keeps the list's actions, such as open, create, edit, delete and rule actions, as the list defines them. See [Record list](/docs/en/opero/04-listy-rekordow/lista-rekordow). |
+| **SQL list** | Data & reports | A table from **Manage** → **Configuration** → **SQL lists**. Its parameters are filled from the page, for example with this record's ID. |
+| **Report** | Data & reports | A report as a table or chart. With **Show controls** you can filter it and drill down. See [Reports in Opero](/docs/en/opero/08-raporty-i-dokumenty/raporty-wprowadzenie). |
+| **Calendar** | Data & reports | A calendar of records. |
+| **Button** | Actions & forms | A button that opens a link or runs a rule (see below). |
+| **Comments** | Collaboration | The record's comment thread inside the form, on the view and edit pages only. See [Comments and mentions](/docs/en/opero/05-rekordy/komentarze-i-wzmianki). |
+
+Other modules add their own blocks when they are on, for example **Timesheet** and **Log time**, or **Helpdesk tickets** and **Create helpdesk ticket** under Components.
 
 ## Buttons
 
-A button on the form does exactly what its name describes. If the name is not obvious, ask the administrator instead of testing by trial: some actions change data or send something outside.
+A button's label is free text chosen by the administrator. What it does is one of two actions:
 
-A button is sometimes visible only in certain situations, for example after the record is saved or at a specific stage of the matter. Its disappearance after a stage change is intended.
+| Action | What happens when you press it |
+| --- | --- |
+| **Open URL** | Opens an address, in the same tab or a new tab. The address can include values of the record. |
+| **Execute rule** | Runs a manual rule. If the rule has parameters, you fill them in before it runs. Then you see "Rule executed." |
 
-## Information blocks
+A button that runs a rule does whatever that rule's steps do: create records, send messages, generate a document and attach it, and so on. To know what a button does, look at its rule; see [Rules: introduction](/docs/en/opero/07-automatyzacja/reguly-wprowadzenie) and [Rule steps](/docs/en/opero/07-automatyzacja/akcje).
 
-An information block is a place where the administrator leaves content to be read, not filled in: a procedure, an explanation of what to watch for, a warning in an unusual situation. Sometimes its content changes depending on the record's contents.
+A button shows only where its layout puts it and when its **Availability** condition and **Show in modes** allow. For example, a button limited to one workflow stage disappears when the record moves on. Its look is one of **Primary button**, **Secondary**, **Ghost** or **Danger**.
 
-> **Example.** On a leave request form an information block shows the number of days left to use, and when the limit is exceeded it changes into a warning. It is not a field, so it cannot be filled in.
+## Messages from blocks
 
-## Lists and summaries
+| Message | Why |
+| --- | --- |
+| "Save the record first to see this list." | A list block on the create page; the record does not exist yet. |
+| "You cannot see the records of this list." | You have no access to the list's records. |
+| "You do not have access to this report here." | You have no access to the report in this company. |
+| "You do not have access to this SQL list here." | You have no access to the SQL list in this company. |
 
-A list shows records related to the one you are on, and a summary presents data in the form of a chart or a table. Both are **for viewing only**: changes are made on the individual records' forms, which you can usually reach from the list.
+Lists, SQL lists and reports show data of the current company.
 
-If in a summary you see data you did not expect, check whether you are looking at the whole organization instead of your own department. The scope is set by the administrator when building the screen.
+## Related
+
+- [Form layout](/docs/en/opero/05-rekordy/uklady-formularzy)
+- [Record list](/docs/en/opero/04-listy-rekordow/lista-rekordow)
+- [Reports in Opero](/docs/en/opero/08-raporty-i-dokumenty/raporty-wprowadzenie)
+- [Rules: introduction](/docs/en/opero/07-automatyzacja/reguly-wprowadzenie)
+- [Rule steps](/docs/en/opero/07-automatyzacja/akcje)
+- [Scripts and code](/docs/en/opero/07-automatyzacja/skrypty-wlasne)
+- [Custom pages](/docs/en/opero/03-poruszanie-sie-po-systemie/strony-wlasne)

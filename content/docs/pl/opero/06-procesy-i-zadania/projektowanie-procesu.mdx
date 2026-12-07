@@ -1,32 +1,117 @@
 ---
-title: "Projektowanie procesu"
-description: "Proces w firmie da się zmienić bez projektu informatycznego. Jak dobrze opisać potrzebę, żeby nowy albo poprawiony obieg powstał szybko i trafił w to, o co chodzi."
+title: "Konfiguracja procesu"
+description: "Jak administrator buduje i publikuje proces w Zarządzaniu: etapy, przejścia, przypisania, warunki i publikacja."
 ---
 
-## Proces jako konfiguracja
+Ta strona jest dla administratorów organizacji. Pokazuje, jak zbudować proces w Zarządzaniu, od pierwszego etapu do publikacji, i co zmienia się dla rekordów, które już są w procesie, gdy publikujesz nową wersję.
 
-Obieg sprawy, akceptacje, kolejność etapów, to wszystko w Opero jest **ustawieniem, a nie programem do napisania**. Dlatego nowy proces albo poprawka istniejącego powstaje w dni, nie w miesiące, i nie wymaga aktualizacji systemu.
+## Zanim zaczniesz [#before-you-start]
 
-Istotne jest jedno: dobrze opisać, jak sprawa ma płynąć. Im konkretniej, tym mniej rund poprawek.
+| Potrzebujesz | Do czego |
+| --- | --- |
+| Modułu **Procesy** | Ekranu. Gdy plan go nie obejmuje, element menu ma kłódkę. |
+| `org.workflows.read` | Otwierania listy i edytora. |
+| `org.workflows.create` | **Utwórz proces**. |
+| `org.workflows.update` | Zmieniania i publikowania procesu oraz karty **Lista zadań**. |
+| `org.workflows.delete` | **Usuń proces**. |
 
-## Opis potrzeby
+## Gdzie to znaleźć [#where-to-find-it]
 
-Administrator zbuduje proces szybciej, dysponując tymi informacjami.
+**Zarządzanie** → **Konfiguracja** → **Logika** → **Procesy** (`/manage/<orgId>/workflows`). Strona **Administracja procesami** ma dwie karty: **Definicje procesów** i **Lista zadań**. Proces otwiera się w edytorze pod adresem `/manage/<orgId>/workflows/<id>`.
 
-- **Etapy.** Przez jakie stany przechodzi sprawa, po kolei. Na przykład: złożony, do akceptacji, zatwierdzony, zrealizowany.
-- **Decyzje.** Gdzie ktoś coś zatwierdza albo odrzuca i co się wtedy dzieje. Odrzucenie zwykle zawraca sprawę, warto powiedzieć dokąd.
-- **Kto co robi.** Na każdym etapie: kto ma wykonać zadanie i kto może pchnąć sprawę dalej.
-- **Warunki.** Czy są rzeczy, bez których nie wolno ruszyć dalej, na przykład brak kwoty albo brak załącznika.
-- **Zakończenia.** Jak sprawa może się skończyć. Często jest więcej niż jedno zakończenie, na przykład zrealizowana i odrzucona.
+Lista pokazuje nazwę procesu, **Cel procesu**, status, **Stan szkicu** (na przykład **Oczekujący szkic**) i **Opublikowano o**.
 
-> **Przykład.** Zamiast "chcę obieg faktur", napisz: faktura wpływa jako Do sprawdzenia (księgowa), po sprawdzeniu idzie Do akceptacji (kierownik), kierownik akceptuje albo odrzuca z komentarzem, po akceptacji faktura jest Zatwierdzona. To wystarcza, żeby zbudować proces bez dopytywania.
+## Tworzenie procesu [#create-a-workflow]
 
-## Skutki zmiany
+<Steps>
+<Step>
+### Rozpocznij [#start-it]
 
-- **Zmiana wchodzi w całości i naraz**, po opublikowaniu przez administratora. Do tej chwili działa stara wersja.
-- **Sprawy już rozpoczęte dokończą się po staremu.** Nowy obieg działa dla spraw zaczętych po zmianie. To zamierzone, żeby nie wywracać spraw w toku.
-- **Dane nie znikają.** Zmiana obiegu nie rusza zawartości rekordów ani historii.
+Naciśnij **Utwórz proces**. W oknie **Nowy proces**, w polu **Punkt startowy**, wybierz **Pusty proces** albo gotowy szablon.
+</Step>
+<Step>
+### Uzupełnij dane [#fill-in-the-details]
 
-## Nieprawidłowe działanie procesu
+W sekcji **Szczegóły** edytora podaj **Nazwę** i **Opis**. Włącz **Wymagany przy tworzeniu**, jeśli rekordów nie można tworzyć bez tego procesu: wtedy uruchamia się on sam na każdym nowym rekordzie. Naciśnij **Zapisz metadane**.
+</Step>
+<Step>
+### Wybierz, na czym działa [#choose-what-it-runs-on]
 
-Zgłoś konkretną sprawę oraz przebieg niezgodny z oczekiwaniem: numer rekordu, co zrobiłeś, czego się spodziewałeś, co się stało. Administrator odtworzy przebieg tej sprawy i zwykle okazuje się jedno z dwojga: albo trafił się przypadek, którego obieg nie obejmuje, albo sprawa poszła dokładnie tak, jak ustalono, tylko ustalenie wymaga korekty.
+W sekcji **Obiekty** wybierz **Cel procesu**: faktury sprzedaży, faktury kosztowe, kontrahentów, budżety, zgłoszenia helpdesk albo rekordy obiektu własnego.
+</Step>
+<Step>
+### Ustaw ponowne uruchomienia i usuwanie [#set-reruns-and-deleting]
+
+W sekcji **Konfiguracja** zdecyduj o **Zezwalaj na uruchamianie więcej niż raz dla rekordu**, a w **Dostęp do usuwania**, czy rekordy można usuwać na etapie początkowym (**Zezwalaj na usuwanie na etapie początkowym**) i później (**Zezwalaj na usuwanie na kolejnych etapach**).
+</Step>
+</Steps>
+
+## Etapy i przejścia [#draw-stages-and-transitions]
+
+Sekcja **Tablica** zawiera schemat procesu. **Tryb edytora** przełącza między **Wizualny** i **Tabela**.
+
+![Edytor procesu z etapami i przejściami procesu Obieg umowy](/docs/_assets/opero/06-procesy-i-zadania/workflow-editor.pl.webp)
+
+- **Dodaj etap** dodaje etap. Kliknij etap, aby go edytować.
+- Przeciągnij od jednego etapu do drugiego, aby dodać przejście. Kliknij przejście, aby je edytować.
+- **Automatyczny układ** porządkuje schemat; **Ukryj nazwy połączeń** / **Pokaż nazwy połączeń** przełącza etykiety przejść; **Zapisz jako obraz** i **Drukuj graf** eksportują schemat.
+
+### Ustawienia etapu [#stage-settings]
+
+| Sekcja | Ustawienia |
+| --- | --- |
+| **Rodzaj etapu** | **Etap początkowy** (dokładnie jeden; „Nowe rekordy wchodzą do procesu na tym etapie.”), **Etap końcowy** („Dojście do tego etapu kończy proces.”), **Zwykły etap**. **Zablokowany do edycji**: „Nikt nie może edytować rekordu na tym etapie, również osoba przypisana.” |
+| **Przypisywanie** | **Przypisanych na rekord** (**Jedna osoba** / **Kilka osób**); **Przypisanie po wejściu** (osoby, role albo na etapie początkowym **Osoba rozpoczynająca**); **Automatycznie wybierz członka roli** ze **Strategią** (**Rotacyjnie** / **Najmniej obciążony**) i **Gdy żaden członek się nie kwalifikuje** (**Przypisz rolę** / **Pozostaw bez przypisania**); **Kto może być przypisany** (**Każdy w firmie** albo **Tylko wskazane osoby lub role**); **Osoby z dostępem do zmiany przypisania mogą przekazać zadanie**; **Zachowaj osobę przypisaną na poprzednim etapie, jeśli ten etap sam nikogo nie przypisuje**. |
+| **Dostęp** | **Może edytować rekord**: **Wszyscy**, **Osoba przypisana i wskazani edytorzy** albo **Tylko wskazani edytorzy**. **Może przenieść do następnego etapu**: **Tylko aktualnie przypisana osoba** (domyślnie) albo **Każdy, kto widzi rekord**. Dotyczy wszystkich przejść wychodzących z etapu. |
+| **Zadanie** | **Tytuł zadania** (pusty oznacza nazwę etapu) i **Termin wykonania**: liczba dni od wejścia rekordu. Termin jest tylko przypomnieniem. Etapy końcowe nie otwierają zadań. |
+| **Akcje modułów** | Które akcje modułów i integracji są dostępne na tym etapie. |
+
+Kolor i ikona etapu zmieniają tylko jego wygląd.
+
+### Ustawienia przejścia [#transition-settings]
+
+| Sekcja | Ustawienia |
+| --- | --- |
+| Trasa | **Z etapu** i **Do etapu**. |
+| **Dostępność** | **Widoczne, gdy**: warunki, które ukrywają przejście, gdy nie są spełnione. **Dozwolone, gdy**: warunki, które pokazują przejście jako niedostępne, gdy nie są spełnione, każdy z powodem widocznym dla użytkownika. |
+| **Dane od użytkownika** | **Komentarz**: opcjonalny albo wymagany (**Komentarz wymagany**). **Następne przypisanie**: **Zachowaj domyślne przypisanie etapu**, **Przypisz do konkretnej osoby lub roli** (także **Osoba wykonująca**), **Pozwól użytkownikowi wybrać podczas przejścia** (z **Wybór ograniczony do**) albo **Przypisz automatycznie z roli**. |
+| **Automatyzacja** | **Przed przejściem**: skrypty w przeglądarce; gdy któryś zakończy się błędem, przejście się zatrzymuje. **Po przejściu**: skrypty w przeglądarce albo reguły z wyzwalaczem **Ręczne uruchomienie** lub **Przejście workflow wykonane**. Zobacz [Skrypty i kod](/docs/pl/opero/07-automatyzacja/skrypty-wlasne). |
+
+Akceptacja to przejście, na przykład **Zaakceptuj**; odrzucenie to przejście z powrotem na wcześniejszy etap, na przykład **Odrzuć**. Dodaj tyle etapów końcowych, ile potrzebujesz.
+
+## Publikacja [#publish]
+
+Zmiany trafiają do szkicu. Dla użytkowników nic się nie zmienia, dopóki nie opublikujesz.
+
+<Steps>
+<Step>
+### Zapisz albo opublikuj [#save-or-publish]
+
+Naciśnij **Publikuj**. W pozostałych akcjach przycisku możesz wybrać **Zapisz szkic**, aby wrócić do pracy później, albo **Odrzuć szkic**, aby porzucić zmiany.
+</Step>
+<Step>
+### Udostępnij proces firmom [#share-it-with-companies]
+
+Opublikowany proces działa tylko w firmach, którym go udostępniono: **Zarządzanie** → **Organizacja** → **Firmy** → firma → **Zasoby**.
+</Step>
+</Steps>
+
+Każda publikacja zostaje w **⋯** → **Publikacje**. **Przywróć do szkicu** wczytuje wcześniejszą publikację do szkicu.
+
+## Zmiana procesu, który jest w użyciu [#change-a-workflow-that-is-in-use]
+
+- Publikacja zmienia także działające rekordy. Od bieżącego etapu korzystają z nowych etapów i przejść.
+- Nie opublikujesz wersji, która usuwa etap, na którym nadal są rekordy.
+- Zmiany etapów i przejść nie zmieniają danych rekordów ani ich [Historii procesu](/docs/pl/opero/06-procesy-i-zadania/historia-przebiegu).
+
+## Inne akcje [#other-actions]
+
+Menu **⋯** w nagłówku ma też **JSON definicji**, **Zarządzaj dostępem** i **Usuń proces**. Usunięcie procesu anuluje jego otwarte zadania i zwalnia jego rekordy.
+
+## Powiązane [#related]
+
+- [Procesy: wprowadzenie](/docs/pl/opero/06-procesy-i-zadania/procesy-wprowadzenie)
+- [Przypisania i akceptacje](/docs/pl/opero/06-procesy-i-zadania/przypisania-i-akceptacje)
+- [Reguły: wprowadzenie](/docs/pl/opero/07-automatyzacja/reguly-wprowadzenie)
+- [Skrypty i kod](/docs/pl/opero/07-automatyzacja/skrypty-wlasne)
+- [Wersje robocze i publikacja](/docs/pl/opero/11-konto-i-dostep/wersje-robocze-i-publikacja)

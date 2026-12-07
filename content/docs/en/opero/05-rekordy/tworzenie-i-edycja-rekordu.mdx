@@ -1,36 +1,101 @@
 ---
 title: "Creating and editing a record"
-description: "Jak dodać nowy rekord i jak zmienić istniejący. Formularz prowadzi przez pola, pola wymagane pilnują kompletu, a zapis utrwala zmianę."
+description: "Create a record with Create, edit it with Save changes, and what to do when a save is refused."
 ---
 
-## Adding a new record
+You create a record on its create page and change it on its edit page. Both show the fields of the object's form, a bar with the save button at the bottom and the side panel. This page covers both, and the messages you see when a save is refused.
 
-You create a new record with the add button on the list. A form opens, that is, a set of fields to fill in. The form is arranged to lead you in order: from the basic data to the details.
+## Where to find it
 
-- **Required fields** are marked and without them you cannot save the record. This is deliberate: they ensure a matter is not created without its most important data.
-- **Select fields** offer a list of values, so you do not type a status or category by hand but choose from ready ones.
-- **Saving** makes the record permanent. Only after it does the matter exist and become visible to others.
+| Page | How you get there | URL |
+| --- | --- | --- |
+| Create | The create action in a record list's toolbar (its label is set in the list, for example **Create**), a menu link, or the create button next to a reference field. Organization administrators also have **New record** in the admin bar. | `/dashboard/<company>/custom/<module>/<object>/new` |
+| Edit | Open a record whose object opens in Edit mode, or press **Edit** on the record's view page. | `…/<recordId>/edit` |
 
-> **Example.** You add a service ticket. The form asks for the client, the subject, and the priority. The client and subject are required; the priority has the list Low, Medium, High. You choose, save, and the ticket appears in the list.
+To create you need a form of the object that supports **Create** and that you may use. To edit you need a form that supports **Edit**, and the record's workflow stage must allow editing. When more than one form is available, `?formId=` in the URL picks one.
 
-## Editing an existing record
+## Create a record
 
-To change a record, you open its form and move to editing. You change what is needed and save. A few things worth knowing:
+![The create page: the form's fields, the bar with Cancel and Create, and the side panel with Files; Comments is not available yet](/docs/_assets/opero/05-rekordy/create-page.en.webp)
 
-- **A change takes effect after saving.** Until you save, corrections are not visible to others.
-- **A record remembers what changed.** An edit stays in the history: who changed a field and when. This is not surveillance, but a way to reconstruct what happened with a matter.
-- **Not all fields can be changed.** Some fields may be read-only or computed automatically. If a field is locked, this is usually intended.
+<Steps>
+<Step>
+### Fill in the fields
 
-## Fields computed by the system
+The page title is **New \{name\}**. Fill in the fields; required fields are marked. Fields that the record gets later, such as a generated number, are not on the create page or are read-only.
 
-Some fields are not for typing: the system computes them from other data, for example a value from the price and the quantity, or a record number from a template. Do not try to overwrite them; fill in the source data and the system will compute the value.
+If you may choose the workflow the record starts in, the page has a **Workflow** select. Pick a workflow, or **No workflow** when starting one is optional. When a workflow is required, the select reads **Select required workflow**.
+</Step>
+<Step>
+### Add files if you need them
 
-## A rejected save
+The **Files** tab of the side panel works before the record exists: files you upload there are attached when you create the record. The **Comments** tab stays disabled with "Comments open once the record is created."
+</Step>
+<Step>
+### Create
 
-If a save does not go through, the cause is usually one of three:
+The bar at the bottom shows **Unsaved changes** once you have typed something. Press **Create**. You see **Record created** and the record opens in the object's default mode (View or Edit).
 
-- **An empty required field.** The form will show which one is missing.
-- **A value in the wrong format.** A date or a number entered contrary to what is expected.
-- **A company rule.** Sometimes saving is impossible until the data meets a condition set for the instance, for example an amount above a limit requires a justification to be added.
+**Cancel** leaves the create page and takes you to the dashboard home.
+</Step>
+</Steps>
 
-Read the message, fix the indicated spot, and save again. If the condition is unclear, ask the administrator what the rule is meant to watch for.
+## Edit a record
+
+<Steps>
+<Step>
+### Open the edit page
+
+The page title is **Edit \{name\}**. Many objects open straight on the edit page; on others press **Edit** on the view page.
+</Step>
+<Step>
+### Change the fields
+
+The bar at the bottom changes from **No unsaved changes** to **Unsaved changes**. Changes are not visible to others until you save. If you leave the page with unsaved changes, Opero asks you to confirm.
+</Step>
+<Step>
+### Save
+
+Press **Save changes**. You see **Record updated**. The change is recorded in the record's [Changes history](/docs/en/opero/05-rekordy/historia-zmian).
+</Step>
+</Steps>
+
+## Fields you cannot change
+
+| Reason | What you see |
+| --- | --- |
+| The form's layout marks the field **Read only**. | The field is shown but locked. |
+| The field is a generated code (a number from a template) set to **Read-only after create**. | The value is filled in and locked once the record exists. |
+| A form script makes the field read-only. | The field is locked while the script's condition holds. |
+| The workflow stage is read-only. | The whole record is read-only: "This stage is read-only." |
+
+Computed fields take their value from other fields; fill in the source fields instead. See [Numbers and computed fields](/docs/en/opero/05-rekordy/pola-wyliczane).
+
+## When a save is refused
+
+| Message | Cause | What to do |
+| --- | --- | --- |
+| **Please correct the highlighted fields** and "\{count\} fields need attention:" | One or more fields are invalid. Each field shows its own message, for an empty required field "Enter a value for this field." | Fix each highlighted field and save again. |
+| A message under a field or above the form, written by your organization | The form's validation script refused the values. | Change the values as the message says. An administrator edits these scripts in the form editor under **Form scripts**. |
+| "This stage is read-only." | The record is at a workflow stage that does not allow editing. | Move the record to another stage, if you may. See [Workflows: introduction](/docs/en/opero/06-procesy-i-zadania/procesy-wprowadzenie). |
+| "This record was saved by someone else since you opened it." | Someone saved the record after you opened it. Your save is refused so nothing is overwritten. | Reload the record and enter your change again. |
+
+Automation rules do not block a save: they run after it.
+
+While you edit, Opero shows when someone else is editing the same record: "\{name\} is editing \{field\}. If you both save, the second save is refused and nothing is overwritten."
+
+## For administrators
+
+Whether a form is used to create, view or edit is its **Supported types**. Who may use it for each type is set in the form's ⋯ menu → **Manage access**. Required fields come from the object's fields and from the layout's **Required** option; validation is written in **Form scripts**. All of this is on the form page: **Manage** → **Configuration** → **Custom Modules** → module → object → **Forms** tab → form.
+
+## Related
+
+- [The record page](/docs/en/opero/05-rekordy/formularz-rekordu)
+- [Forms](/docs/en/opero/05-rekordy/formularze)
+- [Basic fields](/docs/en/opero/05-rekordy/pola-podstawowe)
+- [Numbers and computed fields](/docs/en/opero/05-rekordy/pola-wyliczane)
+- [Files](/docs/en/opero/05-rekordy/zalaczniki)
+- [Record change history](/docs/en/opero/05-rekordy/historia-zmian)
+- [Starting a workflow](/docs/en/opero/06-procesy-i-zadania/uruchamianie-procesu)
+- [Scripts and code](/docs/en/opero/07-automatyzacja/skrypty-wlasne)
+- [Record list](/docs/en/opero/04-listy-rekordow/lista-rekordow)

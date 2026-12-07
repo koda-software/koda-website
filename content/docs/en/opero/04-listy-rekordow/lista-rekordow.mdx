@@ -1,37 +1,125 @@
 ---
 title: "Record list"
-description: "Lista to zestawienie rekordów jednego obiektu: umów, zgłoszeń, klientów. To punkt wyjścia każdej pracy na danych: przeglądania, otwierania i dodawania rekordów."
+description: "A record list is a List block on a page: rows of one source with the layouts, filters and actions your administrator set up."
 ---
 
-## What a list is
+A record list shows the records of one source, such as contracts, contractors or helpdesk tickets, as rows in a table. This page covers where lists appear, what the toolbar does, how to open records and how to run actions on one or several rows.
 
-A list is a summary of all the records of a single object, for example all contracts or all tickets. Each row is one record, and the columns show its most important fields. A list is the starting point for working with data: from here you open a single matter, from here you add a new one, and here you return when you look for something that already exists.
+## Where to find it
 
-You enter a list from the menu. One menu entry leads to one list, so `Contracts` in the menu opens the contract list, not a single contract.
+Every record list is a **List** block placed on a page. Your organization's menu leads to the page, and the page shows the list under its own heading.
 
-## Contents of a list
+- Open the menu entry your administrator named, for example **Contracts** or **Contractors**. The page opens at `/dashboard/<company>/pages/<page>`.
+- One page can hold several lists, each under its own heading. The same list can also sit on other pages and inside record pages, where it shows only the rows linked to the open record.
+- A list has no address of its own. If your company has no organization menu, the sidebar shows no list pages.
+- You see a list when you can open the page it sits on. Which rows you see depends on your permissions (see [Why two people see different rows](#why-two-people-see-different-rows)).
 
-- **Rows** are records. As many as there are, that many matters of the given kind exist in this company.
-- **Columns** are selected fields, chosen so that a record can be recognized without opening it: number, name, status, date, amount. Not all fields are shown, only those relevant on the list.
-- **Pagination**: long lists are split into pages, so you scroll or move on instead of loading everything at once.
+When some built-in modules are switched on (contractors, sales invoices, cost invoices, budgets, helpdesk), Opero creates a page with a list for each and adds it to the default menu **Main menu**.
 
-Clicking a row opens the record form, that is, the full view of a single matter with all fields.
+## The list toolbar
 
-> **Example.** On the service ticket list you see the columns Number, Client, Subject, Status, and Date received. At a glance you recognize which tickets are new and which are in progress, and you open the one you are to handle.
+![The Contracts list: layout tabs, the Layouts, Filter, Display and Block actions buttons, the Create button and the filter row](/docs/_assets/opero/04-listy-rekordow/list-toolbar.en.webp)
 
-## Working from the list
+From left to right:
 
-A list is not only for looking at. From it you:
+| Control | What it does |
+| --- | --- |
+| Layout tabs | Saved layouts of this list. The star marks your default layout. **+** (**New layout**) saves a new one. See [List, Split, Board and Calendar](/docs/en/opero/04-listy-rekordow/widoki-listy#layouts). |
+| **Layouts** | All layouts of the list, pinned or not. |
+| **Filter** (icon) | Adds a filter. See [Filtering and sorting](/docs/en/opero/04-listy-rekordow/wyszukiwanie-i-filtrowanie). |
+| **Display** (icon) | Switches between List, Split, Board and Calendar and sets columns, grouping and page size. |
+| ⋯ **Block actions** | **Edit this list**, shown only to administrators who can edit lists. |
+| Action buttons | Actions above the list, such as **Create**. |
 
-- **open a record** to read the details or change something,
-- **add a new record** with the add button, which opens the form,
-- **search and filter** to narrow the list to a selected range (described separately),
-- **sort** to set the order, for example newest first.
+Below the headers, the filter row has one input per column. Lists have no search box; to find a record by text, use the filter row or the global search in the top bar.
 
-## Reasons for differences in the visible records
+## Rows and columns
 
-A list shows what you have access to, and that within the company you are currently working in. Two people looking at the same list may therefore see a different number of records if they have different permissions or are in different companies. This is intended, not a fault.
+- Each row is one record. The columns are the ones the list offers; you can hide, show and reorder them in **Display** → **Columns**, or right-click a header and choose **Hide column** or **Insert column…**. You cannot add a column the list does not have.
+- At the bottom you see the number of rows ("13 results") and **Per page**, which you set to 25, 50 or 100.
+- When nothing matches, the list says "No records to show."
 
-## Gaps in the list
+An administrator adds columns to a list in **Manage** → **Configuration** → **Interface** → **Lists** → the list → **List columns**.
 
-If the list is missing a column that would help recognize records, or the column order is inconvenient, report it to the instance administrator. The list column layout is configurable and the change takes a moment.
+## Open a record
+
+Click a row to open the record page. Rows open records only when the list offers the **Open** action. The record page shows the object's form for viewing, so it may show fields the list does not, and leave out others.
+
+In the Board, Calendar and Split views a click opens the record beside the list or in a dialog instead. See [List, Split, Board and Calendar](/docs/en/opero/04-listy-rekordow/widoki-listy).
+
+## Create a record
+
+Press **Create** above the list. The button appears only when the list offers it and you may create records of that kind. Some sources use their own label, such as **Create budget** or **New ticket**. It opens the create form the list is set to use.
+
+## Row menu and row actions
+
+Right-click a row, or press **Actions** at the end of the row, to open its menu.
+
+![The row menu of a contract: Open, Open in new tab, Copy link, a rule action, Edit, Delete and Select](/docs/_assets/opero/04-listy-rekordow/row-menu.en.webp)
+
+| Item | What it does |
+| --- | --- |
+| **Open** | Opens the record. |
+| **Open in new tab** | Opens the record in a new browser tab. |
+| **Copy link** | Copies the record's address. |
+| Actions of the list | Built-in actions such as **Edit** and **Delete**, and actions your administrator added: a manual rule, a script or a link. In the example, "Wygeneruj kartę umowy" runs a rule. |
+| **Select** / **Deselect** | Adds the row to the selection. Shift-click selects a range. |
+
+An action that asks before running shows "Run “\{action\}” on this record?". When it finishes you see "“\{action\}” done.".
+
+**Delete** and **Delete selected** on records of custom objects are available only to organization owners.
+
+## Run an action on several rows
+
+<Steps>
+<Step>
+### Select the rows
+
+Right-click a row and choose **Select**. A checkbox column appears; tick more rows, or tick the header checkbox (**Select all rows on this page**).
+</Step>
+<Step>
+### Run the action
+
+The bar above the table shows "\{count\} selected" and the actions for selected rows, such as **Delete selected** or an action your administrator added. Press the action. If it asks, confirm "Run “\{action\}” on \{n\} selected records?".
+</Step>
+<Step>
+### Clear the selection
+
+Press **Clear selection** when you are done.
+</Step>
+</Steps>
+
+![Two selected contracts: the bar shows 2 selected, an action for selected rows and Clear selection](/docs/_assets/opero/04-listy-rekordow/bulk-selection.en.webp)
+
+Selection exists in the List and Split views only.
+
+## Why two people see different rows
+
+A list shows only the records that pass all of these:
+
+- **The list's own conditions.** An administrator can set conditional filters that apply to every viewer and are never shown, for example "only my contracts" through the current user.
+- **Your permissions.** Built-in sources follow your company permissions. A custom object can be set so that people see only the records they own.
+- **The company.** Records of an object with "Each company has its own records" show only in the company they were created in. An object "Shared by the organization" shows one set of records in every company where it is available.
+
+## When a list does not show
+
+| Message | Meaning |
+| --- | --- |
+| "You cannot see the records of this list." | You have no access to the source's records. |
+| "The source of this list is switched off or unavailable." | The module behind the list is off or not licensed. |
+| "The list does not exist or was archived." | The list was archived or removed; the page still points to it. |
+| "Save the record first to see this list." | The list sits in a create form and needs the saved record. |
+
+## Set it up
+
+An administrator builds lists in **Manage** → **Configuration** → **Interface** → **Lists** (`/manage/<orgId>/custom-lists`, permission `org.customLists.read`, create and update to change them), places them on a page with a **List** block in **Manage** → **Configuration** → **Interface** → **Pages**, and adds the page to a menu in **Manage** → **Configuration** → **Interface** → **Menus**. Administrators see **Edit this list** in the list's ⋯ menu and **Edit this page** at the top of the page.
+
+## Related
+
+- [List, Split, Board and Calendar](/docs/en/opero/04-listy-rekordow/widoki-listy)
+- [Filtering and sorting](/docs/en/opero/04-listy-rekordow/wyszukiwanie-i-filtrowanie)
+- [SQL lists](/docs/en/opero/04-listy-rekordow/listy-wlasne)
+- [Custom pages](/docs/en/opero/03-poruszanie-sie-po-systemie/strony-wlasne)
+- [Custom menu](/docs/en/opero/03-poruszanie-sie-po-systemie/menu-wlasne)
+- [The record page](/docs/en/opero/05-rekordy/formularz-rekordu)
+- [The side panel](/docs/en/opero/05-rekordy/panel-boczny)

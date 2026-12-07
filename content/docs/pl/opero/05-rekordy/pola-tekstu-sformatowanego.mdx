@@ -1,41 +1,68 @@
 ---
 title: "Pola tekstu sformatowanego"
-description: "Pole tekstu sformatowanego to edytor osadzony w rekordzie: nagłówki, listy, tabele, obrazy i wzmianki o współpracownikach. Służy do opisów, protokołów i notatek, które muszą być czytelne."
+description: "Edytor tekstu sformatowanego w rekordzie: nagłówki, listy, tabele, obrazy, bloki wyróżnienia, linki do rekordów i wzmianki."
 ---
 
-## Zastosowania pola
+Pole tekstu sformatowanego to edytor wewnątrz formularza rekordu, przeznaczony na opisy, protokoły i notatki, które potrzebują nagłówków, list, tabel albo obrazów. Ta strona pokazuje, co potrafi edytor i na co uważać przy wklejaniu tekstu.
 
-Zwykłe pole tekstowe wystarcza do nazwy albo krótkiej uwagi. Gdy trzeba opisać ustalenia ze spotkania, opis sprawy albo instrukcję postępowania, potrzebny jest tekst z podziałem na akapity, wypunktowaniem i wyróżnieniami. Do tego służy **pole tekstu sformatowanego**: edytor osadzony w formularzu rekordu.
+## Gdzie to znaleźć [#where-to-find-it]
 
-## Dostępne czynności
+Pola tekstu sformatowanego są na formularzach rekordów: `/dashboard/<firma>/custom/<moduł>/<obiekt>/<idRekordu>`. Są też treścią obiektów dokumentowych. Wiersze obiektu podrzędnego nie mogą mieć pola tekstu sformatowanego.
 
-| Element | Do czego |
+![Pole tekstu sformatowanego z paskiem narzędzi oraz nagłówkiem, listą numerowaną i pogrubionym tekstem](/docs/_assets/opero/05-rekordy/rich-text-editor.pl.webp)
+
+## Pasek narzędzi [#the-toolbar]
+
+| Element | Co robi |
 | --- | --- |
-| Nagłówki sześciu poziomów | podział długiego tekstu na części |
-| Listy wypunktowane i numerowane | wyliczenia i kolejność kroków |
-| Lista zadań z polami wyboru | prosta lista kontrolna wewnątrz opisu |
-| Tabela | zestawienie wartości, także z komórkami scalonymi |
-| Cytat i linia oddzielająca | wyróżnienie fragmentu, podział treści |
-| Blok kodu | fragment konfiguracji albo komunikatu technicznego |
-| Obraz z podpisem | zrzut ekranu albo zdjęcie w treści opisu |
-| Wzmianka o osobie | oznaczenie współpracownika w treści |
+| **Styl tekstu** | **Akapit** albo **Nagłówek 1** do **Nagłówek 6**. |
+| **Pogrubienie**, **Kursywa** | Tekst pogrubiony i pochylony. |
+| **Więcej formatowania** | **Przekreślenie**, **Podkreślenie**, **Kod w tekście**, **Wyróżnienie**, **Indeks górny**, **Indeks dolny**. |
+| **Kolor tekstu** | Domyślny, **Szary**, **Czerwony**, **Pomarańczowy**, **Żółty**, **Zielony**, **Niebieski**, **Fioletowy**. |
+| **Wyróżnienie** | Kolor tła pod tekstem. |
+| Listy i bloki | **Lista punktowana**, **Lista numerowana**, **Lista zadań**, **Cytat**, **Blok kodu**, **Separator**, **Blok wyróżnienia**, **Spis treści**, **Link do rekordu**. |
+| **Wyrównanie tekstu** | **Wyrównaj do lewej**, **Wyśrodkuj**, **Wyrównaj do prawej**, **Wyjustuj**. |
+| **Wstaw tabelę** | Tabelę. W tabeli możesz wstawiać i usuwać wiersze i kolumny, **Scal komórki**, **Podziel komórkę** oraz włączyć lub wyłączyć **Wiersz nagłówka**. |
+| **Odnośnik** | Link do adresu internetowego. Przyjmowane są tylko adresy `http`, `https` i `mailto`. |
+| **Wstaw obraz** | Obraz z urządzenia: PNG, JPEG, GIF albo WebP. |
+| Emoji | Emoji. |
+| **Wzmianka** | Oznacza osobę albo rolę w tekście. |
+| **Cofnij**, **Ponów** | Cofa albo powtarza ostatnią zmianę. |
 
-Do formatowania samego tekstu masz pogrubienie, kursywę, podkreślenie, przekreślenie, kod w linii, indeks górny i dolny, kolor tekstu i wyróżnienie tłem w siedmiu barwach oraz odnośnik do adresu zewnętrznego.
+Blok możesz też wstawić, wpisując `/` („Wpisz / dla bloków”).
 
-## Obrazy
+## Bloki [#blocks]
 
-Obraz wstawiony do treści zostaje **zapisany w systemie razem z rekordem**, a nie podlinkowany z internetu. Dzięki temu nie zniknie, gdy ktoś skasuje go w innym miejscu. Obrazowi możesz nadać podpis, ustawić szerokość i wyrównanie, także z opływaniem tekstem.
+| Blok | Co to jest |
+| --- | --- |
+| **Blok wyróżnienia** | Wyróżniona ramka w jednym z pięciu stylów: informacja, notatka, sukces, ostrzeżenie, błąd. |
+| **Spis treści** | Konspekt zbudowany z nagłówków tekstu. |
+| **Link do rekordu** | Link do kontrahenta, faktury albo rekordu. Do 100 w jednym polu. Rekord, którego nie możesz otworzyć, jest pokazany jako „Rekord niedostępny”. |
 
-## Wzmianki
+## Obrazy [#images]
 
-Wzmianka oznacza osobę albo rolę wprost w treści. Używa się jej tak jak w komentarzach: oznaczona osoba dostaje sygnał, że jest w sprawie potrzebna.
+Wstawiony obraz jest przesyłany i zapisywany razem z rekordem; nie zależy od zewnętrznego adresu. Przeciągnij róg, aby zmienić jego rozmiar, dodaj **Podpis** i wybierz wyrównanie: **Wyrównaj do lewej**, **Wyśrodkuj**, **Wyrównaj do prawej**, **Oblewanie tekstem z prawej** albo **Oblewanie tekstem z lewej**. Obrazy z pól tekstu sformatowanego widać też w zakładce **Pliki** rekordu, z oznaczeniem „Z treści · \{field\}”.
 
-Nie w każdym polu wzmianki są dostępne. W treściach przeznaczonych do publikacji, na przykład w opisie produktu albo artykule, administrator zwykle je wyłącza, bo nazwisko pracownika nie ma prawa trafić na zewnątrz razem z treścią.
+## Wzmianki [#mentions]
 
-> **Przykład.** W protokole odbioru opisujesz zastrzeżenia w punktach, wklejasz zdjęcie usterki z podpisem i oznaczasz kierownika budowy wzmianką. Cała informacja zostaje przy rekordzie, zamiast krążyć w mailach.
+Wzmianka oznacza osobę albo rolę bezpośrednio w tekście, tak samo jak w komentarzach. Administrator może wyłączyć wzmianki w polu (**Zezwalaj na wzmianki**); wtedy nie da się dodać nowych. Wzmianka w polu tekstu sformatowanego rekordu wbudowanego, na przykład kontrahenta albo faktury, powiadamia osobę. Jeśli wzmianka ma powiadomić w dowolnym rekordzie, użyj komentarza; zobacz [Komentarze i wzmianki](/docs/pl/opero/05-rekordy/komentarze-i-wzmianki).
 
-## Na co uważać
+## Wklejanie tekstu [#pasting-text]
 
-- **Nie wklejaj całych dokumentów.** Jeżeli treść jest umową albo protokołem w gotowym pliku, dołącz plik jako załącznik, a w opisie zostaw streszczenie.
-- **Nie buduj tabelami układu strony.** Tabela ma zawierać dane, a nie służyć do rozmieszczania tekstu w kolumnach.
-- **Wklejanie z Worda bywa kapryśne.** Część formatowania nie ma odpowiednika w edytorze i zostanie odrzucona. Bezpieczniej wkleić tekst bez formatowania i sformatować go na miejscu.
+Gdy wklejasz tekst z Worda albo ze strony internetowej, formatowanie, którego edytor nie obsługuje, jest pomijane. Po wklejeniu sprawdź wynik.
+
+## Wskazówki [#tips]
+
+- Całe dokumenty dołączaj jako pliki, a w tekście zostaw streszczenie. Zobacz [Pola plików i podpisu](/docs/pl/opero/05-rekordy/pola-plikow).
+- Używaj tabel do danych, a nie do układania tekstu w kolumny.
+
+## Dla administratorów [#for-administrators]
+
+Administrator dodaje pole w **Zarządzanie** → **Konfiguracja** → **Dane** → **Moduły własne** → moduł → obiekt → **Dodaj pole** → typ **Tekst sformatowany** (grupa **Bloki treści**). Jego jedyna opcja to **Zezwalaj na wzmianki**, domyślnie włączona. Wyłączenie blokuje nowe wzmianki; istniejące zostają.
+
+## Powiązane [#related]
+
+- [Komentarze i wzmianki](/docs/pl/opero/05-rekordy/komentarze-i-wzmianki)
+- [Pola plików i podpisu](/docs/pl/opero/05-rekordy/pola-plikow)
+- [Pliki](/docs/pl/opero/05-rekordy/zalaczniki)
+- [Powiązane rekordy](/docs/pl/opero/05-rekordy/powiazane-rekordy)

@@ -1,36 +1,70 @@
 ---
 title: "Układ formularza"
-description: "Jak zbudowany jest formularz rekordu: obszar główny z sekcjami i zakładkami, panel boczny po prawej stronie oraz tabele powiązanych pozycji."
+description: "Jak zbudowany jest układ formularza rekordu: karty, kolumny, zakładki, tabele powiązań, region boczny i bloki widoczne tylko w niektórych trybach."
 ---
 
-## Z czego składa się formularz
+Układ formularza decyduje, jak ułożona jest treść strony rekordu: które pola i bloki pokazuje, w jakiej kolejności i w jakich grupach. Ta strona opisuje części układu, które spotykasz na rekordzie, i miejsce, w którym administrator go ustawia.
 
-Formularz rekordu ma dwie części. **Obszar główny** mieści treść sprawy pogrupowaną w sekcje. **Panel boczny** z prawej strony ma stałe trzy zakładki: Ogólne, Załączniki i Komentarze. Administrator może wystawić w nim dodatkowo wybrane pola rekordu. Opisuje go osobny temat Panel boczny.
+## Gdzie to znaleźć [#where-to-find-it]
 
-Sekcje w obszarze głównym mają tytuły i grupują pola tematycznie. Przy rozbudowanych rekordach część treści bywa schowana w **zakładkach**, żeby ekran nie ciągnął się w nieskończoność.
+- Układ widzisz na każdej stronie rekordu, tworzenia i edycji. Każdy formularz ma własny układ. Zobacz [Formularze](/docs/pl/opero/05-rekordy/formularze).
+- Administratorzy ustawiają go na stronie formularza: **Zarządzanie** → **Konfiguracja** → **Moduły własne** → moduł → obiekt → zakładka **Formularze** → formularz (`/manage/<idOrganizacji>/dynamic-modules/<moduł>/objects/<obiekt>/forms/<idFormularza>`). Na stronie rekordu przycisk **Edytuj ten układ** w pasku administratora otwiera ten sam edytor.
 
-## Tabele powiązanych pozycji
+## Regiony [#regions]
 
-Na formularzu mogą stać tabele: pozycje oferty, wiersze rozliczenia, powiązane dokumenty. Zależnie od ustawień administratora możesz w nich dodawać nowe wiersze, dopinać istniejące rekordy albo tylko je przeglądać. Jeżeli przycisku dodania nie ma, to nie usterka, tylko decyzja projektowa.
+Układ ma dwa regiony:
 
-## Elementy, które nie są polami
+| Region | Gdzie się pojawia |
+| --- | --- |
+| **Główny** | Treść strony rekordu. |
+| **Panel boczny** | Zakładka **Ogólne** panelu bocznego, między sekcją procesu a szczegółami. Zobacz [Panel boczny](/docs/pl/opero/05-rekordy/panel-boczny). |
 
-Poza polami na formularzu bywają też:
+Zakładki **Pliki** i **Komentarze** panelu bocznego nie należą do układu; są na każdym rekordzie.
 
-- **linie oddzielające**, porządkujące długie sekcje,
-- **przyciski** uruchamiające czynność, na przykład wygenerowanie dokumentu,
-- **listy i zestawienia** pokazujące dane powiązane z rekordem,
-- **bloki informacyjne** z instrukcją albo ostrzeżeniem przygotowanym przez administratora.
+## Struktura [#structure]
 
-## Przyczyny zmian formularza w trakcie pracy
+| Część | Co robi |
+| --- | --- |
+| **Karta** | Sekcja z tytułem, która grupuje pola, na przykład „Strony” i „Warunki”. |
+| **Kolumny** | Układa pola albo karty obok siebie. |
+| **Zakładki** | Dzieli długą treść na zakładki wewnątrz strony. |
+| **Separator** | Linia oddzielająca. |
+| Pola | Pola obiektu. Pole może mieć własną etykietę, podpowiedź i tekst pomocy oraz może być wymagane, tylko do odczytu albo pokazane bez etykiety. |
 
-Dwie rzeczy sprawiają, że ten sam formularz wygląda różnie w różnych momentach.
+Oprócz pól układ może zawierać nagłówki, bloki własne, listy, raporty, kalendarze, przyciski i blok komentarzy. Zobacz [Elementy dodatkowe na formularzu](/docs/pl/opero/05-rekordy/komponenty-ukladu).
 
-- **Tryb.** Inaczej wygląda zakładanie rekordu, inaczej podgląd, a inaczej edycja. Część sekcji celowo pojawia się dopiero po zapisaniu.
-- **Warunki.** Sekcja albo pole może być pokazywane zależnie od wartości innego pola. Zmiana rodzaju sprawy potrafi odsłonić albo schować całą sekcję.
+## Tabele powiązań [#relation-tables]
 
-> **Przykład.** Na formularzu umowy sekcja Rozwiązanie umowy pokazuje się dopiero po zaznaczeniu, że umowa jest wypowiadana. Wcześniej nikt jej nie widzi, bo nie ma czego wypełniać.
+Obiekt podrzędny albo relacja jest pokazana na formularzu jako tabela wierszy, na przykład pozycje umowy. Dla każdego formularza administrator decyduje, co możesz w niej zrobić:
 
-## Zgłaszanie uwag do formularza
+| Opcja | Co możesz zrobić |
+| --- | --- |
+| **Zezwól na tworzenie** | Dodawać nowe wiersze. |
+| **Zezwól na dodawanie istniejących** | Dołączać rekordy, które już istnieją. |
+| **Zezwól na usuwanie** | Usuwać wiersze. |
 
-Układ formularza to konfiguracja, nie kod. Przeniesienie pola wyżej, dodanie sekcji albo schowanie rzadko używanych informacji w zakładce to zmiana na kilka minut. Jeżeli codziennie przewijasz ekran w poszukiwaniu jednego pola, zgłoś to administratorowi zamiast się przyzwyczajać.
+Bez tych opcji tabela jest tylko do odczytu. Zobacz [Obiekty podrzędne](/docs/pl/opero/05-rekordy/obiekty-podrzedne) i [Powiązane rekordy](/docs/pl/opero/05-rekordy/powiazane-rekordy).
+
+## Dlaczego ten sam formularz wygląda inaczej [#why-the-same-form-looks-different]
+
+- **Tryb.** Blok ograniczony opcją **Pokaż w trybach** pojawia się tylko na tej stronie tworzenia, podglądu albo edycji, dla której jest ustawiony. Blok listy na stronie tworzenia pokazuje „Najpierw zapisz rekord, aby zobaczyć tę listę.”
+- **Dostępność.** Blok z warunkiem **Dostępność** pojawia się tylko wtedy, gdy warunek jest spełniony przy wczytaniu strony: na podstawie zapisanych wartości, etapu procesu albo twoich ról. Zmiana pola podczas edycji nie odsłania bloku, dopóki strona nie zostanie wczytana ponownie.
+- **Skrypty formularza.** Skrypt formularza może pokazywać, ukrywać albo blokować pola podczas wpisywania.
+
+## Jak zmiana do ciebie trafia [#how-a-change-reaches-you]
+
+Administrator edytuje wersję roboczą układu; wersje robocze zapisują się same. Na stronach rekordów nic się nie zmienia, dopóki administrator nie naciśnie **Opublikuj** („Opublikowana wersja zastąpi obecną dla wszystkich korzystających z tego układu.”). Od tej chwili wszyscy korzystający z formularza widzą nowy układ.
+
+Edytor ma po lewej paletę bloków, nad kanwą pasek z wyborem regionu (**Główny** albo **Panel boczny**), trybem podglądu (**Edycja/Tworzenie** albo **Podgląd**), podglądami rozmiarów ekranu, przyciskami **Cofnij**, **Ponów**, **Historia wersji** i **Skrypty formularza**, a po prawej właściwości zaznaczonego bloku.
+
+![Edytor układu formularza: paleta bloków po lewej, kanwa z paskiem narzędzi pośrodku, ustawienia formularza po prawej](/docs/_assets/opero/05-rekordy/layout-editor.pl.webp)
+
+## Powiązane [#related]
+
+- [Elementy dodatkowe na formularzu](/docs/pl/opero/05-rekordy/komponenty-ukladu)
+- [Panel boczny](/docs/pl/opero/05-rekordy/panel-boczny)
+- [Formularze](/docs/pl/opero/05-rekordy/formularze)
+- [Obiekty podrzędne](/docs/pl/opero/05-rekordy/obiekty-podrzedne)
+- [Powiązane rekordy](/docs/pl/opero/05-rekordy/powiazane-rekordy)
+- [Skrypty i kod](/docs/pl/opero/07-automatyzacja/skrypty-wlasne)
+- [Wersje robocze i publikacja](/docs/pl/opero/11-konto-i-dostep/wersje-robocze-i-publikacja)

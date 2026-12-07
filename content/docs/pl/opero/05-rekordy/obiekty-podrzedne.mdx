@@ -1,30 +1,73 @@
 ---
-title: "Tabele podrzędne"
-description: "Tabela podrzędna to lista wierszy wewnątrz jednego rekordu: pozycje oferty, etapy trasy, składniki wniosku. Wypełnia się ją razem z rekordem, który ją zawiera."
+title: "Obiekty podrzędne"
+description: "Obiekt podrzędny przechowuje wiersze należące do jednego rekordu, na przykład pozycje oferty, edytowane i zapisywane razem z nim."
 ---
 
-## Zastosowanie tabeli podrzędnej
+Obiekt podrzędny przechowuje wiersze należące do jednego rekordu: pozycje oferty, punkty trasy, pozycje umowy. Wiersze są pokazane jako tabela na formularzu rekordu nadrzędnego, a edytujesz je i zapisujesz razem z rekordem. Ta strona pokazuje, jak pracować z tą tabelą.
 
-Część informacji nie mieści się w jednym polu, bo ma wiele wierszy. Oferta ma pozycje, przejazd ma punkty trasy, wniosek kosztowy ma listę wydatków. W Opero takie dane trzyma **tabela podrzędna**: lista wierszy widoczna na formularzu rekordu, należąca wyłącznie do niego.
+## Gdzie to znaleźć [#where-to-find-it]
 
-Tabela podrzędna nie ma własnej listy w menu i nie otworzysz jej osobno. Istnieje razem z rekordem, w którym siedzi, i razem z nim jest usuwana.
+Tabela jest na formularzu rekordu nadrzędnego, tam gdzie umieścił ją układ formularza: `/dashboard/<firma>/custom/<moduł>/<obiekt>/<idRekordu>`. Obiekt podrzędny nie ma własnej listy ani strony.
 
-> **Przykład.** Na formularzu oferty jest tabela Pozycje z kolumnami nazwa, ilość, cena i wartość. Dopisujesz wiersze bezpośrednio na formularzu oferty, a suma wartości trafia do pola na samej ofercie.
+![Tabela pozycji umowy z przyciskiem Utwórz pod spodem](/docs/_assets/opero/05-rekordy/subordinate-table.pl.webp)
 
-## Sposób korzystania
+## Dodawanie i edycja wierszy [#add-and-edit-rows]
 
-- Wiersze dodaje się i edytuje **na formularzu rekordu nadrzędnego**, zwykle przyciskiem dodania wiersza pod tabelą.
-- Zapis rekordu zapisuje również jego wiersze.
-- Kolejność kolumn i to, które z nich są wymagane, ustawia administrator.
-- Wartości podsumowujące, na przykład suma pozycji, są zwykle liczone automatycznie i widoczne poza tabelą, na formularzu rekordu.
+<Steps>
+<Step>
+Otwórz rekord nadrzędny w trybie edycji.
+</Step>
+<Step>
+Dodaj wiersz przyciskiem **Utwórz** pod tabelą. Jeśli formularz na to pozwala, nowy wiersz wpisujesz bezpośrednio w tabeli; w przeciwnym razie otwiera się formularz wiersza.
+</Step>
+<Step>
+Zmień wartość w komórce albo otwórz menu **Akcje** wiersza. Zmiany w formularzu wiersza zatwierdź przyciskiem **Zastosuj zmiany wiersza**.
+</Step>
+<Step>
+Naciśnij **Zapisz zmiany** w rekordzie nadrzędnym. Wiersze zapisują się razem z nim. Usunięty wiersz znika przy zapisie rekordu nadrzędnego.
+</Step>
+</Steps>
 
-## Różnice wobec zwykłego obiektu
+**Wczytaj wszystkie wiersze, aby zmienić kolejność** wczytuje wszystkie wiersze, aby można było przeciągnąć je w nowej kolejności. Jeden zapis może zawierać ograniczoną liczbę zmian każdego rodzaju; Opero podaje limit, gdy go osiągniesz.
 
-| Podrzędny | Zwykły obiekt |
+## Sumy [#totals]
+
+Opero nie sumuje wierszy samo. Suma w rekordzie nadrzędnym, na przykład wartość wszystkich pozycji, pochodzi ze skryptu formularza albo z reguły; zobacz [Numery i pola wyliczane](/docs/pl/opero/05-rekordy/pola-wyliczane).
+
+## Obiekt podrzędny czy osobny obiekt [#subordinate-object-or-a-separate-object]
+
+| Obiekt podrzędny | Zwykły obiekt |
 | --- | --- |
-| istnieje tylko wewnątrz rekordu nadrzędnego | ma własną listę w menu |
-| edytowana razem z rekordem nadrzędnym | edytowany jako osobny rekord |
-| nie ma własnego procesu ani własnych uprawnień | może mieć proces, uprawnienia i historię |
-| dobra dla pozycji, składników, wierszy wyliczenia | dobry dla rzeczy, które żyją własnym życiem |
+| Wiersze istnieją tylko w jednym rekordzie nadrzędnym. | Rekordy istnieją samodzielnie i mogą być powiązane z wieloma rekordami. |
+| Edytowany i zapisywany razem z rekordem nadrzędnym. | Edytowany jako osobne rekordy. |
+| Nie ma własnych formularzy, reguł, procesów ani dostępu z portalu. To, kto widzi wiersze, wynika z rekordu nadrzędnego. | Może mieć własne formularze, proces, reguły i uprawnienia. |
+| Do 3 poziomów: wiersze mogą mieć własne wiersze. | |
 
-Jeżeli coś, co dziś jest wierszem tabeli, zaczyna wymagać własnego obiegu, terminu albo odpowiedzialnej osoby, zgłoś to administratorowi. To sygnał, że powinien być osobnym rekordem.
+Jeśli wiersze tabeli zaczynają potrzebować własnego terminu, osoby odpowiedzialnej albo procesu, powinny być osobnym obiektem połączonym polem powiązania; zobacz [Pola powiązań](/docs/pl/opero/05-rekordy/pola-referencyjne).
+
+## Dla administratorów [#for-administrators]
+
+<Steps>
+<Step>
+W **Zarządzanie** → **Konfiguracja** → **Dane** → **Moduły własne** → moduł naciśnij **Utwórz obiekt** i wybierz rodzaj obiektu **Podrzędny** („Wiersze należące do rekordu innego obiektu.”). Rodzaj można wybrać tylko przy tworzeniu obiektu.
+</Step>
+<Step>
+Dodaj pola wiersza. Tekst sformatowany nie jest dostępny w wierszach, a pola wierszy nie mogą używać **Przyspiesz listy i filtry**.
+</Step>
+<Step>
+W obiekcie nadrzędnym **Dodaj pole** → **Obiekt podrzędny**: wybierz moduł i obiekt podrzędny, a potem **Opublikuj**.
+</Step>
+<Step>
+Umieść pole w formularzu rekordu nadrzędnego. W edytorze układu formularza ustaw **Zezwalaj na tworzenie wierszy w tabeli**, **Domyślne kolumny**, **Formularz tworzenia wiersza** i **Formularz edycji wiersza**.
+</Step>
+</Steps>
+
+Przy włączonym module Księgowość typ pola **Pozycje** daje księgowe pozycje dokumentu.
+
+## Powiązane [#related]
+
+- [Powiązane rekordy](/docs/pl/opero/05-rekordy/powiazane-rekordy)
+- [Pola powiązań](/docs/pl/opero/05-rekordy/pola-referencyjne)
+- [Numery i pola wyliczane](/docs/pl/opero/05-rekordy/pola-wyliczane)
+- [Obiekty własne](/docs/pl/opero/04-listy-rekordow/obiekty-wlasne)
+- [Układ formularza](/docs/pl/opero/05-rekordy/uklady-formularzy)

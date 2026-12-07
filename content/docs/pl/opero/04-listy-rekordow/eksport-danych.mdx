@@ -1,24 +1,66 @@
 ---
 title: "Eksport danych"
-description: "Każda lista w systemie pozwala wyprowadzić dane do Excela. Eksport obejmuje dokładnie to, co pozostało po filtrach, i tylko w granicach posiadanego dostępu."
+description: "Gdzie Opero eksportuje dane: raporty do Excela lub CSV, zgłoszenia helpdesk i katalog usług jako JSON; listy rekordów nie mają eksportu."
 ---
 
-## Zastosowania eksportu
+Opero eksportuje dane z kilku określonych miejsc: z bloków raportów, z raportów helpdesku, z katalogu usług oraz, dla administratorów, ze słowników. Listy rekordów i listy SQL nie mają eksportu. Ta strona wymienia każde z tych miejsc i to, co z niego eksportujesz.
 
-Czasem dane trzeba mieć poza systemem: do przeliczenia w arkuszu, do wysłania komuś, kto nie pracuje w Opero, albo do zestawienia łączonego z innymi źródłami.
+## Gdzie możesz eksportować [#where-you-can-export]
 
-**Eksport do Excela jest dostępny na każdej liście w systemie**, niezależnie od tego, czy jest to lista rekordów, lista własna czy raport. Nie musisz szukać osobnego narzędzia ani prosić administratora.
+| Miejsce | Element | Formaty | Kto |
+| --- | --- | --- | --- |
+| Blok raportu na stronie | **Eksport** (ikona pobierania) w raporcie | Excel (.xlsx), CSV | Każdy, kto widzi blok raportu. |
+| **Raporty helpdesku** | **Eksportuj zgłoszenia** | Excel (.xlsx), CSV | Liderzy działów i osoby z `company.helpdeskTickets.readAll`. |
+| Lista katalogu usług | **Eksportuj JSON** nad listą | JSON | Osoby, które mogą aktualizować katalog (`company.serviceCatalog.update`), gdy lista oferuje tę akcję. |
+| Słownik w **Zarządzanie** → **Konfiguracja** → **Dane** → **Słowniki** | **Eksportuj** | Format wybrany w polu **Format** | Administratorzy, którzy mogą odczytywać słowniki. |
 
-## Zakres eksportu
+[Listy rekordów](/docs/pl/opero/04-listy-rekordow/lista-rekordow) i [listy SQL](/docs/pl/opero/04-listy-rekordow/listy-wlasne) nie mają przycisku eksportu. Aby przenieść dane z listy do arkusza, użyj raportu.
 
-- **Eksportujesz to, co widzisz.** Jeżeli zawęziłeś listę filtrem, eksport obejmie zawężony wynik, a nie wszystko. To wygodne: najpierw ustaw filtr, potem eksportuj dokładnie ten wycinek.
-- **Eksport to zdjęcie na teraz.** Plik zawiera dane z chwili eksportu. Późniejsze zmiany w systemie nie zaktualizują się w pobranym pliku, więc jeżeli dane są żywe, eksportuj ponownie.
-- **Eksport nie zmienia danych w systemie.** To tylko odczyt do pliku, nic nie kasuje ani nie przenosi.
+## Eksport raportu [#export-a-report]
 
-> **Przykład.** Potrzebujesz zestawienia umów kończących się w tym kwartale dla zarządu. Filtrujesz listę umów po dacie końca, eksportujesz zawężony wynik do arkusza i masz gotową tabelę do wysłania, bez ręcznego przepisywania.
+<Steps>
+<Step>
+### Otwórz raport [#open-the-report]
 
-## O czym pamiętać
+Otwórz stronę z raportem. Raporty występują tylko jako bloki na stronach i stronach rekordów.
+</Step>
+<Step>
+### Ustaw go tak, jak ma zostać wyeksportowany [#set-it-up-as-you-want-it-exported]
 
-- **Eksport wyprowadza dane z systemu.** Pobrany plik nie podlega już uprawnieniom Opero, więc traktuj go tak ostrożnie, jak dane, które zawiera. Zwłaszcza przy danych osobowych czy finansowych zastanów się, komu i po co go wysyłasz.
-- **Eksportujesz w granicach swojego dostępu.** W pliku znajdzie się to, co i tak widzisz w systemie, nie więcej.
-- **Do powtarzalnego zestawienia lepszy jest raport.** Jeżeli co miesiąc eksportujesz to samo i liczysz w arkuszu, powiedz administratorowi. Często da się to zrobić raz jako raport, do którego wracasz bez eksportu.
+Ustaw filtry, wiersze i kolumny raportu. Eksport obejmuje to, co raport pokazuje w danej chwili.
+</Step>
+<Step>
+### Wyeksportuj [#export]
+
+Kliknij **Eksport** (ikona pobierania na pasku raportu) i wybierz:
+
+- **Zagregowane (jak na ekranie)**: dane tabeli lub wykresu tak, jak je widzisz;
+- **Surowe wiersze źródłowe**: wiersze, z których powstaje raport, przed grupowaniem.
+
+Potem wybierz **Excel (.xlsx)** albo **CSV**. Plik zostanie pobrany.
+</Step>
+</Steps>
+
+![Menu Eksport raportu: Zagregowane (jak na ekranie) i Surowe wiersze źródłowe, każde jako Excel (.xlsx) lub CSV](/docs/_assets/opero/04-listy-rekordow/report-export.pl.webp)
+
+> **Przykład.** Aby przenieść umowy z tego miesiąca do arkusza, otwórz raport zbudowany na umowach, przefiltruj go do bieżącego miesiąca i wybierz **Eksport** → **Surowe wiersze źródłowe** → **Excel (.xlsx)**.
+
+## Eksport zgłoszeń helpdesk [#export-helpdesk-tickets]
+
+Otwórz **Raporty helpdesku** (`/dashboard/<firma>/modules/helpdesk/reports`) przyciskiem **Raporty helpdesku** w obszarze roboczym agenta, ustaw okres i filtry, a potem kliknij **Eksportuj zgłoszenia** i wybierz **Excel (.xlsx)** albo **CSV**. Strona otwiera się tylko liderom działów i osobom z `company.helpdeskTickets.readAll`.
+
+## Eksport katalogu usług [#export-the-service-catalog]
+
+Na liście katalogu usług kliknij **Eksportuj JSON** nad listą. Eksport obejmuje cały katalog i pomija filtry listy. **Importuj JSON** wczytuje plik katalogu. Zobacz [Katalog usług](/docs/pl/opero/09-moduly-gotowe/katalog-uslug).
+
+## Konfiguracja [#set-it-up]
+
+- **Raporty.** Administrator tworzy raport w **Zarządzanie** → **Konfiguracja** → **Dokumenty i raporty** → **Raporty** (`/manage/<orgId>/reports`, moduł `reporting`) i umieszcza go na stronie blokiem raportu.
+- **Katalog usług.** **Eksportuj JSON** to akcja wbudowana listy katalogu, włączana w **Zarządzanie** → **Konfiguracja** → **Interfejs** → **Listy** → lista → **Akcje**.
+
+## Powiązane [#related]
+
+- [Raporty w Opero](/docs/pl/opero/08-raporty-i-dokumenty/raporty-wprowadzenie)
+- [Filtry i parametry raportu](/docs/pl/opero/08-raporty-i-dokumenty/filtry-i-parametry-raportu)
+- [Katalog usług](/docs/pl/opero/09-moduly-gotowe/katalog-uslug)
+- [Lista rekordów](/docs/pl/opero/04-listy-rekordow/lista-rekordow)

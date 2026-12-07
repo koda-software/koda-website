@@ -1,32 +1,81 @@
 ---
 title: "Report filters and parameters"
-description: "Raport nie musi pokazywać wszystkiego naraz. Kontrolki u góry pozwalają zawęzić go do interesującego wycinka: jednego roku, jednego działu, jednego statusu, bez zmiany samego raportu."
+description: "Viewers narrow a report with runtime parameters and filter pills; nothing is saved, Reset returns to the report as built."
 ---
 
-## Narrowing a ready report
+A report can ask for parameters and offer filters, so you can narrow it to the slice you need: one year, one contractor, one type of contract. This page explains both controls and what they do not do.
 
-A report usually computes from all the data you have access to. Rarely do you want to see everything at once. Above the report are **controls** with which you narrow it to a slice: you choose a year, a department, a status, or a date range, and the report recomputes for that choice.
+## Where to find it
 
-This is an important distinction: narrowing changes **what you see**, not the report itself. A colleague will open the same report without these settings and see the full picture.
+Parameters and filters sit in the toolbar of a **Report** block, to the left of **Refresh** and **Export**. They appear only when the block shows the report controls (the administrator's **Show controls** switch). With controls off, you can still filter by the values of a field in a pivot table's field strip. See [Reports in Opero](/docs/en/opero/08-raporty-i-dokumenty/raporty-wprowadzenie#the-report-toolbar).
 
-## Two kinds of controls
+## Parameters and filters
 
-You do not need to know the technical difference, but it is worth sensing it.
+| | Parameter | Filter |
+| --- | --- | --- |
+| What it changes | A value the SQL query itself uses, for example the year it reads. | Which rows of the query result the report counts. |
+| How it looks | A control with a label in the toolbar: text, number, date, a toggle or a list. | A pill with the field's name. |
+| Required | Marked with a red **\***. Its list has no **Any** option. | Has a default value and cannot be removed, only changed. |
 
-- **A filter** narrows the result by a value: "show only the North region", "only the In progress status". Filters can usually be turned on and off freely while viewing.
-- **A parameter** is a choice the report takes into account from the start of computing, for example the year or the company. It is sometimes required: until you indicate it, the report has nothing to compute.
+Both start from the values the report was built with, so a report always opens with a result.
 
-In practice both look like choice fields at the top of the report. If a report asks for a choice before it shows anything, that is usually a required parameter.
+## Set a parameter
 
-> **Example.** A sales report has a Year parameter you must choose, and a Region filter you can leave empty. You choose 2026, the report shows the whole year, and then with the Region filter you narrow to the South to see only that area. You remove the filter and again have the whole country.
+Change the value in the parameter's control. The report runs again with the new value. In a list, **Any** removes the limit when the parameter is not required.
 
-## How to use it
+## Filter a report
 
-- **Start with the required choices.** If the report is waiting, indicate what it asks for, for example the year or the company.
-- **Add filters gradually.** One filter narrows, the second narrows further. It is easier to reach a result by adding conditions one at a time than by setting everything at once.
-- **Remove the filters to return to the whole.** Narrowings can be undone; you break nothing.
+<Steps>
+<Step>
+Press **Filter** and pick a field. Required filters and filters with a default value already show as pills; **Filter** lists the others.
 
-## What to keep in mind
+![The Filter menu listing the fields the report can be filtered by](/docs/_assets/opero/08-raporty-i-dokumenty/report-filter-menu.en.webp)
+</Step>
+<Step>
+In the pill, choose the **Condition**, for example **is**, **is any of**, **between** or **contains**.
+</Step>
+<Step>
+Enter the **Value**:
+- type it, or type values one by one and press Enter after each;
+- or pick from the list of values found in the report data. Use **Search values…** to narrow the list. A long list shows only the first values ("Showing the first values only - keep typing to narrow.").
+- for **between**, fill **From** and **To**.
+</Step>
+<Step>
+Press **Apply**. The report runs again with the filter. **Clear** removes the filter; required filters have no **Clear**.
+</Step>
+</Steps>
 
-- **A filter will not reveal data you do not see.** Narrowing works within your access; the controls are for exploration, not for bypassing permissions.
-- **A narrowing is not saved in the report.** The settings concern the current viewing. If you want a ready, always identically narrowed report for the whole team, ask the administrator for a separate report with the range set.
+The value list of one filter takes the other filters into account, so it offers only values that still occur.
+
+### Conditions
+
+| Condition | Matches |
+| --- | --- |
+| **is**, **is not** | Exactly the value, or anything else. |
+| **is any of**, **is none of** | One of several values, or none of them. |
+| **greater than**, **greater or equal**, **less than**, **less or equal** | Numbers and dates above or below the value. |
+| **between** | Values from **From** to **To**. |
+| **contains**, **starts with**, **ends with** | Text that includes, begins with or ends with the value. |
+| **is empty**, **is not empty** | Rows with or without a value. |
+
+The administrator decides which conditions each filter offers.
+
+## Filter a dimension in a pivot table
+
+In a pivot table you can also click a dimension pill in the **Report fields** strip, tick the **Values** to keep and press **Apply**. This hides the other rows or columns of the table.
+
+## What is not saved
+
+Parameters, filters and rearranged fields are yours only and are not saved. Nobody else sees them. **Reset** in the toolbar returns the report to the way it was built; opening the page again does the same.
+
+## Notes and limits
+
+- Filters narrow what the report counts. They are not a security boundary: the report reads the data of its whole scope (your company, or the whole organization for an organization-wide report). A filter whose values come from the report data lets everyone who sees the report list all values of that column.
+- A report that must always show one slice only, for example one department, is built with a fixed parameter that viewers cannot change. An administrator sets this in **Manage** → **Configuration** → **Reports**, in the report's **Parameters** section.
+- If a filter pill says "This filter needs attention in the report configuration - its column changed type.", the SQL query changed. The administrator fixes the report.
+
+## Related
+
+- [Reports in Opero](/docs/en/opero/08-raporty-i-dokumenty/raporty-wprowadzenie)
+- [Pivot table](/docs/en/opero/08-raporty-i-dokumenty/tabela-przestawna)
+- [Charts](/docs/en/opero/08-raporty-i-dokumenty/wykresy)

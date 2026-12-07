@@ -1,37 +1,79 @@
 ---
 title: "My tasks"
-description: "Lista zadań to kolejka pracy z procesów: co czeka na decyzję, do kiedy i jak przejść z zadania wprost do sprawy."
+description: "My tasks lists the workflow tasks assigned to you or your roles, with due dates, and opens each record so you can move it on."
 ---
 
-## Where tasks come from
+**My tasks** gathers the open workflow tasks that wait for you, in the company you are working in. From here you open each record and run the transition that moves it on.
 
-When a matter stands at a stage assigned to the user, a **task** arises: specific work to be done. All such tasks gather on the task list, so you do not have to look for matters through lists or wait for someone to remind you.
+## Where to find it
 
-A task leads straight to the matter. From the list you open the record, do what is needed, and perform the transition that moves the matter on. That closes the task.
+- In the sidebar: **My tasks**, when your organization's menu has this built-in item, or **My work** in the default navigation.
+- Address: `/dashboard/<company>/work/tasks`.
 
-## Contents of the list
+The page lists "Tasks assigned directly to you or to your roles." No permission or module is needed to open it. It shows tasks of the current company only; switch company to see tasks elsewhere. An administrator adds the item to a menu in **Manage** → **Configuration** → **Interface** → **Menus**, as the built-in item **My tasks**; see [Custom menu](/docs/en/opero/03-poruszanie-sie-po-systemie/menu-wlasne).
 
-| Column | What it says |
+![My tasks with open tasks of the Obieg umowy workflow](/docs/_assets/opero/06-procesy-i-zadania/my-tasks.en.webp)
+
+## What the list shows
+
+| Column | What it shows |
 | --- | --- |
-| Task | what it concerns, usually by the name of the action to perform |
-| Matter | which record it concerns |
-| Deadline | by when the task should be done, if a deadline was set |
-| Stage | what stage the matter is at |
+| **Task** | The task's title. The administrator sets it per stage; without one it is the stage's name. |
+| **Record** | The record the task is about. |
+| **Workflow** | The workflow's name. |
+| **Stage** | The stage the record is at. |
+| **Status** | **Open**, **Completed** or **Cancelled**. |
+| **Assignee** | The person or role holding the task. |
+| **Due date** | **Overdue**, **Due today**, the due date, or **No due date**. |
 
-The deadline is a hint, not a block. After it passes, the task can still be done, but you can see that it is overdue.
+The list can also show the columns **Opened**, **Completed** and **Created**. The list starts with open tasks. Each column has a filter in the row under the headers.
 
-## Unassigned tasks
+A due date is counted in calendar days from when the record entered the stage, as the administrator set it in the stage's **Due**. It is a reminder only: an overdue task can still be done.
 
-Some teams work with a **pool**: tasks are not assigned to a person in advance, but wait to be taken. Then on the unassigned task list you see a shared queue, and the **first action is to assign the task to yourself**. Only then do you do the matter.
+## Work on a task
 
-This mode makes sense where several people handle the same stream of matters and do not want to step on each other's toes.
+<Steps>
+<Step>
+### Open the record
 
-> **Example.** The support department has a shared ticket pool. Whoever has a free moment takes a ticket from the top of the list, assigns it to themselves, and handles it, and the rest see that it is already taken.
+Click the task or the record in the row. The record opens.
+</Step>
+<Step>
+### Do the work
 
-## Doing a task
+Fill in or check what the stage needs, and save.
+</Step>
+<Step>
+### Run the transition
 
-You open the matter from the task, complete what is needed, and click the transition. If the transition asks for a comment, it means the comment is required, for example a justification for a rejection. If a transition will not perform, read the reason: usually a field is not filled in or a condition is not met.
+In the side panel, **General** → **Workflow**, click the stage and pick the transition. The task is completed and leaves your list; the next stage opens its own task. See [Workflows: introduction](/docs/en/opero/06-procesy-i-zadania/procesy-wprowadzenie#move-a-record-to-the-next-stage).
+</Step>
+</Steps>
 
-## A task assigned by mistake
+If a transition is disabled, hover it to read the reason.
 
-If a task was assigned by mistake or you are absent, it can be **handed over** to another person, provided the process allows it. Substitutions for the duration of an absence are set up separately, and then tasks are redirected automatically.
+## Tasks of your roles
+
+A task assigned to a role appears in the list of every member of that role. Any of them can work on it. To make clear who is on it, a member can reassign it to themselves; see [Reassign a task](/docs/en/opero/06-procesy-i-zadania/przypisania-i-akceptacje#reassign-a-task).
+
+Tasks with no assignee do not appear in **My tasks**. On a list's Board you find them with **Board scope** → **Without assignee**.
+
+## Views and layouts
+
+The toolbar works like on other lists: **Filter**, **Display** and **Layouts**. In **Display** you can switch between **List**, **Calendar** and, when the company has workflows, **Board**. Save your setup as a layout. See [List, Split, Board and Calendar](/docs/en/opero/04-listy-rekordow/widoki-listy).
+
+Administrators also see **Configure workflow** in a row's actions; it opens the workflow in Manage.
+
+## Notes
+
+- When a task is assigned to you, you get the notification **Task assigned to you**; see [Notifications](/docs/en/opero/07-automatyzacja/powiadomienia-z-regul).
+- Opero has no deputies. If you will be away, ask for your tasks to be reassigned.
+
+## Related
+
+- [Assignments and approvals](/docs/en/opero/06-procesy-i-zadania/przypisania-i-akceptacje)
+- [Workflows: introduction](/docs/en/opero/06-procesy-i-zadania/procesy-wprowadzenie)
+- [Board of workflow stages](/docs/en/opero/06-procesy-i-zadania/tablica-kanban)
+- [Notifications](/docs/en/opero/07-automatyzacja/powiadomienia-z-regul)
+- [List, Split, Board and Calendar](/docs/en/opero/04-listy-rekordow/widoki-listy)
+- [Custom menu](/docs/en/opero/03-poruszanie-sie-po-systemie/menu-wlasne)

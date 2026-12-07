@@ -1,30 +1,81 @@
 ---
-title: "Integracje z innymi systemami"
-description: "Opero potrafi wymieniać dane z innymi programami: sklepem, systemem księgowym, kalendarzem. Oznacza to dane, które pojawiają się same, i mniej przepisywania."
+title: "Integracje"
+description: "Integracje łączą organizację z usługami takimi jak KSeF, e-Doręczenia, Google Maps i SMS; administrator podłącza je w Zarządzaniu i używa ich w regułach i układach."
 ---
 
-## Znaczenie integracji systemów
+Integracja łączy twoją organizację z usługą zewnętrzną, taką jak KSeF albo e-Doręczenia. Ta strona wyjaśnia, jakie integracje istnieją, jak pojawiają się w codziennej pracy i gdzie administrator je podłącza.
 
-Integracja to **połączenie Opero z innym programem**, dzięki któremu dane przechodzą między nimi bez ręcznego przepisywania. Zamówienie ze sklepu może samo założyć sprawę w Opero, a dane z faktur mogą trafiać do księgowości bez wysyłania arkusza mailem.
+## Gdzie to znaleźć [#where-to-find-it]
 
-Integracja jest dla użytkownika zwykle **niewidoczna**. Objawia się tym, że coś pojawia się samo albo że nie musisz wpisywać czegoś drugi raz w innym miejscu.
+Integracje konfiguruje administrator organizacji na pasku administracyjnym: **Integracje** → **Wszystkie integracje** (`/manage/<orgId>/integrations`). To samo menu pokazuje każdą dostępną integrację z jej własną stroną (`/manage/<orgId>/integrations/<klucz>`), na przykład **e-Doręczenia**, oraz **Rozszerzenia**.
 
-## Po czym poznasz, że dane przyszły z zewnątrz
+| Potrzebujesz | Do czego |
+| --- | --- |
+| `org.integrations.read` | Oglądania integracji i ich ustawień. |
+| `org.integrations.update` | Podłączania, zmieniania i usuwania integracji. |
+| Integracji przyznanej organizacji | Zobaczenia jej w ogóle. Każdą integrację przyznaje operator instalacji. Gdy nie ma żadnej, ekran pokazuje komunikat „Brak dostępnych integracji”. |
 
-- **Rekord, którego nikt nie zakładał ręcznie.** Sprawa pojawia się w liście, bo utworzył ją inny system.
-- **Autor „systemowy" w historii.** Przy zmianie widnieje oznaczenie automatu albo połączenia, a nie imię i nazwisko. To zachowanie zamierzone.
-- **Pola, których nikt nie wypełniał.** Dane przyszły z zewnątrz razem z rekordem.
+![Katalog integracji w Zarządzaniu z kategorią, statusem i ostatnią weryfikacją każdej integracji](/docs/_assets/opero/10-integracje/integrations-catalog.pl.webp)
 
-> **Przykład.** Klient składa zamówienie w sklepie internetowym. W Opero pojawia się nowa sprawa z danymi klienta i pozycjami zamówienia, choć nikt z zespołu nic nie wpisywał. Wy zajmujecie się realizacją, a nie przepisywaniem.
+## Dostępne integracje [#available-integrations]
 
-## Postępowanie przy błędnych danych z integracji
+| Integracja | Co robi |
+| --- | --- |
+| **KSeF** | Wysyła faktury sprzedaży do Krajowego Systemu e-Faktur, pobiera faktury zakupu i pobiera UPO. Zobacz [KSeF: wysyłanie i odbieranie faktur](/docs/pl/opero/10-integracje/ksef-i-eksport-ksiegowy). |
+| **e-Doręczenia** | Podłącza skrzynkę e-Doręczeń każdej firmy: status adresów, przychodzące listy jako wyzwalacze reguł i ich odbiór krokiem reguły. |
+| **Google Maps** | Geokodowanie, weryfikacja adresów, odległości, trasy i strefy czasowe w regułach, na własnym projekcie Google Cloud organizacji. |
+| **SMSPLANET** | Wysyła powiadomienia SMS z konta organizacji, z historią doręczeń. |
+| Dostawcy AI | Kroki AI w regułach, z kluczem API organizacji. |
 
-Integracje bywają czułe na zmiany po drugiej stronie. Jeżeli widzisz, że coś przyszło niepełne albo dziwne:
+Nie ma gotowego łącznika do sklepu internetowego, programu księgowego ani kalendarza. Takie połączenia buduje się regułami (kroki webhook i webhooki przychodzące) albo przez [API Opero](/docs/pl/getting-started).
 
-- **Nie poprawiaj tego samodzielnie przy każdym wystąpieniu.** Jeżeli ten sam błąd wraca przy każdym rekordzie, problem jest w połączeniu, nie w tym jednym przypadku.
-- **Zgłoś administratorowi z konkretem**: który rekord, kiedy się pojawił, co jest nie tak. Administrator odczyta z systemu, co dokładnie przyszło z zewnątrz.
-- **Nie zakładaj rekordu ręcznie „na wszelki wypadek"**, jeżeli spodziewasz się, że przyjdzie z integracji. Zdublujesz sprawę.
+## Jak integracje pojawiają się w pracy [#how-integrations-show-up-in-your-work]
 
-## Ograniczenia integracji
+Integracji nie otwierasz sam. Gdy integracja jest aktywna, to, co wnosi, pojawia się w innych miejscach:
 
-Integracja przenosi dane, ale **nie decyduje za Was**. To, co ma się zdarzyć z przywiezioną sprawą, i tak opisuje proces w Opero: kto ją weryfikuje, kto akceptuje, kiedy jest zamknięta. Połączenie z innym systemem nie zastępuje ustalonego obiegu.
+- **Akcje rekordu**, na przykład **Wyślij do KSeF** w panelu bocznym faktury sprzedaży.
+- **Bloki** do układów rekordów, na przykład **Status KSeF** na fakturze.
+- **Kroki i wyzwalacze reguł**, dzięki którym reguła może na przykład utworzyć fakturę kosztową z KSeF albo zareagować na przyjęcie faktury przez KSeF.
+- **Filtry szablonów** dla reguł i dokumentów.
+
+Zmiany wprowadzone przez integrację widać w historii rekordu pod nazwą integracji, na przykład **KSeF**, zamiast osoby.
+
+Połączone aplikacje, które działają w twoim imieniu, na przykład asystent AI, to osobna sprawa: zarządzasz nimi na swoim koncie w sekcji **Połączone aplikacje**.
+
+## Podłączanie integracji [#connect-an-integration]
+
+<Steps>
+<Step>
+W **Integracje** → **Wszystkie integracje** otwórz menu ⋯ integracji i wybierz **Połącz** (albo **Zarządzaj**, gdy jest już podłączona).
+</Step>
+<Step>
+Wypełnij sekcję **Skąd pochodzą dane logowania**. **Zakres poświadczeń** decyduje, czy jeden zestaw danych logowania obsługuje całą organizację, czy każda firma ma własny.
+</Step>
+<Step>
+Ustaw sekcję **Jak działa integracja** i zapisz.
+</Step>
+<Step>
+Naciśnij **Sprawdź połączenie**. Gdy połączenie zostanie zweryfikowane, naciśnij **Aktywuj**.
+</Step>
+</Steps>
+
+Sekcja **Polecenia jednorazowe** zawiera polecenia integracji, na przykład uzyskanie certyfikatu. Niektóre integracje mają też zakładkę **Diagnostyka**.
+
+| Status | Znaczenie |
+| --- | --- |
+| **Niepołączona** | Nie zapisano danych logowania. |
+| **Wymaga poświadczeń** | Włączona, ale brakuje danych logowania. |
+| **Weryfikacja nieudana** | Ostatnie sprawdzenie połączenia się nie powiodło. |
+| **Wyłączona** | Skonfigurowana, ale wyłączona. |
+| **Aktywna** | Działa. |
+
+Zapisanie zmienionych ustawień wyłącza aktywne połączenie, dopóki nie sprawdzisz go ponownie i nie naciśniesz **Aktywuj**; reguły, które z niego korzystają, w tym czasie się nie wykonują. **Usuń połączenie** kasuje zapisaną konfigurację.
+
+Gdy licencja organizacji przestaje obejmować integrację, jej strona pokazuje komunikat „Ta integracja jest niedostępna w ramach bieżącej licencji. Jej zapisana konfiguracja została zachowana.”
+
+## Powiązane [#related]
+
+- [KSeF: wysyłanie i odbieranie faktur](/docs/pl/opero/10-integracje/ksef-i-eksport-ksiegowy)
+- [Reguły: wprowadzenie](/docs/pl/opero/07-automatyzacja/reguly-wprowadzenie)
+- [Historia zmian rekordu](/docs/pl/opero/05-rekordy/historia-zmian)
+- [Instalacja rozszerzenia](/docs/pl/extensions/install)

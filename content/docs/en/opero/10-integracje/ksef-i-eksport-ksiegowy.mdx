@@ -1,64 +1,93 @@
 ---
-title: "KSeF and handover to accounting"
-description: "Co dzieje się z fakturą po wystawieniu i skąd biorą się faktury od dostawców: wysyłka i pobieranie przez KSeF, rola księgowości, jak czytać etap dokumentu i co robić, gdy coś się zatrzyma."
+title: "KSeF: sending and receiving invoices"
+description: "Send numbered sales invoices to KSeF, track their status and UPO, review purchase invoices fetched from KSeF, and clear stuck submissions."
 ---
 
-## Opero's scope of responsibility
+KSeF is the Polish national e-invoicing system. With the KSeF integration, Opero sends your sales invoices to KSeF, keeps their KSeF number and UPO confirmation, and fetches the purchase invoices issued to your company. This page covers sending, the statuses, the two KSeF worklists and the handover to accounting.
 
-An invoice arises in Opero, but does not stay in it forever. The same document goes onward, in two directions at once:
+## Where to find it
 
-- **to the National e-Invoice System (KSeF)**, because that is where invoices go in the official flow,
-- **to accounting**, because that is where they are booked and settled for tax.
-
-Opero runs the **process around the document**: who issued it, what it contains, who approved it, whether it is paid, when to remind about the deadline. The booking itself and the tax settlement happen outside Opero, in an accounting program.
-
-> **Opero is not an accounting program.** You will not find a chart of accounts, VAT registers, or tax returns here. This is not a gap, but a deliberate boundary. Opero watches the document flow and the deadlines, and the settlement stays on the accounting side.
-
-## Automatic download of suppliers' invoices
-
-The exchange with KSeF works both ways. Besides sending sales invoices, **Opero downloads the invoices your suppliers issued you** and creates cost documents from them.
-
-This means one change of habit: **before you register a cost invoice by hand, check whether it is not already there**. A document downloaded from KSeF waits in the cost invoice list and only needs verification, not retyping the data from an attachment.
-
-If you nonetheless enter a second identical document, two will remain in the list. Do not delete anything on your own then; report it to the person handling invoicing.
-
-## Impact on daily work
-
-In practice, little. You issue an invoice the same way as usual: you pick the contractor, add items, check the amounts, and approve the document. The handover onward happens **after approval**, not during filling in.
-
-Three things worth knowing.
-
-1. **Approval is the boundary moment.** While the document is in preparation, you correct it freely. After approval the document goes onward and a correction stops being an ordinary edit.
-2. **A correction of an issued document is a corrective invoice**, not a change of content. An invoice that went onward already exists outside Opero, so it cannot be changed without a trace.
-3. **The document number is the common language.** When you talk with accounting or a client about a specific invoice, give the number, not a description like "the one from last week".
-
-## Reading a document's stage
-
-An invoice's stage says where the document is in the flow. The set of stages is sometimes tailored to the company, but the logic is usually the same.
-
-| Stage | Meaning |
+| What | Where |
 | --- | --- |
-| In preparation | the document is freely editable |
-| Approved | the document is issued and goes onward |
-| Handed over | the document went out to the external flow |
-| Settled | the payment was recorded |
+| Sending an invoice | The sales invoice's side panel, **General** tab: **Send to KSeF**. |
+| **Invoices from KSeF** | A menu item the administrator adds; `/dashboard/<company>/modules/cost-invoices/ksef-inbound`. |
+| **Stuck KSeF submissions** | A menu item the administrator adds; `/dashboard/<company>/modules/sales-invoices/ksef-submissions`. |
 
-If a document stands at the same stage longer than it should, that is exactly the moment to ask. One question to the person handling invoicing is usually enough.
+All of this needs the KSeF integration granted to the organization and active, and the accounting module with sales or cost invoices switched on. Seeing the worklists needs `company.costInvoices.read` (Invoices from KSeF) or `company.salesInvoices.read` (Stuck KSeF submissions).
 
-## What to do when a matter is held up
+An administrator connects KSeF in the admin bar: **Integrations** → **KSeF** (`/manage/<orgId>/integrations/ksef`), and adds the worklists to the company menu in **Manage** → **Configuration** → **Menus** → **Add navigation item** → **Built-in item**.
 
-- **A client claims they did not get the invoice.** Check in Opero whether the document is approved and what contractor data it has. The most common cause is a wrong address on the contractor form, not a failure of the exchange.
-- **Accounting does not see the document.** Give the document number and the issue date. Establish whether it is a document from before the handover or one that the handover missed.
-- **Something is wrong with the content of an issued document.** Do not make the correction yourself. Report it to the person handling invoicing and agree on a corrective invoice.
+## Send an invoice to KSeF
 
-> **Example.** An invoice issued on Thursday, on Friday the client calls that the amount is too high. The right path is not editing the document, but a corrective invoice. The document in its original version already went out, so the history should show what happened, not make it seem the mistake never was.
+Only a numbered, locked invoice can go to KSeF. An invoice that is still an instruction shows "Instructions are not sent to KSeF".
 
-## The document stays in Opero
+<Steps>
+<Step>
+Issue the invoice first: **Issue invoice** → **Confirm number and lock**. See [Sales invoices](/docs/en/opero/09-moduly-gotowe/faktury-sprzedazy#issue-the-invoice). The invoice then shows "Invoice ready to send to KSeF".
+</Step>
+<Step>
+Press **Send to KSeF** in the side panel. Opero shows "Queued for KSeF."
+</Step>
+<Step>
+Wait for the answer. When KSeF accepts the invoice, it shows "Invoice accepted by KSeF" with the KSeF number. Click the number to copy it.
+</Step>
+</Steps>
 
-Even after the handover, an invoice stays in Opero as a **process record**. It is in Opero that you can see who prepared it, who approved it, what it concerns, and which project or order it links to. The accounting program knows the amounts and the bookings, but does not know the context of the organization's work.
+The UPO confirmation is saved in the invoice's attachments, on the **Files** tab.
 
-That is why for "where is this invoice from and what does it concern" you look for answers in Opero, and for "how was it booked" in accounting.
+Your organization can also send invoices with a rule (step **Send invoice to KSeF**), for example right after issuing. Then you do not press anything.
+
+When something blocks sending, the invoice shows "This invoice cannot be sent yet" with the reasons. When the organization's KSeF certificate is about to expire or has expired, a warning says so; the administrator replaces it.
+
+## KSeF statuses
+
+| Status | Meaning |
+| --- | --- |
+| **Queued** | Waiting to be sent. |
+| **In progress** | Sent, waiting for KSeF's answer. "In progress, last attempt failed" means Opero is retrying. |
+| **Accepted** | KSeF accepted the invoice and gave it a KSeF number. |
+| **Rejected** | KSeF refused the invoice. |
+| **Failed** | Sending failed. |
+| **Withdrawn** | An offline issuance was withdrawn. |
+
+When KSeF is unavailable and the organization uses offline issuance, the invoice shows "Issued offline - waiting for KSeF" with the delivery deadline, and Opero keeps retrying. Before sending has begun, **Withdraw offline issuance** cancels it, with a **Reason for withdrawal**.
+
+## Stuck KSeF submissions
+
+**Stuck KSeF submissions** lists submissions that have waited much longer than KSeF normally takes. Each may already be filed in KSeF without the number having reached Opero. The list shows the invoice, the status and the **Time in status**. When nothing waits, it says "Nothing is stuck."
+
+Press **Check again** on a row to ask KSeF for the current state. The row leaves the list once the check settles it. Checking again needs `company.salesInvoices.update`.
+
+## Invoices from KSeF
+
+When the administrator switched on fetching purchase invoices, Opero regularly downloads the invoices that suppliers issued to your company. They do not become cost invoices by themselves.
+
+| Column or control | What it shows |
+| --- | --- |
+| **Invoice side** | **Purchase**: invoices issued to you. **Own issued**: your own invoices found in KSeF, marked **Reconciliation only**; they are never imported as cost invoices. |
+| **Seller**, **Invoice number**, **Issue date**, **Gross amount**, **Fetched** | The invoice as fetched from KSeF. |
+| Status | **Awaiting a rule**, **Importing**, **Imported**, **Ignored** or **Failed**. An imported row links to its cost invoice. |
+
+A purchase invoice becomes a cost invoice when a rule with the step **Create cost invoice from KSeF** runs for it, for example on the trigger **KSeF received a purchase invoice**. Until then it stays **Awaiting a rule**. The cost invoice then appears in [Cost invoices](/docs/en/opero/09-moduly-gotowe/faktury-kosztowe); if it looks like an invoice already registered, it shows **Potential duplicate cost invoice**.
+
+## Handover to accounting
+
+Opero has no export screen for accounting. A cost invoice is confirmed for accounting with **Mark accounting ready**, and accounting software reads invoices through the Opero API. See [Cost invoices](/docs/en/opero/09-moduly-gotowe/faktury-kosztowe#accounting-readiness).
+
+## Notes and limits
+
+- Sending to KSeF does not use the contractor's address or email. If a buyer says they have no invoice, check the KSeF status and give them the KSeF number.
+- A PDF of a KSeF invoice or UPO is produced by the rule steps **Render KSeF invoice PDF** and **Render KSeF UPO PDF**. See [PDF documents from templates](/docs/en/opero/08-raporty-i-dokumenty/szablony-dokumentow).
+
+## Set it up
+
+On the KSeF page in Manage the administrator uploads the certificate (**Certificate and key (two files)** or a **PKCS#12 bundle (one file)**) or obtains one with **Enroll KSeF certificate**, chooses the **Environment** (Test, Demo or Production), switches on **Fetch purchase invoices from KSeF** with **Minutes between fetches**, and sets the **Offline issuance mode**. Then **Test connection** and **Activate**, as for any [integration](/docs/en/opero/10-integracje/integracje-wprowadzenie#connect-an-integration). The company needs its address filled in in **Company settings**.
 
 ## Related
 
-Sales invoices describe issuing a document. Cost invoices describe the purchasing side. Contractors describe the recipient data on which the document's correctness depends. Processes describe the document's stages and transitions. Change history describes who changed the document and when.
+- [Sales invoices](/docs/en/opero/09-moduly-gotowe/faktury-sprzedazy)
+- [Cost invoices](/docs/en/opero/09-moduly-gotowe/faktury-kosztowe)
+- [Contractors](/docs/en/opero/09-moduly-gotowe/kontrahenci)
+- [Integrations](/docs/en/opero/10-integracje/integracje-wprowadzenie)
+- [Custom menu](/docs/en/opero/03-poruszanie-sie-po-systemie/menu-wlasne)
+- [Rules: introduction](/docs/en/opero/07-automatyzacja/reguly-wprowadzenie)

@@ -1,28 +1,73 @@
 ---
-title: "Changes in the system"
-description: "Dlaczego zmiany w systemie pojawiają się nagle i w całości, czemu czasem trzeba odświeżyć ekran i co zrobić, gdy nowa wersja działa niezgodnie z oczekiwaniem."
+title: "Drafts and publishing"
+description: "Which Opero settings go live only when published, which apply on save, and how to roll back a published change."
 ---
 
-## Changes come in deliberately
+Some parts of Opero's configuration are prepared as a draft and go live only when someone publishes them; others apply as soon as they are saved. This page lists which is which and how to roll back a published change. It is written mainly for administrators.
 
-Opero's configuration does not change by accident. The administrator works on a **draft version** no one but them sees, and a change becomes visible only at the moment of **publication**. Thanks to this, it does not happen that a field disappears while you are filling in a form because someone is just moving it.
+## For members
 
-A practical consequence: between requesting a change and its appearing in the system there is a moment when the change already exists but does not yet work. This is a normal stage of the work, not a forgotten request.
+- You never see a draft. You work with the published version until an administrator publishes a new one.
+- A published layout "replaces the current one for everyone using this layout".
+- When something stops working after a change, report it with the record and the time; see [Reporting problems](/docs/en/opero/11-konto-i-dostep/diagnostyka-i-zgloszenia).
 
-## What to do after a change is deployed
+## Where to find it
 
-If you had the system open at the moment of publication, refresh the page. A screen built before the change still shows the previous version of the layout.
+Each editor is in **Manage** → **Configuration**: workflows (`/manage/<orgId>/workflows/<id>`), forms and layouts, **Pages**, **Custom Modules** (`/manage/<orgId>/dynamic-modules`), **Document templates**, **Email templates**, **Menus**, **Lists**, **Rules**. On a company screen, the administrator bar offers shortcuts such as **Edit this page**, **Edit this form** and **Edit this layout**.
 
-A configuration change **does not touch data**. Moving a field on a form, adding a section, or changing a name does not change the records' contents.
+## What needs publishing
 
-## Problems after a version change
+| Configuration | How it goes live | Rolling back |
+| --- | --- | --- |
+| Workflows | **Save draft**, then **Publish**. **Discard draft** drops the draft. | **More actions** → **Publications** → **Restore to draft** on an earlier publication, then **Publish**. |
+| Forms and record layouts | The editor saves a draft; **Publish** asks "Publish this layout?". | **Version history** → **Restore as draft**, then **Publish**. |
+| Pages | Status **Draft** or **Published**. | Publish a corrected version. |
+| Custom module schema (objects and fields) | **New draft**, then **Publish**. **Delete draft** drops it. | Make a new draft with the old state and publish it. Removed fields and their data do not come back. |
+| Document templates and partials | **Versions** → **Publish version**. | **Restore** an earlier version. |
+| Email templates and layouts | Versions. | **Restore** an earlier version. |
+| Menus | Status **Active** or **Inactive**. No version history. | Edit and save again. |
+| Reports, SQL lists | Status **Draft** until activated. No version history. | Edit and save again. |
+| Rules | Live on save; the rule's active switch turns it on or off. | Edit and save again. |
+| Lists, blocks, themes, saved queries, dictionaries, credentials | Live on save. No drafts or version history. | Edit and save again. |
 
-Report it to the administrator as specifically as possible: what you did, what you expected, and what happened. Previous versions of the layouts are kept, so returning to the state before the change is usually quick.
+A draft is shared by everyone who may edit that configuration, not private to its author. If someone saved a newer draft while you were editing, the editor says "Someone saved a newer draft".
 
-> **Example.** After a change to the ticket form, two fields swapped places and the team started getting confused. A report and the publication of a corrected version the same day were enough, without waiting for a system update.
+## Publishing can change data
 
-## What publication does not cover
+Most configuration changes leave records untouched. Some do not:
 
-- **Permissions.** A new layout does not grant access to data that was not visible before.
-- **Records' history.** Saved values and history entries stay untouched.
-- **Numbering.** Assigned numbers remain as they were.
+- Publishing a custom-module schema that removes a field or an object deletes its stored data. The editor asks you to "Confirm each destructive change before publishing."
+- Turning **Translatable** off on a field drops every stored translation of that field; the source value is kept. See [Languages and content versions](/docs/en/opero/11-konto-i-dostep/jezyki-i-lokalizacja).
+- A schema publish can stop part-way: "Publishing stopped part-way. Some changes are already live." Open the draft and use **Repair this draft**, then publish again.
+- Publishing a workflow applies to records already running in it.
+- An extension upgrade can remove what an earlier version added, including data; see [Upgrade and uninstall](/docs/en/extensions/upgrade-and-uninstall).
+
+Publishing a new form or layout does not change saved values or record history.
+
+## Roll back a published change
+
+<Steps>
+<Step>
+Open the editor of the changed configuration.
+</Step>
+<Step>
+Open its history: **Version history** for forms and layouts, **Publications** in **More actions** for workflows, **Versions** for document and email templates.
+</Step>
+<Step>
+Choose the earlier version and **Restore as draft** (layouts), **Restore to draft** (workflows) or **Restore** (templates).
+</Step>
+<Step>
+Publish the restored draft.
+</Step>
+</Steps>
+
+Rules, lists, menus and themes have no version history: change them back by hand.
+
+## Related
+
+- [Set up a workflow](/docs/en/opero/06-procesy-i-zadania/projektowanie-procesu)
+- [Form layout](/docs/en/opero/05-rekordy/uklady-formularzy)
+- [Custom pages](/docs/en/opero/03-poruszanie-sie-po-systemie/strony-wlasne)
+- [Custom menu](/docs/en/opero/03-poruszanie-sie-po-systemie/menu-wlasne)
+- [PDF documents from templates](/docs/en/opero/08-raporty-i-dokumenty/szablony-dokumentow)
+- [Upgrade and uninstall](/docs/en/extensions/upgrade-and-uninstall)

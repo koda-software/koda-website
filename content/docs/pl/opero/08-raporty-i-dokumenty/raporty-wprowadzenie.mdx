@@ -1,40 +1,96 @@
 ---
 title: "Raporty w Opero"
-description: "Raport to gotowe zestawienie: podsumowanie danych w formie tabeli przestawnej albo wykresu. Odpowiada na pytania „ile\", „w podziale na co\", a nie służy do pracy na pojedynczej sprawie."
+description: "Raporty pokazują tabele przestawne i wykresy liczone z zapytania SQL, osadzone jako blok Raport na stronie lub w rekordzie, z odświeżaniem, filtrami, wierszami źródłowymi i eksportem."
 ---
 
-## Zastosowanie raportu
+Raport to podsumowanie policzone z wielu wierszy naraz: tabela przestawna albo wykres zbudowany na zapytaniu SQL. Ta strona opisuje, gdzie znajdziesz raporty, co robi pasek narzędzi raportu, czyje dane pokazuje raport i jak go wyeksportować.
 
-Raport odpowiada na pytania zbiorcze: ile sprzedaliśmy w tym kwartale, w podziale na regiony, ile zgłoszeń wpłynęło w każdym miesiącu, którzy klienci przynoszą największy obrót. Zamiast przeglądać rekordy po jednym, patrzysz na **podsumowanie** policzone z wielu rekordów naraz.
+## Gdzie to znaleźć [#where-to-find-it]
 
-To odróżnia raport od listy. Lista pokazuje pojedyncze sprawy i służy do pracy na nich. Raport nic nie zmienia, tylko liczy i pokazuje obraz całości.
+Raporty nie mają pozycji w menu ani własnego ekranu. Raport trafia do ciebie jako blok **Raport**:
 
-## Dwie postacie raportu
+- na stronie w menu firmy, pod adresem `/dashboard/<firma>/pages/<strona>`, na przykład na stronie **Raporty**, którą administrator dodał do menu;
+- na stronie rekordu, gdy układ rekordu zawiera blok Raport.
 
-| Postać | Do czego |
+Raport widzi każdy, kto może otworzyć tę stronę albo ten rekord. Sam raport nie ma osobnej listy osób, które mogą go oglądać. W firmach pojawiają się tylko raporty ze statusem **Aktywny**.
+
+![Raport przestawny na stronie, z przyciskiem Filtr, paskiem pól i przyciskami Odśwież, Eksport i Akcje bloku](/docs/_assets/opero/08-raporty-i-dokumenty/report-block.pl.webp)
+
+Administrator buduje raporty w **Zarządzanie** → **Konfiguracja** → **Raporty** (`/manage/<orgId>/reports`) i umieszcza je na stronie w **Zarządzanie** → **Konfiguracja** → **Strony**. Ekran Raporty ma kłódkę, gdy plan organizacji nie obejmuje modułu raportowania.
+
+## Dwa typy raportu [#two-types-of-report]
+
+| Typ | Co widzisz |
 | --- | --- |
-| Tabela przestawna | liczby w podziale na kategorie, na przykład sprzedaż wierszami po regionach, kolumnami po miesiącach |
-| Wykres | ten sam obraz wizualnie: słupki, linia trendu, udziały na kołowym |
+| **Tabela przestawna** | Wiersze i kolumny pogrupowane według wymiarów, z wyliczonymi miarami w komórkach. Zobacz [Tabela przestawna](/docs/pl/opero/08-raporty-i-dokumenty/tabela-przestawna). |
+| **Wykres** | Wykres słupkowy, liniowy, warstwowy, kołowy, pierścieniowy albo punktowy. Zobacz [Wykresy](/docs/pl/opero/08-raporty-i-dokumenty/wykresy). |
 
-Ten sam zestaw danych bywa pokazany raz jako tabela do odczytania dokładnych liczb, raz jako wykres do zobaczenia trendu jednym rzutem oka. Administrator dobiera postać do tego, o co chodzi.
+Typ wybiera się przy tworzeniu raportu i nie da się go potem zmienić. Raportu nie przełączysz między tabelą a wykresem; żeby pokazać jedno i drugie, potrzebne są dwa raporty.
 
-> **Przykład.** Raport sprzedaży pokazuje w tabeli przestawnej sumę wartości zamówień w podziale na handlowca (wiersze) i miesiąc (kolumny). Od razu widać, kto ma najlepszy kwartał i który miesiąc był najsłabszy, bez liczenia czegokolwiek ręcznie.
+## Pasek narzędzi raportu [#the-report-toolbar]
 
-## Interpretacja raportu
+| Element | Co robi |
+| --- | --- |
+| Parametry i **Filtr** | Zawężają raport. Zobacz [Filtry i parametry raportu](/docs/pl/opero/08-raporty-i-dokumenty/filtry-i-parametry-raportu). |
+| Pasek **Pola raportu** (tabele przestawne) | Pola w grupach **Wymiary wierszowe**, **Wymiary kolumnowe** i **Miary**. Możesz dodawać, usuwać i przesuwać pola, żeby spojrzeć na dane inaczej. |
+| **Przywróć** | Pojawia się, gdy coś zmienisz. Przywraca raport do postaci, w jakiej go zbudowano. |
+| **Odśwież** | Od razu ponownie uruchamia zapytanie, z pominięciem zapamiętanego wyniku. |
+| **Eksport** | Pobiera raport jako plik. Zobacz [Eksport raportu](#export-a-report). |
+| ⋯ **Akcje bloku** → **Edytuj ten raport** | Otwiera raport w Zarządzaniu. Widzą to tylko osoby, które mogą edytować raporty. |
 
-- **Wiersze i kolumny to kategorie**, po których pogrupowano dane, na przykład region, miesiąc, status.
-- **Liczby w środku to miary**, czyli policzone wartości: suma, średnia, liczba rekordów.
-- **Filtry u góry** pozwalają zawęzić raport do interesującego wycinka, na przykład jednego roku albo jednego działu, bez zmiany samego raportu.
+Twoje zmiany filtrów i pól nie są zapisywane. Nikt inny ich nie widzi, a po ponownym otwarciu strony raport wygląda tak, jak go zbudowano.
 
-## Zakres danych w raporcie
+Gdy administrator wyłączy w bloku przełącznik **Pokaż kontrolki**, na pasku zostają tylko **Odśwież**, **Eksport** i akcje bloku. Pasek pól jest wtedy tylko do odczytu, ale nadal możesz filtrować po wartościach pola.
 
-To, co widzisz w raporcie, jest policzone z danych, do których masz dostęp, i zwykle z bieżącej firmy. Dwie osoby mogą więc zobaczyć inne liczby w tym samym raporcie, jeżeli pracują na różnych zakresach danych. To zamierzone.
+## Czyje dane pokazuje raport [#whose-data-a-report-shows]
 
-## Ograniczenia raportu
+Raport czyta dane z zapytania SQL, a nie z twojej listy rekordów. O tym, które firmy obejmuje, decyduje jego **Zakres wykonania**:
 
-- **Nie edytujesz w raporcie danych.** Raport tylko liczy i pokazuje. Zmiana rekordu wymaga otwarcia jego formularza.
-- **Raport to nie eksport.** Służy do patrzenia i analizy w systemie; jeżeli potrzebujesz liczb w arkuszu, to osobna czynność, opisana przy eksporcie.
+| Zakres | Dane |
+| --- | --- |
+| **Firma** | Tylko firma, w której pracujesz. Po zmianie firmy widzisz liczby tamtej firmy. |
+| **Cała organizacja** | Wszystkie firmy organizacji razem. |
 
-## Przesłanki zamówienia raportu
+Uprawnienia do rekordów nie zawężają raportu: dwie osoby, które otworzą tę samą stronę, widzą te same liczby.
 
-Jeżeli regularnie zliczasz coś ręcznie z listy albo składasz to samo zestawienie w arkuszu, to najlepszy kandydat na raport. Powiedz administratorowi, jakie pytanie ma raport odpowiadać i w jakim podziale, a on zbuduje go raz, żebyś wracał do gotowego.
+## Aktualność wyników [#fresh-results]
+
+Opero przez krótki czas (domyślnie 5 minut) przechowuje wynik raportu i pokazuje go przy ponownym otwarciu strony. Naciśnij **Odśwież**, żeby od razu uruchomić zapytanie ponownie, na przykład zaraz po zapisaniu rekordu.
+
+Gdy wynik ma więcej komórek niż limit (domyślnie 50 000), Opero go ucina i pokazuje komunikat: „Wynik został ucięty, ponieważ przekracza limit agregacji. Zawęź raport filtrami lub mniejszą liczbą wymiarów.”
+
+## Wiersze kryjące się za liczbą [#see-the-rows-behind-a-number]
+
+Kliknij komórkę tabeli przestawnej albo punkt na wykresie. Okno **Wiersze źródłowe** pokazuje wiersze zapytania, z których powstała ta wartość, z uwzględnieniem ustawionych filtrów. **Wczytaj więcej** pobiera kolejne wiersze. Gdy administrator skonfigurował linki wierszy, każdy wiersz ma przycisk otwierający jego rekord.
+
+## Eksport raportu [#export-a-report]
+
+<Steps>
+<Step>
+Naciśnij **Eksport** na pasku narzędzi raportu.
+</Step>
+<Step>
+Wybierz, co wyeksportować:
+- **Zagregowane (jak na ekranie)**: dane tabeli lub wykresu tak, jak je teraz widzisz, z twoimi filtrami.
+- **Surowe wiersze źródłowe**: wiersze zapytania, z których liczony jest raport.
+</Step>
+<Step>
+Wybierz format: **Excel (.xlsx)** albo **CSV**. Plik zostanie pobrany.
+</Step>
+</Steps>
+
+![Menu Eksport: dane zagregowane albo surowe wiersze źródłowe, każde jako Excel lub CSV](/docs/_assets/opero/08-raporty-i-dokumenty/report-export.pl.webp)
+
+## Uwagi i ograniczenia [#notes-and-limits]
+
+- Raport tylko czyta dane. Żeby zmienić liczbę, otwórz rekord, z którego pochodzi.
+- Gdy blok pokazuje „Nie masz tutaj dostępu do tego raportu.”, raportu nie można pokazać w firmie, w której pracujesz.
+- Gdy zapytanie SQL zmieniło się po zbudowaniu raportu, raport pokazuje ostrzeżenie, że jego część może już nie pasować do zapytania. Raport aktualizuje administrator.
+
+## Powiązane [#related]
+
+- [Tabela przestawna](/docs/pl/opero/08-raporty-i-dokumenty/tabela-przestawna)
+- [Wykresy](/docs/pl/opero/08-raporty-i-dokumenty/wykresy)
+- [Filtry i parametry raportu](/docs/pl/opero/08-raporty-i-dokumenty/filtry-i-parametry-raportu)
+- [Strony własne](/docs/pl/opero/03-poruszanie-sie-po-systemie/strony-wlasne)
+- [Eksport danych](/docs/pl/opero/04-listy-rekordow/eksport-danych)

@@ -1,38 +1,100 @@
 ---
-title: "Searching and filtering"
-description: "Szybkie odnajdywanie rekordów na długiej liście: wyszukiwanie po treści i filtry po polach. Filtr zawęża, sortowanie porządkuje."
+title: "Filtering and sorting"
+description: "Narrow a list with filters and the filter row, order it by columns, and save the result as a layout; lists have no search box."
 ---
 
-## What narrowing a list is for
+You narrow a list with filters and order it by its columns. This page covers the filter row, the **Filter** button, the column header menu, sorting and grouping, and how to keep the result as a layout.
 
-A list can have hundreds or thousands of records. Rarely are all of them needed at once. Usually you look for one matter or a slice, for example one client's tickets or contracts ending this month. Search and filters are for this.
+## Where to find it
 
-The difference is simple: **search** finds by what you type, while a **filter** narrows the list by a specific field.
+On any [record list](/docs/en/opero/04-listy-rekordow/lista-rekordow):
 
-## Searching by content
+- the **Filter** icon in the list toolbar;
+- the filter row under the column headers;
+- the menu you open by right-clicking a column header.
 
-Search works like a magnifying glass: you type a fragment and the list shows the records that contain it, for example part of a client's name or a matter number. This is the fastest route when you roughly know what you are looking for.
+Every viewer can filter, sort and group, but only by the columns the list offers.
 
-- Type a **fragment**; you need not know the whole. `Kowal` will find `Kowalski` and `Kowalczyk`.
-- Search looks into a record's text fields, not into attachments or history.
-- If nothing shows up, check whether you happen to have a filter on that additionally narrows the list.
+Lists have no search box. To find a record by text anywhere in the company, use the search in the top bar; see [The workspace screen](/docs/en/opero/02-pierwsze-kroki/orientacja-w-systemie).
 
-## Filters by field
+## Filter with the filter row
 
-A filter narrows the list by a field value. Instead of searching by text, you say "show only those where the status is In progress" or "where the date received is from this week". Filters:
+The row under the headers has one input per column. Type or pick a value and the list narrows at once. A text column matches with **Contains** by default, so "szkol" finds "Szkolenia dla wolontariuszy". Matching ignores letter case.
 
-- **combine**, so you can narrow by status and by date at once, and the list will show records meeting all conditions,
-- **can be removed**, so you return to the full list in one move,
-- **work on what you have access to**, so a filter will not reveal records you would not have seen anyway.
+![The filter row with "szkol" typed under Tytuł: the list shows only matching contracts](/docs/_assets/opero/04-listy-rekordow/filter-row.en.webp)
 
-> **Example.** You want to see your open tickets. You set the filter Status = In progress and Owner = Me. The list drops from two hundred items to the six you actually need to handle.
+The icon at the left of each input (**Change filter operator**) changes how the value matches:
 
-## Sorting
+| Column type | Operators |
+| --- | --- |
+| Text | **Contains**, **Equals**, **Starts with**, **Ends with**, **Is empty**, **Is not empty** |
+| Number, amount | **Equals**, **Greater than**, **Greater or equal**, **Less than**, **Less or equal**, **Between** |
+| Date | **On date**, **After**, **Before**, **On or after**, **On or before**, **Between**, **Is empty** |
+| Select, user, contractor | **Pick a value** from the list of options |
 
-Sorting does not change what is on the list, only the order. You usually set it by clicking a column header: once ascending, again descending. Most often you sort by date to keep the newest on top, or by amount to see the largest matters.
+For a date, choose **Pick a date…** for a fixed day or **Use a period** for a period that moves with today: **Tomorrow**, **Last 7 days**, **Last 30 days**, **Next 7 days**, **Next 30 days**, **This week**, **This month**, **Previous month**, **Next month**, **This year**, **Previous year**. You can also type a number of days from today (for example `-14`) and press Enter. A location column can filter **Within distance**.
 
-Filtering and sorting work together: first you narrow the list with a filter, then you order it with sorting.
+To hide the filter row, turn off **Filter row in header** in **Display**.
 
-## Limitations of the approach
+## Add a filter with the Filter button
 
-If you set the same set of filters every day to reach the same slice of data, tell the administrator. Such a repeatable view can be prepared as a ready-made list you enter with one click, without setting filters each time.
+<Steps>
+<Step>
+### Pick the column
+
+Press **Filter** in the toolbar. Under **Filter by**, pick a column.
+
+![The Filter panel listing the columns you can filter by](/docs/_assets/opero/04-listy-rekordow/filter-picker.en.webp)
+</Step>
+<Step>
+### Set the condition and value
+
+Choose the **Condition**, enter or pick the value, and press **Apply**.
+</Step>
+</Steps>
+
+Each filter shows as a chip above the list. All chips apply together: a row must match every one. Remove one with × (**Remove filter \{name\}**), or all of them with **Clear filters**. A layout from the list can carry a nested set of conditions; it shows as **Advanced filter (\{count\} conditions)**.
+
+You can also right-click a header and choose **Filter by \{name\}…**.
+
+> **Example.** To see contracts that start this week, filter **Data zawarcia** with **Use a period** → **This week**. To narrow to one person's contracts, pick that person under **Opiekun umowy**.
+
+## Sort
+
+Click a column header to sort: the first click sorts ascending, the second descending, the third removes the sort. Shift-click another header to add it as a second sort level.
+
+The header menu offers the same: **Sort ascending**, **Sort descending**, **Add to sort** and **Remove from sort**.
+
+## The column header menu
+
+Right-click a column header:
+
+![The header menu of the Kontrahent column: sort, group, filter, pin, cell display and hide](/docs/_assets/opero/04-listy-rekordow/header-menu.en.webp)
+
+| Item | What it does |
+| --- | --- |
+| **Sort ascending**, **Sort descending**, **Add to sort** | Sorts by this column. |
+| **Group by \{name\}** | Groups rows by this column. |
+| **Filter by \{name\}…** | Opens a filter for this column. |
+| **Pin column** | Keeps the column in place at the left or right while you scroll. |
+| **Cell display** | **Ellipsis**, **Wrap** or **Full width** for long values. |
+| **Hide column** | Hides the column. |
+| **Insert column…** | Shows a hidden column after this one. Appears when some columns are hidden. |
+
+## Group rows
+
+Choose **Group by \{name\}** in the header menu, or a column under **Grouping** in **Display**. The bar above the table shows **Grouped by** with the column; **Add grouping level** adds another, **Clear grouping** removes all. A date column groups by a period (**Year**, **Quarter**, **Month**, **Week**, **Day**), and **Show empty periods** adds the periods with no rows.
+
+## Keep the result
+
+Filters, sort and grouping belong to the open layout. When you change them, the tab offers **Save changes to this layout** (your own layouts) and **Discard changes**. **Discard changes** returns to the layout's saved state, which may already carry filters. To keep a view for later, save it as a new layout, pin it and make it your default; see [Layouts](/docs/en/opero/04-listy-rekordow/widoki-listy#layouts).
+
+## Set it up
+
+The list's columns decide what viewers can filter, sort and group by. An administrator sets them in **Manage** → **Configuration** → **Interface** → **Lists** → the list → **List columns**. In the same editor, **Conditional filters** narrow the list for every viewer without showing it, and **List layouts** can preset filters and sort.
+
+## Related
+
+- [Record list](/docs/en/opero/04-listy-rekordow/lista-rekordow)
+- [List, Split, Board and Calendar](/docs/en/opero/04-listy-rekordow/widoki-listy)
+- [The workspace screen](/docs/en/opero/02-pierwsze-kroki/orientacja-w-systemie)

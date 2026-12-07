@@ -1,56 +1,81 @@
 ---
 title: "Zgłaszanie problemów"
-description: "Czynności sprawdzające przed zgłoszeniem, sposób opisania sprawy umożliwiający obsługę bez dopytywania oraz różnica między usterką a zachowaniem zamierzonym."
+description: "Najpierw sprawdź typowe przyczyny, potem zgłoś problem przez Zgłoś błąd albo administratorowi tak, by dało się go obsłużyć bez dopytywania."
 ---
 
-## Najpierw trzy szybkie sprawdzenia
+Zanim zgłosisz problem, sprawdź trzy rzeczy, które często go wyjaśniają. Jeśli nie wyjaśniają, zgłoś go przez **Zgłoś błąd** albo administratorowi, z takimi szczegółami, żeby nikt nie musiał dopytywać. Ta strona opisuje jedno i drugie.
 
-Zanim napiszesz zgłoszenie, przejdź trzy rzeczy. Rozwiązują większość spraw w minutę i nie wymagają niczyjej pomocy.
+## Gdzie to znaleźć [#where-to-find-it]
 
-1. **Czy jesteś we właściwej firmie?** Jeżeli pracujecie na kilku firmach, brakujący dokument zwykle jest w drugiej.
-2. **Czy odświeżyłeś ekran?** Jeżeli ktoś zmienił rekord przed chwilą, wyświetlany formularz może pokazywać starszy stan.
-3. **Czy chodzi o uprawnienia?** Obszar, którego nie widzisz, może nie być dostępny dla danej roli. To nie usterka, tylko zakres dostępu.
+- **Zgłoś błąd** jest w menu użytkownika (twój awatar w prawym górnym rogu), w przestrzeni firmy i w **Zarządzaniu**. Skrót to **Ctrl+Shift+B** (**Cmd+Shift+B** na Macu).
+- Pozycja pojawia się tylko wtedy, gdy twoja instalacja Opero ma skonfigurowane zgłaszanie błędów. Jeśli w menu użytkownika nie ma **Zgłoś błąd**, zgłaszaj problemy administratorowi.
 
-Jeżeli żadne z tych trzech nie tłumaczy sprawy, zgłoś ją. Nie próbuj naprawiać rzeczy przez obchodzenie systemu.
+## Najpierw trzy sprawdzenia [#first-three-checks]
 
-> **Nie obchodź problemu na własną rękę.** Tworzenie drugiego rekordu, „bo pierwszy się zaciął", albo wpisywanie danych w cudze pole psuje później znacznie więcej niż pierwotny problem. Zgłoś i poczekaj na odpowiedź.
+1. **Czy jesteś we właściwej firmie?** Listy i wyszukiwanie obejmują tylko aktywną firmę. Sprawdź przełącznik firm; zobacz [Praca w wielu firmach](/docs/pl/opero/11-konto-i-dostep/wielofirmowosc).
+2. **Czy chodzi o uprawnienia?** Ekranu albo przycisku, którego nie widzisz, może nie obejmować twoja rola w tej firmie; zobacz [Role i uprawnienia](/docs/pl/opero/11-konto-i-dostep/role-i-uprawnienia).
+3. **Co mówi historia rekordu?** W rekordzie otwórz ⋯ → **Historia zmian**, żeby zobaczyć, kto co i kiedy zmienił, albo **Historia procesu**, żeby zobaczyć kroki procesu. Zobacz [Historia zmian rekordu](/docs/pl/opero/05-rekordy/historia-zmian) i [Historia procesu](/docs/pl/opero/06-procesy-i-zadania/historia-przebiegu).
 
-## Opis zgłaszanej sprawy
+Nie obchodź problemu: drugi rekord „bo pierwszy się zablokował” albo dane wpisane w cudze pole utrudniają naprawę pierwotnego problemu.
 
-Dobre zgłoszenie zawiera cztery rzeczy i mieści się w kilku zdaniach.
+## Co wygląda na błąd, a nim nie jest [#what-looks-like-a-fault-but-isnt]
 
-- **Co robiłeś.** Konkretna czynność, na przykład „zatwierdzałem fakturę", a nie „pracowałem w systemie".
-- **Czego oczekiwałeś.** Co miało się wydarzyć.
-- **Co się wydarzyło zamiast tego.** Najlepiej z treścią komunikatu, jeżeli jakiś się pokazał.
-- **Gdzie.** Numer albo nazwa rekordu, firma, data i godzina.
-
-Numer rekordu jest najważniejszy. Z nim administrator sprawdzi historię i przebieg w kilka minut, bez niego zaczyna od szukania, o który dokument chodzi.
-
-> **Przykład.** Zamiast „faktury nie działają" napisz: „Dziś około 10:15 w firmie Handel zatwierdzałem fakturę FV/2026/0087. Spodziewałem się, że przejdzie do akceptacji, a dokument został na etapie przygotowania i nie było komunikatu". To zgłoszenie da się obsłużyć od razu.
-
-## Zachowania mylone z usterką
-
-Cztery zachowania, które wyglądają na błąd, a są działaniem zamierzonym.
-
-| Objaw | Rzeczywista przyczyna |
+| Widzisz | Przyczyna |
 | --- | --- |
-| Nie widzę obszaru, o którym mówi kolega | inny zakres dostępu albo inna firma |
-| Pole jest zablokowane | rekord jest na etapie, na którym się go nie zmienia |
-| Zmiana nie zapisała się | walidacja odrzuciła zapis, komunikat zwykle jest nad polem |
-| Rekord zmienił się bez mojego udziału | zadziałała reguła albo integracja, widać to w historii |
+| Współpracownik ma ekran, którego ty nie masz | Inna rola albo inna firma. |
+| Cały rekord jest zablokowany | Rekord jest na etapie procesu, który go blokuje. |
+| Rekord się nie zapisuje | Walidacja zatrzymała zapis; przeczytaj komunikat w formularzu. |
+| Rekord zmienił się bez twojego udziału | Zmieniła go reguła albo integracja; historia zmian pokazuje która. |
+| Przycisk przejścia jest nieaktywny | Nie możesz go teraz wykonać; przycisk pokazuje powód. |
 
-Przy każdym z nich **zajrzyj najpierw do historii rekordu**. Ona odpowiada na pytanie, kto i co zrobił, szybciej niż samodzielne ustalanie przyczyny.
+Administratorzy mogą też sprawdzić historię uruchomień reguły; zobacz [Testowanie i diagnostyka reguł](/docs/pl/opero/07-automatyzacja/testowanie-regul).
 
-## Zrzut ekranu pomaga, ale nie zastąpi opisu
+## Zgłoś błąd [#report-a-bug]
 
-Zrzut ekranu z komunikatem błędu jest bardzo pomocny. Sam zrzut bez opisu już nie: nie widać na nim, co próbowałeś zrobić ani czego oczekiwałeś.
+<Steps>
+<Step>
+Otwórz menu użytkownika i wybierz **Zgłoś błąd** albo naciśnij **Ctrl+Shift+B**. Opero robi zrzut ekranu strony, na której jesteś.
+</Step>
+<Step>
+Wypełnij **Tytuł** (od 3 do 200 znaków) i **Co się stało?**.
+</Step>
+<Step>
+Wybierz **Kategorię** (**Błąd**, **Pytanie** albo **Sugestia**) i **Wagę** (**Blokujący - nie mogę kontynuować**, **Poważny** albo **Drobny**).
+</Step>
+<Step>
+Sprawdź **Zrzut ekranu**: **Usuń** go, jeśli pokazuje coś, czego nie należy wysyłać, albo kliknij **Zrób ponownie**. W razie potrzeby dodaj **Załączniki** w limicie podanym pod polem.
+</Step>
+<Step>
+Rozwiń **Co wysyłamy**, żeby zobaczyć dołączone dane techniczne, i kliknij **Wyślij zgłoszenie**. Opero potwierdza komunikatem „Zgłoszenie wysłane jako \{key\}”; zachowaj ten numer.
+</Step>
+</Steps>
 
-Jeżeli robisz zrzut, złap **cały ekran razem z paskiem adresu**, a nie sam wycinek z komunikatem. Reszta ekranu mówi administratorowi, gdzie byłeś.
+Twoje imię, nazwisko i adres e-mail są wysyłane razem ze zgłoszeniem. Po wielu zgłoszeniach w krótkim czasie Opero prosi, by spróbować ponownie za kilka minut.
 
-## Sprawy pilne
+## Co napisać [#what-to-write]
 
-Gdy problem blokuje pracę całego zespołu albo dotyczy dokumentu z terminem, napisz to wprost w pierwszym zdaniu zgłoszenia. „Blokuje wystawienie faktur na dziś" to informacja, która zmienia kolejność obsługi, a administrator nie domyśli się jej z samego opisu objawu.
+Dobre zgłoszenie mieści się w kilku zdaniach:
 
-## Powiązane
+- **Co robiłeś.** Konkretna czynność, na przykład „przekazywałem umowę do weryfikacji prawnej”.
+- **Czego oczekiwałeś.**
+- **Co stało się zamiast tego**, z dokładną treścią komunikatu, jeśli się pojawił.
+- **Gdzie.** Numer rekordu, firma, data i godzina.
 
-Historia zmian opisuje zapis tego, kto i kiedy zmieniał rekord. Role i uprawnienia opisują, dlaczego nie widzisz części obszarów. Praca w wielu firmach opisuje kontekst firmy. Moje zadania opisują sprawy oczekujące na użytkownika.
+Najważniejszy jest numer rekordu: z nim od razu da się sprawdzić historię i przebieg procesu.
+
+> **Przykład.** Nie „umowy nie działają”, ale: „Dziś o 10:15 w Fundacji A kliknąłem **Przekaż do weryfikacji** w umowie UM/004/2026. Oczekiwałem przejścia do weryfikacji prawnej, ale umowa została w etapie Przygotowanie i nie pojawił się żaden komunikat”.
+
+Jeśli zgłaszasz poza **Zgłoś błąd**, dołącz zrzut całego okna z paskiem adresu: pokazuje, gdzie byłeś.
+
+## Pilne problemy [#urgent-problems]
+
+Jeśli problem blokuje zespół albo termin, napisz to w pierwszym zdaniu („Blokuje wystawienie dzisiejszych faktur”) i wybierz wagę **Blokujący - nie mogę kontynuować**.
+
+## Powiązane [#related]
+
+- [Historia zmian rekordu](/docs/pl/opero/05-rekordy/historia-zmian)
+- [Historia procesu](/docs/pl/opero/06-procesy-i-zadania/historia-przebiegu)
+- [Role i uprawnienia](/docs/pl/opero/11-konto-i-dostep/role-i-uprawnienia)
+- [Praca w wielu firmach](/docs/pl/opero/11-konto-i-dostep/wielofirmowosc)
+- [Moje zadania](/docs/pl/opero/06-procesy-i-zadania/moje-zadania)
+- [Testowanie i diagnostyka reguł](/docs/pl/opero/07-automatyzacja/testowanie-regul)

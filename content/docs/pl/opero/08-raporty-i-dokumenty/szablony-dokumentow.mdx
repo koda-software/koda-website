@@ -1,34 +1,77 @@
 ---
-title: "Szablony dokumentów"
-description: "System sam składa dokumenty PDF z danych: fakturę, ofertę, protokół, pismo. Szablon to gotowy wzór, w który wskakują dane rekordu, więc powstaje jednolity dokument bez przepisywania."
+title: "Dokumenty PDF z szablonów"
+description: "Szablony dokumentów zamieniają dane rekordu w pliki PDF; generują je i dołączają reguły, a szablony projektuje i publikuje administrator w Zarządzaniu."
 ---
 
-## Dokument z szablonu
+Szablon dokumentu to projekt pliku PDF: karty umowy, pisma, faktury. Opero wypełnia go danymi i tworzy plik. Ta strona wyjaśnia, jak trafiają do ciebie pliki PDF z szablonów, gdzie ich szukać i czym różnią się od drukowania rekordu.
 
-Wiele dokumentów w firmie ma stały układ, a zmieniają się tylko dane: numer, kontrahent, kwoty, pozycje. W Opero taki dokument nie powstaje przez ręczne wpisywanie do Worda, tylko z **szablonu**. Szablon to gotowy wzór z zaznaczonymi miejscami na dane; system wstawia w nie wartości z rekordu i wydaje gotowy PDF.
+## Gdzie to znaleźć [#where-to-find-it]
 
-Dzięki temu każda faktura i każda oferta wygląda tak samo, ma firmowy papier i nie da się zapomnieć o polu, bo szablon pilnuje układu.
+Szablonów nie otwierasz sam. Wygenerowany PDF pojawia się:
 
-## Dane pobierane do dokumentu
+- w panelu bocznym rekordu, w zakładce **Pliki**, gdy reguła, która go wygenerowała, dołączyła go też do rekordu;
+- jako załącznik e-maila wysłanego przez regułę;
+- jako plik do pobrania po wydrukowaniu zgłoszenia helpdesk.
 
-- **Dane rekordu** wskakują w wyznaczone miejsca: numer, data, kontrahent, kwoty.
-- **Pozycje** (na przykład wiersze faktury albo oferty) układają się w tabelę automatycznie, ile ich jest, tyle wierszy.
-- **Papier firmowy** z nagłówkiem, stopką i logo jest częścią szablonu, więc dokument od razu jest firmowy.
+![Zakładka Pliki rekordu z plikiem PDF wygenerowanym z szablonu](/docs/_assets/opero/08-raporty-i-dokumenty/generated-pdf-files.pl.webp)
 
-> **Przykład.** Zamykasz ofertę. Zamiast składać PDF ręcznie, uruchamiasz generowanie z szablonu Oferta. System bierze dane oferty, układa pozycje w tabelę, dokłada nagłówek z logo i wydaje gotowy plik, który dołączasz do maila do klienta.
+Administrator projektuje szablony w **Zarządzanie** → **Konfiguracja** → **Szablony dokumentów** (`/manage/<orgId>/document-templates`). Ekran ma kłódkę, gdy plan organizacji nie obejmuje modułu dokumentów.
 
-## Źródło dokumentów
+## Jak powstaje PDF [#how-a-pdf-is-generated]
 
-Dokument z szablonu powstaje na dwa sposoby, zależnie od konfiguracji instancji.
+Rekordy nie mają przycisku „wygeneruj PDF”. PDF z szablonu powstaje na jeden z tych sposobów:
 
-- **Automatycznie**, gdy zajdzie ustalone zdarzenie, na przykład zatwierdzenie sprawy uruchamia wygenerowanie pisma. Wtedy plik pojawia się przy rekordzie.
-- **Na żądanie**, gdy sam uruchamiasz generowanie z poziomu rekordu.
+| Sposób | Co go uruchamia |
+| --- | --- |
+| Reguła z krokiem **Wygeneruj dokument** | Zdarzenie, na które czeka reguła, na przykład utworzenie rekordu, albo osoba, która uruchamia regułę ręcznie. Reguła zachowuje plik krokiem **Dołącz plik** albo wysyła go e-mailem. |
+| **Drukuj** w zgłoszeniu helpdesk | Agent wybiera **Szablon wydruku**. PDF zawiera zgłoszenie i jego publiczne odpowiedzi; notatki wewnętrzne nigdy nie są drukowane. |
+| Kroki KSeF **Wygeneruj PDF faktury KSeF** i **Wygeneruj PDF UPO KSeF** | Reguła, dla faktur wysłanych do KSeF albo z niego odebranych. Korzystają z wbudowanego układu KSeF albo z szablonu. |
 
-W obu przypadkach efektem jest **plik PDF**, który zostaje przy rekordzie jak każdy załącznik.
+PDF, który reguła wygenerowała, ale go nie dołączyła ani nie wysłała, nie jest zachowywany.
 
-## Różnice wobec załącznika
+## Generowanie PDF z listy [#generate-a-pdf-from-a-list]
 
-- **Załącznik** to plik, który przyszedł z zewnątrz i wgrywasz go ręcznie, na przykład skan podpisanej umowy.
-- **Dokument z szablonu** system składa sam z danych, więc jest zawsze aktualny wobec rekordu w chwili wygenerowania i zawsze w tym samym, firmowym układzie.
+Gdy administrator połączył regułę z akcją listy, lista pokazuje ją wśród akcji wiersza, pod nazwą nadaną przez administratora.
 
-Jeżeli dokument, który dziś składasz ręcznie w Wordzie, powstaje zawsze tak samo i tylko dane się zmieniają, to najlepszy kandydat na szablon. Powiedz o tym administratorowi.
+<Steps>
+<Step>
+Otwórz stronę z listą i znajdź rekord.
+</Step>
+<Step>
+Naciśnij ⋯ na końcu wiersza (albo kliknij wiersz prawym przyciskiem myszy) i wybierz akcję. W przykładzie poniżej to **Wygeneruj kartę umowy**.
+</Step>
+<Step>
+Otwórz rekord i zakładkę **Pliki** w panelu bocznym. PDF pojawi się tam, gdy reguła się zakończy.
+</Step>
+</Steps>
+
+![Akcje wiersza listy z akcją uruchamiającą regułę generującą PDF](/docs/_assets/opero/08-raporty-i-dokumenty/row-action-generate.pl.webp)
+
+Administrator konfiguruje to akcją listy typu **Uruchom regułę ręczną** w **Zarządzanie** → **Konfiguracja** → **Listy**, a regułę w **Zarządzanie** → **Konfiguracja** → **Reguły**.
+
+## Szablony i wersje [#templates-and-versions]
+
+| Typ szablonu | Do czego służy |
+| --- | --- |
+| **Faktura sprzedaży** | PDF faktur sprzedaży. |
+| **Faktura kosztowa** | PDF faktur kosztowych. |
+| **Ogólny** | Każdy inny dokument, wypełniany danymi przekazanymi przez regułę: karta umowy, pismo, zestawienie. |
+
+Szablon ma wersję roboczą i wersje opublikowane. Generowanie zawsze korzysta z aktualnej opublikowanej wersji; zmiany w wersji roboczej nie działają, dopóki administrator jej nie opublikuje. Wspólne części **Nagłówek** i **Stopka** powtarzają się na każdej stronie dokumentów, które z nich korzystają.
+
+## Drukuj dokument to nie szablon [#print-document-is-not-a-template]
+
+Menu ⋯ rekordu dokumentu ma pozycję **Drukuj dokument**. Otwiera ona okno drukowania przeglądarki dla rekordu w takiej postaci, jak na ekranie, ze stopką „Wydrukowano z Opero” i datą. Nie korzysta z szablonu dokumentu i nie zapisuje pliku w Opero.
+
+## Uwagi i ograniczenia [#notes-and-limits]
+
+- Generowanie plików PDF musi być też włączone dla instalacji. Gdy jest wyłączone, reguły nie mogą generować dokumentów.
+- Potwierdzenie UPO z KSeF integracja KSeF sama zapisuje w załącznikach faktury, bez szablonu. Zobacz [KSeF: wysyłanie i odbieranie faktur](/docs/pl/opero/10-integracje/ksef-i-eksport-ksiegowy).
+
+## Powiązane [#related]
+
+- [Reguły: wprowadzenie](/docs/pl/opero/07-automatyzacja/reguly-wprowadzenie)
+- [Kroki reguły](/docs/pl/opero/07-automatyzacja/akcje)
+- [Pliki](/docs/pl/opero/05-rekordy/zalaczniki)
+- [Panel boczny](/docs/pl/opero/05-rekordy/panel-boczny)
+- [Lista rekordów](/docs/pl/opero/04-listy-rekordow/lista-rekordow)

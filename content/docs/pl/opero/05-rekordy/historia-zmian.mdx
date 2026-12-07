@@ -1,27 +1,75 @@
 ---
 title: "Historia zmian rekordu"
-description: "Rekord pamięta, co się z nim działo: kto go założył, kto i kiedy zmienił pole, jak sprawa przechodziła przez etapy. Historia pozwala odtworzyć bieg sprawy."
+description: "Kto i kiedy zmienił rekord: ⋯ → Historia zmian, oraz przywracanie wcześniejszej wersji pola tekstu sformatowanego."
 ---
 
-## Rekord pamięta swój obieg
+Każdy rekord zachowuje historię tego, co się z nim działo: zmiany pól, zmiany etapów, komentarze i pliki, z informacją, kto i kiedy dokonał każdej zmiany. Ta strona pokazuje, gdzie otworzyć historię, jak ją czytać i filtrować oraz jak przywrócić wcześniejszą wersję pola tekstu sformatowanego.
 
-Każdy rekord przechowuje ślad tego, co się z nim działo. Widać, kto go założył i kiedy, kto zmieniał pola i jak sprawa przechodziła przez kolejne etapy procesu. To nie jest dodatkowa praca po stronie użytkownika, dzieje się samo przy zwykłej pracy na rekordzie.
+## Gdzie to znaleźć [#where-to-find-it]
 
-Historia jest po to, żeby dało się odtworzyć bieg sprawy: co ustalono, kiedy coś się zmieniło, skąd wzięła się bieżąca wartość pola.
+Na stronie rekordu (albo w oknie rekordu) otwórz menu **⋯** i wybierz **Historia zmian**. Historia otwiera się w oknie.
 
-## Zastosowania historii
+Potrzebujesz uprawnienia firmowego `company.activityEvents.read` (w edytorze ról widocznego jako „Read company activity events”). Bez niego w menu nie ma pozycji **Historia zmian**.
 
-- **Przejęcie cudzej sprawy.** Zamiast dopytywać, czytasz, co się działo, i wchodzisz w temat z kontekstem.
-- **Wyjaśnienie nieporozumienia.** „Kwota była inna" rozstrzyga się zajrzeniem, kto i kiedy ją zmienił, bez szukania winnego.
-- **Odtworzenie decyzji.** Widać, kiedy sprawa przeszła do kolejnego etapu i w jakiej kolejności.
+Zmiany etapów są też pokazane krok po kroku na grafie procesu: ⋯ → **Historia procesu**. Zobacz [Historia procesu](/docs/pl/opero/06-procesy-i-zadania/historia-przebiegu).
 
-> **Przykład.** Klient twierdzi, że termin był inny. Otwierasz historię zgłoszenia i widzisz, że termin zmienił się tydzień temu przy uzgodnieniu z klientem, z podaniem osoby i daty. Sprawa wyjaśniona w minutę, bez domysłów.
+![Oś historii w oknie Historia procesu: każde przejście z etapami i komentarzem](/docs/_assets/opero/05-rekordy/workflow-history.pl.webp)
 
-## Ograniczenia historii
+## Czytanie historii [#read-the-history]
 
-- **Historia to nie komentarze.** Pokazuje, co się zmieniło, ale nie zawsze dlaczego. Jeżeli decyzja wymaga uzasadnienia, dopisz je w komentarzu; historia zapamięta fakt zmiany, komentarz zapamięta powód.
-- **Historia to nie kosz.** To zapis tego, co się działo, a nie mechanizm cofania. Przywracaniem danych zajmuje się administrator, jeżeli w ogóle jest to możliwe.
+![Okno Historia zmian: filtr użytkownika, znacznik Bez zadań w tle i wpisy z jednego dnia](/docs/_assets/opero/05-rekordy/changes-history.pl.webp)
 
-## Informacje uzupełniające
+Wpisy są pogrupowane według dni, od najnowszych. Każdy wpis pokazuje, kto dokonał zmiany, godzinę i co się zmieniło:
 
-Skoro rekord pamięta zmiany, warto pracować tak, jakby ktoś miał kiedyś na to spojrzeć, bo zwykle spojrzy. To nie inwigilacja, tylko przejrzystość: każdy widzi ten sam, rzetelny zapis biegu sprawy, i nikt nie musi ufać wyłącznie czyjejś pamięci.
+| Wpis | Co pokazuje |
+| --- | --- |
+| **Utworzono rekord** | Wartości, z którymi rekord powstał, każdą jako **Pusto** → wartość. Długie listy kończą się dopiskiem „+\{liczba\} kolejnych zmian”. |
+| **Zaktualizowano rekord** | Każde zmienione pole z wartością przed → po. |
+| **Zmieniono etap procesu** | **Etap** z poprzednim i nowym etapem. |
+| **Dodano komentarz** | Nowy komentarz. Zobacz [Komentarze i wzmianki](/docs/pl/opero/05-rekordy/komentarze-i-wzmianki). |
+| **Dodano załącznik** | Nazwę dodanego pliku. Zobacz [Pliki](/docs/pl/opero/05-rekordy/zalaczniki). |
+
+Zmiany dokonuje osoba, reguła (oznaczona jako **Reguła automatyzacji**) albo połączona aplikacja („przez \{klient\}”, „w imieniu \{osoba\}”). Historia zapisuje, kto albo co dokonało zmiany; powód należy podać w komentarzu.
+
+Kliknij wpis, aby otworzyć **Szczegóły aktywności**: każde zmienione pole z wartościami **Przed** i **Po**. **Poprzednie zdarzenie** i **Następne zdarzenie** przechodzą po historii.
+
+## Filtrowanie historii [#filter-the-history]
+
+- **Filtruj według użytkownika** (domyślnie **Dowolny użytkownik**) pokazuje zmiany jednej osoby.
+- **Filtruj** dodaje kolejne warunki.
+- Znacznik **Bez zadań w tle** jest domyślnie włączony i ukrywa zmiany wykonane przez zadania w tle. Usuń go, aby je zobaczyć.
+- **Na stronie** na dole ustala, ile wpisów widzisz naraz; przycisk pełnego ekranu powiększa okno.
+
+## Przywróć wcześniejszą wersję pola tekstu sformatowanego [#restore-an-earlier-version-of-a-rich-text-field]
+
+Dla długiej wartości tekstu sformatowanego Opero zachowuje pełną treść wcześniejszych wersji. Taki wpis ma przycisk **Pokaż wersję**.
+
+<Steps>
+<Step>
+W **Historii zmian** naciśnij **Pokaż wersję** przy zmianie. Otwiera się okno **Wersja pola \{pole\}** z zakładkami **Zmiany** i **Ta wersja**.
+</Step>
+<Step>
+Naciśnij **Przywróć w edytorze**. Otwiera się strona edycji rekordu ze starym tekstem w polu i komunikatem „Przywrócono wersję z \{data\}. Zapisz, aby ją zachować, lub odrzuć.”
+</Step>
+<Step>
+Naciśnij **Zapisz zmiany**, aby zachować przywrócony tekst, albo **Odrzuć przywróconą wersję**, aby z niego zrezygnować.
+</Step>
+</Steps>
+
+**Przywróć w edytorze** jest dostępne tylko dla osób, które mogą edytować rekord, i tylko dla własnych pól rekordu; tłumaczenia i wiersze podrzędne można obejrzeć, ale nie przywrócić. Gdy pełna treść nie została zachowana, widzisz „Pełna treść tej wersji nie została zachowana.” Pozostałe pola nie mają przywracania: wpisz wcześniejszą wartość ręcznie, korzystając z pola **Przed** w szczegółach.
+
+## Zmiany w tym samym czasie [#changes-made-at-the-same-time]
+
+Gdy dwie osoby edytują ten sam rekord, drugi zapis jest odrzucany i nic nie zostaje nadpisane: „Ktoś inny zapisał ten rekord od czasu, gdy go otworzyłeś.” Gdy reguła zmieni rekord, który masz otwarty, komunikat oferuje **Pokaż zmiany**, co otwiera historię na tej zmianie.
+
+## Dla administratorów [#for-administrators]
+
+Nadaj uprawnienie `company.activityEvents.read` roli firmowej w **Zarządzanie** → **Organizacja** → **Role**; zobacz [Role i uprawnienia](/docs/pl/opero/11-konto-i-dostep/role-i-uprawnienia). Dziennik zmian całej organizacji jest w **Zarządzanie** → **Monitorowanie** → **Dzienniki** (`/manage/<idOrganizacji>/activity-logs`).
+
+## Powiązane [#related]
+
+- [Strona rekordu](/docs/pl/opero/05-rekordy/formularz-rekordu)
+- [Komentarze i wzmianki](/docs/pl/opero/05-rekordy/komentarze-i-wzmianki)
+- [Pola tekstu sformatowanego](/docs/pl/opero/05-rekordy/pola-tekstu-sformatowanego)
+- [Historia procesu](/docs/pl/opero/06-procesy-i-zadania/historia-przebiegu)
+- [Role i uprawnienia](/docs/pl/opero/11-konto-i-dostep/role-i-uprawnienia)

@@ -1,32 +1,75 @@
 ---
 title: "Pola powiązań"
-description: "Pole powiązania wskazuje inny rekord w systemie: zgłoszenie wskazuje umowę, projekt wskazuje klienta. Dzięki temu dane nie są przepisywane po raz drugi."
+description: "Pola, które wskazują inny rekord, użytkownika albo kontrahenta: wybór rekordu, jedno albo wiele powiązań i to, co pokazuje etykieta powiązania."
 ---
 
-## Zastosowania powiązań
+Pole powiązania wskazuje coś, co już istnieje w Opero: inny rekord, użytkownika, kontrahenta. Zamiast przepisywać nazwę klienta w każdej umowie, wskazujesz klienta raz i z umowy możesz go otworzyć. Ta strona pokazuje, jak wybrać, zmienić i usunąć powiązany rekord.
 
-Ta sama informacja bywa potrzebna w kilku miejscach. Zgłoszenie serwisowe dotyczy umowy, umowa dotyczy klienta, projekt ma kierownika. Zamiast przepisywać nazwę klienta do każdego rekordu, wskazuje się **rekord**, który już w systemie jest.
+## Gdzie to znaleźć [#where-to-find-it]
 
-Zysk jest podwójny. Dane nie rozjeżdżają się przy zmianie, bo istnieje jedno miejsce prawdy. Z każdego rekordu da się też przejść do powiązanego jednym kliknięciem, bez szukania po listach.
+Pola powiązań są na formularzach rekordów: `/dashboard/<firma>/custom/<moduł>/<obiekt>/<idRekordu>`. To, które z nich ma formularz, ustala administrator; zobacz [Dla administratorów](#for-administrators).
 
-## Sposób korzystania
+![Pole użytkownika, pole kontrahenta z numerem NIP i pole z kilkoma powiązanymi rekordami pokazanymi jako etykiety](/docs/_assets/opero/05-rekordy/reference-fields.pl.webp)
 
-Pole powiązania nie jest polem tekstowym: zamiast wpisywać, wybiera się z listy. Zwykle wystarczy zacząć pisać fragment nazwy albo numeru, żeby lista zawęziła się do pasujących rekordów.
+## Co może wskazywać pole powiązania [#what-a-relation-field-can-point-to]
 
-To, co widzisz na liście wyboru, jest **etykietą rekordu**, czyli tym samym, co widnieje w jego liście. Jeżeli rekordy są trudne do rozróżnienia, na przykład kilka pozycji o tej samej nazwie, to sygnał dla administratora, że etykieta wymaga uzupełnienia o numer albo datę.
+Wszystkie pola powiązań to jeden typ pola, **Inny obiekt**. To, co wskazują, zależy od celu pola:
 
-> **Przykład.** Na formularzu zgłoszenia wybierasz umowę wpisując jej numer. Po zapisaniu numer umowy staje się odnośnikiem: klikasz i jesteś na formularzu umowy, z pełnym kontekstem sprawy.
+| Cel | Wybierasz spośród | Wymaga modułu |
+| --- | --- | --- |
+| Obiekt własny | Rekordów tego obiektu. | |
+| **Użytkownik** | Aktywnych członków organizacji. | |
+| **Kontrahent** | Aktywnych kontrahentów firmy. Kontrahenci nieaktywni i zablokowani nie są proponowani. | Kontrahenci |
+| **Odwołanie do budżetu** | Budżetów. | Budżety |
+| **Odwołanie do zgłoszenia helpdesku** | Zgłoszeń helpdesku. | Helpdesk |
+| **Użytkownik portalu** | Użytkowników portalu. Zawsze jeden, nigdy kilku. | Portal |
 
-## Jedno powiązanie albo wiele
+Pole przyjmuje **Jeden rekord** albo **Wiele rekordów**. Pole pojedyncze pokazuje jedną wartość; pole wielokrotne pokazuje etykiety, a za nimi **Dodaj**.
 
-Pola powiązań występują w dwóch odmianach. Jedne przyjmują dokładnie jeden rekord, na przykład klient projektu. Inne przyjmują ich kilka, na przykład dokumenty powiązane ze sprawą albo pojęcia opisane w artykule. Widać to po samym polu: albo wybierasz jedną wartość, albo dokładasz kolejne pozycje do listy.
+## Wybierz rekord [#pick-a-record]
 
-## Osoby i kontrahenci
+<Steps>
+<Step>
+Kliknij w pole i naciśnij strzałkę w dół. Otwiera się okno, na przykład **Wybierz kontrahenta…**, **Wybierz użytkownika…** albo **Wybierz rekord…**.
+</Step>
+<Step>
+Wpisz fragment nazwy w polu wyszukiwania (na przykład **Szukaj kontrahentów…**), aby zawęzić listę.
+</Step>
+<Step>
+Naciśnij **Wybierz** przy rekordzie. W polu wielokrotnym możesz zaznaczyć kilka rekordów i nacisnąć **Dodaj wybrane**.
+</Step>
+<Step>
+Naciśnij **Zapisz zmiany**.
+</Step>
+</Steps>
 
-Wskazanie pracownika albo kontrahenta wygląda podobnie, ale korzysta z osobnych rodzajów pól, związanych z listą użytkowników systemu i z listą kontrahentów. W praktyce różnica jest niewidoczna: też wybierasz z listy, tyle że jej zawartość pochodzi z ewidencji osób albo kontrahentów, a nie z listy zbudowanego dla firmy.
+![Okno Wybierz kontrahenta z polem wyszukiwania i listą kontrahentów](/docs/_assets/opero/05-rekordy/reference-picker.pl.webp)
 
-## Ograniczenia powiązania
+Aby zmienić pojedynczą wartość, wybierz inny rekord. **Wyczyść wybór** (×) ją usuwa. **Przejdź do rekordu** otwiera powiązany rekord. W polu wielokrotnym × na etykiecie usuwa ten rekord z pola; sam rekord nie jest usuwany.
 
-Powiązanie **nie kopiuje danych**. Jeżeli na formularzu zgłoszenia widzisz nazwę klienta pochodzącą z umowy, to podgląd wartości z powiązanego rekordu, a nie jej kopia. Zmiana nazwy klienta zmienia ją wszędzie, i o to chodzi.
+## Co pokazuje powiązanie [#what-the-link-shows]
 
-Powiązanie nie nadaje też uprawnień. Jeżeli nie masz dostępu do umów, wskazanie umowy w polu nie otworzy jej formularza.
+Powiązany rekord jest pokazany według **Etykiety referencji** jego obiektu: szablonu, który administrator ustawia dla obiektu, na przykład numer i tytuł. Bez niej Opero pokazuje pierwsze pole tekstowe, a potem identyfikator rekordu. Jeśli dwa rekordy wyglądają tak samo, administrator może dodać do etykiety referencji numer albo datę.
+
+Powiązanie nie kopiuje danych. Aby zobaczyć dane klienta z poziomu umowy, otwórz klienta. Wartości powiązanego rekordu mogą też być dodatkowymi kolumnami tabeli powiązań; zobacz [Powiązane rekordy](/docs/pl/opero/05-rekordy/powiazane-rekordy).
+
+## Dostęp [#access]
+
+Powiązanie nie daje uprawnień. Jeśli nie możesz otworzyć powiązanego rekordu, jego etykieta pokazuje podpowiedź „Nie masz dostępu do tego rekordu”. Zobacz [Role i uprawnienia](/docs/pl/opero/11-konto-i-dostep/role-i-uprawnienia).
+
+## Uwagi [#notes]
+
+- **Jeden rekord** nie czyni powiązania unikalnym: wiele rekordów może wskazywać tego samego klienta.
+- W formularzu pole wielokrotne może być pokazane jako lista etykiet, tabela albo kafelki (**Tryb wyświetlania**: **Lista**, **Tabela**, **Kafelki**). Tabelę opisuje strona [Powiązane rekordy](/docs/pl/opero/05-rekordy/powiazane-rekordy).
+
+## Dla administratorów [#for-administrators]
+
+Administrator dodaje pole powiązania w **Zarządzanie** → **Konfiguracja** → **Dane** → **Moduły własne** → moduł → obiekt → **Dodaj pole** → typ **Inny obiekt** (grupa **Połączenia z obiektami**): wybierz **Moduł docelowy** i **Obiekt**, potem **Typ relacji** (**Jeden rekord** albo **Wiele rekordów**), a następnie **Opublikuj**. Cel, którego moduł jest niedostępny, ma kłódkę. **Etykietę referencji** ustawia się na stronie obiektu docelowego. **Tryb wyświetlania** i opcje tabeli powiązań ustawia się w edytorze układu formularza.
+
+## Powiązane [#related]
+
+- [Powiązane rekordy](/docs/pl/opero/05-rekordy/powiazane-rekordy)
+- [Obiekty podrzędne](/docs/pl/opero/05-rekordy/obiekty-podrzedne)
+- [Pola wyboru](/docs/pl/opero/05-rekordy/pola-wyboru-i-slowniki)
+- [Kontrahenci](/docs/pl/opero/09-moduly-gotowe/kontrahenci)
+- [Role i uprawnienia](/docs/pl/opero/11-konto-i-dostep/role-i-uprawnienia)

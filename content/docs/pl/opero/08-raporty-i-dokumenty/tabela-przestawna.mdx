@@ -1,38 +1,89 @@
 ---
 title: "Tabela przestawna"
-description: "Tabela przestawna pokazuje liczby w podziale na kategorie: wiersze i kolumny to grupy, a wartości w środku to policzone sumy albo liczności. Tak czyta się zestawienie dokładnie, liczba po liczbie."
+description: "Tabela przestawna grupuje wiersze zapytania według wymiarów wierszowych i kolumnowych i pokazuje wyliczone miary, z opcjonalnymi sumami i podglądem wierszy źródłowych."
 ---
 
-## Zawartość tabeli przestawnej
+Tabela przestawna grupuje wiersze zapytania raportu według jednego lub kilku pól i dla każdej grupy wylicza wartości. Ta strona wyjaśnia, jak czytać tabelę przestawną, jak przestawić ją dla siebie i jak zobaczyć wiersze kryjące się za liczbą.
 
-Tabela przestawna to zestawienie, w którym dane są **pogrupowane w wiersze i kolumny**, a w środku stoją policzone liczby. Zamiast listy pojedynczych zamówień widzisz na przykład sumę ich wartości dla każdego handlowca i każdego miesiąca naraz.
+## Gdzie to znaleźć [#where-to-find-it]
 
-To najlepsza postać raportu, gdy istotne są **dokładne liczby**, a nie tylko na ogólnym wrażeniu. Wykres pokazuje trend, tabela pokazuje konkretną wartość w każdej kratce.
+Tabela przestawna to raport typu **Tabela przestawna**, pokazany jako blok **Raport** na stronie albo w rekordzie. Zobacz [Raporty w Opero](/docs/pl/opero/08-raporty-i-dokumenty/raporty-wprowadzenie#where-to-find-it).
 
-## Interpretacja zawartości
+## Budowa tabeli przestawnej [#how-a-pivot-table-is-built]
 
-- **Wiersze** to jedna kategoria podziału, na przykład handlowcy albo regiony.
-- **Kolumny** to druga kategoria, na przykład kolejne miesiące.
-- **Kratka na przecięciu** to policzona wartość dla tej pary, na przykład sprzedaż danego handlowca w danym miesiącu.
-- **Podsumowania** na brzegach dają wartości zbiorcze: cały wiersz, cała kolumna, całość.
+| Część | Co to jest |
+| --- | --- |
+| **Wymiary wierszowe** | Pola, z których powstają wiersze, na przykład kontrahent. Przy kilku polach wiersze tworzą grupy w grupach. |
+| **Wymiary kolumnowe** | Pola rozłożone na kolumny, na przykład miesiąc. Raport może ich też nie mieć. |
+| **Miary** | Wartości wyliczane w każdej komórce, na przykład suma kwot netto albo liczba faktur. |
 
-> **Przykład.** W tabeli sprzedaży wiersze to regiony, kolumny to kwartały, a w środku suma wartości zamówień. Patrzysz na wiersz Północ i widzisz jej wynik w każdym kwartale; patrzysz na kolumnę Q3 i porównujesz regiony między sobą. Jedno zestawienie odpowiada na oba pytania.
+Pasek **Pola raportu** nad tabelą pokazuje, które pola są w każdej z trzech grup.
 
-## Znaczenie wartości w komórkach
+![Tabela przestawna: kontrahenci w wierszach, miesiące w kolumnach, suma netto i liczba faktur jako miary](/docs/_assets/opero/08-raporty-i-dokumenty/report-block.pl.webp)
 
-Wartość w kratce nie jest pojedynczym rekordem, tylko **wynikiem policzenia** wielu rekordów z tej grupy. Najczęściej to:
+### Miary [#measures]
 
-- **suma**, na przykład łączna wartość zamówień,
-- **liczba**, na przykład ile zgłoszeń wpłynęło,
-- **średnia**, na przykład przeciętny czas obsługi.
+Miara pokazuje agregację przed nazwą pola, na przykład **Suma** Netto.
 
-Administrator ustawia, co dokładnie jest liczone, więc jeżeli nie masz pewności, co oznacza liczba w kratce, zapytaj albo sprawdź opis raportu.
+| Agregacja | Wynik |
+| --- | --- |
+| **Suma** | Suma wartości. |
+| **Średnia** | Średnia wartości. |
+| **Min**, **Maks** | Najmniejsza albo największa wartość. |
+| **Liczba** | Liczba wierszy. |
+| **Liczba unikalnych** | Liczba różnych wartości. |
 
-## Zejście do szczegółów
+Twórca raportu może dodać:
 
-Tabela pokazuje podsumowanie, ale często można z niej **zejść do rekordów**, które złożyły się na daną liczbę. Gdy widzisz zaskakująco wysoką wartość w jednej kratce, zejście do szczegółu pokazuje konkretne zamówienia, które ją tworzą, i wyjaśnia, skąd się wzięła.
+- **Miary wyliczane**, liczone z innych miar: **Iloraz**, **Różnica**, **Zmiana**, **Średnia na** albo **Własna** formuła. Ich sumy są przeliczane, a nie sumowane.
+- **Pokaż jako**, czyli pokazanie miary względem innych: % sumy końcowej, % sumy kolumny, % sumy wiersza, % sumy wiersza nadrzędnego, Suma narastająca, Różnica względem poprzedniego, % różnicy względem poprzedniego albo Pozycja.
+- Formatowanie komórek: **Wyróżnienie** komórek spełniających warunek, **Skala kolorów** albo **Paski danych**.
 
-## O czym pamiętać
+### Sumy i grupy [#totals-and-groups]
 
-- **Liczby są policzone z dostępnego zakresu danych.** Kolega z innej firmy albo o innych uprawnieniach może w tej samej tabeli widzieć inne wartości.
-- **Tabela nie edytuje danych.** Poprawki robisz na formularzach rekordów, a tabela pokaże nowy wynik przy kolejnym otwarciu.
+Sumy ustawia się dla każdego raportu osobno i mogą być wyłączone:
+
+| Suma | Gdzie |
+| --- | --- |
+| **Sumy częściowe** | Wiersz sumy pod każdą grupą, gdy są co najmniej dwa pola wierszy. |
+| **Sumy kolumn** | Kolumna **Suma** po prawej, gdy są pola kolumn. |
+| **Suma całkowita** | Wiersz **Suma** na dole. |
+
+Przy kilku polach wierszy tabela ma układ **Grupowany**: grupę rozwijasz i zwijasz strzałką obok niej albo przyciskami **Rozwiń wszystkie grupy** i **Zwiń wszystkie grupy**. W układzie **Płaski** każde pole wierszy ma osobną kolumnę, a jego wartość powtarza się w każdym wierszu, jak w arkuszu. Układ wybiera twórca raportu.
+
+Pusta wartość jest pokazana jako **(puste)**.
+
+## Przestaw tabelę dla siebie [#rearrange-the-table-for-yourself]
+
+Gdy kontrolki raportu są widoczne, możesz zmienić tabelę na swoim ekranie. Zmiana nie jest zapisywana i nikt inny jej nie widzi.
+
+| Żeby | Zrób tak |
+| --- | --- |
+| Dodać pole | Naciśnij **+** na końcu grupy (**Dodaj do wierszy**, **Dodaj do kolumn**, **Dodaj do miar**) i wybierz pole. |
+| Usunąć pole | Naciśnij **×** na jego pigułce. |
+| Przenieść pole | Przeciągnij jego pigułkę w inne miejsce albo do innej grupy. |
+| Posortować wymiar | Kliknij jego pigułkę i wybierz **Sortowanie**: **Domyślne**, **Rosnąco** albo **Malejąco**. |
+| Pokazać tylko niektóre wartości | Kliknij pigułkę wymiaru, zaznacz **Wartości** do pokazania i naciśnij **Zastosuj**. **Wyczyść** znowu pokazuje wszystkie wartości. |
+| Zmienić miarę | Kliknij pigułkę miary (**Konfiguruj**) i zmień **Agregacja**, **Pokaż jako** albo **Etykieta**. |
+
+**Przywróć** na pasku narzędzi przywraca tabelę do postaci, w jakiej ją zbudowano.
+
+## Wiersze kryjące się za liczbą [#see-the-rows-behind-a-number]
+
+Kliknij dowolną komórkę z wartością. Okno **Wiersze źródłowe** pokazuje wiersze zapytania, z których powstała ta liczba, przefiltrowane tak samo jak tabela. **Wczytaj więcej** pobiera kolejne wiersze.
+
+![Okno Wiersze źródłowe z wierszami zapytania kryjącymi się za jedną komórką](/docs/_assets/opero/08-raporty-i-dokumenty/report-drilldown.pl.webp)
+
+## Uwagi i ograniczenia [#notes-and-limits]
+
+- Liczby mogą mieć do kilku minut (domyślnie 5 minut). **Odśwież** od razu uruchamia zapytanie ponownie.
+- Bardzo duże wyniki są ucinane i pojawia się ostrzeżenie. Zawęź raport filtrami albo usuń wymiar.
+- Znaczenie pola wynika z zapytania SQL, na którym zbudowano raport. Jeśli liczba jest niejasna, zapytaj osobę, która zbudowała raport; administratorzy otwierają go przez **Akcje bloku** → **Edytuj ten raport**.
+
+Administrator buduje tabele przestawne w **Zarządzanie** → **Konfiguracja** → **Raporty**, w sekcji **Kreator** raportu.
+
+## Powiązane [#related]
+
+- [Raporty w Opero](/docs/pl/opero/08-raporty-i-dokumenty/raporty-wprowadzenie)
+- [Wykresy](/docs/pl/opero/08-raporty-i-dokumenty/wykresy)
+- [Filtry i parametry raportu](/docs/pl/opero/08-raporty-i-dokumenty/filtry-i-parametry-raportu)

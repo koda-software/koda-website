@@ -1,34 +1,73 @@
 ---
 title: "Uruchamianie procesu"
-description: "Jak rozpocząć sprawę prowadzoną procesem, co dzieje się w chwili startu i dlaczego czasem trzeba wskazać osobę, do której trafi pierwsze zadanie."
+description: "Jak proces startuje na rekordzie: automatycznie przy tworzeniu, z formularza, z panelu bocznego albo z tablicy, i kto dostaje pierwsze zadanie."
 ---
 
-## Rozpoczęcie sprawy
+Proces działa na rekordzie dopiero od chwili uruchomienia. Ta strona opisuje cztery sposoby uruchomienia i to, co dzieje się w tym momencie.
 
-Sprawa prowadzona procesem zaczyna bieg w chwili, gdy ją uruchomisz. Zwykle dzieje się to razem z założeniem rekordu: zakładasz wniosek, zgłoszenie albo umowę, a proces startuje od pierwszego etapu.
+## Gdzie to znaleźć [#where-to-find-it]
 
-Od tego momentu rekord ma bieżący etap i przyciski przejść. To, co wcześniej było zwykłym formularzem, staje się sprawą z biegiem.
+| Gdzie | Adres | Kiedy jest dostępne |
+| --- | --- | --- |
+| Formularz tworzenia, pole **Proces** | `/dashboard/<firma>/custom/<moduł>/<obiekt>/new` | Obiekt ma opublikowany proces, który nie jest wymagany przy tworzeniu. |
+| Panel boczny rekordu, **Ogólne** → **Proces** → **Procesy możliwe do uruchomienia** | Strona albo okno rekordu | Na rekordzie nie działa jeszcze żaden proces. |
+| Kolumna **Nierozpoczęte** na [Tablicy](/docs/pl/opero/06-procesy-i-zadania/tablica-kanban) | Strona z blokiem listy | W **Wyświetlanie** włączone jest **Pokaż nierozpoczęte**. |
 
-## Przebieg uruchomienia procesu
+Proces jest dostępny tylko w firmach, którym go udostępniono.
 
-- Sprawa staje na **etapie początkowym**.
-- Na tym etapie powstaje **pierwsze zadanie**.
-- Zadanie trafia do właściwej osoby albo do puli, z której ktoś je weźmie.
+## Jak proces startuje [#how-a-workflow-starts]
 
-Kto dostaje pierwsze zadanie, zależy od tego, jak proces został zbudowany. Czasem jest to z góry ustalona osoba, czasem Ty jako osoba rozpoczynająca, a czasem trzeba tę osobę **wskazać przy starcie**.
+Decyduje ustawienie procesu **Wymagany przy tworzeniu**, które administrator wybiera w [Konfiguracji procesu](/docs/pl/opero/06-procesy-i-zadania/projektowanie-procesu).
 
-> **Przykład.** Zakładasz wniosek urlopowy. Proces startuje, wniosek staje na etapie Do akceptacji, a zadanie akceptacji trafia do przełożonego, bo tak ustawiono pierwszy etap.
+| Ustawienie | Co się dzieje |
+| --- | --- |
+| **Wymagany przy tworzeniu** włączone | Rekordu nie można utworzyć bez procesu. Proces uruchamia się sam, gdy zapisujesz nowy rekord. Gdy wymaganych jest kilka procesów, formularz prosi o wybór (**Wybierz wymagany proces**); bez wyboru widzisz „Wybierz proces przed utworzeniem rekordu.” |
+| **Wymagany przy tworzeniu** wyłączone | Proces uruchamia się tylko wtedy, gdy ktoś go wybierze: w formularzu tworzenia, później na rekordzie albo na tablicy. |
 
-## Wskazanie osoby przy przejściu
+Proces na rekordzie może też uruchomić reguła krokiem **Uruchom proces**; zobacz [Kroki reguły](/docs/pl/opero/07-automatyzacja/akcje).
 
-Jeżeli proces wymaga wskazania osoby, przy starcie zobaczysz pole wyboru: komu przekazać sprawę dalej. To nie jest formalność. Osoba, którą wskażesz, dostanie zadanie i to od niej zależy kolejny ruch.
+## Uruchomienie z formularza tworzenia [#start-it-from-the-create-form]
 
-Wybieraj świadomie i z listy, którą podpowiada system. Lista jest zawężona do osób, które na danym etapie mają prawo dostać zadanie.
+<Steps>
+<Step>
+### Otwórz formularz tworzenia [#open-the-create-form]
 
-## Warunki przed uruchomieniem
+Zacznij tworzyć rekord obiektu, na przykład z listy na stronie.
+</Step>
+<Step>
+### Wybierz proces [#choose-the-workflow]
 
-Część procesów pilnuje, żeby pewne pola były wypełnione, zanim sprawa ruszy dalej. Jeżeli przejście nie chce się wykonać, przeczytaj powód, który pokazuje system: zwykle brakuje jednego pola albo warunek nie jest spełniony. Uzupełnij i spróbuj ponownie.
+W polu **Proces** wybierz go z listy **Wybierz proces** albo zostaw **Brak procesu**.
+</Step>
+<Step>
+### Zapisz rekord [#save-the-record]
 
-## Zmiany nieodwracalne przez edycję
+Rekord powstaje i wchodzi na etap początkowy procesu.
+</Step>
+</Steps>
 
-Gdy sprawa już ruszyła, nie zmieniaj jej biegu przez ręczne przestawianie pól. Ruch odbywa się **wyłącznie przez przejścia**. Jeżeli sprawa poszła nie tą drogą, użyj przejścia, które ją zawraca, jeżeli takie istnieje, albo zgłoś to administratorowi.
+## Uruchomienie na istniejącym rekordzie [#start-it-on-an-existing-record]
+
+- **Panel boczny:** w **Ogólne** → **Proces** rekord pokazuje **Nie rozpoczęto**. Wybierz proces z listy **Procesy możliwe do uruchomienia**.
+- **Tablica:** w kolumnie **Nierozpoczęte** użyj **Rozpocznij proces** na karcie.
+
+Widzisz „Proces uruchomiony.” Gdy się nie uda, widzisz „Nie udało się uruchomić procesu.” z powodem.
+
+## Co dzieje się przy uruchomieniu [#what-happens-at-the-start]
+
+- Rekord wchodzi na **Etap początkowy** i otwiera się jego pierwsze zadanie z tytułem zadania ustawionym dla etapu.
+- Ustawienie **Przypisanie po wejściu** etapu początkowego decyduje, kto dostaje zadanie: wybrane osoby lub role, **Osoba rozpoczynająca** (ty), członek roli wybrany automatycznie albo nikt.
+- Przy uruchamianiu nie wybierasz pierwszej osoby. Wybór osoby pojawia się dopiero na przejściu, w którym administrator pozwolił wybrać kolejne przypisanie; zobacz [Przypisania i akceptacje](/docs/pl/opero/06-procesy-i-zadania/przypisania-i-akceptacje).
+
+## Uwagi [#notes]
+
+- Zakończony proces uruchomisz ponownie na tym samym rekordzie tylko wtedy, gdy administrator włączył **Zezwalaj na uruchamianie więcej niż raz dla rekordu**.
+- Przejście może wymagać pól lub warunków. Dopóki nie są spełnione, jest niedostępne i pokazuje powód; zobacz [Procesy: wprowadzenie](/docs/pl/opero/06-procesy-i-zadania/procesy-wprowadzenie#move-a-record-to-the-next-stage).
+
+## Powiązane [#related]
+
+- [Procesy: wprowadzenie](/docs/pl/opero/06-procesy-i-zadania/procesy-wprowadzenie)
+- [Przypisania i akceptacje](/docs/pl/opero/06-procesy-i-zadania/przypisania-i-akceptacje)
+- [Tworzenie i edycja rekordu](/docs/pl/opero/05-rekordy/tworzenie-i-edycja-rekordu)
+- [Tablica etapów procesu](/docs/pl/opero/06-procesy-i-zadania/tablica-kanban)
+- [Konfiguracja procesu](/docs/pl/opero/06-procesy-i-zadania/projektowanie-procesu)

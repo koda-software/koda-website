@@ -1,35 +1,75 @@
 ---
 title: "Comments and mentions"
-description: "Komentarze pozwalają rozmawiać o rekordzie w miejscu, którego dotyczą. Wzmianka oznaczeniem @ wzywa konkretną osobę, a rozmowa zostaje przy sprawie na zawsze."
+description: "Comment on a record in the Comments tab and mention people or company roles with @ to notify them."
 ---
 
-## A conversation at the record
+Comments are the conversation about a record, kept on the record itself. A mention with `@` notifies a person or everyone in a company role. This page shows how to write, mention, edit and delete comments.
 
-A comment is a note or a message pinned directly to a record: to a ticket, a contract, a project. Instead of writing about a matter in an e-mail or a chat, where the content is lost, you write **at the matter itself**. Thanks to this, anyone who opens the record sees its whole conversation history in one place.
+![The Comments tab: the comment box at the top and the newest comments first, two of them with mentions](/docs/_assets/opero/05-rekordy/comments-tab.en.webp)
 
-Comments have a fixed place: the **Comments tab in the form's side panel**. They are ordered in time: the newest join the thread and the older ones remain, so you can see what was agreed and when.
+## Where to find it
 
-## A mention calls a specific person
+- Record page → side panel → **Comments** tab. The tab shows the number of comments, for example **Comments 3**.
+- An administrator can also place a **Comments** block in the form's layout; it shows the same thread inside the form, on the view and edit pages.
+- On the create page the tab is disabled: "Comments open once the record is created."
 
-If you want a specific person to see a comment, **tag it with a mention** by typing `@` and choosing the person. The tagged person will get a notification and go straight to that record. This is the difference between "I wrote something, maybe someone will read it" and "I asked a specific person to respond".
+Reading and writing comments needs the company permissions for comments (Read and Create Comments). Editing and deleting need the Update and Delete permissions, and you can edit or delete only your own comments.
 
-- A mention **notifies** the tagged person, provided they belong to this company.
-- You can tag a person or a role, so you call "the matter owner" without having to know who it currently is.
-- A mention grants no access. If someone has no right to see a record, tagging alone will not open it for them.
+## Write a comment
 
-> **Example.** You finish a quote and want your supervisor's approval. In a comment you write "@Anna Nowak please approve, the amount and scope agreed with the client". Anna gets a notification, opens the record, and sees exactly what you are asking for.
+<Steps>
+<Step>
+Click **Add a comment…** at the top of the tab.
+</Step>
+<Step>
+Write the text. A counter shows how many characters you have used of the limit. To add a link, use the link button and paste the address ("Paste link URL").
+</Step>
+<Step>
+Press **Comment**. The comment appears at the top of the thread.
+</Step>
+</Steps>
 
-## Uses of comments
+The thread is sorted newest first and updates by itself when others comment. Adding a comment is recorded in the record's [Changes history](/docs/en/opero/05-rekordy/historia-zmian) as **Comment added**.
 
-- **Agreements**: what was agreed, why such a decision was made.
-- **Requests**: asking someone for a step, with a mention.
-- **Context for the next person**: a note that will save questions when someone else takes over the matter.
+## Mention a person or a role
 
-## Practices not recommended in comments
+Type `@` in the comment. Opero shows "Type to search people and roles"; keep typing and choose from the list. When nothing matches you see "No matching people or roles."
 
-- **Do not keep in a comment data that is a field.** A deadline, an amount, a status belong to the record's fields, because that is where they are filtered and counted. A comment is a conversation, not a place for data.
-- **Do not count on a comment to replace a task.** If something is to happen in a process, a mention will remind, but it is the task in the process that ensures the step is done.
+| You mention | Who gets a notification |
+| --- | --- |
+| A person | That person, if they are a member of this company. |
+| A company role | Every member of this company who holds that role. |
 
-## Permanence
+- You are never notified about your own mention.
+- Editing a comment does not notify the same people again.
+- A mention grants no access: a person who cannot see the record still cannot open it.
 
-Comments stay at the record permanently and are part of its history. So write in a way that makes a note understandable half a year from now to someone who did not take part in the conversation.
+Notifications arrive in the bell in the top bar. Mentions also work in rich-text fields; see [Rich text fields](/docs/en/opero/05-rekordy/pola-tekstu-sformatowanego).
+
+## React, link, edit and delete
+
+| Action | How |
+| --- | --- |
+| React | Press one of the emoji under a comment, or **Add reaction** for another one. |
+| Share a comment | **Copy link to comment** copies a link that opens the record at this comment. |
+| Edit your comment | **Edit** under your comment. An edited comment is marked **edited**. |
+| Delete your comment | **Delete** under your comment, then confirm "Delete comment?": "This permanently deletes this comment." |
+
+## Good practice
+
+- Keep dates, amounts and statuses in the record's fields, where they can be filtered and counted. Use comments for agreements, questions and context.
+- A comment does not move the work forward. When someone has to act, the workflow gives them a task; see [My tasks](/docs/en/opero/06-procesy-i-zadania/moje-zadania).
+
+## For administrators
+
+Comment permissions are part of company roles: **Manage** → **Organization** → **Roles**. See [Roles and permissions](/docs/en/opero/11-konto-i-dostep/role-i-uprawnienia). How notifications are delivered is set in **Manage** → **Modules** → **Notification delivery**.
+
+## Related
+
+- [The side panel](/docs/en/opero/05-rekordy/panel-boczny)
+- [Record change history](/docs/en/opero/05-rekordy/historia-zmian)
+- [Rich text fields](/docs/en/opero/05-rekordy/pola-tekstu-sformatowanego)
+- [My tasks](/docs/en/opero/06-procesy-i-zadania/moje-zadania)
+- [Notifications](/docs/en/opero/07-automatyzacja/powiadomienia-z-regul)
+- [The daily rhythm of work](/docs/en/opero/02-pierwsze-kroki/codzienny-rytm-pracy)
+- [Roles and permissions](/docs/en/opero/11-konto-i-dostep/role-i-uprawnienia)

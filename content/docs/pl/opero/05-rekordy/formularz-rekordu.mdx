@@ -1,41 +1,71 @@
 ---
-title: "Formularz rekordu"
-description: "Formularz to pełny widok jednej sprawy: wszystkie pola, powiązania, komentarze i załączniki w jednym miejscu. To miejsce odczytu szczegółów i pracy nad rekordem."
+title: "Strona rekordu"
+description: "Strona rekordu: nagłówek z przyciskiem Edytuj i menu ⋯, pola formularza oraz panel boczny z zakładkami Ogólne, Pliki i Komentarze."
 ---
 
-## Formularz rekordu
+Strona rekordu pokazuje jeden rekord obiektu własnego: nagłówek, pola formularza i panel boczny. Ta strona opisuje, co na niej jest, jak do niej trafić i co oferuje menu ⋯.
 
-Formularz to pełny widok jednego rekordu. Jeżeli lista jest listą spraw, to formularz jest samą sprawą otwartą na całą szerokość: wszystkie pola, powiązane rekordy, komentarze i załączniki w jednym miejscu. Wchodzisz na nią, klikając wiersz w liście albo pozycję na innej liście.
+![Strona rekordu: nagłówek z menu ⋯, pola formularza i panel boczny z zakładką Ogólne](/docs/_assets/opero/05-rekordy/record-page.pl.webp)
 
-Formularz to podstawowe miejsce pracy nad pojedynczą sprawą. Tu czytasz, co się dzieje, tu zmieniasz dane, tu prowadzisz rozmowę z zespołem.
+## Gdzie to znaleźć [#where-to-find-it]
 
-## Budowa formularza
+- Otwórz wiersz na liście rekordów. Wiersz otwiera rekord tylko wtedy, gdy lista ma włączoną akcję otwierania; w przeciwnym razie użyj menu akcji wiersza. Zobacz [Lista rekordów](/docs/pl/opero/04-listy-rekordow/lista-rekordow).
+- Inne drogi: wyszukiwanie globalne, powiadomienie, pole referencyjne (**Przejdź do rekordu**) albo **Przejdź do rekordu** w oknie rekordu w widokach Tablica, Kalendarz i Podgląd.
+- Adresy: podgląd `/dashboard/<firma>/custom/<moduł>/<obiekt>/<idRekordu>`, edycja `…/<idRekordu>/edit`. Gdy obiekt ma więcej niż jeden formularz, `?formId=` wybiera formularz.
 
-Układ formularza przygotowuje administrator instancji, więc szczegóły różnią się między firmami, ale części są zwykle te same.
+Potrzebujesz formularza obiektu, którego możesz używać do podglądu albo edycji. Bez niego widzisz **Formularz jest niedostępny** albo „Nie ma formularza, którym można otworzyć ten rekord. Administrator może go utworzyć na obiekcie.”
 
-- **Nagłówek** z nazwą albo numerem rekordu i jego statusem, żebyś od razu wiedział, co oglądasz.
-- **Sekcje pól** pogrupowane tematycznie, na przykład dane podstawowe osobno, a warunki finansowe osobno. Grupowanie ma pomóc szybko znaleźć to, czego szukasz.
-- **Panel boczny** z trzema zakładkami: Ogólne (proces, historia przebiegu, metryka rekordu), Załączniki i Komentarze. Opisuje go osobny temat Panel boczny.
-- **Komentarze**, czyli wątek rozmowy przy tej sprawie.
+## Podgląd i edycja [#view-and-edit]
 
-> **Przykład.** Otwierasz formularz umowy. W nagłówku widzisz numer i status Aktywna, w sekcji Strony dane klienta, w sekcji Warunki kwotę i terminy, a w panelu bocznym etap procesu, w zakładce Załączniki skan podpisanej umowy, w Komentarzach ustalenia z klientem. Wszystko dotyczące tej umowy jest na jednym ekranie.
+Rekord otwiera się w **Trybie domyślnym** obiektu: **Podgląd** albo **Edycja**. Gdy trybem domyślnym jest Edycja, adres rekordu prowadzi od razu do `…/edit`.
 
-## Praca na formularzu
+- Na stronie podglądu nagłówek ma przycisk **Edytuj**. Gdy nie możesz edytować, przycisk zostaje widoczny, ale jest nieaktywny i pokazuje powód, na przykład „Ten etap jest tylko do odczytu.” albo „Wymagane jest uprawnienie do edycji.”
+- Na stronie edycji tytuł brzmi **Edytuj \{nazwa\}**, a pasek na dole ma przyciski **Anuluj** i **Zapisz zmiany**. Zobacz [Tworzenie i edycja rekordu](/docs/pl/opero/05-rekordy/tworzenie-i-edycja-rekordu).
 
-- **Czytasz** aktualny stan sprawy, pole po polu.
-- **Edytujesz** dane, jeżeli masz do tego uprawnienie (opisane osobno).
-- **Przechodzisz do powiązanych rekordów**, na przykład z umowy do klienta albo do zamówień.
-- **Komentujesz** i oznaczasz wzmianką osoby, które mają coś zrobić albo wiedzieć.
-- **Prowadzisz sprawę w procesie**, jeżeli rekord podlega procesowi: wtedy na formularzu widać etap i przyciski przejść.
+## Co jest na stronie [#what-is-on-the-page]
 
-## Zróżnicowanie widoku formularza
+| Część | Co zawiera |
+| --- | --- |
+| Nagłówek | Etykietę rekordu (albo „Szczegóły: \{nazwa\}”), ikonę obiektu, menu **⋯**, a na stronie podglądu przycisk **Edytuj**. Rekord udostępniony z innej firmy ma plakietkę „Utworzono w: \{firma\}”. W nagłówku nie ma statusu. |
+| Wybór formularza | **Formularz**, widoczny tylko wtedy, gdy masz dostęp do więcej niż jednego formularza obiektu. Zmiana ustawia `?formId=` w adresie. |
+| Treść formularza | Pola i bloki, które umieszcza układ formularza: karty, kolumny, zakładki, tabele podrzędne, listy i przyciski. Zobacz [Układ formularza](/docs/pl/opero/05-rekordy/uklady-formularzy). |
+| Panel boczny | Zakładki **Ogólne**, **Pliki** i **Komentarze**. Etap procesu i jego przejścia są w zakładce Ogólne. Zobacz [Panel boczny](/docs/pl/opero/05-rekordy/panel-boczny). |
 
-Zakres widocznych informacji zależy od uprawnień. Inna osoba może widzieć mniej pól albo nie mieć przycisku edycji. Jeżeli spodziewasz się pola, którego nie ma, albo nie możesz czegoś zmienić, to zwykle kwestia uprawnień, nie usterka. Zgłoś to administratorowi.
+Nagłówek, panel boczny i menu ⋯ są takie same na każdym rekordzie. Treść to układ formularza, który administrator ustawia osobno dla każdego formularza.
 
-## Historia jako element formularza
+Na ekranie węższym niż 1024 px panel boczny nie jest przypięty obok strony: otwierasz go nad stroną przyciskiem **Otwórz szczegóły** w nagłówku i zamykasz przyciskiem **Zamknij szczegóły**. Na szerszym ekranie panel jest stale otwarty; przeciągnij jego krawędź (**Zmień szerokość panelu szczegółów**), aby zmienić szerokość.
 
-Rekord pamięta swoje zmiany. Formularz jest nie tylko obrazem stanu bieżącego, ale też miejscem, z którego dociera się do historii: kto i kiedy coś zmienił, jak sprawa przechodziła przez etapy. Dzięki temu przejęcie cudzej sprawy nie zaczyna się od zera.
+## Menu ⋯ [#the--menu]
 
-## Powiązane
+![Otwarte menu ⋯ rekordu: Historia procesu, Historia zmian i Usuń](/docs/_assets/opero/05-rekordy/record-more-actions.pl.webp)
 
-Panel boczny opisuje prawą kolumnę formularza. Układ formularza opisuje sekcje i zakładki. Tworzenie i edycja rekordu opisuje wprowadzanie danych. Powiązane rekordy opisują odnośniki między rekordami. Historia zmian rekordu opisuje zapis zmian.
+| Pozycja | Kiedy jest widoczna | Co robi |
+| --- | --- | --- |
+| **Drukuj dokument** | Obiekt jest obiektem dokumentu. | Drukuje dokument. |
+| **Historia procesu** | Rekord jest prowadzony w procesie. | Otwiera graf procesu z osią historii. Zobacz [Historia procesu](/docs/pl/opero/06-procesy-i-zadania/historia-przebiegu). |
+| **Historia zmian** | Masz uprawnienie firmowe `company.activityEvents.read`. | Otwiera listę zmian rekordu. Zobacz [Historia zmian rekordu](/docs/pl/opero/05-rekordy/historia-zmian). |
+| **Usuń** | Możesz usunąć rekord. Na niektórych etapach proces może to zablokować. | Pyta „Usunąć ten rekord?” z dopiskiem „Tej akcji nie można cofnąć.”, potem pokazuje **Rekord usunięty** i przenosi cię na stronę główną pulpitu. |
+
+## Praca z innymi osobami [#working-with-others]
+
+- **Obecność.** Stos awatarów pokazuje, kto jeszcze ma otwarty rekord („\{n\} inne osoby w tym rekordzie”).
+- **Zmiany na żywo.** Gdy ktoś inny zapisze rekord, który masz otwarty, widzisz **Zmienione przez kogoś innego**: „Wczytaj ponownie, aby zobaczyć najnowszą wersję. Niezapisane zmiany zostaną utracone.” Gdy rekord zostanie usunięty, widzisz **Ten rekord został usunięty**.
+- Pliki i komentarze odświeżają się same.
+
+## Dla administratorów [#for-administrators]
+
+Administratorzy organizacji widzą na stronie rekordu przycisk **Edytuj ten układ** w pasku administratora. Otwiera on układ formularza w edytorze formularza. Formularze ustawia się w **Zarządzanie** → **Konfiguracja** → **Moduły własne** → moduł → obiekt → zakładka **Formularze**; tryb domyślny ustawia się w menu ⋯ obiektu → **Domyślne formularze**.
+
+## Powiązane [#related]
+
+- [Panel boczny](/docs/pl/opero/05-rekordy/panel-boczny)
+- [Tworzenie i edycja rekordu](/docs/pl/opero/05-rekordy/tworzenie-i-edycja-rekordu)
+- [Formularze](/docs/pl/opero/05-rekordy/formularze)
+- [Układ formularza](/docs/pl/opero/05-rekordy/uklady-formularzy)
+- [Pliki](/docs/pl/opero/05-rekordy/zalaczniki)
+- [Komentarze i wzmianki](/docs/pl/opero/05-rekordy/komentarze-i-wzmianki)
+- [Historia zmian rekordu](/docs/pl/opero/05-rekordy/historia-zmian)
+- [Powiązane rekordy](/docs/pl/opero/05-rekordy/powiazane-rekordy)
+- [Procesy: wprowadzenie](/docs/pl/opero/06-procesy-i-zadania/procesy-wprowadzenie)
+- [Historia procesu](/docs/pl/opero/06-procesy-i-zadania/historia-przebiegu)
+- [Lista rekordów](/docs/pl/opero/04-listy-rekordow/lista-rekordow)

@@ -1,33 +1,80 @@
 ---
 title: "Rule triggers"
-description: "Automatyzacje nie działają cały czas, tylko reagują na konkretne zdarzenia: utworzenie rekordu, zmianę pola, ruch w procesie albo porę dnia."
+description: "What starts a rule: record and entity events, workflow moves, reminders, a cron schedule, a webhook or a manual button."
 ---
 
-## The automation waits for an event
+Every rule has one trigger: the event that starts it. Until that event happens, the rule does nothing. This page lists the triggers and what each one reacts to.
 
-A rule does not run in the background nonstop. It starts only when the **event** it was set for occurs. As long as nothing of the sort happens, the rule does nothing.
+## Where to find it
 
-That is why the same action can perform at one moment and not at another: what counts is whether the event that starts it occurred.
+In the rule editor, **Manage** → **Configuration** → **Logic** → **Rules** → the rule (`/manage/<orgId>/rules/<id>`), section **Pipeline**: the first node is the trigger. **Choose trigger** picks it, **Change trigger** replaces it. The trigger's settings open when you click the node.
 
-## The most common events
+Triggers are grouped in **Built-in entities**, **Custom modules**, **Custom fields**, **Reminders**, **Other** and **Integrations**. A trigger is offered only while its module or integration is available, so the list differs between organizations. One trigger can also listen to several events of the same kind.
 
-| Event | What triggers it |
+## Records and built-in entities
+
+| Trigger | Starts the rule when |
 | --- | --- |
-| Record creation | creating a new request, ticket, contract |
-| Record change | saving a change in an existing record |
-| Change to a specific field | setting or changing the value of a chosen field |
-| A move in a process | performing a transition or ending a matter |
-| Time of day | running at a set hour, for example a daily report |
-| Manual start | clicking a button that fires the automation |
+| **Record created** | A record of the chosen custom object is created. You can limit it to one form. |
+| **Record updated** | A record is saved. **Which updates run this rule**: **All updates**, **Only user updates** or **Only API updates**. |
+| **Record deleted** | A record is deleted. |
+| **User created**, **User updated**, **User added to organization** | A user account is created or changed, or someone joins the organization. |
+| **Organization updated** | The organization's details are saved. |
+| **Contractor created**, **Contractor updated** | A contractor is created or saved (Contractors module). |
+| **Custom field changed** | A chosen custom field changes on a user, the organization or a contractor. |
+| **Attachment added**, **Attachment updated** | A file is attached, or its details change. |
+| **Workflow transitioned** | A record moves to another stage. **Transition filter**: all transitions, leaving a stage, entering a stage, or one transition. |
+| **Workflow completed** | A record reaches a final stage. |
+| **Workflow assignees changed** | A task's assignees change, for example on a transition or a reassignment. |
 
-## Why a rule runs late
+Modules add their own triggers when they are on: sales and cost invoices (Accounting), budgets, email (received, sent, failed), helpdesk tickets and portal users.
 
-- **The event has not happened yet.** An automation on a field change will not start until you save the change to that field.
-- **Another condition applied.** A rule is sometimes narrowed, for example only to invoices above an amount. Below the threshold it does nothing, and this is intended.
-- **The rule runs on a schedule.** A morning-report automation starts at its hour, not at the moment you need it.
+There is no trigger for a change of one particular field of a record. Use **Record updated** and add a **Condition** step that checks whether that field changed.
 
-> **Example.** A rule sending a reminder about an unpaid invoice runs once a day in the morning. If the invoice was issued in the afternoon, the reminder starts only the next day, not right away.
+## Reminders
 
-## Manual start
+| Trigger | Starts the rule when |
+| --- | --- |
+| **Record date reminder** | A set time before or after a date field of a record. |
+| **Workflow task due reminder** | A set time before or after an open task's due date. |
 
-Some automations fire with a button: on a record form, on a list, or on a dashboard. Then it is you who decides when the action is to perform. Before you click, make sure what the button does, because some such actions change data or send something.
+## Other triggers
+
+| Trigger | Starts the rule when |
+| --- | --- |
+| **Cron job** | On a schedule written as a five-field cron expression (**Cron Expression**), or picked from **Presets** such as hourly or weekdays at 9:00. The time is the server's time. The rule runs once per tick in every company it is shared with. |
+| **Manual** | Someone runs it. See below. |
+| **Webhook received** | Another system calls the rule's URL. The administrator creates the URLs under **Webhook URLs** and sets how senders are verified. |
+
+Integrations add their triggers while they are active, for example e-Doręczenia's letter received or letter delivered.
+
+## Manual rules
+
+A rule with the trigger **Manual** runs when someone starts it:
+
+- a button in a form layout;
+- an action on a list (on a row, on the toolbar, or on selected rows);
+- an action of a block on a page;
+- a workflow transition, in **After the move**;
+- another rule, with the step **Call rule**;
+- the API;
+- an administrator, with **Run** → **Execute rule** in the editor.
+
+A manual rule can ask for run parameters (text, number, yes/no, a choice). The button runs the rule at once, and it can change data or send messages, so check what the button is for before you press it.
+
+> **Example.** The rule **Wygeneruj kartę umowy** has the trigger **Manual**. On the **Umowy** list, the row action **Wygeneruj kartę umowy** runs it for that contract and attaches the generated PDF.
+
+## Why a rule did not run yet
+
+- The event has not happened: **Record updated** waits until the record is saved.
+- A **Condition** step stopped it, for example because the amount was below a threshold. The run is still recorded in **Executions**; it took the condition's other branch.
+- It runs on a schedule. A **Cron job** set to `0 8 * * 1` runs on Mondays at 8:00 server time, not when the record changes.
+- The rule is not active, or is not shared with your company.
+
+## Related
+
+- [Rules: introduction](/docs/en/opero/07-automatyzacja/reguly-wprowadzenie)
+- [Rule steps](/docs/en/opero/07-automatyzacja/akcje)
+- [Testing and diagnosing rules](/docs/en/opero/07-automatyzacja/testowanie-regul)
+- [SQL lists](/docs/en/opero/04-listy-rekordow/listy-wlasne)
+- [Workflows: introduction](/docs/en/opero/06-procesy-i-zadania/procesy-wprowadzenie)

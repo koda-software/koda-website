@@ -1,33 +1,101 @@
 ---
-title: "Czynności wykonywane przez reguły"
-description: "Reguła może przeliczyć wartość, wysłać powiadomienie albo e-mail, utworzyć dokument, dopisać rekord i wykonać kilka takich kroków po kolei, zależnie od danych."
+title: "Kroki reguły"
+description: "Kroki, które może wykonać reguła: odczyt i zmiana danych, tworzenie rekordów, ruch w procesie, dokumenty, e-maile, powiadomienia, webhooki, rozgałęzienia i pętle."
 ---
 
-## Automat wykonuje kroki
+Po wyzwalaczu reguła wykonuje kroki. Krok odczytuje lub zmienia dane, tworzy plik, wysyła wiadomość albo decyduje, którędy reguła pójdzie dalej. Ta strona wymienia kroki według grup i wyjaśnia rozgałęzienia.
 
-Reguła to nie jedno działanie, tylko **ciąg kroków**, które wykonują się po kolei, gdy zajdzie zdarzenie uruchamiające. Dzięki temu jedno zdarzenie może pociągnąć kilka rzeczy naraz: przeliczyć pole, powiadomić właściwą osobę i wygenerować dokument.
+## Gdzie to znaleźć [#where-to-find-it]
 
-## Typowe zastosowania reguł
+W edytorze reguły, **Zarządzanie** → **Konfiguracja** → **Logika** → **Reguły** → reguła, sekcja **Przebieg**. Płótno pokazuje wyzwalacz i kroki połączone strzałkami. **Dodaj krok** otwiera **Wybierz typ kroku**. Kliknij krok, aby go ustawić.
 
-- **Przelicza i zapisuje wartość**, na przykład sumę pozycji albo liczbę dni do terminu.
-- **Wysyła powiadomienie w systemie** do właściwej osoby albo roli.
-- **Wysyła e-mail**, na przykład przypomnienie do kontrahenta.
-- **Tworzy dokument** z rekordu, gotowy plik PDF.
-- **Zakłada albo aktualizuje rekord**, na przykład dopisuje wpis do listy.
-- **Podejmuje decyzję zależnie od danych**: jeżeli kwota przekracza próg, robi jedno, w innym wypadku drugie.
+![Reguła Wygeneruj kartę umowy: ręczny wyzwalacz, a po nim Uruchom zapytanie, Wygeneruj dokument i Dołącz plik](/docs/_assets/opero/07-automatyzacja/rule-editor-canvas.pl.webp)
 
-> **Przykład.** Po zatwierdzeniu zamówienia reguła przelicza wartość z rabatem, generuje potwierdzenie w PDF, dołącza je do rekordu i wysyła e-mail do klienta. Cztery kroki z jednego zdarzenia, bez ręcznej pracy.
+Krok zwykle zapisuje swój wynik pod nazwą („Ten krok zapisuje swój wynik jako”), aby kolejne kroki mogły z niego korzystać.
 
-## Przyczyny różnic w wyniku
+## Kroki według grup [#steps-by-group]
 
-Automat potrafi zachować się różnie zależnie od danych. Ta sama reguła może wysłać powiadomienie przy dużej kwocie, a pominąć je przy małej, bo tak została zbudowana. Jeżeli spodziewasz się działania, którego nie było, przyczyną jest zwykle warunek w regule, a nie awaria.
+Lista zależy od modułów i integracji twojej organizacji.
 
-## Spodziewany rezultat
+### Dane [#data]
 
-- Skutki reguły są **trwałe**: zapisana wartość, wysłany e-mail, utworzony dokument zostają.
-- Reguła działa **na danych, jakie zastała**. Na złych danych policzy zły wynik.
-- Część kroków **sięga na zewnątrz**, na przykład wysyła wiadomość. Tego nie da się cofnąć jak zwykłej edycji.
+| Krok | Co robi |
+| --- | --- |
+| **Pobierz rekordy** | Odczytuje rekordy obiektu własnego, z filtrami, kolejnością i limitem. |
+| **Uruchom zapytanie** | Uruchamia zapisane zapytanie SQL i zachowuje jego wynik. |
+| **Utwórz rekord** | Tworzy rekord obiektu własnego. |
+| **Zaktualizuj rekord** | Ustawia pola rekordu. |
+| **Zaktualizuj użytkownika**, **Zaktualizuj organizację**, **Zaktualizuj kontrahenta**, **Zaktualizuj pole niestandardowe** | Zmieniają obiekty wbudowane albo wartość pola własnego. |
+| **Uruchom proces** | Uruchamia proces na istniejącym rekordzie. |
+| **Przesuń w procesie** | Wykonuje przejście, z tymi samymi sprawdzeniami co dla osoby. Nie dla przejść, w których użytkownik wybiera kolejną osobę. |
+| **Ustaw przypisanych w procesie** | Przypisuje otwarte zadanie osobom lub rolom, wybiera członka roli albo czyści przypisanie. |
+| **Filtruj**, **Przekształć**, **Agreguj**, **Sortuj**, **Usuń duplikaty** | Przetwarzają listę elementów bez pętli. |
+| **Sprawdź dzień roboczy**, **Dodaj czas roboczy**, **Następny dzień roboczy**, **Policz czas roboczy**, **Lista dni wolnych lub roboczych** | Liczą według kalendarza dni roboczych. |
+| **Wyszukaj firmę po numerze VAT**, **Wyszukaj adres do e-Doręczeń** | Wyszukują firmę albo adres do e-Doręczeń. |
 
-## Nieprawidłowy zakres działania automatyzacji
+### Pliki [#files]
 
-Zgłoś konkretny przypadek administratorowi: który rekord, jakie zdarzenie, co się wydarzyło, a czego oczekiwałeś. Administrator ma podgląd, które kroki reguły faktycznie się wykonały i co było w danych, więc łatwo wskazać, gdzie zachowanie odbiega od zamiaru.
+| Krok | Co robi |
+| --- | --- |
+| **Wygeneruj dokument** | Tworzy PDF z szablonu dokumentu. |
+| **Pobierz załączniki**, **Dołącz plik**, **Usuń załącznik** | Odczytują, dołączają albo usuwają pliki rekordu. Użyj **Dołącz plik** po **Wygeneruj dokument**, aby umieścić PDF na rekordzie. |
+
+### Logika [#logic]
+
+| Krok | Co robi |
+| --- | --- |
+| **Warunek** | Sprawdza wartość i kontynuuje gałęzią **prawda** albo **fałsz**. |
+| **Przełącznik** | Wybiera jeden z kilku przypadków albo **pozostałe**. |
+| **Pętla** | Powtarza kroki dla każdego elementu listy albo określoną liczbę razy (**iteracja** / **koniec**). |
+| **Uruchom skrypt** | Uruchamia JavaScript na serwerze; zobacz [Skrypty i kod](/docs/pl/opero/07-automatyzacja/skrypty-wlasne). |
+
+### Powiadomienia [#notifications]
+
+| Krok | Co robi |
+| --- | --- |
+| **Wyślij powiadomienie** | Wysyła powiadomienie w aplikacji, a e-mail tam, gdzie pozwalają zasady powiadomień. **Odbiorcy**: **Konkretne osoby**, **Role firmy** (z **Firmą**) albo **Wszyscy w organizacji**. Także **Typ powiadomienia**, **Tytuł**, **Treść**, **Odnośnik** i **Obsługa powtórzeń**. Zobacz [Powiadomienia](/docs/pl/opero/07-automatyzacja/powiadomienia-z-regul). |
+| **Wyślij e-mail** | Wysyła e-mail z szablonu e-mail albo z własną treścią, z załącznikami. |
+| Kroki skrzynki pocztowej | Odpowiadają na wiadomości, aktualizują je, wyszukują, łączą i odłączają (moduł Klient e-mail). |
+
+### Integracje [#integrations]
+
+| Krok | Co robi |
+| --- | --- |
+| **Wywołaj webhook** | Wysyła żądanie HTTP do innego systemu. Sekrety pochodzą z **Zarządzanie** → **Organizacja** → **Poświadczenia**. |
+| **AI** | Tworzy tekst albo JSON z danych reguły, gdy skonfigurowano integrację AI. |
+
+Aktywne integracje dodają własne kroki, na przykład wysłanie listu w e-Doręczeniach.
+
+### Sterowanie przepływem [#flow-control]
+
+| Krok | Co robi |
+| --- | --- |
+| **Wywołaj regułę** | Uruchamia inną regułę z wyzwalaczem **Ręczne uruchomienie**. |
+| **Zapisz do kontekstu** | Zachowuje wartość dla kolejnych kroków. |
+| **Zapisz do logów** | Zapisuje komunikat w logu przebiegu. |
+| **Czekaj** | Wstrzymuje regułę, najwyżej na 300 sekund. |
+| **Odpowiedz na webhook** | Odpowiada wywołującemu regułę z wyzwalaczem **Odebrano webhook**. |
+| **Zatrzymaj** | Kończy przebieg. |
+
+Helpdesk i Portal dodają swoje kroki, na przykład utworzenie zgłoszenia albo dodanie użytkownika portalu.
+
+## Rozgałęzienia i błędy [#branches-and-errors]
+
+- **Warunek**, **Przełącznik** i **Pętla** mają kilka wyjść; połącz każde z krokami, które mają po nim nastąpić.
+- Każdy krok może mieć też wyjście **Błąd**: połącz je z krokami, które mają się wykonać, gdy ten krok się nie powiedzie.
+- Krok niepołączony z wyzwalaczem pokazuje **Nigdy się nie wykona**.
+
+Aby zobaczyć, którą gałęzią poszedł przebieg i jakie dane miał każdy krok, otwórz przebieg w **Wykonania** → **Odtwórz**; zobacz [Testowanie i diagnostyka reguł](/docs/pl/opero/07-automatyzacja/testowanie-regul#read-past-runs).
+
+## Uwagi [#notes]
+
+- Efekty zostają: zapisanej wartości, utworzonego rekordu, wysłanego e-maila czy powiadomienia reguła nie cofnie.
+- Kroki, które coś wysyłają (**Wyślij e-mail**, **Wyślij powiadomienie**, **Wywołaj webhook**, kroki e-Doręczeń), od razu docierają do ludzi lub systemów poza rekordem.
+
+## Powiązane [#related]
+
+- [Wyzwalacze reguł](/docs/pl/opero/07-automatyzacja/wyzwalacze)
+- [Powiadomienia](/docs/pl/opero/07-automatyzacja/powiadomienia-z-regul)
+- [Skrypty i kod](/docs/pl/opero/07-automatyzacja/skrypty-wlasne)
+- [Testowanie i diagnostyka reguł](/docs/pl/opero/07-automatyzacja/testowanie-regul)
+- [Dokumenty PDF z szablonów](/docs/pl/opero/08-raporty-i-dokumenty/szablony-dokumentow)

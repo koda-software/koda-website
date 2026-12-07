@@ -1,33 +1,92 @@
 ---
 title: "Faktury kosztowe"
-description: "Faktury otrzymane od dostawców: rejestracja w systemie, weryfikacja i akceptacja oraz kontrola terminów płatności w jednym miejscu."
+description: "Rejestruj faktury od dostawców, importuj je z KSeF regułą, sprawdzaj duplikaty i gotowość księgową oraz zapisuj płatności."
 ---
 
-## Rejestrowanie kosztu
+Faktura kosztowa to rekord faktury, którą twoja firma otrzymała od dostawcy. Ta strona opisuje rejestrowanie faktury kosztowej, faktury pochodzące z KSeF, gotowość księgową i płatności.
 
-Faktura kosztowa to dokument, który **dostajecie** od dostawcy. W Opero rejestrujesz go, żeby koszt nie zginął w mailach i żeby ktoś go świadomie zaakceptował, zanim pójdzie płatność.
+## Gdzie to znaleźć [#where-to-find-it]
 
-Rejestracja to zwykle: wskazanie dostawcy z kartoteki kontrahentów, wpisanie numeru dokumentu i kwot, wskazanie terminu płatności i **dołączenie skanu albo pliku PDF** otrzymanego od dostawcy.
+| Co | Gdzie |
+| --- | --- |
+| Lista | Pozycja **Faktury kosztowe** w menu firmy: strona z listą faktur kosztowych, pod adresem `/dashboard/<firma>/pages/cost-invoices`. Administrator może zmienić jej nazwę albo miejsce. |
+| Faktura | `/dashboard/<firma>/modules/cost-invoices/<id>`. |
+| Nowa faktura | **Utwórz** na pasku narzędzi listy albo `/dashboard/<firma>/modules/cost-invoices/new`. |
+| Faktury pobrane z KSeF | Pozycja menu **Faktury z KSeF**, gdy administrator ją dodał. Zobacz [KSeF: wysyłanie i odbieranie faktur](/docs/pl/opero/10-integracje/ksef-i-eksport-ksiegowy). |
 
-Część dokumentów nie wymaga jednak rejestrowania w ogóle. Jeżeli instancja pobiera faktury z KSeF, **dokumenty od dostawców pojawiają się w liście same** i czekają już tylko na weryfikację. Zajrzyj do listy, zanim zaczniesz przepisywać fakturę z maila.
+| Potrzebujesz | Do czego |
+| --- | --- |
+| Modułu księgowości z włączonymi dla instalacji fakturami kosztowymi | Wszystkiego, co opisuje ta strona. |
+| `company.costInvoices.read`, `.create`, `.update`, `.delete` | Oglądania, rejestrowania, edycji i usuwania faktur kosztowych. |
 
-> **Przykład.** Przychodzi mailem faktura za usługi serwisowe. Rejestrujesz ją: dostawca z kartoteki, numer i kwota z dokumentu, termin płatności, skan w załączniku. Dokument trafia do akceptacji przełożonego, a po niej do zapłaty. Nic nie zostaje w skrzynce.
+## Rejestrowanie faktury kosztowej [#register-a-cost-invoice]
 
-## Weryfikacja i akceptacja
+<Steps>
+<Step>
+Na liście faktur kosztowych naciśnij **Utwórz**. Otworzy się formularz **Nowa faktura kosztowa**.
+</Step>
+<Step>
+Wybierz **Dostawca** i podaj **Data wystawienia**, **Data sprzedaży**, **Data otrzymania** i **Waluta faktury**.
+</Step>
+<Step>
+Dodaj pozycje przyciskiem **Dodaj pozycję**. **Oryginalna pozycja dostawcy** to nazwa pozycji taka jak na fakturze dostawcy; **Wewnętrzna nazwa pozycji** to twoja nazwa. Uzupełnij ilość, **j.m.**, **Cena netto** i **Kod VAT** albo wybierz **Usługa** z [katalogu usług](/docs/pl/opero/09-moduly-gotowe/katalog-uslug).
+</Step>
+<Step>
+W sekcji **Płatność** podaj **Termin płatności**, **Metoda płatności**, rachunki bankowe dostawcy i, jeśli dotyczy, zaznacz **Zastosuj podzieloną płatność (MPP)**.
+</Step>
+<Step>
+W sekcji **Informacje dodatkowe** wpisz **Numer faktury dostawcy**, **Numer KSeF**, jeśli faktura go ma, i **Opis biznesowy**.
+</Step>
+<Step>
+Naciśnij **Utwórz fakturę kosztową**.
+</Step>
+</Steps>
 
-Zarejestrowany koszt zwykle **nie jest od razu gotowy do zapłaty**. Przechodzi weryfikację: ktoś sprawdza, czy dokument zgadza się z zamówieniem albo z wykonaną usługą, i akceptuje go albo odsyła z uwagą.
+Skan albo PDF faktury dołącz w zakładce **Pliki** panelu bocznego.
 
-Jak dokładnie wygląda ten obieg, zależy od firmy: administrator ustawia go procesem. Oznacza to, że **faktura ma etap** i widać, na czym stoi.
+Gdy Opero znajdzie fakturę, która może być tą samą, faktura pokazuje ostrzeżenie **Potencjalny duplikat faktury kosztowej**. Zanim przejdziesz dalej, sprawdź tamtą fakturę: Opero nie blokuje duplikatu.
 
-## Terminy i płatności
+## Faktury z KSeF [#invoices-from-ksef]
 
-Faktura kosztowa niesie **termin płatności**, więc system pilnuje, co jest pilne, a co po terminie. Przypomnienia o przeterminowanych dokumentach przychodzą powiadomieniem, zwykle zbiorczo raz na dobę, żeby nie zasypywać skrzynki.
+Gdy organizacja korzysta z integracji KSeF, Opero może pobierać faktury zakupowe wystawione twojej firmie. Nie stają się one same fakturami kosztowymi: czekają w **Faktury z KSeF** ze statusem **Oczekuje na regułę**. Fakturę kosztową tworzy z nich reguła z krokiem **Utwórz fakturę kosztową z KSeF**.
 
-## Zakres załączanych plików
+Tak utworzona faktura kosztowa zachowuje dane dostawcy z KSeF. **Pokaż oryginał z KSeF** pokazuje pierwotne rachunki bankowe; twoje zmiany dotyczą tylko Opero.
 
-- **Oryginał dokumentu** (PDF albo skan) jako załącznik. To dowód i podstawa weryfikacji.
-- **Kontekst**, jeżeli koszt dotyczy konkretnego projektu albo zamówienia: powiązanie albo komentarz oszczędza pytań przy akceptacji.
+## Gotowość księgowa [#accounting-readiness]
 
-## Poza zakresem Opero
+Na górze faktury **Gotowość księgowa** pokazuje, czy faktura może trafić do księgowości:
 
-Tak jak przy sprzedaży: **Opero prowadzi obieg i lista dokumentu, ale nie księguje.** Rozliczenie kosztu, ujęcie w księgach i rozliczenia podatkowe robi księgowość, do której dane trafiają z systemu. Nie szukaj tu planu kont ani deklaracji.
+| Status | Znaczenie |
+| --- | --- |
+| **Oczekuje na weryfikację** | Jeszcze niepotwierdzona. |
+| **Wymagany kurs walutowy** | Faktura w walucie obcej potrzebuje najpierw kursu. |
+| **Gotowa do księgowania** | Potwierdzona. |
+
+Ostrzeżenia pod nią wymieniają, co poprawić, na przykład termin płatności w przeszłości albo brak oryginalnej nazwy pozycji.
+
+![Faktura kosztowa oczekująca na weryfikację, z ostrzeżeniami i akcją Oznacz jako gotową do księgowania w panelu bocznym](/docs/_assets/opero/09-moduly-gotowe/cost-accounting-ready.pl.webp)
+
+Żeby potwierdzić fakturę, naciśnij **Oznacz jako gotową do księgowania** w panelu bocznym. Program księgowy odczytuje gotowe faktury przez API Opero.
+
+Gdy organizacja ma proces akceptacji faktur kosztowych, panel boczny pokazuje też etap procesu, a ⋯ → **Historia procesu** jego przebieg.
+
+## Płatności i korekty [#payments-and-corrections]
+
+Sekcja **Płatności** działa tak jak na fakturach sprzedaży: status płatności, liczba dni po terminie, **Zapisz płatność**, rejestr płatności i **Wstrzymaj płatność**. Zobacz [Faktury sprzedaży](/docs/pl/opero/09-moduly-gotowe/faktury-sprzedazy#record-payments).
+
+Opero samo nie wysyła przypomnień o terminach płatności. Przypomnienie to reguła.
+
+**Korekty faktury** pokazuje korekty dostawcy powiązane z tą fakturą.
+
+## Konfiguracja [#set-it-up]
+
+Administrator konfiguruje faktury kosztowe w **Zarządzanie** → **Moduły** → **Księgowość** (**Pola własne**, **Formularze**), proces akceptacji w **Zarządzanie** → **Konfiguracja** → **Procesy**, a import z KSeF i przypomnienia w **Zarządzanie** → **Konfiguracja** → **Reguły**. Faktury kosztowe włącza operator instalacji.
+
+## Powiązane [#related]
+
+- [Kontrahenci](/docs/pl/opero/09-moduly-gotowe/kontrahenci)
+- [Katalog usług](/docs/pl/opero/09-moduly-gotowe/katalog-uslug)
+- [Faktury sprzedaży](/docs/pl/opero/09-moduly-gotowe/faktury-sprzedazy)
+- [KSeF: wysyłanie i odbieranie faktur](/docs/pl/opero/10-integracje/ksef-i-eksport-ksiegowy)
+- [Pliki](/docs/pl/opero/05-rekordy/zalaczniki)
+- [Reguły: wprowadzenie](/docs/pl/opero/07-automatyzacja/reguly-wprowadzenie)

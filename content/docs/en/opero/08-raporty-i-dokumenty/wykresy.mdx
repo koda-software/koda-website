@@ -1,40 +1,53 @@
 ---
 title: "Charts"
-description: "Wykres pokazuje dane obrazem: słupki do porównań, linia do trendu w czasie, koło do udziałów. Ten sam raport bywa czytelniejszy jako wykres niż jako tabela liczb."
+description: "Chart reports (bar, line, area, pie, donut, scatter) plot measures along an X axis, optionally split into groups, with drill-down from any point."
 ---
 
-## What a chart is for
+A chart report draws the result of a report's query as bars, lines, areas, slices or points. This page explains the parts of a chart, the chart types and what you can do with a chart on a page.
 
-A chart is a report shown as an image instead of numbers. The human eye catches a trend on a line or the difference in bar heights faster than the same information in a table full of figures. When the **general picture** matters (rising or falling, who is bigger, what share), a chart says it at a single glance.
+## Where to find it
 
-A table and a chart often show the same data. You choose the table when you want an exact number, the chart when you want to see a relationship.
+A chart is a report of the type **Chart**, shown as a **Report** block on a page or a record. See [Reports in Opero](/docs/en/opero/08-raporty-i-dokumenty/raporty-wprowadzenie#where-to-find-it). A report is either a chart or a pivot table; there is no switch between them.
 
-## Kinds of charts and what they suit
+![A bar chart report on a page, with Refresh, Export and Block actions above it](/docs/_assets/opero/08-raporty-i-dokumenty/report-chart.en.webp)
 
-| Chart | Best for |
+## Parts of a chart
+
+| Part | What it is |
 | --- | --- |
-| Bar | comparing sizes between categories, for example regions' sales |
-| Line | change over time, a trend month by month |
-| Area | a trend with the size under the line emphasized |
-| Pie and donut | the share of parts in the whole, for example the split of tickets by type |
-| Scatter | the relationship between two values |
+| **X axis** | The categories along the chart, for example contract type or month. Dates can be grouped by year, quarter, month, week or day. |
+| **Series** | The measures drawn on the chart, for example the sum of contract values. Each series has its aggregation, as in a pivot table. |
+| **Group by** | An optional field that splits each series, for example by status, so each category shows one bar per status. |
+| **Stacked** | Draws the groups or series on top of each other instead of side by side. |
 
-The administrator matches the kind to the question. A trend over time is usually a line, shares a pie, a comparison of categories bars.
+The legend appears when the chart has more than one series.
 
-> **Example.** A ticket report shows a line chart with the number of tickets in successive months. At a glance you see the seasonal spike over the holidays, which in a table you would have to look for number by number.
+## Chart types
 
-## Reading a chart
+| Type | Good for |
+| --- | --- |
+| **Bar** | Comparing categories. |
+| **Line** | A trend over time. |
+| **Area** | A trend over time with the size of the amount visible. |
+| **Pie** | Shares of a whole. Takes a single series and no Group by. |
+| **Donut** | Shares of a whole, like a pie. Takes a single series and no Group by. |
+| **Scatter** | Separate points along the X axis, without connecting lines. |
 
-- **The horizontal axis** is usually the breakdown, for example months or categories.
-- **The vertical axis** is the value: an amount, a count, an average.
-- **Series**, that is, different colors of bars or lines, are the compared groups, for example several regions at once. The legend says what is what.
+Pie, donut and scatter charts cannot be stacked. The person who builds the report chooses the type.
 
-## A chart and a table are one report
+## Work with a chart
 
-Many reports let you switch between the chart and the table of the same summary. You look at the chart to see a trend, and switch to the table when you need the exact number from a specific point. It is the same computed content in two forms.
+- **See the rows behind a point.** Click a bar, slice or point. The **Underlying rows** dialog lists the query rows that make up that value. **Load more** fetches the next rows.
+- **Narrow it.** When the report has parameters or filters, set them in the toolbar. See [Report filters and parameters](/docs/en/opero/08-raporty-i-dokumenty/filtry-i-parametry-raportu).
+- **Refresh.** The chart can show a result up to a few minutes old (5 minutes by default). **Refresh** runs the query again now.
+- **Export.** **Export** downloads the chart data, aggregated or as raw source rows, as Excel (.xlsx) or CSV.
 
-## What to keep in mind
+A chart has no **Report fields** strip: you cannot rearrange its axis or series on the page.
 
-- **A chart computes from the available data range**, just like a table. Different permissions or a different company mean a different picture.
-- **A chart does not edit data.** It shows the state computed from records; changes are made on the forms, and the chart refreshes the next time it is opened.
-- **Filters work on the chart too.** Narrowing to one year or department changes the picture without touching the report itself.
+An administrator builds charts in **Manage** → **Configuration** → **Reports**, choosing **Chart** as the report type and setting **Chart type**, **X axis**, **Series**, **Group by** and **Stacked** in the **Builder** section.
+
+## Related
+
+- [Reports in Opero](/docs/en/opero/08-raporty-i-dokumenty/raporty-wprowadzenie)
+- [Pivot table](/docs/en/opero/08-raporty-i-dokumenty/tabela-przestawna)
+- [Report filters and parameters](/docs/en/opero/08-raporty-i-dokumenty/filtry-i-parametry-raportu)

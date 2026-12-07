@@ -1,40 +1,96 @@
 ---
 title: "Reports in Opero"
-description: "Raport to gotowe zestawienie: podsumowanie danych w formie tabeli przestawnej albo wykresu. Odpowiada na pytania „ile\", „w podziale na co\", a nie służy do pracy na pojedynczej sprawie."
+description: "Reports show pivot tables and charts computed from an SQL query, embedded as a Report block on a page or record, with refresh, filters, drill-down and export."
 ---
 
-## What a report is for
+A report is a summary computed from many rows at once: a pivot table or a chart built on an SQL query. This page covers where you find reports, what the report toolbar does, whose data a report shows and how to export it.
 
-A report answers aggregate questions: how much we sold this quarter, broken down by region, how many tickets came in each month, which clients bring the greatest turnover. Instead of browsing records one by one, you look at a **summary** computed from many records at once.
+## Where to find it
 
-This is what sets a report apart from a list. A list shows individual matters and is for working on them. A report changes nothing, it only computes and shows the picture of the whole.
+Reports have no menu item and no screen of their own. A report reaches you as a **Report** block:
 
-## Two forms of a report
+- on a page in the company menu, at `/dashboard/<company>/pages/<page>`, for example a **Reports** page an administrator added to the menu;
+- inside a record page, when the record's layout contains a Report block.
 
-| Form | What for |
+Whoever can open the page or the record sees the report. A report itself has no separate list of people who may see it. Only reports with the status **Active** appear in companies.
+
+![A pivot report on a page, with Filter, the field strip and the Refresh, Export and Block actions buttons](/docs/_assets/opero/08-raporty-i-dokumenty/report-block.en.webp)
+
+An administrator builds reports in **Manage** → **Configuration** → **Reports** (`/manage/<orgId>/reports`) and places them on a page in **Manage** → **Configuration** → **Pages**. The Reports screen shows a padlock when the organization's plan does not include the reporting module.
+
+## Two types of report
+
+| Type | What you see |
 | --- | --- |
-| Pivot table | numbers broken down by category, for example sales by region in rows, by month in columns |
-| Chart | the same picture visually: bars, a trend line, shares on a pie |
+| **Pivot table** | Rows and columns grouped by dimensions, with computed measures in the cells. See [Pivot table](/docs/en/opero/08-raporty-i-dokumenty/tabela-przestawna). |
+| **Chart** | Bar, line, area, pie, donut or scatter chart. See [Charts](/docs/en/opero/08-raporty-i-dokumenty/wykresy). |
 
-The same set of data is sometimes shown once as a table to read exact numbers, and once as a chart to see a trend at a glance. The administrator matches the form to what is at stake.
+The type is chosen when the report is created and does not change. You cannot switch a report between a table and a chart; showing both takes two reports.
 
-> **Example.** A sales report shows in a pivot table the sum of order values broken down by salesperson (rows) and month (columns). You see at once who has the best quarter and which month was the weakest, without counting anything by hand.
+## The report toolbar
 
-## Reading a report
+| Control | What it does |
+| --- | --- |
+| Parameters and **Filter** | Narrow the report. See [Report filters and parameters](/docs/en/opero/08-raporty-i-dokumenty/filtry-i-parametry-raportu). |
+| **Report fields** strip (pivot tables) | The fields in **Row dimensions**, **Column dimensions** and **Measures**. You can add, remove and move fields to look at the data another way. |
+| **Reset** | Shown after you change something. Returns the report to the way it was built. |
+| **Refresh** | Runs the query again now, without the stored result. |
+| **Export** | Downloads the report as a file. See [Export a report](#export-a-report). |
+| ⋯ **Block actions** → **Edit this report** | Opens the report in Manage. Shown only to people who may edit reports. |
 
-- **Rows and columns are the categories** the data was grouped by, for example region, month, status.
-- **The numbers inside are the measures**, that is, the computed values: sum, average, count of records.
-- **The filters at the top** let you narrow the report to the slice of interest, for example one year or one department, without changing the report itself.
+Your changes to filters and fields are not saved. Nobody else sees them, and the report looks as built the next time you open the page.
 
-## The data range in a report
+When the administrator turns **Show controls** off for the block, the toolbar keeps only **Refresh**, **Export** and the block actions. The field strip then is read-only, but you can still filter by the values of a field.
 
-What you see in a report is computed from the data you have access to, and usually from the current company. Two people may therefore see different numbers in the same report, if they work on different data ranges. This is intended.
+## Whose data a report shows
 
-## Limitations of a report
+A report reads the data of an SQL query, not of your record list. Its **Execution scope** decides which companies it covers:
 
-- **You do not edit data in a report.** A report only computes and shows. Changing a record requires opening its form.
-- **A report is not an export.** It is for looking and analyzing in the system; if you need numbers in a spreadsheet, that is a separate action, described under export.
+| Scope | Data |
+| --- | --- |
+| **Company** | Only the company you are working in. Switching company shows that company's numbers. |
+| **Organization-wide** | All companies of the organization together. |
 
-## Reasons to request a report
+Record permissions do not narrow a report: two people who open the same page see the same numbers.
 
-If you regularly count something by hand from a list or assemble the same summary in a spreadsheet, that is the best candidate for a report. Tell the administrator what question the report is to answer and in what breakdown, and they will build it once, so you return to the ready one.
+## Fresh results
+
+Opero keeps a report's result for a short time (5 minutes by default) and shows that stored result when the page opens again. Press **Refresh** to run the query again at once, for example right after you saved a record.
+
+When a result has more cells than the limit (50,000 by default), Opero cuts it off and shows: "The result was cut off because it exceeds the aggregation limit. Narrow the report with filters or fewer dimensions."
+
+## See the rows behind a number
+
+Click a cell of a pivot table or a point on a chart. The **Underlying rows** dialog lists the query rows that make up that value, with the filters you set. **Load more** fetches the next rows. When the administrator set up row links, each row has a button that opens its record.
+
+## Export a report
+
+<Steps>
+<Step>
+Press **Export** in the report toolbar.
+</Step>
+<Step>
+Choose what to export:
+- **Aggregated (as shown)**: the table or chart data as you see it now, with your filters.
+- **Raw source rows**: the query rows the report is computed from.
+</Step>
+<Step>
+Choose the format: **Excel (.xlsx)** or **CSV**. The file downloads.
+</Step>
+</Steps>
+
+![The Export menu: aggregated or raw source rows, each as Excel or CSV](/docs/_assets/opero/08-raporty-i-dokumenty/report-export.en.webp)
+
+## Notes and limits
+
+- A report only reads data. To change a number, open the record it comes from.
+- If the block shows "You do not have access to this report here.", the report cannot be shown in the company you are working in.
+- When the SQL query changed after the report was built, the report shows a warning that parts of it may no longer match the query. The administrator updates the report.
+
+## Related
+
+- [Pivot table](/docs/en/opero/08-raporty-i-dokumenty/tabela-przestawna)
+- [Charts](/docs/en/opero/08-raporty-i-dokumenty/wykresy)
+- [Report filters and parameters](/docs/en/opero/08-raporty-i-dokumenty/filtry-i-parametry-raportu)
+- [Custom pages](/docs/en/opero/03-poruszanie-sie-po-systemie/strony-wlasne)
+- [Exporting data](/docs/en/opero/04-listy-rekordow/eksport-danych)

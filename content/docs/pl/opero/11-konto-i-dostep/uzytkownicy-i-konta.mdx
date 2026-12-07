@@ -1,48 +1,99 @@
 ---
 title: "Konto użytkownika i profil"
-description: "Zawartość profilu użytkownika, znaczenie danych kontaktowych dla zespołu, ustawienie języka pracy oraz czynności przed urlopem i przy zmianie stanowiska."
+description: "Logowanie do Opero, język i strefa czasowa, drugi krok logowania oraz powiadomienia i połączone aplikacje na stronie Konto."
 ---
 
-## Zakres danych profilu
+Ta strona opisuje logowanie do Opero i strony **Konto**, na których ustawiasz język i strefę czasową, dodajesz drugi krok logowania i wybierasz powiadomienia. Ostatnia część pokazuje, co zmienia za ciebie administrator.
 
-Profil wygląda na sprawę prywatną, a w praktyce jest **elementem pracy zespołowej**. To z niego system bierze dane, które widzą inni: przy przypisanym zadaniu, przy komentarzu, przy rekordzie, który utworzyłeś.
+## Gdzie to znaleźć [#where-to-find-it]
 
-Trzy rzeczy w profilu wpływają na innych bardziej, niż się wydaje.
+- Otwórz menu użytkownika (twój awatar w prawym górnym rogu) i wybierz **Konto**. Strony konta otwierają się pod adresem `/dashboard/<firma>/account`; boczne menu firmy jest tam ukryte.
+- Menu sekcji po lewej zawiera **Informacje o koncie**, **Bezpieczeństwo**, **Powiadomienia** i **Połączone aplikacje**. **Wróć do pulpitu** wraca do firmy.
+- Te strony ma każdy zalogowany członek organizacji.
 
-- **Imię i nazwisko.** Pojawiają się wszędzie tam, gdzie widać autora. Skrót albo pseudonim utrudnia pracę osobom, które szukają, z kim porozmawiać o sprawie.
-- **Adres e-mail.** Trafiają na niego powiadomienia z systemu. Nieaktualny adres oznacza, że przestajesz dostawać informacje o zadaniach.
-- **Telefon.** Bywa jedynym sposobem, aby skontaktować się w pilnej sprawie.
+## Logowanie [#sign-in]
 
-## Język pracy
+<Steps>
+<Step>
+Otwórz stronę logowania (`/login`), wpisz adres e-mail i kliknij **Kontynuuj**.
+</Step>
+<Step>
+Wpisz **Hasło** i kliknij **Zaloguj się**. Jeśli twoja organizacja loguje się przez dostawcę tożsamości, kliknij zamiast tego **Kontynuuj przez \{dostawca\}**.
+</Step>
+<Step>
+Jeśli masz drugi krok, potwierdź go: **Użyj passkeya**, kod z aplikacji uwierzytelniającej, kod SMS albo kod odzyskiwania. **Użyj innej metody** zmienia metodę. Zaznacz **Zapamiętaj tę przeglądarkę na \{days\} dni**, aby do tego czasu pomijać drugi krok w tej przeglądarce.
+</Step>
+</Steps>
 
-W profilu ustawiasz język, w którym pracujesz. Zmiana dotyczy **interfejsu**: nazw przycisków, menu, komunikatów systemu.
+- **Nie pamiętasz hasła?** otwiera `/forgot-password`. Wpisz adres e-mail i kliknij **Wyślij link resetujący**.
+- Jeśli administrator nadał ci hasło tymczasowe, Opero przed dalszą pracą otwiera ekran **Wybierz nowe hasło**.
+- Bez drugiego kroku Opero po zalogowaniu proponuje **Dodaj drugi krok do logowania**. **Przypomnij za 2 tygodnie** odkłada to na później. Jeśli organizacja wymaga drugiego kroku, ekran nazywa się **Włącz weryfikację dwuetapową** i nie da się go pominąć.
 
-Nie zmienia natomiast danych wprowadzonych przez zespół. Rekord opisany po polsku pozostaje po polsku niezależnie od tego, jaki język sobie ustawisz, chyba że ktoś przygotował dla niego tłumaczenie. To rozróżnienie warto znać, bo bywa źródłem nieporozumień w zespołach międzynarodowych.
+### Przyjęcie zaproszenia [#accept-an-invitation]
 
-## Bezpieczeństwo konta
+E-mail z zaproszeniem otwiera `/organization-invitations/<token>`. Jeśli masz już konto w Opero, kliknij **Zaakceptuj i dołącz do \{organizacja\}**. Jeśli nie, wypełnij **Imię**, **Nazwisko**, **Numer telefonu** (wymagany przez niektóre organizacje) i hasło, a potem kliknij **Zaakceptuj zaproszenie**.
 
-Konto w Opero daje dostęp do danych firmy, więc traktuj je jak dostęp do firmowej poczty.
+## Informacje o koncie i Edytuj konto [#account-information-and-edit-account]
 
-- **Nie udostępniaj konta.** Praca na cudzym koncie oznacza, że historia rekordów przypisuje zmiany niewłaściwej osobie, a to psuje pracę wszystkim.
-- **Włącz dodatkowe potwierdzanie logowania**, jeżeli organizacja je stosuje. To kilka sekund przy logowaniu i realna różnica przy próbie przejęcia konta.
-- **Zgłoś podejrzane logowanie** administratorowi, zamiast czekać, czy „samo się wyjaśni".
+**Informacje o koncie** pokazują imię i nazwisko, adres e-mail, telefon, **ID użytkownika**, **Ostatnie logowanie**, zdjęcie profilowe, język i strefę czasową. Kliknij **Edytuj konto**, aby je zmienić.
 
-> **Konto to nie skrzynka współdzielona.** Konto zakładane „dla działu" jest rozwiązaniem niewłaściwym: system przestaje pokazywać, kto faktycznie wprowadził zmianę, a przy pierwszym sporze o dane nie ma jak tego odtworzyć.
+![Formularz Edytuj konto z polami Język i Strefa czasowa](/docs/_assets/opero/11-konto-i-dostep/edit-account.pl.webp)
 
-## Nieobecność użytkownika
+| Pole | Do czego służy |
+| --- | --- |
+| **Imię**, **Nazwisko** | Widać je wszędzie, gdzie jesteś autorem albo osobą przypisaną. |
+| **Zdjęcie profilowe** | **Prześlij zdjęcie** albo **Usuń zdjęcie**. Bez zdjęcia Opero pokazuje twoje inicjały. |
+| **Język** | Język interfejsu: angielski albo polski. Nie zmienia języka rekordów; zobacz [Języki i wersje treści](/docs/pl/opero/11-konto-i-dostep/jezyki-i-lokalizacja). |
+| **Strefa czasowa** | Służy do wyświetlania dat i godzin. **Zgodnie z tym urządzeniem (\{zone\})** bierze ją z przeglądarki. Nie zmienia tego, do którego dnia ani miesiąca liczy się rekord: o tym decyduje strefa czasowa firmy. |
 
-Urlop albo dłuższa nieobecność wymagają jednego działania: **przypisane zadania nie znikają**. Czekają, aż wrócisz, albo blokują sprawę komuś innemu.
+Adresu e-mail nie zmienisz w tym formularzu, a numer telefonu zmieniasz przez weryfikację SMS w sekcji **Bezpieczeństwo**.
 
-Przed dłuższą nieobecnością przejrzyj swoje zadania i ustal z kierownikiem, kto je przejmie. Przepisanie zadania to zwykła operacja, ale ktoś musi o niej wiedzieć wcześniej.
+## Bezpieczeństwo [#security]
 
-> **Przykład.** Wniosek urlopowy czeka na akceptację osoby, która sama jest na urlopie. Sprawa stoi do jej powrotu, bo nikt inny nie ma tego zadania na swojej liście. Dlatego przed wyjazdem ustala się zastępstwo.
+**Bezpieczeństwo** otwiera stronę **Bezpieczeństwo konta**. Baner na górze mówi **Weryfikacja dwuetapowa jest włączona** albo **To konto chroni tylko hasło**.
 
-## Zmiana stanowiska lub odejście
+![Bezpieczeństwo konta: baner i karta Metody logowania z adresem logowania, hasłem i drugim krokiem](/docs/_assets/opero/11-konto-i-dostep/account-security.pl.webp)
 
-Gdy zmieniasz zakres obowiązków, uprawnienia nie zmieniają się automatycznie. Poproś administratora o dostosowanie dostępu: zwykle chodzi o dodanie jednego obszaru i odebranie innego.
+| Część | Co tam robisz |
+| --- | --- |
+| **Metody logowania** → **Adres logowania** | **Zmień adres** wysyła link potwierdzający na nowy adres. Adres zmienia się dopiero po potwierdzeniu, a wtedy zostajesz wylogowany wszędzie. |
+| **Metody logowania** → **Hasło** | **Zmień** ustawia nowe hasło: co najmniej 8 znaków, wielka litera, cyfra i symbol. Zostajesz tu wylogowany i logujesz się nowym hasłem. |
+| **Metody logowania** → **Drugi krok** | **Dodaj metodę** (albo **Dodaj**) otwiera **Dodaj metodę logowania**: **Passkey**, **Aplikacja uwierzytelniająca** albo **Kod SMS**. Możesz dodać więcej niż jedną. |
+| **Kody odzyskiwania** | Jednorazowe kody na wypadek, gdy żadna metoda nie działa. Dostajesz je razem z pierwszą metodą. Karta pokazuje „Pozostało \{remaining\} z \{total\} kodów”; **Pobierz nowe kody** unieważnia stare. |
+| **Zapamiętane przeglądarki** | Przeglądarki, które pomijają drugi krok do czasu wygaśnięcia. **Zapomnij** usuwa jedną, **Zapomnij wszystkie** usuwa wszystkie. |
 
-Przy odejściu z firmy konto zostaje wyłączone, ale **wpisy i historia pozostają w systemie**. To normalne i potrzebne: dokumenty muszą pozostać kompletne, a historia spójna.
+Drugi krok może dodać każdy członek organizacji. Organizacja może go też wymagać; wtedy konfigurujesz go przy następnym logowaniu.
 
-## Powiązane
+Jeśli podejrzewasz, że ktoś inny użył twojego konta, zmień hasło, kliknij **Zapomnij wszystkie** w sekcji **Zapamiętane przeglądarki** i powiedz o tym administratorowi, który może wylogować cię wszędzie (zobacz [Co zmienia administrator](#what-an-administrator-changes)).
 
-Role i uprawnienia opisują zakres dostępu, który nadaje administrator. Moje zadania opisują listę spraw oczekujących na użytkownika. Powiadomienia opisują wiadomości wysyłane na adres z profilu. Historia zmian opisuje zapis autorstwa zmian.
+## Powiadomienia i połączone aplikacje [#notifications-and-connected-apps]
+
+- **Powiadomienia** to tabela typów powiadomień z kolumnami **W aplikacji** i **E-mail**. Możesz wyłączyć wszystko, na co pozwala organizacja, ale nie włączysz tego, co ona wyłączyła; niektórych powiadomień nie da się wyłączyć. Zobacz [Powiadomienia](/docs/pl/opero/07-automatyzacja/powiadomienia-z-regul).
+- **Połączone aplikacje** to lista aplikacji działających w Opero w twoim imieniu, na przykład asystentów AI, z przyciskiem **Odłącz**.
+
+## Nie udostępniaj konta [#dont-share-an-account]
+
+Każda zmiana w historii rekordu ma nazwę konta, które ją wprowadziło. Konto używane przez kilka osób czyni historię bezużyteczną, dlatego każda osoba potrzebuje własnego konta.
+
+## Co zmienia administrator [#what-an-administrator-changes]
+
+Te działania są po stronie administratora, w **Zarządzanie** → **Organizacja** → **Członkowie** (`/manage/<orgId>/members`):
+
+- **Dodaj użytkownika** zaprasza osoby e-mailem (do 25 naraz), z językiem, rolami w organizacji i dostępem do firm. Jeśli instalacja na to pozwala, okno ma też opcję **Utwórz z hasłem**, która tworzy konto z hasłem tymczasowym zamiast zaproszenia.
+- Na stronie członka zakładka **Dostęp** zmienia role i firmy (**Edytuj role**, **Dodaj do firmy**, **Usuń z firmy**). Role nie zmieniają się same, gdy zmieniają się twoje obowiązki; zobacz [Role i uprawnienia](/docs/pl/opero/11-konto-i-dostep/role-i-uprawnienia).
+- Zakładka **Bezpieczeństwo** wysyła e-mail z resetem hasła, ustawia hasło tymczasowe, resetuje weryfikację dwuetapową, zapomina zaufane przeglądarki i wylogowuje członka wszędzie.
+- **Dezaktywuj w \{organizacja\}** od razu odbiera dostęp i unieważnia tokeny API członka; role i dostęp do firm zostają na wypadek **Aktywuj ponownie**. **Usuń z \{organizacja\}** usuwa członkostwo; konto Opero zostaje. Przed każdą z tych akcji Opero pokazuje otwarte zadania, uruchomione procesy i zgłoszenia helpdesk tej osoby do przekazania.
+
+![Okno Dodaj użytkownika z wybraną opcją Zaproś e-mailem](/docs/_assets/opero/11-konto-i-dostep/members-add-user.pl.webp)
+
+Rekordy i ich historia zostają, gdy członek zostanie dezaktywowany albo usunięty.
+
+Opero nie ma ustawienia zastępstwa ani nieobecności. Przed dłuższą nieobecnością przekaż swoje zadania: zadanie może przekazać obecna osoba przypisana albo ktoś, kto może edytować dany etap. Zobacz [Moje zadania](/docs/pl/opero/06-procesy-i-zadania/moje-zadania).
+
+## Powiązane [#related]
+
+- [Role i uprawnienia](/docs/pl/opero/11-konto-i-dostep/role-i-uprawnienia)
+- [Języki i wersje treści](/docs/pl/opero/11-konto-i-dostep/jezyki-i-lokalizacja)
+- [Moje zadania](/docs/pl/opero/06-procesy-i-zadania/moje-zadania)
+- [Przypisania i akceptacje](/docs/pl/opero/06-procesy-i-zadania/przypisania-i-akceptacje)
+- [Powiadomienia](/docs/pl/opero/07-automatyzacja/powiadomienia-z-regul)

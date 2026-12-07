@@ -1,36 +1,99 @@
 ---
-title: "Processes - introduction"
-description: "Proces prowadzi sprawę od początku do końca po ustalonych etapach. Zamiast maili i pytania kto teraz, każdy wie, na jakim etapie jest sprawa i co ma zrobić."
+title: "Workflows: introduction"
+description: "How a workflow moves a record through stages, what transitions and tasks are, and where you see the current stage on a record."
 ---
 
-## What a process is
+A workflow takes a record through a fixed set of stages, for example a contract from preparation to signature. This page explains stages, transitions and tasks, and shows where a record displays its workflow and how you move it on.
 
-Some matters have their course: a request must be submitted, approved, and settled; a contract prepared, checked, and signed. In Opero such a course is led by a **process**: a matter moves through set **stages**, and between the stages there are **transitions**, that is, decisions such as Approve or Reject.
+## Where to find it
 
-Thanks to this, at every stage two things are known: where the matter is and who is to do something now. This replaces circulating e-mails and asking whose desk a document is stuck on.
+Open a record that runs in a workflow, as a page or as a dialog from a list. The side panel's **General** tab has a **Workflow** section with the current stage.
 
-## Stage, transition, task
+| Records | Address |
+| --- | --- |
+| Records of custom objects | `/dashboard/<company>/custom/<module>/<object>/<id>` |
+| Contractors, sales invoices, cost invoices, budgets | `/dashboard/<company>/modules/<module>/<id>` |
+| Helpdesk tickets | The ticket page in Helpdesk |
 
-Three words worth telling apart.
+Everyone who can see the record sees its **Workflow** section. What you can do there depends on the stage's settings. An administrator builds workflows in **Manage** → **Configuration** → **Logic** → **Workflows**; see [Set up a workflow](/docs/en/opero/06-procesy-i-zadania/projektowanie-procesu).
 
-- A **stage** is the place a matter currently sits at, for example To approve.
-- A **transition** is the move onward, started with a button, for example Approve.
-- A **task** is work to be done when a matter waits at a stage assigned to the user.
+## Stages, transitions and tasks
 
-A matter entering a stage creates a task. Performing a transition closes it and moves the matter on.
+| Term | What it is |
+| --- | --- |
+| **Stage** | Where the record is now. A workflow has one **Starting stage**, where new records enter, and one or more **Final stages**; reaching a final stage ends the workflow. A stage can be **Locked for editing**: nobody can edit the record while it is there, including the assignee. |
+| **Transition** | A move from one stage to another, with a name the administrator chose, for example **Zaakceptuj** or **Odrzuć**. You run it from the stage control on the record, or by dragging a card on the [Board](/docs/en/opero/06-procesy-i-zadania/tablica-kanban). |
+| **Task** | The work at a stage. When a record enters a stage that is not final, one task opens. It is assigned to a person, several people, a role, or nobody. Running a transition completes it, and the next stage opens a new one. |
 
-> **Example.** A leave request starts at the Submitted stage, moves to To approve, where a task waits for the supervisor, and after approval lands at the Approved stage. At each of these stages it is clear whose turn it is now.
+The sample workflow **Obieg umowy** used in these pages runs: **Przygotowanie** → **Weryfikacja prawna** → **Akceptacja kierownika** → **Do podpisu** → **Obowiązuje** (final). From **Akceptacja kierownika** the transition **Odrzuć** goes back to **Przygotowanie**.
 
-## Variation of permissions
+## Read the Workflow section
 
-At a stage it is set who may change a matter and who may push it on. That is why you sometimes see a matter but have no transition button: it means the move belongs to someone else, for example the approver.
+![The Workflow section of a record: stage, workflow, assignee and author](/docs/_assets/opero/06-procesy-i-zadania/record-workflow-section.en.webp)
 
-It also happens that the button is there but cannot be used. The system then shows the reason, for example a missing required field. This is not a fault, but a condition that must be met first.
+| Row | What it shows |
+| --- | --- |
+| **Stage** | The current stage. Click it to see the transitions you can run. |
+| **Workflow** | The workflow's name. |
+| **Assignee** (or **Assignees**) | Who holds the task now: people or a role. See [Assignments and approvals](/docs/en/opero/06-procesy-i-zadania/przypisania-i-akceptacje). |
+| **Author** | The workflow's author on this record. |
 
-## The final stage
+The section can also show:
 
-A process has one or several final stages, for example Completed and Rejected. Entering such a stage **ends the matter**: there is no further step and no new task arises. This is an intended close of the course, not the matter disappearing.
+- **Not started** with **Startable workflows**, when no workflow runs on the record yet; see [Starting a workflow](/docs/en/opero/06-procesy-i-zadania/uruchamianie-procesu).
+- **Workflow finished** after a final stage, or **Workflow cancelled**.
+- "This workflow runs in \{company\}, where the record was created. Switch to that company to move it or work on its tasks." The workflow belongs to the company where the record was created.
 
-## Contents of the side panel
+## Move a record to the next stage
 
-A matter run by a process shows the current stage and the buttons for available transitions in the **General tab of the side panel**. The course history is there too: who performed which transition and when. Thanks to this, the matter's course can be reconstructed without asking anyone.
+<Steps>
+<Step>
+### Open the stage list
+
+In **General** → **Workflow**, click the stage next to **Stage**. The list shows each transition with the stage it leads to.
+</Step>
+<Step>
+### Pick the transition
+
+Click the transition. If you changed the form and did not save, Opero asks first: **Execute transition** runs it anyway, **Stop and save** lets you save your changes.
+</Step>
+<Step>
+### Answer the dialog, if one opens
+
+A transition marked **Comment required** asks for a comment, and one that lets you choose the next person shows **Select next assignee**. Fill it in and confirm. The record moves, you see "Transition completed.", and the next stage's task opens.
+</Step>
+</Steps>
+
+A transition you cannot run yet stays in the list, greyed out with a padlock. Hover it to read the reason: a condition the administrator wrote, a required field, or "Only the current assignee can move this record to the next stage."
+
+![A disabled transition with its reason in a tooltip](/docs/_assets/opero/06-procesy-i-zadania/stage-control-disabled.en.webp)
+
+A transition that does not apply to the record at all is hidden. When nothing is left, the list says **No available transitions**.
+
+## When you cannot edit or delete the record
+
+The stage decides who may edit and delete the record. When it blocks you, the reason is shown on the action:
+
+| Message | Meaning |
+| --- | --- |
+| This stage is read-only. | The stage is **Locked for editing**. |
+| You are not allowed to edit records in this stage. | The stage lets only the assignee or listed editors edit. |
+| Deletion is disabled on the initial stage. | The workflow does not allow deleting on its starting stage. |
+| Deletion is disabled on subsequent stages. | The workflow does not allow deleting after the starting stage. |
+
+## Notes
+
+- You change a record's stage only through transitions. There is no field you can edit to set the stage.
+- When an administrator publishes a changed workflow, records already in it follow the new transitions from their current stage on.
+- A final stage can have transitions leading out of it, which reopen the workflow.
+- Each start, transition and reassignment is kept in [Workflow history](/docs/en/opero/06-procesy-i-zadania/historia-przebiegu).
+
+## Related
+
+- [Starting a workflow](/docs/en/opero/06-procesy-i-zadania/uruchamianie-procesu)
+- [Assignments and approvals](/docs/en/opero/06-procesy-i-zadania/przypisania-i-akceptacje)
+- [My tasks](/docs/en/opero/06-procesy-i-zadania/moje-zadania)
+- [Board of workflow stages](/docs/en/opero/06-procesy-i-zadania/tablica-kanban)
+- [Workflow history](/docs/en/opero/06-procesy-i-zadania/historia-przebiegu)
+- [The side panel](/docs/en/opero/05-rekordy/panel-boczny)
+- [Set up a workflow](/docs/en/opero/06-procesy-i-zadania/projektowanie-procesu)

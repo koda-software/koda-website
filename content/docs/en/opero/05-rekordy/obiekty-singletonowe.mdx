@@ -1,22 +1,69 @@
 ---
-title: "Settings form"
-description: "Formularz ustawień to pojedynczy rekord bez listy. Trzyma parametry jednego obszaru, na przykład dane do dokumentów albo domyślne wartości procesu."
+title: "Single-record objects"
+description: "A single-record object holds one set of values per company, such as settings, and opens straight to its form."
 ---
 
-## The settings form
+Most objects hold many records. A **Single record** object holds exactly one: "One page of values, such as company settings." It has no list; its page opens straight to the form. This page shows how to open, fill in and change it.
 
-Most lists contain many records. There are, however, pieces of information of which there is by definition only one: an area's parameters, the company data for documents, default deadlines in a process. In Opero such information lives in a **settings form**, that is, an object having exactly one record.
+## Where to find it
 
-A settings form has no list. Clicking its entry in the menu opens the form right away, not a list from which you have to choose something.
+- The page is `/dashboard/<company>/custom/<module>/<object>`. It reaches the side menu only as an item the administrator adds; see [Custom menu](/docs/en/opero/03-poruszanie-sie-po-systemie/menu-wlasne).
+- Depending on the object, the page shows the record with an **Edit** button, or opens it straight in Edit.
 
-> **Example.** The blog settings hold the site name, the default author, and the base address. There is no sense in them existing in two copies, so they are a settings form, not a list.
+## One record for whom
 
-## People allowed to change it
+The object's **Record ownership** decides how many copies exist:
 
-Usually the administrator or the person responsible for the area. A change of a value on the settings form takes effect at once for the whole area: for the documents, notifications, and processes that use it. That is why access to it is sometimes narrower than to ordinary lists.
+| Record ownership | One record for |
+| --- | --- |
+| **Each company has its own records** | Each company. Every company fills in its own values. |
+| **Shared by the organization** | The whole organization. A change applies in every company. |
 
-If you see a settings form but the fields are locked, it means you have the right to view the configuration, not to change it.
+## Fill in or change the values
+
+<Steps>
+<Step>
+Open the page from the menu item. Before the first save its status reads "Not saved yet".
+</Step>
+<Step>
+If the page opens in view, press **Edit**. Without permission to edit there is no Edit button.
+</Step>
+<Step>
+Change the values and press **Save changes**. You see "Saved".
+</Step>
+</Steps>
+
+After the first save the side panel shows the tabs **General**, **Files** and **Comments**, as on any record; see [The side panel](/docs/en/opero/05-rekordy/panel-boczny).
 
 ## What to watch for
 
-A settings form is one for the whole company. A change of a value concerns not only your own records, but all that use it, including those created by others. If you are not sure of the effect, arrange it with the administrator before saving.
+A change applies to everything that uses these values, including records created by others. If you are not sure of the effect, agree on it with the person responsible before saving.
+
+## Notes
+
+- A single-record object cannot be a document object, cannot be limited to the records a person owns, and cannot be shown in a portal.
+- Who can view or edit it follows the object's forms and the roles; see [Roles and permissions](/docs/en/opero/11-konto-i-dostep/role-i-uprawnienia).
+
+## For administrators
+
+<Steps>
+<Step>
+In **Manage** → **Configuration** → **Data** → **Custom Modules** → module, press **Create object** and choose the object kind **Single record**.
+</Step>
+<Step>
+Choose **Record ownership** and add the fields, then **Publish**.
+</Step>
+<Step>
+Set up the object's forms.
+</Step>
+<Step>
+Add a menu item that opens `/dashboard/<company>/custom/<module>/<object>`, in **Manage** → **Configuration** → **Interface** → **Menus**.
+</Step>
+</Steps>
+
+## Related
+
+- [Custom objects](/docs/en/opero/04-listy-rekordow/obiekty-wlasne)
+- [Custom menu](/docs/en/opero/03-poruszanie-sie-po-systemie/menu-wlasne)
+- [The record page](/docs/en/opero/05-rekordy/formularz-rekordu)
+- [Roles and permissions](/docs/en/opero/11-konto-i-dostep/role-i-uprawnienia)

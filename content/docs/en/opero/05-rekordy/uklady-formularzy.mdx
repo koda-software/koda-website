@@ -1,36 +1,70 @@
 ---
 title: "Form layout"
-description: "Jak zbudowany jest formularz rekordu: obszar główny z sekcjami i zakładkami, panel boczny po prawej stronie oraz tabele powiązanych pozycji."
+description: "How a record form's layout is built: cards, columns, tabs, relation tables, the Sidebar region and blocks shown only in some modes."
 ---
 
-## What a form is made of
+A form's layout decides how the body of a record page is arranged: which fields and blocks it shows, in what order and grouping. This page explains the parts of a layout you meet on a record, and where an administrator arranges it.
 
-A record form has two parts. The **main area** holds the matter's content grouped into sections. The **side panel** on the right has three fixed tabs: General, Attachments, and Comments. The administrator may additionally place selected record fields in it. It is described in the separate topic The side panel.
+## Where to find it
 
-Sections in the main area have titles and group fields by topic. On extensive records, some content is sometimes hidden in **tabs**, so that the screen does not stretch on endlessly.
+- You see the layout on every record page, create page and edit page. Each form has its own layout. See [Forms](/docs/en/opero/05-rekordy/formularze).
+- Administrators arrange it on the form page: **Manage** → **Configuration** → **Custom Modules** → module → object → **Forms** tab → form (`/manage/<orgId>/dynamic-modules/<module>/objects/<object>/forms/<formId>`). On a record page, **Edit this layout** in the admin bar opens the same editor.
 
-## Tables of related items
+## Regions
 
-The form may contain tables: offer line items, settlement rows, related documents. Depending on the administrator's settings, you can add new rows in them, pin existing records, or only view them. If there is no add button, this is not a fault but a design decision.
+A layout has two regions:
 
-## Elements that are not fields
+| Region | Where it appears |
+| --- | --- |
+| **Main** | The body of the record page. |
+| **Sidebar** | The **General** tab of the side panel, between the workflow section and the details. See [The side panel](/docs/en/opero/05-rekordy/panel-boczny). |
 
-Besides fields, the form may also contain:
+The side panel's **Files** and **Comments** tabs are not part of the layout; they are on every record.
 
-- **divider lines**, organizing long sections,
-- **buttons** that start an action, for example generating a document,
-- **lists and summaries** showing data related to the record,
-- **information blocks** with an instruction or a warning prepared by the administrator.
+## Structure
 
-## Reasons a form changes during work
+| Part | What it does |
+| --- | --- |
+| **Card** | A titled section that groups fields, for example "Parties" and "Terms". |
+| **Columns** | Puts fields or cards side by side. |
+| **Tabs** | Splits long content into tabs inside the page. |
+| **Separator** | A dividing line. |
+| Fields | The object's fields. A field can have its own label, placeholder and help text, and can be required, read-only or shown without its label. |
 
-Two things make the same form look different at different moments.
+Besides fields, a layout can hold headings, custom blocks, lists, reports, calendars, buttons and a comments block. See [Extra elements on the form](/docs/en/opero/05-rekordy/komponenty-ukladu).
 
-- **Mode.** Creating a record looks one way, viewing another, and editing yet another. Some sections deliberately appear only after saving.
-- **Conditions.** A section or a field may be shown depending on the value of another field. Changing the kind of matter can reveal or hide a whole section.
+## Relation tables
 
-> **Example.** On a contract form the Contract termination section appears only after you mark that the contract is being terminated. Before that, no one sees it, because there is nothing to fill in.
+A subordinate object or a relation shows as a table of rows on the form, for example the line items of a contract. Per form, the administrator decides what you can do in it:
 
-## Reporting remarks about a form
+| Option | What you can do |
+| --- | --- |
+| **Allow creating** | Add new rows. |
+| **Allow adding existing** | Attach records that already exist. |
+| **Allow removing** | Remove rows. |
 
-A form's layout is configuration, not code. Moving a field higher, adding a section, or hiding rarely used information in a tab is a change of a few minutes. If you scroll the screen every day looking for one field, report it to the administrator instead of getting used to it.
+Without these options the table is read-only. See [Subordinate objects](/docs/en/opero/05-rekordy/obiekty-podrzedne) and [Related records](/docs/en/opero/05-rekordy/powiazane-rekordy).
+
+## Why the same form looks different
+
+- **Mode.** A block limited with **Show in modes** shows only on the create, view or edit page it is set for. A list block on a create page shows "Save the record first to see this list."
+- **Availability.** A block with an **Availability** condition shows only when the condition holds when the page loads: on saved values, the workflow stage or your roles. Changing a field while you edit does not reveal it until the page is loaded again.
+- **Form scripts.** A form script can show, hide or lock fields while you type.
+
+## How a change reaches you
+
+An administrator edits a draft of the layout; drafts save by themselves. Nothing changes on record pages until the administrator presses **Publish** ("The published version replaces the current one for everyone using this layout."). From then on, everyone using the form sees the new layout.
+
+The editor has the block palette on the left, a toolbar with the region selector (**Main** or **Sidebar**), the preview mode (**Edit/Create** or **View**), screen-size previews, **Undo**, **Redo**, **Version history** and **Form scripts**, and the properties of the selected block on the right.
+
+![The form layout editor: block palette on the left, canvas with the toolbar in the middle, form settings on the right](/docs/_assets/opero/05-rekordy/layout-editor.en.webp)
+
+## Related
+
+- [Extra elements on the form](/docs/en/opero/05-rekordy/komponenty-ukladu)
+- [The side panel](/docs/en/opero/05-rekordy/panel-boczny)
+- [Forms](/docs/en/opero/05-rekordy/formularze)
+- [Subordinate objects](/docs/en/opero/05-rekordy/obiekty-podrzedne)
+- [Related records](/docs/en/opero/05-rekordy/powiazane-rekordy)
+- [Scripts and code](/docs/en/opero/07-automatyzacja/skrypty-wlasne)
+- [Drafts and publishing](/docs/en/opero/11-konto-i-dostep/wersje-robocze-i-publikacja)

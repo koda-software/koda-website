@@ -1,24 +1,47 @@
 ---
 title: "Custom modules"
-description: "Moduł to obszar systemu zbudowany dla firmy. Grupuje listy, które należą do jednego tematu, na przykład kadr, sprzedaży albo reklamacji."
+description: "Custom modules group the objects your organization defined for its own work; how they relate to built-in modules and why a module can be missing in a company."
 ---
 
-## What a module is
+Opero is made of modules. Some are built into Opero; the others are **custom modules** that your organization defines for its own work, such as HR, complaints or projects. This page explains how a custom module reaches your screen and why it can be missing in a company.
 
-Opero is made of modules. Some of them are built in and work similarly at every client: contractors, sales invoices, cost invoices, the service catalog, reports. The rest are **custom modules**, built for the company. They are where the lists live that are named the way they are spoken of in the organization's work: service tickets, leave requests, projects, complaints.
+## Built-in and custom modules
 
-A module is not a screen in itself. It is a drawer in which the objects of a single topic lie. In the menu you usually see not the module, but the individual lists from it, grouped into a folder.
+| Kind | Examples | Who defines it |
+| --- | --- | --- |
+| Built-in modules | **Contractors**, **Accounting** (sales and cost invoices, service catalog, KSeF), **Budgeting**, **Reporting**, **E-mail client**, **Helpdesk**, **Portal**, **Timesheet**, **Reservations**, **Documents** | Opero. Their screens work the same way in every organization. |
+| Custom modules | HR, Complaints, Contracts | Your organization's administrator, in Manage. |
 
-> **Example.** The HR module contains the Employees list and the Leave requests list. In the menu these are two entries; to the system they are one coherent area that can be enabled or disabled as a whole in a given company.
+A custom module is a container for **objects**: each object is one kind of record with its own fields, for example Employee and Leave request in an HR module. See [Custom objects](/docs/en/opero/04-listy-rekordow/obiekty-wlasne).
 
-## Reasons for limited module visibility
+## How a custom module reaches your screen
 
-A module is shared separately with each company in the organization. If you work across several companies, after switching the company some areas may disappear or appear. This is not a fault, but a deliberate decision: a trading company does not need a production module.
+A custom module is never a screen of its own and does not appear in the menu by itself. Its records reach you through pages:
 
-The second limitation is permissions. Even in a shared module you will see only the lists and records you have a right to.
+1. The administrator defines the module and its objects in **Manage** → **Configuration** → **Data** → **Custom Modules**.
+2. A **List** in **Manage** → **Configuration** → **Interface** → **Lists** shows records of an object.
+3. The list is placed as a block on a **page**, and the page is added to the **menu**.
 
-## Consequences for the user
+So in your menu you see pages such as "Employees" or "Leave requests", grouped in folders when the administrator chose to. Records of custom objects are also found by the search in the top bar, as results with the object's name as their type.
 
-- A new area of work does not require a new program. It arises as a module in the same system, with the same sign-in, the same permissions, and the same search.
-- Data from different modules can be linked: a record from one module may point to a record from another, for example a service ticket to a contract.
-- If an area is missing or badly divided, that is a matter to report to the instance administrator, not a subject for an IT project.
+## Why a module can be missing
+
+- **Not available in the company.** The administrator decides in which companies a module is available (**Manage access** → **All companies** or **Selected companies**). Each object follows its module (**Same as module**) unless set otherwise. When you switch to a company where the module is not available, its areas disappear.
+- **Permissions.** Within an available module you see only the records your role allows.
+- **The Objects module.** Custom modules need the Opero module **Objects** to be available in your organization.
+
+## What this means for you
+
+- A new area of work does not need a new program: it is a module in the same Opero, with the same sign-in, permissions and search.
+- Records from different modules can be linked: a record of one object can point to a record of another, for example a service ticket to a contract. See [Relation fields](/docs/en/opero/05-rekordy/pola-referencyjne).
+- When an area is missing or badly divided, it is a configuration change in Manage, not an IT project.
+
+## Related
+
+- [Custom menu](/docs/en/opero/03-poruszanie-sie-po-systemie/menu-wlasne)
+- [Custom pages](/docs/en/opero/03-poruszanie-sie-po-systemie/strony-wlasne)
+- [Custom objects](/docs/en/opero/04-listy-rekordow/obiekty-wlasne)
+- [Record list](/docs/en/opero/04-listy-rekordow/lista-rekordow)
+- [Relation fields](/docs/en/opero/05-rekordy/pola-referencyjne)
+- [Contractors](/docs/en/opero/09-moduly-gotowe/kontrahenci)
+- [Working across companies](/docs/en/opero/11-konto-i-dostep/wielofirmowosc)

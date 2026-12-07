@@ -1,34 +1,88 @@
 ---
 title: "Formularze"
-description: "Formularz decyduje o tym, które pola rekordu są widoczne i które podlegają zmianie. Ten sam rekord bywa pokazany inaczej przy zakładaniu, przy podglądzie i w edycji."
+description: "Co decyduje formularz obiektu: które rekordy możesz tworzyć, oglądać i edytować, z jakimi polami, oraz formularze publiczne."
 ---
 
-## Formularz jako widok rekordu
+Formularz to sposób, w jaki rekordy obiektu są pokazywane i wypełniane. Decyduje, czy możesz utworzyć, obejrzeć albo edytować rekord, oraz które pola i bloki widzisz. Ta strona opisuje typy formularza, wybór formularza, powody ukrycia albo zablokowania pól i formularze publiczne.
 
-Rekord jest zbiorem informacji, ale nie każdą trzeba widzieć w każdej chwili. Przy zakładaniu sprawy potrzebujesz kilku pól, przy podglądzie całości, a przy edycji tylko tego, co wolno zmienić. Za to odpowiada **formularz**: sposób pokazania rekordu, przygotowany przez administratora.
+## Gdzie to znaleźć [#where-to-find-it]
 
-## Trzy sytuacje, trzy widoki
+- Na stronie rekordu pracujesz w formularzu; jego nazwa jest w panelu bocznym w **Szczegóły** → **Formularz**. Gdy masz dostęp do więcej niż jednego formularza, na stronie rekordu pojawia się wybór **Formularz**.
+- Formularz publiczny otwiera się pod adresem `/forms/<token>`, bez logowania.
+- Administratorzy zarządzają formularzami w **Zarządzanie** → **Konfiguracja** → **Moduły własne** → moduł → obiekt → zakładka **Formularze** (`/manage/<idOrganizacji>/dynamic-modules/<moduł>/objects/<obiekt>`). Otwarcie zakładki wymaga uprawnienia organizacji `org.customModules.read`, zmiana formularza `org.customModules.update`.
 
-| Kiedy | Co zwykle widzisz |
+## Typy formularza [#form-types]
+
+Każdy formularz ma **Obsługiwane typy**: **Podgląd**, **Edycja** i **Tworzenie**. Formularz ma jeden układ, który obsługuje wszystkie typy formularza. To ten sam układ pól we wszystkich trzech; administrator może ograniczyć dowolny blok do niektórych typów opcją **Pokaż w trybach**, na przykład listę powiązanych rekordów widoczną w Podglądzie i Edycji, ale nie w Tworzeniu.
+
+![Panel ustawień formularza z polami Nazwa, Obsługiwane typy, Aktywny i Publiczny](/docs/_assets/opero/05-rekordy/form-settings.pl.webp)
+
+| Typ | Do czego służy |
 | --- | --- |
-| Zakładanie rekordu | pola niezbędne na starcie, bez tych wypełnianych później w procesie |
-| Podgląd | całość informacji, bez możliwości edycji |
-| Edycja | pola, które wolno zmieniać na obecnym etapie sprawy |
+| **Podgląd** | Strona podglądu rekordu `…/<idRekordu>`. |
+| **Edycja** | Strona edycji `…/<idRekordu>/edit`. |
+| **Tworzenie** | Strona tworzenia `…/new`. |
 
-Nie jest to ten sam ekran z zablokowanymi polami: to trzy odrębne widoki, każdy przygotowany osobno. Dlatego bywa, że pole widoczne przy podglądzie nie pojawia się przy zakładaniu.
+## Który formularz dostajesz [#which-form-you-get]
 
-## Przyczyny różnic w zakresie widoczności
+Obiekt może mieć kilka formularzy. Dostęp ustawia się osobno dla każdego formularza i typu: **Wszyscy członkowie firmy** albo **Wybrane role i osoby**.
 
-Obiekt może mieć więcej niż jeden formularz, a różne role dostają różne. Przykład typowy dla kadr: pracownik widzi swój wniosek w wersji uproszczonej, a osoba z działu kadr w wersji pełnej, razem z polami rozliczeniowymi.
+- Gdy dla danego typu możesz używać jednego formularza, Opero go używa.
+- Gdy możesz używać kilku, strona rekordu pokazuje wybór **Formularz**. Twój wybór zostaje w adresie jako `?formId=`.
+- **Domyślne formularze** obiektu wskazują po jednym formularzu dla każdego typu, używanym, gdy nic innego nie wybrano. Formularz domyślny nie daje dostępu.
+- **Tryb domyślny** obiektu, **Podgląd** albo **Edycja**, decyduje, czy rekord otwiera się na stronie podglądu, czy od razu na stronie edycji.
 
-Poza tym część pól bywa ukrywana zależnie od wartości innych pól. Wybór rodzaju sprawy potrafi odsłonić sekcję, która wcześniej nie miała sensu.
+Gdy nie masz dostępu do żadnego formularza, rekord pokazuje **Formularz jest niedostępny** albo „Nie ma formularza, którym można otworzyć ten rekord. Administrator może go utworzyć na obiekcie.”
 
-> **Przykład.** Na formularzu zgłoszenia pole Numer gwarancji pojawia się dopiero po zaznaczeniu, że zgłoszenie dotyczy sprzętu na gwarancji. Wcześniej nie ma go na ekranie, bo byłoby tylko szumem.
+## Dlaczego pole jest ukryte [#why-a-field-is-hidden]
 
-## Pola zablokowane
+| Mechanizm | Kiedy działa | Z czego może korzystać |
+| --- | --- | --- |
+| **Pokaż w trybach** na bloku | Zawsze | Typ strony: Tworzenie, Podgląd albo Edycja. |
+| Warunek **Dostępność** na bloku | Przy wczytaniu strony, na serwerze. Ukryty blok nigdy nie trafia do przeglądarki. Zmiana pola podczas edycji nie pokazuje ani nie ukrywa bloku, dopóki strona nie zostanie wczytana ponownie. | Zapisane wartości rekordu, etap procesu, twoje role. |
+| Skrypt formularza | Podczas wpisywania | Dowolna logika skryptu, także wartości, które właśnie wpisujesz. |
 
-Pole tylko do odczytu ma zwykle jeden z trzech powodów: liczy je automat, nadał je system albo etap procesu nie pozwala go zmieniać. Jeżeli musisz zmienić taką wartość, drogą jest przejście procesu albo zgłoszenie do administratora, a nie obejście przez inne pole.
+Pole, którego w ogóle nie ma na formularzu, nadal należy do rekordu. Pola dodane do obiektu później nie trafiają same do istniejących formularzy.
 
-## Formularze publiczne
+## Dlaczego pole jest zablokowane [#why-a-field-is-locked]
 
-Część formularzy jest udostępniana na zewnątrz, pod własnym adresem. Wypełnia je klient albo kontrahent bez konta w systemie, a z wysłanego formularza powstaje rekord w odpowiednim liście. Opisuje je osobny rozdział.
+- Układ oznacza pole jako **Tylko do odczytu**.
+- Pole to kod generowany z ustawieniem **Tylko do odczytu po utworzeniu**.
+- Skrypt formularza ustawia pole jako tylko do odczytu.
+- Etap procesu jest tylko do odczytu, co blokuje cały rekord.
+
+Zobacz [Tworzenie i edycja rekordu](/docs/pl/opero/05-rekordy/tworzenie-i-edycja-rekordu#fields-you-cannot-change).
+
+## Formularze publiczne [#public-forms]
+
+Formularz oznaczony jako **Publiczny** można otworzyć bez logowania. Formularze publiczne służą tylko do tworzenia rekordów.
+
+<Steps>
+<Step>
+Administrator kopiuje link formularza poleceniem ⋯ → **Kopiuj publiczny URL** i go udostępnia. Link ma postać `/forms/<token>`.
+</Step>
+<Step>
+Osoba odwiedzająca wypełnia pola i naciska **Wyślij**.
+</Step>
+<Step>
+Osoba odwiedzająca widzi „Dziękujemy! Twoje zgłoszenie zostało przyjęte.” albo własną wiadomość formularza, albo zostaje przekierowana na adres przekierowania formularza.
+</Step>
+</Steps>
+
+Rekord powstaje w firmie wybranej w polu **Firma dla zgłoszeń** (**Firma domyślna**, chyba że administrator wybierze inną). Gdy formularza nie można użyć, strona pokazuje **Ten formularz jest niedostępny** albo **Formularz nie znaleziony** („Ten formularz jest niedostępny lub został usunięty.”). Obiekty dokumentów nie mogą mieć formularzy publicznych, a formularz publiczny nie może zawierać tabel relacji.
+
+Użytkownicy portalu mają dostęp do formularza tylko przez dostęp portalu formularza, oprócz dostępu portalu obiektu.
+
+## Dla administratorów [#for-administrators]
+
+Strona formularza zawiera ustawienia formularza (**Nazwa**, **Obsługiwane typy**, **Aktywny**, **Publiczny**, **Tytuł formularza**, **Opis**) i edytor jego układu. Menu ⋯ formularza ma **Zarządzaj dostępem**, **Diagnostyka dostępu**, **Kopiuj publiczny URL** i **Usuń**. Menu ⋯ obiektu ma **Domyślne formularze**. Rozmieszczanie pól i bloków opisuje [Układ formularza](/docs/pl/opero/05-rekordy/uklady-formularzy).
+
+## Powiązane [#related]
+
+- [Strona rekordu](/docs/pl/opero/05-rekordy/formularz-rekordu)
+- [Układ formularza](/docs/pl/opero/05-rekordy/uklady-formularzy)
+- [Tworzenie i edycja rekordu](/docs/pl/opero/05-rekordy/tworzenie-i-edycja-rekordu)
+- [Obiekty z pojedynczym rekordem](/docs/pl/opero/05-rekordy/obiekty-singletonowe)
+- [Skrypty i kod](/docs/pl/opero/07-automatyzacja/skrypty-wlasne)
+- [Role i uprawnienia](/docs/pl/opero/11-konto-i-dostep/role-i-uprawnienia)
+- [Obiekty własne](/docs/pl/opero/04-listy-rekordow/obiekty-wlasne)

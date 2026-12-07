@@ -1,64 +1,81 @@
 ---
 title: "Role i uprawnienia"
-description: "Zakres widocznych obszarów systemu, znaczenie roli użytkownika, skąd biorą się różnice między współpracownikami i jak poprosić o dostęp, żeby prośba trafiła od razu we właściwe miejsce."
+description: "Role organizacji i role firmowe, role wbudowane, dlaczego dwie osoby widzą różne ekrany i jak poprosić o dostęp."
 ---
 
-## Zróżnicowanie zakresu widoczności
+Opero pokazuje ci tylko to, na co pozwalają twoje role. Ta strona wyjaśnia dwa rodzaje ról, role, z którymi startuje każda organizacja, dlaczego ekran współpracownika może wyglądać inaczej niż twój i jak poprosić o dostęp.
 
-Opero udostępnia tylko te obszary, do których masz dostęp. To nie jest usterka ani przypadek: system celowo ogranicza widok, żeby każdy pracował na swoich danych i nie przeglądał danych spoza swojego zakresu.
+## Gdzie to znaleźć [#where-to-find-it]
 
-W praktyce oznacza to, że **ekran kolegi z innego działu może wyglądać zupełnie inaczej**. Inne pozycje w menu, inne listy, czasem inne przyciski na tej samej karcie. Zanim uznasz, że coś jest zepsute, sprawdź, czy przyczyną nie jest zakres dostępu.
+- Administratorzy zarządzają rolami w **Zarządzanie** → **Organizacja** → **Role** (`/manage/<orgId>/roles`). Pozycja jest widoczna z uprawnieniem `org.roles.read` albo `org.companies.read`; zmiana ról firmowych wymaga `org.companies.update`.
+- Twoje role przypisuje się na stronie członka: **Zarządzanie** → **Organizacja** → **Członkowie** → osoba → **Dostęp** (`/manage/<orgId>/members/<id>/access`) albo dla jednej firmy w **Zarządzanie** → **Organizacja** → **Firmy** → firma → **Członkowie**.
 
-## Rola mówi, co możesz robić
+## Dwa rodzaje ról [#two-kinds-of-roles]
 
-Uprawnienia wynikają z **roli**, którą nadał administrator. Rola nie jest opisem stanowiska, tylko zakresem tego, co wolno w systemie. Nazwy bywają dostosowane do firmy, ale sens jest zwykle zbliżony.
+| Rodzaj | Zakładka na ekranie **Role** | Czego dotyczy |
+| --- | --- | --- |
+| Rola organizacji | **Role organizacji** | Konfiguracji systemu: firm, członków, ról, obiektów, formularzy, procesów, reguł i pozostałych ekranów Zarządzania. |
+| Rola firmowa | **Role firmowe** | Pracy w jednej firmie: kontrahentów, faktur, plików, komentarzy, helpdesku i pozostałych danych biznesowych. Członek dostaje role firmowe osobno w każdej firmie („Role w \{company\}”). |
 
-| Rola | Co zwykle oznacza |
-| --- | --- |
-| Właściciel | pełen dostęp, łącznie ze sprawami organizacji |
-| Administrator | zarządza konfiguracją i dostępami innych |
-| Kierownik | szerszy wgląd i akceptacje w swoim obszarze |
-| Pracownik | codzienna praca na danych, do których został dopuszczony |
-| Podgląd | odczyt bez możliwości zmiany |
+Jak mówi formularz roli: „Uprawnienia organizacji służą do konfiguracji systemu. Pracę na rekordach daje rola w firmie i dostęp do formularzy obiektu.”
 
-Jedna osoba może mieć **różny zakres na różnych poziomach**: inny w całej organizacji, a inny w konkretnej firmie. Dlatego zdarza się, że w jednej firmie coś zmieniasz, a w drugiej tylko oglądasz. To jest zamierzone, a nie niekonsekwencja systemu.
+![Ekran Role na zakładce Role organizacji](/docs/_assets/opero/11-konto-i-dostep/roles-organization.pl.webp)
 
-> **Rola to nie to samo co przypisanie zadania.** Rola mówi, co wolno robić w systemie. Przypisanie w procesie mówi, że konkretna sprawa czeka na użytkownika. Możesz mieć szerokie uprawnienia i zero zadań, albo odwrotnie: wąski dostęp i zadanie do wykonania.
+## Role wbudowane [#built-in-roles]
 
-## Trzy powody, dla których czegoś nie widzisz
+Nowa organizacja startuje z tymi rolami. Administratorzy mogą edytować wszystkie poza **Owner**, zmieniać ich nazwy i tworzyć własne.
 
-Gdy szukasz obszaru, o którym była mowa, a go nie ma, przyczyna zwykle jest jedną z trzech.
+| Rola | Rola organizacji | Rola firmowa |
+| --- | --- | --- |
+| Owner | Wszystkie uprawnienia, chroniona | Wszystkie uprawnienia, chroniona |
+| Administrator | Wszystkie uprawnienia organizacji | Wszystkie uprawnienia firmy |
+| Accountant | – | Faktury, płatności, powiązania z budżetem i kursy walut |
+| Member | Odczyt firm | Codzienna praca: kontrahenci, pliki, komentarze, budżety, poczta, zakładanie zgłoszeń helpdesk |
+| Viewer | Odczyt ustawień, firm i członków | Odczyt danych firmy |
 
-1. **Nie masz uprawnień do tych danych.** Najczęstszy powód. Obszar istnieje, ale nie dla danej roli.
-2. **Jesteś w innej firmie.** Dane należą do konkretnej firmy. Przełącz kontekst firmy i sprawdź jeszcze raz.
-3. **Ten obszar nie jest udostępniony danej firmie.** Moduł może działać w jednej firmie, a w drugiej nie być włączony.
+„Role chronione są zarządzane przez system i nie można ich edytować tutaj.” Nazwy ról są zapisywane tak, jak je wpisano, dlatego role wbudowane mają w polskim interfejsie nazwy angielskie.
 
-> **Przykład.** „U mnie nie ma listy umów, a Marek go ma." Trzy pytania po kolei: czy jesteśmy w tej samej firmie, czy mamy tę samą rolę, czy moduł jest włączony w obu firmach. Jedno z nich niemal zawsze tłumaczy różnicę.
+![Zakładka Role firmowe z rolami wbudowanymi i rolą własną](/docs/_assets/opero/11-konto-i-dostep/roles-company.pl.webp)
 
-## Ukrycie a brak dostępu
+Tabela **Role** pokazuje kolumny **Rola**, klucz roli, **Uprawnienia** (**Wszystkie uprawnienia** dla roli Owner), **Firmy** (tylko role firmowe), **Przypisania** oraz **Status**, który oznacza role chronione. Filtr **Chroniona** pokazuje tylko role chronione albo tylko edytowalne.
 
-Warto znać tę różnicę, bo oszczędza nieporozumień. **Menu porządkuje pracę, ale nie jest zabezpieczeniem.** Jeżeli jakiejś pozycji nie ma w menu, nie znaczy to automatycznie, że dane są przed Tobą zamknięte, a jeżeli pozycja jest widoczna, nie znaczy to, że wejdziesz do wszystkiego, co za nią stoi.
+## Co decyduje o tym, co widzisz [#what-decides-what-you-see]
 
-O zakresie widocznych danych, decydują uprawnienia, a nie układ menu.
+O tym, czy coś otworzysz, decydują razem trzy rzeczy:
 
-## Wniosek o dostęp
+1. **Twoja rola firmowa w aktywnej firmie.** Role są przypisane do firm, więc w jednej firmie możesz edytować, a w innej tylko czytać. Sprawdź w przełączniku firm, która firma jest aktywna; zobacz [Praca w wielu firmach](/docs/pl/opero/11-konto-i-dostep/wielofirmowosc).
+2. **Twoja rola organizacji**, w przypadku ekranów Zarządzania.
+3. **To, czy zasób jest dostępny w tej firmie i czy należysz do jego odbiorców.** Moduły własne, procesy, reguły, strony, menu i inne elementy konfiguracji włącza się dla firm osobno, a każdy można ograniczyć do wybranych ról lub osób (**Zarządzaj dostępem** w **Zarządzanie** → **Organizacja** → **Firmy** → firma → **Zasoby**).
 
-Prośba o dostęp rozwiązuje się w minutę, gdy zawiera konkret, i ciągnie się dniami, gdy jest ogólna. Napisz administratorowi trzy rzeczy:
+Akceptowanie nie jest uprawnieniem. Akceptacja to zadanie w procesie przypisane tobie albo twojej roli; zobacz [Przypisania i akceptacje](/docs/pl/opero/06-procesy-i-zadania/przypisania-i-akceptacje).
 
-- **Do czego** potrzebujesz dostępu: nazwa obszaru albo konkretny rekord.
-- **W której firmie**, jeżeli pracujecie na kilku.
-- **W jakim celu**, czyli co masz zrobić: tylko podejrzeć, wprowadzać dane, czy akceptować.
+Menu nie nadaje ani nie blokuje dostępu. Układa je administrator; zobacz [Menu własne](/docs/pl/opero/03-poruszanie-sie-po-systemie/menu-wlasne).
 
-Ostatni punkt jest ważniejszy, niż się wydaje. Dostęp do odczytu i dostęp do zmiany to dwie różne decyzje, a administrator woli nadać dokładnie tyle, ile trzeba.
+## Prośba o dostęp [#ask-for-access]
 
-> **Przykład.** Zamiast „daj mi dostęp do projektów" napisz „potrzebuję podglądu projektów w firmie Handel, żeby sprawdzać terminy dla klientów, których obsługuję". Druga wersja załatwia sprawę bez dopytywania.
+Napisz do administratora trzy rzeczy:
 
-## Zapis działań użytkownika
+- **Czego** potrzebujesz: ekranu, modułu albo numeru rekordu.
+- **W której firmie.**
+- **Co masz tam robić**: czytać, tworzyć, zmieniać czy usuwać. To osobne uprawnienia (formularz roli wymienia je jako Odczyt, Tworzenie, Edycja, Usuwanie i kolejne), więc administrator nada tylko to, czego potrzebujesz.
 
-Działania użytkownika zostają w systemie: przy rekordzie widać, kto go utworzył i kto zmieniał. To normalny element pracy zespołowej, a nie kontrola. Dzięki temu przy pytaniu „skąd ta zmiana" odpowiedź jest w historii rekordu, a nie w domysłach.
+> **Przykład.** Nie „daj mi dostęp do umów”, ale: „W Fundacji A potrzebuję czytać i edytować umowy w module DOCS-TEST Umowy, żeby aktualizować daty ich zakończenia”.
 
-Jeżeli zobaczysz zmianę wykonaną przez system albo automat, to znaczy, że zadziałała reguła albo integracja. Też jest opisana w historii.
+## Co ustawia administrator [#what-an-administrator-sets-up]
 
-## Powiązane
+- **Utwórz** na ekranie **Role** otwiera **Nowa rola**: nazwa, **Ikona**, **Kolor** i **Uprawnienia**, pogrupowane według zasobów. Rola firmowa ma też **Firmy**: „Wybierz firmy, w których można przypisać tę rolę.” Zaznaczenie uprawnienia do zapisu wymaga najpierw odczytu („Najpierw wybierz odczyt.”).
+- **Edytuj rolę** i **Usuń rolę** są w każdym wierszu. Usunięcie roli, która ma jeszcze przypisania lub oczekujące zaproszenia, może zostać odrzucone.
+- Administrator może nadać tylko role, których uprawnienia sam ma, a rolę **Owner** może nadać tylko właściciel organizacji. Każda organizacja i każda firma potrzebuje co najmniej jednego właściciela.
+- Rozszerzenia dodają uprawnienia, które administrator nadaje rolom firmowym; zobacz [Działanie zainstalowanego rozszerzenia](/docs/pl/extensions/after-install).
 
-Wielofirmowość opisuje przełączanie kontekstu firmy. Historia zmian opisuje zapis autorstwa zmian. Menu opisuje układ pozycji, który porządkuje pracę. Przypisania i akceptacje opisują zadania kierowane do konkretnych osób.
+## Kto co zrobił [#who-did-what]
+
+Każdy rekord zapisuje, kto go utworzył i zmienił, także zmiany wprowadzone przez reguły i integracje. Zobacz [Historia zmian rekordu](/docs/pl/opero/05-rekordy/historia-zmian).
+
+## Powiązane [#related]
+
+- [Konto użytkownika i profil](/docs/pl/opero/11-konto-i-dostep/uzytkownicy-i-konta)
+- [Praca w wielu firmach](/docs/pl/opero/11-konto-i-dostep/wielofirmowosc)
+- [Menu własne](/docs/pl/opero/03-poruszanie-sie-po-systemie/menu-wlasne)
+- [Przypisania i akceptacje](/docs/pl/opero/06-procesy-i-zadania/przypisania-i-akceptacje)
+- [Historia zmian rekordu](/docs/pl/opero/05-rekordy/historia-zmian)

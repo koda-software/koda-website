@@ -1,34 +1,73 @@
 ---
-title: "Starting a process"
-description: "Jak rozpocząć sprawę prowadzoną procesem, co dzieje się w chwili startu i dlaczego czasem trzeba wskazać osobę, do której trafi pierwsze zadanie."
+title: "Starting a workflow"
+description: "How a workflow starts on a record: automatically on create, from the create form, from the record's side panel or from the board, and who gets the first task."
 ---
 
-## Starting a matter
+A workflow runs on a record only after it starts. This page covers the four ways it starts and what happens at that moment.
 
-A matter run by a process begins its course the moment you start it. Usually this happens together with creating the record: you create a request, a ticket, or a contract, and the process starts from the first stage.
+## Where to find it
 
-From that moment the record has a current stage and transition buttons. What was previously an ordinary form becomes a matter with a course.
+| Where | Address | When it is offered |
+| --- | --- | --- |
+| The create form, field **Workflow** | `/dashboard/<company>/custom/<module>/<object>/new` | The object has a published workflow that is not required on create. |
+| The record's side panel, **General** → **Workflow** → **Startable workflows** | The record page or dialog | No workflow runs on the record yet. |
+| The **Not started** column of a [Board](/docs/en/opero/06-procesy-i-zadania/tablica-kanban) | A page with a list block | **Show not started** is on in **Display**. |
 
-## The course of starting a process
+A workflow is offered only in the companies it is shared with.
 
-- The matter stands at the **initial stage**.
-- At this stage the **first task** arises.
-- The task goes to the right person or to a pool from which someone will take it.
+## How a workflow starts
 
-Who gets the first task depends on how the process was built. Sometimes it is a person set in advance, sometimes you as the person starting it, and sometimes that person must be **indicated at the start**.
+The workflow setting **Required on create**, chosen by the administrator in [Set up a workflow](/docs/en/opero/06-procesy-i-zadania/projektowanie-procesu), decides which way applies.
 
-> **Example.** You create a leave request. The process starts, the request stands at the To approve stage, and the approval task goes to the supervisor, because that is how the first stage was set.
+| Setting | What happens |
+| --- | --- |
+| **Required on create** on | The record cannot be created without the workflow. It starts on its own when you save the new record. When several workflows are required, the create form asks you to pick one (**Select required workflow**); without a choice you see "Select a workflow before creating this record." |
+| **Required on create** off | The workflow starts only when someone picks it: in the create form, later on the record, or on the board. |
 
-## Indicating a person at a transition
+A rule can also start a workflow on a record with the step **Start workflow**; see [Rule steps](/docs/en/opero/07-automatyzacja/akcje).
 
-If the process requires indicating a person, at the start you will see a choice field: whom to pass the matter on to. This is not a formality. The person you indicate will get the task, and the next move depends on them.
+## Start it from the create form
 
-Choose deliberately and from the list the system offers. The list is narrowed to the people who at the given stage have the right to get a task.
+<Steps>
+<Step>
+### Open the create form
 
-## Conditions before starting
+Start creating a record of the object, for example from a list on a page.
+</Step>
+<Step>
+### Choose the workflow
 
-Some processes ensure that certain fields are filled in before a matter moves on. If a transition will not perform, read the reason the system shows: usually one field is missing or a condition is not met. Complete it and try again.
+In **Workflow**, pick it from **Select workflow**, or leave **No workflow**.
+</Step>
+<Step>
+### Save the record
 
-## Changes not reversible through editing
+The record is created and enters the workflow's starting stage.
+</Step>
+</Steps>
 
-Once a matter has started, do not change its course by moving fields by hand. The move happens **only through transitions**. If a matter went the wrong way, use a transition that turns it back, if one exists, or report it to the administrator.
+## Start it on an existing record
+
+- **Side panel:** in **General** → **Workflow** the record shows **Not started**. Pick the workflow under **Startable workflows**.
+- **Board:** in the **Not started** column, use **Start workflow** on the card.
+
+You see "Workflow started." When it fails, you see "Failed to start workflow." with the reason.
+
+## What happens at the start
+
+- The record enters the **Starting stage** and its first task opens, titled with the stage's task title.
+- The starting stage's **Assigned on arrival** setting decides who gets the task: fixed people or roles, the **Starting user** (you), a member picked automatically from a role, or nobody.
+- You do not choose the first assignee when starting. A choice of person appears only later, on a transition set to let you choose the next assignee; see [Assignments and approvals](/docs/en/opero/06-procesy-i-zadania/przypisania-i-akceptacje).
+
+## Notes
+
+- A finished workflow starts again on the same record only when the administrator turned on **Allow running more than once per record**.
+- A transition can require fields or conditions. Until they are met, it stays disabled with the reason; see [Workflows: introduction](/docs/en/opero/06-procesy-i-zadania/procesy-wprowadzenie#move-a-record-to-the-next-stage).
+
+## Related
+
+- [Workflows: introduction](/docs/en/opero/06-procesy-i-zadania/procesy-wprowadzenie)
+- [Assignments and approvals](/docs/en/opero/06-procesy-i-zadania/przypisania-i-akceptacje)
+- [Creating and editing a record](/docs/en/opero/05-rekordy/tworzenie-i-edycja-rekordu)
+- [Board of workflow stages](/docs/en/opero/06-procesy-i-zadania/tablica-kanban)
+- [Set up a workflow](/docs/en/opero/06-procesy-i-zadania/projektowanie-procesu)

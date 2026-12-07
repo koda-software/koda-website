@@ -1,48 +1,99 @@
 ---
 title: "User account and profile"
-description: "Zawartość profilu użytkownika, znaczenie danych kontaktowych dla zespołu, ustawienie języka pracy oraz czynności przed urlopem i przy zmianie stanowiska."
+description: "Sign in to Opero, set your language and time zone, protect your account with a second step, and manage notifications and connected apps."
 ---
 
-## The scope of profile data
+This page covers signing in to Opero and the **Account** pages, where you set your language and time zone, add a second sign-in step and choose your notifications. The last section shows what an administrator changes for you.
 
-A profile looks like a private matter, but in practice it is an **element of teamwork**. From it the system takes the data others see: at an assigned task, at a comment, at a record you created.
+## Where to find it
 
-Three things in the profile affect others more than it seems.
+- Open the user menu (your avatar, top right) and choose **Account**. The account pages open at `/dashboard/<company>/account`; the company sidebar is hidden there.
+- The section menu on the left lists **Account information**, **Security**, **Notifications** and **Connected apps**. **Back to dashboard** returns you to the company.
+- Every signed-in member has these pages.
 
-- **First and last name.** They appear everywhere the author is shown. An abbreviation or a nickname makes work harder for people looking for whom to talk to about a matter.
-- **E-mail address.** Notifications from the system go to it. An outdated address means you stop getting information about tasks.
-- **Phone.** It is sometimes the only way to reach you in an urgent matter.
+## Sign in
 
-## The working language
+<Steps>
+<Step>
+Open the sign-in page (`/login`), type your email and press **Continue**.
+</Step>
+<Step>
+Type your **Password** and press **Log in**. If your organization signs in through an identity provider, press **Continue with \{provider\}** instead.
+</Step>
+<Step>
+If you have a second step, confirm it: **Use your passkey**, a code from your authenticator app, a code by text message or a recovery code. **Try another way** switches the method. Tick **Remember this browser for \{days\} days** to skip the second step in this browser until then.
+</Step>
+</Steps>
 
-In the profile you set the language you work in. The change concerns the **interface**: the names of buttons, the menu, the system's messages.
+- **Forgot password?** opens `/forgot-password`. Type your email and press **Send reset link**.
+- If an administrator gave you a temporary password, Opero opens **Choose a new password** before you continue.
+- Without a second step, Opero offers **Add a second step to your sign-in** after you sign in. **Remind me in 2 weeks** postpones it. If your organization requires a second step, the screen reads **Turn on two-step verification** and cannot be skipped.
 
-It does not change the data entered by the team. A record described in Polish stays in Polish regardless of the language you set, unless someone has prepared a translation for it. This distinction is worth knowing, because it is sometimes a source of misunderstandings in international teams.
+### Accept an invitation
 
-## Account security
+An invitation email opens `/organization-invitations/<token>`. If you already have an Opero account, press **Accept and join \{organization\}**. If not, fill in **First name**, **Last name**, **Phone number** (some organizations require it) and your password, then press **Accept invitation**.
 
-An account in Opero gives access to the company's data, so treat it like access to company mail.
+## Account information and Edit account
 
-- **Do not share the account.** Working under someone else's account means the records' history attributes changes to the wrong person, and that spoils work for everyone.
-- **Enable extra sign-in confirmation**, if the organization uses it. It is a few seconds at sign-in and a real difference in an attempt to take over the account.
-- **Report a suspicious sign-in** to the administrator, instead of waiting for it to "sort itself out".
+**Account information** shows your name, email, phone, **User ID**, **Last login**, profile picture, language and time zone. Press **Edit account** to change them.
 
-> **An account is not a shared mailbox.** An account created "for the department" is the wrong solution: the system stops showing who actually made a change, and at the first dispute about data there is no way to reconstruct it.
+![The Edit account form with Language and Time zone](/docs/_assets/opero/11-konto-i-dostep/edit-account.en.webp)
 
-## A user's absence
+| Field | What it does |
+| --- | --- |
+| **First name**, **Last name** | Shown wherever you are the author or the assignee. |
+| **Profile picture** | **Upload photo** or **Remove photo**. Without a picture, Opero shows your initials. |
+| **Language** | The interface language: English or Polish. It does not change the language of records; see [Languages and content versions](/docs/en/opero/11-konto-i-dostep/jezyki-i-lokalizacja). |
+| **Time zone** | Used to show dates and times. **Follow this device (\{zone\})** takes it from your browser. It never changes which day or month a record counts in: that follows the company's time zone. |
 
-Leave or a longer absence require one action: **assigned tasks do not disappear**. They wait until you return, or they block a matter for someone else.
+The email cannot be changed on this form, and the phone number is changed through text-message verification in **Security**.
 
-Before a longer absence, review your tasks and arrange with your manager who will take them over. Reassigning a task is an ordinary operation, but someone has to know about it in advance.
+## Security
 
-> **Example.** A leave request awaits approval from a person who is themselves on leave. The matter stands until their return, because no one else has this task on their list. That is why a substitution is arranged before the trip.
+**Security** opens **Account security**. A banner at the top says either **Two-step verification is on** or **Only your password protects this account**.
 
-## A change of position or departure
+![Account security: the banner, and the Sign-in methods card with Sign-in address, Password and Second step](/docs/_assets/opero/11-konto-i-dostep/account-security.en.webp)
 
-When you change your scope of duties, permissions do not change automatically. Ask the administrator to adjust the access: it is usually a matter of adding one area and removing another.
+| Part | What you do there |
+| --- | --- |
+| **Sign-in methods** → **Sign-in address** | **Change address** sends a confirmation link to the new address. The address changes only when you confirm it, and you are then signed out everywhere. |
+| **Sign-in methods** → **Password** | **Change** sets a new password: 8 or more characters, with an uppercase letter, a number and a symbol. You are signed out here and sign in with the new one. |
+| **Sign-in methods** → **Second step** | **Add method** (or **Add**) opens **Add a sign-in method**: **Passkey**, **Authenticator app** or **Text message**. You can add more than one. |
+| **Recovery codes** | One-time codes for when no method works. You get them with your first method. The card shows "\{remaining\} of \{total\} codes left"; **Get new codes** cancels the old ones. |
+| **Remembered browsers** | Browsers that skip the second step until they expire. **Forget** removes one, **Forget all** removes all of them. |
 
-On leaving the company, the account is deactivated, but **the entries and history remain in the system**. This is normal and needed: documents must stay complete and the history consistent.
+Every member can add a second step. Your organization can also make it required; then you set one up at your next sign-in.
+
+If you think someone else used your account, change your password, press **Forget all** under **Remembered browsers**, and tell your administrator, who can sign you out everywhere (see [What an administrator changes](#what-an-administrator-changes)).
+
+## Notifications and connected apps
+
+- **Notifications** is a grid of notification types with an **In-app** and an **Email** column. You can turn off anything your organization allows, but not turn on what it has disabled; some notifications cannot be turned off. See [Notifications](/docs/en/opero/07-automatyzacja/powiadomienia-z-regul).
+- **Connected apps** lists apps that work in Opero on your behalf, such as AI assistants, with **Disconnect**.
+
+## Don't share an account
+
+Every change in a record's history carries the name of the account that made it. An account shared by several people makes the history useless, so each person needs their own account.
+
+## What an administrator changes
+
+These actions are on the administrator's side, in **Manage** → **Organization** → **Members** (`/manage/<orgId>/members`):
+
+- **Add user** invites people by email (up to 25 at once), with their language, organization roles and company access. When the installation allows it, the dialog also has **Create with password**, which creates the account with a temporary password instead of an invitation.
+- On a member's page, the **Access** tab changes roles and companies (**Edit roles**, **Add to company**, **Remove from company**). Roles do not change by themselves when your duties change; see [Roles and permissions](/docs/en/opero/11-konto-i-dostep/role-i-uprawnienia).
+- The **Security** tab sends a password reset email, sets a temporary password, resets two-step verification, forgets trusted browsers and signs the member out everywhere.
+- **Deactivate in \{organization\}** ends access at once and revokes the member's API tokens; roles and company access are kept for **Reactivate**. **Remove from \{organization\}** removes the membership; the Opero account stays. Before either, Opero lists the member's open tasks, running workflows and helpdesk tickets to reassign.
+
+![The Add user dialog with Invite by email selected](/docs/_assets/opero/11-konto-i-dostep/members-add-user.en.webp)
+
+Records and their history stay when a member is deactivated or removed.
+
+Opero has no substitution or out-of-office setting. Before a longer absence, reassign your tasks: the current assignee, or someone who can edit the stage, can reassign a task. See [My tasks](/docs/en/opero/06-procesy-i-zadania/moje-zadania).
 
 ## Related
 
-Roles and permissions describe the access scope granted by the administrator. My tasks describe the list of matters awaiting the user. Notifications describe messages sent to the address from the profile. Change history describes the record of authorship of changes.
+- [Roles and permissions](/docs/en/opero/11-konto-i-dostep/role-i-uprawnienia)
+- [Languages and content versions](/docs/en/opero/11-konto-i-dostep/jezyki-i-lokalizacja)
+- [My tasks](/docs/en/opero/06-procesy-i-zadania/moje-zadania)
+- [Assignments and approvals](/docs/en/opero/06-procesy-i-zadania/przypisania-i-akceptacje)
+- [Notifications](/docs/en/opero/07-automatyzacja/powiadomienia-z-regul)

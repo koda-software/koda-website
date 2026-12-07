@@ -3,7 +3,7 @@ title: Install an extension
 description: "Upload an extension package to Opero, review what it adds and what it can reach, install it and finish setting it up."
 ---
 
-This page takes an extension from a zip file to an installed extension that is ready to set up. You work on **Extensions** in the organization's administration, under **Integrations**.
+This page takes an extension from a zip file to an installed extension that is ready to set up. You work on **Manage** → **Integrations** → **Extensions** (`/manage/<orgId>/extensions`).
 
 ## Before you start
 
@@ -12,7 +12,7 @@ This page takes an extension from a zip file to an installed extension that is r
 | `org.extensions.create` | Uploading a private package and installing. |
 | `org.extensions.read` | Seeing the list, the review and an installed extension's page. |
 | The permissions to create what the package brings | Installing. The review lists them under **Needed to install**; the built-in administrator role holds them all. |
-| The modules the package needs | Installing. Most packages need Rules; a package with objects also needs Objects, one with queries the Queries module. |
+| The modules the package needs | Installing. **Needed to install** lists the modules this package needs: Rules for rule steps, Objects for objects, the Queries module for queries. |
 | The organization owner role | Installing a package that asks for access to data. |
 
 ## Where packages come from

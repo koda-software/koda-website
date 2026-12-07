@@ -1,24 +1,47 @@
 ---
 title: "Moduły własne"
-description: "Moduł to obszar systemu zbudowany dla firmy. Grupuje listy, które należą do jednego tematu, na przykład kadr, sprzedaży albo reklamacji."
+description: "Moduły własne grupują obiekty, które organizacja zdefiniowała do swojej pracy; jak mają się do modułów wbudowanych i dlaczego moduł może być niedostępny w firmie."
 ---
 
-## Definicja modułu
+Opero składa się z modułów. Część jest wbudowana w Opero; pozostałe to **moduły własne**, które organizacja definiuje do swojej pracy, na przykład kadry, reklamacje czy projekty. Ta strona wyjaśnia, jak moduł własny trafia na Twój ekran i dlaczego może go brakować w firmie.
 
-Opero składa się z modułów. Część z nich jest wbudowana i działa podobnie u każdego klienta: kontrahenci, faktury sprzedaży, faktury kosztowe, katalog usług, raporty. Reszta to **moduły własne**, zbudowane pod firmę. To w nich mieszkają listy, które nazywają się tak, jak mówi się o nich w pracy organizacji: zgłoszenia serwisowe, wnioski urlopowe, projekty, reklamacje.
+## Moduły wbudowane i własne [#built-in-and-custom-modules]
 
-Moduł sam w sobie nie jest ekranem. Jest szufladą, w której leżą obiekty jednego tematu. W menu widzisz zwykle nie moduł, tylko poszczególne listy z niego, pogrupowane w folder.
+| Rodzaj | Przykłady | Kto go definiuje |
+| --- | --- | --- |
+| Moduły wbudowane | **Kontrahenci**, **Księgowość** (faktury sprzedaży i kosztowe, katalog usług, KSeF), **Budżetowanie**, **Raportowanie**, **Klient e-mail**, **Helpdesk**, **Portal**, **Ewidencja czasu**, **Rezerwacje**, **Dokumenty** | Opero. Ich ekrany działają tak samo w każdej organizacji. |
+| Moduły własne | Kadry, Reklamacje, Umowy | Administrator Twojej organizacji, w Zarządzaniu. |
 
-> **Przykład.** Moduł Kadry zawiera lista Pracownicy i lista Wnioski urlopowe. W menu są to dwie pozycje, dla systemu jeden spójny obszar, który da się w całości włączyć albo wyłączyć w danej firmie.
+Moduł własny jest pojemnikiem na **obiekty**: każdy obiekt to jeden rodzaj rekordu z własnymi polami, na przykład Pracownik i Wniosek urlopowy w module Kadry. Zobacz [Obiekty własne](/docs/pl/opero/04-listy-rekordow/obiekty-wlasne).
 
-## Przyczyny ograniczonej widoczności modułów
+## Jak moduł własny trafia na Twój ekran [#how-a-custom-module-reaches-your-screen]
 
-Moduł jest udostępniany osobno każdej firmie w organizacji. Jeżeli pracujecie w kilku firmach, po przełączeniu firmy część obszarów może zniknąć albo się pojawić. To nie awaria, tylko świadoma decyzja: firma handlowa nie musi mieć modułu produkcyjnego.
+Moduł własny nigdy nie jest osobnym ekranem i sam nie pojawia się w menu. Jego rekordy docierają do Ciebie przez strony:
 
-Drugie ograniczenie to uprawnienia. Nawet w udostępnionym module zobaczysz tylko te listy i rekordy, do których masz prawo.
+1. Administrator definiuje moduł i jego obiekty w **Zarządzanie** → **Konfiguracja** → **Dane** → **Moduły własne**.
+2. **Lista** w **Zarządzanie** → **Konfiguracja** → **Interfejs** → **Listy** pokazuje rekordy obiektu.
+3. Lista jest umieszczana jako blok na **stronie**, a strona jest dodawana do **menu**.
 
-## Konsekwencje dla użytkownika
+W menu widzisz więc strony takie jak „Pracownicy” czy „Wnioski urlopowe”, pogrupowane w foldery, jeśli administrator tak zdecydował. Rekordy obiektów własnych znajduje też wyszukiwanie na górnym pasku, jako wyniki z nazwą obiektu jako typem.
 
-- Nowy obszar pracy nie wymaga nowego programu. Powstaje jako moduł w tym samym systemie, z tym samym logowaniem, tymi samymi uprawnieniami i tym samym wyszukiwaniem.
-- Dane z różnych modułów da się łączyć: rekord z jednego modułu może wskazywać na rekord z innego, na przykład zgłoszenie serwisowe na umowę.
-- Jeżeli obszaru brakuje albo jest źle podzielony, to zgłoszenie do administratora instancji, a nie temat na projekt informatyczny.
+## Dlaczego modułu może brakować [#why-a-module-can-be-missing]
+
+- **Niedostępny w firmie.** Administrator decyduje, w których firmach moduł jest dostępny (**Zarządzaj dostępem** → **Wszystkie firmy** albo **Wybrane firmy**). Każdy obiekt idzie za swoim modułem (**Tak jak moduł**), chyba że ustawiono inaczej. Po przełączeniu na firmę, w której moduł nie jest dostępny, jego obszary znikają.
+- **Uprawnienia.** W dostępnym module widzisz tylko rekordy, na które pozwala Twoja rola.
+- **Moduł Obiekty.** Moduły własne wymagają, aby w organizacji był dostępny moduł Opero **Obiekty**.
+
+## Co to oznacza dla Ciebie [#what-this-means-for-you]
+
+- Nowy obszar pracy nie wymaga nowego programu: to moduł w tym samym Opero, z tym samym logowaniem, uprawnieniami i wyszukiwaniem.
+- Rekordy z różnych modułów można łączyć: rekord jednego obiektu może wskazywać rekord innego, na przykład zgłoszenie serwisowe umowę. Zobacz [Pola powiązań](/docs/pl/opero/05-rekordy/pola-referencyjne).
+- Gdy obszaru brakuje albo jest źle podzielony, to zmiana konfiguracji w Zarządzaniu, a nie projekt IT.
+
+## Powiązane [#related]
+
+- [Menu własne](/docs/pl/opero/03-poruszanie-sie-po-systemie/menu-wlasne)
+- [Strony własne](/docs/pl/opero/03-poruszanie-sie-po-systemie/strony-wlasne)
+- [Obiekty własne](/docs/pl/opero/04-listy-rekordow/obiekty-wlasne)
+- [Lista rekordów](/docs/pl/opero/04-listy-rekordow/lista-rekordow)
+- [Pola powiązań](/docs/pl/opero/05-rekordy/pola-referencyjne)
+- [Kontrahenci](/docs/pl/opero/09-moduly-gotowe/kontrahenci)
+- [Praca w wielu firmach](/docs/pl/opero/11-konto-i-dostep/wielofirmowosc)

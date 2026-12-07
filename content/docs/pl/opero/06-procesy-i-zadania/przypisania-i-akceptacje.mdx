@@ -1,34 +1,103 @@
 ---
 title: "Przypisania i akceptacje"
-description: "Kto dostaje sprawę na danym etapie, jak przekazać ją dalej z wyborem osoby i jak wygląda akceptacja z komentarzem oraz odrzucenie."
+description: "Kto dostaje rekord na danym etapie, kiedy przejście prosi o komentarz lub wybór kolejnej osoby i jak przekazać zadanie."
 ---
 
-## Do kogo trafia sprawa
+Każdy etap procesu ma zadanie, a zadanie ma przypisanie: jedną osobę, kilka osób, rolę albo nikogo. Ta strona wyjaśnia, jak ustala się przypisanie, jak działają akceptacja i odrzucenie oraz jak przekazać zadanie komuś innemu.
 
-Na każdym etapie sprawa ma właściciela: osobę, która ma teraz coś z nią zrobić. Właściciel bierze się na jeden z kilku sposobów. Bywa ustalony z góry, na przykład zawsze przełożony. Bywa nim ten, kto sprawę rozpoczął. A bywa, że osobę **wskazuje się przy przekazaniu dalej**.
+## Gdzie to znaleźć [#where-to-find-it]
 
-Dlatego przy niektórych przejściach zobaczysz pole wyboru osoby: to Ty decydujesz, komu sprawa trafi na następny etap. Lista jest zawężona do osób, które na tym etapie mają prawo dostać zadanie.
+- Na rekordzie: panel boczny **Ogólne** → **Proces** → **Przypisanie** (albo **Przypisani**).
+- Na [Tablicy](/docs/pl/opero/06-procesy-i-zadania/tablica-kanban): osoba przypisana na każdej karcie.
+- Dla administratorów: **Zarządzanie** → **Konfiguracja** → **Logika** → **Procesy** → karta **Lista zadań** (`/manage/<orgId>/workflows/tasks`) ze wszystkimi otwartymi zadaniami firmy.
 
-## Akceptacja i odrzucenie
+## Jak ustala się przypisanie [#how-the-assignee-is-set]
 
-Najczęstszy rodzaj przejścia to decyzja: Zatwierdź albo Odrzuć. Kilka rzeczy warto wiedzieć.
+Administrator ustawia przypisanie dla każdego etapu w [Konfiguracji procesu](/docs/pl/opero/06-procesy-i-zadania/projektowanie-procesu).
 
-- **Część decyzji wymaga komentarza.** Odrzucenie zwykle prosi o uzasadnienie, żeby osoba składająca wiedziała, co poprawić. Bez komentarza przejście się nie wykona.
-- **Akceptacja przesuwa sprawę dalej**, na kolejny etap albo do zakończenia.
-- **Odrzucenie zwykle zawraca sprawę**, na przykład do poprawy przez osobę składającą, jeżeli proces tak przewiduje.
+| Ustawienie etapu | Skutek |
+| --- | --- |
+| **Przypisanych na rekord**: **Jedna osoba** albo **Kilka osób** | Ile osób ma zadanie jednocześnie. |
+| **Przypisanie po wejściu** | Kto dostaje zadanie, gdy rekord wchodzi na etap: wybrane osoby lub role; na etapie początkowym także **Osoba rozpoczynająca**. |
+| **Automatycznie wybierz członka roli** | Opero wybiera jednego członka roli, **Rotacyjnie** albo **Najmniej obciążony**. Gdy żaden członek się nie kwalifikuje, przypisuje rolę (**Przypisz rolę**) albo zostawia zadanie bez przypisania (**Pozostaw bez przypisania**). |
+| **Kto może być przypisany** | Komu można później przekazać zadanie: **Każdy w firmie** albo **Tylko wskazane osoby lub role**. |
+| **Przejęcie przypisania** | Zachowuje osobę przypisaną na poprzednim etapie, jeśli ten etap sam nikogo nie przypisuje. |
 
-> **Przykład.** Przełożony otwiera wniosek urlopowy, klika Odrzuć, a system prosi o powód. Wpisuje "kolizja z urlopem koleżanki", wniosek wraca do pracownika z tym komentarzem, a nie znika bez słowa.
+Przejście może zmienić domyślne przypisanie etapu ustawieniem **Następne przypisanie**:
 
-## Przekazanie zadania
+| Opcja | Co się dzieje, gdy wykonujesz przejście |
+| --- | --- |
+| **Zachowaj domyślne przypisanie etapu** | Obowiązuje ustawienie kolejnego etapu. |
+| **Przypisz do konkretnej osoby lub roli** | Zadanie trafia do wybranej osoby lub roli albo do **Osoby wykonującej** (ciebie). |
+| **Pozwól użytkownikowi wybrać podczas przejścia** | Okno prosi cię o wybór kolejnej osoby. |
+| **Przypisz automatycznie z roli** | Opero wybiera członka roli. |
 
-Jeżeli sprawa trafiła do niewłaściwej osoby, można ją **przekazać**, o ile proces na to pozwala. Przekazujesz zadanie wskazanej osobie i od tej chwili to ona jest właścicielem.
+Zadanie przypisane do roli jest wspólne: każdy członek roli widzi je w [Moich zadaniach](/docs/pl/opero/06-procesy-i-zadania/moje-zadania) i może nad nim pracować.
 
-Przekazanie różni się od przejścia. Przejście przesuwa sprawę na inny etap, przekazanie zostawia ją na tym samym etapie, tylko zmienia osobę odpowiedzialną.
+## Akceptacja i odrzucenie [#approve-or-reject]
 
-## Nieobecność
+Akceptacja w Opero to przejście. Administrator nadaje mu nazwę, na przykład **Zaakceptuj**, a odrzucenie to inne przejście z powrotem na wcześniejszy etap, na przykład **Odrzuć** do **Przygotowania**.
 
-Na czas urlopu albo choroby ustawia się **zastępstwo**. Zadania osoby nieobecnej przekierowują się wtedy automatycznie na zastępcę, a historia zachowuje, kto działał w czyim imieniu. Nie trzeba niczego przepinać ręcznie.
+<Steps>
+<Step>
+### Wybierz przejście [#pick-the-transition]
 
-## Brak przycisku przejścia
+Na rekordzie kliknij etap w **Ogólne** → **Proces** i wybierz przejście.
+</Step>
+<Step>
+### Dodaj komentarz, jeśli trzeba [#add-a-comment-if-asked]
 
-Brak przycisku przejścia oznacza, że ruch na tym etapie należy do kogoś innego, na przykład do osoby akceptującej. To nie usterka. Jeżeli sprawa utknęła, bo właściciel jest nieobecny i nie ma zastępstwa, zgłoś to administratorowi albo osobie prowadzącej proces.
+Przejście oznaczone jako **Komentarz wymagany** otwiera okno z polem **Komentarz** („Dodaj komentarz do tego przejścia”). Bez komentarza nie potwierdzisz. Komentarz zostaje w [Historii procesu](/docs/pl/opero/06-procesy-i-zadania/historia-przebiegu).
+</Step>
+<Step>
+### Wybierz kolejną osobę, jeśli trzeba [#choose-the-next-assignee-if-asked]
+
+Przejście z ustawieniem **Pozwól użytkownikowi wybrać podczas przejścia** otwiera **Wybierz kolejne przypisanie** z grupami **Członkowie** i **Role**. Lista zawiera tylko tych, na których pozwala przejście.
+</Step>
+</Steps>
+
+Przejście bez tych ustawień wykonuje się od razu, bez okna. To, kto może wykonywać przejścia na etapie, ustala **Może przenieść do następnego etapu**: **Tylko aktualnie przypisana osoba** albo **Każdy, kto widzi rekord**. Pozostali widzą przejścia jako niedostępne, z powodem „Tylko bieżąca przypisana osoba może przenieść ten rekord do następnego etapu.”
+
+![Przejścia niedostępne dla osoby, która nie jest przypisana, z powodem](/docs/_assets/opero/06-procesy-i-zadania/stage-control-disabled.pl.webp)
+
+## Przekazanie zadania [#reassign-a-task]
+
+Przekazanie zostawia rekord na tym samym etapie i zmienia osobę, która ma zadanie.
+
+<Steps>
+<Step>
+### Otwórz listę osób [#open-the-assignee-list]
+
+Na rekordzie kliknij osobę lub rolę obok **Przypisanie** w **Ogólne** → **Proces**. Na Tablicy zrobisz to samo z karty.
+</Step>
+<Step>
+### Wybierz nową osobę [#pick-the-new-assignee]
+
+Wyszukaj osobę albo wybierz ją z grup **Członkowie** i **Role**. Gdy możesz przejąć zadanie, twoje nazwisko jest na górze listy.
+</Step>
+</Steps>
+
+Możesz przekazać zadanie, gdy:
+
+- zadanie jest przypisane do ciebie albo do roli, do której należysz;
+- etap ma włączone **Osoby z dostępem do zmiany przypisania mogą przekazać zadanie**;
+- zadanie nie ma przypisania, a ty możesz edytować rekordy na tym etapie.
+
+W innym wypadku pole jest wyszarzone i widzisz „Zmienić przypisanie może tylko obecnie przypisana osoba lub ktoś, kto może edytować ten etap.” Nowa osoba musi mieścić się w ustawieniu **Kto może być przypisany**. Gdy etap nikogo nie wskazuje, lista pokazuje „Ten etap nie wskazuje, komu można przypisać. Dodaj kandydatów do przypisania w ustawieniach procesu.”
+
+Administrator może też przekazać zadanie z **Listy zadań** w Zarządzaniu: **Przekaż** w wierszu zadania otwiera okno **Przekaż zadanie**. Wybierz **Nowe przypisanie** i naciśnij **Przekaż**; widzisz „Zadanie przekazane.”
+
+![Okno Przekaż zadanie z członkami i rolami do wyboru](/docs/_assets/opero/06-procesy-i-zadania/reassign-task.pl.webp)
+
+## Uwagi [#notes]
+
+- Opero nie ma zastępstw ani automatycznego przekierowania zadań na czas nieobecności. Aby kogoś zastąpić, przekaż jego zadania albo przypisz etap do roli, żeby mógł działać każdy jej członek.
+- Komentarz można wpisać tylko w przejściu oznaczonym jako **Komentarz wymagany**.
+
+## Powiązane [#related]
+
+- [Moje zadania](/docs/pl/opero/06-procesy-i-zadania/moje-zadania)
+- [Procesy: wprowadzenie](/docs/pl/opero/06-procesy-i-zadania/procesy-wprowadzenie)
+- [Historia procesu](/docs/pl/opero/06-procesy-i-zadania/historia-przebiegu)
+- [Role i uprawnienia](/docs/pl/opero/11-konto-i-dostep/role-i-uprawnienia)
+- [Konfiguracja procesu](/docs/pl/opero/06-procesy-i-zadania/projektowanie-procesu)

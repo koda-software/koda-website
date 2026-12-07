@@ -1,42 +1,83 @@
 ---
 title: "Basic fields"
-description: "Tekst, liczba, kwota, data, przełącznik, e-mail, telefon, NIP, adres i kolor. Co oznacza każdy rodzaj pola na formularzu i dlaczego system nie przyjmuje niektórych wartości."
+description: "The field types on a record form, from text and numbers to dates, Boolean and contact data, and the checks Opero runs when you save."
 ---
 
-## A field as a unit of information
+A record form is made of fields, and each field has a type. The type decides what you can enter, how the value is shown and how it is checked when you save. This page covers the simple types: text, numbers, money, Boolean, dates, color and contact data. Choice, relation, file and rich text fields have their own pages.
 
-A record form is made of fields. Every field has its kind, and the kind decides what can be entered in it, how the value looks on the list, and how it behaves in search. That is why a date is not plain text, and an amount is not a plain number.
+## Where to find it
 
-## The kinds of fields you will meet most often
+- On the record page of a custom object: `/dashboard/<company>/custom/<module>/<object>/<recordId>` (view), `/edit` and `/new`. See [The record page](/docs/en/opero/05-rekordy/formularz-rekordu).
+- Which fields a form shows, and in what order, is set in the form layout. See [Form layout](/docs/en/opero/05-rekordy/uklady-formularzy).
 
-| Field | What you enter in it |
+![Date, Date & Time, Number, Decimal, Monetary value, Boolean and Color fields on a record form](/docs/_assets/opero/05-rekordy/basic-fields.en.webp)
+
+## Field types
+
+The type names below are the ones an administrator picks when adding a field.
+
+| Type | What you enter | Notes |
+| --- | --- | --- |
+| **Text** | One line: a name, a title, an external number. | |
+| **Textarea** | Several lines of plain text, without formatting. | For formatted text, see [Rich text fields](/docs/en/opero/05-rekordy/pola-tekstu-sformatowanego). |
+| **Email** | An e-mail address. | Stored as text; Opero does not check the format when saving. |
+| **Phone** | A phone number. | Normalized and checked when you save. |
+| **URL** | A web address. | Stored as text; Opero does not check the format when saving. |
+| **VAT identifier** | A VAT number (NIP). | When the administrator turns on **Verification**, Opero checks the number in the company registry and shows "This VAT ID is verified" or "This is not a registered VAT ID". It can also fill other fields with the registry data. |
+| **e-Doręczenia address** | An e-Doręczenia address, `AE:PL-NNNNN-NNNNN-LLLLL-CC`. | The format and checksum are checked. The field can search the address register. |
+| **Number** | A whole number. | Fractions are not accepted; use Decimal. |
+| **Decimal** | A number with a fraction. | Stored with 4 decimal places. |
+| **Monetary value** | An amount. | The currency is fixed for the field by the administrator; you enter only the amount. |
+| **Boolean** | Yes or no. | Shown as a switch, or as a checkbox with a third, empty state ("not set"), depending on the field's setting. |
+| **Date** | A calendar day. | No time and no time zone. |
+| **Date & Time** | A moment: day and time. | Shown in your time zone. |
+| **Color** | A color, as `#RRGGBB`. | Pick it or type the code. |
+| **Geo point** | A point on the map. | |
+| **HTML Field** | Nothing: it shows content the administrator prepared, filled with the record's data. | You cannot edit it on the record. |
+
+Other types have their own pages:
+
+- **Select** and **Multi-Select**: [Select fields](/docs/en/opero/05-rekordy/pola-wyboru-i-slowniki)
+- **Generated code field**: [Numbers and computed fields](/docs/en/opero/05-rekordy/pola-wyliczane)
+- **Another object** (records, users, contractors): [Relation fields](/docs/en/opero/05-rekordy/pola-referencyjne)
+- **Subordinate object**: [Subordinate objects](/docs/en/opero/05-rekordy/obiekty-podrzedne)
+- **File**, **Files** and **Signature**: [File and signature fields](/docs/en/opero/05-rekordy/pola-plikow)
+- **Rich text**: [Rich text fields](/docs/en/opero/05-rekordy/pola-tekstu-sformatowanego)
+
+## Date versus Date & Time
+
+A **Date** is the day itself: a payment deadline of 14 March is 14 March wherever you are. A **Date & Time** is a moment, and Opero shows it in your time zone, so for someone in another zone the hour, and near midnight even the day, is different. You set your time zone in your account; see [User account and profile](/docs/en/opero/11-konto-i-dostep/uzytkownicy-i-konta).
+
+## When a value is rejected
+
+When you press **Save changes**, Opero checks the values. If something is wrong, you see the toast "Please correct the highlighted fields" and a message under each field. The checks are:
+
+| Check | What happens |
 | --- | --- |
-| Text | a short piece of information on one line: a name, a title, an external number |
-| Multi-line text | a longer description without formatting, for example notes |
-| Number | a numeric value, for example a count of items, days, or hours |
-| Amount | a monetary value together with the currency |
-| Toggle | a yes or no answer |
-| Date | a day without a time: a deadline, an issue date, an event date |
-| Date with time | a specific moment: the start of a visit, the moment of sending |
-| E-mail, phone, website address | contact data in a format checked by the system |
-| Tax ID | a tax identification number, with the option to verify the contractor |
-| Select field | a list of ready values, for example from a dictionary |
-
-## Reasons a value is rejected
-
-The most common reasons an entry is rejected are four, and each of them is deliberate.
-
-- **Wrong format.** In an e-mail or phone field the system watches the shape of the value, so that it can later be used, for example to send a message.
-- **A number instead of text.** In a number field you cannot store a unit or a comment. If you need a note, there should be a separate field for remarks.
-- **A non-existent day.** The thirtieth of February is an error, not silently shifted to March.
-- **A required field.** A record cannot be saved without filling in the fields marked as required.
-
-## Date versus date with time
-
-This distinction can be confusing, so it is worth knowing. A **date** means the day as such: a payment deadline of the fourteenth of March is the fourteenth of March regardless of where you are. A **date with time** means a specific moment and, when working in a different time zone, may show as a different hour, and for night-time values even as a different day.
-
-So if you see a deadline without a time in the system, it is not an oversight: that is how it is meant to be.
+| A required field is empty | "Enter a value for this field." Whether a field is required is set per form, not per field. |
+| The value does not fit the type | A Number with a fraction, text in a number field, an impossible date such as 30 February. A wrong date is rejected, not moved to March. |
+| A phone number is not valid | The Phone field is checked and normalized. |
+| A VAT number or e-Doręczenia address has the wrong format | The format is checked when you save. |
 
 ## Read-only fields
 
-Some fields have a gray background and cannot be edited. This usually means one of three things: the value is computed by automation, the value was assigned by the system on save (for example a number), or the record is at a process stage where this field is locked. In none of these cases is it a fault.
+A field you cannot edit is read-only for one of these reasons:
+
+- The form marks it **Read only**. This is a setting of the field on that form; see [Form layout](/docs/en/opero/05-rekordy/uklady-formularzy).
+- It is a Generated code field, which is read-only after the record is created; see [Numbers and computed fields](/docs/en/opero/05-rekordy/pola-wyliczane).
+- A form script makes it read-only.
+- The whole record is locked: its workflow stage is of type **Locked for editing**, and you see "This stage is read-only." This locks every field, not single ones. See [Workflows: introduction](/docs/en/opero/06-procesy-i-zadania/procesy-wprowadzenie).
+
+## For administrators
+
+An administrator adds fields in **Manage** → **Configuration** → **Data** → **Custom Modules** → module → object → **Add field** (`/manage/<orgId>/dynamic-modules/<module>/objects/<object>`). The field inspector has the sections **Field type**, **Properties** (Field name, Field key) and **Field options** (for example **Default Value**, **Speed up lists and filters** and **Translatable**). Changes go live with **Publish**. The field key cannot be changed after publishing, and changing the type of a field deletes its stored values (**Change type & delete values**). **Required** and **Read only** are set in the form layout editor.
+
+## Related
+
+- [Select fields](/docs/en/opero/05-rekordy/pola-wyboru-i-slowniki)
+- [Numbers and computed fields](/docs/en/opero/05-rekordy/pola-wyliczane)
+- [Relation fields](/docs/en/opero/05-rekordy/pola-referencyjne)
+- [File and signature fields](/docs/en/opero/05-rekordy/pola-plikow)
+- [Rich text fields](/docs/en/opero/05-rekordy/pola-tekstu-sformatowanego)
+- [Form layout](/docs/en/opero/05-rekordy/uklady-formularzy)
+- [Workflows: introduction](/docs/en/opero/06-procesy-i-zadania/procesy-wprowadzenie)

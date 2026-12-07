@@ -1,40 +1,53 @@
 ---
 title: "Wykresy"
-description: "Wykres pokazuje dane obrazem: słupki do porównań, linia do trendu w czasie, koło do udziałów. Ten sam raport bywa czytelniejszy jako wykres niż jako tabela liczb."
+description: "Raporty-wykresy (słupkowy, liniowy, warstwowy, kołowy, pierścieniowy, punktowy) rysują miary wzdłuż osi X, opcjonalnie z podziałem na grupy, z podglądem wierszy źródłowych z każdego punktu."
 ---
 
-## Zastosowanie wykresu
+Raport-wykres rysuje wynik zapytania raportu jako słupki, linie, obszary, wycinki albo punkty. Ta strona wyjaśnia, z czego składa się wykres, jakie są typy wykresów i co możesz zrobić z wykresem na stronie.
 
-Wykres to raport pokazany obrazem zamiast liczbami. Ludzki wzrok szybciej łapie trend na linii albo różnicę wysokości słupków niż tę samą informację w tabeli pełnej cyfr. Gdy istotne są **ogólnym obrazie** (rośnie czy spada, kto większy, jaki udział), wykres mówi to jednym spojrzeniem.
+## Gdzie to znaleźć [#where-to-find-it]
 
-Tabela i wykres często pokazują te same dane. Tabelę wybierasz, gdy chcesz dokładną liczbę, wykres, gdy chcesz zobaczyć zależność.
+Wykres to raport typu **Wykres**, pokazany jako blok **Raport** na stronie albo w rekordzie. Zobacz [Raporty w Opero](/docs/pl/opero/08-raporty-i-dokumenty/raporty-wprowadzenie#where-to-find-it). Raport jest albo wykresem, albo tabelą przestawną; nie ma przełącznika między nimi.
 
-## Rodzaje wykresów i do czego pasują
+![Raport-wykres słupkowy na stronie, z przyciskami Odśwież, Eksport i Akcje bloku nad nim](/docs/_assets/opero/08-raporty-i-dokumenty/report-chart.pl.webp)
 
-| Wykres | Najlepszy do |
+## Części wykresu [#parts-of-a-chart]
+
+| Część | Co to jest |
 | --- | --- |
-| Słupkowy | porównania wielkości między kategoriami, na przykład sprzedaż regionów |
-| Liniowy | zmiany w czasie, trendu miesiąc po miesiącu |
-| Warstwowy | trendu z zaznaczeniem wielkości pod linią |
-| Kołowy i pierścieniowy | udziału części w całości, na przykład podziału zgłoszeń na typy |
-| Punktowy | zależności między dwiema wartościami |
+| **Oś X** | Kategorie wzdłuż wykresu, na przykład rodzaj umowy albo miesiąc. Daty można grupować według roku, kwartału, miesiąca, tygodnia albo dnia. |
+| **Serie** | Miary rysowane na wykresie, na przykład suma wartości umów. Każda seria ma swoją agregację, tak jak w tabeli przestawnej. |
+| **Grupowanie** | Opcjonalne pole, które dzieli każdą serię, na przykład według statusu, tak że każda kategoria ma osobny słupek dla każdego statusu. |
+| **Skumulowany** | Rysuje grupy albo serie jedna na drugiej zamiast obok siebie. |
 
-Administrator dobiera rodzaj do pytania. Trend w czasie to zwykle linia, udziały to koło, porównanie kategorii to słupki.
+Legenda pojawia się, gdy wykres ma więcej niż jedną serię.
 
-> **Przykład.** Raport zgłoszeń pokazuje wykres liniowy z liczbą zgłoszeń w kolejnych miesiącach. Jednym spojrzeniem widać sezonowy skok w wakacje, którego w tabeli trzeba by szukać liczba po liczbie.
+## Typy wykresów [#chart-types]
 
-## Interpretacja wykresu
+| Typ | Dobry do |
+| --- | --- |
+| **Słupkowy** | Porównywania kategorii. |
+| **Liniowy** | Trendu w czasie. |
+| **Warstwowy** | Trendu w czasie z widoczną wielkością kwoty. |
+| **Kołowy** | Udziałów w całości. Ma jedną serię i nie ma grupowania. |
+| **Pierścieniowy** | Udziałów w całości, jak kołowy. Ma jedną serię i nie ma grupowania. |
+| **Punktowy** | Osobnych punktów wzdłuż osi X, bez łączących je linii. |
 
-- **Oś pozioma** to zwykle podział, na przykład miesiące albo kategorie.
-- **Oś pionowa** to wartość: kwota, liczba, średnia.
-- **Serie**, czyli różne kolory słupków albo linii, to porównywane grupy, na przykład kilka regionów naraz. Legenda mówi, co jest czym.
+Wykresów kołowego, pierścieniowego i punktowego nie można skumulować. Typ wybiera osoba, która buduje raport.
 
-## Wykres i tabela to jeden raport
+## Praca z wykresem [#work-with-a-chart]
 
-Wiele raportów pozwala przełączać się między wykresem a tabelą tego samego zestawienia. Patrzysz na wykres, żeby zobaczyć trend, i przełączasz na tabelę, gdy potrzebujesz dokładnej liczby z konkretnego punktu. To ta sama policzona treść w dwóch postaciach.
+- **Wiersze za punktem.** Kliknij słupek, wycinek albo punkt. Okno **Wiersze źródłowe** pokazuje wiersze zapytania, z których powstała ta wartość. **Wczytaj więcej** pobiera kolejne wiersze.
+- **Zawężenie.** Gdy raport ma parametry albo filtry, ustaw je na pasku narzędzi. Zobacz [Filtry i parametry raportu](/docs/pl/opero/08-raporty-i-dokumenty/filtry-i-parametry-raportu).
+- **Odświeżenie.** Wykres może pokazywać wynik sprzed kilku minut (domyślnie 5 minut). **Odśwież** od razu uruchamia zapytanie ponownie.
+- **Eksport.** **Eksport** pobiera dane wykresu, zagregowane albo jako surowe wiersze źródłowe, w formacie Excel (.xlsx) albo CSV.
 
-## O czym pamiętać
+Wykres nie ma paska **Pola raportu**: na stronie nie przestawisz jego osi ani serii.
 
-- **Wykres liczy z dostępnego zakresu danych**, tak jak tabela. Inne uprawnienia albo inna firma to inny obraz.
-- **Wykres nie edytuje danych.** Pokazuje stan policzony z rekordów; zmiany wprowadza się na formularzach, a wykres odświeży się przy kolejnym otwarciu.
-- **Filtry działają też na wykresie.** Zawężenie do jednego roku albo działu zmienia obraz, nie ruszając samego raportu.
+Administrator buduje wykresy w **Zarządzanie** → **Konfiguracja** → **Raporty**: wybiera typ raportu **Wykres** i w sekcji **Kreator** ustawia **Typ wykresu**, **Oś X**, **Serie**, **Grupowanie** i **Skumulowany**.
+
+## Powiązane [#related]
+
+- [Raporty w Opero](/docs/pl/opero/08-raporty-i-dokumenty/raporty-wprowadzenie)
+- [Tabela przestawna](/docs/pl/opero/08-raporty-i-dokumenty/tabela-przestawna)
+- [Filtry i parametry raportu](/docs/pl/opero/08-raporty-i-dokumenty/filtry-i-parametry-raportu)

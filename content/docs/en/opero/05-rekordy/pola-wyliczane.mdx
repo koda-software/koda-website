@@ -1,31 +1,78 @@
 ---
 title: "Numbers and computed fields"
-description: "Skąd bierze się numer rekordu, dlaczego pojawia się dopiero po zapisaniu i czemu części pól nie da się edytować, choć widać w nich wartość."
+description: "Where record numbers come from, when they appear and reset, why gaps occur, and how other values are calculated."
 ---
 
-## The system assigns the number
+Records of a custom object get their number from a **Generated code field**; sales invoices get theirs from a numbering series. Opero has no formula field type: sums and other calculated values come from form scripts or rules. This page explains all three.
 
-Records that must have an unambiguous label get it automatically: a ticket gets a ticket number, an invoice an invoice number, a contract a contract number. The number is built according to a pattern set during the implementation and usually contains a kind symbol, the year, and a sequential number, for example ZG/2026/0117.
+## Where to find it
 
-Two things follow from this directly.
+- The number is a field on the record page, for example **SZK/2026/002**. It has the format the administrator set.
+- Sales invoice numbers are on the invoice; see [Sales invoices](/docs/en/opero/09-moduly-gotowe/faktury-sprzedazy).
 
-- **The number appears only after the record is saved.** Before the record exists, there is nothing to number, so while filling in the form the number field is empty.
-- **The number usually cannot be changed.** It is the matter's identifier in conversations, e-mails, and documents, so editing it is deliberately locked.
+![A record form with the Generated code field highlighted: SZK/2026/002, grayed out and read-only](/docs/_assets/opero/05-rekordy/record-number.en.webp)
 
-## Numbering starts over each year
+## How a record gets its number
 
-If the number pattern contains the year, the counter starts from one after the year changes. This is not a fault, but standard practice: the number is meant to be short and legible within the year.
+<Steps>
+<Step>
+When you create a record, the Generated code field is hidden. You do not type anything. If the administrator turned on **Allow manual value on create**, the field is shown and you may type your own code.
+</Step>
+<Step>
+When you save, Opero builds the number from the field's **Template**, for example `SZK/{{ now.year }}/{{ seq.number | pad: 3 }}` gives `SZK/2026/002`.
+</Step>
+<Step>
+After the record is created, the field is read-only. This is the setting **Read-only after create**, which is on by default; the administrator can turn it off.
+</Step>
+</Steps>
 
-> **Example.** December's last ticket is ZG/2026/0117, and January's first is ZG/2027/0001. Both are correct and both are unambiguous, because the year is part of the number.
+## When numbering starts again
+
+The counter does not reset because the year appears in the number. What decides is the field's **Sequence scope**, that is which records share one counter:
+
+| Sequence scope | One counter for |
+| --- | --- |
+| **Per organization** | The whole organization. |
+| **Per company** | Each company. |
+| **Per module** | Each module in each company. |
+| **Per object** | Each object in each company. |
+| **Per field** | This field in each company. |
+| **Per field and year** | This field in each company, starting again every calendar year. |
+| **Custom** | Whatever the **Custom sequence scope** template says. |
+
+For example, with **Per field and year** the last training of 2026 can be SZK/2026/117 and the first of 2027 SZK/2027/001. The field's **Start** sets the first number and **Step** how much the counter grows each time.
 
 ## Gaps in numbering
 
-It happens that after number 0042 the next record gets 0044. A number is sometimes reserved at the moment a record is created, so when a save fails or a record is deleted, the number stays used and does not return to the pool. This is normal behavior, not a lost document.
+The number is taken when the record is saved, in the same operation. A save that fails does not use up a number. A gap appears when:
 
-If continuity of numbering is required by regulations at your company, report it to the administrator: this is a matter for a separate arrangement, not something that can be fixed by clicking.
+- a record is deleted: its number is not given out again;
+- **Step** is larger than 1: the numbers skip by design.
 
-## Automatically computed fields
+## Sales invoice numbers
 
-Besides the number, a record usually has values that no one enters by hand: the sum of items, the number of days to a deadline, the value after a discount, a balance. The system computes them, usually on saving the record, and that is why such fields are read-only.
+A sales invoice gets its number from a numbering series when it is issued, not when the draft is created. An administrator sets the series in **Manage** → **Modules** → **Accounting** → **Invoice numbering** (`/manage/<orgId>/modules/accounting/invoice-numbering`). The **Counter scope** is one counter for the whole organization or one per company, and a series can reset every year or every month. See [Sales invoices](/docs/en/opero/09-moduly-gotowe/faktury-sprzedazy).
 
-If a computed value looks wrong, do not work around it by entering a correction elsewhere. Report it to the administrator together with the record number, because it most often concerns a condition in a rule that does not cover the given case.
+## Computed values
+
+There is no field type that calculates a value by itself. A sum of line items, a number of days to a deadline or a value after a discount is filled in one of two ways:
+
+| Source | When the value changes |
+| --- | --- |
+| A form script of type **Computed field value** | Live, while you fill in the form. |
+| A rule step **Update record** | After the rule's trigger, for example after the record is saved. See [Rule steps](/docs/en/opero/07-automatyzacja/akcje). |
+
+Such a field is read-only only if the form or a script makes it so. If a computed value looks wrong, tell the administrator the record number and the field: the cause is in the script or the rule.
+
+## For administrators
+
+- A number: **Manage** → **Configuration** → **Data** → **Custom Modules** → module → object → **Add field** → type **Generated code field**. In **Generated code settings** set **Template** and **Sequence scope** (for a yearly reset, **Per field and year**), optionally **Start**, **Step**, **Read-only after create** and **Allow manual value on create**. Then **Publish**.
+- A computed value: a form script of type **Computed field value** (**Manage** → **Configuration** → **Logic** → **Scripts**), or a rule with the step **Update record**; see [Scripts and code](/docs/en/opero/07-automatyzacja/skrypty-wlasne) and [Rule steps](/docs/en/opero/07-automatyzacja/akcje).
+
+## Related
+
+- [Basic fields](/docs/en/opero/05-rekordy/pola-podstawowe)
+- [Subordinate objects](/docs/en/opero/05-rekordy/obiekty-podrzedne)
+- [Sales invoices](/docs/en/opero/09-moduly-gotowe/faktury-sprzedazy)
+- [Rule steps](/docs/en/opero/07-automatyzacja/akcje)
+- [Scripts and code](/docs/en/opero/07-automatyzacja/skrypty-wlasne)

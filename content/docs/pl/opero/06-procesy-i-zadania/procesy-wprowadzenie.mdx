@@ -1,36 +1,99 @@
 ---
-title: "Procesy - wprowadzenie"
-description: "Proces prowadzi sprawę od początku do końca po ustalonych etapach. Zamiast maili i pytania kto teraz, każdy wie, na jakim etapie jest sprawa i co ma zrobić."
+title: "Procesy: wprowadzenie"
+description: "Jak proces prowadzi rekord przez etapy, czym są przejścia i zadania oraz gdzie na rekordzie widać bieżący etap."
 ---
 
-## Definicja procesu
+Proces prowadzi rekord przez ustalone etapy, na przykład umowę od przygotowania do podpisu. Ta strona wyjaśnia, czym są etapy, przejścia i zadania, oraz pokazuje, gdzie rekord pokazuje swój proces i jak przesunąć go dalej.
 
-Część spraw ma swój bieg: wniosek trzeba złożyć, zaakceptować i rozliczyć, umowę przygotować, sprawdzić i podpisać. W Opero taki bieg prowadzi **proces**: sprawa przechodzi przez ustalone **etapy**, a między etapami są **przejścia**, czyli decyzje w rodzaju Akceptuj albo Odrzuć.
+## Gdzie to znaleźć [#where-to-find-it]
 
-Dzięki temu na każdym etapie wiadomo dwie rzeczy: gdzie sprawa jest i kto ma teraz coś zrobić. To zastępuje krążenie maili i pytanie, u kogo utknął dokument.
+Otwórz rekord prowadzony procesem, jako stronę albo jako okno z listy. Karta **Ogólne** w panelu bocznym ma sekcję **Proces** z bieżącym etapem.
 
-## Etap, przejście, zadanie
+| Rekordy | Adres |
+| --- | --- |
+| Rekordy obiektów własnych | `/dashboard/<firma>/custom/<moduł>/<obiekt>/<id>` |
+| Kontrahenci, faktury sprzedaży, faktury kosztowe, budżety | `/dashboard/<firma>/modules/<moduł>/<id>` |
+| Zgłoszenia helpdesk | Strona zgłoszenia w Helpdesku |
 
-Trzy słowa, które warto rozróżniać.
+Sekcję **Proces** widzi każdy, kto widzi rekord. To, co możesz w niej zrobić, zależy od ustawień etapu. Administrator buduje procesy w **Zarządzanie** → **Konfiguracja** → **Logika** → **Procesy**; zobacz [Konfiguracja procesu](/docs/pl/opero/06-procesy-i-zadania/projektowanie-procesu).
 
-- **Etap** to miejsce, w którym sprawa aktualnie stoi, na przykład Do akceptacji.
-- **Przejście** to ruch dalej, uruchamiany przyciskiem, na przykład Zatwierdź.
-- **Zadanie** to praca do wykonania, gdy sprawa czeka na etapie przypisanym do użytkownika.
+## Etapy, przejścia i zadania [#stages-transitions-and-tasks]
 
-Wejście sprawy na etap tworzy zadanie. Wykonanie przejścia zamyka je i przesuwa sprawę dalej.
+| Pojęcie | Czym jest |
+| --- | --- |
+| **Etap** | Miejsce, w którym rekord jest teraz. Proces ma jeden **Etap początkowy**, od którego nowe rekordy wchodzą do procesu, oraz jeden lub więcej **Etapów końcowych**; dojście do etapu końcowego kończy proces. Etap może być **Zablokowany do edycji**: nikt nie może edytować rekordu na tym etapie, również osoba przypisana. |
+| **Przejście** | Ruch z jednego etapu do drugiego, z nazwą nadaną przez administratora, na przykład **Zaakceptuj** albo **Odrzuć**. Wykonujesz je z pola etapu na rekordzie albo przeciągając kartę na [Tablicy](/docs/pl/opero/06-procesy-i-zadania/tablica-kanban). |
+| **Zadanie** | Praca na etapie. Gdy rekord wchodzi na etap, który nie jest końcowy, otwiera się jedno zadanie. Jest przypisane do osoby, kilku osób, roli albo do nikogo. Wykonanie przejścia kończy zadanie, a następny etap otwiera nowe. |
 
-> **Przykład.** Wniosek urlopowy zaczyna na etapie Złożony, przechodzi do Do akceptacji, gdzie czeka zadanie dla przełożonego, a po akceptacji ląduje na etapie Zatwierdzony. Na każdym z tych etapów widać, czyja jest teraz kolej.
+Przykładowy proces **Obieg umowy** używany na tych stronach przebiega tak: **Przygotowanie** → **Weryfikacja prawna** → **Akceptacja kierownika** → **Do podpisu** → **Obowiązuje** (etap końcowy). Z etapu **Akceptacja kierownika** przejście **Odrzuć** wraca do **Przygotowania**.
 
-## Zróżnicowanie uprawnień
+## Sekcja Proces [#read-the-workflow-section]
 
-Na etapie ustala się, kto może sprawę zmienić i kto może ją pchnąć dalej. Dlatego bywa, że widzisz sprawę, ale nie masz przycisku przejścia: to znaczy, że ruch należy do kogoś innego, na przykład do osoby akceptującej.
+![Sekcja Proces na rekordzie: etap, proces, przypisanie i autor](/docs/_assets/opero/06-procesy-i-zadania/record-workflow-section.pl.webp)
 
-Bywa też, że przycisk jest, ale nie da się go użyć. System pokazuje wtedy powód, na przykład brak wymaganego pola. To nie usterka, tylko warunek, który trzeba najpierw spełnić.
+| Wiersz | Co pokazuje |
+| --- | --- |
+| **Etap** | Bieżący etap. Kliknij go, aby zobaczyć przejścia, które możesz wykonać. |
+| **Proces** | Nazwę procesu. |
+| **Przypisanie** (albo **Przypisani**) | Kto ma teraz zadanie: osoby albo rola. Zobacz [Przypisania i akceptacje](/docs/pl/opero/06-procesy-i-zadania/przypisania-i-akceptacje). |
+| **Autor** | Autora procesu na tym rekordzie. |
 
-## Etap końcowy
+Sekcja może też pokazywać:
 
-Proces ma etap albo kilka etapów końcowych, na przykład Zrealizowany i Odrzucony. Wejście na taki etap **kończy sprawę**: nie ma już kolejnego kroku i nie powstaje nowe zadanie. To zamierzone zakończenie biegu, a nie zniknięcie sprawy.
+- **Nie rozpoczęto** z listą **Procesy możliwe do uruchomienia**, gdy na rekordzie nie działa jeszcze żaden proces; zobacz [Uruchamianie procesu](/docs/pl/opero/06-procesy-i-zadania/uruchamianie-procesu).
+- **Proces zakończony** po etapie końcowym albo **Proces anulowany**.
+- „Ten proces działa w firmie \{company\}, w której utworzono rekord. Przełącz się na tę firmę, aby zmienić etap lub pracować nad zadaniami.” Proces należy do firmy, w której utworzono rekord.
 
-## Zawartość panelu bocznego
+## Przesunięcie rekordu na kolejny etap [#move-a-record-to-the-next-stage]
 
-Sprawa prowadzona procesem pokazuje bieżący etap i przyciski dostępnych przejść w **zakładce Ogólne panelu bocznego**. Tam też jest historia przebiegu: kto i kiedy wykonał które przejście. Dzięki temu bieg sprawy da się odtworzyć bez pytania kogokolwiek.
+<Steps>
+<Step>
+### Otwórz listę etapów [#open-the-stage-list]
+
+W **Ogólne** → **Proces** kliknij etap obok pola **Etap**. Lista pokazuje każde przejście z etapem, do którego prowadzi.
+</Step>
+<Step>
+### Wybierz przejście [#pick-the-transition]
+
+Kliknij przejście. Jeśli formularz ma niezapisane zmiany, Opero najpierw pyta: **Wykonaj przejście** wykonuje je mimo to, **Zatrzymaj i zapisz** pozwala zapisać zmiany.
+</Step>
+<Step>
+### Odpowiedz w oknie, jeśli się otworzy [#answer-the-dialog-if-one-opens]
+
+Przejście oznaczone jako **Komentarz wymagany** prosi o komentarz, a przejście, w którym wybierasz kolejną osobę, pokazuje **Wybierz kolejne przypisanie**. Uzupełnij i potwierdź. Rekord przechodzi dalej, widzisz „Przejście wykonane.”, a na kolejnym etapie otwiera się zadanie.
+</Step>
+</Steps>
+
+Przejście, którego nie możesz jeszcze wykonać, zostaje na liście, wyszarzone i z kłódką. Najedź na nie, aby przeczytać powód: warunek zapisany przez administratora, wymagane pole albo „Tylko bieżąca przypisana osoba może przenieść ten rekord do następnego etapu.”
+
+![Niedostępne przejście z powodem w podpowiedzi](/docs/_assets/opero/06-procesy-i-zadania/stage-control-disabled.pl.webp)
+
+Przejście, które w ogóle nie dotyczy rekordu, jest ukryte. Gdy nic nie zostaje, lista pokazuje **Brak dostępnych przejść**.
+
+## Gdy nie możesz edytować ani usunąć rekordu [#when-you-cannot-edit-or-delete-the-record]
+
+Etap decyduje, kto może edytować i usuwać rekord. Gdy cię blokuje, powód widać przy akcji:
+
+| Komunikat | Znaczenie |
+| --- | --- |
+| Ten etap jest tylko do odczytu. | Etap jest **Zablokowany do edycji**. |
+| Nie masz uprawnień do edycji rekordów na tym etapie. | Na tym etapie edytować może tylko osoba przypisana albo wskazani edytorzy. |
+| Usuwanie jest wyłączone na etapie początkowym. | Proces nie pozwala usuwać rekordów na etapie początkowym. |
+| Usuwanie jest wyłączone na kolejnych etapach. | Proces nie pozwala usuwać rekordów po etapie początkowym. |
+
+## Uwagi [#notes]
+
+- Etap rekordu zmieniasz tylko przejściami. Nie ma pola, w którym można wpisać etap.
+- Gdy administrator opublikuje zmieniony proces, rekordy, które już w nim są, od bieżącego etapu korzystają z nowych przejść.
+- Z etapu końcowego mogą wychodzić przejścia, które ponownie otwierają proces.
+- Każde rozpoczęcie, przejście i zmiana przypisania trafia do [Historii procesu](/docs/pl/opero/06-procesy-i-zadania/historia-przebiegu).
+
+## Powiązane [#related]
+
+- [Uruchamianie procesu](/docs/pl/opero/06-procesy-i-zadania/uruchamianie-procesu)
+- [Przypisania i akceptacje](/docs/pl/opero/06-procesy-i-zadania/przypisania-i-akceptacje)
+- [Moje zadania](/docs/pl/opero/06-procesy-i-zadania/moje-zadania)
+- [Tablica etapów procesu](/docs/pl/opero/06-procesy-i-zadania/tablica-kanban)
+- [Historia procesu](/docs/pl/opero/06-procesy-i-zadania/historia-przebiegu)
+- [Panel boczny](/docs/pl/opero/05-rekordy/panel-boczny)
+- [Konfiguracja procesu](/docs/pl/opero/06-procesy-i-zadania/projektowanie-procesu)

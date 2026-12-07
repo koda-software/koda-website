@@ -1,33 +1,101 @@
 ---
-title: "Actions performed by rules"
-description: "Reguła może przeliczyć wartość, wysłać powiadomienie albo e-mail, utworzyć dokument, dopisać rekord i wykonać kilka takich kroków po kolei, zależnie od danych."
+title: "Rule steps"
+description: "The steps a rule can run: read and update data, create records, move workflows, generate documents, send emails and notifications, call webhooks, branch and loop."
 ---
 
-## An automation performs steps
+After its trigger, a rule runs steps. A step reads or changes data, makes a file, sends a message or decides which way the rule goes next. This page lists the steps by group and explains branches.
 
-A rule is not one action, but a **sequence of steps** that perform in order when the triggering event occurs. Thanks to this, one event can pull several things at once: recompute a field, notify the right person, and generate a document.
+## Where to find it
 
-## Typical uses of rules
+In the rule editor, **Manage** → **Configuration** → **Logic** → **Rules** → the rule, section **Pipeline**. The canvas shows the trigger and the steps joined by arrows. **Add Step** opens **Choose step type**. Click a step to set it up.
 
-- **Recomputes and saves a value**, for example the sum of items or the number of days to a deadline.
-- **Sends a notification in the system** to the right person or role.
-- **Sends an e-mail**, for example a reminder to a contractor.
-- **Creates a document** from a record, a ready PDF file.
-- **Creates or updates a record**, for example adds an entry to a list.
-- **Makes a decision depending on the data**: if the amount exceeds a threshold, it does one thing, otherwise another.
+![The rule Wygeneruj kartę umowy: a manual trigger followed by Run query, Generate document and Attach file](/docs/_assets/opero/07-automatyzacja/rule-editor-canvas.en.webp)
 
-> **Example.** After an order is approved, a rule recomputes the value after the discount, generates a confirmation in PDF, attaches it to the record, and sends an e-mail to the client. Four steps from one event, without manual work.
+A step usually saves its result under a name ("This step saves its result as"), so later steps can use it.
 
-## Reasons for differences in the result
+## Steps by group
 
-An automation can behave differently depending on the data. The same rule may send a notification on a large amount and skip it on a small one, because that is how it was built. If you expect an action that did not happen, the cause is usually a condition in the rule, not a failure.
+The list depends on the modules and integrations your organization has.
 
-## The expected result
+### Data
 
-- The effects of a rule are **permanent**: a saved value, a sent e-mail, a created document remain.
-- A rule acts **on the data it found**. On bad data it will compute a bad result.
-- Some steps **reach outside**, for example send a message. This cannot be undone like an ordinary edit.
+| Step | What it does |
+| --- | --- |
+| **Fetch records** | Reads records of a custom object, with filters, order and a limit. |
+| **Run query** | Runs a saved SQL query and keeps its result. |
+| **Create record** | Creates a record of a custom object. |
+| **Update record** | Sets fields on a record. |
+| **Update user**, **Update organization**, **Update contractor**, **Update custom field** | Change built-in entities or a custom field value. |
+| **Start workflow** | Starts a workflow on an existing record. |
+| **Move in workflow** | Runs a transition, with the same checks as for a person. Not for transitions where the user chooses the next assignee. |
+| **Set workflow assignees** | Assigns the open task to people or roles, picks a member of a role, or clears the assignee. |
+| **Filter**, **Transform**, **Aggregate**, **Sort**, **Remove duplicates** | Shape a list of items without a loop. |
+| **Check working day**, **Add working time**, **Next working day**, **Count working time**, **List days off or working days** | Calculate with the business calendar. |
+| **Look up company by VAT ID**, **Look up e-delivery address** | Look up a company or an e-Doręczenia address. |
 
-## Incorrect scope of an automation's action
+### Files
 
-Report a specific case to the administrator: which record, what event, what happened, and what you expected. The administrator can see which of the rule's steps actually performed and what was in the data, so it is easy to point out where the behavior deviates from the intent.
+| Step | What it does |
+| --- | --- |
+| **Generate document** | Makes a PDF from a document template. |
+| **Get attachments**, **Attach file**, **Delete attachment** | Read, attach or remove a record's files. Use **Attach file** after **Generate document** to put the PDF on the record. |
+
+### Logic
+
+| Step | What it does |
+| --- | --- |
+| **Condition** | Checks a value and continues on the **true** or **false** branch. |
+| **Switch** | Picks one of several cases, or **otherwise**. |
+| **Loop** | Repeats steps for each item of a list, or a set number of times (**each** / **done**). |
+| **Run script** | Runs JavaScript on the server; see [Scripts and code](/docs/en/opero/07-automatyzacja/skrypty-wlasne). |
+
+### Notifications
+
+| Step | What it does |
+| --- | --- |
+| **Send notification** | Sends an in-app notification, and an email where the notification policy allows it. **Recipients**: **Specific people**, **Company roles** (with **Company**), or **Everyone in the organization**. Also **Notification type**, **Title**, **Message**, **Link** and **Repeat handling**. See [Notifications](/docs/en/opero/07-automatyzacja/powiadomienia-z-regul). |
+| **Send email** | Sends an email, from an email template or your own content, with attachments. |
+| Mailbox steps | Reply to, update, find, link or unlink email messages (Email client module). |
+
+### Integrations
+
+| Step | What it does |
+| --- | --- |
+| **Call webhook** | Sends an HTTP request to another system. Secrets come from **Manage** → **Organization** → **Credentials**. |
+| **AI** | Produces text or JSON from the rule's data, when an AI integration is set up. |
+
+Active integrations add their own steps, for example e-Doręczenia's **Send letter**.
+
+### Flow control
+
+| Step | What it does |
+| --- | --- |
+| **Call rule** | Runs another rule with the trigger **Manual**. |
+| **Save to context** | Keeps a value for later steps. |
+| **Log to output** | Writes a message into the run's log. |
+| **Wait** | Pauses, up to 300 seconds. |
+| **Respond to webhook** | Answers the caller of a **Webhook received** rule. |
+| **Stop** | Ends the run. |
+
+Helpdesk and Portal add their steps, for example creating a ticket or adding a portal user.
+
+## Branches and errors
+
+- **Condition**, **Switch** and **Loop** have several outputs; connect each to the steps that should follow.
+- Every step can also have an **On error** output: connect it to the steps that should run when this step fails.
+- A step that is not connected to the trigger shows **Never runs**.
+
+To see which branch a run took and what data each step had, open the run in **Executions** → **Replay**; see [Testing and diagnosing rules](/docs/en/opero/07-automatyzacja/testowanie-regul#read-past-runs).
+
+## Notes
+
+- Effects stay: a saved value, a created record, a sent email or notification cannot be undone by the rule.
+- Steps that send something out (**Send email**, **Send notification**, **Call webhook**, e-Doręczenia steps) reach people or systems outside the record at once.
+
+## Related
+
+- [Rule triggers](/docs/en/opero/07-automatyzacja/wyzwalacze)
+- [Notifications](/docs/en/opero/07-automatyzacja/powiadomienia-z-regul)
+- [Scripts and code](/docs/en/opero/07-automatyzacja/skrypty-wlasne)
+- [Testing and diagnosing rules](/docs/en/opero/07-automatyzacja/testowanie-regul)
+- [PDF documents from templates](/docs/en/opero/08-raporty-i-dokumenty/szablony-dokumentow)

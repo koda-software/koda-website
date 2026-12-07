@@ -1,38 +1,66 @@
 ---
 title: "File and signature fields"
-description: "Jak dołączać dokumenty do rekordu, czym różni się pole jednego pliku od pola wielu plików i jak działa pole podpisu odręcznego."
+description: "Single-file, multi-file and signature fields: uploading, accepted types, and how a drawn signature is recorded and locked."
 ---
 
-## Documents at the record
+File fields hold named documents in the body of a record form, for example "Signed contract" or "Poster". A signature field captures a signature drawn on the screen. This page shows how to upload, replace and remove files, and how to sign.
 
-A matter rarely ends with filling in fields. A photo of the fault is added to a ticket, a scan of the signed copy to a contract, an invoice to a request. In Opero such documents are kept **at the record**, not on a network drive, so they are always together with the matter they concern.
+## Where to find it
+
+File and signature fields are on record forms: `/dashboard/<company>/custom/<module>/<object>/<recordId>`. Files that do not belong to a named field go to the **Files** tab of the side panel; see [Files](/docs/en/opero/05-rekordy/zalaczniki).
+
+![A File field with one image and a Files field with two PDF documents](/docs/_assets/opero/05-rekordy/file-fields.en.webp)
 
 ## One file or many
 
-| Kind of field | Behavior |
-| --- | --- |
-| Single-file field | holds exactly one document; uploading a new one replaces the previous |
-| Multiple-file field | holds a list of documents in a set order; you add them one at a time |
+| Type | Holds | Actions |
+| --- | --- | --- |
+| **File** | One file. | Upload, **Replace file**, **Remove file**, download. |
+| **Files** | Several files. You can pick several at once. | **Upload files**, **Add files**, remove one file, **Remove all files**, download. Files keep the order they were uploaded in. |
 
-The administrator may restrict the kind of documents a field accepts, for example to PDF files or images. If the system does not accept a file, that is usually the reason, not a fault.
+A field accepts only the file types the administrator listed for it (for example `.pdf,.jpg,.png`). A file of another type is not accepted.
 
-## Where to upload a file
+Uploaded files are saved with the record when you press **Save changes**.
 
-If a field has a name that speaks of a specific document, for example Contract scan, upload only that document there. The rest of the materials belong in the general attachments field. Order in this place decides whether anything can later be found, and whether a document template will reach for the right file.
+## Sign in a signature field
 
-## The signature field
+![An empty signature field with Sign here, the signer name box and the hint to draw with a finger, stylus or mouse](/docs/_assets/opero/05-rekordy/signature-field.en.webp)
 
-The signature field is a place for a **handwritten signature made with a finger or a stylus**, useful for handover reports, release confirmations, and consents collected on site at the client. Together with the signature itself, the date and time of signing and the signer's first and last name are recorded.
+<Steps>
+<Step>
+Draw the signature in the area marked **Sign here**, with a finger, stylus or mouse. **Clear** wipes it so you can draw again.
+</Step>
+<Step>
+Type the **Signer name**, the full name of the person signing. The field asks for it when the administrator left **Require signer name** on (the default).
+</Step>
+<Step>
+Press **Apply signature**.
+</Step>
+</Steps>
 
-Two things are worth knowing.
+The field then shows the signature and "Signed by \{name\}, \{date\}". Opero stores the signature image, the signing time, the signer's name and the signed-in user.
 
-- The signature usually **locks after it is made**: it cannot be overwritten by another. This is deliberate, because otherwise a signed document would be worthless.
-- A handwritten signature in the field **is not a qualified signature**. For documents requiring the legal effect of an electronic signature there is a separate mechanism, described in the chapter on the electronic signature.
+**Lock once signed** is on by default: a signed field cannot be signed over. When the administrator turns it off, the field offers **Sign again**.
 
-> **Example.** A technician finishes the installation, fills in the report on the phone, the client signs with a finger on the screen, and the report with the signature and date stays at the order. No one drives paper to the office.
+A drawn signature is an image of a signature. Opero has no qualified electronic signature.
 
-## What to watch for
+## Tips
 
-- **The file name matters.** A document named scan\_2.pdf is useless to the person who opens the matter a year from now.
-- **Do not duplicate documents** already uploaded elsewhere in the process. One document, one place.
-- **Sensitive data** going into attachments is subject to the same rules as the rest of the personal data in the company. If you do not have to upload it, do not.
+- Give files names that will make sense to someone opening the record a year from now.
+- Put a document in one place: either its named field or the Files tab.
+
+## For administrators
+
+An administrator adds these fields in **Manage** → **Configuration** → **Data** → **Custom Modules** → module → object → **Add field** → group **File uploads**: **File**, **Files** or **Signature**, then **Publish**.
+
+- **File** and **Files**: **Accepted File Types**, a comma-separated list such as `.pdf,.jpg,.png`.
+- **Signature**: **Pen color**, **Background color** (keep it opaque if the signature goes into PDFs), **Canvas aspect ratio** (0.5 to 10, default 3), **Require signer name** and **Lock once signed** (both on by default).
+
+How files are shown on a form (**Display mode**: **Image**, **Gallery** or **List**) is set in the form layout editor.
+
+## Related
+
+- [Files](/docs/en/opero/05-rekordy/zalaczniki)
+- [The side panel](/docs/en/opero/05-rekordy/panel-boczny)
+- [Basic fields](/docs/en/opero/05-rekordy/pola-podstawowe)
+- [PDF documents from templates](/docs/en/opero/08-raporty-i-dokumenty/szablony-dokumentow)

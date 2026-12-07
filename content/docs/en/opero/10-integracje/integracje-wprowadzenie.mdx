@@ -1,30 +1,81 @@
 ---
-title: "Integrations with other systems"
-description: "Opero potrafi wymieniać dane z innymi programami: sklepem, systemem księgowym, kalendarzem. Oznacza to dane, które pojawiają się same, i mniej przepisywania."
+title: "Integrations"
+description: "Integrations connect an organization to services such as KSeF, e-Doręczenia, Google Maps and SMS; administrators connect them in Manage and use them in rules and layouts."
 ---
 
-## What a systems integration means
+An integration connects your organization to an outside service, such as KSeF or e-Doręczenia. This page explains which integrations exist, how they show up in your daily work and where an administrator connects them.
 
-An integration is a **connection between Opero and another program** through which data passes between them without manual retyping. An order from a shop can create a matter in Opero by itself, and data from invoices can go to accounting without sending a spreadsheet by e-mail.
+## Where to find it
 
-An integration is usually **invisible** to the user. It shows itself in something appearing by itself or in your not having to enter something a second time in another place.
+Integrations are set up by an organization administrator in the admin bar: **Integrations** → **All integrations** (`/manage/<orgId>/integrations`). The same menu lists each available integration with its own page (`/manage/<orgId>/integrations/<key>`), for example **e-Doręczenia**, and **Extensions**.
 
-## How to tell that data came from outside
+| You need | For |
+| --- | --- |
+| `org.integrations.read` | Seeing the integrations and their settings. |
+| `org.integrations.update` | Connecting, changing and removing them. |
+| The integration granted to the organization | Seeing it at all. The operator of the installation grants each integration. Without any, the screen says "No integrations available". |
 
-- **A record no one created by hand.** A matter appears in the list because another system created it.
-- **A "system" author in the history.** At a change there is a mark of an automation or a connection, not a first and last name. This is intended behavior.
-- **Fields no one filled in.** The data came from outside together with the record.
+![The integrations catalog in Manage, with each integration's category, status and last verification](/docs/_assets/opero/10-integracje/integrations-catalog.en.webp)
 
-> **Example.** A client places an order in an online shop. In Opero a new matter appears with the client's data and the order items, even though no one on the team entered anything. You handle the delivery, not the retyping.
+## Available integrations
 
-## What to do with wrong data from an integration
+| Integration | What it does |
+| --- | --- |
+| **KSeF** | Sends sales invoices to the Polish national e-invoicing system, fetches purchase invoices and downloads the UPO. See [KSeF: sending and receiving invoices](/docs/en/opero/10-integracje/ksef-i-eksport-ksiegowy). |
+| **e-Doręczenia** | Connects each company's e-Delivery mailbox: address status, incoming letters as rule triggers and receiving them with a rule step. |
+| **Google Maps** | Geocoding, address validation, distances, routes and time zones in rules, on your organization's own Google Cloud project. |
+| **SMSPLANET** | Sends SMS notifications from your organization's account, with delivery history. |
+| AI providers | AI prompt steps in rules, using your organization's API key. |
 
-Integrations can be sensitive to changes on the other side. If you see that something came in incomplete or strange:
+There is no ready-made connector for an online shop, an accounting program or a calendar. Such connections are built with rules (webhook steps and inbound webhooks) or with the [Opero API](/docs/en/getting-started).
 
-- **Do not fix it yourself on every occurrence.** If the same error returns on every record, the problem is in the connection, not in this one case.
-- **Report it to the administrator with specifics**: which record, when it appeared, what is wrong. The administrator will read from the system what exactly came from outside.
-- **Do not create a record by hand "just in case"**, if you expect it to come from the integration. You will duplicate the matter.
+## How integrations show up in your work
 
-## Limitations of an integration
+You do not open integrations yourself. Once an integration is active, what it contributes appears in other places:
 
-An integration moves data, but **does not decide for you**. What is to happen with a brought-in matter is still described by a process in Opero: who verifies it, who approves it, when it is closed. A connection with another system does not replace the established flow.
+- **Record actions**, for example **Send to KSeF** in the side panel of a sales invoice.
+- **Blocks** for record layouts, for example **KSeF status** on an invoice.
+- **Rule steps and triggers**, so rules can, for example, create a cost invoice from KSeF or react when KSeF accepts an invoice.
+- **Template filters** for rules and documents.
+
+Changes made by an integration appear in a record's history under the integration's name, for example **KSeF**, instead of a person.
+
+Connected apps that act on your behalf, such as an AI assistant, are a separate thing: you manage them in your account under **Connected apps**.
+
+## Connect an integration
+
+<Steps>
+<Step>
+In **Integrations** → **All integrations**, open the integration's ⋯ menu and choose **Connect** (or **Manage** when it is already connected).
+</Step>
+<Step>
+Fill in **Where credentials come from**. The **Credential scope** decides whether one set of credentials serves the whole organization or each company has its own.
+</Step>
+<Step>
+Set **How the integration behaves** and save.
+</Step>
+<Step>
+Press **Test connection**. When the connection is verified, press **Activate**.
+</Step>
+</Steps>
+
+**One-off commands** lists the integration's commands, such as obtaining a certificate. Some integrations also have a **Diagnostics** tab.
+
+| Status | Meaning |
+| --- | --- |
+| **Not connected** | No credentials saved. |
+| **Needs credentials** | Switched on, but credentials are missing. |
+| **Verification failed** | The last connection test failed. |
+| **Disabled** | Configured but switched off. |
+| **Active** | Working. |
+
+Saving changed settings switches an active connection off until you test it again and press **Activate**; rules that use it stop running in the meantime. **Remove connection** deletes the saved configuration.
+
+When the organization's licence no longer includes an integration, its page says "This integration is unavailable under the current license. Its saved configuration is preserved."
+
+## Related
+
+- [KSeF: sending and receiving invoices](/docs/en/opero/10-integracje/ksef-i-eksport-ksiegowy)
+- [Rules: introduction](/docs/en/opero/07-automatyzacja/reguly-wprowadzenie)
+- [Record change history](/docs/en/opero/05-rekordy/historia-zmian)
+- [Install an extension](/docs/en/extensions/install)

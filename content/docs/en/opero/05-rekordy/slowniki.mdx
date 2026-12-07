@@ -1,26 +1,72 @@
 ---
 title: "Dictionaries"
-description: "Słownik to wspólna lista dozwolonych wartości, z której korzystają pola wyboru w całym systemie. Dzięki niemu wszyscy nazywają te same rzeczy tak samo."
+description: "A dictionary is a shared list of values that select fields across the organization use; adding or retiring an entry changes them all at once."
 ---
 
-## What a dictionary is for
+A dictionary is one list of values used by many select fields: contract types, cost categories, priorities. A value added to the dictionary appears at once in every field that uses it. This page explains what you see as a user and how an administrator manages dictionaries.
 
-Statuses of matters, kinds of documents, cost categories, priorities. These are values that recur in many places and must sound the same everywhere, otherwise a report stops making sense. Such a list is held by a **dictionary**: one set of values used by many select fields.
+## Where to find it
 
-The difference from a plain list at a field is practical. A value added to a dictionary appears at once in all the fields that use it, not just in one.
+- As a user you meet a dictionary through a select field on a record form. It looks like any other select field; see [Select fields](/docs/en/opero/05-rekordy/pola-wyboru-i-slowniki).
+- Administrators manage dictionaries in **Manage** → **Configuration** → **Data** → **Dictionaries** (`/manage/<orgId>/dictionaries`): "Shared value lists used by select fields in this organization."
 
-## Recognizing a dictionary field
+| You need | For |
+| --- | --- |
+| `org.dictionaries.read` | Seeing dictionaries and their entries. |
+| `org.dictionaries.create` | **New dictionary**. |
+| `org.dictionaries.update` | Changing entries, their order and the dictionary's settings. |
+| `org.dictionaries.delete` | Deleting a dictionary. |
 
-From the user's perspective a dictionary field looks like any other select field: you expand the list and choose a value. The difference is invisible, and it is meant to be. What matters is only that the values are shared, so watching over them makes sense for the whole company, not for a single record.
+## Entries
 
-## Missing values
+Each entry has:
 
-If an item you need is not on the list, report it to the administrator instead of entering something approximate in another field. Adding a value to a dictionary is a change of a minute and **works immediately**, without a system update and without waiting for a publication.
+| Part | Meaning |
+| --- | --- |
+| **Key** | Stored in the records. Typed by hand, generated from the value, or numbered, depending on **Entry key mode**. |
+| **Value** | What users see. |
+| **Fields** | Extra data of the entry, defined for the whole dictionary, for example a number of hours. A select field can show an entry field instead of the value (**Override label**). |
+| **Active** | Inactive entries are not offered in select fields. Records that already use them keep showing them. |
+| Color and icon | Shown with the value in select fields. |
 
-Keep in mind that lists are sometimes deliberately short. A category we knowingly do not add is also a decision, usually so that the summaries do not fall apart.
+## Missing or retired values
 
-## Order and retired values
+- A new entry appears in every field that uses the dictionary as soon as the dictionary is saved. There is no publishing step.
+- If a value disappears from new records but old records still show it, the entry was made inactive. Old records stay readable.
 
-The order on the list is set by the administrator, usually so that the most frequent values are on top. If a value disappears from the list on new records but is visible on old ones, it means it has been **retired**: it can no longer be chosen, but the history stays legible.
+## For administrators
 
-> **Example.** A new item, Warranty complaint, is added to the matter-kinds dictionary. From that moment it is visible in every list that uses this dictionary, without any additional change to the fields.
+### Create a dictionary
+
+<Steps>
+<Step>
+On **Dictionaries**, press **New dictionary**.
+</Step>
+<Step>
+Enter the name and the key (kebab-case, for example `contract-types`; it cannot be changed later; keys starting with `x-` are reserved for extensions) and choose the **Entry key mode**: **Custom key**, **Automatically generated (kebab-case)** or **Auto-increment**.
+</Step>
+<Step>
+Add entries with **Add entry**, then **Save changes**.
+</Step>
+</Steps>
+
+### Change entries
+
+- On the dictionary's page, open **Edit** to change entries, define entry **Fields** and drag entries into a new order. **Discard** drops unsaved changes.
+- Make entries inactive instead of deleting them: "If the dictionary is referenced by custom fields, deactivate entries instead of deleting them." A deleted entry leaves records with a value that no longer exists.
+- **Import** loads entries from a JSON or CSV file or pasted text, in **Import mode** **Merge** (add and update, keep the rest) or **Replace** (delete all current entries first). **Export** downloads the entries.
+
+### Use it in a field
+
+In the field of type **Select** or **Multi-Select**, choose **From dictionary** and pick the dictionary; see [Select fields](/docs/en/opero/05-rekordy/pola-wyboru-i-slowniki).
+
+## Notes
+
+- **System Dictionaries** are read-only lists provided by the platform. They are offered in a field's dictionary picker under **System**.
+- A dictionary installed by an extension is read-only; see [Install an extension](/docs/en/extensions/install).
+
+## Related
+
+- [Select fields](/docs/en/opero/05-rekordy/pola-wyboru-i-slowniki)
+- [Roles and permissions](/docs/en/opero/11-konto-i-dostep/role-i-uprawnienia)
+- [Install an extension](/docs/en/extensions/install)

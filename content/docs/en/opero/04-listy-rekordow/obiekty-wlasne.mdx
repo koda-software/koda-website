@@ -1,36 +1,70 @@
 ---
 title: "Custom objects"
-description: "Obiekt to rodzaj rekordu i zarazem jego definicja: ustala, jakie pola ma rekord. Definiuje go organizacja, więc obiekty i pola noszą nazwy używane w firmie."
+description: "An object defines a kind of record and its fields; your organization builds objects in custom modules and shows their records through lists on pages."
 ---
 
-## Module, object, list, record
+An object defines a kind of record, such as a contract or an incoming letter, and the fields every record of that kind has. Your organization builds its own objects, so their names and fields match the way it works. This page explains the terms you meet in the documentation and the settings that decide who sees which records.
 
-Three words worth telling apart, because they recur throughout the documentation.
+## Module, object, record, list
 
-- **An object** is a kind of thing you run in the system: a contract, a service ticket, an employee. It belongs to the system's structure and **defines the fields**, meaning it sets what information describes every record of that kind.
-- **A record** is one specific thing of that kind: contract number 14 with the Kowalski company, yesterday's ticket, employee Anna.
-- **A list** is a way of displaying the records of a single object, opened from the menu. It does not store data itself; the same records can also be shown as a kanban board or a calendar.
+| Term | What it is | Example |
+| --- | --- | --- |
+| **Custom module** | A group of related objects, built in **Manage** → **Configuration** → **Data** → **Custom Modules**. | "Kancelaria" |
+| **Object** | One kind of record and its fields. | "Pismo przychodzące" with fields Znak, Temat, Nadawca |
+| **Record** | One specific item of that kind. | Letter KP/2026/0004 |
+| **List** | A table of the object's records, placed as a block on a page. It stores nothing itself. | The "Pisma przychodzące" list on the Mailroom page |
 
-In Opero, objects are not imposed by the vendor. The organization's administrator builds them, so the fields and names match the way the company actually works rather than a universal template.
+You never open an object as such. You work with pages, lists and records. An object's records reach you through a [record list](/docs/en/opero/04-listy-rekordow/lista-rekordow) on a page, a relation field on another record, or global search.
 
-## Recognizing a record on the list
+Built-in modules such as contractors, invoices, budgets, the service catalog and helpdesk are not custom objects, but lists can show their records the same way. Modules installed by an extension are read-only and listed on the extension's page.
 
-Every object has a defined **record label**, that is, what you see as its name on the list, in search results, and in fields that point to that record. The label is built from field values, for example the number and the title, so it is different for each record and changes together with its content.
+## Object kinds
 
-> **Example.** Tickets have a label made of the number and the subject, so on the list you see "ZG/2026/114 Printer failure in HR", not the identifier alone.
+When an administrator creates an object, the **Object kind** decides what one record is and how it opens:
 
-## Actions available on a record
-
-The scope depends on the permissions you hold and on whether the record is run by a process. In a typical situation you can open it, edit fields, add a comment and an attachment, and view the change history. If the record is run by a process, some fields are locked at certain stages, and a change happens through a process transition, not through ordinary editing.
-
-## Kinds of objects you will meet
-
-| Kind | How it looks in practice |
+| Kind | What it is |
 | --- | --- |
-| Regular | a list, calendar, or kanban of records, opened from the menu, with a form for each record |
-| Subordinate | a table inside a record's form, for example offer line items, edited together with the parent record |
-| Singleton | a single form without a list, for example area settings, usually available only to administrators |
+| **List of records** | Many records, shown in a table. The usual choice. Records reach you through a list on a page. |
+| **Single record** | One page of values, such as company settings. It opens at `/dashboard/<company>/custom/<module>/<object>`, reached through a menu link. See [Single-record objects](/docs/en/opero/05-rekordy/obiekty-singletonowe). |
+| **Subordinate** | Rows that belong to a record of another object, such as the line items of a contract. You edit them inside the parent record. It can be chosen only when the object is created and has no forms or rules of its own. See [Subordinate objects](/docs/en/opero/05-rekordy/obiekty-podrzedne). |
 
-## Decisions independent of the object
+A **document object** (created with **New document object**) is a list of records whose records open as a full-page document, with a rich-text field as the page body. It cannot be a single record.
 
-The object describes what information you collect, but does not decide who will see it or what the screen looks like. Visibility is governed by permissions, and appearance by the form and the screen layout. The same object can be shown differently to different roles.
+## How a record is named
+
+Each object has a **Reference label**, built from field values, for example `{{znak}} {{temat}}`. It names a record wherever it is referenced: record pickers, relation tables and links. It is also the title of the record page and of the record in global search. A list shows its own columns, not the reference label.
+
+## Who sees which records
+
+Three settings of the object decide it, together with your permissions:
+
+| Setting | Options | Effect |
+| --- | --- | --- |
+| **Record ownership** | **Each company has its own records** / **Shared by the organization** | Own records: a record belongs to the company it was created in; other companies never see it. Shared: one set of records for every company where the object is available. |
+| **Record visibility** | **All records of the object** / **Only records they own** | With own records only, you see the records you own. Administrators and the organization owner, roles with all permissions, the read-all audience, API tokens and automation always see everything. Anyone else also sees a record while they have an open workflow task on it. |
+| **Availability** | **Active**, **Show in navigation** | An inactive object is retired without deleting its records. With **Show in navigation** off, the object leaves menus and object lists; records and direct links keep working. |
+
+## What you can do with a record
+
+Open a record from a list to see its page. The side panel has the tabs **General**, **Files** and **Comments**; the change history is under ⋯ → **Changes history**. See [The record page](/docs/en/opero/05-rekordy/formularz-rekordu) and [The side panel](/docs/en/opero/05-rekordy/panel-boczny).
+
+What you can change depends on the form and the workflow:
+
+- The form decides which fields you see and which are read only.
+- When a workflow runs the record, a stage can lock the whole record ("This stage is read-only.") or limit who may edit it. You move the record on with the workflow's transitions. See [Workflows: introduction](/docs/en/opero/06-procesy-i-zadania/procesy-wprowadzenie).
+
+## Set it up
+
+An administrator builds modules and objects in **Manage** → **Configuration** → **Data** → **Custom Modules** (`/manage/<orgId>/dynamic-modules`, module `objects`, permission `org.customModules.read`, create and update to change them). After the object, the administrator sets up its forms, then a list in **Manage** → **Configuration** → **Interface** → **Lists**, a page with that list and a menu entry. Deleting an object also deletes its lists.
+
+## Related
+
+- [Custom modules](/docs/en/opero/03-poruszanie-sie-po-systemie/moduly-wlasne)
+- [Record list](/docs/en/opero/04-listy-rekordow/lista-rekordow)
+- [The record page](/docs/en/opero/05-rekordy/formularz-rekordu)
+- [The side panel](/docs/en/opero/05-rekordy/panel-boczny)
+- [Subordinate objects](/docs/en/opero/05-rekordy/obiekty-podrzedne)
+- [Single-record objects](/docs/en/opero/05-rekordy/obiekty-singletonowe)
+- [Relation fields](/docs/en/opero/05-rekordy/pola-referencyjne)
+- [Roles and permissions](/docs/en/opero/11-konto-i-dostep/role-i-uprawnienia)
+- [Working across companies](/docs/en/opero/11-konto-i-dostep/wielofirmowosc)

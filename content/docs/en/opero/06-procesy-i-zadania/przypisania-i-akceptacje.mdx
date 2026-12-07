@@ -1,34 +1,103 @@
 ---
 title: "Assignments and approvals"
-description: "Kto dostaje sprawę na danym etapie, jak przekazać ją dalej z wyborem osoby i jak wygląda akceptacja z komentarzem oraz odrzucenie."
+description: "Who gets a record at each stage, how a transition asks for a comment or the next assignee, and how to reassign a task."
 ---
 
-## Who a matter goes to
+Each stage of a workflow has a task, and the task has an assignee: one person, several people, a role, or nobody. This page explains how the assignee is set, how approvals and rejections work, and how to hand a task to someone else.
 
-At every stage a matter has an owner: the person who is to do something with it now. The owner is determined in one of several ways. Sometimes it is set in advance, for example always the supervisor. Sometimes it is the person who started the matter. And sometimes the person is **indicated when passing it on**.
+## Where to find it
 
-That is why at some transitions you will see a person-choice field: it is you who decides whom the matter goes to at the next stage. The list is narrowed to the people who at this stage have the right to get a task.
+- On the record: side panel **General** → **Workflow** → **Assignee** (or **Assignees**).
+- On a [Board](/docs/en/opero/06-procesy-i-zadania/tablica-kanban): the assignee on each card.
+- For administrators: **Manage** → **Configuration** → **Logic** → **Workflows** → tab **Task list** (`/manage/<orgId>/workflows/tasks`), with every open task of the company.
 
-## Approval and rejection
+## How the assignee is set
 
-The most common kind of transition is a decision: Approve or Reject. A few things are worth knowing.
+The administrator sets assignment per stage in [Set up a workflow](/docs/en/opero/06-procesy-i-zadania/projektowanie-procesu).
 
-- **Some decisions require a comment.** A rejection usually asks for a justification, so the person submitting knows what to fix. Without a comment the transition will not perform.
-- **An approval moves the matter on**, to the next stage or to a close.
-- **A rejection usually turns the matter back**, for example for correction by the submitter, if the process provides for it.
+| Setting on the stage | Effect |
+| --- | --- |
+| **Assignees per record**: **One person** or **Several people** | How many people hold the task at once. |
+| **Assigned on arrival** | Who gets the task when the record enters the stage: chosen people or roles; on the starting stage also the **Starting user**. |
+| **Pick a member of a role automatically** | Opero picks one member of a role, **Round robin** or **Least loaded**. When no member qualifies, it either assigns the role (**Assign the role**) or leaves the task without an assignee (**Leave unassigned**). |
+| **Who can be assigned** | Whom the task can go to later: **Anyone in the company** or **Only these people or roles**. |
+| **Carry-over** | Keeps the assignee from the previous stage when this stage assigns no one itself. |
 
-> **Example.** A supervisor opens a leave request, clicks Reject, and the system asks for a reason. They type "clash with a colleague's leave", the request returns to the employee with that comment, rather than disappearing without a word.
+A transition can override the stage's default with **Next assignee**:
 
-## Handing over a task
+| Option | What happens when you run the transition |
+| --- | --- |
+| **Keep the stage default** | The next stage's own setting applies. |
+| **Assign to a specific person or role** | The task goes to the chosen person or role, or to the **Executing user** (you). |
+| **Let the user choose during the transition** | A dialog asks you to pick the next assignee. |
+| **Assign automatically from a role** | Opero picks a member of the role. |
 
-If a matter reached the wrong person, it can be **handed over**, provided the process allows it. You hand the task over to an indicated person, and from that moment they are the owner.
+A task assigned to a role is shared: every member of the role sees it in [My tasks](/docs/en/opero/06-procesy-i-zadania/moje-zadania) and can act on it.
 
-Handing over differs from a transition. A transition moves the matter to a different stage; handing over leaves it at the same stage, only changing the responsible person.
+## Approve or reject
 
-## Absence
+An approval in Opero is a transition. The administrator names it, for example **Zaakceptuj**, and a rejection is another transition back to an earlier stage, for example **Odrzuć** to **Przygotowanie**.
 
-For the duration of leave or illness, a **substitution** is set up. The absent person's tasks are then redirected automatically to the substitute, and the history keeps who acted on whose behalf. Nothing needs to be reassigned by hand.
+<Steps>
+<Step>
+### Pick the transition
 
-## No transition button
+On the record, click the stage in **General** → **Workflow** and pick the transition.
+</Step>
+<Step>
+### Add a comment, if asked
 
-The absence of a transition button means the move at this stage belongs to someone else, for example the approver. This is not a fault. If a matter is stuck because the owner is absent and there is no substitution, report it to the administrator or the person running the process.
+A transition marked **Comment required** opens a dialog with the field **Comment** ("Add a comment for this transition"). You cannot confirm without it. The comment is kept in [Workflow history](/docs/en/opero/06-procesy-i-zadania/historia-przebiegu).
+</Step>
+<Step>
+### Choose the next assignee, if asked
+
+A transition set to **Let the user choose during the transition** opens **Select next assignee** with the groups **Members** and **Roles**. The list holds only those the transition allows.
+</Step>
+</Steps>
+
+A transition without these settings runs at once, without a dialog. Who may run transitions at a stage is set by **Can move it to the next stage**: **Only the current assignee** or **Anyone who can see the record**. Anyone else sees the transitions disabled, with the reason "Only the current assignee can move this record to the next stage."
+
+![Transitions disabled for someone who is not the assignee, with the reason](/docs/_assets/opero/06-procesy-i-zadania/stage-control-disabled.en.webp)
+
+## Reassign a task
+
+Reassigning keeps the record at the same stage and changes who holds the task.
+
+<Steps>
+<Step>
+### Open the assignee list
+
+On the record, click the person or role next to **Assignee** in **General** → **Workflow**. On a Board you can do the same from the card.
+</Step>
+<Step>
+### Pick the new assignee
+
+Search people or pick from **Members** and **Roles**. When you may hold the task yourself, you appear at the top of the list, so you can take it.
+</Step>
+</Steps>
+
+You can reassign a task when:
+
+- you are its assignee, or a member of the role it is assigned to;
+- the stage has **Others with reassignment access may reassign the task** turned on;
+- the task has no assignee and you may edit records at this stage.
+
+Otherwise the assignee is greyed out and you see "Only the current assignee, or someone who can edit this stage, can reassign this task." The new assignee must be allowed by the stage's **Who can be assigned**. When the stage names no one, the list says "This stage names no one to assign. Add its reassignment candidates in the workflow settings."
+
+An administrator can also reassign from **Task list** in Manage: **Reassign** on the task's row opens **Reassign task**. Choose the **New assignee** and press **Reassign**; you see "Task reassigned."
+
+![The Reassign task dialog with members and roles to choose from](/docs/_assets/opero/06-procesy-i-zadania/reassign-task.en.webp)
+
+## Notes
+
+- Opero has no deputies or automatic redirection during absence. To cover for someone, reassign their tasks, or assign the stage to a role so any member can act.
+- A comment can be entered only on a transition marked **Comment required**.
+
+## Related
+
+- [My tasks](/docs/en/opero/06-procesy-i-zadania/moje-zadania)
+- [Workflows: introduction](/docs/en/opero/06-procesy-i-zadania/procesy-wprowadzenie)
+- [Workflow history](/docs/en/opero/06-procesy-i-zadania/historia-przebiegu)
+- [Roles and permissions](/docs/en/opero/11-konto-i-dostep/role-i-uprawnienia)
+- [Set up a workflow](/docs/en/opero/06-procesy-i-zadania/projektowanie-procesu)

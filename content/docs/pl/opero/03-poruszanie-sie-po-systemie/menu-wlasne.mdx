@@ -1,48 +1,65 @@
 ---
 title: "Menu własne"
-description: "Menu to lewa nawigacja systemu. Pokazuje obszary pracy firmy w kolejności i pod nazwami, które ustalił administrator, a nie sztywną listę wbudowanych ekranów."
+description: "Menu w pasku bocznym, które buduje administrator: strony, wbudowane elementy, łącza internetowe i foldery, strona startowa oraz powody, dla których Twoje menu różni się od menu kolegi."
 ---
 
-## Zastosowanie menu
+Menu w lewym pasku bocznym buduje administrator Twojej organizacji, więc jego pozycje, nazwy i kolejność odpowiadają sposobowi pracy Twojej firmy. Ta strona wyjaśnia, do czego prowadzi pozycja menu, które menu widzisz i czego menu nie robi.
 
-Menu jest listą wejść do wszystkiego, na czym pracujesz: list, dokumentów, raportów i ekranów zbiorczych. W Opero nie jest ono stałym elementem programu. Buduje je administrator organizacji, więc nazwy pozycji i ich kolejność odpowiadają temu, jak pracuje firma, a nie temu, jak nazywają się mechanizmy w systemie.
+## Gdzie to znaleźć [#where-to-find-it]
 
-W praktyce znaczy to, że menu w firmie może wyglądać zupełnie inaczej niż u innego klienta Opero. To normalne i zamierzone.
+Menu to nawigacja w lewym pasku bocznym każdego ekranu pulpitu (`/dashboard/<firma>/...`). Gdy żadne menu nie jest do Ciebie przypisane, pasek boczny pokazuje wbudowaną nawigację Opero; zobacz [Ekran pulpitu](/docs/pl/opero/02-pierwsze-kroki/orientacja-w-systemie).
 
-## Zawartość menu
+Administratorzy budują menu w **Zarządzanie** → **Konfiguracja** → **Interfejs** → **Menu** (`/manage/<organizacja>/menus`), z uprawnieniem `org.menus.read` do podglądu i `org.menus.update` do zapisu zmian.
 
-Pozycje w menu prowadzą do kilku rodzajów miejsc.
+## Czym może być pozycja menu [#what-a-menu-item-can-be]
 
-| Pozycja prowadzi do | Co zobaczysz po kliknięciu |
+Menu ma cztery rodzaje pozycji:
+
+| Pozycja | Co otwiera |
 | --- | --- |
-| Listy obiektu | listę rekordów jednego obiektu, na przykład umów, zgłoszeń albo klientów |
-| Modułu wbudowanego | gotowy obszar systemu: kontrahenci, faktury sprzedaży, faktury kosztowe, katalog usług, raporty |
-| Raportu | zestawienie z wykresem albo tabelą, przygotowane dla firmy |
-| Strony własnej | ekran zbiorczy zbudowany przez administratora, na przykład pulpit działu |
-| Adresu zewnętrznego | stronę spoza Opero, na przykład intranet albo instrukcję |
+| **Strona** | Stronę zbudowaną przez administratora z bloków: list rekordów, raportów, liczników, kalendarzy, formularzy, zadań. W ten sposób docierają do Ciebie listy rekordów, kontrahenci i faktury. Zobacz [Strony własne](/docs/pl/opero/03-poruszanie-sie-po-systemie/strony-wlasne). |
+| **Wbudowany element menu** | Ekran samego Opero: **Moje zadania**, **Skrzynka odbiorcza** (klient e-mail), **Helpdesk**, **Moje zgłoszenia**, **Faktury z KSeF** albo **Zablokowane wysyłki KSeF**. |
+| **Łącze internetowe** | Adres w Opero albo poza nim, na przykład intranet; może otwierać się w nowej karcie. |
+| **Folder** | Grupuje inne pozycje. Folder nie otwiera ekranu; kliknięcie rozwija lub zwija jego zawartość. |
 
-Pozycje mogą być pogrupowane w foldery. Folder sam w sobie nie otwiera żadnego ekranu, tylko rozwija listę pozycji, które są w środku. Foldery mogą być zagnieżdżone, ale nie głębiej niż trzy poziomy, więc menu nigdy nie zamienia się w drzewo bez dna.
+![Edytor menu: pozycje z ich rodzajem i lista Dodaj element nawigacji z wyborem Strona, Wbudowany element menu, Łącze internetowe i Folder](/docs/_assets/opero/03-poruszanie-sie-po-systemie/menu-add-item.pl.webp)
 
-> **Przykład.** W firmie budowlanej menu ma folder Sprzedaż z pozycjami Zapytania, Oferty i Umowy, folder Realizacja z pozycjami Projekty i Protokoły odbioru oraz folder Finanse z fakturami sprzedaży i kosztowymi. Pracownik działu ofertowania przez cały dzień korzysta z jednego folderu i nie widzi ekranów, które go nie dotyczą.
+Menu mieści do 200 pozycji, z folderami zagnieżdżonymi do trzech poziomów.
 
-## Nawigacja
+## Strona startowa [#the-home-page]
 
-Kliknięcie pozycji otwiera jej ekran. Kliknięcie folderu rozwija i zwija jego zawartość. Jedna pozycja w menu może być oznaczona jako **ekran startowy**: wyświetla się bezpośrednio po zalogowaniu.
+Jedna pozycja menu może być **Stroną startową**: otwiera się jako pierwsza, gdy wchodzisz na pulpit (`/dashboard`). Stroną startową może być strona, wbudowany element menu albo łącze internetowe wewnątrz Opero, nigdy folder ani adres zewnętrzny. Gdy menu nie ma strony startowej, Opero pokazuje wbudowany **Pulpit** z Twoimi zadaniami i dostępnymi modułami.
 
-Menu pokazuje etykiety w języku, który masz ustawiony w profilu. Jeżeli administrator opisał pozycję po polsku i po angielsku, zobaczysz wersję zgodną ze swoim ustawieniem. Jeżeli podał tylko jedną nazwę, będzie ona widoczna niezależnie od języka.
+## Etykiety i język [#labels-and-language]
 
-## Przyczyny różnic w menu
+Każda pozycja ma etykietę po angielsku i po polsku. Widzisz etykietę w języku interfejsu ustawionym na Twoim koncie (**Konto** → **Edytuj** → **Język**). Strony i wbudowane elementy pokazują nazwę swojej strony lub ekranu, chyba że administrator ją nadpisze. Gdy brakuje etykiety w Twoim języku, Opero pokazuje inną, która istnieje.
 
-Są trzy powody i wszystkie są zamierzone.
+## Które menu widzisz [#which-menu-you-see]
 
-- **Uprawnienia.** Pozycja prowadząca do danych, do których nie masz dostępu, nie ma dla użytkownika sensu, więc jej nie zobaczysz.
-- **Firma.** W organizacjach prowadzących kilka firm część obszarów jest udostępniona tylko wybranym z nich. Po przełączeniu firmy menu może więc wyglądać inaczej.
-- **Rola.** Organizacja może mieć więcej niż jedno menu i kierować różne menu do różnych grup odbiorców, na przykład osobne dla zarządu, a osobne dla magazynu.
+Organizacja może mieć kilka menu, na przykład jedno dla biura i jedno dla magazynu. W każdej firmie widzisz dokładnie jedno z nich:
 
-## Ograniczenia menu
+1. aktywne menu, które wskazuje Ciebie bezpośrednio;
+2. w przeciwnym razie aktywne menu przypisane do jednej z Twoich ról;
+3. w przeciwnym razie aktywne menu dla **Wszystkich członków firmy**.
 
-Menu nie nadaje uprawnień i nie odbiera dostępu. Jest wyłącznie spisem wejść. Ukrycie pozycji nie zabezpiecza danych, a jej pokazanie nie otworzy ekranu, do którego nie masz prawa. Dostępem rządzą role i uprawnienia, opisane osobno.
+Menu, które nie jest **Menu domyślnym** organizacji, ma pierwszeństwo przed domyślnym; menu domyślne jest dla wszystkich pozostałych. Menu musi też być dostępne w firmie, w której pracujesz. Nieaktywne menu nie pokazuje się nigdzie. Dlatego Twoje menu może różnić się od menu kolegi i może zmienić się po przełączeniu firmy.
 
-## Braki w menu i tryb zgłaszania
+## Czego menu nie robi [#what-the-menu-does-not-do]
 
-Jeżeli codziennie korzystasz z ekranu, do którego dochodzisz okrężną drogą, zgłoś to administratorowi instancji. Dodanie pozycji do menu, zmiana jej nazwy albo przeniesienie do innego folderu to zmiana konfiguracji na kilka minut, bez aktualizacji systemu.
+Menu nie nadaje uprawnień i ich nie odbiera. O tym, co możesz otworzyć, decydują role i uprawnienia.
+
+- **Wbudowane elementy** są ukryte, gdy ich moduł nie jest dostępny w firmie, a niektóre (helpdesk, KSeF) także gdy nie masz uprawnienia.
+- **Pozycje typu Strona nie są ukrywane**, gdy nie możesz otworzyć strony: kliknięcie takiej pozycji pokazuje stronę „nie znaleziono”. Powiedz o tym administratorowi, aby usunął pozycję z Twojego menu albo dał Ci dostęp do strony.
+
+## Prośba o zmianę [#asking-for-a-change]
+
+Dodanie pozycji, zmiana nazwy albo przeniesienie do innego folderu to zmiana w **Zarządzanie** → **Konfiguracja** → **Interfejs** → **Menu**, zapisywana przyciskiem **Zapisz zmiany**, bez aktualizacji Opero. Gdy do ekranu, którego używasz codziennie, docierasz okrężną drogą, poproś administratora o pozycję w menu.
+
+## Powiązane [#related]
+
+- [Ekran pulpitu](/docs/pl/opero/02-pierwsze-kroki/orientacja-w-systemie)
+- [Strony własne](/docs/pl/opero/03-poruszanie-sie-po-systemie/strony-wlasne)
+- [Moduły własne](/docs/pl/opero/03-poruszanie-sie-po-systemie/moduly-wlasne)
+- [Role i uprawnienia](/docs/pl/opero/11-konto-i-dostep/role-i-uprawnienia)
+- [Praca w wielu firmach](/docs/pl/opero/11-konto-i-dostep/wielofirmowosc)
+- [Języki i wersje treści](/docs/pl/opero/11-konto-i-dostep/jezyki-i-lokalizacja)

@@ -1,42 +1,83 @@
 ---
 title: "Pola podstawowe"
-description: "Tekst, liczba, kwota, data, przełącznik, e-mail, telefon, NIP, adres i kolor. Co oznacza każdy rodzaj pola na formularzu i dlaczego system nie przyjmuje niektórych wartości."
+description: "Typy pól na formularzu rekordu: tekst, liczby, kwoty, daty, Tak/Nie, kolor i dane kontaktowe, oraz to, co Opero sprawdza przy zapisie."
 ---
 
-## Pole jako jednostka informacji
+Formularz rekordu składa się z pól, a każde pole ma typ. Typ decyduje, co możesz wpisać, jak wartość jest pokazana i jak jest sprawdzana przy zapisie. Ta strona opisuje typy proste: tekst, liczby, kwoty, Tak/Nie, daty, kolor i dane kontaktowe. Pola wyboru, powiązań, plików i tekstu sformatowanego mają osobne strony.
 
-Formularz rekordu składa się z pól. Każde pole ma swój rodzaj, a rodzaj decyduje o tym, co da się w nim wpisać, jak wartość wygląda na liście i jak zachowuje się przy wyszukiwaniu. Dlatego data nie jest zwykłym tekstem, a kwota nie jest zwykłą liczbą.
+## Gdzie to znaleźć [#where-to-find-it]
 
-## Rodzaje pól, które spotkasz najczęściej
+- Na stronie rekordu obiektu własnego: `/dashboard/<firma>/custom/<moduł>/<obiekt>/<idRekordu>` (podgląd), `/edit` i `/new`. Zobacz [Strona rekordu](/docs/pl/opero/05-rekordy/formularz-rekordu).
+- To, które pola pokazuje formularz i w jakiej kolejności, ustala układ formularza. Zobacz [Układ formularza](/docs/pl/opero/05-rekordy/uklady-formularzy).
 
-| Pole | Co w nie wpisujesz |
+![Pola Data, Data i godzina, Liczba, Liczba dziesiętna, Wartość pieniężna, Tak/Nie i Kolor na formularzu rekordu](/docs/_assets/opero/05-rekordy/basic-fields.pl.webp)
+
+## Typy pól [#field-types]
+
+Nazwy typów poniżej to te, które administrator wybiera przy dodawaniu pola.
+
+| Typ | Co wpisujesz | Uwagi |
+| --- | --- | --- |
+| **Tekst** | Jedną linię: nazwę, tytuł, numer obcy. | |
+| **Pole tekstowe** | Kilka linii zwykłego tekstu, bez formatowania. | Tekst z formatowaniem: zobacz [Pola tekstu sformatowanego](/docs/pl/opero/05-rekordy/pola-tekstu-sformatowanego). |
+| **E-mail** | Adres e-mail. | Zapisywany jako tekst; Opero nie sprawdza formatu przy zapisie. |
+| **Telefon** | Numer telefonu. | Normalizowany i sprawdzany przy zapisie. |
+| **URL** | Adres strony. | Zapisywany jako tekst; Opero nie sprawdza formatu przy zapisie. |
+| **Identyfikator VAT** | Numer VAT (NIP). | Gdy administrator włączy **Weryfikację**, Opero sprawdza numer w rejestrze firm i pokazuje „Numer VAT zweryfikowany” albo „Numer VAT nie jest zarejestrowany”. Może też wypełnić inne pola danymi z rejestru. |
+| **Adres e-Doręczeń** | Adres do e-Doręczeń, `AE:PL-NNNNN-NNNNN-LLLLL-CC`. | Sprawdzany jest format i suma kontrolna. Pole może wyszukiwać adresy w rejestrze. |
+| **Liczba** | Liczbę całkowitą. | Ułamki nie są przyjmowane; użyj Liczby dziesiętnej. |
+| **Liczba dziesiętna** | Liczbę z częścią ułamkową. | Zapisywana z 4 miejscami po przecinku. |
+| **Wartość pieniężna** | Kwotę. | Walutę ustala dla pola administrator; wpisujesz tylko kwotę. |
+| **Tak/Nie** | Tak albo nie. | Pokazywane jako przełącznik albo jako pole wyboru z trzecim, pustym stanem („nie ustawiono”), zależnie od ustawienia pola. |
+| **Data** | Dzień kalendarzowy. | Bez godziny i bez strefy czasowej. |
+| **Data i godzina** | Moment: dzień i godzinę. | Pokazywana w Twojej strefie czasowej. |
+| **Kolor** | Kolor w zapisie `#RRGGBB`. | Wybierz go albo wpisz kod. |
+| **Punkt geograficzny** | Punkt na mapie. | |
+| **Pole HTML** | Nic: pokazuje treść przygotowaną przez administratora, uzupełnioną danymi rekordu. | Nie edytujesz go w rekordzie. |
+
+Pozostałe typy mają własne strony:
+
+- **Wybór** i **Wiele wyborów**: [Pola wyboru](/docs/pl/opero/05-rekordy/pola-wyboru-i-slowniki)
+- **Pole kodu generowanego**: [Numery i pola wyliczane](/docs/pl/opero/05-rekordy/pola-wyliczane)
+- **Inny obiekt** (rekordy, użytkownicy, kontrahenci): [Pola powiązań](/docs/pl/opero/05-rekordy/pola-referencyjne)
+- **Obiekt podrzędny**: [Obiekty podrzędne](/docs/pl/opero/05-rekordy/obiekty-podrzedne)
+- **Plik**, **Pliki** i **Podpis**: [Pola plików i podpisu](/docs/pl/opero/05-rekordy/pola-plikow)
+- **Tekst sformatowany**: [Pola tekstu sformatowanego](/docs/pl/opero/05-rekordy/pola-tekstu-sformatowanego)
+
+## Data a Data i godzina [#date-versus-date--time]
+
+**Data** to sam dzień: termin płatności 14 marca to 14 marca niezależnie od tego, gdzie jesteś. **Data i godzina** to moment, a Opero pokazuje go w Twojej strefie czasowej, więc u osoby w innej strefie godzina, a koło północy nawet dzień, jest inna. Strefę czasową ustawiasz na swoim koncie; zobacz [Konto użytkownika i profil](/docs/pl/opero/11-konto-i-dostep/uzytkownicy-i-konta).
+
+## Gdy wartość zostaje odrzucona [#when-a-value-is-rejected]
+
+Po naciśnięciu **Zapisz zmiany** Opero sprawdza wartości. Gdy coś się nie zgadza, widzisz komunikat „Popraw zaznaczone pola” i opis błędu pod każdym polem. Sprawdzane jest:
+
+| Sprawdzenie | Co się dzieje |
 | --- | --- |
-| Tekst | krótka informacja w jednej linii: nazwa, tytuł, numer obcy |
-| Tekst wielolinijkowy | dłuższy opis bez formatowania, na przykład uwagi |
-| Liczba | wartość liczbowa, na przykład liczba sztuk, dni albo godzin |
-| Kwota | wartość pieniężna razem z walutą |
-| Przełącznik | odpowiedź tak albo nie |
-| Data | dzień bez godziny: termin, data wystawienia, data zdarzenia |
-| Data z godziną | konkretny moment: początek wizyty, chwila wysyłki |
-| E-mail, telefon, adres strony | dane kontaktowe w formacie sprawdzanym przez system |
-| NIP | numer identyfikacji podatkowej, z możliwością sprawdzenia kontrahenta |
-| Pole wyboru | lista gotowych wartości, na przykład ze słownika |
+| Pole wymagane jest puste | „Wprowadź wartość w tym polu.” To, czy pole jest wymagane, ustawia się w formularzu, nie w polu. |
+| Wartość nie pasuje do typu | Liczba z ułamkiem, tekst w polu liczbowym, nieistniejąca data, na przykład 30 lutego. Zła data jest odrzucana, a nie przesuwana na marzec. |
+| Numer telefonu jest nieprawidłowy | Pole Telefon jest sprawdzane i normalizowane. |
+| Numer VAT albo adres e-Doręczeń ma zły format | Format jest sprawdzany przy zapisie. |
 
-## Przyczyny odrzucenia wartości
+## Pola tylko do odczytu [#read-only-fields]
 
-Najczęstsze powody odrzucenia wpisu są cztery i każdy z nich jest celowy.
+Pole, którego nie możesz edytować, jest tylko do odczytu z jednego z tych powodów:
 
-- **Zły format.** W polu e-mail albo telefonie system pilnuje kształtu wartości, żeby dało się potem z niej skorzystać, na przykład wysłać wiadomość.
-- **Liczba zamiast tekstu.** W polu liczbowym nie zapiszesz jednostki ani komentarza. Jeżeli potrzebujesz dopisku, powinno istnieć osobne pole na uwagi.
-- **Nieistniejący dzień.** Data trzydziestego lutego jest błędem, a nie zostaje milcząco przesunięta na marzec.
-- **Pole wymagane.** Rekordu nie da się zapisać bez wypełnienia pól oznaczonych jako wymagane.
+- Formularz oznacza je jako **Tylko do odczytu**. To ustawienie pola w tym formularzu; zobacz [Układ formularza](/docs/pl/opero/05-rekordy/uklady-formularzy).
+- To Pole kodu generowanego, które po utworzeniu rekordu jest tylko do odczytu; zobacz [Numery i pola wyliczane](/docs/pl/opero/05-rekordy/pola-wyliczane).
+- Skrypt formularza ustawia je jako tylko do odczytu.
+- Zablokowany jest cały rekord: jego etap procesu ma typ **Zablokowany do edycji** i widzisz „Ten etap jest tylko do odczytu.” Blokuje to wszystkie pola, nie pojedyncze. Zobacz [Procesy: wprowadzenie](/docs/pl/opero/06-procesy-i-zadania/procesy-wprowadzenie).
 
-## Data a data z godziną
+## Dla administratorów [#for-administrators]
 
-To rozróżnienie bywa mylące, więc warto je znać. **Data** oznacza dzień jako taki: termin płatności czternastego marca jest czternastego marca niezależnie od tego, gdzie jesteś. **Data z godziną** oznacza konkretny moment i przy pracy w innej strefie czasowej może wyświetlić się jako inna godzina, a przy wartościach nocnych nawet jako inny dzień.
+Administrator dodaje pola w **Zarządzanie** → **Konfiguracja** → **Dane** → **Moduły własne** → moduł → obiekt → **Dodaj pole** (`/manage/<orgId>/dynamic-modules/<moduł>/objects/<obiekt>`). Inspektor pola ma sekcje **Typ pola**, **Właściwości** (Nazwa pola, Klucz pola) i **Opcje pola** (na przykład **Wartość domyślna**, **Przyspiesz listy i filtry** i **Tłumaczalne**). Zmiany wchodzą w życie po **Opublikuj**. Klucza pola nie można zmienić po publikacji, a zmiana typu pola usuwa zapisane wartości (**Zmień typ i usuń wartości**). **Wymagane** i **Tylko do odczytu** ustawia się w edytorze układu formularza.
 
-Jeżeli więc widzisz w systemie termin bez godziny, to nie jest niedopatrzenie: tak ma być.
+## Powiązane [#related]
 
-## Pola tylko do odczytu
-
-Część pól ma szare tło i nie da się ich edytować. Zwykle znaczy to jedną z trzech rzeczy: wartość wylicza automat, wartość nadał system przy zapisie (na przykład numer), albo rekord stoi na etapie procesu, na którym to pole jest zablokowane. W żadnym z tych przypadków nie jest to usterka.
+- [Pola wyboru](/docs/pl/opero/05-rekordy/pola-wyboru-i-slowniki)
+- [Numery i pola wyliczane](/docs/pl/opero/05-rekordy/pola-wyliczane)
+- [Pola powiązań](/docs/pl/opero/05-rekordy/pola-referencyjne)
+- [Pola plików i podpisu](/docs/pl/opero/05-rekordy/pola-plikow)
+- [Pola tekstu sformatowanego](/docs/pl/opero/05-rekordy/pola-tekstu-sformatowanego)
+- [Układ formularza](/docs/pl/opero/05-rekordy/uklady-formularzy)
+- [Procesy: wprowadzenie](/docs/pl/opero/06-procesy-i-zadania/procesy-wprowadzenie)

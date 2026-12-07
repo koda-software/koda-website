@@ -1,42 +1,154 @@
 ---
-title: "Widoki listy: lista, kanban, kalendarz"
-description: "Te same dane można pokazać na trzy sposoby: jako tabelę, jako tablicę kart w kolumnach albo jako kalendarz. Czym się różnią, do czego nadaje się każdy z nich i co pozostaje wspólne niezależnie od widoku."
+title: "Lista, podgląd, tablica i kalendarz"
+description: "Jedna lista, cztery rodzaje widoku (lista, podgląd, tablica, kalendarz) wybierane w oknie Wyświetlanie, oraz układy, które zapamiętują ustawienia."
 ---
 
-## Jeden zbiór danych, trzy sposoby pokazania
+Ta sama lista może pokazywać rekordy jako tabelę, tabelę z rekordem obok, tablicę kart albo kalendarz. Ta strona opisuje cztery rodzaje widoku, ich ustawienia w oknie **Wyświetlanie** oraz układy, które zapisują widok, aby można było do niego wrócić.
 
-Lista rekordów nie musi wyglądać jak tabela. Ten sam zbiór spraw można wyświetlić **jako listę, jako tablicę kanban albo jako kalendarz**. To nie są trzy różne miejsca w systemie ani trzy kopie danych: to trzy układy tego samego listy.
+## Gdzie to znaleźć [#where-to-find-it]
 
-Wybór układu zależy od konfiguracji danej listy albo listy własnej. Część miejsc ma jeden ustalony układ, w części można się przełączać.
+Na każdej [liście rekordów](/docs/pl/opero/04-listy-rekordow/lista-rekordow) użyj paska narzędzi nad listą:
 
-## Zastosowania poszczególnych układów
+- **Wyświetlanie** (ikona z suwakami) otwiera rodzaje widoku i ich ustawienia.
+- **Układy** i zakładki układów po lewej przełączają między zapisanymi układami.
 
-| Układ | Pokazuje | Nadaje się do |
+Każdy użytkownik może zmieniać widok i zapisywać własne układy. Okno **Wyświetlanie** pokazuje tylko te rodzaje widoku, które oferuje lista.
+
+## Wybór rodzaju widoku [#choose-a-view-kind]
+
+Kliknij **Wyświetlanie** i wybierz rodzaj u góry okna.
+
+![Okno Wyświetlanie z czterema rodzajami widoku, ustawieniami listy i listą kolumn](/docs/_assets/opero/04-listy-rekordow/display-list.pl.webp)
+
+| Rodzaj | Co widzisz | Dostępny, gdy |
 | --- | --- | --- |
-| Lista | wiersze z kolumnami wybranych pól | szukania konkretnej sprawy, porównywania, eksportu |
-| Kanban | karty rozłożone w kolumnach | oceny, gdzie stoi praca i co się piętrzy |
-| Kalendarz | rekordy umieszczone na dniach | pracy, w której liczy się data: wizyty, terminy, harmonogram |
+| **Lista** | Tabela z jednym wierszem na rekord. | Zawsze. |
+| **Podgląd** | Lista po lewej, wybrany rekord po prawej. | Źródło może otwierać rekordy obok listy. |
+| **Tablica** | Karty w kolumnach, jedna kolumna na opcję pola albo etap procesu. | Źródło ma pole wyboru albo opublikowany proces. |
+| **Kalendarz** | Rekordy umieszczone na datach. | Źródło ma pole daty. |
 
-Praktyczna zasada: **listy używasz, gdy szukasz jednej sprawy, kanbanu i kalendarza, gdy chcesz zobaczyć całość**. Kanban odpowiada na pytanie „na czym stoimy", kalendarz na pytanie „co i kiedy".
+Rekord utworzony lub zmieniony w dowolnym miejscu pojawia się we wszystkich widokach. Filtry przechodzą między widokami; zobacz [Filtry na tablicy](#filters-on-a-board).
 
-> **Przykład.** Ten sam lista zgłoszeń: na liście filtrujesz po kliencie i znajdujesz konkretne zgłoszenie sprzed miesiąca. Na kanbanie widzisz, że dwadzieścia zgłoszeń czeka na weryfikację, a w realizacji nie ma nic. Na kalendarzu sprawdzasz, ile wizyt przypada na czwartek.
+## Lista [#list]
 
-## Elementy wspólne dla wszystkich układów
+Ustawienia widoku listy w oknie **Wyświetlanie**:
 
-To najważniejsza rzecz w tym temacie, bo oszczędza nieporozumień.
+| Ustawienie | Do czego służy |
+| --- | --- |
+| **Grupowanie** | Grupuje wiersze według kolumny; **Brak grupowania** je wyłącza. |
+| **Kolejność grup** | Porządkuje grupy według wartości albo liczby. |
+| **Zapamiętaj rozwinięte grupy** | Zostawia otwarte grupy otwarte, gdy wrócisz. |
+| **Wiersz filtrów w nagłówku** | Pokazuje wiersz pól filtrów pod nagłówkami. |
+| **Kolumna akcji wiersza** | Pokazuje przycisk **Akcje** na końcu każdego wiersza. |
+| **Wierszy na stronę** | 25, 50 albo 100. |
+| **Kolumny** | Pokazuj, ukrywaj i przeciągaj kolumny, aby ustalić kolejność. |
+| **Resetuj ustawienia** | Resetuje te ustawienia. |
 
-- **Dane są te same.** Zmiana układu niczego nie tworzy ani nie kasuje. Rekord dopisany na kanbanie zobaczysz na liście i odwrotnie.
-- **Uprawnienia są te same.** Układ nie pokazuje niczego, do czego nie masz dostępu. Jeżeli czegoś nie widzisz na liście, na kalendarzu też się nie pojawi.
-- **Filtry zwykle działają tak samo.** Zawężenie zbioru dotyczy danych, a nie sposobu ich rysowania.
+## Podgląd [#split]
 
-> **Pusty kalendarz to zwykle brak daty, nie brak rekordów.** Kalendarz umieszcza rekord na dniu na podstawie pola daty. Rekord bez wypełnionej daty nie zostanie umieszczony w kalendarzu, mimo że na liście widać go normalnie. Gdy kalendarz wygląda na pusty, sprawdź go najpierw na liście.
+![Widok podglądu: lista umów po lewej i wybrana umowa po prawej](/docs/_assets/opero/04-listy-rekordow/split.pl.webp)
 
-## Ograniczenia układu
+Wybierz rekord po lewej, aby otworzyć go po prawej. Dopóki tego nie zrobisz, prawa strona pokazuje „Wybierz rekord, aby go tu zobaczyć”. **Poprzedni rekord** i **Następny rekord** przechodzą po liście.
 
-Układ jest sposobem prezentacji, więc **nie wpływa na to, co wolno zrobić ze sprawą**. Jeżeli na tablicy nie da się przesunąć karty do innej kolumny, przyczyna leży w procesie albo w uprawnieniach, a nie w tym, że patrzysz na kanban zamiast na listę.
+W oknie **Wyświetlanie** sekcja **Układ wiersza** ustala, co pokazuje każdy wiersz po lewej: **Tytuł wiersza**, **Przed tytułem**, **Drugi wiersz**, **Znaczniki wiersza** i **Czas wiersza**. **Kolumna akcji wiersza** i **Wierszy na stronę** działają jak w widoku listy.
 
-Tak samo działa to w drugą stronę: jeżeli w danej liście nie ma widoku kalendarza, to decyzja konfiguracyjna, a nie usterka.
+## Tablica [#board]
 
-## Powiązane
+![Układ Obieg: umowy jako karty w kolumnach według etapu procesu](/docs/_assets/opero/04-listy-rekordow/board-workflow.pl.webp)
 
-Lista rekordów opisuje listę i pracę na niej. Tablica kanban opisuje szczegółowo pracę na kartach i przesuwanie ich między etapami. Wyszukiwanie i filtrowanie opisuje zawężanie zbioru. Listy własne opisują zestawienia budowane pod konkretną potrzebę.
+Tablica działa w jednym z dwóch trybów:
+
+| Tryb | Kolumny | Przeciągnięcie karty |
+| --- | --- | --- |
+| **Wartości pola** | Opcje jednego pola. | Zmienia to pole w rekordzie. |
+| **Etapy procesu** | Etapy procesu. | Przenosi rekord do kolejnego etapu przez przejście procesu. |
+
+Kliknij kartę, aby otworzyć rekord w oknie. Karty nie mają przycisku dodawania; użyj **Utwórz** nad listą.
+
+Ustawienia tablicy w oknie **Wyświetlanie**:
+
+| Ustawienie | Do czego służy |
+| --- | --- |
+| **Kolumny z** | Pole albo proces, z którego powstają kolumny. |
+| **Ukryj puste kolumny** | Ukrywa kolumny bez kart. |
+| **Karty w kolumnie** | Ile kart wczytuje każda kolumna. |
+| **Sortuj karty według**, **Kierunek** | Kolejność kart w kolumnie. |
+| **Pokaż nierozpoczęte**, **Zakres tablicy** | Tylko tablice procesu: pokazuje rekordy, w których proces się nie rozpoczął; pokazuje **Każdy rekord** albo tylko **Rekordy bez osoby**. |
+| **Układ karty** | Co pokazuje karta: **Tytuł karty**, **Przed tytułem**, **Ikony i kolory**, **Wiersze szczegółów**, **Znaczniki karty**, **Stopka karty**, **Kolor akcentu**. |
+| **Osoba przypisana** | Które pole użytkownika pokazują karty. Możesz zmienić przypisanie bezpośrednio z karty. |
+
+Gdy karty nie da się przenieść:
+
+- Na tablicy **Wartości pola** nie przeniesiesz kart, jeśli nie możesz edytować tego pola albo rekord prowadzi proces.
+- Na tablicy **Etapy procesu** przeniesienie wykonuje przejście. Obowiązują te same zasady co przy przejściu na stronie rekordu.
+
+Pracę z tablicami procesu opisuje strona [Tablica etapów procesu](/docs/pl/opero/06-procesy-i-zadania/tablica-kanban).
+
+## Kalendarz [#calendar]
+
+![Układ Kalendarz: umowy umieszczone na datach w widoku miesiąca](/docs/_assets/opero/04-listy-rekordow/calendar.pl.webp)
+
+Okres zmieniasz przyciskami **Miesiąc**, **Tydzień**, **Dzień** i **Lista**, a **Dzisiaj** wraca do bieżącej daty. Kliknij wydarzenie, aby otworzyć rekord w oknie. Przeciągnij wydarzenie na inną datę, aby zmienić termin; po upuszczeniu widzisz „Przeniesiono. W razie potrzeby dostosuj godzinę.”.
+
+Ustawienia kalendarza w oknie **Wyświetlanie**:
+
+| Ustawienie | Do czego służy |
+| --- | --- |
+| **Tryb** | **Pojedyncza data**: każde wydarzenie ma jedną datę, a przeciągnięcie zmienia tylko tę datę. **Zakres dat**: każde wydarzenie trwa od daty początku do daty końca, a przeciągnięcie przesuwa obie. |
+| **Pole daty** (i **Pole daty końcowej** dla zakresu) | Które daty umieszczają rekord w kalendarzu. |
+| **Sortuj wydarzenia według**, **Kierunek** | Kolejność wydarzeń w danym dniu. |
+| **Pola wydarzenia** | Do 5 pól na każdym wydarzeniu. Pierwsze jest tytułem. |
+
+Kalendarz umieszcza rekord tylko wtedy, gdy jego pole daty jest wypełnione; rekordy bez tej daty widać tylko w widoku listy. Znacznik **Tylko do odczytu** oznacza, że nie możesz przeciągać wydarzeń, na przykład dlatego, że twój formularz edycji nie zawiera pola daty albo nie możesz aktualizować tych rekordów.
+
+## Filtry na tablicy [#filters-on-a-board]
+
+Filtry ustawione w widoku listy działają dalej po przełączeniu na tablicę, ale tablica nie filtruje po każdej kolumnie. Znacznik takiego filtra pokazuje wtedy „Pole \{name\} nie może filtrować tej tablicy, więc nie zostało tu zastosowane. Nadal działa w widoku tabeli.”. Tablica procesu filtruje tylko po własnych kolumnach rekordu.
+
+## Układy [#layouts]
+
+Układ zapisuje sposób oglądania listy: rodzaj widoku, filtry, sortowanie, grupowanie, kolumny, układ kart i liczbę wierszy na stronie. Każdy układ jest zakładką nad listą.
+
+![Panel Układy: układy listy oznaczone „z listy”, Ustaw jako domyślny i Nowy układ z bieżącego stanu](/docs/_assets/opero/04-listy-rekordow/layouts.pl.webp)
+
+- **Układy z listy.** Administrator listy przygotowuje układy dla wszystkich użytkowników. Są oznaczone **z listy**. Nie możesz ich zmienić ani usunąć, ale możesz je duplikować, przypinać i odpinać oraz ustawić jeden jako domyślny.
+- **Twoje układy.** Widzisz je tylko ty.
+
+### Zapisywanie układu [#save-a-layout]
+
+<Steps>
+<Step>
+### Ustaw widok [#shape-the-view]
+
+Wybierz rodzaj widoku w oknie **Wyświetlanie**, a potem ustaw filtry, sortowanie, grupowanie i kolumny.
+</Step>
+<Step>
+### Zapisz go [#save-it]
+
+Kliknij **+** (**Nowy układ**) obok zakładek albo **Układy** → **Nowy układ z bieżącego stanu…**. Wpisz **Nazwa układu** i kliknij **Zapisz układ**.
+</Step>
+</Steps>
+
+Gdy zmienisz otwarty układ, jego zakładka pokazuje dwie ikony: **Zapisz zmiany w tym układzie** (tylko twoje układy) i **Odrzuć zmiany**, która wraca do zapisanego stanu. Aby zachować zmiany układu z listy, zapisz je jako nowy układ. Kropka na innej zakładce (**Niezapisane zmiany**) oznacza, że zostawiłeś tam zmiany; wrócą, gdy ją otworzysz.
+
+### Zarządzanie układami [#manage-layouts]
+
+Kliknij zakładkę prawym przyciskiem albo użyj panelu **Układy**:
+
+| Pozycja | Do czego służy |
+| --- | --- |
+| **Zmień nazwę**, **Duplikuj**, **Usuń** | Działają na twoich układach; **Duplikuj** działa też na układach z listy. |
+| **Ikona i kolor…** | Ustawia ikonę i kolor zakładki. |
+| **Przypnij \{name\} jako kartę** / **Usuń \{name\} z kart** | Pokazuje albo ukrywa układ jako zakładkę. |
+| **Ustaw jako domyślny** / **Usuń jako domyślny** | Układ domyślny otwiera się jako pierwszy. Oznacza go gwiazdka i **Układ domyślny**. |
+
+## Konfiguracja [#set-it-up]
+
+Administrator wybiera, z których rodzajów widoku mogą korzystać użytkownicy, i przygotowuje układy dla wszystkich (do 20) w **Zarządzanie** → **Konfiguracja** → **Interfejs** → **Listy** → lista → **Układy list**. Tablica **Etapy procesu** wymaga opublikowanego procesu dla obiektu (**Zarządzanie** → **Konfiguracja** → **Logika** → **Procesy**).
+
+## Powiązane [#related]
+
+- [Lista rekordów](/docs/pl/opero/04-listy-rekordow/lista-rekordow)
+- [Filtrowanie i sortowanie](/docs/pl/opero/04-listy-rekordow/wyszukiwanie-i-filtrowanie)
+- [Tablica etapów procesu](/docs/pl/opero/06-procesy-i-zadania/tablica-kanban)
+- [Procesy: wprowadzenie](/docs/pl/opero/06-procesy-i-zadania/procesy-wprowadzenie)

@@ -1,31 +1,82 @@
 ---
-title: "Załączniki"
-description: "Do rekordu dopina się pliki: skany, umowy, zdjęcia, oferty. Załączniki trzymają dokumenty tam, gdzie ich miejsce, przy sprawie, której dotyczą."
+title: "Pliki"
+description: "Dokumenty rekordu w zakładce Pliki: przesyłanie, podgląd, pobieranie, opis i usuwanie."
 ---
 
-## Pliki przy sprawie
+Zakładka **Pliki** w panelu bocznym przechowuje dokumenty należące do rekordu: skany, oferty, zdjęcia, wygenerowane pliki PDF. Ta strona pokazuje, jak je przesyłać, oglądać, pobierać, opisywać i usuwać.
 
-Załącznik to plik dopięty do rekordu: skan podpisanej umowy przy tej umowie, zdjęcie usterki przy zgłoszeniu, oferta PDF przy zapytaniu. Dzięki temu dokumenty nie krążą po mailach ani dyskach, tylko leżą tam, gdzie ich szukasz, przy sprawie, której dotyczą.
+![Zakładka Pliki rekordu z dwoma plikami PDF, przyciskiem Prześlij i przyciskami widoku siatki i listy](/docs/_assets/opero/05-rekordy/files-tab.pl.webp)
 
-Załączniki mają stałe miejsce: **zakładkę Załączniki w panelu bocznym** formularza. Jest ona częścią systemu, więc wygląda tak samo przy każdym rekordzie i nie trzeba jej szukać.
+## Gdzie to znaleźć [#where-to-find-it]
 
-Czym innym są pola plików w obszarze głównym. Pojawiają się wtedy, gdy rekord ma konkretny, nazwany dokument, na przykład pole Skan protokołu odbioru. Zakładka Załączniki przyjmuje wszystko pozostałe.
+- Strona rekordu → panel boczny → **Pliki**. Zakładka pokazuje liczbę plików, na przykład **Pliki 2**.
+- Na stronie tworzenia zakładka Pliki już działa: przesłane pliki zostaną dołączone przy tworzeniu rekordu.
 
-## Praca z załącznikami
+| Potrzebujesz | Do czego |
+| --- | --- |
+| Dostępu do odczytu rekordu | Oglądania i pobierania jego plików. |
+| Uprawnienia firmowego „Create Attachments” (`company.attachments.create`) | Przesyłania. Bez niego przycisk **Prześlij** jest niewidoczny. |
+| „Update Attachments” (`company.attachments.update`) | Edycji opisu pliku. |
+| „Delete Attachments” (`company.attachments.delete`) | Usuwania pliku z rekordu. |
 
-- **Dodajesz plik** do rekordu, wskazując go z dysku. Po dodaniu jest widoczny dla każdego, kto ma dostęp do rekordu.
-- **Otwierasz i pobierasz** załączone pliki, żeby je przejrzeć albo wysłać dalej.
-- **Wiele plików** przy jednym rekordzie to norma: komplet dokumentów sprawy trzymasz razem.
+## Prześlij plik [#upload-a-file]
 
-> **Przykład.** Do zgłoszenia reklamacyjnego dołączasz zdjęcie uszkodzenia i skan paragonu. Osoba, która przejmie sprawę, widzi oba pliki od razu na formularzu i nie musi o nie prosić.
+Zrób jedno z poniższych:
 
-## Dobre nawyki
+- Naciśnij **Prześlij** i wybierz pliki z dysku.
+- Przeciągnij pliki na zakładkę („Upuść pliki, aby przesłać”).
+- Wklej obraz ze schowka.
 
-- **Nazywaj pliki sensownie** przed dodaniem. `umowa-najmu-2026.pdf` mówi więcej niż `skan0001.pdf`, zwłaszcza gdy przy rekordzie jest kilka plików.
-- **Dodawaj wersję finalną**, a nie pięć roboczych. Jeżeli dokument ma wersje, dołącz tę obowiązującą, żeby nikt nie pracował na nieaktualnej.
-- **Nie dubluj tego, co jest polem.** Kwota z faktury to pole, nie powód, żeby zaglądać za każdym razem do PDF. Załącznik jest dowodem i oryginałem, pola są danymi do pracy.
+Plik od razu pojawia się w zakładce dla wszystkich, którzy widzą rekord. Jego dodanie trafia do [Historii zmian](/docs/pl/opero/05-rekordy/historia-zmian) jako **Dodano załącznik**. Maksymalny rozmiar pliku ustala organizacja.
 
-## O czym pamiętać
+## Podgląd i pobieranie [#preview-and-download]
 
-- **Załącznik widzi każdy, kto ma dostęp do rekordu.** Zanim dołączysz plik z danymi wrażliwymi, upewnij się, że krąg osób z dostępem do tej sprawy jest właściwy.
-- **Usunięcie pliku bywa nieodwracalne.** Kasuj świadomie, a jeżeli nie masz pewności, zapytaj, zanim usuniesz cudzy załącznik.
+- Przełączaj **Widok siatki** i **Widok listy** przyciskami na górze.
+- Kliknij plik, aby zobaczyć go w panelu. Pliki PDF mają strony, powiększenie i miniatury; pliki audio można odtworzyć. Gdy typu nie da się podejrzeć, widzisz „Podgląd nie jest dostępny dla tego typu pliku.” **Wróć do plików** wraca do listy.
+- **Otwórz załącznik** otwiera plik; **Pobierz załącznik** zapisuje go.
+- Przeciągnij plik za uchwyt, aby zmienić kolejność.
+
+## Skąd pochodzi plik [#where-a-file-came-from]
+
+| Oznaczenie | Znaczenie |
+| --- | --- |
+| „Przesłane przez \{osoba\}” | Przesłała go ta osoba. |
+| „Z treści · \{pole\}” | Obraz osadzony w polu tekstu sformatowanego rekordu. |
+| „Z rozmowy” | Plik z rozmowy w helpdesku. |
+
+Reguły też mogą dołączać pliki i usuwać załączniki; zobacz [Kroki reguły](/docs/pl/opero/07-automatyzacja/akcje). Zakładka odświeża się sama, gdy plik doda osoba, reguła albo integracja.
+
+## Opisz plik [#describe-a-file]
+
+<Steps>
+<Step>
+Otwórz menu ⋯ pliku i wybierz **Edytuj**.
+</Step>
+<Step>
+W oknie **Edytuj metadane** zmień **Nazwę wyświetlaną**, wybierz **Rodzaj** (na przykład **Akceptacja** albo **Paragon**) i dodaj **Opis**.
+</Step>
+<Step>
+Naciśnij **Zapisz**.
+</Step>
+</Steps>
+
+## Usuń plik [#remove-a-file]
+
+Otwórz menu ⋯ pliku i wybierz **Usuń**. Opero pyta „Usunąć załącznik?”: „To usuwa powiązanie załącznika, niekoniecznie sam plik.” Potwierdź przyciskiem **Usuń**. Każdy, kto ma „Delete Attachments”, może usunąć dowolny plik rekordu.
+
+## Zakładka Pliki czy pole pliku [#files-tab-or-a-file-field]
+
+Pole pliku w treści formularza przechowuje konkretny, nazwany dokument, na przykład „Podpisana umowa”. Zakładka Pliki przyjmuje wszystkie pozostałe pliki. Zobacz [Pola plików i podpisu](/docs/pl/opero/05-rekordy/pola-plikow).
+
+## Dla administratorów [#for-administrators]
+
+Maksymalny rozmiar przesyłanego pliku ustawia się w **Zarządzanie** → **Moduły** → **Limity plików**. Uprawnienia do załączników są częścią ról firmowych w **Zarządzanie** → **Organizacja** → **Role**; zobacz [Role i uprawnienia](/docs/pl/opero/11-konto-i-dostep/role-i-uprawnienia).
+
+## Powiązane [#related]
+
+- [Panel boczny](/docs/pl/opero/05-rekordy/panel-boczny)
+- [Pola plików i podpisu](/docs/pl/opero/05-rekordy/pola-plikow)
+- [Pola tekstu sformatowanego](/docs/pl/opero/05-rekordy/pola-tekstu-sformatowanego)
+- [Historia zmian rekordu](/docs/pl/opero/05-rekordy/historia-zmian)
+- [Kroki reguły](/docs/pl/opero/07-automatyzacja/akcje)
+- [Role i uprawnienia](/docs/pl/opero/11-konto-i-dostep/role-i-uprawnienia)

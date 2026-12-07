@@ -1,34 +1,63 @@
 ---
 title: "Elementy dodatkowe na formularzu"
-description: "Przyciski, zestawienia, listy i bloki informacyjne osadzone na formularzu rekordu: co robią i czego się po nich spodziewać."
+description: "Bloki na formularzu rekordu poza polami: separator, nagłówek, blok, lista, lista SQL, raport, kalendarz, przycisk i komentarze."
 ---
 
-## Zawartość formularza poza polami
+Oprócz pól układ formularza może zawierać bloki, które coś pokazują albo coś uruchamiają. Ta strona wymienia bloki, które możesz spotkać na stronie rekordu, opisuje, co robi każdy z nich, i podaje komunikaty, które blok pokazuje, gdy nie może wyświetlić treści.
 
-Poza polami na formularzu rekordu bywają elementy, które nie przechowują informacji, tylko coś pokazują albo coś uruchamiają. Warto je rozpoznawać, bo zachowują się inaczej niż pola.
+## Gdzie to znaleźć [#where-to-find-it]
 
-| Element | Co robi |
+- Te bloki widzisz w treści strony rekordu albo w zakładce **Ogólne** panelu bocznego, tam gdzie umieszcza je układ formularza.
+- Administratorzy dodają je z palety bloków edytora układu formularza: **Zarządzanie** → **Konfiguracja** → **Moduły własne** → moduł → obiekt → zakładka **Formularze** → formularz. Zobacz [Układ formularza](/docs/pl/opero/05-rekordy/uklady-formularzy).
+
+![Paleta bloków z grupami Układ, Pola, Zawartość oraz Dane i raporty](/docs/_assets/opero/05-rekordy/layout-palette.pl.webp)
+
+## Bloki [#blocks]
+
+| Blok | Grupa palety | Co widzisz na rekordzie |
+| --- | --- | --- |
+| **Separator** | Układ | Linię oddzielającą. |
+| **Nagłówek** | Zawartość | Tekst nagłówka. |
+| **Blok** | Zawartość | Blok własny przygotowany przez administratora w **Zarządzanie** → **Konfiguracja** → **Bloki**. Może pokazywać dane rekordu, na przykład saldo albo ostrzeżenie. |
+| **Lista niestandardowa** | Dane i raporty | Lista rekordów z **Zarządzanie** → **Konfiguracja** → **Listy**, ograniczona do rekordów powiązanych z tym rekordem. Zachowuje akcje listy, takie jak otwieranie, tworzenie, edycja, usuwanie i akcje reguł, zgodnie z definicją listy. Zobacz [Lista rekordów](/docs/pl/opero/04-listy-rekordow/lista-rekordow). |
+| **Lista SQL** | Dane i raporty | Tabela z **Zarządzanie** → **Konfiguracja** → **Listy SQL**. Jej parametry są wypełniane ze strony, na przykład identyfikatorem tego rekordu. |
+| **Raport** | Dane i raporty | Raport w postaci tabeli albo wykresu. Z opcją **Pokaż kontrolki** możesz go filtrować i zagłębiać się w dane. Zobacz [Raporty w Opero](/docs/pl/opero/08-raporty-i-dokumenty/raporty-wprowadzenie). |
+| **Kalendarz** | Dane i raporty | Kalendarz rekordów. |
+| **Przycisk** | Akcje i formularze | Przycisk, który otwiera link albo uruchamia regułę (zobacz niżej). |
+| **Komentarze** | Współpraca | Wątek komentarzy rekordu wewnątrz formularza, tylko na stronach podglądu i edycji. Zobacz [Komentarze i wzmianki](/docs/pl/opero/05-rekordy/komentarze-i-wzmianki). |
+
+Inne moduły dodają własne bloki, gdy są włączone, na przykład **Ewidencja czasu** i **Zarejestruj czas** albo **Zgłoszenia helpdesk** i **Utwórz zgłoszenie helpdesk** w grupie Komponenty.
+
+## Przyciski [#buttons]
+
+Etykieta przycisku to dowolny tekst wybrany przez administratora. Przycisk wykonuje jedną z dwóch akcji:
+
+| Akcja | Co się dzieje po naciśnięciu |
 | --- | --- |
-| Linia oddzielająca | porządkuje długą sekcję, nic nie robi poza tym |
-| Blok informacyjny | pokazuje treść przygotowaną przez administratora: instrukcję, ostrzeżenie, podsumowanie |
-| Przycisk | uruchamia czynność, na przykład generuje dokument albo otwiera powiązany ekran |
-| Lista | pokazuje zestawienie rekordów powiązanych z tym, na którym jesteś |
-| Zestawienie | pokazuje wykres albo tabelę zbudowaną na danych rekordu |
+| **Otwórz URL** | Otwiera adres w tej samej albo w nowej karcie. Adres może zawierać wartości rekordu. |
+| **Wykonaj regułę** | Uruchamia regułę ręczną. Jeśli reguła ma parametry, wypełniasz je przed uruchomieniem. Potem widzisz „Reguła została wykonana.” |
 
-## Przyciski
+Przycisk uruchamiający regułę robi to, co robią kroki tej reguły: tworzy rekordy, wysyła wiadomości, generuje dokument i go dołącza i tak dalej. Żeby wiedzieć, co robi przycisk, zajrzyj do jego reguły; zobacz [Reguły: wprowadzenie](/docs/pl/opero/07-automatyzacja/reguly-wprowadzenie) i [Kroki reguły](/docs/pl/opero/07-automatyzacja/akcje).
 
-Przycisk na formularzu robi dokładnie to, co opisuje jego nazwa. Jeżeli nazwa nie jest oczywista, zapytaj administratora zamiast sprawdzać metodą prób: część czynności zmienia dane albo wysyła coś na zewnątrz.
+Przycisk pojawia się tylko tam, gdzie umieszcza go układ, i tylko wtedy, gdy pozwalają na to jego warunek **Dostępność** i opcja **Pokaż w trybach**. Na przykład przycisk ograniczony do jednego etapu procesu znika, gdy rekord przejdzie dalej. Jego wygląd to **Przycisk główny**, **Drugorzędny**, **Subtelny** albo **Destrukcyjny**.
 
-Przycisk bywa widoczny tylko w określonych sytuacjach, na przykład po zapisaniu rekordu albo na konkretnym etapie sprawy. Jego zniknięcie po zmianie etapu jest zamierzone.
+## Komunikaty bloków [#messages-from-blocks]
 
-## Bloki informacyjne
+| Komunikat | Powód |
+| --- | --- |
+| „Najpierw zapisz rekord, aby zobaczyć tę listę.” | Blok listy na stronie tworzenia; rekord jeszcze nie istnieje. |
+| „Nie masz dostępu do rekordów tej listy.” | Nie masz dostępu do rekordów listy. |
+| „Nie masz tutaj dostępu do tego raportu.” | Nie masz dostępu do raportu w tej firmie. |
+| „Nie masz tutaj dostępu do tej listy SQL.” | Nie masz dostępu do listy SQL w tej firmie. |
 
-Blok informacyjny to miejsce, w którym administrator zostawia treść czytaną, a nie wypełnianą: instrukcję postępowania, wyjaśnienie, na co uważać, ostrzeżenie przy nietypowej sytuacji. Bywa, że jego treść zmienia się zależnie od zawartości rekordu.
+Listy, listy SQL i raporty pokazują dane bieżącej firmy.
 
-> **Przykład.** Na formularzu wniosku urlopowego blok informacyjny pokazuje liczbę dni pozostałych do wykorzystania, a przy przekroczeniu limitu zmienia się w ostrzeżenie. Nie jest to pole, więc nie da się go wypełnić.
+## Powiązane [#related]
 
-## Listy i zestawienia
-
-Lista pokazuje rekordy powiązane z tym, na którym jesteś, a zestawienie prezentuje dane w formie wykresu albo tabeli. Oba są **tylko do oglądania**: zmiany wprowadza się na formularzach poszczególnych rekordów, do których zwykle da się z listy przejść.
-
-Jeżeli w zestawieniu widzisz dane, których się nie spodziewasz, sprawdź, czy nie patrzysz na całą organizację zamiast na własny dział. Zakres wyznacza administrator przy budowie ekranu.
+- [Układ formularza](/docs/pl/opero/05-rekordy/uklady-formularzy)
+- [Lista rekordów](/docs/pl/opero/04-listy-rekordow/lista-rekordow)
+- [Raporty w Opero](/docs/pl/opero/08-raporty-i-dokumenty/raporty-wprowadzenie)
+- [Reguły: wprowadzenie](/docs/pl/opero/07-automatyzacja/reguly-wprowadzenie)
+- [Kroki reguły](/docs/pl/opero/07-automatyzacja/akcje)
+- [Skrypty i kod](/docs/pl/opero/07-automatyzacja/skrypty-wlasne)
+- [Strony własne](/docs/pl/opero/03-poruszanie-sie-po-systemie/strony-wlasne)

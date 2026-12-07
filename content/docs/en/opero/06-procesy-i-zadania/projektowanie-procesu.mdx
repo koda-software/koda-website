@@ -1,32 +1,117 @@
 ---
-title: "Designing a process"
-description: "Proces w firmie da się zmienić bez projektu informatycznego. Jak dobrze opisać potrzebę, żeby nowy albo poprawiony obieg powstał szybko i trafił w to, o co chodzi."
+title: "Set up a workflow"
+description: "How an administrator builds and publishes a workflow in Manage: stages, transitions, assignments, conditions and publishing."
 ---
 
-## A process as configuration
+This page is for organization administrators. It shows how to build a workflow in Manage, from the first stage to publishing it, and what changes for records already in the workflow when you publish a new version.
 
-The flow of a matter, the approvals, the order of stages, all of this in Opero is a **setting, not a program to be written**. That is why a new process or a correction of an existing one arises in days, not months, and does not require a system update.
+## Before you start
 
-One thing matters: describing well how a matter is to flow. The more specific, the fewer rounds of correction.
+| You need | For |
+| --- | --- |
+| The **Workflows** module | The screen. When your plan does not include it, the menu item shows a padlock. |
+| `org.workflows.read` | Opening the list and the editor. |
+| `org.workflows.create` | **Create workflow**. |
+| `org.workflows.update` | Changing and publishing a workflow, and the **Task list** tab. |
+| `org.workflows.delete` | **Delete workflow**. |
 
-## Describing the need
+## Where to find it
 
-The administrator will build a process faster with this information.
+**Manage** → **Configuration** → **Logic** → **Workflows** (`/manage/<orgId>/workflows`). The page **Workflow administration** has two tabs: **Workflows** and **Task list**. A workflow opens in its editor at `/manage/<orgId>/workflows/<id>`.
 
-- **Stages.** The states a matter passes through, in order. For example: submitted, to approve, approved, completed.
-- **Decisions.** Where someone approves or rejects something and what happens then. A rejection usually turns a matter back; it is worth saying where to.
-- **Who does what.** At each stage: who is to perform the task and who may push the matter on.
-- **Conditions.** Whether there are things without which one may not move on, for example a missing amount or a missing attachment.
-- **Endings.** How a matter may end. Often there is more than one ending, for example completed and rejected.
+The list shows each workflow's name, **Workflow target**, status, **Draft state** (for example **Pending draft**) and **Published at**.
 
-> **Example.** Instead of "I want an invoice flow", write: an invoice comes in as To check (accountant), after checking it goes To approve (manager), the manager approves or rejects with a comment, and after approval the invoice is Approved. That is enough to build a process without further questions.
+## Create a workflow
 
-## Effects of a change
+<Steps>
+<Step>
+### Start it
 
-- **A change comes in wholesale and at once**, after the administrator publishes it. Until then the old version is in force.
-- **Matters already started will finish under the old rules.** The new flow works for matters started after the change. This is intended, so as not to overturn matters in progress.
-- **Data does not disappear.** Changing the flow does not touch the records' contents or the history.
+Press **Create workflow**. In **New workflow**, under **Starting point**, choose **Blank workflow** or a ready template.
+</Step>
+<Step>
+### Fill in the details
 
-## Incorrect process behavior
+In the editor's **Details** section, give a **Name** and a **Description**. Turn on **Required on create** if records cannot be created without this workflow: it then starts on its own on every new record. Press **Save metadata**.
+</Step>
+<Step>
+### Choose what it runs on
 
-Report a specific matter and the course that did not match expectations: the record number, what you did, what you expected, what happened. The administrator will reconstruct that matter's course, and it usually turns out to be one of two things: either a case the flow does not cover came up, or the matter went exactly as arranged, only the arrangement needs a correction.
+In **Objects**, pick the **Workflow target**: sales invoices, cost invoices, contractors, budgets, helpdesk tickets, or the records of a custom object.
+</Step>
+<Step>
+### Set reruns and deleting
+
+In **Configuration**, decide whether to **Allow running more than once per record**, and in **Delete access** whether records may be deleted on the starting stage (**Allow deletion on the initial stage**) and later (**Allow deletion on subsequent stages**).
+</Step>
+</Steps>
+
+## Draw stages and transitions
+
+The **Board** section holds the workflow diagram. **Editor mode** switches between **Visual** and **Table**.
+
+![The workflow editor with the stages and transitions of Obieg umowy](/docs/_assets/opero/06-procesy-i-zadania/workflow-editor.en.webp)
+
+- **Add stage** adds a stage. Click a stage to edit it.
+- Drag from one stage to another to add a transition. Click a transition to edit it.
+- **Auto layout** arranges the diagram; **Hide connection names** / **Show connection names** toggles the transition labels; **Save as image** and **Print graph** export it.
+
+### Stage settings
+
+| Section | Settings |
+| --- | --- |
+| **Stage type** | **Starting stage** (exactly one; "New records enter the workflow here."), **Final stage** ("Reaching this stage ends the workflow."), **Regular stage**. **Locked for editing**: "Nobody can edit the record while it is here, including the assignee." |
+| **Assignment** | **Assignees per record** (**One person** / **Several people**); **Assigned on arrival** (people, roles, or on the starting stage the **Starting user**); **Pick a member of a role automatically** with **Strategy** (**Round robin** / **Least loaded**) and **When no member qualifies** (**Assign the role** / **Leave unassigned**); **Who can be assigned** (**Anyone in the company** or **Only these people or roles**); **Others with reassignment access may reassign the task**; **Keep the assignee from the previous stage when this stage assigns no one itself**. |
+| **Access** | **Can edit the record**: **Everyone**, **The assignee and listed editors**, or **Only listed editors**. **Can move it to the next stage**: **Only the current assignee** (default) or **Anyone who can see the record**. This applies to every transition leaving the stage. |
+| **Task** | **Task title** (the stage's name when empty) and **Due**: days after the record arrives. The due date is a reminder only. Final stages open no task. |
+| **Module actions** | Which module and integration actions are offered at this stage. |
+
+A stage's color and icon change only how it looks.
+
+### Transition settings
+
+| Section | Settings |
+| --- | --- |
+| Route | **From stage** and **To stage**. |
+| **Availability** | **Shown when**: conditions that hide the transition when they fail. **Allowed when**: conditions that show it disabled when they fail, each with a reason the user sees. |
+| **User input** | **Comment**: optional, or required (**Comment required**). **Next assignee**: **Keep the stage default**, **Assign to a specific person or role** (also **Executing user**), **Let the user choose during the transition** (with **Choices limited to**), or **Assign automatically from a role**. |
+| **Automation** | **Before the move**: browser scripts; when one fails, the transition stops. **After the move**: browser scripts, or rules with the trigger **Manual** or **Workflow transitioned**. See [Scripts and code](/docs/en/opero/07-automatyzacja/skrypty-wlasne). |
+
+An approval is a transition such as **Zaakceptuj**; a rejection is a transition back to an earlier stage, such as **Odrzuć**. Add as many final stages as you need.
+
+## Publish
+
+Your edits go to a draft. Nothing changes for users until you publish.
+
+<Steps>
+<Step>
+### Save or publish
+
+Press **Publish**. From the button's other actions you can **Save draft** to keep working later, or **Discard draft** to drop your changes.
+</Step>
+<Step>
+### Share it with companies
+
+A published workflow runs only in the companies it is shared with: **Manage** → **Organization** → **Companies** → the company → **Assets**.
+</Step>
+</Steps>
+
+Every publish is kept under **⋯** → **Publications**. **Restore to draft** loads an earlier publication into the draft.
+
+## Change a workflow that is in use
+
+- Publishing changes running records too. From their current stage on, they follow the new stages and transitions.
+- You cannot publish a version that removes a stage where records still are.
+- Stage and transition changes do not alter the records' data or their [Workflow history](/docs/en/opero/06-procesy-i-zadania/historia-przebiegu).
+
+## Other actions
+
+The header's **⋯** menu also has **Definition JSON**, **Manage access** and **Delete workflow**. Deleting a workflow cancels its open tasks and releases its records.
+
+## Related
+
+- [Workflows: introduction](/docs/en/opero/06-procesy-i-zadania/procesy-wprowadzenie)
+- [Assignments and approvals](/docs/en/opero/06-procesy-i-zadania/przypisania-i-akceptacje)
+- [Rules: introduction](/docs/en/opero/07-automatyzacja/reguly-wprowadzenie)
+- [Scripts and code](/docs/en/opero/07-automatyzacja/skrypty-wlasne)
+- [Drafts and publishing](/docs/en/opero/11-konto-i-dostep/wersje-robocze-i-publikacja)

@@ -1,42 +1,154 @@
 ---
-title: "List views: list, kanban, calendar"
-description: "Te same dane można pokazać na trzy sposoby: jako tabelę, jako tablicę kart w kolumnach albo jako kalendarz. Czym się różnią, do czego nadaje się każdy z nich i co pozostaje wspólne niezależnie od widoku."
+title: "List, Split, Board and Calendar"
+description: "One list, four view kinds (List, Split, Board, Calendar) chosen in Display, and layouts that save how you look at it."
 ---
 
-## One set of data, three ways to show it
+The same list can show its records as a table, a table with the record beside it, a board of cards or a calendar. This page covers the four view kinds, their settings in **Display**, and layouts, which save a view so you can return to it.
 
-A record list does not have to look like a table. The same set of matters can be displayed **as a list, as a kanban board, or as a calendar**. These are not three different places in the system nor three copies of the data: they are three layouts of the same list.
+## Where to find it
 
-The choice of layout depends on the configuration of the given list or custom list. Some places have one fixed layout; in others you can switch.
+On any [record list](/docs/en/opero/04-listy-rekordow/lista-rekordow), use the toolbar at the top of the list:
 
-## Uses of the individual layouts
+- **Display** (icon with sliders) opens the view kinds and their settings.
+- **Layouts** and the layout tabs on the left switch between saved layouts.
 
-| Layout | Shows | Suits |
+Every viewer can change the view and save their own layouts. **Display** shows only the view kinds the list offers.
+
+## Choose a view kind
+
+Press **Display** and pick a kind at the top of the dialog.
+
+![The Display dialog with the four view kinds, List settings and the column list](/docs/_assets/opero/04-listy-rekordow/display-list.en.webp)
+
+| Kind | What you see | Offered when |
 | --- | --- | --- |
-| List | rows with columns of selected fields | finding a specific matter, comparing, exporting |
-| Kanban | cards laid out in columns | assessing where the work stands and what is piling up |
-| Calendar | records placed on days | work where the date matters: visits, deadlines, a schedule |
+| **List** | A table with one row per record. | Always. |
+| **Split** | The list on the left, the selected record on the right. | The source can open records beside the list. |
+| **Board** | Cards in columns, one column per field option or workflow stage. | The source has a select field or a published workflow. |
+| **Calendar** | Records placed on dates. | The source has a date field. |
 
-A practical rule: **use the list when you look for one matter, and kanban or the calendar when you want to see the whole**. Kanban answers the question "where do we stand"; the calendar answers "what and when".
+A record created or changed anywhere appears in every view. Filters carry over between views; see [Filters on a board](#filters-on-a-board).
 
-> **Example.** The same ticket list: on the list you filter by client and find a specific ticket from a month ago. On the kanban you see that twenty tickets await verification and nothing is in delivery. On the calendar you check how many visits fall on Thursday.
+## List
 
-## Elements common to all layouts
+**Display** settings for List:
 
-This is the most important thing in this topic, because it saves misunderstandings.
+| Setting | What it does |
+| --- | --- |
+| **Grouping** | Groups rows by a column; **No grouping** turns it off. |
+| **Group order** | Orders the groups by value or by count. |
+| **Remember expanded groups** | Keeps open groups open when you come back. |
+| **Filter row in header** | Shows the row of filter inputs under the headers. |
+| **Row actions column** | Shows the **Actions** button at the end of each row. |
+| **Rows per page** | 25, 50 or 100. |
+| **Columns** | Show, hide and drag columns into order. |
+| **Reset settings** | Resets these settings. |
 
-- **The data is the same.** Changing the layout creates and deletes nothing. A record added on the kanban you will see on the list and vice versa.
-- **The permissions are the same.** A layout shows nothing you do not have access to. If you do not see something on the list, it will not appear on the calendar either.
-- **Filters usually work the same.** Narrowing the set concerns the data, not the way it is drawn.
+## Split
 
-> **An empty calendar is usually a missing date, not missing records.** The calendar places a record on a day based on a date field. A record without a date filled in will not be placed on the calendar, even though it appears normally on the list. When the calendar looks empty, check it on the list first.
+![Split view: the contract list on the left and the selected contract on the right](/docs/_assets/opero/04-listy-rekordow/split.en.webp)
 
-## Limitations of a layout
+Pick a record on the left to open it on the right. Until you do, the right side says "Select a record to see it here". **Previous record** and **Next record** move through the list.
 
-A layout is a way of presenting, so it **does not affect what may be done with a matter**. If a card cannot be moved to another column on the board, the reason lies in the process or in the permissions, not in the fact that you are looking at a kanban instead of a list.
+In **Display**, **Row design** sets what each row on the left shows: **Row title**, **Before the title**, **Second line**, **Row tags** and **Row time**. **Row actions column** and **Rows per page** work as in List.
 
-The same works the other way around: if a given list has no calendar view, that is a configuration decision, not a fault.
+## Board
+
+![The Obieg layout: contracts as cards in columns by workflow stage](/docs/_assets/opero/04-listy-rekordow/board-workflow.en.webp)
+
+A board has one of two modes:
+
+| Mode | Columns | Dragging a card |
+| --- | --- | --- |
+| **Field values** | The options of one field. | Changes that field on the record. |
+| **Workflow stages** | The stages of a workflow. | Moves the record to the next stage through the workflow's transition. |
+
+Click a card to open the record in a dialog. Cards have no add button; use **Create** above the list.
+
+**Display** settings for Board:
+
+| Setting | What it does |
+| --- | --- |
+| **Columns from** | The field or workflow that makes the columns. |
+| **Hide empty columns** | Hides columns with no cards. |
+| **Cards per column** | How many cards each column loads. |
+| **Sort cards by**, **Direction** | The order of cards in a column. |
+| **Show not started**, **Board scope** | Workflow boards only: show records whose workflow has not started; show **Every record** or only those **Without assignee**. |
+| **Card design** | What a card shows: **Card title**, **Before the title**, **Icons and colors**, **Detail lines**, **Card tags**, **Card footer**, **Accent color**. |
+| **Assignee** | Which user field the cards show. You can reassign straight from a card. |
+
+When a card cannot be moved:
+
+- On a **Field values** board, you cannot move cards if you cannot edit that field, or if the record is run by a workflow.
+- On a **Workflow stages** board, a move runs a transition. It follows the same rules as the transition on the record page.
+
+For work with workflow boards, see [Board of workflow stages](/docs/en/opero/06-procesy-i-zadania/tablica-kanban).
+
+## Calendar
+
+![The Kalendarz layout: contracts placed on their dates in a month view](/docs/_assets/opero/04-listy-rekordow/calendar.en.webp)
+
+Switch the period with **Month**, **Week**, **Day** and **List**, and jump back with **Today**. Click an event to open the record in a dialog. Drag an event to another date to reschedule it; after a drop you see "Moved. Adjust the time if you need to.".
+
+**Display** settings for Calendar:
+
+| Setting | What it does |
+| --- | --- |
+| **Mode** | **Single date**: each event sits on one date, and dragging changes only that date. **Date range**: each event runs from a start date to an end date, and dragging moves both. |
+| **Date field** (and **End date field** for a range) | Which dates place the record. |
+| **Sort events by**, **Direction** | The order of events on a day. |
+| **Event fields** | Up to 5 fields on each event. The first is the title. |
+
+The calendar places a record only when its date field is filled; records without it show only in List. A **Read-only** badge means you cannot drag events, for example because your edit form does not include the date field or you cannot update the records.
+
+## Filters on a board
+
+Filters you set in List stay on when you switch to Board, but a board cannot filter by every column. Such a filter chip then says "\{name\} cannot be filtered on this board, so it is not applied here. It still applies in the table view.". A workflow board filters only by the record's own columns.
+
+## Layouts
+
+A layout saves how you look at the list: the view kind, filters, sort, grouping, columns, card layout and page size. Each layout is a tab above the list.
+
+![The Layouts panel: the list's layouts marked from the list, Set as default and New layout from current state](/docs/_assets/opero/04-listy-rekordow/layouts.en.webp)
+
+- **Layouts from the list.** The list's administrator prepares layouts for every viewer. They are marked **from the list**. You cannot change or delete them, but you can duplicate them, pin or unpin them and make one your default.
+- **Your own layouts.** Only you see them.
+
+### Save a layout
+
+<Steps>
+<Step>
+### Shape the view
+
+Pick a view kind in **Display**, then set filters, sort, grouping and columns.
+</Step>
+<Step>
+### Save it
+
+Press **+** (**New layout**) next to the tabs, or **Layouts** → **New layout from current state…**. Enter a **Layout name** and press **Save layout**.
+</Step>
+</Steps>
+
+When you change the open layout, its tab shows two icons: **Save changes to this layout** (your own layouts only) and **Discard changes**, which returns to the saved state. To keep changes to a layout from the list, save them as a new layout. A dot on another tab (**Unsaved changes**) means you left changes there; they come back when you open it.
+
+### Manage layouts
+
+Right-click a tab, or use the **Layouts** panel:
+
+| Item | What it does |
+| --- | --- |
+| **Rename**, **Duplicate**, **Delete** | Work on your own layouts; **Duplicate** also works on layouts from the list. |
+| **Icon and color…** | Sets the tab's icon and color. |
+| **Pin \{name\} as a tab** / **Remove \{name\} from tabs** | Shows or hides the layout as a tab. |
+| **Set as default** / **Remove as default** | The default layout opens first. A star and **Default layout** mark it. |
+
+## Set it up
+
+An administrator chooses which view kinds viewers may use and prepares the layouts every viewer gets (up to 20) in **Manage** → **Configuration** → **Interface** → **Lists** → the list → **List layouts**. A **Workflow stages** board needs a published workflow for the object (**Manage** → **Configuration** → **Logic** → **Workflows**).
 
 ## Related
 
-Record list describes the list and working on it. The kanban board describes in detail working on cards and moving them between stages. Searching and filtering describes narrowing the set. Custom lists describe summaries built for a specific need.
+- [Record list](/docs/en/opero/04-listy-rekordow/lista-rekordow)
+- [Filtering and sorting](/docs/en/opero/04-listy-rekordow/wyszukiwanie-i-filtrowanie)
+- [Board of workflow stages](/docs/en/opero/06-procesy-i-zadania/tablica-kanban)
+- [Workflows: introduction](/docs/en/opero/06-procesy-i-zadania/procesy-wprowadzenie)

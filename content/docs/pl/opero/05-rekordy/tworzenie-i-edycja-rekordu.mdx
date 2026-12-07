@@ -1,36 +1,101 @@
 ---
 title: "Tworzenie i edycja rekordu"
-description: "Jak dodać nowy rekord i jak zmienić istniejący. Formularz prowadzi przez pola, pola wymagane pilnują kompletu, a zapis utrwala zmianę."
+description: "Jak utworzyć rekord przyciskiem Utwórz, zmienić go przyciskiem Zapisz zmiany i co zrobić, gdy zapis zostanie odrzucony."
 ---
 
-## Dodawanie nowego rekordu
+Rekord tworzysz na stronie tworzenia, a zmieniasz na stronie edycji. Obie pokazują pola formularza obiektu, pasek z przyciskiem zapisu na dole i panel boczny. Ta strona opisuje obie oraz komunikaty, które widzisz, gdy zapis zostanie odrzucony.
 
-Nowy rekord zakładasz przyciskiem dodawania w liście. Otwiera się formularz, czyli zestaw pól do wypełnienia. Formularz jest ułożony tak, aby prowadzić po kolei: od danych podstawowych do szczegółów.
+## Gdzie to znaleźć [#where-to-find-it]
 
-- **Pola wymagane** są oznaczone i bez nich nie zapiszesz rekordu. To celowe: pilnują, żeby nie powstała sprawa bez najważniejszych danych.
-- **Pola wyboru** podpowiadają listę wartości, więc nie wpisujesz statusu czy kategorii z palca, tylko wybierasz z gotowych.
-- **Zapis** utrwala rekord. Dopiero po nim sprawa istnieje i jest widoczna dla innych.
+| Strona | Jak do niej trafić | Adres |
+| --- | --- | --- |
+| Tworzenie | Akcja tworzenia na pasku narzędzi listy rekordów (jej etykietę ustawia lista, na przykład **Utwórz**), link w menu albo przycisk tworzenia obok pola referencyjnego. Administratorzy organizacji mają też **Nowy rekord** w pasku administratora. | `/dashboard/<firma>/custom/<moduł>/<obiekt>/new` |
+| Edycja | Otwórz rekord obiektu, który otwiera się w trybie Edycja, albo naciśnij **Edytuj** na stronie podglądu rekordu. | `…/<idRekordu>/edit` |
 
-> **Przykład.** Dodajesz zgłoszenie serwisowe. Formularz prosi o klienta, temat i priorytet. Klient i temat są wymagane, priorytet ma listę Niski, Średni, Wysoki. Wybierasz, zapisujesz i zgłoszenie pojawia się w liście.
+Do tworzenia potrzebujesz formularza obiektu, który obsługuje **Tworzenie** i którego możesz używać. Do edycji potrzebujesz formularza, który obsługuje **Edycję**, a etap procesu rekordu musi pozwalać na edycję. Gdy dostępnych jest więcej formularzy, `?formId=` w adresie wybiera jeden z nich.
 
-## Edycja istniejącego rekordu
+## Utwórz rekord [#create-a-record]
 
-Żeby zmienić rekord, otwierasz jego formularz i przechodzisz do edycji. Zmieniasz, co trzeba, i zapisujesz. Kilka rzeczy, o których warto wiedzieć:
+![Strona tworzenia: pola formularza, pasek z przyciskami Anuluj i Utwórz oraz panel boczny z zakładką Pliki; Komentarze nie są jeszcze dostępne](/docs/_assets/opero/05-rekordy/create-page.pl.webp)
 
-- **Zmiana obowiązuje po zapisie.** Dopóki nie zapiszesz, poprawki nie są widoczne dla innych.
-- **Rekord pamięta, co się zmieniło.** Edycja zostaje w historii: kto i kiedy zmienił pole. To nie inwigilacja, tylko sposób na odtworzenie, co się działo ze sprawą.
-- **Nie wszystkie pola podlegają zmianie.** Część pól może być tylko do odczytu albo wyliczana automatycznie. Jeżeli pole jest zablokowane, to zwykle zamierzone.
+<Steps>
+<Step>
+### Wypełnij pola [#fill-in-the-fields]
 
-## Pola wyliczane przez system
+Tytuł strony to **Nowy rekord: \{nazwa\}**. Wypełnij pola; pola wymagane są oznaczone. Pól, które rekord dostaje później, na przykład wygenerowanego numeru, nie ma na stronie tworzenia albo są tylko do odczytu.
 
-Niektóre pola nie są do wpisywania: system liczy je z innych danych, na przykład wartość z ceny i ilości albo numer rekordu z szablonu. Nie próbuj ich nadpisywać; wypełnij dane źródłowe, a system wyliczy wartość.
+Jeśli możesz wybrać proces, w którym rekord startuje, strona ma pole **Proces**. Wybierz proces albo **Brak procesu**, gdy uruchomienie procesu jest opcjonalne. Gdy proces jest wymagany, pole pokazuje **Wybierz wymagany proces**.
+</Step>
+<Step>
+### Dodaj pliki, jeśli trzeba [#add-files-if-you-need-them]
 
-## Odrzucenie zapisu
+Zakładka **Pliki** w panelu bocznym działa, zanim rekord powstanie: pliki przesłane tutaj zostaną dołączone przy tworzeniu rekordu. Zakładka **Komentarze** jest nieaktywna z komunikatem „Komentarze będą dostępne po utworzeniu rekordu.”
+</Step>
+<Step>
+### Utwórz [#create]
 
-Jeżeli zapis nie przechodzi, przyczyna jest zwykle jedna z trzech:
+Pasek na dole pokazuje **Niezapisane zmiany**, gdy coś wpiszesz. Naciśnij **Utwórz**. Widzisz **Rekord utworzony**, a rekord otwiera się w trybie domyślnym obiektu (Podgląd albo Edycja).
 
-- **Puste pole wymagane.** Formularz pokaże, którego brakuje.
-- **Wartość w złym formacie.** Data albo liczba wpisana niezgodnie z oczekiwaniem.
-- **Reguła firmy.** Czasem nie da się zapisać, dopóki dane nie spełnią warunku ustawionego dla instancji, na przykład kwota powyżej limitu wymaga uzupełnienia uzasadnienia.
+**Anuluj** zamyka stronę tworzenia i przenosi cię na stronę główną pulpitu.
+</Step>
+</Steps>
 
-Przeczytaj komunikat, popraw wskazane miejsce i zapisz ponownie. Jeżeli warunek jest niejasny, zapytaj administratora, co reguła ma pilnować.
+## Edytuj rekord [#edit-a-record]
+
+<Steps>
+<Step>
+### Otwórz stronę edycji [#open-the-edit-page]
+
+Tytuł strony to **Edytuj \{nazwa\}**. Wiele obiektów otwiera się od razu na stronie edycji; w pozostałych naciśnij **Edytuj** na stronie podglądu.
+</Step>
+<Step>
+### Zmień pola [#change-the-fields]
+
+Pasek na dole zmienia się z **Brak niezapisanych zmian** na **Niezapisane zmiany**. Inni nie widzą zmian, dopóki nie zapiszesz. Jeśli opuszczasz stronę z niezapisanymi zmianami, Opero prosi o potwierdzenie.
+</Step>
+<Step>
+### Zapisz [#save]
+
+Naciśnij **Zapisz zmiany**. Widzisz **Rekord zaktualizowany**. Zmiana trafia do [Historii zmian](/docs/pl/opero/05-rekordy/historia-zmian) rekordu.
+</Step>
+</Steps>
+
+## Pola, których nie możesz zmienić [#fields-you-cannot-change]
+
+| Powód | Co widzisz |
+| --- | --- |
+| Układ formularza oznacza pole jako **Tylko do odczytu**. | Pole jest widoczne, ale zablokowane. |
+| Pole to kod generowany (numer z szablonu) z ustawieniem **Tylko do odczytu po utworzeniu**. | Wartość jest wypełniona i zablokowana, gdy rekord już istnieje. |
+| Skrypt formularza ustawia pole jako tylko do odczytu. | Pole jest zablokowane, dopóki spełniony jest warunek skryptu. |
+| Etap procesu jest tylko do odczytu. | Cały rekord jest tylko do odczytu: „Ten etap jest tylko do odczytu.” |
+
+Pola wyliczane biorą wartość z innych pól; wypełnij pola źródłowe. Zobacz [Numery i pola wyliczane](/docs/pl/opero/05-rekordy/pola-wyliczane).
+
+## Gdy zapis zostanie odrzucony [#when-a-save-is-refused]
+
+| Komunikat | Przyczyna | Co zrobić |
+| --- | --- | --- |
+| **Popraw zaznaczone pola** i „\{liczba\} pola wymagają uwagi:” | Co najmniej jedno pole jest niepoprawne. Każde pole pokazuje własny komunikat, dla pustego pola wymaganego „Wprowadź wartość w tym polu.” | Popraw każde zaznaczone pole i zapisz ponownie. |
+| Komunikat pod polem albo nad formularzem, napisany przez twoją organizację | Skrypt walidacji formularza odrzucił wartości. | Zmień wartości zgodnie z komunikatem. Administrator edytuje te skrypty w edytorze formularza w **Skryptach formularza**. |
+| „Ten etap jest tylko do odczytu.” | Rekord jest na etapie procesu, który nie pozwala na edycję. | Przenieś rekord na inny etap, jeśli możesz. Zobacz [Procesy: wprowadzenie](/docs/pl/opero/06-procesy-i-zadania/procesy-wprowadzenie). |
+| „Ktoś inny zapisał ten rekord od czasu, gdy go otworzyłeś.” | Ktoś zapisał rekord po tym, jak go otworzyłeś. Twój zapis jest odrzucany, żeby nic nie zostało nadpisane. | Wczytaj rekord ponownie i wprowadź zmianę jeszcze raz. |
+
+Reguły automatyzacji nie blokują zapisu: działają po nim.
+
+Podczas edycji Opero pokazuje, gdy ktoś inny edytuje ten sam rekord: „\{osoba\} edytuje pole \{pole\}. Jeśli oboje zapiszecie, drugi zapis zostanie odrzucony i nic nie zostanie nadpisane.”
+
+## Dla administratorów [#for-administrators]
+
+To, czy formularz służy do tworzenia, podglądu czy edycji, ustalają jego **Obsługiwane typy**. Kto może go używać w każdym typie, ustawia się w menu ⋯ formularza → **Zarządzaj dostępem**. Pola wymagane wynikają z pól obiektu i z opcji **Wymagane** w układzie; walidację pisze się w **Skryptach formularza**. Wszystko to jest na stronie formularza: **Zarządzanie** → **Konfiguracja** → **Moduły własne** → moduł → obiekt → zakładka **Formularze** → formularz.
+
+## Powiązane [#related]
+
+- [Strona rekordu](/docs/pl/opero/05-rekordy/formularz-rekordu)
+- [Formularze](/docs/pl/opero/05-rekordy/formularze)
+- [Pola podstawowe](/docs/pl/opero/05-rekordy/pola-podstawowe)
+- [Numery i pola wyliczane](/docs/pl/opero/05-rekordy/pola-wyliczane)
+- [Pliki](/docs/pl/opero/05-rekordy/zalaczniki)
+- [Historia zmian rekordu](/docs/pl/opero/05-rekordy/historia-zmian)
+- [Uruchamianie procesu](/docs/pl/opero/06-procesy-i-zadania/uruchamianie-procesu)
+- [Skrypty i kod](/docs/pl/opero/07-automatyzacja/skrypty-wlasne)
+- [Lista rekordów](/docs/pl/opero/04-listy-rekordow/lista-rekordow)

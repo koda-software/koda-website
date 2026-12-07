@@ -1,33 +1,56 @@
 ---
 title: "Pola wyboru"
-description: "Pola wyboru pilnują, żeby wszyscy nazywali tak samo te same rzeczy. Skąd biorą się dostępne wartości i co zrobić, gdy brakuje tej właściwej."
+description: "Pola jednokrotnego i wielokrotnego wyboru: skąd biorą się ich wartości (opcje wbudowane, słownik albo zapytanie SQL), kolory i kolejność."
 ---
 
-## Pole wyboru zamiast pola tekstowego
+Pole wyboru pozwala wskazać wartość z ustalonego zestawu zamiast ją wpisywać, dzięki czemu ta sama rzecz zawsze nazywa się tak samo, a listy, filtry i raporty liczą ją poprawnie. Ta strona pokazuje dwa typy pól wyboru i to, skąd biorą się ich wartości.
 
-Gdyby rodzaj sprawy wpisywało się ręcznie, powstałyby „reklamacja", „Reklamacja", „reklam." i „zwrot towaru" jako cztery różne rzeczy. Żadnego z tych zapisów nie da się policzyć w raporcie. Dlatego wartości powtarzalne wybiera się z dostępnych wartości.
+## Gdzie to znaleźć [#where-to-find-it]
 
-Efekt widać dopiero na zestawieniach: filtr po statusie działa, raport zlicza poprawnie, a nie ma wątpliwości, czy „w toku" i „w trakcie" to jedno i to samo.
+Pola wyboru są na formularzach rekordów, jak każde inne pole: `/dashboard/<firma>/custom/<moduł>/<obiekt>/<idRekordu>`. To, jak zdefiniowane są wartości, ustala administrator; zobacz [Dla administratorów](#for-administrators).
 
-## Wybór pojedynczy i wielokrotny
+![Pole Wybór z kolorową opcją, pole Wybór ze słownika i pole Wiele wyborów pokazane jako pola wyboru](/docs/_assets/opero/05-rekordy/select-choices.pl.webp)
 
-- **Pole wyboru** pozwala wskazać jedną wartość. Tak działają statusy, rodzaje, kategorie.
-- **Pole wielokrotnego wyboru** pozwala wskazać kilka naraz, na przykład kilka kanałów kontaktu albo kilka oznaczeń sprawy.
+## Jednokrotny i wielokrotny wybór [#single-and-multiple-choice]
 
-Na liście rekordów wartości z wyboru zwykle mają kolor, dzięki czemu widać je od razu, bez czytania całej kolumny.
+| Typ | Co wybierasz | Jak wygląda |
+| --- | --- | --- |
+| **Wybór** | Jedną wartość. | Lista rozwijana. |
+| **Wiele wyborów** | Dowolną liczbę wartości. | **Pola wyboru** albo **Lista rozwijana**, zależnie od ustawienia formularza (**Wyświetlanie opcji**). |
 
-## Źródło wartości
+Wartość pokazuje kolor (i ikonę), jeśli zostały dla niej ustawione. Wartość bez koloru jest pokazana jako zwykły tekst.
 
-Wartości ustala administrator i pochodzą z jednego z trzech miejsc: z wartości wpisanych wprost przy polu, ze wspólnego słownika używanego w kilku miejscach systemu albo z żywych danych, na przykład listy aktywnych kontrahentów. Ostatni przypadek poznasz po tym, że wartości zmieniają się razem z danymi, bez udziału administratora.
+## Skąd biorą się wartości [#where-the-values-come-from]
 
-> **Przykład.** Pole Opiekun sprawy pokazuje tylko pracowników z aktywnym zatrudnieniem, bo jego źródłem jest zapytanie do listy pracowników, a nie sztywna lista wpisana raz przy zakładaniu pola.
+Każde pole wyboru bierze wartości z jednego z trzech źródeł:
 
-## Braki wartości
+| Źródło | Wartości | Kolejność |
+| --- | --- | --- |
+| **Opcje wbudowane** | Lista zdefiniowana w samym polu. | Kolejność dodania. |
+| **Ze słownika** | Aktywne wpisy wspólnego słownika. Zobacz [Słowniki](/docs/pl/opero/05-rekordy/slowniki). | Kolejność w słowniku. |
+| **Zapytanie SQL** | Wiersze zapisanego zapytania SQL, więc zmieniają się razem z danymi. | Kolejność zwrócona przez zapytanie. |
 
-Jeżeli potrzebnej wartości nie ma, nie obchodź tego przez wpisanie czegoś przybliżonego ani przez uwagę w polu opisu. Zgłoś to administratorowi. Dopisanie wartości do słownika to zmiana na minutę, a dane zostają spójne.
+Po samym polu nie rozpoznasz źródła. Wpisy oznaczone w słowniku jako nieaktywne nie są proponowane przy nowych wartościach, ale rekordy, które już ich używają, nadal je pokazują.
 
-Warto wiedzieć, że wartości bywają celowo ograniczone: część list jest krótka, żeby raport miał sens. Odpowiedź „tego nie dodajemy" też jest odpowiedzią i zwykle wynika z ustaleń przy wdrożeniu.
+Osobę albo kontrahenta wybiera się polem powiązania, a nie polem wyboru; zobacz [Pola powiązań](/docs/pl/opero/05-rekordy/pola-referencyjne).
 
-## Kolejność wartości
+## Gdy brakuje wartości [#when-a-value-is-missing]
 
-Wartości pola wyboru zwykle nie są posortowane przypadkiem: kolejność ustawia administrator tak, żeby najczęstsze albo najważniejsze były na górze. Jeżeli kolejność przeszkadza w codziennej pracy, to również jest temat na zgłoszenie.
+Nie wpisuj wartości przybliżonej w innym polu. Poproś administratora o dodanie wartości: wpis słownika pojawia się we wszystkich polach korzystających ze słownika zaraz po zapisaniu; opcja wbudowana wymaga zmiany pola i publikacji.
+
+## Dla administratorów [#for-administrators]
+
+Administrator definiuje wartości w **Zarządzanie** → **Konfiguracja** → **Dane** → **Moduły własne** → moduł → obiekt → pole typu **Wybór** albo **Wiele wyborów** → **Opcje pola** → **Opcje wyboru** → **Opcje**:
+
+- **Opcje wbudowane**: **Dodaj opcję**, potem klucz (zapisywany w rekordzie) i etykieta dla każdej opcji, opcjonalnie kolor albo ikona. Późniejsza zmiana klucza nie aktualizuje rekordów, które już go mają.
+- **Ze słownika**: wybierz **Słownik**; opcjonalnie **Nadpisz etykietę**, aby pokazywać pole wpisu zamiast jego wartości.
+- **Zapytanie SQL**: wybierz zapisane zapytanie i zmapuj jego kolumny (**Mapowanie opcji**, **Mapowanie wartości**, **Mapowanie etykiety**). To źródło wymaga modułu zapytań SQL; bez niego opcja ma kłódkę.
+
+Wartość domyślną wybiera się spośród opcji. Zmiany wchodzą w życie po **Opublikuj**. To, jak pokazywane jest pole Wiele wyborów (**Pola wyboru** albo **Lista rozwijana**), ustawia się dla każdego formularza w edytorze układu (**Wyświetlanie opcji**).
+
+## Powiązane [#related]
+
+- [Słowniki](/docs/pl/opero/05-rekordy/slowniki)
+- [Pola powiązań](/docs/pl/opero/05-rekordy/pola-referencyjne)
+- [Pola podstawowe](/docs/pl/opero/05-rekordy/pola-podstawowe)
+- [Układ formularza](/docs/pl/opero/05-rekordy/uklady-formularzy)

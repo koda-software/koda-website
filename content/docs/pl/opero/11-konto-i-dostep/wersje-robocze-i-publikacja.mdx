@@ -1,28 +1,73 @@
 ---
-title: "Zmiany w systemie"
-description: "Dlaczego zmiany w systemie pojawiają się nagle i w całości, czemu czasem trzeba odświeżyć ekran i co zrobić, gdy nowa wersja działa niezgodnie z oczekiwaniem."
+title: "Wersje robocze i publikacja"
+description: "Które ustawienia Opero działają dopiero po publikacji, które od zapisu, i jak cofnąć opublikowaną zmianę."
 ---
 
-## Zmiany wchodzą świadomie
+Część konfiguracji Opero przygotowuje się jako wersję roboczą, która zaczyna działać dopiero po publikacji; inne ustawienia działają od razu po zapisie. Ta strona pokazuje, co jest czym, i jak cofnąć opublikowaną zmianę. Jest pisana głównie dla administratorów.
 
-Konfiguracja Opero nie zmienia się przypadkiem. Administrator pracuje na **wersji roboczej**, której nikt poza nim nie widzi, a zmiana staje się widoczna dopiero w chwili **publikacji**. Dzięki temu nie zdarza się, że w trakcie wypełniania formularza znika pole, bo ktoś właśnie je przesuwa.
+## Dla członków organizacji [#for-members]
 
-Praktyczna konsekwencja: między zgłoszeniem prośby a jej pojawieniem się w systemie mija moment, w którym zmiana już istnieje, ale jeszcze nie działa. To normalny etap pracy, a nie zapomniane zgłoszenie.
+- Nigdy nie widzisz wersji roboczej. Pracujesz na wersji opublikowanej, dopóki administrator nie opublikuje nowej.
+- Opublikowany układ „zastąpi obecny dla wszystkich korzystających z tego układu”.
+- Gdy po zmianie coś przestaje działać, zgłoś to z numerem rekordu i godziną; zobacz [Zgłaszanie problemów](/docs/pl/opero/11-konto-i-dostep/diagnostyka-i-zgloszenia).
 
-## Postępowanie po wdrożeniu zmiany
+## Gdzie to znaleźć [#where-to-find-it]
 
-Jeżeli miałeś system otwarty w chwili publikacji, odśwież stronę. Ekran zbudowany przed zmianą pokazuje jeszcze poprzednią wersję układu.
+Każdy edytor jest w **Zarządzanie** → **Konfiguracja**: procesy (`/manage/<orgId>/workflows/<id>`), formularze i układy, **Strony**, **Moduły własne** (`/manage/<orgId>/dynamic-modules`), **Szablony dokumentów**, **Szablony e-mail**, **Menu**, **Listy**, **Reguły**. Na ekranie firmy pasek administratora ma skróty, takie jak **Edytuj tę stronę**, **Edytuj ten formularz** i **Edytuj ten układ**.
 
-Zmiana konfiguracji **nie rusza danych**. Przesunięcie pola na formularzu, dodanie sekcji albo zmiana nazwy nie zmienia zawartości rekordów.
+## Co wymaga publikacji [#what-needs-publishing]
 
-## Problemy po zmianie wersji
+| Konfiguracja | Jak zaczyna działać | Jak cofnąć |
+| --- | --- | --- |
+| Procesy | **Zapisz szkic**, potem **Publikuj**. **Odrzuć szkic** porzuca szkic. | **Więcej akcji** → **Publikacje** → **Przywróć do szkicu** przy wcześniejszej publikacji, potem **Publikuj**. |
+| Formularze i układy rekordów | Edytor zapisuje wersję roboczą; **Opublikuj** pyta „Opublikować ten układ?”. | **Historia wersji** → **Przywróć jako roboczą**, potem **Opublikuj**. |
+| Strony | Status **Wersja robocza** albo **Opublikowana**. | Opublikuj poprawioną wersję. |
+| Schemat modułu własnego (obiekty i pola) | **Nowy szkic**, potem **Opublikuj**. **Usuń szkic** porzuca szkic. | Przygotuj nowy szkic z dawnym stanem i opublikuj go. Usunięte pola i ich dane nie wracają. |
+| Szablony dokumentów i fragmenty | **Wersje** → **Opublikuj wersję**. | **Przywróć** wcześniejszą wersję. |
+| Szablony i układy e-mail | Wersje. | **Przywróć** wcześniejszą wersję. |
+| Menu | Status **Aktywny** albo **Nieaktywny**. Bez historii wersji. | Popraw i zapisz ponownie. |
+| Raporty, listy SQL | Status **Szkic** do czasu aktywacji. Bez historii wersji. | Popraw i zapisz ponownie. |
+| Reguły | Działają od zapisu; przełącznik aktywności reguły ją włącza lub wyłącza. | Popraw i zapisz ponownie. |
+| Listy, bloki, motywy, zapisane zapytania, słowniki, poświadczenia | Działają od zapisu. Bez wersji roboczych i historii wersji. | Popraw i zapisz ponownie. |
 
-Zgłoś to administratorowi możliwie konkretnie: co robiłeś, czego się spodziewałeś i co się wydarzyło. Poprzednie wersje układów są zachowane, więc powrót do stanu sprzed zmiany jest zwykle szybki.
+Wersja robocza jest wspólna dla wszystkich, którzy mogą edytować daną konfigurację, a nie prywatna dla autora. Jeśli ktoś zapisał nowszą wersję roboczą w czasie twojej edycji, edytor pokazuje „Ktoś zapisał nowszą wersję roboczą”.
 
-> **Przykład.** Po zmianie formularza zgłoszenia dwa pola zamieniły się miejscami i zespół zaczął się mylić. Wystarczyło zgłoszenie i publikacja poprawionej wersji tego samego dnia, bez czekania na aktualizację systemu.
+## Publikacja może zmienić dane [#publishing-can-change-data]
 
-## Zakres nieobjęty publikacją
+Większość zmian konfiguracji nie rusza rekordów. Niektóre jednak tak:
 
-- **Uprawnień.** Nowy układ nie daje dostępu do danych, których wcześniej nie było widać.
-- **Historii rekordów.** Zapisane wartości i wpisy w historii zostają nietknięte.
-- **Numeracji.** Nadane numery pozostają takie, jakie były.
+- Publikacja schematu modułu własnego, która usuwa pole albo obiekt, usuwa zapisane w nim dane. Edytor prosi: „Potwierdź każdą destrukcyjną zmianę przed publikacją.”
+- Wyłączenie opcji **Tłumaczalne** w polu usuwa wszystkie zapisane tłumaczenia tego pola; wartość źródłowa zostaje. Zobacz [Języki i wersje treści](/docs/pl/opero/11-konto-i-dostep/jezyki-i-lokalizacja).
+- Publikacja schematu może zostać przerwana: „Publikacja przerwana w trakcie. Część zmian jest już aktywna.” Otwórz szkic, użyj **Napraw ten szkic** i opublikuj ponownie.
+- Publikacja procesu dotyczy także rekordów, które już w nim są.
+- Aktualizacja rozszerzenia może usunąć to, co dodała wcześniejsza wersja, łącznie z danymi; zobacz [Aktualizacja i odinstalowanie](/docs/pl/extensions/upgrade-and-uninstall).
+
+Publikacja nowego formularza albo układu nie zmienia zapisanych wartości ani historii rekordów.
+
+## Cofnięcie opublikowanej zmiany [#roll-back-a-published-change]
+
+<Steps>
+<Step>
+Otwórz edytor zmienionej konfiguracji.
+</Step>
+<Step>
+Otwórz jej historię: **Historia wersji** w formularzach i układach, **Publikacje** w **Więcej akcji** w procesach, **Wersje** w szablonach dokumentów i e-mail.
+</Step>
+<Step>
+Wybierz wcześniejszą wersję i kliknij **Przywróć jako roboczą** (układy), **Przywróć do szkicu** (procesy) albo **Przywróć** (szablony).
+</Step>
+<Step>
+Opublikuj przywróconą wersję roboczą.
+</Step>
+</Steps>
+
+Reguły, listy, menu i motywy nie mają historii wersji: zmień je z powrotem ręcznie.
+
+## Powiązane [#related]
+
+- [Konfiguracja procesu](/docs/pl/opero/06-procesy-i-zadania/projektowanie-procesu)
+- [Układ formularza](/docs/pl/opero/05-rekordy/uklady-formularzy)
+- [Strony własne](/docs/pl/opero/03-poruszanie-sie-po-systemie/strony-wlasne)
+- [Menu własne](/docs/pl/opero/03-poruszanie-sie-po-systemie/menu-wlasne)
+- [Dokumenty PDF z szablonów](/docs/pl/opero/08-raporty-i-dokumenty/szablony-dokumentow)
+- [Aktualizacja i odinstalowanie](/docs/pl/extensions/upgrade-and-uninstall)

@@ -1,77 +1,79 @@
 ---
 title: "Basic concepts"
-description: "Słownik słów, które wracają w całym systemie i w całej dokumentacji: obiekt, rekord, lista, pole, proces, etap, zadanie, reguła i kilka innych, wyjaśnionych bez żargonu."
+description: "The words Opero uses everywhere: object, record, list, page, field, workflow, stage, task, rule, organization, company and a few more."
 ---
 
-## Scope of the glossary
-
-Opero describes work with a dozen or so words that recur everywhere: in the interface, in a conversation with the administrator, and in this documentation. Once you know them, **the rest of the system explains itself**, regardless of whether you are looking at contracts, tickets, or invoices.
-
-This page is for reading through once and returning to when needed, not for learning by heart.
+Opero describes work with a small set of words that recur in the app and in this documentation. This page explains each of them once and links to the page that covers it.
 
 ## Data
 
 | Concept | What it means |
 | --- | --- |
-| Object | a kind of record and, at the same time, its definition: it sets which fields every record of that kind has. A contract, a client, a ticket are separate objects |
-| Record | one thing or matter: one contract, one client, one ticket |
-| List | a way of displaying the records of a single object, opened from the menu. It does not store data, it only shows it |
-| Form | the view of a single record with everything that belongs to it |
-| Field | a single piece of information on a record: a date, an amount, a description |
-| Relation | a pointer from one record to another, for example from a contract to a client |
-| Attachment | a file pinned to a record |
+| Object | A kind of record and its definition: it sets which fields every record of that kind has. A contract, a client and a ticket are separate objects. See [Custom objects](/docs/en/opero/04-listy-rekordow/obiekty-wlasne). |
+| Record | One thing or matter: one contract, one client, one ticket. See [Creating and editing a record](/docs/en/opero/05-rekordy/tworzenie-i-edycja-rekordu). |
+| Field | One piece of information on a record: a date, an amount, a description. See [Basic fields](/docs/en/opero/05-rekordy/pola-podstawowe). |
+| Relation | A pointer from one record to another, for example from a contract to a client. See [Relation fields](/docs/en/opero/05-rekordy/pola-referencyjne). |
+| Dictionary | A closed list of values to choose from, for example contract types. Everyone picks from the same set instead of typing their own variants. See [Dictionaries](/docs/en/opero/05-rekordy/slowniki). |
+| Files | Files attached to a record, in its **Files** tab. See [Files](/docs/en/opero/05-rekordy/zalaczniki). |
 
-The most important is the **object**, because it belongs to the system's structure: it sets which fields describe a record of a given kind. A record is a single entry of that object, a list shows its records, and a form shows one of them. A process leads a record through successive stages.
+> **Example.** Clients are an object. One client is a record. Name, address and phone are fields. A contract that points to that client has a relation.
 
-> **Example.** Clients are an object. One client is a record of that object. The client list shows all such records. The name, address, and phone are fields. A contract pointing to that client is a relation.
+## Screens
+
+| Concept | What it means |
+| --- | --- |
+| Page | A screen your administrator builds from blocks: lists, reports, counters, forms, tasks. You open it from the menu. See [Custom pages](/docs/en/opero/03-poruszanie-sie-po-systemie/strony-wlasne). |
+| Block | One part of a page, for example a list or a counter. |
+| List | A block that shows records of one object, with filters and views. A list is placed on a page (or on a record's layout); it stores no data. See [Record list](/docs/en/opero/04-listy-rekordow/lista-rekordow). |
+| Record page | The screen of one record: its fields, the side panel with **General**, **Files** and **Comments**, and the history. See [The record page](/docs/en/opero/05-rekordy/formularz-rekordu). |
+| Form | The set of fields you fill in to create or edit a record. See [Forms](/docs/en/opero/05-rekordy/formularze). |
+| Menu | The navigation in the sidebar. An organization can have several menus; you see the one assigned to you. See [Custom menu](/docs/en/opero/03-poruszanie-sie-po-systemie/menu-wlasne). |
 
 ## Work and flow
 
 | Concept | What it means |
 | --- | --- |
-| Process | a fixed path a matter takes from start to finish |
-| Stage | the place a matter is currently at |
-| Transition | the movement of a matter from one stage to the next |
-| Task | an action directed to a specific person, waiting to be done |
-| Approval | a task consisting of approving or rejecting |
+| Workflow | A fixed path a record takes from start to finish. See [Workflows](/docs/en/opero/06-procesy-i-zadania/procesy-wprowadzenie). |
+| Stage | The place in the workflow where the record is now. |
+| Transition | The move of a record from one stage to the next. |
+| Task | Work for a specific person at a stage. It is in **My tasks** and closes when the record leaves the stage. See [My tasks](/docs/en/opero/06-procesy-i-zadania/moje-zadania). |
 
-It is worth remembering the difference between a **stage** and a **task**. A stage describes where a matter is. A task says that someone is to do something with it. A matter may sit at a stage and have no task, if no one has been assigned to it.
+A stage says where a record is; a task says that someone has to act. A record can sit at a stage with no task, when the stage assigns no one.
 
-> **Stage, not status.** In the documentation and the interface we consistently speak of process stages. It is the same thing that other systems call a status, but the word "stage" better conveys that a matter is going somewhere, rather than just having a label stuck on it.
+> **Stage, not status.** For records in a workflow, Opero speaks of stages. Tasks themselves do have a status: open, completed or cancelled.
 
 ## Automation
 
 | Concept | What it means |
 | --- | --- |
-| Rule | a set of actions the system performs by itself when specific conditions are met |
-| Trigger | an event that starts a rule |
-| Notification | a message from the system about something that happened |
+| Rule | Actions Opero performs by itself when something happens. See [Rules](/docs/en/opero/07-automatyzacja/reguly-wprowadzenie). |
+| Trigger | The event that starts a rule, for example "record created". See [Rule triggers](/docs/en/opero/07-automatyzacja/wyzwalacze). |
+| Notification | A message from Opero, under the bell in the top bar. |
 
-You usually recognize a rule by its effects: a field fills in by itself, a notification arrives, a matter moves on without anyone's click. **If in a record's history you see a change that no one entered by hand, a rule usually acted.**
+A change made by a rule names the rule as its author in the record's history, so you can tell it from a change made by a person.
 
-## System structure
-
-| Concept | What it means |
-| --- | --- |
-| Module | an area of the system grouping related objects, for example finance |
-| Object | a kind of record inside a module; it has its own list and its own records |
-| Menu | the list of entries into areas that you use day to day |
-| Organization | the whole Opero instance |
-| Company | a specific unit within the organization to which data belongs |
-| Role | the scope of what a given person may do in the system |
-
-The split into **organization and company** explains most questions about why something changed everywhere while something else changed only at one company. The system's structure is shared; the data is separate.
-
-## Documents and summaries
+## Structure
 
 | Concept | What it means |
 | --- | --- |
-| Document template | a print pattern from which, for example, a PDF file is produced |
-| Report | a numeric summary built from the system's data |
-| Dictionary | a closed list of values to choose from, for example a list of statuses |
+| Organization | Your whole Opero: its configuration, members and roles. |
+| Company | A unit inside the organization to which data belongs. See [Working across companies](/docs/en/opero/11-konto-i-dostep/wielofirmowosc). |
+| Built-in module | An area of Opero itself, for example Contractors, Accounting or Helpdesk. |
+| Custom module | An area your organization defined, grouping its own objects. See [Custom modules](/docs/en/opero/03-poruszanie-sie-po-systemie/moduly-wlasne). |
+| Role | The set of permissions a person has. See [Roles and permissions](/docs/en/opero/11-konto-i-dostep/role-i-uprawnienia). |
+| Workspace and Manage | The two areas of the app: the company workspace (**Dashboard**) for daily work and **Manage** for configuration. |
 
-The dictionary is the most often confused concept here. It is not an explanation of words, but a **list of a field's allowed values**. Thanks to it, everyone chooses from the same set instead of typing their own variants.
+The configuration is shared by the whole organization; the data belongs to companies. This explains why a change to a form shows up everywhere, while a new record is visible only in its company.
+
+## Documents and reports
+
+| Concept | What it means |
+| --- | --- |
+| Document template | A print pattern from which, for example, a PDF is generated. See [PDF documents from templates](/docs/en/opero/08-raporty-i-dokumenty/szablony-dokumentow). |
+| Report | A summary of data, as a pivot table or a chart, shown on a page. See [Reports in Opero](/docs/en/opero/08-raporty-i-dokumenty/raporty-wprowadzenie). |
 
 ## Related
 
-First steps describes the first day of work. Getting oriented in the system describes the screen layout. Custom objects, Record list, and The record form describe working with data. Processes describe stages and transitions. Rules describe automation.
+- [First steps in Opero](/docs/en/opero/02-pierwsze-kroki/pierwsze-kroki)
+- [The workspace screen](/docs/en/opero/02-pierwsze-kroki/orientacja-w-systemie)
+- [What Opero is](/docs/en/opero/01-wprowadzenie/czym-jest-opero)

@@ -1,31 +1,62 @@
 ---
 title: "Strony własne"
-description: "Strona własna to ekran zbudowany dla firmy pod własnym adresem: pulpit działu, zestawienie zadań albo panel z instrukcjami. Nie jest listą rekordów jednego rodzaju."
+description: "Strony to ekrany, które administrator buduje z bloków, takich jak listy, liczniki, raporty, formularze i zadania; jak je otworzyć i dlaczego ich liczby mogą się różnić."
 ---
 
-## Definicja strony własnej
+Strona to ekran, który administrator buduje z bloków: pulpit działu, rejestr umów, panel z instrukcjami. Każda lista rekordów, z którą pracujesz, znajduje się na stronie. Ta strona wyjaśnia, co może być na stronie, jak ją otworzyć i skąd biorą się jej liczby.
 
-Lista pokazuje rekordy jednego rodzaju. Strona własna jest czymś innym: **samodzielnym ekranem**, który zbiera na jednym widoku to, co ma być razem, choć pochodzi z różnych miejsc systemu. Pulpit działu, panel startowy dla nowych pracowników, ekran z zestawieniami dla zarządu.
+## Gdzie to znaleźć [#where-to-find-it]
 
-Strona ma własny adres i własną pozycję w menu. Otwierasz ją tak samo jak lista, ale nie znajdziesz na niej pojedynczej formularza rekordu do wypełnienia.
+Stronę otwierasz z pozycji typu **Strona** w menu albo z linku lub przycisku na innej stronie. Jej adres to `/dashboard/<firma>/pages/<strona>`. Strona nie ma pozycji w menu, dopóki administrator jej nie doda; zobacz [Menu własne](/docs/pl/opero/03-poruszanie-sie-po-systemie/menu-wlasne).
 
-## Zawartość strony własnej
+Administratorzy budują strony w **Zarządzanie** → **Konfiguracja** → **Interfejs** → **Strony** (`/manage/<organizacja>/pages`), z uprawnieniem `org.pages.read` do podglądu, `org.pages.create` do tworzenia i `org.pages.update` do edycji. Na stronie w pulpicie pasek administracyjny ma skrót **Edytuj tę stronę**.
 
-- **Liczniki**, czyli pojedyncze wartości: liczba spraw otwartych, wartość ofert w tym miesiącu, liczba dokumentów do akceptacji.
-- **Tabele** z wynikami przygotowanego wcześniej zestawienia.
-- **Zadania** z procesów, z możliwością przejścia do sprawy.
-- **Wykresy i raporty** przygotowane przez administratora.
-- **Bloki informacyjne** z instrukcją, ogłoszeniem albo odnośnikami.
-- **Przyciski**, które otwierają inny ekran albo uruchamiają czynność.
+## Co może być na stronie [#what-can-be-on-a-page]
 
-> **Przykład.** Pulpit działu handlowego pokazuje licznik zapytań z bieżącego tygodnia, tabelę ofert czekających na odpowiedź, listę zadań zalogowanej osoby i wykres sprzedaży miesięcznej. Wszystko na jednym ekranie, bez wchodzenia w cztery listy.
+Kreator stron oferuje te bloki, pogrupowane jak w jego palecie:
 
-## Źródło danych
+| Grupa | Bloki |
+| --- | --- |
+| **Układ** | **Karta**, **Kolumny**, **Zakładki**, **Separator** |
+| **Zawartość** | **Nagłówek**, **Blok** (blok zbudowany przez organizację w Zarządzanie → Bloki) |
+| **Dane i raporty** | **Licznik**, **Lista niestandardowa** (rekordy obiektu), **Lista SQL**, **Raport**, **Kalendarz**; z odpowiednimi modułami także **Budżet**, **Ewidencja czasu** i **Moja ewidencja czasu** |
+| **Akcje i formularze** | **Formularz**, **Szybkie linki**, **Przycisk**; z modułem ewidencji czasu także **Zarejestruj czas** |
+| **Współpraca** | **Zadania**, **Komentarze**, **Pliki**, **Aktywność** |
+| **Komponenty** | Z modułem helpdesk: **Kolejka zgłoszeń**, **Wskaźniki helpdesk**, **Moje zgłoszenia**, **Formularz helpdesk** |
 
-Strona nie ma własnych danych: pokazuje to, co jest w systemie, przygotowane wcześniej jako zestawienie albo raport. Dlatego liczby na stronie i w liście zawsze się zgadzają, a zmiana rekordu widać na pulpicie po odświeżeniu.
+![Kreator stron: paleta bloków z grupami Układ, Zawartość, Dane i raporty, Akcje i formularze oraz Współpraca, obok obszaru strony](/docs/_assets/opero/03-poruszanie-sie-po-systemie/page-builder-palette.pl.webp)
 
-Widzisz wyłącznie dane, do których masz dostęp, i wyłącznie w firmie, w której pracujesz. Po przełączeniu firmy ta sama strona pokazuje inne liczby.
+Blok **Formularz** pozwala utworzyć rekord prosto ze strony, osadzony na stronie albo jako przycisk otwierający okno. Blok **Lista niestandardowa** to miejsce, w którym przeglądasz, filtrujesz i otwierasz rekordy; zobacz [Lista rekordów](/docs/pl/opero/04-listy-rekordow/lista-rekordow).
 
-## Nieprawidłowa zawartość strony
+## Które strony możesz otworzyć [#which-pages-you-can-open]
 
-Zakres i sposób liczenia ustala administrator przy budowie strony. Rozbieżność między liczbą na pulpicie a oczekiwaniem to zwykle różnica definicji, na przykład liczenia spraw zamkniętych albo przypisanych do działu. Zgłoś to razem z przykładem, a nie samą liczbą.
+- **Otwierają się tylko opublikowane strony.** Strona, którą administrator dopiero przygotowuje, nie jest widoczna w pulpicie.
+- **Dostęp.** Administrator ustala, dla kogo jest strona i w których firmach jest dostępna (**Zarządzaj dostępem**). Gdy nie możesz otworzyć strony, jej adres odpowiada „nie znaleziono”, nawet jeśli wskazuje na nią pozycja menu.
+- **Firma.** Strona pokazuje dane firmy, w której pracujesz. Po przełączeniu firmy ta sama strona pokazuje dane tej firmy.
+- **Uprawnienia.** Każdy blok pokazuje tylko dane, które możesz zobaczyć.
+
+Niektóre strony odczytują wartości z adresu, na przykład `?status=open`, aby zawęzić to, co pokazują ich bloki.
+
+## Skąd biorą się liczby [#where-the-numbers-come-from]
+
+Strona nie przechowuje własnych danych rekordów; każdy blok ma własną definicję:
+
+- **Licznik** wykonuje własne zapisane zapytanie SQL;
+- **Lista niestandardowa** pokazuje rekordy według filtrów listy;
+- **Raport** pokazuje swój raport.
+
+Licznik i lista na tej samej stronie zgadzają się więc tylko wtedy, gdy są zdefiniowane tak samo. Gdy liczba wygląda na błędną, zgłoś blok, oczekiwaną liczbę i przykładowy rekord.
+
+Bloki **Komentarze** i **Pliki** są inne: przechowują komentarze i pliki na samej stronie.
+
+Bloki nie odświeżają się same, gdy wracasz na stronę. Użyj przycisku odświeżania bloku, na przykład **Odśwież licznik** albo **Odśwież zadania**, albo przeładuj stronę.
+
+## Powiązane [#related]
+
+- [Menu własne](/docs/pl/opero/03-poruszanie-sie-po-systemie/menu-wlasne)
+- [Moduły własne](/docs/pl/opero/03-poruszanie-sie-po-systemie/moduly-wlasne)
+- [Lista rekordów](/docs/pl/opero/04-listy-rekordow/lista-rekordow)
+- [Listy SQL](/docs/pl/opero/04-listy-rekordow/listy-wlasne)
+- [Raporty w Opero](/docs/pl/opero/08-raporty-i-dokumenty/raporty-wprowadzenie)
+- [Moje zadania](/docs/pl/opero/06-procesy-i-zadania/moje-zadania)
+- [Formularze](/docs/pl/opero/05-rekordy/formularze)

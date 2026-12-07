@@ -1,32 +1,81 @@
 ---
 title: "Filtry i parametry raportu"
-description: "Raport nie musi pokazywać wszystkiego naraz. Kontrolki u góry pozwalają zawęzić go do interesującego wycinka: jednego roku, jednego działu, jednego statusu, bez zmiany samego raportu."
+description: "Odbiorca zawęża raport parametrami i pigułkami filtrów; nic nie jest zapisywane, a Przywróć wraca do raportu w postaci, w jakiej go zbudowano."
 ---
 
-## Zawężanie gotowego raportu
+Raport może prosić o parametry i oferować filtry, dzięki którym zawęzisz go do potrzebnego wycinka: jednego roku, jednego kontrahenta, jednego rodzaju umowy. Ta strona wyjaśnia oba elementy i to, czego nie robią.
 
-Raport zwykle liczy z całości danych, do których masz dostęp. Rzadko chcesz oglądać wszystko naraz. Nad raportem są **kontrolki**, którymi zawężasz go do wycinka: wybierasz rok, dział, status czy przedział dat, a raport przelicza się dla tego wyboru.
+## Gdzie to znaleźć [#where-to-find-it]
 
-To ważne rozróżnienie: zawężenie zmienia to, **co widzisz**, a nie sam raport. Kolega otworzy ten sam raport bez tych ustawień i zobaczy pełny obraz.
+Parametry i filtry są na pasku narzędzi bloku **Raport**, na lewo od przycisków **Odśwież** i **Eksport**. Pojawiają się tylko wtedy, gdy blok pokazuje kontrolki raportu (przełącznik administratora **Pokaż kontrolki**). Bez kontrolek nadal możesz filtrować po wartościach pola na pasku pól tabeli przestawnej. Zobacz [Raporty w Opero](/docs/pl/opero/08-raporty-i-dokumenty/raporty-wprowadzenie#the-report-toolbar).
 
-## Dwa rodzaje kontrolek
+## Parametry i filtry [#parameters-and-filters]
 
-Nie musisz znać technicznej różnicy, ale warto ją wyczuwać.
+| | Parametr | Filtr |
+| --- | --- | --- |
+| Co zmienia | Wartość, której używa samo zapytanie SQL, na przykład rok, z którego czyta dane. | To, które wiersze wyniku zapytania raport bierze pod uwagę. |
+| Jak wygląda | Kontrolka z etykietą na pasku: tekst, liczba, data, przełącznik albo lista. | Pigułka z nazwą pola. |
+| Wymagany | Oznaczony czerwoną **\***. Jego lista nie ma opcji **Dowolna**. | Ma wartość domyślną i nie da się go usunąć, tylko zmienić. |
 
-- **Filtr** zawęża wynik po wartości: „pokaż tylko region Północ", „tylko status W toku". Filtry zwykle da się dowolnie włączać i wyłączać w trakcie oglądania.
-- **Parametr** to wybór, który raport bierze pod uwagę od początku liczenia, na przykład rok albo firma. Bywa wymagany: dopóki go nie wskażesz, raport nie ma czego policzyć.
+Jedne i drugie zaczynają od wartości, z którymi zbudowano raport, więc raport zawsze otwiera się z wynikiem.
 
-W praktyce oba wyglądają jak pola do wyboru u góry raportu. Jeżeli raport prosi o wybór, zanim cokolwiek pokaże, to zwykle wymagany parametr.
+## Ustawianie parametru [#set-a-parameter]
 
-> **Przykład.** Raport sprzedaży ma parametr Rok, który musisz wybrać, i filtr Region, który możesz zostawić pusty. Wybierasz rok 2026, raport pokazuje cały rok, a potem filtrem Region zawężasz do Południa, żeby zobaczyć tylko ten obszar. Zdejmujesz filtr i znów masz cały kraj.
+Zmień wartość w kontrolce parametru. Raport uruchomi się ponownie z nową wartością. Na liście opcja **Dowolna** znosi ograniczenie, gdy parametr nie jest wymagany.
 
-## Sposób korzystania
+## Filtrowanie raportu [#filter-a-report]
 
-- **Zacznij od wymaganych wyborów.** Jeżeli raport czeka, wskaż to, o co prosi, na przykład rok albo firmę.
-- **Dokładaj filtry stopniowo.** Jeden filtr zawęża, drugi zawęża jeszcze bardziej. Łatwiej dojść do wyniku, dokładając warunki po jednym, niż ustawiając wszystko naraz.
-- **Zdejmij filtry, żeby wrócić do całości.** Zawężenia da się cofnąć; nic nie psujesz.
+<Steps>
+<Step>
+Naciśnij **Filtr** i wybierz pole. Filtry wymagane i filtry z wartością domyślną są już widoczne jako pigułki; **Filtr** pokazuje pozostałe.
 
-## O czym pamiętać
+![Menu Filtr z polami, po których można filtrować raport](/docs/_assets/opero/08-raporty-i-dokumenty/report-filter-menu.pl.webp)
+</Step>
+<Step>
+W pigułce wybierz **Warunek**, na przykład **równa się**, **jest jedną z**, **pomiędzy** albo **zawiera**.
+</Step>
+<Step>
+Podaj **Wartość**:
+- wpisz ją albo wpisuj kolejne wartości i po każdej naciśnij Enter;
+- albo wybierz z listy wartości znalezionych w danych raportu. Pole **Szukaj wartości…** zawęża listę. Długa lista pokazuje tylko pierwsze wartości („Pokazujemy tylko pierwsze wartości - wpisz więcej, aby zawęzić.”).
+- przy warunku **pomiędzy** wypełnij **Od** i **Do**.
+</Step>
+<Step>
+Naciśnij **Zastosuj**. Raport uruchomi się ponownie z filtrem. **Wyczyść** usuwa filtr; filtry wymagane nie mają przycisku **Wyczyść**.
+</Step>
+</Steps>
 
-- **Filtr nie odsłoni danych, których nie widzisz.** Zawężanie działa w granicach posiadanego dostępu; kontrolki służą do eksploracji, nie do omijania uprawnień.
-- **Zawężenie nie zapisuje się w raporcie.** Ustawienia dotyczą bieżącego przeglądania. Jeżeli chcesz gotowy, zawsze tak samo zawężony raport dla całego zespołu, poproś administratora o osobny raport z ustawionym zakresem.
+Lista wartości jednego filtru uwzględnia pozostałe filtry, więc pokazuje tylko wartości, które nadal występują.
+
+### Warunki [#conditions]
+
+| Warunek | Pasuje do |
+| --- | --- |
+| **równa się**, **różne od** | Dokładnie tej wartości albo każdej innej. |
+| **jest jedną z**, **nie jest żadną z** | Jednej z kilku wartości albo żadnej z nich. |
+| **większe niż**, **większe lub równe**, **mniejsze niż**, **mniejsze lub równe** | Liczb i dat powyżej albo poniżej wartości. |
+| **pomiędzy** | Wartości od **Od** do **Do**. |
+| **zawiera**, **zaczyna się od**, **kończy się na** | Tekstu, który zawiera wartość, zaczyna się nią albo na niej kończy. |
+| **jest puste**, **nie jest puste** | Wierszy bez wartości albo z wartością. |
+
+To administrator decyduje, które warunki oferuje każdy filtr.
+
+## Filtrowanie wymiaru w tabeli przestawnej [#filter-a-dimension-in-a-pivot-table]
+
+W tabeli przestawnej możesz też kliknąć pigułkę wymiaru na pasku **Pola raportu**, zaznaczyć **Wartości** do pokazania i nacisnąć **Zastosuj**. Pozostałe wiersze albo kolumny tabeli zostaną ukryte.
+
+## Czego się nie zapisuje [#what-is-not-saved]
+
+Parametry, filtry i przestawione pola są tylko twoje i nie są zapisywane. Nikt inny ich nie widzi. **Przywróć** na pasku narzędzi przywraca raport do postaci, w jakiej go zbudowano; to samo dzieje się po ponownym otwarciu strony.
+
+## Uwagi i ograniczenia [#notes-and-limits]
+
+- Filtry zawężają to, co liczy raport. Nie są granicą bezpieczeństwa: raport czyta dane z całego swojego zakresu (twojej firmy albo całej organizacji w raporcie organizacyjnym). Filtr, którego wartości pochodzą z danych raportu, pozwala każdemu, kto widzi raport, wyświetlić wszystkie wartości tej kolumny.
+- Raport, który ma zawsze pokazywać tylko jeden wycinek, na przykład jeden dział, buduje się ze stałym parametrem, którego odbiorcy nie mogą zmienić. Administrator ustawia to w **Zarządzanie** → **Konfiguracja** → **Raporty**, w sekcji **Parametry** raportu.
+- Jeśli pigułka filtru pokazuje „Ten filtr wymaga poprawy w konfiguracji raportu - typ jego kolumny uległ zmianie.”, zmieniło się zapytanie SQL. Raport poprawia administrator.
+
+## Powiązane [#related]
+
+- [Raporty w Opero](/docs/pl/opero/08-raporty-i-dokumenty/raporty-wprowadzenie)
+- [Tabela przestawna](/docs/pl/opero/08-raporty-i-dokumenty/tabela-przestawna)
+- [Wykresy](/docs/pl/opero/08-raporty-i-dokumenty/wykresy)

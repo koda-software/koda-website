@@ -1,77 +1,79 @@
 ---
 title: "Podstawowe pojęcia"
-description: "Słownik słów, które wracają w całym systemie i w całej dokumentacji: obiekt, rekord, lista, pole, proces, etap, zadanie, reguła i kilka innych, wyjaśnionych bez żargonu."
+description: "Słowa, których Opero używa wszędzie: obiekt, rekord, lista, strona, pole, proces, etap, zadanie, reguła, organizacja, firma i kilka innych."
 ---
 
-## Zakres słownika
+Opero opisuje pracę niewielkim zestawem słów, które wracają w aplikacji i w tej dokumentacji. Ta strona wyjaśnia każde z nich raz i odsyła do strony, która je opisuje.
 
-Opero opisuje pracę kilkunastoma słowami, które wracają wszędzie: w interfejsie, w rozmowie z administratorem i w tej dokumentacji. Gdy je znasz, **reszta systemu tłumaczy się sama**, niezależnie od tego, czy patrzysz na umowy, zgłoszenia czy faktury.
+## Dane [#data]
 
-Ta strona jest do przejrzenia raz i wracania do niej w razie potrzeby, a nie do nauczenia się na pamięć.
-
-## Dane
-
-| Pojęcie | Co znaczy |
+| Pojęcie | Co oznacza |
 | --- | --- |
-| Obiekt | rodzaj rekordu i zarazem jego definicja: ustala, jakie pola ma każdy rekord tego rodzaju. Umowa, klient, zgłoszenie to osobne obiekty |
-| Rekord | jedna rzecz albo sprawa: jedna umowa, jeden klient, jedno zgłoszenie |
-| Lista | sposób wyświetlenia rekordów jednego obiektu, otwierany z menu. Nie przechowuje danych, tylko je pokazuje |
-| Formularz | widok jednego rekordu ze wszystkim, co do niego należy |
-| Pole | pojedyncza informacja na rekordzie: data, kwota, opis |
-| Powiązanie | wskazanie z jednego rekordu na inny, na przykład z umowy na klienta |
-| Załącznik | plik dopięty do rekordu |
+| Obiekt | Rodzaj rekordu i jego definicja: ustala, jakie pola ma każdy rekord tego rodzaju. Umowa, klient i zgłoszenie to osobne obiekty. Zobacz [Obiekty własne](/docs/pl/opero/04-listy-rekordow/obiekty-wlasne). |
+| Rekord | Jedna rzecz lub sprawa: jedna umowa, jeden klient, jedno zgłoszenie. Zobacz [Tworzenie i edycja rekordu](/docs/pl/opero/05-rekordy/tworzenie-i-edycja-rekordu). |
+| Pole | Jedna informacja w rekordzie: data, kwota, opis. Zobacz [Pola podstawowe](/docs/pl/opero/05-rekordy/pola-podstawowe). |
+| Powiązanie | Wskazanie z jednego rekordu na inny, na przykład z umowy na klienta. Zobacz [Pola powiązań](/docs/pl/opero/05-rekordy/pola-referencyjne). |
+| Słownik | Zamknięta lista wartości do wyboru, na przykład rodzaje umów. Wszyscy wybierają z tego samego zestawu zamiast wpisywać własne warianty. Zobacz [Słowniki](/docs/pl/opero/05-rekordy/slowniki). |
+| Pliki | Pliki dołączone do rekordu, w jego zakładce **Pliki**. Zobacz [Pliki](/docs/pl/opero/05-rekordy/zalaczniki). |
 
-Najważniejszy jest **obiekt**, bo to on należy do budowy systemu: ustala, jakie pola opisują rekord danego rodzaju. Rekord to pojedynczy wpis tego obiektu, lista pokazuje jego rekordy, a formularz pokazuje jeden z nich. Proces prowadzi rekord przez kolejne etapy.
+> **Przykład.** Klienci to obiekt. Jeden klient to rekord. Nazwa, adres i telefon to pola. Umowa, która wskazuje tego klienta, ma powiązanie.
 
-> **Przykład.** Klienci to obiekt. Jeden klient to rekord tego obiektu. Lista klientów pokazuje wszystkie takie rekordy. Nazwa, adres i telefon to pola. Umowa wskazująca na tego klienta to powiązanie.
+## Ekrany [#screens]
 
-## Praca i obieg
-
-| Pojęcie | Co znaczy |
+| Pojęcie | Co oznacza |
 | --- | --- |
-| Proces | ustalona droga, którą przechodzi sprawa od początku do końca |
-| Etap | miejsce, w którym sprawa aktualnie się znajduje |
-| Przejście | ruch sprawy z jednego etapu na następny |
-| Zadanie | czynność skierowana do konkretnej osoby, czekająca na wykonanie |
-| Akceptacja | zadanie polegające na zatwierdzeniu albo odrzuceniu |
+| Strona | Ekran, który administrator buduje z bloków: list, raportów, liczników, formularzy, zadań. Otwierasz ją z menu. Zobacz [Strony własne](/docs/pl/opero/03-poruszanie-sie-po-systemie/strony-wlasne). |
+| Blok | Jedna część strony, na przykład lista albo licznik. |
+| Lista | Blok, który pokazuje rekordy jednego obiektu, z filtrami i widokami. Lista jest umieszczona na stronie (albo w układzie rekordu); nie przechowuje danych. Zobacz [Lista rekordów](/docs/pl/opero/04-listy-rekordow/lista-rekordow). |
+| Strona rekordu | Ekran jednego rekordu: jego pola, panel boczny z zakładkami **Ogólne**, **Pliki** i **Komentarze** oraz historia. Zobacz [Strona rekordu](/docs/pl/opero/05-rekordy/formularz-rekordu). |
+| Formularz | Zestaw pól, które wypełniasz, aby utworzyć lub edytować rekord. Zobacz [Formularze](/docs/pl/opero/05-rekordy/formularze). |
+| Menu | Nawigacja w pasku bocznym. Organizacja może mieć kilka menu; widzisz to, które jest do Ciebie przypisane. Zobacz [Menu własne](/docs/pl/opero/03-poruszanie-sie-po-systemie/menu-wlasne). |
 
-Warto zapamiętać różnicę między **etapem** a **zadaniem**. Etap opisuje, gdzie jest sprawa. Zadanie mówi, że ktoś ma coś z nią zrobić. Sprawa może stać na etapie i nie mieć żadnego zadania, jeżeli nikt nie został do niej przypisany.
+## Praca i przebieg [#work-and-flow]
 
-> **Etap, nie status.** W dokumentacji i w interfejsie konsekwentnie mówimy o etapach procesu. To ta sama rzecz, którą w innych systemach nazywa się statusem, ale słowo „etap" lepiej oddaje to, że sprawa gdzieś idzie, a nie tylko ma przyklejoną etykietkę.
-
-## Automatyzacja
-
-| Pojęcie | Co znaczy |
+| Pojęcie | Co oznacza |
 | --- | --- |
-| Reguła | zestaw czynności, które system wykonuje sam, gdy spełnione zostaną konkretne warunki |
-| Wyzwalacz | zdarzenie, które uruchamia regułę |
-| Powiadomienie | wiadomość z systemu o czymś, co się wydarzyło |
+| Proces | Stała ścieżka, którą rekord przechodzi od początku do końca. Zobacz [Procesy](/docs/pl/opero/06-procesy-i-zadania/procesy-wprowadzenie). |
+| Etap | Miejsce w procesie, w którym rekord jest teraz. |
+| Przejście | Przeniesienie rekordu z jednego etapu na następny. |
+| Zadanie | Praca dla konkretnej osoby na etapie. Jest w **Moich zadaniach** i zamyka się, gdy rekord opuszcza etap. Zobacz [Moje zadania](/docs/pl/opero/06-procesy-i-zadania/moje-zadania). |
 
-Regułę poznajesz zwykle po skutkach: pole wypełnia się samo, przychodzi powiadomienie, sprawa przechodzi dalej bez niczyjego kliknięcia. **Jeżeli w historii rekordu widzisz zmianę, której nikt nie wprowadził ręcznie, to zwykle zadziałała reguła.**
+Etap mówi, gdzie jest rekord; zadanie mówi, że ktoś ma coś zrobić. Rekord może stać na etapie bez zadania, gdy etap nikogo nie przypisuje.
 
-## Struktura systemu
+> **Etap, nie status.** Dla rekordów w procesie Opero mówi o etapach. Same zadania mają status: otwarte, zakończone albo anulowane.
 
-| Pojęcie | Co znaczy |
+## Automatyzacja [#automation]
+
+| Pojęcie | Co oznacza |
 | --- | --- |
-| Moduł | obszar systemu grupujący powiązane obiekty, na przykład finanse |
-| Obiekt | rodzaj rekordu wewnątrz modułu; ma swoją listę i swoje rekordy |
-| Menu | spis wejść do obszarów, z którego korzystasz na co dzień |
-| Organizacja | cała instancja Opero |
-| Firma | konkretna jednostka wewnątrz organizacji, do której należą dane |
-| Rola | zakres tego, co dana osoba może w systemie robić |
+| Reguła | Czynności, które Opero wykonuje samo, gdy coś się wydarzy. Zobacz [Reguły](/docs/pl/opero/07-automatyzacja/reguly-wprowadzenie). |
+| Wyzwalacz | Zdarzenie, które uruchamia regułę, na przykład „utworzono rekord”. Zobacz [Wyzwalacze reguł](/docs/pl/opero/07-automatyzacja/wyzwalacze). |
+| Powiadomienie | Wiadomość od Opero, pod dzwonkiem na górnym pasku. |
 
-Podział na **organizację i firmę** wyjaśnia większość pytań o to, dlaczego coś zmieniło się wszędzie, a coś innego tylko u jednej firmy. Budowa systemu jest wspólna, dane są osobne.
+Zmiana wykonana przez regułę ma w historii rekordu regułę jako autora, więc odróżnisz ją od zmiany wprowadzonej przez osobę.
 
-## Dokumenty i zestawienia
+## Struktura [#structure]
 
-| Pojęcie | Co znaczy |
+| Pojęcie | Co oznacza |
 | --- | --- |
-| Szablon dokumentu | wzór wydruku, z którego powstaje np. plik PDF |
-| Raport | zestawienie liczbowe zbudowane z danych systemu |
-| Słownik | zamknięta lista wartości do wyboru, na przykład lista statusów |
+| Organizacja | Całe Twoje Opero: jego konfiguracja, członkowie i role. |
+| Firma | Jednostka w organizacji, do której należą dane. Zobacz [Praca w wielu firmach](/docs/pl/opero/11-konto-i-dostep/wielofirmowosc). |
+| Moduł wbudowany | Obszar samego Opero, na przykład Kontrahenci, Księgowość albo Helpdesk. |
+| Moduł własny | Obszar zdefiniowany przez organizację, grupujący jej własne obiekty. Zobacz [Moduły własne](/docs/pl/opero/03-poruszanie-sie-po-systemie/moduly-wlasne). |
+| Rola | Zestaw uprawnień danej osoby. Zobacz [Role i uprawnienia](/docs/pl/opero/11-konto-i-dostep/role-i-uprawnienia). |
+| Pulpit i Zarządzanie | Dwa obszary aplikacji: pulpit firmy (**Pulpit**) do codziennej pracy i **Zarządzanie** do konfiguracji. |
 
-Słownik jest tu najczęściej mylonym pojęciem. To nie jest wyjaśnienie słów, tylko **lista dopuszczalnych wartości pola**. Dzięki niemu wszyscy wybierają z tego samego zestawu, zamiast wpisywać własne warianty.
+Konfiguracja jest wspólna dla całej organizacji; dane należą do firm. Dlatego zmianę formularza widać wszędzie, a nowy rekord tylko w jego firmie.
 
-## Powiązane
+## Dokumenty i raporty [#documents-and-reports]
 
-Pierwsze kroki opisują pierwszy dzień pracy. Orientacja w systemie opisuje układ ekranu. Obiekty własne, Lista rekordów i Formularz rekordu opisują pracę na danych. Procesy opisują etapy i przejścia. Reguły opisują automatyzację.
+| Pojęcie | Co oznacza |
+| --- | --- |
+| Szablon dokumentu | Wzór wydruku, z którego powstaje na przykład PDF. Zobacz [Dokumenty PDF z szablonów](/docs/pl/opero/08-raporty-i-dokumenty/szablony-dokumentow). |
+| Raport | Zestawienie danych, jako tabela przestawna albo wykres, pokazane na stronie. Zobacz [Raporty w Opero](/docs/pl/opero/08-raporty-i-dokumenty/raporty-wprowadzenie). |
+
+## Powiązane [#related]
+
+- [Pierwsze kroki w Opero](/docs/pl/opero/02-pierwsze-kroki/pierwsze-kroki)
+- [Ekran pulpitu](/docs/pl/opero/02-pierwsze-kroki/orientacja-w-systemie)
+- [Czym jest Opero](/docs/pl/opero/01-wprowadzenie/czym-jest-opero)

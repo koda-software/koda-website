@@ -1,32 +1,46 @@
 ---
-title: "Historia przebiegu"
-description: "Każda sprawa prowadzona procesem zapisuje swój bieg: kto, kiedy i jakim przejściem ją przesunął. Dzięki temu da się odtworzyć decyzje bez pytania kogokolwiek."
+title: "Historia procesu"
+description: "Historia procesu pokazuje każde rozpoczęcie, przejście, zmianę przypisania i zakończenie procesu rekordu, z etapami, komentarzami i czasem."
 ---
 
-## Sprawa pamięta swój bieg
+**Historia procesu** pokazuje, jak rekord przeszedł przez proces: kiedy proces się rozpoczął, które przejścia przenosiły rekord między etapami, z jakim komentarzem, i kiedy proces się zakończył. Otwiera się nad rekordem jako oś czasu obok schematu procesu.
 
-Sprawa prowadzona procesem zapisuje każdy krok: jakim przejściem została przesunięta, kto to zrobił i kiedy. Ta historia jest przy rekordzie, więc w każdej chwili widać, jak sprawa doszła tam, gdzie jest, bez odtwarzania z pamięci i bez pytania współpracowników.
+## Gdzie to znaleźć [#where-to-find-it]
 
-## Zawartość historii
+Na stronie rekordu albo w oknie rekordu otwórz **⋯** (**Więcej akcji**) w nagłówku i wybierz **Historia procesu**. Może ją otworzyć każdy, kto widzi rekord. Niczego nie trzeba konfigurować.
 
-| Element | Co mówi |
+![Oś historii umowy: rozpoczęcie, przejścia z komentarzami, zmiany przypisania i zakończenie](/docs/_assets/opero/06-procesy-i-zadania/workflow-history.pl.webp)
+
+## Co pokazuje historia [#what-the-history-shows]
+
+**Oś historii** wymienia zdarzenia po kolei. Każde zdarzenie pokazuje:
+
+| Element | Co pokazuje |
 | --- | --- |
-| Przejście | jaki ruch wykonano, na przykład Zatwierdź albo Odrzuć |
-| Osoba | kto wykonał ruch |
-| Czas | kiedy to się stało |
-| Komentarz | uzasadnienie, jeżeli przejście go wymagało |
-| Etapy | z którego etapu na który sprawa przeszła |
+| Tytuł | Nazwę przejścia albo jedno ze zdarzeń poniżej. |
+| Etapy | Etap, z którego rekord wyszedł, i etap, na który wszedł. |
+| **Komentarz** | Komentarz wpisany przy przejściu, jeśli był. |
+| Czas | Datę i godzinę zdarzenia. |
 
-Jeżeli ktoś działał w zastępstwie za osobę nieobecną, historia zachowuje jedno i drugie: kto fizycznie wykonał ruch i w czyim imieniu.
+| Zdarzenie | Kiedy jest zapisywane |
+| --- | --- |
+| **Proces rozpoczęty** | Proces został uruchomiony na rekordzie. |
+| **Przejście wykonano** | Przejście przeniosło rekord. Tytułem jest nazwa przejścia. |
+| **Przypisanie zmienione** | Zadanie zostało przekazane. |
+| **Autor zmieniony** | Zmieniono autora procesu. |
+| **Proces ukończony** | Rekord doszedł do etapu końcowego. |
+| **Proces anulowany** | Proces został anulowany. |
 
-## Zastosowanie
+Schemat zaznacza drogę rekordu przez etapy. Rekord bez zdarzeń pokazuje **Brak historii procesu**. Widok zamykasz przyciskiem **Zamknij historię procesu**.
 
-- **Rozliczenie decyzji.** Widać, kto zatwierdził i z jakim uzasadnieniem, więc nie ma sporu, czy coś było akceptowane.
-- **Znalezienie zatoru.** Widać, na którym etapie sprawa stała najdłużej.
-- **Wyjaśnienie pomyłki.** Gdy sprawa poszła nie tą drogą, historia pokazuje, gdzie i przez kogo, więc łatwiej ją naprawić.
+## Czego historia nie pokazuje [#what-it-does-not-show]
 
-> **Przykład.** Klient pyta, dlaczego zamówienie zrealizowano mimo braku zaliczki. Historia pokazuje, że przejście Realizuj wykonał konkretny pracownik danego dnia, z komentarzem "zgoda kierownika telefonicznie". Przebieg sprawy jest ustalony, a nie odtwarzany z pamięci.
+- Oś czasu nie podaje osoby, która wykonała przejście. Kto co zmienił, sprawdzisz w **⋯** → **Historia zmian**; zobacz [Historia zmian rekordu](/docs/pl/opero/05-rekordy/historia-zmian).
+- Pokazuje godziny, a nie czas spędzony na każdym etapie.
+- Nikt nie może edytować historii. Pomyłkę naprawia kolejne przejście, które też zostaje zapisane.
 
-## Zakres nieobjęty historią
+## Powiązane [#related]
 
-Historia jest zapisem faktów i nie da się jej edytować. To celowe: gdyby dało się ją poprawiać, straciłaby wartość dowodową. Jeżeli w sprawie zaszła pomyłka, naprawia się ją kolejnym przejściem, które też trafi do historii, a nie przez zacieranie poprzedniego kroku.
+- [Historia zmian rekordu](/docs/pl/opero/05-rekordy/historia-zmian)
+- [Procesy: wprowadzenie](/docs/pl/opero/06-procesy-i-zadania/procesy-wprowadzenie)
+- [Przypisania i akceptacje](/docs/pl/opero/06-procesy-i-zadania/przypisania-i-akceptacje)

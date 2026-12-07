@@ -1,31 +1,98 @@
 ---
-title: "Diagnostyka reguł"
-description: "Co zrobić, gdy automatyzacja zadziałała niezgodnie z oczekiwaniem lub nie uruchomiła się. Jak zgłosić problem, żeby dało się go szybko zdiagnozować, i czego się spodziewać."
+title: "Testowanie i diagnostyka reguł"
+description: "Jak administrator testuje regułę próbnie, uruchamia ją naprawdę na rekordzie i czyta poprzednie wykonania krok po kroku."
 ---
 
-## Automat też bywa do poprawki
+Ta strona jest dla administratorów, którzy budują reguły. Pokazuje, jak sprawdzić regułę bez zmieniania czegokolwiek, jak uruchomić ją naprawdę dla jednego rekordu i jak ustalić, co zrobił poprzedni przebieg. Na końcu opisuje, co użytkownicy powinni zgłaszać, gdy reguła działa źle.
 
-Reguła robi dokładnie to, co jej ustawiono. Jeżeli zachowała się inaczej, niż oczekiwałeś, zwykle znaczy to jedno z dwojga: albo trafił się przypadek, którego reguła nie obejmuje, albo sama reguła wymaga korekty. W obu sytuacjach da się to naprawić, a punktem wyjścia jest zgłoszenie.
+## Zanim zaczniesz [#before-you-start]
 
-## Zasady zgłaszania
+| Potrzebujesz | Do czego |
+| --- | --- |
+| Modułu **Reguły** | Ekranów reguł. |
+| `org.rules.read` | Otwierania reguły i jej **Wykonań**. |
+| `org.rules.execute` | **Uruchom**: **Test** i **Wykonaj regułę**. |
 
-Administrator ma podgląd, co reguła faktycznie zrobiła krok po kroku, ale musi wiedzieć, gdzie patrzeć. Podaj więc:
+## Gdzie to znaleźć [#where-to-find-it]
 
-- **Który rekord** i najlepiej jego numer.
-- **Kiedy** to się stało, choćby z grubsza.
-- **Co się wydarzyło** i **czego oczekiwałeś**.
-- **Co robiłeś tuż przed** tym, na przykład zatwierdziłeś sprawę albo zmieniłeś pole.
+**Zarządzanie** → **Konfiguracja** → **Logika** → **Reguły** → reguła (`/manage/<orgId>/rules/<id>`). Przycisk **Uruchom** jest na pasku na dole edytora, obok **Zapisz zmiany**. Poprzednie przebiegi są w sekcji **Wykonania** („Poprzednie uruchomienia”); odnośnik do jednego przebiegu to `?tab=executions&executionId=<id>`.
 
-Im konkretniej, tym szybciej administrator znajdzie właściwy przebieg reguły i zobaczy, gdzie zachowanie odbiega od zamiaru.
+## Próbne uruchomienie [#try-a-rule-with-a-dry-run]
 
-> **Przykład.** Zamiast "automat nie wysłał maila", napisz: "zamówienie ZAM/2026/88, wczoraj po zatwierdzeniu, klient nie dostał potwierdzenia, a zwykle dostaje". To wystarcza, żeby odtworzyć przebieg.
+<Steps>
+<Step>
+### Otwórz okno uruchomienia [#open-the-run-dialog]
 
-## Przebieg obsługi zgłoszenia
+Naciśnij **Uruchom**. Otwiera się okno **Uruchom tę regułę**. Reguła jest najpierw zapisywana; przy niezapisanych zmianach widzisz „Najpierw zapisz zmiany - uruchomienie działa na zapisanej regule.”
+</Step>
+<Step>
+### Wybierz firmę [#choose-the-company]
 
-- **Skutków nie da się zawsze cofnąć.** Jeżeli reguła wysłała wiadomość, wysłania nie odwołasz. Naprawa dotyczy przyszłych przypadków, a bieżący prostuje się ręcznie.
-- **Poprawka reguły działa od chwili wprowadzenia.** Stare rekordy zwykle nie przeliczają się same, chyba że administrator uruchomi to celowo.
-- **Część zgłoszeń kończy się wyjaśnieniem, że tak ma być.** Reguła bywa zawężona świadomie, na przykład tylko do spraw powyżej kwoty.
+W polu **Firma** wybierz firmę, dla której uruchamiasz regułę (**Uruchom dla…**), albo **Bez firmy (zakres organizacji)**. „Kroki czytające lub zapisujące dane firmowe ustalają z tego swój zakres.”
+</Step>
+<Step>
+### Uzupełnij dane testowe [#fill-in-the-test-data]
 
-## Czynności wymagające zgłoszenia
+W **Dane testowe** wybierz, co przekazałby wyzwalacz: rekord w **Rekordy** albo wcześniejszy przebieg w **Wcześniejsze przebiegi**. Jego dane wypełniają **Dane wyzwalacza** (JSON), które możesz też edytować ręcznie.
+</Step>
+<Step>
+### Naciśnij Test [#press-dry-run]
 
-Nie próbuj obchodzić automatu przez ręczne przestawianie pól albo zakładanie rekordów, które mają udawać efekt reguły. To zwykle miesza dane bardziej, niż pomaga. Lepiej zgłosić i poczekać na poprawkę.
+**Test** pokazuje **Wynik testu**: „Co reguła by zrobiła. Nic nie zostało wykonane ani zapisane.” **Przechwycone efekty** wymieniają e-maile, powiadomienia, zmiany rekordów i inne efekty, które by powstały. Przebieg jest oznaczony jako **Niezapisane w historii**.
+</Step>
+</Steps>
+
+![Okno Uruchom tę regułę z firmą, danymi testowymi i przyciskiem Test](/docs/_assets/opero/07-automatyzacja/rule-run-dialog.pl.webp)
+
+## Uruchomienie naprawdę [#run-a-rule-for-real]
+
+W tym samym oknie otwórz pozostałe akcje przycisku i wybierz **Wykonaj regułę**. Reguła wykonuje się ze wszystkimi efektami, a przebieg trafia do **Wykonań**. W ten sposób uruchomisz regułę raz dla istniejącego rekordu: wybierz rekord w **Rekordy**, potem **Wykonaj regułę**.
+
+Dla nieaktywnej reguły okno ostrzega: „Ta reguła nie jest aktywna. Uruchomienie jej naprawdę i tak wykona wszystkie efekty oraz zapisze przebieg w historii.”
+
+## Poprzednie przebiegi [#read-past-runs]
+
+Sekcja **Wykonania** wymienia przebiegi reguły, od najnowszego. Filtrujesz je polem **Wszystkie statusy**: **Sukces**, **Błąd**, **Pominięto**.
+
+Każdy przebieg pokazuje, kiedy działał, kto go uruchomił (na przykład „Uruchomione przez system” albo „Uruchomił(a): \{name\}”), firmę, **Czas**, **Zdarzenie**, **Rekord** (z **Skopiuj ID rekordu**) i, dla przebiegu z błędem, **Błąd w kroku**.
+
+![Wykonania reguły z przebiegiem udanym i nieudanym](/docs/_assets/opero/07-automatyzacja/rule-executions.pl.webp)
+
+Naciśnij **Odtwórz**, aby otworzyć **Odtworzenie wykonania**: „Zobacz całą ścieżkę przebiegu, a potem kliknij krok, by poznać jego stan.”
+
+- Schemat zaznacza każdy krok i gałąź, przez które przeszedł przebieg.
+- **Kroki** wymieniają odwiedziny po kolei; kliknij jedno, aby zobaczyć **Kontekst na tym kroku**, a **Pokaż dane** pokazuje szczegóły.
+- **Końcowy kontekst** pokazuje dane na końcu przebiegu.
+
+![Odtworzenie wykonania: droga przebiegu przez kroki reguły](/docs/_assets/opero/07-automatyzacja/rule-replay.pl.webp)
+
+## Inne narzędzia edytora [#other-tools-in-the-editor]
+
+Menu **⋯** w nagłówku ma **Historię zmian** (kto i kiedy zmienił regułę) oraz **Wydajność**.
+
+Reguła, która korzysta z czegoś usuniętego, na przykład z pola albo wywoływanej reguły, trafia do **Kwarantanny**. Edytor podaje przyczynę i proponuje **Napraw regułę** („Napraw regułę i zapisz, aby ponownie ją aktywować.”) albo **Potwierdź i pozostaw nieaktywną**.
+
+## O co prosić użytkowników [#what-to-ask-users-to-report]
+
+Gdy użytkownik zgłasza, że reguła zrobiła coś źle albo nic nie zrobiła, poproś o:
+
+- rekord, najlepiej jego numer, na przykład **UM/004/2026**;
+- czas zdarzenia;
+- co zrobiono tuż przed, na przykład wykonano przejście albo zapisano pole;
+- co się stało i czego oczekiwano.
+
+Z rekordem i czasem znajdziesz przebieg w **Wykonaniach** i go odtworzysz. Użytkownicy mogą też zgłosić problem tak, jak opisuje [Zgłaszanie problemów](/docs/pl/opero/11-konto-i-dostep/diagnostyka-i-zgloszenia).
+
+## Uwagi [#notes]
+
+- Po zmianie reguła sama nie uruchamia się ponownie dla starych rekordów. Uruchom ją dla nich przez **Wykonaj regułę**.
+- Efektów, które wyszły poza Opero, na przykład wysłanego e-maila, nie da się cofnąć. Bieżący przypadek popraw ręcznie.
+- Przebieg, który poszedł drugą gałęzią **Warunku**, zrobił to, co mówi reguła. Sprawdź warunek, zanim coś zmienisz.
+- Nie twórz rekordów ani nie zmieniaj pól ręcznie, aby naśladować regułę. Powstają wtedy dane, których reguła nigdy nie sprawdziła.
+
+## Powiązane [#related]
+
+- [Reguły: wprowadzenie](/docs/pl/opero/07-automatyzacja/reguly-wprowadzenie)
+- [Wyzwalacze reguł](/docs/pl/opero/07-automatyzacja/wyzwalacze)
+- [Kroki reguły](/docs/pl/opero/07-automatyzacja/akcje)
+- [Zgłaszanie problemów](/docs/pl/opero/11-konto-i-dostep/diagnostyka-i-zgloszenia)

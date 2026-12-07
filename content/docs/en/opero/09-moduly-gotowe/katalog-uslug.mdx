@@ -1,28 +1,82 @@
 ---
 title: "Service catalog"
-description: "Gotowa lista sprzedawanych i kupowanych pozycji: nazwa, jednostka, cena. Pozycję wybiera się z katalogu zamiast wpisywać ją za każdym razem od nowa."
+description: "The organization's catalog of goods, services and bundles with units, prices and tax defaults, picked on sales and cost invoice lines."
 ---
 
-## What the catalog is for
+The service catalog holds the goods, services and bundles your organization invoices or buys, with their units, prices and tax defaults. Picking a catalog item on an invoice line fills the line for you. This page covers catalog items, adding and archiving them, importing and exporting the catalog, and using items on invoices.
 
-The service catalog is a **list of repeatable items** that go onto documents: services, work, costs. Instead of typing "Service inspection, hour, 250 PLN" on every invoice, you choose a ready item, and the name, unit, and price drop in by themselves.
+## Where to find it
 
-The gain is twofold: you issue a document **faster** and name the same thing **more consistently**. The same service is not called "inspection" once, "periodic service" another time, "INSP." a third.
+| What | Where |
+| --- | --- |
+| The list | A page with the service catalog list, when the administrator placed one in the company menu. Opero has no catalog list screen of its own. |
+| An item | `/dashboard/<company>/modules/service-catalog/items/<id>`. |
+| A new item | **Create item** on the catalog list, or `/dashboard/<company>/modules/service-catalog/items/new`. |
 
-## Contents of a catalog item
+The catalog is shared by the whole organization: every company sees the same items. Each item's **Item code** is unique in the organization.
 
-- **A name**, that is, what the client will see on the document.
-- **A unit**: hour, piece, month, set.
-- **A price** the system will suggest when inserting the item.
+| You need | For |
+| --- | --- |
+| The accounting module, with the service catalog switched on for the installation | Everything on this page. |
+| `company.serviceCatalog.create`, `company.serviceCatalog.update` | Adding and changing items. Without them you see items read-only. |
 
-> **Example.** You issue an invoice for service. Instead of typing the description by hand, you choose "Periodic inspection" from the catalog, the unit hour, the price suggested. You enter only the number of hours, and the system computes the rest.
+## What an item holds
 
-## The catalog price is a suggestion
+| Section | Fields |
+| --- | --- |
+| The item | **Item code**, name, type (**Service**, **Goods** or **Bundle**) and **Usage**: **Sales**, **Cost**, or **Cost and sales**. Usage decides on which invoices the item can be picked. |
+| **Units** | The **Primary unit** and more units with **Add unit**, each with a **Conversion factor**. Units come from the units dictionary the administrator set up. |
+| **Pricing** | **Sales base price**, **Sales currency** and **Can be discounted**. |
+| **Tax metadata** | **Default sales VAT rate code**, **Default purchase VAT rate code**, **JPK procedure markers** and **KSeF procedure default**. |
+| **Accounting metadata** | **Cost account code**, **Sales account code**, **Inventory account code**, **Default MPK** and **Default split pattern**. |
+| **Item custom fields** | Fields the administrator added. |
 
-The catalog price is a **starting point**, not a fixed price list. If you agreed a different rate in a specific matter, you correct it on the document. The catalog is to save typing, not to block negotiation.
+## Add an item
 
-Note the reverse of this rule: **changing a price in the catalog does not change already issued documents.** An invoice keeps the values from the moment of issue.
+<Steps>
+<Step>
+Press **Create item**. The **New catalog item** form opens.
+</Step>
+<Step>
+Enter the **Item code** and name, choose the type and **Usage**, and set the units.
+</Step>
+<Step>
+Fill in the price and the tax and accounting defaults you need.
+</Step>
+<Step>
+Save the item. It is available on invoice lines at once.
+</Step>
+</Steps>
 
-## Gaps in the catalog
+To change an item, open it and press **Edit**; the **Edit catalog item** form opens. Changes apply to new invoice lines only; lines already on invoices keep their values.
 
-If you often type the same item by hand because it is not in the catalog, report it to the administrator. Adding an item takes a moment, saves everyone the repetitive work, and keeps uniform naming on documents going out to clients.
+## Archive an item
+
+Items are not deleted. **Archive** takes an item out of the pickers; the item is then shown as **Archived item**. **Restore item** makes it available again.
+
+## Import and export the catalog
+
+The catalog list offers **Export JSON**, which downloads all items, and **Import JSON**, which loads a JSON file of at most 1 MB:
+
+| **Import strategy** | Effect |
+| --- | --- |
+| Merge | Creates new items and updates the items whose codes match. |
+| Replace | Creates and updates the items in the file and archives active items missing from the file. |
+
+After the import Opero shows how many items were created, updated and archived.
+
+## Use an item on an invoice
+
+On a sales or cost invoice line, pick the item in the **Service** field. The line takes the name, unit, price and VAT code from the item. You can still change the price and the other values on the line. The line's source then shows **Catalog item source**.
+
+Whether a line must come from the catalog depends on the organization's **Service Catalog Validation** setting: from not checked, through a warning, to required for issuing an invoice.
+
+## Set it up
+
+An administrator sets the validation and the units multiplier key in **Manage** → **Modules** → **Accounting** → **Settings**, the units dictionary in **Manage** → **Configuration** → **Dictionaries**, and the catalog list page in **Manage** → **Configuration** → **Lists** and **Pages**.
+
+## Related
+
+- [Sales invoices](/docs/en/opero/09-moduly-gotowe/faktury-sprzedazy)
+- [Cost invoices](/docs/en/opero/09-moduly-gotowe/faktury-kosztowe)
+- [Dictionaries](/docs/en/opero/05-rekordy/slowniki)

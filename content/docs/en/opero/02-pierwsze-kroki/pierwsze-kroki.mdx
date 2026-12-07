@@ -1,57 +1,107 @@
 ---
 title: "First steps in Opero"
-description: "Co zrobić w pierwszym dniu pracy z systemem: od zaproszenia i logowania, przez sprawdzenie profilu i firmy, po odnalezienie przypisanych zadań i pierwszego rekordu."
+description: "Your first day in Opero: accepting the invitation, signing in, setting up your account, checking your company and finding your tasks."
 ---
 
-## Invitation and sign-in
+This page takes you through your first day: from the invitation e-mail to your first task. The layout of the screen itself is described in [The workspace screen](/docs/en/opero/02-pierwsze-kroki/orientacja-w-systemie).
 
-You start with an invitation that arrives at your company e-mail address. The invitation leads to setting up access, and from then on that address is the user's identity in the system.
+## Accept the invitation
 
-**The account is personal.** It is not a departmental or shared access. Every action you take is signed with your first and last name: the team is meant to know who entered what.
+You join Opero through an invitation sent to your e-mail address. The link opens the page **You’ve been invited**: "You have been invited to join \{organization\}." It can also list the companies you will get access to ("You will also get access to: …") and who invited you.
 
-## Five minutes to start
+<Steps>
+<Step>
+### Fill in your details
 
-Before you begin working, go through a short list. It saves a lot of confusion in the first week.
+As a new user, enter **First name**, **Last name** and, if your organization asks for it, **Phone number**. Then choose a password in **Create password**: at least 8 characters, one letter and one number.
+</Step>
+<Step>
+### Accept
 
-1. **Complete your profile.** Your first and last name are visible next to the records and tasks you enter. Check your e-mail address too, because notifications go there.
-2. **Set the language.** It changes the interface labels; it does not change data entered by the team.
-3. **Check which company you are in.** If the organization runs several companies, this is the most important habit to start with.
-4. **Look at your tasks.** This is usually the first thing you open every day.
-5. **Browse the menu without clicking anything hastily.** It is worth seeing first what is where.
+Press **Accept invitation** to create your account and join the organization.
+</Step>
+</Steps>
 
-> **Look around before you start entering data.** The first impulse is usually "I'll create a record and see what happens." It is better to first look at a few existing records in the area you are to work in. You will see how the team describes data and avoid entering something in a different style from the rest.
+If you already have an Opero account, sign in with it and press **Accept and join \{organization\}**. If your organization signs in through its identity provider (single sign-on), the account is created there.
 
-## Sources of tasks and notifications
+**The account is personal.** Every change you make is recorded with your name, so do not share your account and do not work under someone else's.
 
-Work reaches the user from two sources.
+## Sign in
 
-| Source | What it means |
-| --- | --- |
-| Tasks | a matter directed to the user by a person or a process |
-| Notifications | something happened that you should know about |
+On the **Log in** screen, enter your e-mail address, then your password, or continue through your organization's identity provider. If two-step verification is set up for your account, or your organization requires it, confirm the second step: a passkey, a code from your authenticator app, a text message or a recovery code.
 
-A task requires action and waits until you complete it. A notification usually only informs. This difference matters: **the task list is work to be done, and notifications are information**.
+## Set up your account
 
-## The first record
+Your account settings are in the user menu: press your avatar in the top right corner and choose **Account**. The address is `/dashboard/<company>/account`.
 
-When it comes to entering something of your own, remember three things.
+<Steps>
+<Step>
+### Edit your details
 
-- **Fill in the descriptive fields sensibly.** A record's name is not the place for a shorthand that only you understand. Six months from now someone will be searching for it.
-- **Check the company before saving**, if you work across several.
-- **Do not be afraid to save.** A record can be completed later, and the system records the change history, so nothing is lost for good.
+Press **Edit**. In **Edit account** you set your **First name**, **Last name**, **Profile picture**, **Language** of the interface (English or Polish) and **Time zone**. The language changes the labels of Opero; it does not change data entered by your team.
+</Step>
+<Step>
+### Check your sign-in
 
-> **Example.** Instead of naming a record "New 2", name it the way you would in a conversation with a colleague: "Service contract Kowalski, March". This is one of those things that cost five seconds and save the team hours of searching.
+Your e-mail address is your **Sign-in address**. It is changed under **Security** with **Change address**, not in Edit account. Security is also where you set up two-step verification.
+</Step>
+<Step>
+### Choose your notifications
 
-## Practices not recommended at the start
+Under **Notifications** you choose, for each notification type, whether it reaches you **In-app**, by **Email**, or both. You can turn off anything your organization allows; what your organization turned off stays off.
+</Step>
+</Steps>
 
-- **Do not create "trial" records in production.** They stay in the lists and someone later counts them in reports. If you want to practice, ask the administrator to point out a place.
-- **Do not work under someone else's account**, even when someone suggests "because it's faster".
-- **Do not correct other people's records without agreement**, until you know how the team works.
+More in [User account and profile](/docs/en/opero/11-konto-i-dostep/uzytkownicy-i-konta).
+
+## Check your company
+
+Data in Opero belongs to a company. If you have access to more than one company, the company switcher is at the top of the left sidebar: press it ("Switch company (current: …)") and pick a company, or type in **Find a company…**. With only one company, there is no switcher. Check the company before you add a record; see [Working across companies](/docs/en/opero/11-konto-i-dostep/wielofirmowosc).
+
+## Find your tasks
+
+Tasks assigned to you are under **My tasks**, at `/dashboard/<company>/work/tasks`. It is an item of your organization's menu when the administrator added it there, possibly under another label. When the organization has no menu, the sidebar shows **My work** instead, and the default home page lists your newest open tasks with **See all**.
+
+## Tasks and notifications
+
+| | What it means | What you do |
+| --- | --- | --- |
+| A task | A record waits for you at a workflow stage. | Work on the record and move it to the next stage. The task closes when the record leaves the stage. |
+| A notification | Something happened that you should know about. | Read it. Some notifications ask you to **Acknowledge** them. |
+
+Notifications are under the bell in the top bar. See [My tasks](/docs/en/opero/06-procesy-i-zadania/moje-zadania).
+
+## Your first record
+
+- **Look first.** Open a few existing records in your area to see how your team names and describes things.
+- **Name records so others can find them.** "Service contract Kowalski, March" is found in a year; "New 2" is not.
+- **Save once the required fields are filled.** You can add the rest later. Every change is kept in the record's history.
+
+See [Creating and editing a record](/docs/en/opero/05-rekordy/tworzenie-i-edycja-rekordu).
+
+## Good habits from day one
+
+- **Do not create trial records in your working company.** They stay in lists and reports.
+- **Do not work under someone else's account**, even when it seems faster.
+- **Do not change other people's records without agreement** until you know how your team works.
 
 ## No access to an area
 
-This is the most common question in the first week, and it is usually not a fault. The reason is often the access scope for a given role, a different company, or an area not enabled in the company. Ask the administrator, stating specifically what you are looking for and why.
+When an area you expect is missing, one of three things is the cause:
+
+| Cause | What you see |
+| --- | --- |
+| Your role does not have the permission. | The item or the action is not there, or the page says you have no permission. |
+| The area is not available in your current company. | It appears after you switch to a company that has it. |
+| The module is not available in your company. | In the built-in navigation and on the default home page the module shows a padlock. |
+
+An administrator grants permissions through roles in **Manage** → **Organization** → **Roles**, and makes modules, pages and menus available to companies with **Manage access**. See [Roles and permissions](/docs/en/opero/11-konto-i-dostep/role-i-uprawnienia).
 
 ## Related
 
-Account and profile describes the account settings. Getting oriented in the system describes the screen layout and navigation. My tasks describes the list of matters awaiting the user. Creating and editing a record describes entering data. Roles and permissions describe the access scope.
+- [The workspace screen](/docs/en/opero/02-pierwsze-kroki/orientacja-w-systemie)
+- [User account and profile](/docs/en/opero/11-konto-i-dostep/uzytkownicy-i-konta)
+- [My tasks](/docs/en/opero/06-procesy-i-zadania/moje-zadania)
+- [Creating and editing a record](/docs/en/opero/05-rekordy/tworzenie-i-edycja-rekordu)
+- [Roles and permissions](/docs/en/opero/11-konto-i-dostep/role-i-uprawnienia)
+- [Working across companies](/docs/en/opero/11-konto-i-dostep/wielofirmowosc)

@@ -1,33 +1,56 @@
 ---
 title: "Select fields"
-description: "Pola wyboru pilnują, żeby wszyscy nazywali tak samo te same rzeczy. Skąd biorą się dostępne wartości i co zrobić, gdy brakuje tej właściwej."
+description: "Single and multiple choice fields: where their values come from (inline, dictionary or SQL query), colors and order."
 ---
 
-## A select field instead of a text field
+A select field lets you pick a value from a fixed set instead of typing it, so the same thing is always called the same way and lists, filters and reports count it correctly. This page shows the two select types and where their values come from.
 
-If the kind of matter were typed by hand, "complaint", "Complaint", "compl.", and "goods return" would arise as four different things. None of these entries can be counted in a report. That is why repeatable values are chosen from the available values.
+## Where to find it
 
-The effect shows only in the summaries: a filter by status works, a report counts correctly, and there is no doubt whether "in progress" and "under way" are one and the same.
+Select fields are on record forms, like any other field: `/dashboard/<company>/custom/<module>/<object>/<recordId>`. How the values are defined is set by an administrator; see [For administrators](#for-administrators).
+
+![A Select field with a colored choice, a Select field from a dictionary and a Multi-Select field shown as checkboxes](/docs/_assets/opero/05-rekordy/select-choices.en.webp)
 
 ## Single and multiple choice
 
-- **A select field** lets you point to one value. This is how statuses, kinds, and categories work.
-- **A multiple-select field** lets you point to several at once, for example several channels of contact or several labels on a matter.
+| Type | What you pick | How it looks |
+| --- | --- | --- |
+| **Select** | One value. | A dropdown. |
+| **Multi-Select** | Any number of values. | **Checkboxes** or a **Dropdown**, as set in the form (**Choices display**). |
 
-On the record list, values from a select usually have a color, so you see them at once, without reading the whole column.
+A value shows the color (and icon) set for it, if one is set. A value without a color is shown as plain text.
 
-## Source of the values
+## Where the values come from
 
-The values are set by the administrator and come from one of three places: from values entered directly at the field, from a shared dictionary used in several places in the system, or from live data, for example a list of active contractors. You recognize the last case by the values changing together with the data, without the administrator's involvement.
+Each select field takes its values from one of three sources:
 
-> **Example.** The Matter owner field shows only employees with active employment, because its source is a query to the employee list, not a fixed list of values entered once when the field was created.
+| Source | Values | Order |
+| --- | --- | --- |
+| **Inline choices** | A list defined on the field itself. | The order they were added in. |
+| **From dictionary** | The active entries of a shared dictionary. See [Dictionaries](/docs/en/opero/05-rekordy/slowniki). | The dictionary's order. |
+| **SQL Query** | The rows of a saved SQL query, so they follow the data. | The order the query returns. |
 
-## Missing values
+You cannot tell the source from the field itself. Entries a dictionary marks as inactive are not offered for new values, but records that already use them still show them.
 
-If a value you need is not there, do not work around it by entering something approximate or by a remark in a description field. Report it to the administrator. Adding a value to a dictionary is a change of a minute, and the data stays consistent.
+To pick a person or a contractor you use a relation field, not a select; see [Relation fields](/docs/en/opero/05-rekordy/pola-referencyjne).
 
-It is worth knowing that values are sometimes deliberately limited: some lists are short so that a report makes sense. The answer "we do not add that" is also an answer and usually follows from the decisions made during the implementation.
+## When a value is missing
 
-## Order of the values
+Do not type an approximate value in another field. Ask the administrator to add the value: a dictionary entry appears in every field that uses the dictionary as soon as it is saved; an inline choice needs a change of the field and publishing.
 
-The values of a select field are usually not sorted by chance: the administrator sets the order so that the most frequent or most important are on top. If the order gets in the way of daily work, that too is a matter to report.
+## For administrators
+
+An administrator defines the values in **Manage** → **Configuration** → **Data** → **Custom Modules** → module → object → field of type **Select** or **Multi-Select** → **Field options** → **Choices** → **Options**:
+
+- **Inline choices**: **Add choice**, then a key (stored in the record) and a label for each choice, optionally a color or icon. Changing a key later does not update records that already have it.
+- **From dictionary**: pick the **Dictionary**; optionally **Override label** to show an entry field instead of the entry's value.
+- **SQL Query**: pick a saved query and map its columns (**Option mapping**, **Value mapping**, **Label mapping**). This source needs the SQL queries module; without it the option shows a padlock.
+
+A default value is picked from the choices. Changes go live with **Publish**. How a Multi-Select is shown (**Checkboxes** or **Dropdown**) is set per form in the form layout editor (**Choices display**).
+
+## Related
+
+- [Dictionaries](/docs/en/opero/05-rekordy/slowniki)
+- [Relation fields](/docs/en/opero/05-rekordy/pola-referencyjne)
+- [Basic fields](/docs/en/opero/05-rekordy/pola-podstawowe)
+- [Form layout](/docs/en/opero/05-rekordy/uklady-formularzy)

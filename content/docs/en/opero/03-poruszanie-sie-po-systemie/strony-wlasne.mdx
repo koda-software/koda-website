@@ -1,31 +1,62 @@
 ---
 title: "Custom pages"
-description: "Strona własna to ekran zbudowany dla firmy pod własnym adresem: pulpit działu, zestawienie zadań albo panel z instrukcjami. Nie jest listą rekordów jednego rodzaju."
+description: "Pages are screens your administrator builds from blocks such as lists, counters, reports, forms and tasks; how to open them and why their numbers can differ."
 ---
 
-## What a custom page is
+A page is a screen your administrator builds from blocks: a department dashboard, a register of contracts, a panel with instructions. Every list of records you work with sits on a page. This page explains what can be on a page, how you open it and where its numbers come from.
 
-A list shows records of one kind. A custom page is something else: a **standalone screen** that gathers into one view what is meant to be together, even though it comes from different places in the system. A department dashboard, a start panel for new employees, a screen with summaries for the management.
+## Where to find it
 
-A page has its own address and its own entry in the menu. You open it the same way as a list, but you will not find on it a single record form to fill in.
+You open a page from a **Page** item in the menu, or from a link or button on another page. Its address is `/dashboard/<company>/pages/<page>`. A page has no menu item unless the administrator adds one; see [Custom menu](/docs/en/opero/03-poruszanie-sie-po-systemie/menu-wlasne).
 
-## Contents of a custom page
+Administrators build pages in **Manage** → **Configuration** → **Interface** → **Pages** (`/manage/<organization>/pages`), with the permission `org.pages.read` to view, `org.pages.create` to create and `org.pages.update` to edit. On a page in the workspace, the admin bar offers **Edit this page**.
 
-- **Counters**, that is, single values: the number of open matters, the value of offers this month, the number of documents to approve.
-- **Tables** with the results of a summary prepared beforehand.
-- **Tasks** from processes, with the option to go to the matter.
-- **Charts and reports** prepared by the administrator.
-- **Information blocks** with an instruction, an announcement, or links.
-- **Buttons** that open another screen or start an action.
+## What can be on a page
 
-> **Example.** The sales department dashboard shows a counter of this week's inquiries, a table of offers awaiting a reply, the signed-in person's task list, and a monthly sales chart. Everything on one screen, without going into four lists.
+The page builder offers these blocks, grouped as in its palette:
 
-## Source of the data
+| Group | Blocks |
+| --- | --- |
+| **Layout** | **Card**, **Columns**, **Tabs**, **Separator** |
+| **Content** | **Heading**, **Block** (a block your organization built in Manage → Blocks) |
+| **Data & reports** | **Counter**, **List** (records of an object), **SQL list**, **Report**, **Calendar**; with the matching modules also **Budget**, **Timesheet** and **My timesheet** |
+| **Actions & forms** | **Form**, **Quick links**, **Button**; with the timesheet module also **Log time** |
+| **Collaboration** | **Tasks**, **Comments**, **Files**, **Activity** |
+| **Components** | With the helpdesk module: **Ticket queue**, **Helpdesk metrics**, **My tickets**, **Helpdesk form** |
 
-A page has no data of its own: it shows what is in the system, prepared beforehand as a summary or a report. That is why the numbers on the page and in the list always agree, and a change to a record shows on the dashboard after a refresh.
+![The page builder: the block palette with Layout, Content, Data & reports, Actions & forms and Collaboration, next to the page canvas](/docs/_assets/opero/03-poruszanie-sie-po-systemie/page-builder-palette.en.webp)
 
-You see only the data you have access to, and only in the company you are working in. After switching the company, the same page shows different numbers.
+A **Form** block lets you create a record straight from the page, either embedded in the page or as a button that opens a dialog. A **List** block is where you browse, filter and open records; see [Record list](/docs/en/opero/04-listy-rekordow/lista-rekordow).
 
-## Incorrect page contents
+## Which pages you can open
 
-The scope and the way of counting are set by the administrator when building the page. A discrepancy between a number on the dashboard and your expectation is usually a difference of definition, for example counting closed matters or those assigned to a department. Report it together with an example, not with the number alone.
+- **Only published pages open.** A page your administrator is still drafting is not visible in the workspace.
+- **Access.** The administrator sets who a page is for and in which companies it is available (**Manage access**). When you may not open a page, its address answers with "not found", even when a menu item points to it.
+- **Company.** A page shows the data of the company you work in. After you switch the company, the same page shows that company's data.
+- **Permissions.** Each block shows only the data you may see.
+
+Some pages read values from their address, for example `?status=open`, to narrow what their blocks show.
+
+## Where the numbers come from
+
+A page does not hold record data of its own; each block has its own definition:
+
+- a **Counter** runs its own saved SQL query;
+- a **List** shows records by the list's filters;
+- a **Report** shows its report.
+
+A counter and a list on the same page therefore agree only when they are defined alike. When a number looks wrong, report the block, the number you expected and an example record.
+
+**Comments** and **Files** blocks are different: they keep comments and files on the page itself.
+
+Blocks do not refresh by themselves when you return to the page. Use the block's refresh button, for example **Refresh counter** or **Refresh tasks**, or reload the page.
+
+## Related
+
+- [Custom menu](/docs/en/opero/03-poruszanie-sie-po-systemie/menu-wlasne)
+- [Custom modules](/docs/en/opero/03-poruszanie-sie-po-systemie/moduly-wlasne)
+- [Record list](/docs/en/opero/04-listy-rekordow/lista-rekordow)
+- [SQL lists](/docs/en/opero/04-listy-rekordow/listy-wlasne)
+- [Reports in Opero](/docs/en/opero/08-raporty-i-dokumenty/raporty-wprowadzenie)
+- [My tasks](/docs/en/opero/06-procesy-i-zadania/moje-zadania)
+- [Forms](/docs/en/opero/05-rekordy/formularze)

@@ -1,28 +1,82 @@
 ---
 title: "Katalog usług"
-description: "Gotowa lista sprzedawanych i kupowanych pozycji: nazwa, jednostka, cena. Pozycję wybiera się z katalogu zamiast wpisywać ją za każdym razem od nowa."
+description: "Katalog towarów, usług i pakietów organizacji z jednostkami, cenami i domyślnymi danymi podatkowymi, wybieranych na pozycjach faktur sprzedaży i kosztowych."
 ---
 
-## Zastosowanie katalogu
+Katalog usług zawiera towary, usługi i pakiety, które twoja organizacja fakturuje albo kupuje, z ich jednostkami, cenami i domyślnymi danymi podatkowymi. Wybranie pozycji katalogu na pozycji faktury wypełnia ją za ciebie. Ta strona opisuje pozycje katalogu, ich dodawanie i archiwizowanie, import i eksport katalogu oraz korzystanie z pozycji na fakturach.
 
-Katalog usług to **lista powtarzalnych pozycji**, które trafiają na dokumenty: usług, prac, kosztów. Zamiast wpisywać przy każdej fakturze „Przegląd serwisowy, godzina, 250 zł", wybierasz gotową pozycję, a nazwa, jednostka i cena wskakują same.
+## Gdzie to znaleźć [#where-to-find-it]
 
-Zysk jest podwójny: **szybciej** wystawiasz dokument i **spójniej** nazywasz to samo. Ta sama usługa nie nazywa się raz „przegląd", raz „serwis okresowy", raz „PRZEGL.".
+| Co | Gdzie |
+| --- | --- |
+| Lista | Strona z listą katalogu usług, gdy administrator umieścił ją w menu firmy. Opero nie ma własnego ekranu z listą katalogu. |
+| Pozycja | `/dashboard/<firma>/modules/service-catalog/items/<id>`. |
+| Nowa pozycja | **Utwórz pozycję** na liście katalogu albo `/dashboard/<firma>/modules/service-catalog/items/new`. |
 
-## Zawartość pozycji katalogu
+Katalog jest wspólny dla całej organizacji: każda firma widzi te same pozycje. **Kod pozycji** jest unikalny w organizacji.
 
-- **Nazwę**, czyli to, co zobaczy klient na dokumencie.
-- **Jednostkę**: godzina, sztuka, miesiąc, komplet.
-- **Cenę**, którą podpowie system przy wstawianiu pozycji.
+| Potrzebujesz | Do czego |
+| --- | --- |
+| Modułu księgowości z włączonym dla instalacji katalogiem usług | Wszystkiego, co opisuje ta strona. |
+| `company.serviceCatalog.create`, `company.serviceCatalog.update` | Dodawania i zmieniania pozycji. Bez nich widzisz pozycje tylko do odczytu. |
 
-> **Przykład.** Wystawiasz fakturę za serwis. Zamiast pisać opis z palca, wybierasz z katalogu „Przegląd okresowy", jednostka godzina, cena podpowiedziana. Wpisujesz tylko liczbę godzin, resztę system liczy sam.
+## Co zawiera pozycja [#what-an-item-holds]
 
-## Cena z katalogu to podpowiedź
+| Sekcja | Pola |
+| --- | --- |
+| Pozycja | **Kod pozycji**, nazwa, typ (**Usługa**, **Towary** albo **Pakiet**) i **Użycie**: **Sprzedaż**, **Koszt** albo **Koszt i sprzedaż**. Użycie decyduje, na których fakturach można wybrać pozycję. |
+| **Jednostki** | **Jednostka główna** i kolejne jednostki dodawane przyciskiem **Dodaj jednostkę**, każda z **Przelicznikiem**. Jednostki pochodzą ze słownika jednostek ustawionego przez administratora. |
+| **Cennik** | **Bazowa cena sprzedaży**, **Waluta sprzedaży** i **Można rabatować**. |
+| **Metadane podatkowe** | **Domyślny kod VAT sprzedaży**, **Domyślny kod VAT zakupu**, **Oznaczenia procedur JPK** i **Domyślna procedura KSeF**. |
+| **Metadane księgowe** | **Konto kosztów**, **Konto sprzedaży**, **Konto magazynu**, **Domyślne MPK** i **Domyślny podział**. |
+| **Pola własne pozycji** | Pola dodane przez administratora. |
 
-Cena z katalogu jest **punktem wyjścia**, a nie sztywnym cennikiem. Jeżeli w konkretnej sprawie uzgodniliście inną stawkę, poprawiasz ją na dokumencie. Katalog ma oszczędzać wpisywania, a nie blokować negocjacje.
+## Dodawanie pozycji [#add-an-item]
 
-Uwaga na odwrót tej zasady: **zmiana ceny w katalogu nie zmienia dokumentów już wystawionych.** Faktura zachowuje wartości z chwili wystawienia.
+<Steps>
+<Step>
+Naciśnij **Utwórz pozycję**. Otworzy się formularz **Nowa pozycja katalogu**.
+</Step>
+<Step>
+Wpisz **Kod pozycji** i nazwę, wybierz typ i **Użycie** oraz ustaw jednostki.
+</Step>
+<Step>
+Uzupełnij cenę oraz potrzebne domyślne dane podatkowe i księgowe.
+</Step>
+<Step>
+Zapisz pozycję. Od razu jest dostępna na pozycjach faktur.
+</Step>
+</Steps>
 
-## Braki w katalogu
+Żeby zmienić pozycję, otwórz ją i naciśnij **Edytuj**; otworzy się formularz **Edytuj pozycję katalogu**. Zmiany dotyczą tylko nowych pozycji faktur; pozycje już wpisane na fakturach zachowują swoje wartości.
 
-Jeżeli często wpisujesz ręcznie tę samą pozycję, bo nie ma jej w katalogu, zgłoś to administratorowi. Dopisanie pozycji zajmuje chwilę, a oszczędza wszystkim powtarzalnej roboty i utrzymuje jednolite nazewnictwo na dokumentach wychodzących do klientów.
+## Archiwizowanie pozycji [#archive-an-item]
+
+Pozycji się nie usuwa. **Archiwizuj** usuwa pozycję z list wyboru; pozycja jest wtedy oznaczona jako **Pozycja zarchiwizowana**. **Przywróć pozycję** ponownie ją udostępnia.
+
+## Import i eksport katalogu [#import-and-export-the-catalog]
+
+Lista katalogu oferuje **Eksportuj JSON**, który pobiera wszystkie pozycje, oraz **Importuj JSON**, który wczytuje plik JSON o rozmiarze do 1 MB:
+
+| **Strategia importu** | Skutek |
+| --- | --- |
+| Scal | Tworzy nowe pozycje i aktualizuje pozycje o zgodnych kodach. |
+| Zastąp | Tworzy i aktualizuje pozycje z pliku oraz archiwizuje aktywne pozycje, których w pliku nie ma. |
+
+Po imporcie Opero pokazuje, ile pozycji utworzono, zaktualizowano i zarchiwizowano.
+
+## Pozycja katalogu na fakturze [#use-an-item-on-an-invoice]
+
+Na pozycji faktury sprzedaży albo kosztowej wybierz pozycję w polu **Usługa**. Pozycja faktury przejmuje nazwę, jednostkę, cenę i kod VAT. Cenę i pozostałe wartości nadal możesz zmienić. Źródło pozycji jest wtedy oznaczone jako **Źródło z katalogu**.
+
+To, czy pozycja musi pochodzić z katalogu, zależy od ustawienia organizacji **Service Catalog Validation**: od braku sprawdzania, przez ostrzeżenie, po wymóg przy wystawianiu faktury.
+
+## Konfiguracja [#set-it-up]
+
+Administrator ustawia walidację i klucz przelicznika jednostek w **Zarządzanie** → **Moduły** → **Księgowość** → **Ustawienia**, słownik jednostek w **Zarządzanie** → **Konfiguracja** → **Słowniki**, a stronę z listą katalogu w **Zarządzanie** → **Konfiguracja** → **Listy** i **Strony**.
+
+## Powiązane [#related]
+
+- [Faktury sprzedaży](/docs/pl/opero/09-moduly-gotowe/faktury-sprzedazy)
+- [Faktury kosztowe](/docs/pl/opero/09-moduly-gotowe/faktury-kosztowe)
+- [Słowniki](/docs/pl/opero/05-rekordy/slowniki)

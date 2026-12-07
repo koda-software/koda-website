@@ -1,33 +1,80 @@
 ---
 title: "Wyzwalacze reguł"
-description: "Automatyzacje nie działają cały czas, tylko reagują na konkretne zdarzenia: utworzenie rekordu, zmianę pola, ruch w procesie albo porę dnia."
+description: "Co uruchamia regułę: zdarzenia rekordów i obiektów, ruch w procesie, przypomnienia, harmonogram cron, webhook albo przycisk."
 ---
 
-## Automat czeka na zdarzenie
+Każda reguła ma jeden wyzwalacz: zdarzenie, które ją uruchamia. Dopóki to zdarzenie nie zajdzie, reguła nic nie robi. Ta strona wymienia wyzwalacze i to, na co reaguje każdy z nich.
 
-Reguła nie chodzi w tle bez przerwy. Rusza dopiero, gdy zajdzie **zdarzenie**, na które została ustawiona. Dopóki nic takiego się nie dzieje, reguła nic nie robi.
+## Gdzie to znaleźć [#where-to-find-it]
 
-Dlatego to samo działanie potrafi się wykonać w jednym momencie, a w innym nie: liczy się to, czy zaszło zdarzenie, które je uruchamia.
+W edytorze reguły, **Zarządzanie** → **Konfiguracja** → **Logika** → **Reguły** → reguła (`/manage/<orgId>/rules/<id>`), sekcja **Przebieg**: pierwszy węzeł to wyzwalacz. **Wybierz wyzwalacz** go wybiera, **Zmień wyzwalacz** go zastępuje. Ustawienia wyzwalacza otwierają się po kliknięciu węzła.
 
-## Najczęstsze zdarzenia
+Wyzwalacze są pogrupowane w **Obiekty wbudowane**, **Moduły własne**, **Pola niestandardowe**, **Przypomnienia**, **Inne** i **Integracje**. Wyzwalacz jest dostępny tylko wtedy, gdy dostępny jest jego moduł lub integracja, więc lista różni się między organizacjami. Jeden wyzwalacz może też nasłuchiwać kilku zdarzeń tego samego rodzaju.
 
-| Zdarzenie | Co je wywołuje |
+## Rekordy i obiekty wbudowane [#records-and-built-in-entities]
+
+| Wyzwalacz | Uruchamia regułę, gdy |
 | --- | --- |
-| Utworzenie rekordu | założenie nowego wniosku, zgłoszenia, umowy |
-| Zmiana rekordu | zapisanie zmiany w istniejącym rekordzie |
-| Zmiana konkretnego pola | ustawienie albo zmiana wartości wybranego pola |
-| Ruch w procesie | wykonanie przejścia albo zakończenie sprawy |
-| Pora dnia | uruchomienie o ustalonej godzinie, na przykład codzienny raport |
-| Ręczne uruchomienie | kliknięcie przycisku, który odpala automat |
+| **Rekord utworzony** | Powstaje rekord wybranego obiektu własnego. Możesz ograniczyć go do jednego formularza. |
+| **Rekord zaktualizowany** | Rekord zostaje zapisany. **Które aktualizacje uruchamiają tę regułę**: **Wszystkie aktualizacje**, **Tylko aktualizacje użytkowników** albo **Tylko aktualizacje przez API**. |
+| **Rekord usunięty** | Rekord zostaje usunięty. |
+| **Użytkownik utworzony**, **Użytkownik zaktualizowany**, **Użytkownik dodany do organizacji** | Powstaje lub zmienia się konto użytkownika albo ktoś dołącza do organizacji. |
+| **Organizacja zaktualizowana** | Dane organizacji zostają zapisane. |
+| **Kontrahent utworzony**, **Kontrahent zaktualizowany** | Kontrahent powstaje lub zostaje zapisany (moduł Kontrahenci). |
+| **Zmiana pola niestandardowego** | Zmienia się wybrane pole własne użytkownika, organizacji albo kontrahenta. |
+| **Załącznik dodany**, **Załącznik zaktualizowany** | Ktoś dołącza plik albo zmieniają się jego dane. |
+| **Przejście workflow wykonane** | Rekord przechodzi na inny etap. **Filtr przejścia**: wszystkie przejścia, wyjście z etapu, wejście na etap albo jedno przejście. |
+| **Workflow zakończony** | Rekord dochodzi do etapu końcowego. |
+| **Zmiana przypisanych w procesie** | Zmieniają się osoby przypisane do zadania, na przykład przy przejściu albo przekazaniu. |
 
-## Opóźnienie uruchomienia reguły
+Moduły dodają własne wyzwalacze, gdy są włączone: faktury sprzedaży i kosztowe (Księgowość), budżety, e-mail (odebrany, wysłany, błąd wysyłki), zgłoszenia helpdesk i użytkownicy portalu.
 
-- **Zdarzenie jeszcze nie zaszło.** Automat na zmianę pola nie ruszy, dopóki nie zapiszesz zmiany tego pola.
-- **Zadziałał inny warunek.** Reguła bywa zawężona, na przykład tylko do faktur powyżej kwoty. Poniżej progu nie zrobi nic i to jest zamierzone.
-- **Reguła działa cyklicznie.** Automat porannego raportu ruszy o swojej godzinie, a nie w chwili, gdy go potrzebujesz.
+Nie ma wyzwalacza dla zmiany jednego konkretnego pola rekordu. Użyj **Rekord zaktualizowany** i dodaj krok **Warunek**, który sprawdza, czy to pole się zmieniło.
 
-> **Przykład.** Reguła wysyłająca przypomnienie o niezapłaconej fakturze uruchamia się raz dziennie rano. Jeżeli fakturę wystawiono po południu, przypomnienie ruszy dopiero następnego dnia, a nie od razu.
+## Przypomnienia [#reminders]
 
-## Ręczne uruchomienie
+| Wyzwalacz | Uruchamia regułę |
+| --- | --- |
+| **Przypomnienie o dacie rekordu** | W ustalonym czasie przed albo po dacie z pola rekordu. |
+| **Przypomnienie o terminie zadania workflow** | W ustalonym czasie przed albo po terminie otwartego zadania. |
 
-Część automatów odpala się przyciskiem: na formularzu rekordu, na liście albo na pulpicie. Wtedy to Ty decydujesz, kiedy działanie ma się wykonać. Zanim klikniesz, upewnij się, co przycisk robi, bo część takich działań zmienia dane albo coś wysyła.
+## Pozostałe wyzwalacze [#other-triggers]
+
+| Wyzwalacz | Uruchamia regułę, gdy |
+| --- | --- |
+| **Zadanie cron** | Według harmonogramu zapisanego jako pięciopolowe wyrażenie cron (**Wyrażenie cron**) albo wybranego z **Presetów**, na przykład co godzinę albo w dni robocze o 9:00. Czas jest czasem serwera. Reguła uruchamia się raz w każdym takcie w każdej firmie, której ją udostępniono. |
+| **Ręczne uruchomienie** | Ktoś ją uruchamia. Zobacz niżej. |
+| **Odebrano webhook** | Inny system wywołuje adres reguły. Administrator tworzy adresy w **Adresy webhooka** i ustawia weryfikację nadawców. |
+
+Integracje dodają swoje wyzwalacze, dopóki są aktywne, na przykład odebranie lub doręczenie listu w e-Doręczeniach.
+
+## Reguły uruchamiane ręcznie [#manual-rules]
+
+Regułę z wyzwalaczem **Ręczne uruchomienie** uruchamia:
+
+- przycisk w układzie formularza;
+- akcja listy (w wierszu, na pasku narzędzi albo dla zaznaczonych wierszy);
+- akcja bloku na stronie;
+- przejście w procesie, w sekcji **Po przejściu**;
+- inna reguła, krokiem **Wywołaj regułę**;
+- API;
+- administrator, przez **Uruchom** → **Wykonaj regułę** w edytorze.
+
+Reguła ręczna może pytać o parametry uruchomienia (tekst, liczba, tak/nie, wybór). Przycisk uruchamia regułę od razu i może ona zmieniać dane albo wysyłać wiadomości, więc przed naciśnięciem sprawdź, do czego służy.
+
+> **Przykład.** Reguła **Wygeneruj kartę umowy** ma wyzwalacz **Ręczne uruchomienie**. Na liście **Umowy** akcja wiersza **Wygeneruj kartę umowy** uruchamia ją dla tej umowy i dołącza wygenerowany PDF.
+
+## Dlaczego reguła jeszcze nie zadziałała [#why-a-rule-did-not-run-yet]
+
+- Zdarzenie jeszcze nie zaszło: **Rekord zaktualizowany** czeka na zapisanie rekordu.
+- Zatrzymał ją krok **Warunek**, na przykład kwota była poniżej progu. Przebieg i tak jest zapisany w **Wykonaniach**; poszedł drugą gałęzią warunku.
+- Działa według harmonogramu. **Zadanie cron** ustawione na `0 8 * * 1` działa w poniedziałki o 8:00 czasu serwera, a nie w chwili zmiany rekordu.
+- Reguła nie jest aktywna albo nie jest udostępniona twojej firmie.
+
+## Powiązane [#related]
+
+- [Reguły: wprowadzenie](/docs/pl/opero/07-automatyzacja/reguly-wprowadzenie)
+- [Kroki reguły](/docs/pl/opero/07-automatyzacja/akcje)
+- [Testowanie i diagnostyka reguł](/docs/pl/opero/07-automatyzacja/testowanie-regul)
+- [Listy SQL](/docs/pl/opero/04-listy-rekordow/listy-wlasne)
+- [Procesy: wprowadzenie](/docs/pl/opero/06-procesy-i-zadania/procesy-wprowadzenie)

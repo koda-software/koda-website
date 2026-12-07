@@ -1,63 +1,96 @@
 ---
-title: "Getting oriented in the system"
-description: "Z czego składa się ekran Opero, czym różni się lista od formularza rekordu, jak działa nawigacja i wyszukiwanie oraz gdzie szukać rzeczy, których nie ma w menu."
+title: "The workspace screen"
+description: "The parts of the Opero workspace screen: admin bar, sidebar and company switcher, search, notifications, user menu and the home page."
 ---
 
-## The three levels you work on
+Every screen of the company workspace (`/dashboard/<company>/...`) has the same frame: the sidebar on the left, the top bar with search, notifications and your avatar, and, for administrators, the admin bar above everything. This page names each part and says where records, lists and pages fit in.
 
-The whole system, no matter how extensive the instance, comes down to three levels. Once you recognize them, it stops mattering whether you are looking at contracts, tickets, or invoices.
+![The workspace screen: the sidebar with the company switcher and the organization's menu, the top bar, and the default home page](/docs/_assets/opero/02-pierwsze-kroki/workspace-screen.en.webp)
 
-| Level | What you see | What it is for |
-| --- | --- | --- |
-| Menu | areas of work | the way into lists and screens |
-| List | many records at once | searching, browsing, comparing |
-| Form | one record | working on a specific matter |
+## The sidebar
 
-The path is always the same: **from the menu to a list, from the list to a form**. Going back works the same way, so when you get lost, return to the list and start again.
+The sidebar shows, from the top:
 
-## The menu organizes, but does not contain everything
+- **The logo.** It takes you to the home page of the current company.
+- **The company switcher**, only when you have access to more than one company. Press it ("Switch company (current: …)") to see your companies grouped by organization, with **Recent** at the top, and type in **Find a company…** to narrow the list. See [Working across companies](/docs/en/opero/11-konto-i-dostep/wielofirmowosc).
+- **The navigation.** It is one of two things:
 
-The menu is a list of ways into the most frequently used areas, not a map of the whole system. Some things are deliberately absent from it, because they are reached from within a record, not from a separate list.
+| Your organization has | The sidebar shows |
+| --- | --- |
+| A menu assigned to you | The organization's menu: pages, built-in items such as **My tasks**, web links and folders, under the names your administrator gave them. See [Custom menu](/docs/en/opero/03-poruszanie-sie-po-systemie/menu-wlasne). |
+| No menu for you | The built-in navigation: **Dashboard**, and under **Work** the item **My work** and a group for each available module. A module that is not available in your company shows a padlock and opens a dialog that explains it. |
 
-A typical example: document line items. Do not look for them in the menu, because they live **inside** the document they belong to.
+You never see both at once. **Collapse navigation** at the left of the top bar narrows the sidebar to icons; **Expand navigation** brings it back. On a phone the sidebar is hidden behind **Open navigation**.
 
-> **A missing menu entry does not mean something is not there.** Before you conclude that an area is missing, check whether it opens from within another record. And if it truly is missing, it is usually a matter of permissions or the company, not a missing feature.
+## Where records, lists and pages are
 
-## The list: where you spend the most time
+- **Pages.** Most menu items open a page (`/dashboard/<company>/pages/<page>`). A page is built by your administrator from blocks: lists of records, reports, counters, forms, tasks and more. See [Custom pages](/docs/en/opero/03-poruszanie-sie-po-systemie/strony-wlasne).
+- **Lists.** A list of records is a block on a page, not a menu item of its own. On a list you filter, sort and switch between List, Split, Board and Calendar. See [Record list](/docs/en/opero/04-listy-rekordow/lista-rekordow).
+- **Records.** A record opens from a list row, from search, from a notification or from a task. The record page holds the fields; its side panel has the tabs **General**, **Files** and **Comments**; the **⋯** menu holds **Changes history** and **Workflow history**. See [The record page](/docs/en/opero/05-rekordy/formularz-rekordu) and [The side panel](/docs/en/opero/05-rekordy/panel-boczny).
 
-A list is not just an index. It is a tool for searching and narrowing down.
+Some things live inside a record rather than in the menu, for example the line items of a document.
 
-- **Columns** show selected fields of the records. The administrator chose their set so that a record can be recognized without going inside.
-- **Filters** narrow the view to a selected range. A filter deletes nothing; it only hides the rest.
-- **Sorting** sets the order. It is especially useful with dates and deadlines.
+## Search
 
-> **Example.** You are looking for a contract whose number you do not remember, but you know it concerns a client from Gdansk and is from this year. Instead of scrolling the whole list, narrow it with a filter by client and date. That is two clicks instead of five minutes of scrolling.
+Search is in the top bar: **Search…**, or press Ctrl+K (⌘K on a Mac). Type at least 2 characters. Search matches the beginning of words and tolerates typos. It looks through records of your objects, contractors, members, dictionaries, helpdesk tickets and, with the e-mail client, e-mails, in the current company and only among what you may see.
 
-## The record form: everything about one matter
+![Search results for "budmax": a contractor and a cost invoice, with See all results at the bottom](/docs/_assets/opero/02-pierwsze-kroki/global-search.en.webp)
 
-The form gathers in one place the data, relations, attachments, comments, and history. That is why the answer to "what is happening with this matter" is on the form, not in someone's mailbox.
+Each result shows its type: the object's name for records (for example "Cost invoice"), or **Contractor**, **Member**, **Dictionary**, **Ticket**. **See all results for "…"** opens the search page with all results, page by page.
 
-It is worth remembering four elements of the form, because they recur on every kind of record.
+Search finds records by their title, fields and related text such as a contractor's name, addresses, contacts and external IDs.
 
-1. **Fields** with the matter's data.
-2. **Relations** to other records, for example a document pinned to a client.
-3. **Attachments and comments**, that is, the team's materials and agreements.
-4. **History**, that is, who changed what and when.
+## Notifications
 
-Some fields may be unavailable for editing. This does not always mean a lack of permissions: the record may be at a stage where the data is no longer changed.
+The bell in the top bar shows how many notifications are unread. Open it to read them, **Mark all as read**, or go to **Notification settings** or **View all notifications** (`/dashboard/<company>/notifications`, with the tabs **Inbox** and **Archive**). A notification marked **Needs acknowledgement** waits until you press **Acknowledge**.
 
-## Searching when you do not know where to look
+## The user menu
 
-When you are not sure which list something is in, use search instead of browsing through the menu. Three rules that increase your chance of a hit.
+Press your avatar ("Open user menu") in the top right corner:
 
-- **Search by number**, if you have it. This is the most reliable way.
-- **Search by a fragment of the name**, not by a whole sentence.
-- **Remember the company.** Search works within the company you are currently in.
+| Item | What it does |
+| --- | --- |
+| **Signed in as** | Shows who you are signed in as. |
+| **Account** | Your account: name, language, time zone, security, notifications. See [User account and profile](/docs/en/opero/11-konto-i-dostep/uzytkownicy-i-konta). |
+| **Company settings** | Settings of the current company, such as company API tokens. |
+| **Open portal** | Opens the portal; only for portal members. |
+| **Light**, **Dark**, **System** | The color theme. |
+| **What's new** | Recent changes in Opero. |
+| **Documentation** | Opens this documentation. |
+| **Report a bug** | Sends a bug report (also Ctrl+Shift+B, ⌘⇧B on a Mac); shown only when your installation accepts reports. See [Reporting problems](/docs/en/opero/11-konto-i-dostep/diagnostyka-i-zgloszenia). |
+| **Sign out** | Signs you out. |
 
-## Differences in the screen's appearance
+## The home page
 
-This is normal and has three possible causes: a different role, a different company, or a different set of modules enabled in the company. The system shows everyone what they have access to, so two screens of the same instance may differ.
+`/dashboard` opens the item your menu marks as **Home page**. Without one, you see the built-in **Dashboard**:
+
+- **My work** with your 5 newest open tasks and **See all**, or "No tasks assigned to you." when there are none;
+- **Work** with a tile for each available module and its main screens.
+
+People with the permission `org.settings.read` also see "This is the default dashboard. Set a workspace start page in the menu configuration." with **Configure menu**.
+
+## The admin bar
+
+People who may open Manage see a dark bar at the very top of the screen. Its left part, **Switch area**, moves between **Dashboard** (the workspace) and **Manage** (configuration); system administrators also see **Backoffice**. Next to it are the Manage menus **Organization**, **Configuration**, **Modules**, **Integrations** and **Monitoring**, so you can open a configuration screen from anywhere.
+
+![The admin bar with the Configuration menu open: Data, Logic, Interface and Output](/docs/_assets/opero/02-pierwsze-kroki/admin-bar-configuration.en.webp)
+
+On some screens the admin bar also offers shortcuts to configure what you are looking at, for example **Edit this page** on a page; more are under **More shortcuts for this page**.
+
+## Why your screen differs from a colleague's
+
+Your role, your current company and the menu assigned to you decide what you see. A field you cannot change can also be locked by the record's workflow stage: the record then opens read-only with a notice.
+
+An administrator sets the menu and the home page in **Manage** → **Configuration** → **Interface** → **Menus**, the pages in **Manage** → **Configuration** → **Interface** → **Pages**, and which modules a company has in **Manage** → **Organization** → **Companies** → the company → **Assets**.
 
 ## Related
 
-First steps describes the first day of work. Record list describes lists and their capabilities. The record form describes the layout of a single record. Searching and filtering describes narrowing results. Working across companies describes the company context.
+- [First steps in Opero](/docs/en/opero/02-pierwsze-kroki/pierwsze-kroki)
+- [Custom menu](/docs/en/opero/03-poruszanie-sie-po-systemie/menu-wlasne)
+- [Custom pages](/docs/en/opero/03-poruszanie-sie-po-systemie/strony-wlasne)
+- [Record list](/docs/en/opero/04-listy-rekordow/lista-rekordow)
+- [Filtering and sorting](/docs/en/opero/04-listy-rekordow/wyszukiwanie-i-filtrowanie)
+- [The record page](/docs/en/opero/05-rekordy/formularz-rekordu)
+- [Notifications](/docs/en/opero/07-automatyzacja/powiadomienia-z-regul)
+- [Working across companies](/docs/en/opero/11-konto-i-dostep/wielofirmowosc)
+- [Reporting problems](/docs/en/opero/11-konto-i-dostep/diagnostyka-i-zgloszenia)

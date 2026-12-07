@@ -1,32 +1,75 @@
 ---
 title: "Relation fields"
-description: "Pole powiązania wskazuje inny rekord w systemie: zgłoszenie wskazuje umowę, projekt wskazuje klienta. Dzięki temu dane nie są przepisywane po raz drugi."
+description: "Fields that point to another record, user or contractor: picking a record, one or many links, and what the link label shows."
 ---
 
-## What relations are for
+A relation field points to something that already exists in Opero: another record, a user, a contractor. Instead of retyping a client's name in every contract, you point to the client once, and from the contract you can open it. This page shows how to pick, change and remove a linked record.
 
-The same information is sometimes needed in several places. A service ticket concerns a contract, a contract concerns a client, a project has a manager. Instead of retyping the client's name into every record, you point to a **record** that is already in the system.
+## Where to find it
 
-The gain is twofold. The data does not drift apart on a change, because there is one place of truth. From each record you can also move to the related one with a single click, without searching through lists.
+Relation fields are on record forms: `/dashboard/<company>/custom/<module>/<object>/<recordId>`. Which ones a form has is set by an administrator; see [For administrators](#for-administrators).
 
-## How to use it
+![A User field, a Contractor field with its NIP and a field linking several records shown as chips](/docs/_assets/opero/05-rekordy/reference-fields.en.webp)
 
-A relation field is not a text field: instead of typing, you choose from a list. It is usually enough to start typing a fragment of the name or number for the list to narrow to matching records.
+## What a relation field can point to
 
-What you see on the choice list is the **record label**, that is, the same thing that appears in its list. If records are hard to tell apart, for example several items with the same name, that is a signal to the administrator that the label needs to be supplemented with a number or a date.
+All relation fields are one field type, **Another object**. What they point to depends on the field's target:
 
-> **Example.** On a ticket form you choose the contract by typing its number. After saving, the contract number becomes a link: you click and you are on the contract form, with the full context of the matter.
+| Target | You pick from | Needs the module |
+| --- | --- | --- |
+| A custom object | Records of that object. | |
+| **User** | Active members of the organization. | |
+| **Contractor** | Active contractors of the company. Inactive and blocked contractors are not offered. | Contractors |
+| **Budget reference** | Budgets. | Budgeting |
+| **Helpdesk ticket reference** | Helpdesk tickets. | Helpdesk |
+| **Portal user** | Portal users. Always one, never several. | Portal |
 
-## One relation or many
+A field takes either **One record** or **Multiple records**. A single field shows one value; a multiple field shows chips with **Add** after them.
 
-Relation fields come in two variants. Some accept exactly one record, for example a project's client. Others accept several, for example documents related to a matter or concepts described in an article. You can tell from the field itself: either you choose one value, or you add further items to a list.
+## Pick a record
 
-## People and contractors
+<Steps>
+<Step>
+Click in the field and press the down arrow key. A dialog opens, for example **Select a contractor…**, **Select a user…** or **Select a record…**.
+</Step>
+<Step>
+Type part of the name in the search box (for example **Search contractors…**) to narrow the list.
+</Step>
+<Step>
+Press **Select** next to the record. In a multiple field you can mark several records and press **Add selected**.
+</Step>
+<Step>
+Press **Save changes**.
+</Step>
+</Steps>
 
-Pointing to an employee or a contractor looks similar, but uses separate kinds of fields, linked to the list of system users and to the list of contractors. In practice the difference is invisible: you also choose from a list, except its contents come from the register of people or contractors, not from a list built for the company.
+![The Select a contractor dialog with a search box and the list of contractors](/docs/_assets/opero/05-rekordy/reference-picker.en.webp)
 
-## Limitations of a relation
+To change a single value, pick another record. **Clear selection** (the ×) removes it. **Go to record** opens the linked record. In a multiple field the × on a chip removes that record from the field; the record itself is not deleted.
 
-A relation **does not copy data**. If on a ticket form you see the client's name coming from the contract, that is a preview of the value from the related record, not a copy of it. Changing the client's name changes it everywhere, and that is the point.
+## What the link shows
 
-A relation also grants no permissions. If you do not have access to contracts, pointing to a contract in a field will not open its form.
+A linked record is shown by its object's **Reference label**: a template the administrator sets for the object, for example number and title. Without one, Opero shows the first text field, then the record ID. If two records look the same, the administrator can add a number or a date to the reference label.
+
+A relation copies no data. To see the client's details from a contract, open the client. Values of the linked record can also appear as extra columns of a relation table; see [Related records](/docs/en/opero/05-rekordy/powiazane-rekordy).
+
+## Access
+
+A relation grants no permissions. If you cannot open the linked record, its chip shows the tooltip "You do not have access to this record". See [Roles and permissions](/docs/en/opero/11-konto-i-dostep/role-i-uprawnienia).
+
+## Notes
+
+- **One record** does not make the link unique: many records can point to the same client.
+- In a form, a multiple field can be shown as a list of chips, a table or tiles (**Display mode**: **List**, **Table**, **Tiles**). The table is described in [Related records](/docs/en/opero/05-rekordy/powiazane-rekordy).
+
+## For administrators
+
+An administrator adds a relation field in **Manage** → **Configuration** → **Data** → **Custom Modules** → module → object → **Add field** → type **Another object** (group **Object links**): pick **Target Module** and **Object**, then **Relationship Type** (**One record** or **Multiple records**), then **Publish**. A target whose module is not available shows a padlock. The **Reference label** is set on the target object's page. **Display mode** and the relation table options are set in the form layout editor.
+
+## Related
+
+- [Related records](/docs/en/opero/05-rekordy/powiazane-rekordy)
+- [Subordinate objects](/docs/en/opero/05-rekordy/obiekty-podrzedne)
+- [Select fields](/docs/en/opero/05-rekordy/pola-wyboru-i-slowniki)
+- [Contractors](/docs/en/opero/09-moduly-gotowe/kontrahenci)
+- [Roles and permissions](/docs/en/opero/11-konto-i-dostep/role-i-uprawnienia)

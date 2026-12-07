@@ -1,55 +1,60 @@
 ---
 title: "The daily rhythm of work"
-description: "Zalecany porządek pracy z systemem w ciągu dnia: kolejność przeglądania zadań i powiadomień, zasady dokumentowania ustaleń przy rekordzie oraz czynności kończące dzień pracy."
+description: "A suggested daily routine in Opero: tasks first, then notifications, keeping agreements and files on the record, and handing tasks over before you are away."
 ---
 
-## Starting the working day
+This page suggests an order of work for the day in Opero and says where each thing is: your tasks, your notifications, and what to record on a record so the team can follow a matter.
 
-The first step after signing in is to review the task list. It contains matters directed by name to the signed-in user by another employee or by a process.
+## Start of the day: tasks first
 
-The system informs about a record handover automatically: **every assignment in a process generates a notification**, without any extra action by the person handing it over.
+Open **My tasks** (`/dashboard/<company>/work/tasks`), from the menu or, without an organization menu, from **My work** in the sidebar. It lists the records waiting for you at a workflow stage, with their **Due date**; tasks past it are marked **Overdue**.
 
-Notifications should be reviewed after tasks. Tasks mean work to be done; notifications are informational, which is why the reverse order delays handling of the matters that are waiting.
+You learn about new tasks without asking: by default, Opero sends you the notification **Task assigned to you**, in the app and by e-mail, when a stage gives you a task and when someone hands a task over to you. You can change the channels in **Account** → **Notifications**, unless your organization locked them.
 
-> **Example.** Recommended order: the task list, then notifications, and finally the lists you run. The review takes a few minutes and gives a full picture of the planned work.
+Then open the bell in the top bar. Notifications inform; tasks are work. Doing tasks first keeps waiting records moving. A notification marked **Needs acknowledgement** stays until you press **Acknowledge**. All notifications are at `/dashboard/<company>/notifications`, in the tabs **Inbox** and **Archive**.
 
-## Documenting agreements at the record
+## Keep the matter on the record
 
-Information about a matter should be at the record, not in external channels: a calendar, a notebook, or a messenger.
+Information about a matter belongs on the record, not in a calendar, a notebook or a private message.
 
-- **Record agreements in a comment at the record.** Agreements passed by a private message remain unavailable to the other people running the matter.
-- **Attach files as attachments to the record.** An attachment at the matter is available to anyone who has access to it.
-- **Enter deadlines in the deadline field.** A date recorded at the record is visible to the team and makes it possible to filter the list.
+- **Agreements go into a comment on the record.** Mention a colleague with @ to point them to it. See [Comments and mentions](/docs/en/opero/05-rekordy/komentarze-i-wzmianki).
+- **Files go into the record's Files tab.** Everyone who can open the record can open them. See [Files](/docs/en/opero/05-rekordy/zalaczniki).
+- **Deadlines go into the date fields.** A date on the record is visible to the team and can be filtered on lists.
 
-> **The record is the source of information about a matter.** Agreements not documented at the record stay outside the team's flow of information. A record at the record makes it possible to reconstruct the course of a matter regardless of the participants' memory.
+<Callout type="info">
+**The record is the source of truth about a matter.** Its comments, files and history let anyone reconstruct what happened, whoever worked on it.
+</Callout>
 
-## Working during the day
+## During the day
 
-| Recommended practice | Rationale |
+| Practice | Why |
 | --- | --- |
-| Saving changes as you go | limits data loss when work is interrupted |
-| Filling in fields at the moment a record is entered | filling in late requires re-establishing the data |
-| Verifying the company context before adding a document | changing a document's company assignment after saving is sometimes impossible |
-| Handing over tasks assigned by mistake | a task left without a response holds up other people's work |
+| Save as you go | An interrupted edit is not lost. |
+| Fill in fields when you create the record | Filling them in later means finding the data again. |
+| Check the company before you add a record | A record cannot be moved to another company after it is saved. |
+| Hand over tasks that are not yours | A task nobody acts on holds up the next stage. |
 
-The last item has a direct impact on the course of processes. A task assigned by mistake stays on the list until it is handed over, and the **matter is waiting for action**, which is not visible to the person waiting.
+To hand a task over, use **Reassign** on the task ("Reassign task", choose the **New assignee**). The current assignee or someone who can edit the stage may reassign; others see "Only the current assignee, or someone who can edit this stage, can reassign this task." See [Assignments and approvals](/docs/en/opero/06-procesy-i-zadania/przypisania-i-akceptacje).
 
-## Closing the working day
+## End of the day
 
-Actions that close the day, especially before days off and absence:
+1. **Move finished records to the next stage.** A task closes when its record leaves the stage; there is no separate "complete" button.
+2. **Leave a comment on matters in progress** that someone else may take over.
+3. **Check the due dates of the coming days** in My tasks.
 
-1. **Marking completed tasks.** A task that is done but not marked stays indistinguishable to the team from one that is not done.
-2. **A comment on matters in progress**, if they may be taken over by another person.
-3. **A review of deadlines falling in the coming days.**
+Before a longer absence, reassign your open tasks or agree who takes them over.
 
-Before a longer absence, additionally agree with your supervisor on the person who will take over open tasks.
+## Habits to avoid
 
-## Practices not recommended
-
-- **Creating another record in reaction to an error.** A duplicate stays in the list and affects the summaries. The right reaction is to report the problem.
-- **Leaving descriptive fields empty** with the intention of filling them in later.
-- **Skipping the process.** If a process makes work harder, report it; process changes are made in the configuration, not by skipping it in practice.
+- **Creating a second record to fix a mistake.** The duplicate stays in lists and reports. Correct the record, or report the problem; see [Reporting problems](/docs/en/opero/11-konto-i-dostep/diagnostyka-i-zgloszenia).
+- **Leaving descriptive fields empty** to fill in "later".
+- **Working around the workflow.** If a workflow gets in the way, report it: workflows are changed in Manage, not skipped in practice.
 
 ## Related
 
-My tasks describes the list of matters awaiting the user. Notifications describe system messages. Comments and mentions describe documenting agreements. Attachments describe files attached to a record. Reporting problems describes what to do in case of a fault.
+- [My tasks](/docs/en/opero/06-procesy-i-zadania/moje-zadania)
+- [Assignments and approvals](/docs/en/opero/06-procesy-i-zadania/przypisania-i-akceptacje)
+- [Comments and mentions](/docs/en/opero/05-rekordy/komentarze-i-wzmianki)
+- [Files](/docs/en/opero/05-rekordy/zalaczniki)
+- [Notifications](/docs/en/opero/07-automatyzacja/powiadomienia-z-regul)
+- [Reporting problems](/docs/en/opero/11-konto-i-dostep/diagnostyka-i-zgloszenia)

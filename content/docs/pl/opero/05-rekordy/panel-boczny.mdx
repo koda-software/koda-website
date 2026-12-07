@@ -1,62 +1,92 @@
 ---
 title: "Panel boczny"
-description: "Kolumna po prawej stronie formularza z trzema zakładkami: Ogólne, Załączniki i Komentarze. Co zawiera każda z nich i dlaczego to stałe miejsce w każdym rekordzie."
+description: "Panel boczny rekordu: zakładka Ogólne z etapem procesu i szczegółami, Pliki oraz Komentarze."
 ---
 
-## Podział formularza na dwa obszary
+Panel boczny to prawa kolumna strony rekordu. Ma do trzech zakładek: **Ogólne**, **Pliki** i **Komentarze**. Ta strona opisuje, co zawiera każda zakładka, kiedy zakładki brakuje i jak z panelu przenieść rekord na inny etap procesu.
 
-Formularz rekordu dzieli się na **obszar główny** i **panel boczny**. Obszar główny mieści treść sprawy: sekcje z polami, zakładki, tabele pozycji. Panel boczny stoi po prawej stronie, jest węższy i zawiera to, co towarzyszy rekordowi niezależnie od jego zawartości.
+![Panel boczny rekordu: zakładka Ogólne z sekcjami Proces i Szczegóły](/docs/_assets/opero/05-rekordy/side-panel-general.pl.webp)
 
-Podział nie jest ozdobny. Obszar główny odpowiada na pytanie „co jest w tej sprawie", panel boczny na pytanie „na czym stoimy i co się przy tym działo".
+## Gdzie to znaleźć [#where-to-find-it]
 
-## Trzy zakładki panelu
+Na każdej stronie rekordu, tworzenia i edycji obiektu własnego (`/dashboard/<firma>/custom/<moduł>/<obiekt>/new`, `…/<idRekordu>`, `…/<idRekordu>/edit`). Te same zakładki są na rekordach wbudowanych, takich jak faktury, kontrahenci i budżety.
 
-Panel boczny ma **stały układ trzech zakładek**, taki sam w każdej liście i w każdym rekordzie.
+Na ekranie o szerokości co najmniej 1024 px panel jest stale otwarty obok strony; przeciągnij jego krawędź (**Zmień szerokość panelu szczegółów**), aby zmienić szerokość. Na węższym ekranie otwierasz go przyciskiem **Otwórz szczegóły** w nagłówku i zamykasz przyciskiem **Zamknij szczegóły**.
 
-| Zakładka | Co zawiera |
+## Które zakładki widzisz [#which-tabs-you-see]
+
+| Zakładka | Kiedy jest widoczna |
 | --- | --- |
-| Ogólne | dane procesu: bieżący etap, obsługa sprawy i historia przebiegu; podstawowe dane rekordu: identyfikator, autor, daty |
-| Załączniki | pliki dopięte do rekordu |
-| Komentarze | rozmowa przy rekordzie razem ze wzmiankami |
+| **Ogólne** | Ma coś do pokazania: proces, wiersze akcji, bloki z regionu bocznego formularza albo szczegóły rekordu. Gdy nie ma nic do pokazania, jej nie ma. |
+| **Pliki** | Rekord jest zapisany albo jesteś na stronie tworzenia i pliki można przesłać, zanim rekord powstanie. |
+| **Komentarze** | Zawsze na zapisanym rekordzie. Na stronie tworzenia jest nieaktywna: „Komentarze będą dostępne po utworzeniu rekordu.” |
 
-Ten układ jest częścią systemu, a nie decyzją administratora przy budowie listy. Dlatego plików i komentarzy nie trzeba szukać: przy każdym rekordzie są w tym samym miejscu.
+Pasek zakładek pojawia się tylko wtedy, gdy są co najmniej dwie zakładki. **Pliki** i **Komentarze** mają licznik, na przykład **Pliki 2**.
 
-> **Przykład.** Przy umowie w zakładce Ogólne widać etap Aktywna, przyciski dostępnych przejść, kto i kiedy wykonał poprzednie oraz datę założenia rekordu i osobę, która go założyła. W zakładce Załączniki leży skan podpisanej umowy, w Komentarzach ustalenia z klientem.
+## Zakładka Ogólne [#the-general-tab]
 
-## Zakładka Ogólne
+Od góry do dołu zakładka Ogólne zawiera:
 
-Zbiera dwie rzeczy naraz. Pierwsza to **proces**: na jakim etapie stoi sprawa, jakie przejścia są dostępne i kto wykonał poprzednie. Druga to **metryka rekordu**: identyfikator, osoba, która go założyła, i daty. Są to informacje o samym rekordzie, a nie o jego treści, dlatego nie stoją wśród pól w obszarze głównym.
+1. Sekcję **Proces**, gdy rekord jest prowadzony w procesie albo można go uruchomić:
+   - **Procesy możliwe do uruchomienia**: procesy, które możesz uruchomić na tym rekordzie.
+   - **Etap**: bieżący etap jako plakietka. Kliknij ją, aby zobaczyć przejścia dostępne teraz.
+   - **Proces**: nazwa procesu.
+   - **Przypisanie** (albo **Przypisani**): kto pracuje na bieżącym etapie, osoba albo rola.
+   - **Autor**: kto uruchomił proces (nie kto utworzył rekord).
+   - **Proces zakończony** albo **Proces anulowany**, gdy proces się skończył.
+2. Wiersze akcji dodane przez integracje albo rozszerzenia.
+3. Bloki, które administrator umieścił w regionie **Panel boczny** układu formularza.
+4. **Szczegóły**: **ID** (z przyciskiem **Kopiuj**), **Moduł**, **Obiekt**, **Formularz**, **Utworzono**, **Zaktualizowano**.
 
-Administrator może dołożyć do panelu wybrane pola rekordu, na przykład osobę odpowiedzialną, priorytet albo termin, żeby pozostawały widoczne przez cały czas pracy. Zestaw takich pól bywa różny w różnych listach.
+Wcześniejszych przejść nie ma w tej zakładce: zobacz ⋯ → **Historia procesu** ([Historia procesu](/docs/pl/opero/06-procesy-i-zadania/historia-przebiegu)).
 
-> **Panel boczny jest wąski z założenia.** Mieści krótkie wartości: datę, kwotę, nazwisko, etap. Długie opisy i pola tekstu sformatowanego są tam nieczytelne i dlatego ich tam nie ma. Brak konkretnego pola w panelu nie oznacza, że pola nie ma na rekordzie, tylko że jego miejsce jest w obszarze głównym.
+## Przenieś rekord na inny etap [#move-the-record-to-another-stage]
 
-## Zakładka Załączniki
+<Steps>
+<Step>
+Otwórz zakładkę **Ogólne** i kliknij plakietkę **Etap**.
+</Step>
+<Step>
+Wybierz przejście. Każde pokazuje etap, do którego prowadzi. Przejście, którego nie możesz wykonać, jest wyszarzone z podanym powodem, na przykład gdy rekord może przenieść tylko bieżąca osoba przypisana. Gdy żadnego nie ma, widzisz **Brak dostępnych przejść**.
+</Step>
+<Step>
+Gdy przejście przyjmuje komentarz, wpisz go w polu **Komentarz** („Dodaj komentarz do tego przejścia”). Po wykonaniu przejścia widzisz „Przejście wykonane.”
+</Step>
+</Steps>
 
-Standardowe miejsce na pliki towarzyszące sprawie: skany, oferty, zdjęcia, dokumenty podpisane. Plik dodany tutaj widzi każdy, kto ma dostęp do rekordu.
+![Otwarta plakietka Etap z przejściami dostępnymi na tym etapie](/docs/_assets/opero/05-rekordy/stage-transitions.pl.webp)
 
-Pola plików w obszarze głównym to co innego. Są wtedy, gdy rekord ma **konkretny, nazwany dokument**, na przykład pole Skan protokołu odbioru. Zakładka Załączniki przyjmuje wszystko pozostałe.
+Jeśli formularz ma niezapisane zmiany, Opero najpierw pyta: **Wykonaj przejście** wykonuje je mimo to, **Zatrzymaj i zapisz** pozwala najpierw zapisać.
 
-## Zakładka Komentarze
+Etapy, przypisania i akceptacje opisują [Procesy: wprowadzenie](/docs/pl/opero/06-procesy-i-zadania/procesy-wprowadzenie) i [Przypisania i akceptacje](/docs/pl/opero/06-procesy-i-zadania/przypisania-i-akceptacje). Uruchamianie procesu z **Procesów możliwych do uruchomienia** opisuje [Uruchamianie procesu](/docs/pl/opero/06-procesy-i-zadania/uruchamianie-procesu).
 
-Rozmowa prowadzona przy sprawie zamiast w mailu albo na czacie. Wzmianka kierowana do konkretnej osoby wywołuje powiadomienie, więc komentarz bywa też sposobem na przekazanie sprawy dalej bez odrywania jej od kontekstu.
+Rekord udostępniony z innej firmy prowadzi proces w swojej firmie macierzystej: „Ten proces działa w firmie \{firma\}, w której utworzono rekord. Przełącz się na tę firmę, aby zmienić etap lub pracować nad zadaniami.”
 
-## Różnice widoczne między osobami i rekordami
+## Zakładki Pliki i Komentarze [#the-files-and-comments-tabs]
 
-- **Uprawnienia.** Panel pokazuje wyłącznie to, do czego dana osoba ma prawo, więc ta sama sprawa wyświetli dwóm osobom różny zestaw pól w zakładce Ogólne.
-- **Proces.** Rekord nieobjęty procesem nie ma etapu ani przejść, więc zakładka Ogólne pokazuje wtedy samą metrykę rekordu.
-- **Tryb.** Przy zakładaniu rekordu panel jest ograniczony, bo nie ma jeszcze czego opisywać: część zawartości pojawia się dopiero po pierwszym zapisie.
+- **Pliki** zawiera dokumenty dołączone do rekordu. Zobacz [Pliki](/docs/pl/opero/05-rekordy/zalaczniki).
+- **Komentarze** zawiera rozmowę o rekordzie. Zobacz [Komentarze i wzmianki](/docs/pl/opero/05-rekordy/komentarze-i-wzmianki).
 
-## Typowe sytuacje
+Obie odświeżają się same, gdy coś doda inna osoba, reguła albo integracja.
 
-| Objaw | Przyczyna | Co zrobić |
-| --- | --- | --- |
-| Panel jest pusty przy zakładaniu rekordu | zawartość dotyczy zapisanego rekordu | zapisz rekord i otwórz go ponownie |
-| W zakładce Ogólne nie ma etapu ani przejść | rekord nie jest prowadzony procesem | to zachowanie zamierzone; proces zakłada administrator |
-| Przycisk przejścia zniknął po zmianie etapu | przejście jest dostępne tylko na wybranych etapach | sprawdź listę dostępnych przejść na bieżącym etapie |
-| Panel pokazuje mniej niż koledze | węższy zakres uprawnień | zapytaj administratora, podając nazwę listy i pola |
-| Nie widać dodanego przed chwilą pliku | ekran pokazuje stan sprzed dodania | odśwież formularz |
+## Dlaczego dwie osoby widzą co innego [#why-two-people-see-different-things]
 
-## Powiązane
+- **Różne formularze.** Bloki z regionu bocznego pochodzą z formularza, którego używasz. Osoby z dostępem do różnych formularzy widzą różne bloki. Formularz, którego używasz, widać w **Szczegóły** → **Formularz**.
+- **Brak procesu.** Rekord bez procesu nie ma sekcji Proces; zakładka Ogólne pokazuje wtedy tylko szczegóły.
+- **Okno rekordu.** W widokach Tablica, Kalendarz i Podgląd rekord otwiera się w oknie. Tam bloki z regionu bocznego są ułożone pod częścią główną.
 
-Formularz rekordu opisuje cały ekran rekordu. Układ formularza opisuje sekcje i zakładki obszaru głównego. Załączniki opisują pracę na plikach. Komentarze i wzmianki opisują rozmowę przy rekordzie. Historia zmian rekordu opisuje zapis zmian. Procesy - wprowadzenie opisuje etapy i przejścia. Role i uprawnienia opisują zakres widocznych danych.
+## Dla administratorów [#for-administrators]
+
+Edytor układu formularza ma wybór regionu: **Główny** albo **Panel boczny**. Bloki umieszczone w regionie **Panel boczny** pojawiają się w zakładce Ogólne. Można tam umieścić każdy blok; w wąskiej kolumnie najlepiej czytają się krótkie pola. Edytor jest na stronie formularza: **Zarządzanie** → **Konfiguracja** → **Moduły własne** → moduł → obiekt → zakładka **Formularze** → formularz.
+
+## Powiązane [#related]
+
+- [Strona rekordu](/docs/pl/opero/05-rekordy/formularz-rekordu)
+- [Pliki](/docs/pl/opero/05-rekordy/zalaczniki)
+- [Komentarze i wzmianki](/docs/pl/opero/05-rekordy/komentarze-i-wzmianki)
+- [Historia zmian rekordu](/docs/pl/opero/05-rekordy/historia-zmian)
+- [Układ formularza](/docs/pl/opero/05-rekordy/uklady-formularzy)
+- [Procesy: wprowadzenie](/docs/pl/opero/06-procesy-i-zadania/procesy-wprowadzenie)
+- [Uruchamianie procesu](/docs/pl/opero/06-procesy-i-zadania/uruchamianie-procesu)
+- [Historia procesu](/docs/pl/opero/06-procesy-i-zadania/historia-przebiegu)
+- [Przypisania i akceptacje](/docs/pl/opero/06-procesy-i-zadania/przypisania-i-akceptacje)

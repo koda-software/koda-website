@@ -1,33 +1,88 @@
 ---
-title: "Custom lists"
-description: "Lista własna to gotowe zestawienie danych zebrane na jednym ekranie. Czasem tylko do przeglądania, czasem z możliwością edycji w miejscu i z przyciskami czynności."
+title: "SQL lists"
+description: "An SQL list shows the rows of a saved query on a page; some let you edit cells and save, and run actions on selected rows."
 ---
 
-## What a custom list is
+An SQL list is a table that shows the rows of a saved SQL query. Unlike a [record list](/docs/en/opero/04-listy-rekordow/lista-rekordow), which shows the records of one source, an SQL list can combine data from several places, and an editable SQL list lets you change values in the table. This page covers how to use one.
 
-A custom list is **a table of data prepared by the administrator**: a summary of matters to do, of items to settle, of records meeting some condition. It may be a separate screen in the menu or an element of a dashboard.
+## Where to find it
 
-It is not the same as an object's list. A list shows all records of one kind with full filtering, while a custom list shows **a specifically chosen set**, often composed of data from several places, set up for one task.
+An SQL list is an **SQL list** block on a page or a record page. It has no menu entry or address of its own: open the page that holds it.
 
-## Two kinds of lists
+- Whoever can open the page sees the list. The list has no access settings of its own.
+- The query decides which rows you see. An SQL list shows other companies' data only if its query reads it, and narrows to your company only if its query does so.
+- SQL lists need the `queries` module.
 
-| Kind | What you can do |
+## Lists and SQL lists
+
+| | Record list | SQL list |
+| --- | --- | --- |
+| Rows | Records of one source | Rows of a saved query, which can join several sources |
+| Views | List, Split, Board, Calendar | Table only |
+| Opening a record | A row opens its record | Rows do not open records; a link action can |
+| Editing in the table | No | Only in an editable SQL list |
+| Rows you see | Your permissions on the records | Whatever the query returns |
+
+## Run the query
+
+Some SQL lists need values before they load, such as a date range. Fill the fields above the table and press **Run query**. Until you do, the list says "Fill required parameters before running the query.".
+
+Rows load a page at a time: **Load next page** and **Load previous page** move between pages, and the list shows "Page \{page\}" and "Loaded \{n\} rows". Filters, sort and grouping work as described in [Filtering and sorting](/docs/en/opero/04-listy-rekordow/wyszukiwanie-i-filtrowanie), and you can save layouts.
+
+## Edit values in the table
+
+In an editable SQL list, some cells can be edited.
+
+<Steps>
+<Step>
+### Change the cells
+
+Click a cell (**Edit \{column\}**) and enter the new value. Change as many rows as you need.
+</Step>
+<Step>
+### Save or discard
+
+The bar at the bottom shows "\{n\} rows have unsaved changes". Press **Save changes** to write them, or **Discard changes** to drop them. When the save succeeds you see "Row updated." or "Rows updated.".
+</Step>
+</Steps>
+
+## Run an action on selected rows
+
+An SQL list can offer actions that run on the rows you select. Depending on the list, you select one row or several.
+
+<Steps>
+<Step>
+### Select rows
+
+Tick the rows. The bar at the bottom shows "\{n\} rows selected" and the actions.
+</Step>
+<Step>
+### Run the action
+
+Press the action. You see "Running action…" and then a summary: "\{success\} succeeded · \{failed\} failed · \{skipped\} skipped".
+</Step>
+</Steps>
+
+An action does one of three things:
+
+| Action type | What it does |
 | --- | --- |
-| A list for viewing | you look at the rows and usually move from them to a record |
-| A list with editing | you additionally correct values directly in the table and save |
+| **Run a manual rule** | Starts a rule with the selected rows. The rule runs as trusted automation, so it can do things your own permissions would not allow. |
+| **Run a custom script** | Runs a script in your browser. |
+| **Open a link** | Opens an address built from the row's values. The default link appears as an eye icon next to the row menu. |
 
-If cells can be clicked and changed, the list is editable. If not, it is for viewing only and changes are made on the individual records' forms.
+An action runs either **Once for whole selection** or **For each row separately**, as the list sets it, on up to 100 rows. If a selected row is no longer available, nothing runs and you see "A selected record is no longer available. Refresh the list and try again.".
 
-## Action buttons
+Record lists offer the same rule, script and link actions in their row menu and on selected rows; see [Record list](/docs/en/opero/04-listy-rekordow/lista-rekordow#row-menu-and-row-actions).
 
-Below the list or next to the selected rows there may be buttons that **do something on the selection**: send reminders, mark items, start a flow. Depending on the setting, the action works on all selected rows at once or on each in turn.
+## Set it up
 
-Before you click, make sure you have the right rows selected. Some actions change data or send something.
+An administrator builds SQL lists in **Manage** → **Configuration** → **Interface** → **SQL lists** (`/manage/<orgId>/sql-lists`, module `queries`, permissions `org.sqlLists.*`) on top of a saved query from **Manage** → **Configuration** → **Data** → **SQL queries**, and places the list on a page with an **SQL list** block. Only lists with the status **Active list** open. Because the list has no access of its own, restrict the page's audience when the rows are sensitive.
 
-> **Example.** On the overdue invoice list you select several items and click Send reminder. The system sends a notice to each indicated contractor, and you do not open each invoice separately.
+## Related
 
-## Source of the data and scope of visibility
-
-A list shows the result of a prepared query, so you see exactly the rows that meet the set condition, and only within your permissions and the company you are working in. After switching the company, the same list will show different data.
-
-If you expect a row that is not there, it is usually not a fault, but the list's definition: the row does not meet the condition or lies outside your access scope.
+- [Record list](/docs/en/opero/04-listy-rekordow/lista-rekordow)
+- [Filtering and sorting](/docs/en/opero/04-listy-rekordow/wyszukiwanie-i-filtrowanie)
+- [Custom pages](/docs/en/opero/03-poruszanie-sie-po-systemie/strony-wlasne)
+- [Rules: introduction](/docs/en/opero/07-automatyzacja/reguly-wprowadzenie)
+- [Scripts and code](/docs/en/opero/07-automatyzacja/skrypty-wlasne)

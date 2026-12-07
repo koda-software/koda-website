@@ -1,35 +1,75 @@
 ---
 title: "Komentarze i wzmianki"
-description: "Komentarze pozwalają rozmawiać o rekordzie w miejscu, którego dotyczą. Wzmianka oznaczeniem @ wzywa konkretną osobę, a rozmowa zostaje przy sprawie na zawsze."
+description: "Komentuj rekord w zakładce Komentarze i oznaczaj osoby albo role firmowe znakiem @, żeby je powiadomić."
 ---
 
-## Rozmowa przy rekordzie
+Komentarze to rozmowa o rekordzie, prowadzona przy samym rekordzie. Wzmianka ze znakiem `@` powiadamia osobę albo wszystkich, którzy mają daną rolę firmową. Ta strona pokazuje, jak pisać komentarze, oznaczać osoby, edytować i usuwać komentarze.
 
-Komentarz to notatka albo wiadomość dopięta wprost do rekordu: do zgłoszenia, umowy, projektu. Zamiast pisać o sprawie mailem albo na czacie, gdzie treść ginie, piszesz **przy samej sprawie**. Dzięki temu każdy, kto otworzy rekord, widzi całą jego historię rozmowy w jednym miejscu.
+![Zakładka Komentarze: pole komentarza na górze i najnowsze komentarze jako pierwsze, dwa z nich ze wzmiankami](/docs/_assets/opero/05-rekordy/comments-tab.pl.webp)
 
-Komentarze mają stałe miejsce: **zakładkę Komentarze w panelu bocznym** formularza. Są uporządkowane w czasie: najnowsze dołączają do wątku, a starsze zostają, więc widać, co i kiedy ustalono.
+## Gdzie to znaleźć [#where-to-find-it]
 
-## Wzmianka wzywa konkretną osobę
+- Strona rekordu → panel boczny → zakładka **Komentarze**. Zakładka pokazuje liczbę komentarzy, na przykład **Komentarze 3**.
+- Administrator może też umieścić w układzie formularza blok **Komentarze**; pokazuje on ten sam wątek wewnątrz formularza, na stronach podglądu i edycji.
+- Na stronie tworzenia zakładka jest nieaktywna: „Komentarze będą dostępne po utworzeniu rekordu.”
 
-Jeżeli chcesz, żeby konkretna osoba zobaczyła komentarz, **oznacz go wzmianką**, wpisując znak `@` i wybierając osobę. Oznaczona osoba dostanie powiadomienie i trafi prosto do tego rekordu. To różnica między „napisałem coś, może ktoś przeczyta" a „poprosiłem konkretną osobę o reakcję".
+Czytanie i pisanie komentarzy wymaga firmowych uprawnień do komentarzy (odczyt i tworzenie). Edycja i usuwanie wymagają uprawnień do aktualizacji i usuwania, a edytować i usuwać możesz tylko własne komentarze.
 
-- Wzmianka **powiadamia** oznaczoną osobę, o ile należy do tej firmy.
-- Oznaczyć możesz osobę albo rolę, więc wzywasz „opiekuna sprawy", a nie musisz wiedzieć, kto nim akurat jest.
-- Wzmianka nie nadaje dostępu. Jeżeli ktoś nie ma prawa widzieć rekordu, samo oznaczenie mu go nie otworzy.
+## Napisz komentarz [#write-a-comment]
 
-> **Przykład.** Kończysz wycenę i chcesz akceptacji przełożonego. W komentarzu piszesz „@Anna Nowak proszę o akceptację, kwota i zakres uzgodnione z klientem". Anna dostaje powiadomienie, wchodzi w rekord i widzi dokładnie to, o co prosisz.
+<Steps>
+<Step>
+Kliknij **Dodaj komentarz…** na górze zakładki.
+</Step>
+<Step>
+Wpisz tekst. Licznik pokazuje, ile znaków z limitu już wykorzystałeś. Żeby dodać link, użyj przycisku linku i wklej adres („Wklej adres linku”).
+</Step>
+<Step>
+Naciśnij **Skomentuj**. Komentarz pojawia się na górze wątku.
+</Step>
+</Steps>
 
-## Zastosowania komentarzy
+Wątek jest posortowany od najnowszych i odświeża się sam, gdy inni dodają komentarze. Dodanie komentarza trafia do [Historii zmian](/docs/pl/opero/05-rekordy/historia-zmian) rekordu jako **Dodano komentarz**.
 
-- **Ustalenia**: co uzgodniono, dlaczego podjęto taką decyzję.
-- **Prośby**: poproszenie kogoś o krok, z oznaczeniem wzmianką.
-- **Kontekst dla następnej osoby**: notatka, która oszczędzi pytań, gdy sprawę przejmie ktoś inny.
+## Oznacz osobę albo rolę [#mention-a-person-or-a-role]
 
-## Praktyki niezalecane w komentarzach
+Wpisz `@` w komentarzu. Opero pokazuje „Zacznij pisać, aby wyszukać osoby i role”; pisz dalej i wybierz z listy. Gdy nic nie pasuje, widzisz „Brak pasujących osób i ról.”
 
-- **Nie trzymaj w komentarzu danych, które są polem.** Termin, kwota, status należą do pól rekordu, bo tam się je filtruje i liczy. Komentarz to rozmowa, nie miejsce na dane.
-- **Nie licz na to, że komentarz zastąpi zadanie.** Jeżeli coś ma się wydarzyć w procesie, wzmianka przypomni, ale to zadanie w procesie pilnuje, że krok zostanie wykonany.
+| Oznaczasz | Kto dostaje powiadomienie |
+| --- | --- |
+| Osobę | Tę osobę, jeśli jest członkiem tej firmy. |
+| Rolę firmową | Każdego członka tej firmy, który ma tę rolę. |
 
-## Trwałość
+- Nigdy nie dostajesz powiadomienia o własnej wzmiance.
+- Edycja komentarza nie powiadamia ponownie tych samych osób.
+- Wzmianka nie daje dostępu: osoba, która nie widzi rekordu, nadal nie może go otworzyć.
 
-Komentarze zostają przy rekordzie na stałe i są częścią jego historii. Pisz więc tak, żeby notatka była zrozumiała także za pół roku dla kogoś, kto nie brał udziału w rozmowie.
+Powiadomienia trafiają do dzwonka na górnym pasku. Wzmianki działają też w polach tekstu sformatowanego; zobacz [Pola tekstu sformatowanego](/docs/pl/opero/05-rekordy/pola-tekstu-sformatowanego).
+
+## Reakcje, link, edycja i usuwanie [#react-link-edit-and-delete]
+
+| Czynność | Jak |
+| --- | --- |
+| Reakcja | Naciśnij jedno z emoji pod komentarzem albo **Dodaj reakcję**, aby wybrać inne. |
+| Udostępnienie komentarza | **Kopiuj link do komentarza** kopiuje link, który otwiera rekord na tym komentarzu. |
+| Edycja własnego komentarza | **Edytuj** pod twoim komentarzem. Edytowany komentarz ma oznaczenie **edytowano**. |
+| Usunięcie własnego komentarza | **Usuń** pod twoim komentarzem, potem potwierdź „Usunąć komentarz?”: „To trwale usunie ten komentarz.” |
+
+## Dobre praktyki [#good-practice]
+
+- Daty, kwoty i statusy trzymaj w polach rekordu, gdzie można je filtrować i liczyć. Komentarze służą do ustaleń, pytań i kontekstu.
+- Komentarz nie przesuwa pracy do przodu. Gdy ktoś ma coś zrobić, proces daje mu zadanie; zobacz [Moje zadania](/docs/pl/opero/06-procesy-i-zadania/moje-zadania).
+
+## Dla administratorów [#for-administrators]
+
+Uprawnienia do komentarzy są częścią ról firmowych: **Zarządzanie** → **Organizacja** → **Role**. Zobacz [Role i uprawnienia](/docs/pl/opero/11-konto-i-dostep/role-i-uprawnienia). Sposób dostarczania powiadomień ustawia się w **Zarządzanie** → **Moduły** → **Dostarczanie powiadomień**.
+
+## Powiązane [#related]
+
+- [Panel boczny](/docs/pl/opero/05-rekordy/panel-boczny)
+- [Historia zmian rekordu](/docs/pl/opero/05-rekordy/historia-zmian)
+- [Pola tekstu sformatowanego](/docs/pl/opero/05-rekordy/pola-tekstu-sformatowanego)
+- [Moje zadania](/docs/pl/opero/06-procesy-i-zadania/moje-zadania)
+- [Powiadomienia](/docs/pl/opero/07-automatyzacja/powiadomienia-z-regul)
+- [Codzienny rytm pracy](/docs/pl/opero/02-pierwsze-kroki/codzienny-rytm-pracy)
+- [Role i uprawnienia](/docs/pl/opero/11-konto-i-dostep/role-i-uprawnienia)

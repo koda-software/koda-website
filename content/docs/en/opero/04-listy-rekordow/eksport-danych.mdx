@@ -1,24 +1,66 @@
 ---
 title: "Exporting data"
-description: "Każda lista w systemie pozwala wyprowadzić dane do Excela. Eksport obejmuje dokładnie to, co pozostało po filtrach, i tylko w granicach posiadanego dostępu."
+description: "Where Opero exports data: reports to Excel or CSV, helpdesk tickets, and the service catalog as JSON; record lists have no export."
 ---
 
-## Uses of export
+Opero exports data from a few specific places: report blocks, helpdesk reports, the service catalog and, for administrators, dictionaries. Record lists and SQL lists have no export. This page lists each place and what it exports.
 
-Sometimes you need data outside the system: to recompute in a spreadsheet, to send to someone who does not work in Opero, or for a summary combined with other sources.
+## Where you can export
 
-**Export to Excel is available on every list in the system**, regardless of whether it is a record list, a custom list, or a report. You do not need to look for a separate tool or ask the administrator.
+| Place | Control | Formats | Who |
+| --- | --- | --- | --- |
+| A report block on a page | **Export** (download icon) on the report | Excel (.xlsx), CSV | Anyone who can see the report block. |
+| **Helpdesk reports** | **Export tickets** | Excel (.xlsx), CSV | Desk leads and people with `company.helpdeskTickets.readAll`. |
+| A service catalog list | **Export JSON** above the list | JSON | People who can update the catalog (`company.serviceCatalog.update`), when the list offers the action. |
+| A dictionary in **Manage** → **Configuration** → **Data** → **Dictionaries** | **Export** | The format you pick under **Format** | Administrators who can read dictionaries. |
 
-## Scope of the export
+[Record lists](/docs/en/opero/04-listy-rekordow/lista-rekordow) and [SQL lists](/docs/en/opero/04-listy-rekordow/listy-wlasne) have no export button. To get a list's data into a spreadsheet, use a report.
 
-- **You export what you see.** If you narrowed the list with a filter, the export will cover the narrowed result, not everything. This is convenient: first set the filter, then export exactly that slice.
-- **An export is a snapshot of now.** The file contains the data from the moment of export. Later changes in the system will not update in the downloaded file, so if the data is live, export again.
-- **Export does not change data in the system.** It is only a read into a file; it deletes and moves nothing.
+## Export a report
 
-> **Example.** You need a summary of contracts ending this quarter for the management. You filter the contract list by end date, export the narrowed result to a spreadsheet, and have a ready table to send, without retyping it by hand.
+<Steps>
+<Step>
+### Open the report
 
-## What to keep in mind
+Open the page that holds the report. Reports appear only as blocks on pages and record pages.
+</Step>
+<Step>
+### Set it up as you want it exported
 
-- **Export takes data out of the system.** A downloaded file is no longer subject to Opero's permissions, so treat it as carefully as the data it contains. Especially with personal or financial data, consider to whom and why you are sending it.
-- **You export within your access.** The file will contain what you see in the system anyway, no more.
-- **For a repeatable summary a report is better.** If you export the same thing every month and compute in a spreadsheet, tell the administrator. It can often be done once as a report you return to without exporting.
+Set filters, rows and columns in the report. The export uses what the report shows at that moment.
+</Step>
+<Step>
+### Export
+
+Press **Export** (the download icon in the report's toolbar) and pick one of:
+
+- **Aggregated (as shown)**: the table or chart data as you see it;
+- **Raw source rows**: the rows the report is built from, before grouping.
+
+Then choose **Excel (.xlsx)** or **CSV**. The file downloads.
+</Step>
+</Steps>
+
+![The Export menu of a report: Aggregated (as shown) and Raw source rows, each as Excel (.xlsx) or CSV](/docs/_assets/opero/04-listy-rekordow/report-export.en.webp)
+
+> **Example.** To get this month's contracts into a spreadsheet, open a report built on contracts, filter it to this month and choose **Export** → **Raw source rows** → **Excel (.xlsx)**.
+
+## Export helpdesk tickets
+
+Open **Helpdesk reports** (`/dashboard/<company>/modules/helpdesk/reports`) from the **Helpdesk reports** button in the agent workspace, set the period and filters, then press **Export tickets** and choose **Excel (.xlsx)** or **CSV**. The page opens only for desk leads and people with `company.helpdeskTickets.readAll`.
+
+## Export the service catalog
+
+On a service catalog list, press **Export JSON** above the list. It exports the whole catalog and ignores the list's filters. **Import JSON** loads a catalog file. See [Service catalog](/docs/en/opero/09-moduly-gotowe/katalog-uslug).
+
+## Set it up
+
+- **Reports.** An administrator builds a report in **Manage** → **Configuration** → **Output** → **Reports** (`/manage/<orgId>/reports`, module `reporting`) and places it on a page with a Report block.
+- **Service catalog.** **Export JSON** is a built-in action of the catalog list, turned on in **Manage** → **Configuration** → **Interface** → **Lists** → the list → **Actions**.
+
+## Related
+
+- [Reports in Opero](/docs/en/opero/08-raporty-i-dokumenty/raporty-wprowadzenie)
+- [Report filters and parameters](/docs/en/opero/08-raporty-i-dokumenty/filtry-i-parametry-raportu)
+- [Service catalog](/docs/en/opero/09-moduly-gotowe/katalog-uslug)
+- [Record list](/docs/en/opero/04-listy-rekordow/lista-rekordow)

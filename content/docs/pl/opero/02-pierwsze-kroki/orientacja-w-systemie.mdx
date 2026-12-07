@@ -1,63 +1,96 @@
 ---
-title: "Orientacja w systemie"
-description: "Z czego składa się ekran Opero, czym różni się lista od formularza rekordu, jak działa nawigacja i wyszukiwanie oraz gdzie szukać rzeczy, których nie ma w menu."
+title: "Ekran pulpitu"
+description: "Części ekranu pulpitu Opero: pasek administracyjny, pasek boczny i przełącznik firm, wyszukiwanie, powiadomienia, menu użytkownika i strona startowa."
 ---
 
-## Trzy poziomy, na których pracujesz
+Każdy ekran pulpitu firmy (`/dashboard/<firma>/...`) ma tę samą ramę: pasek boczny po lewej, górny pasek z wyszukiwaniem, powiadomieniami i Twoim awatarem, a u administratorów także pasek administracyjny nad wszystkim. Ta strona nazywa każdą część i pokazuje, gdzie są rekordy, listy i strony.
 
-Cały system, niezależnie od tego, jak rozbudowana jest instancja, sprowadza się do trzech poziomów. Gdy je rozpoznasz, przestaje mieć znaczenie, czy patrzysz na umowy, zgłoszenia czy faktury.
+![Ekran pulpitu: pasek boczny z przełącznikiem firm i menu organizacji, górny pasek i domyślny pulpit](/docs/_assets/opero/02-pierwsze-kroki/workspace-screen.pl.webp)
 
-| Poziom | Co widzisz | Do czego służy |
-| --- | --- | --- |
-| Menu | obszary pracy | wejście do list i ekranów |
-| Lista | wiele rekordów naraz | szukanie, przeglądanie, porównywanie |
-| Formularz | jeden rekord | praca nad konkretną sprawą |
+## Pasek boczny [#the-sidebar]
 
-Droga jest zawsze ta sama: **z menu na listę, z listy na formularz**. Powrót działa tak samo, więc gdy się zgubisz, wróć na listę i zacznij od nowa.
+Pasek boczny pokazuje od góry:
 
-## Menu porządkuje, ale nie zawiera wszystkiego
+- **Logo.** Prowadzi na stronę startową bieżącej firmy.
+- **Przełącznik firm**, tylko gdy masz dostęp do więcej niż jednej firmy. Kliknij go („Zmień firmę (bieżąca: …)”), aby zobaczyć swoje firmy pogrupowane według organizacji, z grupą **Ostatnia** na górze, i wpisz nazwę w polu **Znajdź firmę…**, aby zawęzić listę. Zobacz [Praca w wielu firmach](/docs/pl/opero/11-konto-i-dostep/wielofirmowosc).
+- **Nawigacja.** Jest jedną z dwóch rzeczy:
 
-Menu to spis wejść do najczęściej używanych obszarów, a nie mapa całego systemu. Część rzeczy celowo w nim nie występuje, bo sięga się do nich z poziomu rekordu, a nie z osobnej listy.
+| Twoja organizacja ma | Pasek boczny pokazuje |
+| --- | --- |
+| Menu przypisane do Ciebie | Menu organizacji: strony, wbudowane elementy takie jak **Moje zadania**, łącza internetowe i foldery, pod nazwami nadanymi przez administratora. Zobacz [Menu własne](/docs/pl/opero/03-poruszanie-sie-po-systemie/menu-wlasne). |
+| Brak menu dla Ciebie | Wbudowaną nawigację: **Pulpit**, a pod **Praca** pozycję **Moja praca** i grupę dla każdego dostępnego modułu. Moduł niedostępny w Twojej firmie ma kłódkę i otwiera okno z wyjaśnieniem. |
 
-Typowy przykład: pozycje dokumentu. Nie szukaj ich w menu, bo żyją **wewnątrz** dokumentu, do którego należą.
+Nigdy nie widzisz obu naraz. **Zwiń nawigację** po lewej stronie górnego paska zwęża pasek boczny do ikon; **Rozwiń nawigację** go przywraca. Na telefonie pasek boczny jest schowany pod **Otwórz nawigację**.
 
-> **Brak pozycji w menu nie znaczy, że czegoś nie ma.** Zanim uznasz, że obszaru nie ma, sprawdź, czy nie otwiera się go z poziomu innego rekordu. A jeżeli faktycznie go nie ma, to zwykle kwestia uprawnień albo firmy, a nie brak funkcji.
+## Gdzie są rekordy, listy i strony [#where-records-lists-and-pages-are]
 
-## Lista: miejsce, w którym spędzasz najwięcej czasu
+- **Strony.** Większość pozycji menu otwiera stronę (`/dashboard/<firma>/pages/<strona>`). Stronę buduje administrator z bloków: list rekordów, raportów, liczników, formularzy, zadań i innych. Zobacz [Strony własne](/docs/pl/opero/03-poruszanie-sie-po-systemie/strony-wlasne).
+- **Listy.** Lista rekordów to blok na stronie, a nie osobna pozycja menu. Na liście filtrujesz, sortujesz i przełączasz widoki Lista, Podgląd, Tablica i Kalendarz. Zobacz [Lista rekordów](/docs/pl/opero/04-listy-rekordow/lista-rekordow).
+- **Rekordy.** Rekord otwierasz z wiersza listy, z wyszukiwania, z powiadomienia albo z zadania. Strona rekordu zawiera pola; jej panel boczny ma zakładki **Ogólne**, **Pliki** i **Komentarze**; menu **⋯** zawiera **Historię zmian** i **Historię procesu**. Zobacz [Strona rekordu](/docs/pl/opero/05-rekordy/formularz-rekordu) i [Panel boczny](/docs/pl/opero/05-rekordy/panel-boczny).
 
-Lista to nie jest tylko spis. To narzędzie do szukania i zawężania.
+Niektóre rzeczy są wewnątrz rekordu, a nie w menu, na przykład pozycje dokumentu.
 
-- **Kolumny** pokazują wybrane pola rekordów. Ich zestaw dobrał administrator tak, żeby dało się rozpoznać rekord bez wchodzenia do środka.
-- **Filtry** zawężają widok do wybranego zakresu. Filtr niczego nie kasuje, tylko chowa resztę.
-- **Sortowanie** ustawia kolejność. Przydaje się szczególnie przy datach i terminach.
+## Wyszukiwanie [#search]
 
-> **Przykład.** Szukasz umowy, której numeru nie pamiętasz, ale wiesz, że dotyczy klienta z Gdańska i jest z tego roku. Zamiast przewijać całą listę, zawęź filtrem po kliencie i dacie. To dwa kliknięcia zamiast pięciu minut przewijania.
+Wyszukiwanie jest na górnym pasku: **Szukaj…** albo skrót Ctrl+K (⌘K na Macu). Wpisz co najmniej 2 znaki. Wyszukiwanie dopasowuje początki słów i toleruje literówki. Przeszukuje rekordy Twoich obiektów, kontrahentów, członków, słowniki, zgłoszenia helpdesk i, z klientem e-mail, wiadomości e-mail, w bieżącej firmie i tylko wśród tego, co możesz zobaczyć.
 
-## Formularz rekordu: wszystko o jednej sprawie
+![Wyniki wyszukiwania „budmax”: kontrahent i faktura kosztowa, na dole Zobacz wszystkie wyniki](/docs/_assets/opero/02-pierwsze-kroki/global-search.pl.webp)
 
-Formularz zbiera w jednym miejscu dane, powiązania, załączniki, komentarze i historię. To dlatego przy pytaniu „co się dzieje z tą sprawą" odpowiedź jest na formularzu, a nie w czyjejś skrzynce pocztowej.
+Każdy wynik pokazuje swój typ: nazwę obiektu dla rekordów (na przykład „Faktura kosztowa”) albo **Kontrahent**, **Członek**, **Słownik**, **Zgłoszenie**. **Zobacz wszystkie wyniki dla „…”** otwiera stronę wyszukiwania ze wszystkimi wynikami, strona po stronie.
 
-Warto zapamiętać cztery elementy formularza, bo wracają na każdym rodzaju rekordu.
+Wyszukiwanie znajduje rekordy po tytule, polach i powiązanym tekście, takim jak nazwa kontrahenta, adresy, kontakty i identyfikatory zewnętrzne.
 
-1. **Pola** z danymi sprawy.
-2. **Powiązania** z innymi rekordami, na przykład dokument przypięty do klienta.
-3. **Załączniki i komentarze**, czyli materiały i ustalenia zespołu.
-4. **Historia**, czyli kto i kiedy co zmienił.
+## Powiadomienia [#notifications]
 
-Część pól bywa niedostępna do edycji. Nie zawsze oznacza to brak uprawnień: rekord może być na etapie, na którym danych już się nie zmienia.
+Dzwonek na górnym pasku pokazuje liczbę nieprzeczytanych powiadomień. Otwórz go, aby je przeczytać, użyć **Oznacz wszystkie jako przeczytane** albo przejść do **Ustawień powiadomień** lub **Zobacz wszystkie powiadomienia** (`/dashboard/<firma>/notifications`, z zakładkami **Skrzynka** i **Archiwum**). Powiadomienie oznaczone **Wymaga potwierdzenia** czeka, aż klikniesz **Potwierdź**.
 
-## Wyszukiwanie, gdy nie wiesz, gdzie szukać
+## Menu użytkownika [#the-user-menu]
 
-Gdy nie masz pewności, w której liście coś jest, użyj wyszukiwania zamiast przeglądać po menu. Trzy zasady, które zwiększają szansę trafienia.
+Kliknij swój awatar („Otwórz menu użytkownika”) w prawym górnym rogu:
 
-- **Szukaj po numerze**, jeżeli go masz. To najpewniejszy sposób.
-- **Szukaj po fragmencie nazwy**, nie po całym zdaniu.
-- **Pamiętaj o firmie.** Wyszukiwanie działa w firmie, w której właśnie jesteś.
+| Pozycja | Co robi |
+| --- | --- |
+| **Zalogowany jako** | Pokazuje, na kogo jesteś zalogowany. |
+| **Konto** | Twoje konto: imię i nazwisko, język, strefa czasowa, bezpieczeństwo, powiadomienia. Zobacz [Konto użytkownika i profil](/docs/pl/opero/11-konto-i-dostep/uzytkownicy-i-konta). |
+| **Ustawienia firmy** | Ustawienia bieżącej firmy, na przykład tokeny API firmy. |
+| **Otwórz portal** | Otwiera portal; tylko dla członków portalu. |
+| **Jasny**, **Ciemny**, **Systemowy** | Motyw kolorystyczny. |
+| **Co nowego** | Ostatnie zmiany w Opero. |
+| **Dokumentacja** | Otwiera tę dokumentację. |
+| **Zgłoś błąd** | Wysyła zgłoszenie błędu (także Ctrl+Shift+B, ⌘⇧B na Macu); widoczne tylko, gdy Twoja instalacja przyjmuje zgłoszenia. Zobacz [Zgłaszanie problemów](/docs/pl/opero/11-konto-i-dostep/diagnostyka-i-zgloszenia). |
+| **Wyloguj się** | Wylogowuje Cię. |
 
-## Różnice w wyglądzie ekranu
+## Strona startowa [#the-home-page]
 
-To normalne i ma trzy możliwe przyczyny: inna rola, inna firma albo inny zestaw modułów włączonych w firmie. System pokazuje każdemu to, do czego ma dostęp, więc dwa ekrany tej samej instancji mogą się różnić.
+`/dashboard` otwiera pozycję, którą Twoje menu oznacza jako **Strona startowa**. Bez niej widzisz wbudowany **Pulpit**:
 
-## Powiązane
+- **Moja praca** z 5 najnowszymi otwartymi zadaniami i linkiem **Pokaż wszystkie**, albo „Nie masz przypisanych zadań.”, gdy ich nie ma;
+- **Praca** z kafelkiem dla każdego dostępnego modułu i jego głównych ekranów.
 
-Pierwsze kroki opisują pierwszy dzień pracy. Lista rekordów opisuje listy i ich możliwości. Formularz rekordu opisuje układ pojedynczego rekordu. Wyszukiwanie i filtrowanie opisuje zawężanie wyników. Praca w wielu firmach opisuje kontekst firmy.
+Osoby z uprawnieniem `org.settings.read` widzą też komunikat „To jest domyślny pulpit. Wskaż stronę startową w konfiguracji menu.” z linkiem **Skonfiguruj menu**.
+
+## Pasek administracyjny [#the-admin-bar]
+
+Osoby, które mogą otwierać Zarządzanie, widzą ciemny pasek na samej górze ekranu. Jego lewa część, **Przełącz obszar**, przenosi między **Pulpitem** (praca w firmie) a **Zarządzaniem** (konfiguracja); administratorzy systemu widzą też **Backoffice**. Obok są menu Zarządzania **Organizacja**, **Konfiguracja**, **Moduły**, **Integracje** i **Monitorowanie**, więc ekran konfiguracji otworzysz z dowolnego miejsca.
+
+![Pasek administracyjny z otwartym menu Konfiguracja: Dane, Logika, Interfejs oraz Dokumenty i raporty](/docs/_assets/opero/02-pierwsze-kroki/admin-bar-configuration.pl.webp)
+
+Na niektórych ekranach pasek administracyjny ma też skróty do konfiguracji tego, co oglądasz, na przykład **Edytuj tę stronę** na stronie; kolejne są pod **Więcej skrótów dla tej strony**.
+
+## Dlaczego Twój ekran różni się od ekranu kolegi [#why-your-screen-differs-from-a-colleagues]
+
+O tym, co widzisz, decydują Twoja rola, bieżąca firma i przypisane do Ciebie menu. Pole, którego nie możesz zmienić, może też blokować etap procesu: rekord otwiera się wtedy tylko do odczytu z komunikatem.
+
+Administrator ustawia menu i stronę startową w **Zarządzanie** → **Konfiguracja** → **Interfejs** → **Menu**, strony w **Zarządzanie** → **Konfiguracja** → **Interfejs** → **Strony**, a moduły dostępne w firmie w **Zarządzanie** → **Organizacja** → **Firmy** → firma → **Zasoby**.
+
+## Powiązane [#related]
+
+- [Pierwsze kroki w Opero](/docs/pl/opero/02-pierwsze-kroki/pierwsze-kroki)
+- [Menu własne](/docs/pl/opero/03-poruszanie-sie-po-systemie/menu-wlasne)
+- [Strony własne](/docs/pl/opero/03-poruszanie-sie-po-systemie/strony-wlasne)
+- [Lista rekordów](/docs/pl/opero/04-listy-rekordow/lista-rekordow)
+- [Filtrowanie i sortowanie](/docs/pl/opero/04-listy-rekordow/wyszukiwanie-i-filtrowanie)
+- [Strona rekordu](/docs/pl/opero/05-rekordy/formularz-rekordu)
+- [Powiadomienia](/docs/pl/opero/07-automatyzacja/powiadomienia-z-regul)
+- [Praca w wielu firmach](/docs/pl/opero/11-konto-i-dostep/wielofirmowosc)
+- [Zgłaszanie problemów](/docs/pl/opero/11-konto-i-dostep/diagnostyka-i-zgloszenia)

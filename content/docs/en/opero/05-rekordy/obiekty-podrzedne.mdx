@@ -1,30 +1,73 @@
 ---
-title: "Subordinate tables"
-description: "Tabela podrzędna to lista wierszy wewnątrz jednego rekordu: pozycje oferty, etapy trasy, składniki wniosku. Wypełnia się ją razem z rekordem, który ją zawiera."
+title: "Subordinate objects"
+description: "Subordinate objects hold rows that belong to one record, such as offer items, edited and saved together with it."
 ---
 
-## What a subordinate table is for
+A subordinate object holds rows that belong to one record: the items of an offer, the stops of a trip, the lines of a contract. The rows appear as a table on the parent record's form, and you edit and save them together with the record. This page shows how to work with that table.
 
-Some information does not fit in one field, because it has many rows. An offer has line items, a trip has route points, a cost request has a list of expenses. In Opero such data is held by a **subordinate table**: a list of rows visible on the record form, belonging solely to it.
+## Where to find it
 
-A subordinate table has no list of its own in the menu and you cannot open it separately. It exists together with the record it sits in, and is deleted together with it.
+The table is on the parent record's form, where the form layout places it: `/dashboard/<company>/custom/<module>/<object>/<recordId>`. A subordinate object has no list or page of its own.
 
-> **Example.** On an offer form there is an Items table with the columns name, quantity, price, and value. You add rows directly on the offer form, and the sum of values goes to a field on the offer itself.
+![The line items table of a contract, with the Create button under it](/docs/_assets/opero/05-rekordy/subordinate-table.en.webp)
 
-## How to use it
+## Add and edit rows
 
-- Rows are added and edited **on the parent record's form**, usually with an add-row button below the table.
-- Saving the record also saves its rows.
-- The order of the columns and which of them are required are set by the administrator.
-- Summary values, for example the sum of items, are usually computed automatically and visible outside the table, on the record form.
+<Steps>
+<Step>
+Open the parent record in Edit.
+</Step>
+<Step>
+Add a row with **Create** under the table. If the form allows it, you can type in a new row directly in the table; otherwise a row form opens.
+</Step>
+<Step>
+Edit a value in its cell, or open the row's **Actions** menu. Confirm changes made in a row form with **Apply row changes**.
+</Step>
+<Step>
+Press **Save changes** on the parent record. Rows are saved together with it. A row you delete is removed when you save the parent.
+</Step>
+</Steps>
 
-## Differences from a regular object
+**Load all rows to reorder** loads every row so you can drag them into a new order. One save can include up to a limited number of changes of each kind; Opero tells you the limit if you reach it.
 
-| Subordinate | Regular object |
+## Totals
+
+Opero does not add up rows by itself. A total on the parent record, for example the value of all items, comes from a form script or a rule; see [Numbers and computed fields](/docs/en/opero/05-rekordy/pola-wyliczane).
+
+## Subordinate object or a separate object
+
+| Subordinate object | Regular object |
 | --- | --- |
-| exists only inside the parent record | has its own list in the menu |
-| edited together with the parent record | edited as a separate record |
-| has no process or permissions of its own | may have a process, permissions, and history |
-| good for items, components, calculation rows | good for things that live their own life |
+| Rows exist only inside one parent record. | Records exist on their own and can be linked to many records. |
+| Edited and saved with the parent. | Edited as separate records. |
+| No forms, rules, workflows or portal access of its own. Who sees the rows follows the parent record. | Can have its own forms, workflow, rules and permissions. |
+| Up to 3 levels: rows can have rows of their own. | |
 
-If something that is a table row today starts to require its own flow, deadline, or responsible person, report it to the administrator. It is a signal that it should be a separate record.
+If table rows start to need their own deadline, person responsible or workflow, they should be a separate object linked with a relation field; see [Relation fields](/docs/en/opero/05-rekordy/pola-referencyjne).
+
+## For administrators
+
+<Steps>
+<Step>
+In **Manage** → **Configuration** → **Data** → **Custom Modules** → module, press **Create object** and choose the object kind **Subordinate** ("Rows that belong to a record of another object."). The kind can be chosen only when the object is created.
+</Step>
+<Step>
+Add the row fields. Rich text is not available on rows, and row fields cannot use **Speed up lists and filters**.
+</Step>
+<Step>
+On the parent object, **Add field** → **Subordinate object**: pick the module and the subordinate object, then **Publish**.
+</Step>
+<Step>
+Place the field in the parent's form. In the form layout editor set **Allow inline row creation**, **Default columns**, **Create row form** and **Edit row form**.
+</Step>
+</Steps>
+
+With the Accounting module, the field type **Lines** gives accounting line items.
+
+## Related
+
+- [Related records](/docs/en/opero/05-rekordy/powiazane-rekordy)
+- [Relation fields](/docs/en/opero/05-rekordy/pola-referencyjne)
+- [Numbers and computed fields](/docs/en/opero/05-rekordy/pola-wyliczane)
+- [Custom objects](/docs/en/opero/04-listy-rekordow/obiekty-wlasne)
+- [Form layout](/docs/en/opero/05-rekordy/uklady-formularzy)

@@ -1,33 +1,88 @@
 ---
-title: "Listy własne"
-description: "Lista własna to gotowe zestawienie danych zebrane na jednym ekranie. Czasem tylko do przeglądania, czasem z możliwością edycji w miejscu i z przyciskami czynności."
+title: "Listy SQL"
+description: "Lista SQL pokazuje na stronie wiersze zapisanego zapytania; niektóre pozwalają edytować komórki i zapisać zmiany oraz uruchamiać akcje na zaznaczonych wierszach."
 ---
 
-## Definicja listy własnej
+Lista SQL to tabela, która pokazuje wiersze zapisanego zapytania SQL. W odróżnieniu od [listy rekordów](/docs/pl/opero/04-listy-rekordow/lista-rekordow), która pokazuje rekordy jednego źródła, lista SQL może łączyć dane z kilku miejsc, a edytowalna lista SQL pozwala zmieniać wartości w tabeli. Ta strona opisuje, jak z niej korzystać.
 
-Lista własna to **tabela z danymi przygotowana przez administratora**: zestawienie spraw do zrobienia, pozycji do rozliczenia, rekordów spełniających jakiś warunek. Bywa osobnym ekranem w menu albo elementem pulpitu.
+## Gdzie to znaleźć [#where-to-find-it]
 
-Nie jest tym samym co lista obiektu. Lista pokazuje wszystkie rekordy jednego rodzaju z pełnym filtrowaniem, a lista własna pokazuje **konkretnie dobrany zestaw**, często złożony z danych z kilku miejsc, ustawiony pod jedno zadanie.
+Lista SQL to blok **Lista SQL** na stronie albo na stronie rekordu. Nie ma własnej pozycji menu ani adresu: otwórz stronę, na której się znajduje.
 
-## Dwa rodzaje list
+- Listę widzi każdy, kto może otworzyć stronę. Lista nie ma własnych ustawień dostępu.
+- To zapytanie decyduje, które wiersze widzisz. Lista SQL pokazuje dane innych firm tylko wtedy, gdy odczytuje je zapytanie, i zawęża wiersze do twojej firmy tylko wtedy, gdy robi to zapytanie.
+- Listy SQL wymagają modułu `queries`.
 
-| Rodzaj | Co możesz zrobić |
+## Listy i listy SQL [#lists-and-sql-lists]
+
+| | Lista rekordów | Lista SQL |
+| --- | --- | --- |
+| Wiersze | Rekordy jednego źródła | Wiersze zapisanego zapytania, które może łączyć kilka źródeł |
+| Widoki | Lista, podgląd, tablica, kalendarz | Tylko tabela |
+| Otwieranie rekordu | Wiersz otwiera swój rekord | Wiersze nie otwierają rekordów; może to zrobić akcja z linkiem |
+| Edycja w tabeli | Nie | Tylko w edytowalnej liście SQL |
+| Widoczne wiersze | Według twoich uprawnień do rekordów | To, co zwraca zapytanie |
+
+## Uruchamianie zapytania [#run-the-query]
+
+Niektóre listy SQL potrzebują wartości, zanim się wczytają, na przykład zakresu dat. Wypełnij pola nad tabelą i kliknij **Uruchom zapytanie**. Do tego czasu lista pokazuje komunikat „Uzupełnij wymagane parametry przed uruchomieniem zapytania.”.
+
+Wiersze wczytują się stronami: **Wczytaj następną stronę** i **Wczytaj poprzednią stronę** przechodzą między stronami, a lista pokazuje „Strona \{page\}” i „Wczytano \{n\} wierszy”. Filtry, sortowanie i grupowanie działają tak, jak opisuje strona [Filtrowanie i sortowanie](/docs/pl/opero/04-listy-rekordow/wyszukiwanie-i-filtrowanie), i możesz zapisywać układy.
+
+## Edycja wartości w tabeli [#edit-values-in-the-table]
+
+W edytowalnej liście SQL część komórek można edytować.
+
+<Steps>
+<Step>
+### Zmień komórki [#change-the-cells]
+
+Kliknij komórkę (**Edytuj \{column\}**) i wpisz nową wartość. Zmień tyle wierszy, ile potrzebujesz.
+</Step>
+<Step>
+### Zapisz albo odrzuć [#save-or-discard]
+
+Pasek na dole pokazuje „\{n\} wiersze mają niezapisane zmiany”. Kliknij **Zapisz zmiany**, aby je zapisać, albo **Odrzuć zmiany**, aby je porzucić. Po udanym zapisie widzisz „Wiersz został zaktualizowany.” albo „Wiersze zostały zaktualizowane.”.
+</Step>
+</Steps>
+
+## Akcja na zaznaczonych wierszach [#run-an-action-on-selected-rows]
+
+Lista SQL może oferować akcje uruchamiane na zaznaczonych wierszach. W zależności od ustawień listy zaznaczasz jeden wiersz albo kilka.
+
+<Steps>
+<Step>
+### Zaznacz wiersze [#select-rows]
+
+Zaznacz wiersze. Pasek na dole pokazuje „\{n\} wiersze zaznaczone” i akcje.
+</Step>
+<Step>
+### Uruchom akcję [#run-the-action]
+
+Kliknij akcję. Widzisz „Trwa wykonywanie akcji…”, a potem podsumowanie: „\{success\} udanych · \{failed\} nieudanych · \{skipped\} pominiętych”.
+</Step>
+</Steps>
+
+Akcja robi jedną z trzech rzeczy:
+
+| Rodzaj akcji | Co robi |
 | --- | --- |
-| Lista do przeglądania | oglądasz wiersze, zwykle przechodzisz z nich do rekordu |
-| Lista z edycją | dodatkowo poprawiasz wartości wprost w tabeli i zapisujesz |
+| **Uruchom regułę ręczną** | Uruchamia regułę z zaznaczonymi wierszami. Reguła działa jako zaufana automatyzacja, więc może wykonać działania wykraczające poza twoje własne uprawnienia. |
+| **Uruchom skrypt własny** | Uruchamia skrypt w twojej przeglądarce. |
+| **Otwórz odnośnik** | Otwiera adres zbudowany z wartości wiersza. Domyślny link pojawia się jako ikona oka obok menu wiersza. |
 
-Jeżeli komórki da się kliknąć i zmienić, lista jest edytowalna. Jeżeli nie, jest tylko do wglądu i zmiany robi się na formularzach poszczególnych rekordów.
+Akcja działa **Raz dla całego zaznaczenia** albo **Dla każdego wiersza osobno**, zależnie od ustawień listy, na maksymalnie 100 wierszach. Jeśli zaznaczony wiersz nie jest już dostępny, nic się nie wykonuje i widzisz „Zaznaczony rekord nie jest już dostępny. Odśwież listę i spróbuj ponownie.”.
 
-## Przyciski czynności
+Listy rekordów oferują te same akcje reguł, skryptów i linków w menu wiersza i na zaznaczonych wierszach; zobacz [Lista rekordów](/docs/pl/opero/04-listy-rekordow/lista-rekordow#row-menu-and-row-actions).
 
-Pod listą albo obok zaznaczonych wierszy bywają przyciski, które **wykonują coś na zaznaczeniu**: wysyłają przypomnienia, oznaczają pozycje, uruchamiają obieg. Zależnie od ustawienia czynność działa na wszystkich zaznaczonych wierszach naraz albo na każdym po kolei.
+## Konfiguracja [#set-it-up]
 
-Zanim klikniesz, upewnij się, że masz zaznaczone właściwe wiersze. Część czynności zmienia dane albo coś wysyła.
+Administrator tworzy listy SQL w **Zarządzanie** → **Konfiguracja** → **Interfejs** → **Listy SQL** (`/manage/<orgId>/sql-lists`, moduł `queries`, uprawnienia `org.sqlLists.*`) na podstawie zapisanego zapytania z **Zarządzanie** → **Konfiguracja** → **Dane** → **Zapytania SQL** i umieszcza listę na stronie blokiem **Lista SQL**. Otwierają się tylko listy ze statusem **Lista aktywna**. Lista nie ma własnego dostępu, więc gdy wiersze są poufne, ogranicz odbiorców strony.
 
-> **Przykład.** Na liście faktur po terminie zaznaczasz kilka pozycji i klikasz Wyślij przypomnienie. System wysyła monit do każdego wskazanego kontrahenta, a Ty nie otwierasz każdej faktury osobno.
+## Powiązane [#related]
 
-## Źródło danych i zakres widoczności
-
-Lista pokazuje wynik przygotowanego zapytania, więc widzisz dokładnie te wiersze, które spełniają ustalony warunek, i wyłącznie w zakresie swoich uprawnień oraz firmy, w której pracujesz. Po przełączeniu firmy ta sama lista pokaże inne dane.
-
-Jeżeli spodziewasz się wiersza, którego nie ma, to zwykle nie usterka, tylko definicja listy: wiersz nie spełnia warunku albo leży poza zakresem dostępu.
+- [Lista rekordów](/docs/pl/opero/04-listy-rekordow/lista-rekordow)
+- [Filtrowanie i sortowanie](/docs/pl/opero/04-listy-rekordow/wyszukiwanie-i-filtrowanie)
+- [Strony własne](/docs/pl/opero/03-poruszanie-sie-po-systemie/strony-wlasne)
+- [Reguły: wprowadzenie](/docs/pl/opero/07-automatyzacja/reguly-wprowadzenie)
+- [Skrypty i kod](/docs/pl/opero/07-automatyzacja/skrypty-wlasne)

@@ -1,38 +1,100 @@
 ---
-title: "Wyszukiwanie i filtrowanie"
-description: "Szybkie odnajdywanie rekordów na długiej liście: wyszukiwanie po treści i filtry po polach. Filtr zawęża, sortowanie porządkuje."
+title: "Filtrowanie i sortowanie"
+description: "Zawężaj listę filtrami i wierszem filtrów, sortuj po kolumnach i zapisz wynik jako układ; listy nie mają pola wyszukiwania."
 ---
 
-## Zastosowanie zawężania listy
+Listę zawężasz filtrami i porządkujesz według jej kolumn. Ta strona opisuje wiersz filtrów, przycisk **Filtruj**, menu nagłówka kolumny, sortowanie i grupowanie oraz to, jak zachować wynik jako układ.
 
-Lista potrafi mieć setki albo tysiące rekordów. Rzadko potrzebne są wszystkie naraz. Zwykle szukasz jednej sprawy albo wycinka, na przykład zgłoszeń jednego klienta albo umów kończących się w tym miesiącu. Do tego służą wyszukiwanie i filtry.
+## Gdzie to znaleźć [#where-to-find-it]
 
-Różnica jest prosta: **wyszukiwanie** znajduje po tym, co wpiszesz, a **filtr** zawęża listę po konkretnym polu.
+Na każdej [liście rekordów](/docs/pl/opero/04-listy-rekordow/lista-rekordow):
 
-## Wyszukiwanie po treści
+- ikona **Filtruj** na pasku narzędzi listy;
+- wiersz filtrów pod nagłówkami kolumn;
+- menu otwierane prawym przyciskiem na nagłówku kolumny.
 
-Wyszukiwanie działa jak lupa: wpisujesz fragment i lista pokazuje rekordy, które go zawierają, na przykład część nazwy klienta albo numeru sprawy. To najszybsza droga, gdy z grubsza wiesz, czego szukasz.
+Każdy użytkownik może filtrować, sortować i grupować, ale tylko po kolumnach, które oferuje lista.
 
-- Wpisz **fragment**, nie musisz znać całości. `Kowal` znajdzie `Kowalski` i `Kowalczyk`.
-- Wyszukiwanie patrzy w pola tekstowe rekordu, a nie w załączniki czy historię.
-- Jeżeli nic się nie pokazuje, sprawdź, czy przypadkiem nie masz włączonego filtra, który dodatkowo zawęża listę.
+Listy nie mają pola wyszukiwania. Aby znaleźć rekord po tekście w całej firmie, użyj wyszukiwania na górnym pasku; zobacz [Ekran pulpitu](/docs/pl/opero/02-pierwsze-kroki/orientacja-w-systemie).
 
-## Filtry po polach
+## Filtrowanie wierszem filtrów [#filter-with-the-filter-row]
 
-Filtr zawęża listę po wartości pola. Zamiast szukać po tekście, mówisz „pokaż tylko te, gdzie status to W toku" albo „gdzie data przyjęcia jest z tego tygodnia". Filtry:
+Wiersz pod nagłówkami ma jedno pole na każdą kolumnę. Wpisz albo wybierz wartość, a lista od razu się zawęzi. Kolumna tekstowa domyślnie dopasowuje warunkiem **Zawiera**, więc „szkol” znajdzie „Szkolenia dla wolontariuszy”. Wielkość liter nie ma znaczenia.
 
-- **łączą się**, więc możesz zawęzić po statusie i po dacie naraz, a lista pokaże rekordy spełniające wszystkie warunki,
-- **da się zdjąć**, więc wracasz do pełnej listy jednym ruchem,
-- **działają na tym, do czego masz dostęp**, więc filtr nie odsłoni rekordów, których i tak byś nie zobaczył.
+![Wiersz filtrów z wpisanym „szkol” pod kolumną Tytuł: lista pokazuje tylko pasujące umowy](/docs/_assets/opero/04-listy-rekordow/filter-row.pl.webp)
 
-> **Przykład.** Chcesz zobaczyć swoje otwarte zgłoszenia. Ustawiasz filtr Status = W toku i Opiekun = Ja. Lista schodzi z dwustu pozycji do sześciu, którymi faktycznie masz się zająć.
+Ikona po lewej stronie każdego pola (**Zmień operator filtra**) zmienia sposób dopasowania:
 
-## Sortowanie
+| Typ kolumny | Operatory |
+| --- | --- |
+| Tekst | **Zawiera**, **Równa się**, **Zaczyna się od**, **Kończy się na**, **Jest puste**, **Nie jest puste** |
+| Liczba, kwota | **Równa się**, **Większe niż**, **Większe lub równe**, **Mniejsze niż**, **Mniejsze lub równe**, **Pomiędzy** |
+| Data | **W dniu**, **Po**, **Przed**, **W dniu lub po**, **W dniu lub przed**, **Pomiędzy**, **Jest puste** |
+| Wybór, użytkownik, kontrahent | **Wybierz wartość** z listy opcji |
 
-Sortowanie nie zmienia tego, co jest na liście, tylko kolejność. Ustawiasz je zwykle klikając nagłówek kolumny: raz rosnąco, drugi raz malejąco. Najczęściej sortuje się po dacie, żeby mieć najnowsze na górze, albo po kwocie, żeby zobaczyć największe sprawy.
+Dla daty wybierz **Wybierz datę…**, aby podać konkretny dzień, albo **Użyj okresu**, aby wybrać okres przesuwający się razem z dniem dzisiejszym: **Jutro**, **Ostatnie 7 dni**, **Ostatnie 30 dni**, **Następne 7 dni**, **Następne 30 dni**, **Ten tydzień**, **Ten miesiąc**, **Poprzedni miesiąc**, **Następny miesiąc**, **Ten rok**, **Poprzedni rok**. Możesz też wpisać liczbę dni od dziś (na przykład `-14`) i nacisnąć Enter. Kolumnę lokalizacji można filtrować warunkiem **W promieniu**.
 
-Filtr i sortowanie działają razem: najpierw zawężasz listę filtrem, potem porządkujesz sortowaniem.
+Aby ukryć wiersz filtrów, wyłącz **Wiersz filtrów w nagłówku** w oknie **Wyświetlanie**.
 
-## Ograniczenia rozwiązania
+## Dodawanie filtra przyciskiem Filtruj [#add-a-filter-with-the-filter-button]
 
-Jeżeli codziennie ustawiasz ten sam zestaw filtrów, żeby dojść do tego samego wycinka danych, powiedz o tym administratorowi. Taki powtarzalny widok da się przygotować jako gotową listę, do której wchodzisz jednym kliknięciem, bez ustawiania filtrów za każdym razem.
+<Steps>
+<Step>
+### Wybierz kolumnę [#pick-the-column]
+
+Kliknij **Filtruj** na pasku narzędzi. W sekcji **Filtruj według** wybierz kolumnę.
+
+![Panel Filtruj z listą kolumn, po których można filtrować](/docs/_assets/opero/04-listy-rekordow/filter-picker.pl.webp)
+</Step>
+<Step>
+### Ustaw warunek i wartość [#set-the-condition-and-value]
+
+Wybierz **Warunek**, wpisz lub wybierz wartość i kliknij **Zastosuj**.
+</Step>
+</Steps>
+
+Każdy filtr pojawia się jako znacznik nad listą. Wszystkie znaczniki działają jednocześnie: wiersz musi spełnić każdy z nich. Jeden usuniesz przyciskiem × (**Usuń filtr \{name\}**), wszystkie przyciskiem **Wyczyść filtry**. Układ z listy może zawierać zagnieżdżony zestaw warunków; widać go jako **Filtr zaawansowany (\{count\} warunków)**.
+
+Możesz też kliknąć nagłówek prawym przyciskiem i wybrać **Filtruj po: \{name\}…**.
+
+> **Przykład.** Aby zobaczyć umowy zawierane w tym tygodniu, przefiltruj **Data zawarcia** przez **Użyj okresu** → **Ten tydzień**. Aby zawęzić listę do umów jednej osoby, wybierz tę osobę w kolumnie **Opiekun umowy**.
+
+## Sortowanie [#sort]
+
+Kliknij nagłówek kolumny, aby sortować: pierwsze kliknięcie sortuje rosnąco, drugie malejąco, trzecie usuwa sortowanie. Kliknięcie innego nagłówka z Shift dodaje go jako drugi poziom sortowania.
+
+Menu nagłówka oferuje to samo: **Sortuj rosnąco**, **Sortuj malejąco**, **Dodaj do sortowania** i **Usuń z sortowania**.
+
+## Menu nagłówka kolumny [#the-column-header-menu]
+
+Kliknij nagłówek kolumny prawym przyciskiem:
+
+![Menu nagłówka kolumny Kontrahent: sortowanie, grupowanie, filtr, przypięcie, wyświetlanie komórki i ukrywanie](/docs/_assets/opero/04-listy-rekordow/header-menu.pl.webp)
+
+| Pozycja | Do czego służy |
+| --- | --- |
+| **Sortuj rosnąco**, **Sortuj malejąco**, **Dodaj do sortowania** | Sortuje według tej kolumny. |
+| **Grupuj według \{name\}** | Grupuje wiersze według tej kolumny. |
+| **Filtruj po: \{name\}…** | Otwiera filtr dla tej kolumny. |
+| **Przypnij kolumnę** | Utrzymuje kolumnę na miejscu, po lewej albo po prawej, podczas przewijania. |
+| **Wyświetlanie komórki** | **Wielokropek**, **Zawijanie** albo **Pełna szerokość** dla długich wartości. |
+| **Ukryj kolumnę** | Ukrywa kolumnę. |
+| **Wstaw kolumnę…** | Pokazuje ukrytą kolumnę za tą kolumną. Pojawia się, gdy część kolumn jest ukryta. |
+
+## Grupowanie wierszy [#group-rows]
+
+Wybierz **Grupuj według \{name\}** w menu nagłówka albo kolumnę w polu **Grupowanie** w oknie **Wyświetlanie**. Pasek nad tabelą pokazuje **Grupowanie według** z nazwą kolumny; **Dodaj poziom grupowania** dodaje kolejny poziom, **Wyczyść grupowanie** usuwa wszystkie. Kolumna daty grupuje według okresu (**Rok**, **Kwartał**, **Miesiąc**, **Tydzień**, **Dzień**), a **Pokaż puste okresy** dodaje okresy bez wierszy.
+
+## Zachowanie wyniku [#keep-the-result]
+
+Filtry, sortowanie i grupowanie należą do otwartego układu. Gdy je zmienisz, zakładka oferuje **Zapisz zmiany w tym układzie** (twoje układy) i **Odrzuć zmiany**. **Odrzuć zmiany** wraca do zapisanego stanu układu, który może już zawierać filtry. Aby zachować widok na później, zapisz go jako nowy układ, przypnij go i ustaw jako domyślny; zobacz [Układy](/docs/pl/opero/04-listy-rekordow/widoki-listy#layouts).
+
+## Konfiguracja [#set-it-up]
+
+Kolumny listy decydują, po czym użytkownicy mogą filtrować, sortować i grupować. Administrator ustawia je w **Zarządzanie** → **Konfiguracja** → **Interfejs** → **Listy** → lista → **Kolumny listy**. W tym samym edytorze **Filtry warunkowe** zawężają listę dla wszystkich użytkowników bez pokazywania tego, a **Układy list** mogą mieć z góry ustawione filtry i sortowanie.
+
+## Powiązane [#related]
+
+- [Lista rekordów](/docs/pl/opero/04-listy-rekordow/lista-rekordow)
+- [Lista, podgląd, tablica i kalendarz](/docs/pl/opero/04-listy-rekordow/widoki-listy)
+- [Ekran pulpitu](/docs/pl/opero/02-pierwsze-kroki/orientacja-w-systemie)

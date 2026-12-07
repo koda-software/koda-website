@@ -1,32 +1,46 @@
 ---
-title: "Course history"
-description: "Każda sprawa prowadzona procesem zapisuje swój bieg: kto, kiedy i jakim przejściem ją przesunął. Dzięki temu da się odtworzyć decyzje bez pytania kogokolwiek."
+title: "Workflow history"
+description: "Workflow history shows each start, transition, reassignment and completion of a record's workflow, with stages, comments and times."
 ---
 
-## A matter remembers its course
+**Workflow history** shows how a record went through its workflow: when it started, which transitions moved it between which stages, with what comment, and when it finished. It opens over the record as a timeline next to the workflow's diagram.
 
-A matter run by a process records every step: which transition moved it, who did it, and when. This history is at the record, so at any moment you can see how the matter reached where it is, without reconstructing from memory and without asking coworkers.
+## Where to find it
 
-## Contents of the history
+On the record page or in the record dialog, open **⋯** (**More actions**) in the header and choose **Workflow history**. Everyone who can see the record can open it. There is nothing to set up.
 
-| Element | What it says |
+![The History timeline of a contract: start, transitions with comments, reassignments and the finish](/docs/_assets/opero/06-procesy-i-zadania/workflow-history.en.webp)
+
+## What the history shows
+
+The **History timeline** lists the events in order. Each event shows:
+
+| Part | What it shows |
 | --- | --- |
-| Transition | which move was made, for example Approve or Reject |
-| Person | who made the move |
-| Time | when it happened |
-| Comment | the justification, if the transition required one |
-| Stages | from which stage to which the matter moved |
+| Title | The transition's name, or one of the events below. |
+| Stages | The stage the record left and the stage it entered. |
+| **Comment** | The comment entered with the transition, when there was one. |
+| Time | The date and time of the event. |
 
-If someone acted as a substitute for an absent person, the history keeps both: who physically made the move and on whose behalf.
+| Event | When it is recorded |
+| --- | --- |
+| **Workflow started** | The workflow started on the record. |
+| **Transition done** | A transition moved the record. The title is the transition's name. |
+| **Assignee changed** | The task was reassigned. |
+| **Author changed** | The workflow's author was changed. |
+| **Workflow finished** | The record reached a final stage. |
+| **Workflow cancelled** | The workflow was cancelled. |
 
-## What it is for
+The diagram marks the path the record took through the stages. A record with no events yet shows **No workflow history yet**. Close the view with **Close workflow history**.
 
-- **Accounting for a decision.** You can see who approved and with what justification, so there is no dispute about whether something was approved.
-- **Finding a blockage.** You can see which stage a matter stood at the longest.
-- **Clearing up a mistake.** When a matter went the wrong way, the history shows where and by whom, so it is easier to fix.
+## What it does not show
 
-> **Example.** A client asks why an order was fulfilled despite the missing deposit. The history shows that the Fulfill transition was performed by a specific employee on a given day, with the comment "manager's approval by phone". The matter's course is established, not reconstructed from memory.
+- The timeline does not name the person who ran each transition. For who changed what, open **⋯** → **Changes history**; see [Record change history](/docs/en/opero/05-rekordy/historia-zmian).
+- It shows times, not how long the record spent at each stage.
+- Nobody can edit the history. A mistake is put right with another transition, which is recorded too.
 
-## What the history does not cover
+## Related
 
-The history is a record of facts and cannot be edited. This is deliberate: if it could be corrected, it would lose its evidentiary value. If a mistake occurred in a matter, it is fixed by a further transition, which also goes into the history, not by erasing the previous step.
+- [Record change history](/docs/en/opero/05-rekordy/historia-zmian)
+- [Workflows: introduction](/docs/en/opero/06-procesy-i-zadania/procesy-wprowadzenie)
+- [Assignments and approvals](/docs/en/opero/06-procesy-i-zadania/przypisania-i-akceptacje)

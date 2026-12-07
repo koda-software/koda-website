@@ -1,53 +1,79 @@
 ---
 title: "What Opero is"
-description: "Do czego służy Opero, czym różni się od arkusza i skrzynki pocztowej, z czego składa się system i dlaczego u każdej firmy wygląda trochę inaczej."
+description: "What Opero is for, how records, workflows, automation and pages fit together, and why every organization's Opero looks different."
 ---
+
+Opero is the place where a company runs its matters: contracts, tickets, projects, documents, clients. This page explains what the system is made of, the two areas you work in, and why screens differ between organizations.
 
 ## A system that runs the company's work
 
-Opero is the place where a company runs its matters: contracts, tickets, projects, documents, clients. Instead of keeping them in spreadsheets, folders, and mailboxes, they are kept **in one place, in a fixed form, and with a recorded course**.
+Instead of keeping matters in spreadsheets, folders and mailboxes, Opero keeps them **in one place, in a fixed form, and with a recorded course**.
 
-This is not a single-purpose program. Opero adapts to how a company works, which is why it looks a little different at every client. The way it works is shared; the areas and names differ.
+Opero is not a single-purpose program. Each organization configures its own modules, objects, pages and menus, so names and screens differ between organizations. The way the system works is the same everywhere.
 
 ## A matter instead of a file
 
-The unit of work in Opero is the **record**: one contract, one ticket, one invoice. A record has its fields, attachments, comments, and a recorded change history, so everything about a matter is in one place instead of in several mailboxes.
+The unit of work in Opero is the **record**: one contract, one ticket, one invoice. A record has its fields, its files and comments, and a recorded change history, so everything about a matter is in one place.
 
-A record run by a process additionally has a **stage**, that is, a place in the flow. Thanks to this, the question about progress is answered by looking at the matter, not by asking one person after another.
+A record that runs through a **workflow** also has a **stage**: its place in the flow. The question about progress is answered by looking at the record, not by asking one person after another.
 
 ## What the system is made of
 
-Opero can be described in four layers. Each of them has its own part of this documentation.
+Opero can be described in four layers. Each has its own part of this documentation.
 
-1. **Data.** Records, that is, individual matters, things, and documents, grouped into objects.
-2. **Processes.** Fixed paths along which matters move from start to finish, together with approvals and tasks for specific people.
-3. **Automation.** Rules that carry out repetitive actions without the user's involvement: they compute values, remind about deadlines, notify the right people.
-4. **Presentation.** What you see: lists, forms, printable documents, and reports.
+| Layer | What it is | Where to read more |
+| --- | --- | --- |
+| Data | Records grouped into objects, with fields and dictionaries. | [Records](/docs/en/opero/05-rekordy/tworzenie-i-edycja-rekordu) |
+| Workflows | Fixed paths along which records move from stage to stage, with tasks for specific people. | [Workflows](/docs/en/opero/06-procesy-i-zadania/procesy-wprowadzenie) |
+| Automation | Rules that act without a user: they fill in values, send notifications, generate documents. | [Rules](/docs/en/opero/07-automatyzacja/reguly-wprowadzenie) |
+| Interface | What you see: **pages** built from blocks (lists, reports, counters, forms, tasks), reached from the **menu**, plus record pages and printable documents. | [Custom pages](/docs/en/opero/03-poruszanie-sie-po-systemie/strony-wlasne) |
 
-These four layers recur in every area of the system. Contracts, invoices, and tickets differ in content but work according to the same pattern.
+Contracts, invoices and tickets differ in content but work by the same pattern.
 
-> **Opero does not replace an accounting program.** It runs the document flow, watches deadlines, and passes data on, but the accounting itself and tax settlements stay on the accounting side. This is a deliberate boundary, not a gap.
+<Callout type="info">
+**Opero does not replace an accounting program.** It runs the document flow, watches deadlines and passes data on, for example to KSeF; the accounting itself and tax settlements stay on the accounting side. See [KSeF: sending and receiving invoices](/docs/en/opero/10-integracje/ksef-i-eksport-ksiegowy).
+</Callout>
 
-## Differences between instances
+## Two areas: the workspace and Manage
 
-This documentation describes the system's capabilities, while an instance is built for the organization's needs. Three things make the screens differ.
+| Area | Label in the app | What happens there |
+| --- | --- | --- |
+| The company workspace | **Dashboard** | Daily work: records, tasks, pages, search, notifications. Addresses start with `/dashboard/<company>`. |
+| Manage | **Manage** | Administrators configure the organization: members and roles, custom modules, workflows, rules, pages, lists, menus, templates and reports. Addresses start with `/manage/<organization>`. |
 
-- **Enabled areas.** Not every company uses everything.
-- **Names.** Objects and fields are named in the client's industry vocabulary.
-- **Permissions.** Everyone sees what belongs to their work.
+People who may open Manage switch between the two areas in the admin bar at the top of the screen; see [The workspace screen](/docs/en/opero/02-pierwsze-kroki/orientacja-w-systemie). In Manage, the four layers sit under **Configuration**:
 
-So while reading the documentation, treat names as examples. The principle is the same, even if an object carries a different name.
+| Section | Items |
+| --- | --- |
+| **Data** | Custom Modules, Dictionaries, SQL queries |
+| **Logic** | Workflows, Rules, Scripts |
+| **Interface** | Pages, Blocks, Lists, Menus, SQL lists |
+| **Output** | Document templates, Email templates, Reports |
 
-## Uses of the recorded history
+## Organization and company
 
-Every change in the system leaves a trace: who made it and when. This sounds like control, but in practice it **resolves disputes instead of creating them**. The question "who changed the amount on this contract" stops being something to establish and becomes a matter of checking the history.
+The **organization** is your whole Opero: its configuration, its members and its roles. A **company** is a unit inside the organization to which data belongs. One organization can run several companies; each record belongs to one of them. The configuration is shared, the data is separate. See [Working across companies](/docs/en/opero/11-konto-i-dostep/wielofirmowosc).
 
-The same principle applies to automation: if something was changed by a rule or an integration, the history will show it.
+## Why your screens differ from the examples
+
+Three things make your Opero look different from the examples in this documentation:
+
+- **Configuration.** Your administrator names the objects, fields, stages, pages and menu items. Treat the names in examples as examples.
+- **Modules.** A module that is not available in your company does not appear, or shows a padlock.
+- **Permissions.** Your role decides what you can see and change.
+
+## The recorded history
+
+Every change leaves a trace: who made it and when. The question "who changed the amount on this contract" is answered by the record's **Changes history**, found in the record's **⋯** menu. A change made by a rule shows the rule as its author. See [Record change history](/docs/en/opero/05-rekordy/historia-zmian).
 
 ## Getting started
 
-If you are starting out with the system, read the three topics from the First steps section in order: first steps, getting oriented in the system, and basic concepts. They take fifteen minutes and save most of the questions of the first week.
+If you are new to Opero, read the four pages of the First steps section in order: [First steps in Opero](/docs/en/opero/02-pierwsze-kroki/pierwsze-kroki), [The workspace screen](/docs/en/opero/02-pierwsze-kroki/orientacja-w-systemie), [Basic concepts](/docs/en/opero/02-pierwsze-kroki/podstawowe-pojecia) and [The daily rhythm of work](/docs/en/opero/02-pierwsze-kroki/codzienny-rytm-pracy).
 
 ## Related
 
-The scope and layout of the documentation describes the layout of these pages. First steps describes the first day of work. Basic concepts explains the vocabulary. Getting oriented in the system describes the screen layout.
+- [Scope and layout of the documentation](/docs/en/opero/01-wprowadzenie/jak-czytac-dokumentacje)
+- [First steps in Opero](/docs/en/opero/02-pierwsze-kroki/pierwsze-kroki)
+- [Basic concepts](/docs/en/opero/02-pierwsze-kroki/podstawowe-pojecia)
+- [The workspace screen](/docs/en/opero/02-pierwsze-kroki/orientacja-w-systemie)
+- [Record change history](/docs/en/opero/05-rekordy/historia-zmian)

@@ -1,37 +1,79 @@
 ---
 title: "Moje zadania"
-description: "Lista zadań to kolejka pracy z procesów: co czeka na decyzję, do kiedy i jak przejść z zadania wprost do sprawy."
+description: "Moje zadania to lista zadań procesów przypisanych do Ciebie lub Twoich ról, z terminami; z niej otwierasz rekord i przesuwasz go dalej."
 ---
 
-## Źródło zadań
+**Moje zadania** zbierają otwarte zadania procesów, które czekają na ciebie w firmie, w której pracujesz. Stąd otwierasz każdy rekord i wykonujesz przejście, które przesuwa go dalej.
 
-Kiedy sprawa staje na etapie przypisanym do użytkownika, powstaje **zadanie**: konkretna praca do wykonania. Wszystkie takie zadania zbierają się na liście zadań, więc nie musisz szukać spraw po listach ani czekać, aż ktoś przypomni.
+## Gdzie to znaleźć [#where-to-find-it]
 
-Zadanie prowadzi wprost do sprawy. Z listy otwierasz rekord, robisz, co trzeba, i wykonujesz przejście, które przesuwa sprawę dalej. To zamyka zadanie.
+- W menu bocznym: **Moje zadania**, gdy menu twojej organizacji ma ten element wbudowany, albo **Moja praca** w domyślnej nawigacji.
+- Adres: `/dashboard/<firma>/work/tasks`.
 
-## Zawartość listy
+Strona pokazuje „Zadania przypisane bezpośrednio do Ciebie lub do Twoich ról.” Nie wymaga uprawnienia ani modułu. Pokazuje zadania tylko bieżącej firmy; aby zobaczyć zadania w innej firmie, przełącz firmę. Administrator dodaje ten element do menu w **Zarządzanie** → **Konfiguracja** → **Interfejs** → **Menu** jako element wbudowany **Moje zadania**; zobacz [Menu własne](/docs/pl/opero/03-poruszanie-sie-po-systemie/menu-wlasne).
 
-| Kolumna | Co mówi |
+![Moje zadania z otwartymi zadaniami procesu Obieg umowy](/docs/_assets/opero/06-procesy-i-zadania/my-tasks.pl.webp)
+
+## Co pokazuje lista [#what-the-list-shows]
+
+| Kolumna | Co pokazuje |
 | --- | --- |
-| Zadanie | czego dotyczy, zwykle nazwą czynności do wykonania |
-| Sprawa | którego rekordu dotyczy |
-| Termin | do kiedy zadanie powinno być zrobione, jeżeli termin ustawiono |
-| Etap | na jakim etapie stoi sprawa |
+| **Zadanie** | Tytuł zadania. Administrator ustawia go dla etapu; bez niego jest to nazwa etapu. |
+| **Rekord** | Rekord, którego dotyczy zadanie. |
+| **Proces** | Nazwę procesu. |
+| **Etap** | Etap, na którym jest rekord. |
+| **Status** | **Otwarte**, **Ukończone** albo **Anulowane**. |
+| **Przypisanie** | Osobę lub rolę, która ma zadanie. |
+| **Termin** | **Po terminie**, **Termin dzisiaj**, datę terminu albo **Brak terminu**. |
 
-Termin jest wskazówką, nie blokadą. Po jego upływie zadanie nadal da się wykonać, ale widać, że jest po czasie.
+Lista może też pokazywać kolumny **Otwarto**, **Ukończono** i **Utworzono**. Na początku widać zadania otwarte. Każda kolumna ma filtr w wierszu pod nagłówkami.
 
-## Zadania nieprzypisane
+Termin liczy się w dniach kalendarzowych od wejścia rekordu na etap, zgodnie z ustawieniem **Termin wykonania** etapu. To tylko przypomnienie: zadanie po terminie nadal można wykonać.
 
-Część zespołów pracuje z **puli**: zadania nie są z góry przypisane do osoby, tylko czekają do wzięcia. Wtedy na liście zadań nieprzypisanych widzisz wspólną kolejkę, a **pierwszą czynnością jest przypisanie zadania do siebie**. Dopiero potem robisz sprawę.
+## Praca nad zadaniem [#work-on-a-task]
 
-Ten tryb ma sens tam, gdzie kilka osób obsługuje ten sam strumień spraw i nie chcą deptać sobie po piętach.
+<Steps>
+<Step>
+### Otwórz rekord [#open-the-record]
 
-> **Przykład.** Dział obsługi ma wspólną pulę zgłoszeń. Kto ma wolną chwilę, bierze zgłoszenie z góry listy, przypisuje je do siebie i obsługuje, a reszta widzi, że jest już zajęte.
+Kliknij zadanie albo rekord w wierszu. Rekord się otwiera.
+</Step>
+<Step>
+### Wykonaj pracę [#do-the-work]
 
-## Wykonanie zadania
+Uzupełnij lub sprawdź to, czego wymaga etap, i zapisz.
+</Step>
+<Step>
+### Wykonaj przejście [#run-the-transition]
 
-Otwierasz sprawę z zadania, uzupełniasz to, co trzeba, i klikasz przejście. Jeżeli przejście prosi o komentarz, to znaczy, że komentarz jest wymagany, na przykład uzasadnienie odrzucenia. Jeżeli przejście nie chce się wykonać, przeczytaj powód: zwykle brakuje wypełnienia pola albo warunek nie jest spełniony.
+W panelu bocznym, **Ogólne** → **Proces**, kliknij etap i wybierz przejście. Zadanie zostaje ukończone i znika z listy; kolejny etap otwiera własne zadanie. Zobacz [Procesy: wprowadzenie](/docs/pl/opero/06-procesy-i-zadania/procesy-wprowadzenie#move-a-record-to-the-next-stage).
+</Step>
+</Steps>
 
-## Zadanie przypisane omyłkowo
+Jeśli przejście jest niedostępne, najedź na nie, aby przeczytać powód.
 
-Jeżeli zadanie zostało przypisane omyłkowo albo jesteś nieobecny, można je **przekazać** innej osobie, o ile proces na to pozwala. Zastępstwa na czas nieobecności ustawia się osobno i wtedy zadania przekierowują się automatycznie.
+## Zadania twoich ról [#tasks-of-your-roles]
+
+Zadanie przypisane do roli widzi na swojej liście każdy członek tej roli. Każdy z nich może nad nim pracować. Aby było jasne, kto się nim zajmuje, członek roli może przekazać je sobie; zobacz [Przekazanie zadania](/docs/pl/opero/06-procesy-i-zadania/przypisania-i-akceptacje#reassign-a-task).
+
+Zadania bez przypisania nie trafiają do **Moich zadań**. Na Tablicy listy znajdziesz je przez **Zakres tablicy** → **Rekordy bez osoby**.
+
+## Widoki i układy [#views-and-layouts]
+
+Pasek narzędzi działa jak na innych listach: **Filtr**, **Wyświetlanie** i **Układy**. W **Wyświetlanie** przełączasz **Lista**, **Kalendarz** i, gdy firma ma procesy, **Tablica**. Swoje ustawienia zapiszesz jako układ. Zobacz [Lista, podgląd, tablica i kalendarz](/docs/pl/opero/04-listy-rekordow/widoki-listy).
+
+Administratorzy widzą też w akcjach wiersza **Konfiguruj proces**, które otwiera proces w Zarządzaniu.
+
+## Uwagi [#notes]
+
+- Gdy ktoś przypisze ci zadanie, dostajesz powiadomienie **Przypisano Ci zadanie**; zobacz [Powiadomienia](/docs/pl/opero/07-automatyzacja/powiadomienia-z-regul).
+- Opero nie ma zastępstw. Przed nieobecnością poproś o przekazanie twoich zadań.
+
+## Powiązane [#related]
+
+- [Przypisania i akceptacje](/docs/pl/opero/06-procesy-i-zadania/przypisania-i-akceptacje)
+- [Procesy: wprowadzenie](/docs/pl/opero/06-procesy-i-zadania/procesy-wprowadzenie)
+- [Tablica etapów procesu](/docs/pl/opero/06-procesy-i-zadania/tablica-kanban)
+- [Powiadomienia](/docs/pl/opero/07-automatyzacja/powiadomienia-z-regul)
+- [Lista, podgląd, tablica i kalendarz](/docs/pl/opero/04-listy-rekordow/widoki-listy)
+- [Menu własne](/docs/pl/opero/03-poruszanie-sie-po-systemie/menu-wlasne)

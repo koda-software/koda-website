@@ -1,35 +1,85 @@
 ---
-title: "Notifications from automation"
-description: "Część powiadomień w systemie wysyłają automaty: przypisanie zadania, faktura po terminie, wzmianka w komentarzu. Jak je czytać i skąd wiadomo, że są prawdziwe."
+title: "Notifications"
+description: "Where notifications appear, which ones Opero sends itself, which come from rules, and how to choose in-app and email delivery."
 ---
+
+A notification tells you that something concerns you: a task was assigned to you, someone mentioned you, or a rule sent a message. This page shows where notifications appear, where they come from, and how to choose how you get them.
+
+## Where to find it
+
+| Where | What you do there |
+| --- | --- |
+| The bell in the top bar | See the latest notifications, the number unread, **Mark all as read**, **Notification settings**, **View all notifications**. |
+| **Notifications** page, `/dashboard/<company>/notifications` | "Everything sent to you in this organization." Tabs **Inbox** and **Archive**. |
+| **Account** → **Notifications**, `/dashboard/<company>/account/notifications` | Choose **In-app** and **Email** for each notification type. |
+
+Everyone has these screens. No permission is needed.
+
+![The notifications bell open, with the latest notifications](/docs/_assets/opero/07-automatyzacja/notifications-bell.en.webp)
+
+## Work with notifications
+
+- Click a notification to open the record or page it is about.
+- **Mark as read** and **Mark as unread** change its state; **Mark all as read** clears the count.
+- **Archive** moves it to the **Archive** tab; **Restore** brings it back to **Inbox**.
+- A notification marked **Needs acknowledgement** stays until you press **Acknowledge**.
+- Repeats of the same notification are collapsed into one row with a count, for example **3×**.
+
+The icon's color shows how serious a notification is: information, warning or critical.
 
 ## Where notifications come from
 
-A notification in the system is a short signal that an event concerns the user: a task was assigned, a matter got blocked, a mention in a comment, an invoice passed its deadline. Some of them are sent by a person, some by an **automation**, when a set event occurs.
+**Sent by Opero itself:**
 
-The difference is small: a notification leads to the place it concerns, and there you do what is needed.
-
-## The kinds of notifications you will see
-
-| Notification | What it means |
+| Notification type | When |
 | --- | --- |
-| Task assignment | a matter awaits a decision in a process |
-| Transition blocked | a move in a matter could not perform, with the reason given |
-| Overdue invoice | a document passed its payment deadline |
-| A mention of the user | tagging in a comment or in a field |
-| Announcement | a message to everyone, important and visible |
-| Automation notification | a signal from a rule built for the company |
+| **Task assigned to you** | A workflow task is assigned to you; see [My tasks](/docs/en/opero/06-procesy-i-zadania/moje-zadania). |
+| **You were mentioned in a comment** | Someone mentions you in a comment; see [Comments and mentions](/docs/en/opero/05-rekordy/komentarze-i-wzmianki). |
+| **You were mentioned in a field** | Someone mentions you in a rich-text field. |
+| **Someone reacted to your comment** | Someone reacts to your comment. |
+| **Rule quarantined** | A rule stopped because something it uses was deleted. |
+| **New version installed** | A new version of Opero was installed. |
 
-## The weight of a notification
+Modules add their own, for example **Mailbox needs attention** (Email client) or **New helpdesk ticket**, **SLA warning** and **SLA breached** (Helpdesk).
 
-Notifications differ in importance. Ordinary ones inform, warning ones point to something that needs attention, and critical ones to something urgent, for example a connection error with an external system. The weight is visible, so you know at once what can be looked at later and what to deal with now.
+**Sent by rules:** a rule's **Send notification** step sends a notification to chosen people, a company role, or everyone in the organization. It uses the type **Automation notification**, or another type the rule picks, for example **Announcement**, **Invoice overdue** or **Transition blocked**. These types appear only when a rule in your organization sends them. See [Rule steps](/docs/en/opero/07-automatyzacja/akcje).
 
-## Limiting the number of notifications
+> **Example.** The rule **Powiadom opiekuna o nowej umowie** sends the contract's owner a notification whenever a new contract is created. The notification opens the contract.
 
-Some notifications are **grouped**, so as not to multiply repetitions. A reminder about an overdue invoice comes once a day, not every time the system checks it. This is deliberate: the point is a signal, not repeated messages.
+## Choose in-app or email
 
-> **Example.** You have five overdue invoices with the same contractor. Instead of five separate notifications during the day, you get one daily reminder. The rest are collapsed, so the notification list stays legible.
+<Steps>
+<Step>
+### Open the settings
 
-## E-mail alongside a notification
+In the bell, press **Notification settings**, or go to **Account** → **Notifications**.
+</Step>
+<Step>
+### Set each type
 
-Some notifications also go to e-mail, if the settings allow it. This means one event can give a signal in the system and a message in the mailbox. If there are too many or too few e-mails, tell the administrator, because this is a matter of settings, not a fault.
+For each **Notification type**, turn **In-app** and **Email** on or off.
+</Step>
+<Step>
+### Save
+
+Save your changes. You see "Notification preferences saved."
+</Step>
+</Steps>
+
+Some switches cannot be changed:
+
+| Message | Meaning |
+| --- | --- |
+| Critical alerts always appear in the app. | Critical notifications always show in the app. |
+| This notification can't be turned off. | The type is mandatory, for example **Announcement**. |
+| Your organization has turned this notification off. | The organization disabled the type. |
+| Your organization manages notification settings centrally. | You cannot change your settings. |
+
+An administrator sets which types are on, their channels, email timing, and which are mandatory or need acknowledgement in **Manage** → **Modules** → **Notification delivery** → **Notification policy**.
+
+## Related
+
+- [Rule steps](/docs/en/opero/07-automatyzacja/akcje)
+- [My tasks](/docs/en/opero/06-procesy-i-zadania/moje-zadania)
+- [Comments and mentions](/docs/en/opero/05-rekordy/komentarze-i-wzmianki)
+- [User account and profile](/docs/en/opero/11-konto-i-dostep/uzytkownicy-i-konta)

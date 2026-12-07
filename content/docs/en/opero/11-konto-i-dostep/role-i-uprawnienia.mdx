@@ -1,64 +1,81 @@
 ---
 title: "Roles and permissions"
-description: "Zakres widocznych obszarów systemu, znaczenie roli użytkownika, skąd biorą się różnice między współpracownikami i jak poprosić o dostęp, żeby prośba trafiła od razu we właściwe miejsce."
+description: "Organization and company roles in Opero, the built-in roles, why two people see different screens, and how to ask for access."
 ---
 
-## Variation in the scope of visibility
+Opero shows you only what your roles allow. This page explains the two kinds of roles, the roles every organization starts with, why a colleague's screen can look different from yours, and how to ask for access.
 
-Opero makes available only the areas you have access to. This is not a fault or an accident: the system deliberately limits the view so that everyone works on their own data and does not browse data outside their scope.
+## Where to find it
 
-In practice this means **a colleague's screen from another department may look completely different**. Different menu entries, different lists, sometimes different buttons on the same form. Before you conclude that something is broken, check whether the cause is not the access scope.
+- Administrators manage roles in **Manage** → **Organization** → **Roles** (`/manage/<orgId>/roles`). The item shows with `org.roles.read` or `org.companies.read`; changing company roles needs `org.companies.update`.
+- Your own roles are assigned on your member page: **Manage** → **Organization** → **Members** → member → **Access** (`/manage/<orgId>/members/<id>/access`), or per company in **Manage** → **Organization** → **Companies** → company → **Members**.
 
-## The role says what you may do
+## Two kinds of roles
 
-Permissions follow from the **role** granted by the administrator. A role is not a description of a position, but the scope of what is allowed in the system. The names are sometimes tailored to the company, but the meaning is usually similar.
+| Kind | Tab on **Roles** | What it covers |
+| --- | --- | --- |
+| Organization role | **Organization roles** | Configuring the system: companies, members, roles, objects, forms, workflows, rules and the other Manage screens. |
+| Company role | **Company roles** | Working in one company: contractors, invoices, files, comments, helpdesk and the other business data. A member gets company roles per company ("Roles in \{company\}"). |
 
-| Role | What it usually means |
-| --- | --- |
-| Owner | full access, including the organization's matters |
-| Administrator | manages the configuration and others' access |
-| Manager | broader insight and approvals in their area |
-| Employee | daily work on the data they were granted |
-| Viewer | read without the ability to change |
+As the role form says: "Organization permissions configure the system. Working with records comes from the company role and from access to the object's forms."
 
-One person may have a **different scope at different levels**: one in the whole organization and another in a specific company. That is why it happens that in one company you change something and in another only view it. This is intended, not an inconsistency of the system.
+![The Roles screen on the Organization roles tab](/docs/_assets/opero/11-konto-i-dostep/roles-organization.en.webp)
 
-> **A role is not the same as a task assignment.** A role says what is allowed in the system. An assignment in a process says that a specific matter awaits the user. You may have broad permissions and zero tasks, or the reverse: narrow access and a task to do.
+## Built-in roles
 
-## Three reasons you do not see something
+A new organization starts with these roles. Administrators can edit all of them except **Owner**, rename them and create their own.
 
-When you look for an area that was mentioned and it is not there, the cause is usually one of three.
+| Role | Organization role | Company role |
+| --- | --- | --- |
+| Owner | All permissions, protected | All permissions, protected |
+| Administrator | All organization permissions | All company permissions |
+| Accountant | – | Invoices, payments, budget links and exchange rates |
+| Member | Reads the companies | Day-to-day work: contractors, files, comments, budgets, email, creating helpdesk tickets |
+| Viewer | Reads settings, companies and members | Reads company data |
 
-1. **You do not have permission to this data.** The most common reason. The area exists, but not for the given role.
-2. **You are in another company.** The data belongs to a specific company. Switch the company context and check again.
-3. **This area is not shared with the given company.** A module may work in one company and not be enabled in another.
+"Protected roles are managed by the system and cannot be edited here." Role names are stored as entered, so the built-in names appear in English in the Polish interface.
 
-> **Example.** "I do not have the contract list, but Marek does." Three questions in order: are we in the same company, do we have the same role, is the module enabled in both companies. One of them almost always explains the difference.
+![The Company roles tab with the built-in roles and a custom role](/docs/_assets/opero/11-konto-i-dostep/roles-company.en.webp)
 
-## Hiding versus lack of access
+The **Roles** table shows **Role**, the role key, **Permissions** (**All permissions** for Owner), **Companies** (company roles only), **Assignments** and **Status**, which marks protected roles. The **Protected** filter shows only protected or only editable roles.
 
-It is worth knowing this difference, because it saves misunderstandings. **The menu organizes work, but is not a safeguard.** If an entry is missing from the menu, it does not automatically mean the data is closed to you, and if an entry is visible, it does not mean you will get into everything behind it.
+## What decides what you see
 
-The scope of visible data is decided by permissions, not by the menu layout.
+Three things together decide whether you can open something:
 
-## Requesting access
+1. **Your company role in the active company.** Roles are per company, so you can edit in one company and only read in another. Check which company is active in the company switcher; see [Working across companies](/docs/en/opero/11-konto-i-dostep/wielofirmowosc).
+2. **Your organization role**, for the Manage screens.
+3. **Whether the asset is available in this company, and whether you are in its audience.** Custom modules, workflows, rules, pages, menus and other configuration are switched on per company, and each can be limited to chosen roles or users (**Manage access** in **Manage** → **Organization** → **Companies** → company → **Assets**).
 
-A request for access is resolved in a minute when it contains specifics, and drags on for days when it is general. Write the administrator three things:
+Approving is not a permission. An approval is a workflow task assigned to you or to your role; see [Assignments and approvals](/docs/en/opero/06-procesy-i-zadania/przypisania-i-akceptacje).
 
-- **What** you need access to: the name of the area or a specific record.
-- **In which company**, if you work across several.
-- **For what purpose**, that is, what you are to do: only view, enter data, or approve.
+The menu does not grant or block access. An administrator builds it; see [Custom menu](/docs/en/opero/03-poruszanie-sie-po-systemie/menu-wlasne).
 
-The last point is more important than it seems. Read access and change access are two different decisions, and the administrator prefers to grant exactly as much as is needed.
+## Ask for access
 
-> **Example.** Instead of "give me access to projects", write "I need to view the projects in the Trade company to check deadlines for the clients I handle". The second version settles the matter without further questions.
+Write to your administrator with three things:
 
-## The record of user actions
+- **What** you need: the screen, the module or a record number.
+- **In which company.**
+- **What you need to do there**: read, create, change or delete. These are separate permissions (the role form lists them as Read, Create, Update, Delete and more), so the administrator grants only what you need.
 
-A user's actions stay in the system: at a record you can see who created it and who changed it. This is a normal part of teamwork, not surveillance. Thanks to it, for "where did this change come from" the answer is in the record's history, not in guesswork.
+> **Example.** Not "give me access to contracts", but: "In Fundacja A I need to read and edit contracts in the DOCS-TEST Umowy module to update their end dates."
 
-If you see a change made by the system or an automation, it means a rule or an integration acted. It too is described in the history.
+## What an administrator sets up
+
+- **Create** on **Roles** opens **New role**: name, **Icon**, **Color** and **Permissions**, grouped by resource. A company role also has **Companies**: "Choose where this role can be assigned." Selecting a write permission needs Read first ("Select Read first.").
+- **Edit role** and **Delete role** are in each row. A role that still has assignments or pending invitations can be refused on delete.
+- An administrator can grant only roles whose permissions they hold, and only an organization owner can grant **Owner**. Every organization and every company needs at least one owner.
+- Packages installed as extensions add permissions that an administrator gives to company roles; see [Run an installed extension](/docs/en/extensions/after-install).
+
+## Who did what
+
+Every record keeps who created and changed it, including changes made by rules and integrations. See [Record change history](/docs/en/opero/05-rekordy/historia-zmian).
 
 ## Related
 
-Working across companies describes switching the company context. Change history describes the record of authorship of changes. Menu describes the layout of entries that organizes work. Assignments and approvals describe tasks directed to specific people.
+- [User account and profile](/docs/en/opero/11-konto-i-dostep/uzytkownicy-i-konta)
+- [Working across companies](/docs/en/opero/11-konto-i-dostep/wielofirmowosc)
+- [Custom menu](/docs/en/opero/03-poruszanie-sie-po-systemie/menu-wlasne)
+- [Assignments and approvals](/docs/en/opero/06-procesy-i-zadania/przypisania-i-akceptacje)
+- [Record change history](/docs/en/opero/05-rekordy/historia-zmian)

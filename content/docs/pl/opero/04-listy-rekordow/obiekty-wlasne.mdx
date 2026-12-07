@@ -1,36 +1,70 @@
 ---
 title: "Obiekty własne"
-description: "Obiekt to rodzaj rekordu i zarazem jego definicja: ustala, jakie pola ma rekord. Definiuje go organizacja, więc obiekty i pola noszą nazwy używane w firmie."
+description: "Obiekt określa rodzaj rekordu i jego pola; organizacja buduje obiekty w modułach własnych i pokazuje ich rekordy na listach na stronach."
 ---
 
-## Moduł, obiekt, lista, rekord
+Obiekt określa rodzaj rekordu, na przykład umowę albo pismo przychodzące, oraz pola, które ma każdy rekord tego rodzaju. Organizacja buduje własne obiekty, więc ich nazwy i pola odpowiadają temu, jak pracuje. Ta strona wyjaśnia pojęcia, które pojawiają się w dokumentacji, i ustawienia decydujące o tym, kto widzi które rekordy.
 
-Trzy słowa, które warto rozróżniać, bo wracają w całej dokumentacji.
+## Moduł, obiekt, rekord, lista [#module-object-record-list]
 
-- **Obiekt** to rodzaj rzeczy, którą prowadzicie w systemie: umowa, zgłoszenie serwisowe, pracownik. Należy do budowy systemu i **definiuje pola**, czyli ustala, jakie informacje opisują każdy rekord tego rodzaju.
-- **Rekord** to jedna konkretna rzecz tego rodzaju: umowa numer 14 z firmą Kowalski, zgłoszenie z wczoraj, pracownik Anna.
-- **Lista** to sposób wyświetlenia rekordów jednego obiektu, otwierany z menu. Sama nie przechowuje danych; te same rekordy można pokazać także jako tablicę kanban albo kalendarz.
+| Pojęcie | Czym jest | Przykład |
+| --- | --- | --- |
+| **Moduł własny** | Grupa powiązanych obiektów, tworzona w **Zarządzanie** → **Konfiguracja** → **Dane** → **Moduły własne**. | „Kancelaria” |
+| **Obiekt** | Jeden rodzaj rekordu i jego pola. | „Pismo przychodzące” z polami Znak, Temat, Nadawca |
+| **Rekord** | Jeden konkretny element tego rodzaju. | Pismo KP/2026/0004 |
+| **Lista** | Tabela rekordów obiektu, umieszczona jako blok na stronie. Sama niczego nie przechowuje. | Lista „Pisma przychodzące” na stronie Mailroom |
 
-W Opero obiekty nie są narzucone przez producenta. Buduje je administrator organizacji, dlatego pola i nazwy odpowiadają rzeczywistemu sposobowi pracy, a nie uniwersalnemu wzorcowi.
+Obiektu jako takiego nigdy nie otwierasz. Pracujesz ze stronami, listami i rekordami. Rekordy obiektu docierają do ciebie przez [listę rekordów](/docs/pl/opero/04-listy-rekordow/lista-rekordow) na stronie, pole powiązania w innym rekordzie albo wyszukiwanie globalne.
 
-## Rozpoznawanie rekordu na liście
+Moduły wbudowane, takie jak kontrahenci, faktury, budżety, katalog usług i helpdesk, nie są obiektami własnymi, ale listy pokazują ich rekordy w ten sam sposób. Moduły zainstalowane przez rozszerzenie są tylko do odczytu i widać je na stronie rozszerzenia.
 
-Każdy obiekt ma ustaloną **etykietę rekordu**, czyli to, co widzisz jako jego nazwę na liście, w wynikach wyszukiwania i w polach wskazujących na ten rekord. Etykieta powstaje z wartości pól, na przykład z numeru i tytułu, więc jest różna dla każdego rekordu i zmienia się razem z jego treścią.
+## Rodzaje obiektów [#object-kinds]
 
-> **Przykład.** Zgłoszenia mają etykietę złożoną z numeru i tematu, więc na liście widzisz „ZG/2026/114 Awaria drukarki w kadrach", a nie sam identyfikator.
+Gdy administrator tworzy obiekt, **Rodzaj obiektu** decyduje, czym jest jeden rekord i jak się otwiera:
 
-## Czynności dostępne na rekordzie
-
-Zakres zależy od posiadanych uprawnień i od tego, czy rekord jest prowadzony procesem. W typowej sytuacji możesz go otworzyć, edytować pola, dodać komentarz i załącznik oraz zobaczyć historię zmian. Jeżeli rekord jest prowadzony procesem, część pól bywa zablokowana na niektórych etapach, a zmiana odbywa się przez przejście procesu, nie przez zwykłą edycję.
-
-## Rodzaje obiektów, które spotkasz
-
-| Rodzaj | Jak wygląda w pracy |
+| Rodzaj | Czym jest |
 | --- | --- |
-| Zwykły | lista, kalendarz albo kanban rekordów, otwierane z menu, z formularzem każdego rekordu |
-| Podrzędny | tabela wewnątrz formularza rekordu, na przykład pozycje oferty, edytowana razem z rekordem nadrzędnym |
-| Singleton | pojedynczy formularz bez listy, na przykład parametry obszaru, zwykle dostępny tylko administratorom |
+| **Lista rekordów** | Wiele rekordów w tabeli. Najczęstszy wybór. Rekordy docierają do ciebie przez listę na stronie. |
+| **Pojedynczy rekord** | Jedna strona wartości, np. ustawienia firmy. Otwiera się pod adresem `/dashboard/<firma>/custom/<moduł>/<obiekt>`, do którego prowadzi link w menu. Zobacz [Obiekty z pojedynczym rekordem](/docs/pl/opero/05-rekordy/obiekty-singletonowe). |
+| **Podrzędny** | Wiersze należące do rekordu innego obiektu, na przykład pozycje umowy. Edytujesz je w rekordzie nadrzędnym. Ten rodzaj można wybrać tylko przy tworzeniu obiektu; nie ma on własnych formularzy ani reguł. Zobacz [Obiekty podrzędne](/docs/pl/opero/05-rekordy/obiekty-podrzedne). |
 
-## Decyzje niezależne od obiektu
+**Obiekt dokumentu** (tworzony przyciskiem **Nowy obiekt dokumentu**) to lista rekordów, których rekordy otwierają się jako dokument na całą stronę, z polem tekstu sformatowanego jako treścią strony. Nie może być pojedynczym rekordem.
 
-Obiekt opisuje, jakie informacje zbieracie, ale nie decyduje, kto je zobaczy ani jak wygląda ekran. Za widoczność odpowiadają uprawnienia, a za wygląd formularz i układ ekranu. Ten sam obiekt może być pokazany inaczej różnym rolom.
+## Jak nazywa się rekord [#how-a-record-is-named]
+
+Każdy obiekt ma **Etykietę referencji**, zbudowaną z wartości pól, na przykład `{{znak}} {{temat}}`. Nazywa ona rekord wszędzie, gdzie jest przywoływany: w wyborze rekordów, tabelach relacji i linkach. Jest też tytułem strony rekordu i rekordu w wyszukiwaniu globalnym. Lista pokazuje własne kolumny, a nie etykietę referencji.
+
+## Kto widzi które rekordy [#who-sees-which-records]
+
+Decydują o tym trzy ustawienia obiektu razem z twoimi uprawnieniami:
+
+| Ustawienie | Opcje | Skutek |
+| --- | --- | --- |
+| **Własność rekordów** | **Każda firma ma własne rekordy** / **Wspólne dla organizacji** | Własne rekordy: rekord należy do firmy, w której został utworzony; inne firmy go nie widzą. Wspólne: jeden zbiór rekordów dla każdej firmy, w której obiekt jest dostępny. |
+| **Widoczność rekordów** | **Wszystkie rekordy obiektu** / **Tylko własne rekordy** | Przy własnych rekordach widzisz rekordy, których jesteś właścicielem. Administratorzy i właściciel organizacji, role z pełnym dostępem, odbiorcy z dostępem do wszystkich rekordów, tokeny API i automatyzacje zawsze widzą wszystko. Pozostali widzą rekord również wtedy, gdy mają w nim otwarte zadanie procesu. |
+| **Dostępność** | **Aktywny**, **Pokazuj w nawigacji** | Nieaktywny obiekt zostaje wycofany bez usuwania jego rekordów. Po wyłączeniu **Pokazuj w nawigacji** obiekt znika z menu i list obiektów; rekordy i bezpośrednie linki nadal działają. |
+
+## Co możesz zrobić z rekordem [#what-you-can-do-with-a-record]
+
+Otwórz rekord z listy, aby zobaczyć jego stronę. Panel boczny ma zakładki **Ogólne**, **Pliki** i **Komentarze**; historia zmian jest pod ⋯ → **Historia zmian**. Zobacz [Strona rekordu](/docs/pl/opero/05-rekordy/formularz-rekordu) i [Panel boczny](/docs/pl/opero/05-rekordy/panel-boczny).
+
+To, co możesz zmienić, zależy od formularza i procesu:
+
+- Formularz decyduje, które pola widzisz i które są tylko do odczytu.
+- Gdy rekord prowadzi proces, etap może zablokować cały rekord („Ten etap jest tylko do odczytu.”) albo ograniczyć, kto może go edytować. Rekord przesuwasz dalej przejściami procesu. Zobacz [Procesy: wprowadzenie](/docs/pl/opero/06-procesy-i-zadania/procesy-wprowadzenie).
+
+## Konfiguracja [#set-it-up]
+
+Administrator tworzy moduły i obiekty w **Zarządzanie** → **Konfiguracja** → **Dane** → **Moduły własne** (`/manage/<orgId>/dynamic-modules`, moduł `objects`, uprawnienie `org.customModules.read`, a do zmian tworzenie i aktualizacja). Po utworzeniu obiektu administrator ustawia jego formularze, a potem listę w **Zarządzanie** → **Konfiguracja** → **Interfejs** → **Listy**, stronę z tą listą i pozycję menu. Usunięcie obiektu usuwa też jego listy.
+
+## Powiązane [#related]
+
+- [Moduły własne](/docs/pl/opero/03-poruszanie-sie-po-systemie/moduly-wlasne)
+- [Lista rekordów](/docs/pl/opero/04-listy-rekordow/lista-rekordow)
+- [Strona rekordu](/docs/pl/opero/05-rekordy/formularz-rekordu)
+- [Panel boczny](/docs/pl/opero/05-rekordy/panel-boczny)
+- [Obiekty podrzędne](/docs/pl/opero/05-rekordy/obiekty-podrzedne)
+- [Obiekty z pojedynczym rekordem](/docs/pl/opero/05-rekordy/obiekty-singletonowe)
+- [Pola powiązań](/docs/pl/opero/05-rekordy/pola-referencyjne)
+- [Role i uprawnienia](/docs/pl/opero/11-konto-i-dostep/role-i-uprawnienia)
+- [Praca w wielu firmach](/docs/pl/opero/11-konto-i-dostep/wielofirmowosc)

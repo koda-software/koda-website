@@ -1,15 +1,18 @@
 ---
 title: Pierwsze kroki
-description: "Znajdź bazowy URL API Opero, przygotuj token API i wyślij pierwsze uwierzytelnione zapytanie, a potem przejdź do pełnego opisu API."
+description: "Utwórz token API firmy w Opero, znajdź adres bazowy REST API i wyślij pierwsze uwierzytelnione zapytanie."
 ---
 
-## Wymagania
+## Wymagania [#requirements]
 
 Przed wywołaniem API potrzebujesz:
 
-- organizacji w Opero
-- tokenu API utworzonego w Opero
-- bazowego URL API Opero
+- firmy w Opero: każdy token API jest przypisany do jednej firmy, a API pracuje na danych tej firmy
+- uprawnienia `company.apiTokens.update` w tej firmie, nadanego przez rolę firmową
+- tokenu API utworzonego na stronie **Tokeny API firmy**
+- **adresu bazowego REST API** pokazanego na tej samej stronie
+
+Bez uprawnienia strona pokazuje komunikat „Nie masz uprawnień do zarządzania tokenami API firmy.”
 
 Tokeny API używają prefiksu `ek_` i są przekazywane jako bearer token.
 
@@ -17,9 +20,31 @@ Tokeny API używają prefiksu `ek_` i są przekazywane jako bearer token.
 Authorization: Bearer ek_...
 ```
 
-## Bazowy URL API
+## Utwórz token [#create-a-token]
 
-Bazowy URL API to adres aplikacji webowej Opero z dopiskiem `/api`, na przykład `https://opero.kodasoft.pl/api` w Opero w chmurze lub `https://<adres Twojego Opero>/api` w instalacji własnej. Strony tokenów API w Opero pokazują go w sekcji **Dane połączenia**.
+<Steps>
+<Step>
+### Otwórz Tokeny API firmy [#open-company-api-tokens]
+
+Otwórz menu użytkownika (awatar w prawym górnym rogu) → **Ustawienia firmy**, a potem na karcie **Tokeny API firmy** kliknij **Otwórz ustawienia**. Strona jest też w lewej nawigacji ustawień firmy jako **Tokeny API**. Jej adres to `/dashboard/<firma>/settings/api-tokens`.
+</Step>
+<Step>
+### Utwórz token [#create-the-token]
+
+Kliknij **Utwórz token**, wpisz **Nazwę tokenu**, wybierz jego uprawnienia (co najmniej jedno) i ustaw **Wygasa za dni** albo wybierz **Nigdy nie wygasa**.
+</Step>
+<Step>
+### Skopiuj go [#copy-it]
+
+Okno **Token utworzony: \{nazwa\}** pokazuje token tylko raz: „Skopiuj token teraz. Nie zostanie on ponownie wyświetlony.” Kliknij **Kopiuj do schowka**, zapisz token w bezpiecznym miejscu, a potem kliknij **Zapisałem**.
+</Step>
+</Steps>
+
+Lista tokenów pokazuje, kiedy każdy token był ostatnio użyty i kiedy wygaśnie. **Edytuj token** zmienia token; **Unieważnij** wyłącza go od razu i nie można tego cofnąć.
+
+## Adres bazowy API [#api-base-url]
+
+Adres bazowy API to adres aplikacji webowej Opero z dopiskiem `/api`, na przykład `https://opero.kodasoft.pl/api` w Opero w chmurze lub `https://<adres Twojego Opero>/api` w instalacji własnej. Strona **Tokeny API firmy** pokazuje go na karcie **Dane połączenia** jako **Adres bazowy REST API**, z przyciskiem kopiowania.
 
 Używaj go jako prefiksu dla każdej ścieżki API:
 
@@ -27,23 +52,23 @@ Używaj go jako prefiksu dla każdej ścieżki API:
 {API_BASE_URL}/v1/ping
 ```
 
-Zastąp `{API_BASE_URL}` bazowym adresem przypisanym do Twojej przestrzeni.
+Zastąp `{API_BASE_URL}` adresem bazowym REST API pokazanym na stronie Tokeny API firmy.
 
-## Pierwsze zapytanie
+## Pierwsze zapytanie [#first-request]
 
-Użyj endpointu ping, aby sprawdzić, czy bazowy URL i token są poprawne:
+Użyj endpointu ping, aby sprawdzić, czy adres bazowy i token są poprawne:
 
 ```bash
 curl "{API_BASE_URL}/v1/ping" \
   -H "Authorization: Bearer ek_..."
 ```
 
-Jeśli zapytanie się powiedzie, token poprawnie uwierzytelnia się w API.
+Jeśli zapytanie się powiedzie, token poprawnie uwierzytelnia się w API. Odpowiedź podaje token oraz organizację i firmę, do których token należy. Brakujący lub błędny token dostaje `401`.
 
-## Opis API
+## Opis API [#api-reference]
 
-Użyj [opisu Opero API](/docs/pl/api), gdy chcesz sprawdzić dostępne operacje API albo przejrzeć schematy zapytań i odpowiedzi.
+Użyj [opisu Opero API](/docs/pl/api), gdy chcesz sprawdzić dostępne operacje API albo przejrzeć schematy zapytań i odpowiedzi. [Uwierzytelnianie](/docs/pl/api/authentication) opisuje, jak przekazać token.
 
-## Następny krok
+## Następny krok [#next-step]
 
 Przejdź do [opisu Opero API](/docs/pl/api), aby sprawdzić dostępne endpointy i wykonać zapytania z poziomu playgroundu.

@@ -1,41 +1,71 @@
 ---
-title: "The record form"
-description: "Formularz to pełny widok jednej sprawy: wszystkie pola, powiązania, komentarze i załączniki w jednym miejscu. To miejsce odczytu szczegółów i pracy nad rekordem."
+title: "The record page"
+description: "The record page: header with Edit and the ⋯ menu, the form's fields, and the side panel with General, Files and Comments."
 ---
 
-## The record form
+The record page shows one record of a custom object: its header, the fields of its form and the side panel. This page describes what is on it, how you get there and what the ⋯ menu offers.
 
-The form is the full view of a single record. If the list is a list of matters, the form is the matter itself opened to full width: all fields, related records, comments, and attachments in one place. You enter it by clicking a row in the list or an entry on another list.
+![A record page: the header with the ⋯ menu, the form's fields and the side panel with the General tab](/docs/_assets/opero/05-rekordy/record-page.en.webp)
 
-The form is the primary place for working on a single matter. Here you read what is happening, here you change data, here you carry on the conversation with the team.
+## Where to find it
 
-## Structure of the form
+- Open a row of a record list. A row opens the record only when the list has its **Open** action turned on; otherwise use the row's actions menu. See [Record list](/docs/en/opero/04-listy-rekordow/lista-rekordow).
+- Other ways in: global search, a notification, a reference field (**Go to record**), or **Go to record** in the record dialog of the Board, Calendar and Split views.
+- URLs: view `/dashboard/<company>/custom/<module>/<object>/<recordId>`, edit `…/<recordId>/edit`. When the object has more than one form, `?formId=` picks the form.
 
-The form layout is prepared by the instance administrator, so the details differ between companies, but the parts are usually the same.
+You need a form of the object that you may use for viewing or editing. Without one you see **Form unavailable** or "No form is available to open this record. An administrator can create one on the object."
 
-- **A header** with the record's name or number and its status, so you know right away what you are looking at.
-- **Field sections** grouped by topic, for example the basic data separately and the financial terms separately. The grouping is meant to help you quickly find what you are looking for.
-- **A side panel** with three tabs: General (process, course history, record metadata), Attachments, and Comments. It is described in the separate topic The side panel.
-- **Comments**, that is, the conversation thread at this matter.
+## View and edit
 
-> **Example.** You open a contract form. In the header you see the number and the status Active, in the Parties section the client's data, in the Terms section the amount and deadlines, and in the side panel the process stage, in the Attachments tab a scan of the signed contract, in Comments the agreements with the client. Everything about this contract is on one screen.
+A record opens in the object's **Default mode**: **View** or **Edit**. When the default mode is Edit, the record URL goes straight to `…/edit`.
 
-## Working on the form
+- On the view page, the header has the **Edit** button. When you cannot edit, the button stays visible but disabled and shows why, for example "This stage is read-only." or "Edit permission is required."
+- On the edit page, the title reads **Edit \{name\}** and a bar at the bottom has **Cancel** and **Save changes**. See [Creating and editing a record](/docs/en/opero/05-rekordy/tworzenie-i-edycja-rekordu).
 
-- **You read** the current state of the matter, field by field.
-- **You edit** the data, if you have the permission to (described separately).
-- **You move to related records**, for example from a contract to the client or to orders.
-- **You comment** and mention people who are to do something or to know.
-- **You run the matter in a process**, if the record is subject to a process: then the form shows the stage and the transition buttons.
+## What is on the page
 
-## Variation of the form view
+| Part | What it holds |
+| --- | --- |
+| Header | The record label (or "\{name\} Detail"), the object icon, the **⋯** menu, and on the view page **Edit**. A record shared from another company shows the pill "Created in \{company\}". There is no status in the header. |
+| Form picker | **Form**, shown only when more than one form of the object is available to you. Switching sets `?formId=` in the URL. |
+| Form body | The fields and blocks the form's layout places: cards, columns, tabs, subordinate tables, lists and buttons. See [Form layout](/docs/en/opero/05-rekordy/uklady-formularzy). |
+| Side panel | The tabs **General**, **Files** and **Comments**. The workflow stage and its transitions are in the General tab. See [The side panel](/docs/en/opero/05-rekordy/panel-boczny). |
 
-The scope of the visible information depends on permissions. Another person may see fewer fields or not have the edit button. If you expect a field that is not there, or you cannot change something, it is usually a matter of permissions, not a fault. Report it to the administrator.
+The header, the side panel and the ⋯ menu are the same on every record. The body is the form's layout, which an administrator arranges per form.
 
-## History as an element of the form
+On a screen narrower than 1024 px the side panel is not pinned beside the page: open it over the page with **Open details** in the header and close it with **Close details**. On a wider screen it stays open; drag its edge (**Resize details panel**) to change its width.
 
-A record remembers its changes. The form is not only an image of the current state, but also a place from which you reach the history: who changed something and when, how the matter moved through the stages. Thanks to this, taking over someone else's matter does not start from scratch.
+## The ⋯ menu
+
+![The ⋯ menu of a record open: Workflow history, Changes history and Delete](/docs/_assets/opero/05-rekordy/record-more-actions.en.webp)
+
+| Item | Shown when | What it does |
+| --- | --- | --- |
+| **Print document** | The object is a document object. | Prints the document. |
+| **Workflow history** | The record runs in a workflow. | Opens the workflow graph with the history timeline. See [Workflow history](/docs/en/opero/06-procesy-i-zadania/historia-przebiegu). |
+| **Changes history** | You have the company permission `company.activityEvents.read`. | Opens the list of changes to the record. See [Record change history](/docs/en/opero/05-rekordy/historia-zmian). |
+| **Delete** | You may delete the record. The workflow can block it at some stages. | Asks "Delete this record?" with "This action cannot be undone.", then shows **Record deleted** and takes you to the dashboard home. |
+
+## Working with others
+
+- **Presence.** A stack of avatars shows who else has the record open ("\{n\} others on this record").
+- **Live changes.** When someone else saves the record while you have it open, you see **Changed by someone else**: "Reload to see the latest version. Your unsaved changes will be lost." When the record is deleted, you see **This record was deleted**.
+- Files and comments refresh by themselves.
+
+## For administrators
+
+Organization administrators see **Edit this layout** in the admin bar on a record page. It opens the form's layout in the form editor. Forms are set up in **Manage** → **Configuration** → **Custom Modules** → module → object → **Forms** tab; the default mode is set in the object's ⋯ menu → **Default forms**.
 
 ## Related
 
-The side panel describes the right-hand column of the form. Form layout describes the sections and tabs. Creating and editing a record describes entering data. Related records describe the links between records. Record change history describes the record of changes.
+- [The side panel](/docs/en/opero/05-rekordy/panel-boczny)
+- [Creating and editing a record](/docs/en/opero/05-rekordy/tworzenie-i-edycja-rekordu)
+- [Forms](/docs/en/opero/05-rekordy/formularze)
+- [Form layout](/docs/en/opero/05-rekordy/uklady-formularzy)
+- [Files](/docs/en/opero/05-rekordy/zalaczniki)
+- [Comments and mentions](/docs/en/opero/05-rekordy/komentarze-i-wzmianki)
+- [Record change history](/docs/en/opero/05-rekordy/historia-zmian)
+- [Related records](/docs/en/opero/05-rekordy/powiazane-rekordy)
+- [Workflows: introduction](/docs/en/opero/06-procesy-i-zadania/procesy-wprowadzenie)
+- [Workflow history](/docs/en/opero/06-procesy-i-zadania/historia-przebiegu)
+- [Record list](/docs/en/opero/04-listy-rekordow/lista-rekordow)

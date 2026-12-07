@@ -1,33 +1,92 @@
 ---
 title: "Cost invoices"
-description: "Faktury otrzymane od dostawców: rejestracja w systemie, weryfikacja i akceptacja oraz kontrola terminów płatności w jednym miejscu."
+description: "Register supplier invoices, import them from KSeF through a rule, check duplicates and accounting readiness, and record payments."
 ---
 
-## Registering a cost
+A cost invoice is the record of an invoice your company received from a supplier. This page covers registering a cost invoice, invoices that come from KSeF, accounting readiness and payments.
 
-A cost invoice is a document you **receive** from a supplier. In Opero you register it so that the cost does not get lost in e-mails and so that someone consciously approves it before a payment goes out.
+## Where to find it
 
-Registration is usually: pointing to the supplier from the contractor file, entering the document number and amounts, indicating the payment deadline, and **attaching a scan or a PDF file** received from the supplier.
+| What | Where |
+| --- | --- |
+| The list | The **Cost invoices** item in the company menu: a page with the cost invoices list, at `/dashboard/<company>/pages/cost-invoices`. The administrator may rename or move it. |
+| An invoice | `/dashboard/<company>/modules/cost-invoices/<id>`. |
+| A new invoice | **Create** in the list toolbar, or `/dashboard/<company>/modules/cost-invoices/new`. |
+| Invoices fetched from KSeF | The **Invoices from KSeF** menu item, when the administrator added it. See [KSeF: sending and receiving invoices](/docs/en/opero/10-integracje/ksef-i-eksport-ksiegowy). |
 
-Some documents, however, do not require registering at all. If the instance pulls invoices from KSeF, **documents from suppliers appear in the list by themselves** and only await verification. Look into the list before you start retyping an invoice from an e-mail.
+| You need | For |
+| --- | --- |
+| The accounting module, with cost invoices switched on for the installation | Everything on this page. |
+| `company.costInvoices.read`, `.create`, `.update`, `.delete` | Seeing, registering, editing and deleting cost invoices. |
 
-> **Example.** An invoice for service comes by e-mail. You register it: the supplier from the file, the number and amount from the document, the payment deadline, the scan as an attachment. The document goes to the supervisor for approval, and after it, for payment. Nothing stays in the mailbox.
+## Register a cost invoice
 
-## Verification and approval
+<Steps>
+<Step>
+On the cost invoices list, press **Create**. The **New cost invoice** form opens.
+</Step>
+<Step>
+Choose the **Supplier** and enter the **Issue date**, **Sale date**, **Received date** and **Invoice currency**.
+</Step>
+<Step>
+Add lines with **Add line**. **Original supplier line** is the line name as printed on the supplier's invoice; **Internal line name** is your own name for it. Fill quantity, **UoM**, **Unit net price** and **VAT code**, or pick a **Service** from the [service catalog](/docs/en/opero/09-moduly-gotowe/katalog-uslug).
+</Step>
+<Step>
+In **Payment**, enter the **Due date**, the **Payment method**, the supplier bank accounts and, if it applies, **Apply split payment (MPP)**.
+</Step>
+<Step>
+In **Additional information**, enter the **Supplier invoice number**, the **KSeF number** if the invoice has one, and a **Business description**.
+</Step>
+<Step>
+Press **Create cost invoice**.
+</Step>
+</Steps>
 
-A registered cost usually **is not ready for payment right away**. It goes through verification: someone checks whether the document matches the order or the performed service, and approves it or sends it back with a remark.
+Attach the scan or PDF of the invoice on the **Files** tab of the side panel.
 
-Exactly what this flow looks like depends on the company: the administrator sets it up with a process. This means the **invoice has a stage** and you can see where it stands.
+When Opero finds an invoice that may be the same one, the invoice shows the warning **Potential duplicate cost invoice**. Check the other invoice before you continue: Opero does not stop the duplicate.
 
-## Deadlines and payments
+## Invoices from KSeF
 
-A cost invoice carries a **payment deadline**, so the system keeps track of what is urgent and what is overdue. Reminders about overdue documents come as a notification, usually in a batch once a day, so as not to flood the mailbox.
+When the organization uses the KSeF integration, Opero can fetch the purchase invoices issued to your company. They do not become cost invoices by themselves: they wait in **Invoices from KSeF** with the status **Awaiting a rule**. A rule with the step **Create cost invoice from KSeF** turns them into cost invoices.
 
-## The scope of attached files
+A cost invoice created this way keeps the supplier's data from KSeF. **Show original from KSeF** shows the original bank accounts; your changes affect only Opero.
 
-- **The original document** (PDF or scan) as an attachment. This is the proof and the basis for verification.
-- **Context**, if the cost concerns a specific project or order: a relation or a comment saves questions during approval.
+## Accounting readiness
 
-## Outside Opero's scope
+At the top of the invoice, **Accounting readiness** shows whether it can go to accounting:
 
-As with sales: **Opero runs the flow and the record-keeping of the document, but does not do the accounting.** Settling the cost, entering it in the books, and tax settlements are done by accounting, which receives the data from the system. Do not look here for a chart of accounts or tax returns.
+| Status | Meaning |
+| --- | --- |
+| **Pending review** | Not yet confirmed. |
+| **Exchange rate required** | A foreign-currency invoice needs its exchange rate first. |
+| **Ready for accounting** | Confirmed. |
+
+Warnings under it list what to fix, for example a due date in the past or a missing original line name.
+
+![A cost invoice pending review, with warnings and the Mark accounting ready action in the side panel](/docs/_assets/opero/09-moduly-gotowe/cost-accounting-ready.en.webp)
+
+To confirm the invoice, press **Mark accounting ready** in the side panel. Accounting software reads ready invoices through the Opero API.
+
+When your organization set up an approval workflow for cost invoices, the side panel also shows the workflow stage, and ⋯ → **Workflow history** shows its course.
+
+## Payments and corrections
+
+The **Payments** section works as on sales invoices: the payment status, the overdue days after the due date, **Record payment**, the payment register and **Put on hold**. See [Sales invoices](/docs/en/opero/09-moduly-gotowe/faktury-sprzedazy#record-payments).
+
+Opero does not send reminders about due invoices by itself. A reminder is a rule.
+
+**Invoice corrections** lists the supplier's corrections linked to this invoice.
+
+## Set it up
+
+An administrator configures cost invoices in **Manage** → **Modules** → **Accounting** (**Custom fields**, **Forms**), an approval process in **Manage** → **Configuration** → **Workflows**, and the KSeF import and reminders in **Manage** → **Configuration** → **Rules**. Switching cost invoices on is done by the operator of the installation.
+
+## Related
+
+- [Contractors](/docs/en/opero/09-moduly-gotowe/kontrahenci)
+- [Service catalog](/docs/en/opero/09-moduly-gotowe/katalog-uslug)
+- [Sales invoices](/docs/en/opero/09-moduly-gotowe/faktury-sprzedazy)
+- [KSeF: sending and receiving invoices](/docs/en/opero/10-integracje/ksef-i-eksport-ksiegowy)
+- [Files](/docs/en/opero/05-rekordy/zalaczniki)
+- [Rules: introduction](/docs/en/opero/07-automatyzacja/reguly-wprowadzenie)

@@ -1,38 +1,89 @@
 ---
 title: "Pivot table"
-description: "Tabela przestawna pokazuje liczby w podziale na kategorie: wiersze i kolumny to grupy, a wartości w środku to policzone sumy albo liczności. Tak czyta się zestawienie dokładnie, liczba po liczbie."
+description: "A pivot table groups a query's rows into row and column dimensions and shows computed measures, with optional totals and drill-down to the underlying rows."
 ---
 
-## Contents of a pivot table
+A pivot table groups the rows of a report's query by one or more fields and computes values for each group. This page explains how to read a pivot table, how to rearrange it for yourself and how to see the rows behind a number.
 
-A pivot table is a summary in which the data is **grouped into rows and columns**, and the computed numbers stand inside. Instead of a list of individual orders, you see, for example, the sum of their values for each salesperson and each month at once.
+## Where to find it
 
-This is the best form of a report when **exact numbers** matter, not just a general impression. A chart shows a trend; a table shows the specific value in every cell.
+A pivot table is a report of the type **Pivot table**, shown as a **Report** block on a page or a record. See [Reports in Opero](/docs/en/opero/08-raporty-i-dokumenty/raporty-wprowadzenie#where-to-find-it).
 
-## Reading the contents
+## How a pivot table is built
 
-- **Rows** are one breakdown category, for example salespeople or regions.
-- **Columns** are the second category, for example successive months.
-- **The cell at the intersection** is the computed value for that pair, for example a given salesperson's sales in a given month.
-- **Totals** on the edges give aggregate values: a whole row, a whole column, the whole.
+| Part | What it is |
+| --- | --- |
+| **Row dimensions** | The fields that make the rows, for example contractor. With several row fields, the rows form groups inside groups. |
+| **Column dimensions** | The fields spread across the columns, for example month. A report can also have none. |
+| **Measures** | The values computed in each cell, for example the sum of net amounts or the number of invoices. |
 
-> **Example.** In the sales table the rows are regions, the columns are quarters, and inside is the sum of order values. You look at the North row and see its result in each quarter; you look at the Q3 column and compare regions with one another. One summary answers both questions.
+The **Report fields** strip above the table shows which fields sit in each of the three groups.
 
-## The meaning of a cell's value
+![A pivot table: contractors in rows, months in columns, the sum of net amounts and the invoice count as measures](/docs/_assets/opero/08-raporty-i-dokumenty/report-block.en.webp)
 
-A value in a cell is not a single record, but the **result of computing** many records from that group. Most often it is:
+### Measures
 
-- **a sum**, for example the total value of orders,
-- **a count**, for example how many tickets came in,
-- **an average**, for example the mean handling time.
+A measure shows its aggregation before the field name, for example **Sum** Netto.
 
-The administrator sets what exactly is computed, so if you are not sure what a number in a cell means, ask or check the report's description.
+| Aggregation | Result |
+| --- | --- |
+| **Sum** | The total of the values. |
+| **Average** | The mean of the values. |
+| **Min**, **Max** | The smallest or largest value. |
+| **Count** | The number of rows. |
+| **Distinct count** | The number of different values. |
 
-## Drilling down to details
+The report builder can add:
 
-A table shows a summary, but often you can **drill down to the records** that make up a given number. When you see a surprisingly high value in one cell, drilling down shows the specific orders that compose it and explains where it came from.
+- **Calculated measures**, computed from other measures: **Ratio**, **Difference**, **Change**, **Average per** or **Custom** formula. Their totals are recalculated, not summed.
+- **Show as**, which shows a measure relative to others: % of grand total, % of column total, % of row total, % of parent row total, Running total, Difference from previous, % difference from previous or Rank.
+- Cell formatting: **Highlight** cells that meet a condition, a **Color scale** or **Data bars**.
 
-## What to keep in mind
+### Totals and groups
 
-- **The numbers are computed from the available data range.** A colleague from another company or with different permissions may see different values in the same table.
-- **The table does not edit data.** You make corrections on the records' forms, and the table will show the new result the next time it is opened.
+Totals are set per report and can be off:
+
+| Total | Where |
+| --- | --- |
+| **Subtotals** | A total row under each group, when there are two or more row fields. |
+| **Column totals** | A **Total** column on the right, when there are column fields. |
+| **Grand total** | The **Total** row at the bottom. |
+
+With several row fields the table is **Grouped**: expand and collapse a group with the arrow beside it, or use **Expand all groups** and **Collapse all groups**. In a **Flat** layout each row field has its own column and its value repeats on every row, like a spreadsheet. The report builder chooses the layout.
+
+An empty value is shown as **(blank)**.
+
+## Rearrange the table for yourself
+
+With the report controls shown, you can change the table on your screen. The change is not saved and nobody else sees it.
+
+| To | Do this |
+| --- | --- |
+| Add a field | Press **+** at the end of a group (**Add to rows**, **Add to columns**, **Add to measures**) and pick the field. |
+| Remove a field | Press **×** on its pill. |
+| Move a field | Drag its pill to another place or group. |
+| Sort a dimension | Click its pill and choose **Sort**: **Default**, **Ascending** or **Descending**. |
+| Show only some values | Click the dimension pill, pick the **Values** to keep and press **Apply**. **Clear** shows all values again. |
+| Change a measure | Click the measure pill (**Configure**) and change **Aggregation**, **Show as** or **Label**. |
+
+**Reset** in the toolbar returns the table to the way it was built.
+
+## See the rows behind a number
+
+Click any cell with a value. The **Underlying rows** dialog lists the query rows that make up that number, filtered the same way as the table. **Load more** fetches the next rows.
+
+![The Underlying rows dialog listing the query rows behind one cell](/docs/_assets/opero/08-raporty-i-dokumenty/report-drilldown.en.webp)
+
+## Notes and limits
+
+- The numbers can be up to a few minutes old (5 minutes by default). **Refresh** runs the query again now.
+- Very large results are cut off with a warning. Narrow the report with filters or remove a dimension.
+- What a field means comes from the SQL query behind the report. If a figure is unclear, ask the person who built the report; administrators open it with **Block actions** → **Edit this report**.
+
+An administrator builds pivot tables in **Manage** → **Configuration** → **Reports**, in the report's **Builder** section.
+
+## Related
+
+- [Reports in Opero](/docs/en/opero/08-raporty-i-dokumenty/raporty-wprowadzenie)
+- [Charts](/docs/en/opero/08-raporty-i-dokumenty/wykresy)
+- [Report filters and parameters](/docs/en/opero/08-raporty-i-dokumenty/filtry-i-parametry-raportu)

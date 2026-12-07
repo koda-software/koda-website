@@ -1,34 +1,127 @@
 ---
 title: "Faktury sprzedaży"
-description: "Faktury, które wystawiacie klientom: pozycje, stawki, terminy i wydruk PDF. Opero prowadzi dokument sprzedaży i przekazuje go dalej, do księgowości i do KSeF."
+description: "Utwórz dokument sprzedaży, nadaj mu numer i zablokuj go, wyślij do KSeF, zapisuj płatności, a zmiany i anulowanie przeprowadzaj korektami."
 ---
 
-## Wystawianie faktury
+Faktura sprzedaży w Opero zaczyna się jako wersja robocza, numer końcowy dostaje przy wystawieniu, a potem jest zablokowana: zmieniasz ją już tylko korektą. Ta strona opisuje tworzenie dokumentu sprzedaży, wystawianie, zapisywanie płatności oraz korygowanie i anulowanie wystawionej faktury.
 
-Faktura sprzedaży to dokument, który wystawiacie klientowi. W Opero powstaje z kilku elementów, które w większości podpowiada system.
+## Gdzie to znaleźć [#where-to-find-it]
 
-- **Kontrahent**: wskazujesz go z kartoteki, a jego dane wchodzą na dokument.
-- **Pozycje**: co sprzedajecie, w jakiej ilości i za ile. Pozycje bierze się z katalogu usług albo wpisuje ręcznie.
-- **Stawki i waluta**: wybierasz z gotowych list, żeby nie było literówek.
-- **Terminy i metoda płatności**: kiedy i jak klient ma zapłacić.
+| Co | Gdzie |
+| --- | --- |
+| Lista | Pozycja **Faktury sprzedaży** w menu firmy: strona z listą dokumentów sprzedaży, pod adresem `/dashboard/<firma>/pages/sales-invoices`. Administrator może zmienić jej nazwę albo miejsce. |
+| Faktura | `/dashboard/<firma>/modules/sales-invoices/<id>`. |
+| Nowy dokument | **Utwórz** na pasku narzędzi listy albo `/dashboard/<firma>/modules/sales-invoices/new`. |
 
-Po wystawieniu dokument dostaje swój numer i można z niego zrobić **PDF na papierze firmowym**, gotowy do wysłania klientowi.
+Akcje zmieniające fakturę (wystawienie, KSeF, korekty) są w panelu bocznym, w zakładce **Ogólne**.
 
-> **Przykład.** Kończysz realizację i wystawiasz fakturę. Wskazujesz klienta z kartoteki, dokładasz dwie pozycje z katalogu usług, system liczy wartości i podatek, a Ty wybierasz termin płatności. Zostaje wygenerować PDF i wysłać.
+| Potrzebujesz | Do czego |
+| --- | --- |
+| Modułu księgowości z włączonymi dla instalacji fakturami sprzedaży | Wszystkiego, co opisuje ta strona. Bez modułu strona informuje, że jest wyłączony. |
+| `company.salesInvoices.read`, `.create`, `.update`, `.delete` | Oglądania, tworzenia, edycji i usuwania dokumentów sprzedaży. |
+| `company.salesInvoices.payments` | Zapisywania płatności. |
 
-## Wartości liczone przez system
+## Tworzenie dokumentu sprzedaży [#create-a-sales-document]
 
-Wartości pozycji, podsumowania i kwoty podatku **liczą się automatycznie** z ilości, ceny i wybranej stawki. Nie przelicza się tego ręcznie ani nie wpisuje wyniku z arkusza. Jeżeli kwota wygląda inaczej, niż się spodziewasz, sprawdź najpierw ilość, cenę i stawkę na pozycji.
+<Steps>
+<Step>
+Na liście faktur sprzedaży naciśnij **Utwórz**. Otworzy się formularz **Nowy dokument sprzedaży**.
+</Step>
+<Step>
+W sekcji **Nagłówek dokumentu** wybierz **Tryb dokumentu** (**Faktura sprzedaży** albo **Polecenie**), **Kontrahent dokumentu**, **Data wystawienia**, **Data sprzedaży** i **Waluta dokumentu**. Przy walucie obcej kurs jest w sekcji **Rozliczenie**.
+</Step>
+<Step>
+Dodaj pozycje przyciskiem **Dodaj pozycję**. Dla każdej pozycji wybierz **Usługa** z [katalogu usług](/docs/pl/opero/09-moduly-gotowe/katalog-uslug) albo wpisz **Nazwa pozycji**, a potem uzupełnij ilość, **j.m.**, **Cena netto**, **Rabat** i **Kod VAT**. **Nadpisanie kwoty VAT** zastępuje wyliczony VAT pozycji. **Podsumowanie faktury** i **Sumy** zmieniają się na bieżąco.
+</Step>
+<Step>
+W sekcji **Płatność** ustaw **Termin płatności** (może pochodzić **Z warunków płatności kontrahenta**), **Metoda płatności**, rachunki bankowe sprzedawcy drukowane na fakturze i **Podzielona płatność (MPP)**.
+</Step>
+<Step>
+W sekcji **Informacje dodatkowe** sprawdź **Seria numeracji** i **Język wizualizacji** oraz dodaj **Opis dokumentu**.
+</Step>
+<Step>
+Naciśnij **Utwórz dokument**. Dokument zostanie zapisany jako wersja robocza.
+</Step>
+</Steps>
 
-## Śledzenie płatności
+Źródło pozycji jest oznaczone jako **Pozycja ręczna**, **Źródło z katalogu**, **Pozycja rozliczeniowa** albo **Import zewnętrzny**. Organizacja może wymagać, żeby każda pozycja pochodziła z katalogu albo z pozycji rozliczeniowej.
 
-Faktura żyje po wystawieniu: ma **termin płatności** i informację o tym, czy została zapłacona. Dzięki temu widać, co jest po terminie, a system potrafi o tym przypomnieć powiadomieniem. To codzienne narzędzie do pilnowania należności, a nie tylko wydruk dokumentu.
+Dopóki dokument nie ma numeru, jego nagłówek to **Polecenie fakturowania**. Wersję roboczą można edytować przyciskiem **Edytuj** i usunąć.
 
-## Poza zakresem Opero
+## Wystawianie faktury [#issue-the-invoice]
 
-Warto wiedzieć, gdzie kończy się rola systemu, żeby nie szukać czegoś, czego tu nie ma.
+![Robocza faktura sprzedaży z akcją Wystaw fakturę w panelu bocznym](/docs/_assets/opero/09-moduly-gotowe/sales-issue.pl.webp)
 
-- **Opero nie jest programem księgowym.** Prowadzi dokument sprzedaży i jego obieg, ale nie księguje na kontach ani nie robi deklaracji.
-- **Rozliczenia podatkowe robi księgowość.** Opero przekazuje jej dane, a nie zastępuje.
+<Steps>
+<Step>
+Otwórz wersję roboczą. Panel boczny pokazuje komunikat „Ta faktura nie ma jeszcze numeru końcowego”.
+</Step>
+<Step>
+Naciśnij **Wystaw fakturę**.
+</Step>
+<Step>
+Przeczytaj okno „Nadać numer i zablokować tę fakturę?” i naciśnij **Potwierdź nadanie numeru i blokadę**.
+</Step>
+</Steps>
 
-To świadomy podział: system pilnuje procesu i dokumentu, biuro rachunkowe albo dział księgowy pilnuje rozliczeń.
+![Potwierdzenie: Opero nadaje stały numer i blokuje dokument; nie wysyła go do KSeF](/docs/_assets/opero/09-moduly-gotowe/sales-issue-dialog.pl.webp)
+
+Opero nadaje kolejny numer z serii numeracji i blokuje fakturę: znika przycisk **Edytuj** i faktury nie można usunąć. Wystawienie nie wysyła faktury do KSeF.
+
+Gdy nie skonfigurowano serii numeracji, faktura pokazuje komunikat „Nie skonfigurowano żadnej serii numeracji, więc tej faktury nie można wystawić.”. Administratorzy widzą tam przycisk **Skonfiguruj numerację**.
+
+## Wysyłka do KSeF [#send-it-to-ksef]
+
+Gdy organizacja korzysta z integracji KSeF, wystawiona faktura ma w panelu bocznym akcję **Wyślij do KSeF**. Faktury może też wysyłać automatycznie reguła. Statusy, numer KSeF i UPO opisuje strona [KSeF: wysyłanie i odbieranie faktur](/docs/pl/opero/10-integracje/ksef-i-eksport-ksiegowy).
+
+## Zapisywanie płatności [#record-payments]
+
+Sekcja **Płatności** pokazuje status płatności (**Nieopłacona**, **Częściowo opłacona**, **Opłacona**, **Nadpłacona** albo **Wymaga sprawdzenia**), kwotę do zapłaty, a po terminie także liczbę dni zwłoki, na przykład **11 dni po terminie**.
+
+![Sekcja Płatności częściowo opłaconej faktury po terminie](/docs/_assets/opero/09-moduly-gotowe/invoice-payments.pl.webp)
+
+<Steps>
+<Step>
+Naciśnij **Zapisz płatność**.
+</Step>
+<Step>
+Wpisz **Kwota** albo użyj **Całość pozostałej kwoty** i podaj **Data płatności**. Opcjonalnie wybierz **Sposób zapłaty**, dodaj **Odniesienie** (tytuł przelewu albo pozycję wyciągu) i **Notatka**. Zwrot zapisz jako kwotę ujemną.
+</Step>
+<Step>
+Naciśnij przycisk zapisu, który pokazuje kwotę, na przykład **Zapisz 1 000,00 zł**.
+</Step>
+</Steps>
+
+**Więcej akcji płatności** otwiera **Rejestr płatności**, w którym możesz **Unieważnij płatność** (zostaje w rejestrze), oraz **Wstrzymaj płatność**, co pokazuje powód każdemu, kto otworzy fakturę. **Zwolnij płatność** znosi wstrzymanie.
+
+Opero samo nie wysyła przypomnień o płatnościach. Przypomnienie o fakturach po terminie to reguła.
+
+## Korekta i anulowanie wystawionej faktury [#correct-or-cancel-an-issued-invoice]
+
+Wystawioną fakturę zmienia się tylko korektą: „Ta faktura jest wystawiona i zablokowana. Aby ją zmienić lub anulować, utwórz korektę.”
+
+- **Utwórz korektę** otwiera nowy dokument korekty z pozycjami przed korektą i po korekcie oraz polem **Przyczyna korekty**.
+- **Anuluj fakturę** pyta „Jak anulować tę fakturę?”:
+  - **Anuluj wewnętrznie**, tylko gdy faktura nigdy nie trafiła do nabywcy ani do innego systemu. Podajesz **Przyczyna anulowania** i potwierdzasz, że faktura nie została doręczona. Faktura zachowuje numer, jest oznaczona jako **Anulowana** i nie można jej edytować ani wysłać.
+  - **Utwórz korektę zerującą**, gdy faktura weszła do obiegu. Wybierz **Tylko wyzeruj** albo **Wyzeruj i utwórz zastępczą**, żeby dostać też nową wersję roboczą do wystawienia.
+
+Dla faktur zaliczkowych panel boczny oferuje **Nowa zaliczka** i **Utwórz rozliczenie** dla tego samego zamówienia.
+
+## Uwagi i ograniczenia [#notes-and-limits]
+
+- PDF faktury tworzy reguła albo API, a nie przycisk na fakturze. Zobacz [Dokumenty PDF z szablonów](/docs/pl/opero/08-raporty-i-dokumenty/szablony-dokumentow).
+- Faktura zachowuje dane kontrahenta z chwili utworzenia. Późniejsze zmiany kontrahenta do niej nie trafiają.
+- **Przypisania do budżetów** na dole faktury przypisują jej kwotę do budżetów.
+- ⋯ → **Historia zmian** pokazuje, kto co zmienił.
+
+## Konfiguracja [#set-it-up]
+
+Administrator konfiguruje faktury sprzedaży w **Zarządzanie** → **Moduły** → **Księgowość** (`/manage/<orgId>/modules/accounting`): **Numeracja faktur** (`/manage/<orgId>/modules/accounting/invoice-numbering`), **Źródła pozycji**, **Pola własne** i **Formularze**. Korekty potrzebują własnej serii numeracji. Politykę kursów walutowych ustawia się w menu użytkownika → **Ustawienia firmy** → **Ustawienia księgowe**. Faktury sprzedaży włącza operator instalacji.
+
+## Powiązane [#related]
+
+- [Kontrahenci](/docs/pl/opero/09-moduly-gotowe/kontrahenci)
+- [Katalog usług](/docs/pl/opero/09-moduly-gotowe/katalog-uslug)
+- [Faktury kosztowe](/docs/pl/opero/09-moduly-gotowe/faktury-kosztowe)
+- [KSeF: wysyłanie i odbieranie faktur](/docs/pl/opero/10-integracje/ksef-i-eksport-ksiegowy)
+- [Panel boczny](/docs/pl/opero/05-rekordy/panel-boczny)

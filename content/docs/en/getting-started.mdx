@@ -1,15 +1,18 @@
 ---
 title: Getting Started
-description: "Find your Opero API base URL, prepare an API token and send your first authenticated request, then continue to the full API reference."
+description: "Create a company API token in Opero, find your REST API base URL and send a first authenticated request."
 ---
 
 ## Requirements
 
 Before calling the API, you need:
 
-- an Opero organisation
-- an API token created in Opero
-- your Opero API base URL
+- a company in Opero: every API token is bound to one company, and the API works with that company's data
+- the permission `company.apiTokens.update` in that company, granted through a company role
+- an API token created on the **Company API tokens** page
+- the **REST API base URL** shown on the same page
+
+Without the permission, the page shows "You do not have permission to manage company API tokens."
 
 API tokens use the `ek_` prefix and are sent as bearer tokens.
 
@@ -17,9 +20,31 @@ API tokens use the `ek_` prefix and are sent as bearer tokens.
 Authorization: Bearer ek_...
 ```
 
+## Create a token
+
+<Steps>
+<Step>
+### Open Company API tokens
+
+Open the user menu (your avatar in the top right corner) → **Company settings**, then press **Open settings** on the **Company API tokens** card. The page is also in the left navigation of the company settings as **API Tokens**. Its address is `/dashboard/<company>/settings/api-tokens`.
+</Step>
+<Step>
+### Create the token
+
+Press **Create token**, enter a **Token name**, choose its permissions (at least one) and set **Expires in days**, or choose **Never expires**.
+</Step>
+<Step>
+### Copy it
+
+The dialog **Token created: \{name\}** shows the token once: "Copy this token now. It will not be shown again." Press **Copy to clipboard**, store the token safely, then press **I’ve saved it**.
+</Step>
+</Steps>
+
+The token list shows when each token was last used and when it expires. **Edit token** changes a token; **Revoke** stops it at once and cannot be undone.
+
 ## API base URL
 
-The API base URL is your Opero web app address followed by `/api`, for example `https://opero.kodasoft.pl/api` in Opero cloud or `https://<your Opero address>/api` on a self-hosted installation. The token pages in Opero show it under **Connection details**.
+The API base URL is your Opero web app address followed by `/api`, for example `https://opero.kodasoft.pl/api` in Opero cloud or `https://<your Opero address>/api` on a self-hosted installation. The **Company API tokens** page shows it in the **Connection details** card as **REST API base URL**, with a copy button.
 
 Use it as the prefix for every API path:
 
@@ -27,7 +52,7 @@ Use it as the prefix for every API path:
 {API_BASE_URL}/v1/ping
 ```
 
-Replace `{API_BASE_URL}` with the base URL assigned to your workspace.
+Replace `{API_BASE_URL}` with the REST API base URL shown on the Company API tokens page.
 
 ## First request
 
@@ -38,11 +63,11 @@ curl "{API_BASE_URL}/v1/ping" \
   -H "Authorization: Bearer ek_..."
 ```
 
-If the request succeeds, your token can authenticate against the API.
+If the request succeeds, your token can authenticate against the API. The response names the token, the organization and the company the token belongs to. A missing or invalid token gets `401`.
 
 ## API Reference
 
-Use the [Opero API reference](/docs/en/api) when you want to check available API operations or inspect request and response schemas.
+Use the [Opero API reference](/docs/en/api) when you want to check available API operations or inspect request and response schemas. [Authentication](/docs/en/api/authentication) describes how to send the token.
 
 ## Next step
 

@@ -1,31 +1,82 @@
 ---
-title: "Attachments"
-description: "Do rekordu dopina się pliki: skany, umowy, zdjęcia, oferty. Załączniki trzymają dokumenty tam, gdzie ich miejsce, przy sprawie, której dotyczą."
+title: "Files"
+description: "Keep a record's documents in its Files tab: upload, preview, download, describe and remove them."
 ---
 
-## Files at the matter
+The **Files** tab of the side panel keeps the documents that belong to a record: scans, offers, photos, generated PDFs. This page shows how to upload, preview, download, describe and remove them.
 
-An attachment is a file pinned to a record: a scan of the signed contract at that contract, a photo of the fault at a ticket, a PDF offer at an inquiry. Thanks to this, documents do not circulate through e-mails or drives, but lie where you look for them, at the matter they concern.
+![The Files tab of a record with two PDF files, Upload and the grid and list view buttons](/docs/_assets/opero/05-rekordy/files-tab.en.webp)
 
-Attachments have a fixed place: the **Attachments tab in the form's side panel**. It is part of the system, so it looks the same on every record and does not need to be searched for.
+## Where to find it
 
-File fields in the main area are something else. They appear when a record has a specific, named document, for example a Handover report scan field. The Attachments tab takes everything else.
+- Record page → side panel → **Files**. The tab shows the number of files, for example **Files 2**.
+- On the create page the Files tab already works: files you upload are attached when you create the record.
 
-## Working with attachments
+| You need | For |
+| --- | --- |
+| Read access to the record | Seeing and downloading its files. |
+| The company permission "Create Attachments" (`company.attachments.create`) | Uploading. Without it, **Upload** is not shown. |
+| "Update Attachments" (`company.attachments.update`) | Editing a file's details. |
+| "Delete Attachments" (`company.attachments.delete`) | Removing a file from the record. |
 
-- **You add a file** to the record by pointing to it on your disk. Once added, it is visible to everyone who has access to the record.
-- **You open and download** the attached files to review them or send them on.
-- **Many files** at one record is the norm: you keep the matter's set of documents together.
+## Upload a file
 
-> **Example.** To a complaint ticket you attach a photo of the damage and a scan of the receipt. The person who takes over the matter sees both files right away on the form and does not have to ask for them.
+Do one of these:
 
-## Good habits
+- Press **Upload** and choose files on your disk.
+- Drag files onto the tab ("Drop files to upload").
+- Paste an image from the clipboard.
 
-- **Name files sensibly** before adding them. `lease-2026.pdf` says more than `scan0001.pdf`, especially when there are several files at a record.
-- **Add the final version**, not five drafts. If a document has versions, attach the one in force, so no one works on an outdated one.
-- **Do not duplicate what is a field.** The amount from an invoice is a field, not a reason to look into the PDF every time. An attachment is the proof and the original; fields are the data to work with.
+The file appears in the tab at once, for everyone who can see the record. Adding it is recorded in [Changes history](/docs/en/opero/05-rekordy/historia-zmian) as **Attachment added**. The maximum file size is set by the organization.
 
-## What to keep in mind
+## Preview and download
 
-- **An attachment is seen by everyone with access to the record.** Before you attach a file with sensitive data, make sure the circle of people with access to this matter is the right one.
-- **Deleting a file is sometimes irreversible.** Delete deliberately, and if you are unsure, ask before removing someone else's attachment.
+- Switch between **Grid view** and **List view** with the buttons at the top.
+- Click a file to preview it in the panel. PDF files have pages, zoom and thumbnails; audio files can be played. When a type cannot be previewed you see "Preview is not available for this file type." **Back to files** returns to the list.
+- **Open attachment** opens the file; **Download attachment** saves it.
+- Drag a file by its handle to change the order.
+
+## Where a file came from
+
+| Badge | Meaning |
+| --- | --- |
+| "Uploaded by \{name\}" | Uploaded by that person. |
+| "From content · \{field\}" | An image embedded in a rich-text field of the record. |
+| "From conversation" | A file from a helpdesk conversation. |
+
+Rules can also attach files and delete attachments; see [Rule steps](/docs/en/opero/07-automatyzacja/akcje). The tab refreshes by itself when a person, a rule or an integration adds a file.
+
+## Describe a file
+
+<Steps>
+<Step>
+Open the file's ⋯ menu and choose **Edit**.
+</Step>
+<Step>
+In **Edit metadata**, change the **Display name**, choose a **Kind** (for example **Approval** or **Receipt**) and add a **Description**.
+</Step>
+<Step>
+Press **Save**.
+</Step>
+</Steps>
+
+## Remove a file
+
+Open the file's ⋯ menu and choose **Delete**. Opero asks "Remove attachment?": "This removes the attachment link, not necessarily the file." Confirm with **Delete**. Anyone with "Delete Attachments" can remove any file of the record.
+
+## Files tab or a file field
+
+A file field in the form body holds a specific, named document, for example "Signed contract". The Files tab takes every other file. See [File and signature fields](/docs/en/opero/05-rekordy/pola-plikow).
+
+## For administrators
+
+The maximum upload size is set in **Manage** → **Modules** → **File limits**. Attachment permissions are part of company roles in **Manage** → **Organization** → **Roles**; see [Roles and permissions](/docs/en/opero/11-konto-i-dostep/role-i-uprawnienia).
+
+## Related
+
+- [The side panel](/docs/en/opero/05-rekordy/panel-boczny)
+- [File and signature fields](/docs/en/opero/05-rekordy/pola-plikow)
+- [Rich text fields](/docs/en/opero/05-rekordy/pola-tekstu-sformatowanego)
+- [Record change history](/docs/en/opero/05-rekordy/historia-zmian)
+- [Rule steps](/docs/en/opero/07-automatyzacja/akcje)
+- [Roles and permissions](/docs/en/opero/11-konto-i-dostep/role-i-uprawnienia)

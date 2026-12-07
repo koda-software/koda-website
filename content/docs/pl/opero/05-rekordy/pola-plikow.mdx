@@ -1,38 +1,66 @@
 ---
-title: "Pola plików i podpis"
-description: "Jak dołączać dokumenty do rekordu, czym różni się pole jednego pliku od pola wielu plików i jak działa pole podpisu odręcznego."
+title: "Pola plików i podpisu"
+description: "Pola jednego pliku, wielu plików i podpisu: przesyłanie, akceptowane typy oraz to, jak narysowany podpis jest zapisywany i blokowany."
 ---
 
-## Dokumenty przy rekordzie
+Pola plików przechowują nazwane dokumenty w treści formularza rekordu, na przykład „Podpisana umowa” albo „Plakat”. Pole podpisu rejestruje podpis narysowany na ekranie. Ta strona pokazuje, jak przesłać, zamienić i usunąć plik oraz jak się podpisać.
 
-Sprawa rzadko kończy się na wypełnieniu pól. Do zgłoszenia dochodzi zdjęcie usterki, do umowy skan podpisanego egzemplarza, do wniosku faktura. W Opero takie dokumenty trzyma się **przy rekordzie**, a nie na dysku sieciowym, dzięki czemu są zawsze razem ze sprawą, której dotyczą.
+## Gdzie to znaleźć [#where-to-find-it]
 
-## Jeden plik czy wiele
+Pola plików i podpisu są na formularzach rekordów: `/dashboard/<firma>/custom/<moduł>/<obiekt>/<idRekordu>`. Pliki, które nie należą do nazwanego pola, trafiają do zakładki **Pliki** w panelu bocznym; zobacz [Pliki](/docs/pl/opero/05-rekordy/zalaczniki).
 
-| Rodzaj pola | Zachowanie |
-| --- | --- |
-| Pole jednego pliku | mieści dokładnie jeden dokument; wgranie nowego zastępuje poprzedni |
-| Pole wielu plików | mieści listę dokumentów w ustalonej kolejności, dokładasz je pojedynczo |
+![Pole Plik z jednym obrazem i pole Pliki z dwoma dokumentami PDF](/docs/_assets/opero/05-rekordy/file-fields.pl.webp)
 
-Administrator może ograniczyć rodzaj dokumentów przyjmowanych przez pole, na przykład do plików PDF albo obrazów. Jeżeli system nie przyjmuje pliku, to zwykle właśnie ten powód, a nie usterka.
+## Jeden plik czy wiele [#one-file-or-many]
 
-## Miejsce wgrania pliku
+| Typ | Przechowuje | Działania |
+| --- | --- | --- |
+| **Plik** | Jeden plik. | Przesłanie, **Zamień plik**, **Usuń plik**, pobranie. |
+| **Pliki** | Kilka plików. Możesz wybrać kilka naraz. | **Prześlij pliki**, **Dodaj pliki**, usunięcie jednego pliku, **Usuń wszystkie pliki**, pobranie. Pliki zachowują kolejność przesłania. |
 
-Jeżeli pole ma nazwę mówiącą o konkretnym dokumencie, na przykład Skan umowy, wgrywaj tam tylko ten dokument. Reszta materiałów należy do ogólnego pola załączników. Porządek w tym miejscu decyduje o tym, czy da się później cokolwiek znaleźć, i o tym, czy szablon dokumentu sięgnie po właściwy plik.
+Pole przyjmuje tylko typy plików, które wskazał dla niego administrator (na przykład `.pdf,.jpg,.png`). Plik innego typu nie zostanie przyjęty.
 
-## Pole podpisu
+Przesłane pliki są zapisywane razem z rekordem po naciśnięciu **Zapisz zmiany**.
 
-Pole podpisu to miejsce na **podpis odręczny złożony palcem albo rysikiem**, przydatne przy protokołach odbioru, potwierdzeniach wydania i zgodach zbieranych na miejscu u klienta. Razem z samym podpisem zapisywana jest data i godzina złożenia oraz imię i nazwisko osoby podpisującej.
+## Podpisz się w polu podpisu [#sign-in-a-signature-field]
 
-Dwie rzeczy warto wiedzieć.
+![Puste pole podpisu z napisem Podpisz się tutaj, polem na imię i nazwisko i wskazówką, by rysować palcem, rysikiem lub myszą](/docs/_assets/opero/05-rekordy/signature-field.pl.webp)
 
-- Podpis zwykle **zamyka się po złożeniu**: nie da się go nadpisać kolejnym. To celowe, bo inaczej dokument z podpisem nie byłby nic wart.
-- Podpis odręczny w polu **nie jest podpisem kwalifikowanym**. Do dokumentów wymagających skutku prawnego podpisu elektronicznego służy osobny mechanizm, opisany w rozdziale o podpisie elektronicznym.
+<Steps>
+<Step>
+Narysuj podpis w obszarze **Podpisz się tutaj** palcem, rysikiem albo myszą. **Wyczyść** usuwa rysunek, aby narysować go ponownie.
+</Step>
+<Step>
+Wpisz **Imię i nazwisko podpisującego**. Pole wymaga go, gdy administrator zostawił włączone **Wymagaj imienia i nazwiska** (domyślnie).
+</Step>
+<Step>
+Naciśnij **Zatwierdź podpis**.
+</Step>
+</Steps>
 
-> **Przykład.** Monter kończy montaż, wypełnia protokół w telefonie, klient podpisuje palcem na ekranie, a protokół z podpisem i datą zostaje przy zleceniu. Nikt nie wozi papieru do biura.
+Pole pokazuje wtedy podpis i „Podpisał(a) \{name\}, \{date\}”. Opero zapisuje obraz podpisu, czas podpisania, imię i nazwisko podpisującego oraz zalogowanego użytkownika.
 
-## Na co uważać
+**Zablokuj po podpisaniu** jest domyślnie włączone: podpisanego pola nie da się podpisać ponownie. Gdy administrator to wyłączy, pole ma przycisk **Podpisz ponownie**.
 
-- **Nazwa pliku ma znaczenie.** Dokument o nazwie skan\_2.pdf jest bezużyteczny dla osoby, która otworzy sprawę za rok.
-- **Nie dubluj dokumentów** wgrywanych już w innym miejscu procesu. Jeden dokument, jedno miejsce.
-- **Dane wrażliwe** trafiające do załączników podlegają tym samym zasadom, co reszta danych osobowych w firmie. Jeżeli nie musisz ich wgrywać, nie wgrywaj.
+Narysowany podpis to obraz podpisu. Opero nie ma kwalifikowanego podpisu elektronicznego.
+
+## Wskazówki [#tips]
+
+- Nadawaj plikom nazwy, które będą zrozumiałe dla osoby otwierającej rekord za rok.
+- Trzymaj dokument w jednym miejscu: w jego nazwanym polu albo w zakładce Pliki.
+
+## Dla administratorów [#for-administrators]
+
+Administrator dodaje te pola w **Zarządzanie** → **Konfiguracja** → **Dane** → **Moduły własne** → moduł → obiekt → **Dodaj pole** → grupa **Przesyłanie plików**: **Plik**, **Pliki** albo **Podpis**, a potem **Opublikuj**.
+
+- **Plik** i **Pliki**: **Akceptowane typy plików**, lista rozdzielona przecinkami, na przykład `.pdf,.jpg,.png`.
+- **Podpis**: **Kolor pióra**, **Kolor tła** (nieprzezroczysty, jeśli podpis trafia do plików PDF), **Proporcje obszaru podpisu** (od 0,5 do 10, domyślnie 3), **Wymagaj imienia i nazwiska** i **Zablokuj po podpisaniu** (oba domyślnie włączone).
+
+To, jak pliki są pokazane w formularzu (**Tryb wyświetlania**: **Obraz**, **Galeria** albo **Lista**), ustawia się w edytorze układu formularza.
+
+## Powiązane [#related]
+
+- [Pliki](/docs/pl/opero/05-rekordy/zalaczniki)
+- [Panel boczny](/docs/pl/opero/05-rekordy/panel-boczny)
+- [Pola podstawowe](/docs/pl/opero/05-rekordy/pola-podstawowe)
+- [Dokumenty PDF z szablonów](/docs/pl/opero/08-raporty-i-dokumenty/szablony-dokumentow)
