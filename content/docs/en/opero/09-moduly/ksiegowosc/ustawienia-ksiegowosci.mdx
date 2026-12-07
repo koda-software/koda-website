@@ -103,9 +103,13 @@ Press **Run preview** to check the rows against live data, then save with the sa
 </Step>
 </Steps>
 
-For a query source, **Refresh interval** sets how often the query runs again (1 to 43200 minutes, not less than the organization minimum); leave it empty to refresh only on demand with **Refresh items**. **Source preview limit** is 1 to 100 rows. **Archive source** hides a source from the lists.
+For a query source, **Refresh interval** sets how often the query runs again (1 to 43200 minutes, not less than the organization minimum); leave it empty to refresh only on demand with **Refresh items**. **Source preview limit** is 1 to 100 rows. **Archive source** hides a source from the lists and stops its refreshes.
+
+An object source refreshes by itself when a record of that object, or of a related object it reads, changes. A source's query runs with the permissions of whoever last saved the source; when that person loses access, the refresh fails.
 
 Lines from **Record lines** keep their currency: an invoice can use only lines that match its customer and currency, and reserved and billed quantities prevent billing the same line twice.
+
+Object and query sources do not count billed quantities: a line does not disappear once invoiced. Exclude invoiced records yourself, with the source's conditions or in the query, for example by a status field.
 
 ## Custom fields and forms
 

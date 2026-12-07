@@ -42,7 +42,17 @@ In **How the service expects it**, choose **Sent as**. The scheme is fixed once 
 | **API key in the address** | As the query parameter the service names (**Query parameter**). |
 | **Username and password** | Basic authentication, in the header `Authorization: Basic`. |
 | **HMAC signature** | Signs each request body and adds **Signature header** and **Timestamp header**; the secret itself is never sent. |
+| **OAuth 2.0 client credentials** | For APIs such as Microsoft Graph. Opero fetches a short-lived access token with the **OAuth client ID** and **OAuth client secret** and sends it in the header `Authorization: Bearer`. The secret and the token never leave the server. |
 | **Custom secrets** | One to five named secrets (**Secret names**) that the rule places itself through their symbols. Cannot be tested. |
+
+For **OAuth 2.0 client credentials**, also fill in:
+
+- **Token URL**: the provider's OAuth 2.0 token endpoint, `https://` only. When you list hosts below, the token URL's host must be one of them (for Microsoft Graph: `login.microsoftonline.com` next to `graph.microsoft.com`).
+- **Token scope** (optional): the scopes the token asks for, separated by spaces, such as `https://graph.microsoft.com/.default`.
+- **Token audience** (optional): only for providers that ask for it, such as Auth0.
+- **Client authentication**: **In the request body (client_secret_post)** or **In the Authorization header (client_secret_basic)**, as the provider expects.
+
+Opero reuses a token until shortly before it expires and fetches a new one when the service rejects it. If the provider refuses the client ID or secret, the test says *The token endpoint refused the client ID or secret, or answered without a token.* and a rule's step fails with `CREDENTIAL_TOKEN_FAILED`. If the provider does not answer in time, the test says *The token endpoint did not answer in time.* and the step fails with `CREDENTIAL_TOKEN_TIMEOUT`.
 
 **What a rule will send** previews the request as you fill in the form.
 </Step>

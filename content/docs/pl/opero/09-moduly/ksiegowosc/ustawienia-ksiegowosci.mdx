@@ -103,9 +103,13 @@ Naciśnij **Uruchom podgląd**, aby sprawdzić wiersze na rzeczywistych danych, 
 </Step>
 </Steps>
 
-Dla źródła z zapytaniem **Interwał odświeżania** ustala, jak często zapytanie uruchamia się ponownie (od 1 do 43200 minut, nie mniej niż minimum organizacji); zostaw puste, aby odświeżać tylko na żądanie przyciskiem **Odśwież pozycje**. **Limit podglądu źródła** to od 1 do 100 wierszy. **Archiwizuj źródło** ukrywa źródło na listach.
+Dla źródła z zapytaniem **Interwał odświeżania** ustala, jak często zapytanie uruchamia się ponownie (od 1 do 43200 minut, nie mniej niż minimum organizacji); zostaw puste, aby odświeżać tylko na żądanie przyciskiem **Odśwież pozycje**. **Limit podglądu źródła** to od 1 do 100 wierszy. **Archiwizuj źródło** ukrywa źródło na listach i zatrzymuje jego odświeżanie.
+
+Źródło z obiektu odświeża się samo, gdy zmienia się rekord tego obiektu albo powiązanego obiektu, z którego czyta. Zapytanie źródła działa z uprawnieniami osoby, która ostatnio zapisała źródło; gdy ta osoba straci dostęp, odświeżanie kończy się błędem.
 
 Pozycje z **Pozycji rekordu** zachowują swoją walutę: faktura może użyć tylko pozycji zgodnych z jej kontrahentem i walutą, a ilości zarezerwowane i zafakturowane chronią przed podwójnym zafakturowaniem.
+
+Źródła z obiektu i z zapytania nie liczą zafakturowanych ilości: pozycja nie znika po zafakturowaniu. Wykluczaj zafakturowane rekordy sam, warunkiem źródła albo w zapytaniu, na przykład po polu statusu.
 
 ## Pola własne i formularze [#custom-fields-and-forms]
 

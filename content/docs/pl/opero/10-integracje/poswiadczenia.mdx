@@ -42,7 +42,17 @@ W sekcji **Jak usługa go oczekuje** wybierz **Wysyłane jako**. Schematu nie mo
 | **Klucz API w adresie** | Jako parametr zapytania wskazany przez usługę (**Parametr zapytania**). |
 | **Nazwa użytkownika i hasło** | Uwierzytelnianie Basic, w nagłówku `Authorization: Basic`. |
 | **Podpis HMAC** | Podpisuje treść każdego żądania i dodaje **Nagłówek podpisu** i **Nagłówek znacznika czasu**; sam sekret nigdy nie jest wysyłany. |
+| **OAuth 2.0 – poświadczenia klienta** | Dla API takich jak Microsoft Graph. Opero pobiera krótkotrwały token dostępu za pomocą pól **Identyfikator klienta OAuth (Client ID)** i **Sekret klienta OAuth (Client secret)** i wysyła go w nagłówku `Authorization: Bearer`. Sekret i token nigdy nie opuszczają serwera. |
 | **Własne sekrety** | Od jednego do pięciu nazwanych sekretów (**Nazwy sekretów**), które reguła sama wstawia przez ich symbole. Nie da się ich przetestować. |
+
+Dla schematu **OAuth 2.0 – poświadczenia klienta** wypełnij też:
+
+- **Adres tokenu**: punkt końcowy tokenu OAuth 2.0 u dostawcy, tylko `https://`. Jeśli niżej wymienisz hosty, host adresu tokenu musi być wśród nich (dla Microsoft Graph: `login.microsoftonline.com` obok `graph.microsoft.com`).
+- **Zakres tokenu (scope)** (opcjonalnie): zakresy, o które prosi token, oddzielone spacjami, np. `https://graph.microsoft.com/.default`.
+- **Odbiorca tokenu (audience)** (opcjonalnie): tylko dla dostawców, którzy go wymagają, np. Auth0.
+- **Uwierzytelnianie klienta**: **W treści żądania (client_secret_post)** albo **W nagłówku Authorization (client_secret_basic)**, zgodnie z oczekiwaniami dostawcy.
+
+Opero używa tokenu ponownie do chwili tuż przed jego wygaśnięciem i pobiera nowy, gdy usługa go odrzuci. Jeśli dostawca odrzuci identyfikator lub sekret klienta, test pokazuje *Punkt końcowy tokenu odrzucił identyfikator lub sekret klienta albo odpowiedział bez tokenu.*, a krok reguły kończy się błędem `CREDENTIAL_TOKEN_FAILED`. Jeśli dostawca nie odpowie na czas, test pokazuje *Punkt końcowy tokenu nie odpowiedział na czas.*, a krok – błędem `CREDENTIAL_TOKEN_TIMEOUT`.
 
 **Co wyśle reguła** pokazuje podgląd żądania w trakcie wypełniania formularza.
 </Step>
