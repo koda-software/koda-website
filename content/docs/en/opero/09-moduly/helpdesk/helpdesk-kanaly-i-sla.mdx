@@ -32,6 +32,8 @@ This page is for the organization administrator. It covers a desk's intake forms
 
 Intake forms are the forms requesters use to open tickets on a desk. They are listed in the desk's **Channels** section with their **Name**, **Key**, **Who can submit**, **Preset values** and **Status**. Each form is saved on its own screen.
 
+![A desk's Channels section: the Intake forms table with New intake form, and Mailboxes with Add mailbox](/docs/_assets/opero/09-moduly/helpdesk/desk-channels.en.webp)
+
 <Steps>
 <Step>
 Under **Intake forms**, press **New intake form**, enter the **Name** and **Key**, and create it.
@@ -44,6 +46,8 @@ Arrange the form's fields in its layout editor and publish it (see [Arrange a fo
 </Step>
 <Step>
 Press **Edit access** (or **Access & link…** in the forms table). Choose who can submit: **Company members**, **Portal members** (then the **Portals and roles**) or **Anyone with the link**. Pick the **Receiving company**: only companies the desk is available in are listed.
+
+![The Access and link dialog of an intake form: Anyone with the link selected, Receiving company chosen and Require email confirmation on](/docs/_assets/opero/09-moduly/helpdesk/intake-form-access.en.webp)
 </Step>
 <Step>
 For **Anyone with the link**, keep **Require email confirmation** on: a request becomes a ticket only after the sender confirms the e-mail address. Copy the address under **Form link**; **Generate a new link** replaces it and the old link stops working.
@@ -82,16 +86,20 @@ SLA policies set response and resolution targets. Policies are tried in **Match 
 On the **SLA policies** tab, press **New policy**.
 </Step>
 <Step>
-Enter the **Name** and **Key** (cannot change later). Pick a **Business calendar** so targets count only working time, or keep **24/7 (no calendar)**; see [Business calendars](/docs/en/opero/06-procesy-i-zadania/kalendarze-robocze). Under **Pause the clock while the ticket is**, choose the categories that pause the timers.
+Enter the **Name** and **Key** (cannot change later). Pick a **Business calendar** so targets count only working time, or keep **No calendar (24/7)**; see [Business calendars](/docs/en/opero/06-procesy-i-zadania/kalendarze-robocze). Under **Pause the clock while the ticket is**, choose the categories that pause the timers.
+
+![The General section of an SLA policy: Name, Key, Description, Business calendar set to No calendar (24/7) and the statuses that pause the clock](/docs/_assets/opero/09-moduly/helpdesk/sla-policy-general.en.webp)
 </Step>
 <Step>
-Set the conditions: **Desks**, **Companies**, **Priorities**, **Ticket types**, **Channels**, **Any of these tags** and **Contractors**. All filled conditions must match; several values in one condition mean any of them. Empty conditions match every ticket.
+Set the conditions: **Desks**, **Companies**, **Priorities**, **Channels**, **Ticket types** and **Any of these tags**. All filled conditions must match; several values in one condition mean any of them. Empty conditions match every ticket. Conditions set through the API (contractors, custom fields) are not shown in the editor and are kept when you save.
 </Step>
 <Step>
 Under **Targets**, enter hours or minutes per **Priority level** and metric (**First response**, **Next response**, **Resolution**). Leave a cell empty for no target.
 </Step>
 <Step>
 Optionally add **Escalation levels** (**Add escalation level**): a **Level key**, the **SLA metric**, an **Offset in minutes** and **Before or after the due time**. Each level fires the SLA warning or breached trigger; add rules on those triggers to act on it (**Go to rules**).
+
+![The Targets grid with hours and minutes per priority for First response, Next response and Resolution, and two Escalation levels that fire before the due time](/docs/_assets/opero/09-moduly/helpdesk/sla-policy-targets.en.webp)
 </Step>
 <Step>
 Press **Create**.
@@ -116,6 +124,8 @@ Optionally enter a **Shortcut**: 1 to 40 lowercase letters, digits, hyphens or u
 </Step>
 <Step>
 Write the **Response text**. **Variables you can use** lists the ticket values you can insert, such as the ticket reference, subject and priority, the requester's name and e-mail, the agent's name and the desk name. Images and record links are not allowed. Save.
+
+![The New canned response dialog with Response title, Desk set to All desks, Shortcut and Response text](/docs/_assets/opero/09-moduly/helpdesk/canned-response-new.en.webp)
 </Step>
 </Steps>
 

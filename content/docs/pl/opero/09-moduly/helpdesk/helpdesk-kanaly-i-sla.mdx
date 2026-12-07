@@ -32,6 +32,8 @@ Ta strona jest dla administratora organizacji. Opisuje formularze zgłoszeniowe 
 
 Formularze zgłoszeniowe to formularze, przez które zgłaszający otwierają zgłoszenia w dziale. Sekcja **Kanały** działu pokazuje je z kolumnami **Nazwa**, **Klucz**, **Kto może wysłać**, **Ustawienia wstępne** i **Status**. Każdy formularz zapisuje się na jego własnym ekranie.
 
+![Sekcja Kanały działu: tabela Formularze zgłoszeniowe z przyciskiem Nowy formularz zgłoszeniowy i Skrzynki pocztowe z przyciskiem Dodaj skrzynkę](/docs/_assets/opero/09-moduly/helpdesk/desk-channels.pl.webp)
+
 <Steps>
 <Step>
 W części **Formularze zgłoszeniowe** naciśnij **Nowy formularz zgłoszeniowy**, wpisz **Nazwa** i **Klucz** i utwórz formularz.
@@ -44,6 +46,8 @@ Ułóż pola formularza w jego edytorze układu i opublikuj go (zobacz [Układan
 </Step>
 <Step>
 Naciśnij **Edytuj dostęp** (albo **Dostęp i link…** w tabeli formularzy). Wybierz, kto może wysłać formularz: **Członkowie firmy**, **Użytkownicy portalu** (wtedy także **Portale i role**) albo **Każdy z linkiem**. Wybierz **Firma otrzymująca zgłoszenia**: na liście są tylko firmy, w których dział jest dostępny.
+
+![Okno Dostęp i link formularza zgłoszeniowego: wybrane Każdy z linkiem, wybrana Firma otrzymująca zgłoszenia i włączone Wymagaj potwierdzenia adresu e-mail](/docs/_assets/opero/09-moduly/helpdesk/intake-form-access.pl.webp)
 </Step>
 <Step>
 Przy **Każdy z linkiem** zostaw włączone **Wymagaj potwierdzenia adresu e-mail**: zgłoszenie powstaje dopiero po potwierdzeniu adresu przez nadawcę. Skopiuj adres z **Link do formularza**; **Wygeneruj nowy link do formularza** zastępuje go, a stary link przestaje działać.
@@ -82,16 +86,20 @@ Zasady SLA wyznaczają cele czasu odpowiedzi i rozwiązania. Zasady są sprawdza
 Na karcie **Zasady SLA** naciśnij **Nowa polityka**.
 </Step>
 <Step>
-Wpisz **Nazwa** i **Klucz** (nie można go później zmienić). Wybierz **Kalendarz roboczy**, aby cele liczyły tylko czas pracy, albo zostaw **24/7 (bez kalendarza)**; zobacz [Kalendarze robocze](/docs/pl/opero/06-procesy-i-zadania/kalendarze-robocze). W **Wstrzymuj zegar, gdy zgłoszenie ma status** wybierz kategorie, które wstrzymują liczniki.
+Wpisz **Nazwa** i **Klucz** (nie można go później zmienić). Wybierz **Kalendarz roboczy**, aby cele liczyły tylko czas pracy, albo zostaw **Bez kalendarza (24/7)**; zobacz [Kalendarze robocze](/docs/pl/opero/06-procesy-i-zadania/kalendarze-robocze). W **Wstrzymuj zegar, gdy zgłoszenie ma status** wybierz kategorie, które wstrzymują liczniki.
+
+![Sekcja Ogólne zasady SLA: Nazwa, Klucz, Opis, Kalendarz roboczy ustawiony na Bez kalendarza (24/7) i statusy, które wstrzymują zegar](/docs/_assets/opero/09-moduly/helpdesk/sla-policy-general.pl.webp)
 </Step>
 <Step>
-Ustaw warunki: **Działy**, **Firmy**, **Priorytety**, **Typy zgłoszeń**, **Kanały**, **Dowolny z tagów** i **Kontrahenci**. Wszystkie wypełnione warunki muszą być spełnione; kilka wartości w jednym warunku oznacza dowolną z nich. Puste warunki pasują do każdego zgłoszenia.
+Ustaw warunki: **Działy**, **Firmy**, **Priorytety**, **Kanały**, **Typy zgłoszeń** i **Dowolny z tagów**. Wszystkie wypełnione warunki muszą być spełnione; kilka wartości w jednym warunku oznacza dowolną z nich. Puste warunki pasują do każdego zgłoszenia. Warunki ustawione przez API (kontrahenci, pola własne) nie są widoczne w edytorze i zostają zachowane przy zapisie.
 </Step>
 <Step>
 W **Cele** wpisz godziny lub minuty dla każdego **Poziom priorytetu** i miary (**Pierwsza odpowiedź**, **Kolejna odpowiedź**, **Rozwiązanie**). Zostaw pole puste, jeśli nie ma celu.
 </Step>
 <Step>
 Opcjonalnie dodaj **Poziomy eskalacji** (**Dodaj poziom eskalacji**): **Klucz poziomu**, **Miara SLA**, **Przesunięcie w minutach** oraz **Przed terminem lub po nim**. Każdy poziom uruchamia wyzwalacz ostrzeżenia lub przekroczenia SLA; dodaj reguły na tych wyzwalaczach, aby na niego zareagować (**Przejdź do reguł**).
+
+![Siatka Cele z godzinami i minutami dla każdego priorytetu w kolumnach Pierwsza odpowiedź, Kolejna odpowiedź i Rozwiązanie oraz dwa Poziomy eskalacji uruchamiane przed terminem](/docs/_assets/opero/09-moduly/helpdesk/sla-policy-targets.pl.webp)
 </Step>
 <Step>
 Naciśnij **Utwórz**.
@@ -116,6 +124,8 @@ Opcjonalnie wpisz **Skrót**: od 1 do 40 małych liter, cyfr, łączników lub p
 </Step>
 <Step>
 Napisz **Treść odpowiedzi**. **Zmienne, których możesz użyć** pokazuje wartości zgłoszenia, które możesz wstawić, takie jak numer, temat i priorytet zgłoszenia, imię i nazwisko oraz e-mail zgłaszającego, imię i nazwisko agenta i nazwa działu. Obrazy i linki do rekordów są niedozwolone. Zapisz.
+
+![Okno Nowa gotowa odpowiedź z polami Tytuł odpowiedzi, Dział helpdesku ustawionym na Wszystkie działy, Skrót i Treść odpowiedzi](/docs/_assets/opero/09-moduly/helpdesk/canned-response-new.pl.webp)
 </Step>
 </Steps>
 
