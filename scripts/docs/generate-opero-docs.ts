@@ -116,7 +116,7 @@ async function writeLocaleDocs(locale: Locale, pages: DocumentationPage[]) {
     `${JSON.stringify(
       {
         title: 'Opero',
-        pages: ['index', ...sections.map((section) => section.key)],
+        pages: sections.map((section) => section.key),
       },
       null,
       2,

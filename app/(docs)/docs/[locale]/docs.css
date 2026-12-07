@@ -111,30 +111,11 @@
   color: #fb923c;
 }
 
-#nd-sidebar
-  [data-radix-scroll-area-viewport]
-  div[data-state]
-  div[data-state]
-  > button {
-  color: color-mix(
-    in oklab,
-    var(--color-fd-foreground) 64%,
-    var(--color-fd-muted-foreground)
-  );
-  font-size: 0.875rem;
-  font-weight: 400;
-}
-
-#nd-sidebar
-  [data-radix-scroll-area-viewport]
-  div[data-state]
-  div[data-state]
-  > button
-  svg[data-icon='true'] {
-  color: var(--opero-blue);
-  opacity: 0.8;
-}
-
+/*
+ * Top-level sidebar links (Witamy, Pierwsze kroki z API) read as peers of the section folders.
+ * Everything nested is left to fumadocs, which indents each level by depth and draws the guide
+ * line and active marker; overriding padding per selector depth made deep levels collapse.
+ */
 #nd-sidebar [data-radix-scroll-area-viewport] > div > a,
 #nd-sidebar [data-radix-scroll-area-viewport] > div > div > a {
   color: color-mix(in oklab, var(--color-fd-foreground) 82%, transparent);
@@ -144,47 +125,6 @@
 #nd-sidebar [data-radix-scroll-area-viewport] > div > a[data-active='true'],
 #nd-sidebar [data-radix-scroll-area-viewport] > div > div > a[data-active='true'] {
   color: var(--color-fd-primary);
-}
-
-#nd-sidebar
-  [data-radix-scroll-area-viewport]
-  div[data-state]
-  div[data-state]
-  > div {
-  margin-block: 0.125rem 0.25rem;
-}
-
-#nd-sidebar
-  [data-radix-scroll-area-viewport]
-  div[data-state]
-  > div::before,
-#nd-sidebar
-  [data-radix-scroll-area-viewport]
-  div[data-state]
-  div[data-state]
-  > div::before {
-  display: none;
-}
-
-#nd-sidebar
-  [data-radix-scroll-area-viewport]
-  div[data-state]
-  div[data-state]
-  > div
-  a {
-  min-height: 1.875rem;
-  padding-inline-start: 1.75rem !important;
-  color: var(--color-fd-muted-foreground);
-  font-size: 0.8375rem;
-}
-
-#nd-sidebar
-  [data-radix-scroll-area-viewport]
-  div[data-state]
-  div[data-state]
-  > div
-  a::before {
-  display: none;
 }
 
 /* The developer portal (components/developer/portal-shell.tsx): its own accent, so it never reads as the product docs. */

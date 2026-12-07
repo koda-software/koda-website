@@ -10,6 +10,24 @@ export const source = loader({
   // fumadocs' default URL puts the locale in front of baseUrl (/en/docs/…). The public URLs
   // are /docs/en/…, so build them here.
   url: (slugs, locale) => `/docs/${[locale ?? defaultLocale, ...slugs].join('/')}`,
+  plugins: [
+    {
+      name: 'sidebar-title',
+      // A page's optional `sidebarTitle` frontmatter replaces its long title in the sidebar
+      // only; the page heading, metadata and search keep `title`.
+      transformPageTree: {
+        file(node, filePath) {
+          if (!filePath) return node;
+          const file = this.storage.read(filePath);
+          const sidebarTitle =
+            file?.format === 'page' && 'sidebarTitle' in file.data ? file.data.sidebarTitle : undefined;
+          // Mutate rather than copy: the builder keeps its own bookkeeping on the node object.
+          if (typeof sidebarTitle === 'string' && sidebarTitle) node.name = sidebarTitle;
+          return node;
+        },
+      },
+    },
+  ],
 });
 
 /**

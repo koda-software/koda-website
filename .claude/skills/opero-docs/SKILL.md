@@ -96,6 +96,18 @@ and their PL twins.
   "Set up …" / "Konfiguracja …". Not "Introduction" alone.
 - `description`: one sentence in the page's language saying what the page answers, naming the
   screen and the main tasks. Kajtek chooses pages by it.
+- `sidebarTitle` (optional): a short sidebar label when `title` would wrap past two lines in the
+  sidebar (about 35+ characters), e.g. `Monitorowanie` for "Monitorowanie: dzienniki, …". Set it in
+  both locales. Only the sidebar uses it; the H1, metadata, search and Kajtek keep `title`.
+
+**Sidebar structure** (`meta.json`)
+
+- Never list `index` in `pages`: a folder's `index.mdx` becomes the folder header's link. Listing it
+  adds a duplicate child with the folder's own name.
+- A module folder with an overview page sets `"pagesIndex": "<slug>"` (the overview opens from the
+  folder header) and leaves that slug out of `pages`.
+- A module folder with a single page is listed in its parent as `"...<folder>"`, so the page shows
+  as a plain link instead of a folder that opens to one item.
 
 **Body skeleton**
 
