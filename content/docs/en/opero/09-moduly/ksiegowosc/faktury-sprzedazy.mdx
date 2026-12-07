@@ -1,0 +1,129 @@
+---
+title: "Sales invoices"
+description: "Create a sales document, assign its number and lock it, send it to KSeF, record payments, and correct or cancel it with corrections."
+---
+
+A sales invoice in Opero starts as a draft, gets its final number when you issue it, and is then locked: you change it only with a correction. This page covers creating a sales document, issuing it, recording payments, and correcting or cancelling an issued invoice.
+
+## Where to find it
+
+| What | Where |
+| --- | --- |
+| The list | The **Sales invoices** item in the company menu: a page with the sales documents list, at `/dashboard/<company>/pages/sales-invoices`. The administrator may rename or move it. |
+| An invoice | `/dashboard/<company>/modules/sales-invoices/<id>`. |
+| A new document | **Create** in the list toolbar, or `/dashboard/<company>/modules/sales-invoices/new`. |
+
+The actions that change an invoice (issuing, KSeF, corrections) sit in the side panel, on the **General** tab.
+
+| You need | For |
+| --- | --- |
+| The accounting module, with sales invoices switched on for the installation | Everything on this page. Without the module the page says it is switched off. |
+| `company.salesInvoices.read`, `.create`, `.update`, `.delete` | Seeing, creating, editing and deleting sales documents. |
+| `company.salesInvoices.payments` | Recording payments. |
+
+## Create a sales document
+
+<Steps>
+<Step>
+On the sales invoices list, press **Create**. The **New sales document** form opens.
+</Step>
+<Step>
+In **Document header**, choose the **Document mode** (**Sales invoice** or **Instruction**), the **Document contractor**, the **Issue date**, **Sale date** and **Document currency**. For a foreign currency, **Settlement** holds the exchange rate.
+</Step>
+<Step>
+Add lines with **Add line**. For each line pick a **Service** from the [service catalog](/docs/en/opero/09-moduly/ksiegowosc/katalog-uslug) or type the **Line name**, then fill quantity, **UoM**, **Unit net price**, **Discount** and **VAT code**. **Tax amount override** replaces the computed VAT of a line. **Invoice summary** and **Totals** update as you type.
+</Step>
+<Step>
+In **Payment**, set the **Due date** (it can come **From contractor payment terms**), the **Payment method**, the seller bank accounts printed on the invoice and **Split payment (MPP)**.
+</Step>
+<Step>
+In **Additional information**, check the **Numbering series** and the **Visualization language**, and add a **Document description**.
+</Step>
+<Step>
+Press **Create document**. The document is saved as a draft.
+</Step>
+</Steps>
+
+A line's source shows as **Manual line**, **Catalog item source**, **Billable item** or **External import**. The organization can require that every line comes from the catalog or from a billable item.
+
+Until it is numbered, the document's header reads **Invoicing instruction**. A draft can be edited with **Edit** and deleted.
+
+## Issue the invoice
+
+![A draft sales document with the Issue invoice action in the side panel](/docs/_assets/opero/09-moduly-gotowe/sales-issue.en.webp)
+
+<Steps>
+<Step>
+Open the draft. The side panel says "This invoice has no final number yet".
+</Step>
+<Step>
+Press **Issue invoice**.
+</Step>
+<Step>
+Read the dialog "Assign a number and lock this invoice?" and press **Confirm number and lock**.
+</Step>
+</Steps>
+
+![The confirmation: Opero assigns a permanent number and locks the document; this does not send it to KSeF](/docs/_assets/opero/09-moduly-gotowe/sales-issue-dialog.en.webp)
+
+Opero assigns the next number from the numbering series and locks the invoice: **Edit** disappears and the invoice cannot be deleted. Issuing does not send the invoice to KSeF.
+
+When no numbering series is configured, the invoice says "No numbering series is configured, so this invoice cannot be issued." Administrators see **Configure numbering** there; see [Set up accounting](/docs/en/opero/09-moduly/ksiegowosc/ustawienia-ksiegowosci#create-a-numbering-series).
+
+## Send it to KSeF
+
+When the organization uses the KSeF integration, an issued invoice shows **Send to KSeF** in the side panel. A rule can also send invoices automatically. Statuses, the KSeF number and the UPO are described in [KSeF: sending and receiving invoices](/docs/en/opero/09-moduly/ksiegowosc/ksef-i-eksport-ksiegowy).
+
+## Record payments
+
+The **Payments** section shows the payment status (**Unpaid**, **Partially paid**, **Paid**, **Overpaid** or **Review needed**), the amount left to pay and, after the due date, how many days the payment is overdue, for example **Overdue 11 days**.
+
+![The Payments section of a partially paid, overdue invoice](/docs/_assets/opero/09-moduly-gotowe/invoice-payments.en.webp)
+
+<Steps>
+<Step>
+Press **Record payment**.
+</Step>
+<Step>
+Enter the **Amount**, or use **Full remaining**, and the **Payment date**. Optionally choose **How it was paid**, add the **Payment reference** (transfer title or statement line) and a **Note**. A refund is a negative amount.
+</Step>
+<Step>
+Press the save button, which shows the amount, for example **Record PLN 1,000.00**.
+</Step>
+</Steps>
+
+**More payment actions** opens the **Payment register**, where you can **Void payment** (it stays in the register), and **Put on hold**, which shows the reason to everyone who opens the invoice. **Release hold** lifts it.
+
+Opero does not send payment reminders by itself. A reminder for overdue invoices is a rule.
+
+## Correct or cancel an issued invoice
+
+An issued invoice is changed only through a correction: "This invoice is issued and locked. To change or cancel it, create a correction."
+
+- **Create correction** opens a new correction document with the lines before and after the correction and the **Correction reason**.
+- **Cancel invoice** asks "How should this invoice be cancelled?":
+  - **Cancel internally**, only when the invoice never reached the buyer or another system. You enter the **Cancellation reason** and confirm that the invoice was not delivered. The invoice keeps its number, is marked **Cancelled** and cannot be edited or sent.
+  - **Create a zeroing correction**, when the invoice entered circulation. Choose **Zero only**, or **Zero and start replacement** to also get a new draft to issue.
+
+For advance invoices, the side panel offers **New advance** and **Create settlement** for the same order.
+
+## Notes and limits
+
+- A PDF of the invoice is produced by a rule or the API, not by a button on the invoice. See [PDF documents from templates](/docs/en/opero/08-raporty-i-dokumenty/szablony-dokumentow).
+- The invoice keeps the contractor's data from the moment it was created. Later changes to the contractor do not reach it.
+- **Budget assignments** at the bottom of the invoice assign its amount to budgets; see [Budgets](/docs/en/opero/09-moduly/budzetowanie/budzety#attribute-documents).
+- ⋯ → **Changes history** shows who changed what.
+
+## Set it up
+
+An administrator configures sales invoices in **Manage** → **Modules** → **Accounting** (`/manage/<orgId>/modules/accounting`; see [Set up accounting](/docs/en/opero/09-moduly/ksiegowosc/ustawienia-ksiegowosci)): [**Invoice numbering**](/docs/en/opero/09-moduly/ksiegowosc/ustawienia-ksiegowosci#create-a-numbering-series) (`/manage/<orgId>/modules/accounting/invoice-numbering`), **Lines source**, **Custom fields** and **Forms**. Corrections need their own numbering series. The exchange-rate policy is in the user menu → **Company settings** → **Accounting settings**. Switching sales invoices on is done by the operator of the installation.
+
+## Related
+
+- [Contractors](/docs/en/opero/09-moduly/kontrahenci/kontrahenci)
+- [Service catalog](/docs/en/opero/09-moduly/ksiegowosc/katalog-uslug)
+- [Cost invoices](/docs/en/opero/09-moduly/ksiegowosc/faktury-kosztowe)
+- [KSeF: sending and receiving invoices](/docs/en/opero/09-moduly/ksiegowosc/ksef-i-eksport-ksiegowy)
+- [The side panel](/docs/en/opero/05-rekordy/panel-boczny)
+- [Set up accounting](/docs/en/opero/09-moduly/ksiegowosc/ustawienia-ksiegowosci)
+- [Budgets](/docs/en/opero/09-moduly/budzetowanie/budzety)

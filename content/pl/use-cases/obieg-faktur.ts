@@ -11,7 +11,7 @@ const whiteListTool = localizeToolPath("pl", "whiteList");
 const documentsPage = localizeFeaturePath("pl", "documents");
 const integrationsPage = localizeFeaturePath("pl", "integrations");
 const processesPage = localizeFeaturePath("pl", "processes");
-const costInvoiceDocs = "/docs/pl/opero/09-moduly-gotowe/faktury-kosztowe";
+const costInvoiceDocs = "/docs/pl/opero/09-moduly/ksiegowosc/faktury-kosztowe";
 
 /**
  * Electronic cost-invoice workflow with KSeF. The copy was written against Senuto Writer brief

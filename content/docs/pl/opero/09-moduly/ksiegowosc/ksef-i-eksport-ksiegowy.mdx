@@ -1,0 +1,95 @@
+---
+title: "KSeF: wysyłanie i odbieranie faktur"
+description: "Wysyłaj numerowane faktury sprzedaży do KSeF, śledź ich status i UPO, przeglądaj faktury zakupowe pobrane z KSeF i wyjaśniaj zablokowane wysyłki."
+---
+
+KSeF to Krajowy System e-Faktur. Dzięki integracji KSeF Opero wysyła twoje faktury sprzedaży do KSeF, przechowuje ich numer KSeF i potwierdzenie UPO oraz pobiera faktury zakupowe wystawione twojej firmie. Ta strona opisuje wysyłkę, statusy, dwie listy robocze KSeF i przekazanie do księgowości.
+
+## Gdzie to znaleźć [#where-to-find-it]
+
+| Co | Gdzie |
+| --- | --- |
+| Wysyłka faktury | Panel boczny faktury sprzedaży, zakładka **Ogólne**: **Wyślij do KSeF**. |
+| **Faktury z KSeF** | Pozycja menu dodawana przez administratora (zobacz [Konfiguracja menu](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-menu#built-in-items)); `/dashboard/<firma>/modules/cost-invoices/ksef-inbound`. |
+| **Zablokowane wysyłki KSeF** | Pozycja menu dodawana przez administratora (zobacz [Konfiguracja menu](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-menu#built-in-items)); `/dashboard/<firma>/modules/sales-invoices/ksef-submissions`. |
+
+Wszystko to wymaga integracji KSeF przyznanej organizacji i aktywnej oraz modułu księgowości z włączonymi fakturami sprzedaży albo kosztowymi. Do oglądania list roboczych potrzebujesz `company.costInvoices.read` (Faktury z KSeF) albo `company.salesInvoices.read` (Zablokowane wysyłki KSeF).
+
+Administrator podłącza KSeF na pasku administracyjnym: **Integracje** → **KSeF** (`/manage/<orgId>/integrations/ksef`; zobacz [Konfiguracja KSeF](/docs/pl/opero/09-moduly/ksiegowosc/konfiguracja-ksef)), a listy robocze dodaje do menu firmy w **Zarządzanie** → **Konfiguracja** → **Interfejs** → **Menu** → **Dodaj element nawigacji** → **Wbudowany element menu** (zobacz [Dodaj pozycje menu KSeF](/docs/pl/opero/09-moduly/ksiegowosc/konfiguracja-ksef#add-the-ksef-menu-items)).
+
+## Wysyłka faktury do KSeF [#send-an-invoice-to-ksef]
+
+Do KSeF można wysłać tylko fakturę z nadanym numerem i zablokowaną. Faktura, która jest jeszcze poleceniem, pokazuje komunikat „Poleceń nie wysyła się do KSeF”.
+
+<Steps>
+<Step>
+Najpierw wystaw fakturę: **Wystaw fakturę** → **Potwierdź nadanie numeru i blokadę**. Zobacz [Faktury sprzedaży](/docs/pl/opero/09-moduly/ksiegowosc/faktury-sprzedazy#issue-the-invoice). Faktura pokazuje wtedy komunikat „Faktura jest gotowa do wysłania do KSeF”.
+</Step>
+<Step>
+Naciśnij **Wyślij do KSeF** w panelu bocznym. Opero pokaże komunikat „Dodano do kolejki KSeF.”.
+</Step>
+<Step>
+Poczekaj na odpowiedź. Gdy KSeF przyjmie fakturę, pojawi się komunikat „Faktura przyjęta przez KSeF” z numerem KSeF. Kliknij numer, żeby go skopiować.
+</Step>
+</Steps>
+
+Potwierdzenie UPO zapisuje się w załącznikach faktury, w zakładce **Pliki**.
+
+Organizacja może też wysyłać faktury regułą (krok **Wyślij fakturę do KSeF**; zobacz [Reguły KSeF](/docs/pl/opero/09-moduly/ksiegowosc/konfiguracja-ksef#add-the-rules)), na przykład zaraz po wystawieniu. Wtedy niczego nie naciskasz.
+
+Gdy coś blokuje wysyłkę, faktura pokazuje komunikat „Tej faktury nie można jeszcze wysłać” z przyczynami. Gdy certyfikat KSeF organizacji zaraz wygaśnie albo wygasł, pojawia się ostrzeżenie; certyfikat wymienia administrator (zobacz [Certyfikat KSeF](/docs/pl/opero/09-moduly/ksiegowosc/konfiguracja-ksef#get-or-renew-a-certificate)).
+
+## Statusy KSeF [#ksef-statuses]
+
+| Status | Znaczenie |
+| --- | --- |
+| **W kolejce** | Czeka na wysłanie. |
+| **W trakcie** | Wysłana, czeka na odpowiedź KSeF. „W trakcie, ostatnia próba nieudana” oznacza, że Opero ponawia wysyłkę. |
+| **Przyjęta** | KSeF przyjął fakturę i nadał jej numer KSeF. |
+| **Odrzucona** | KSeF odrzucił fakturę. |
+| **Błąd** | Wysyłka się nie powiodła. |
+| **Wycofana** | Wystawienie offline zostało wycofane. |
+
+Gdy KSeF jest niedostępny, a organizacja korzysta z wystawiania offline, faktura pokazuje komunikat „Wystawiono offline - oczekiwanie na KSeF” z terminem dostarczenia, a Opero ponawia dostarczenie. Zanim wysyłka się rozpocznie, **Wycofaj wystawienie offline** je anuluje, z podaniem **Powodu wycofania**.
+
+## Zablokowane wysyłki KSeF [#stuck-ksef-submissions]
+
+**Zablokowane wysyłki KSeF** pokazuje wysyłki, które czekają znacznie dłużej, niż zwykle trwa to w KSeF. Każda z nich mogła już zostać przyjęta w KSeF, choć numer nie dotarł do Opero. Lista pokazuje fakturę, status i **Czas w statusie**. Gdy nic nie czeka, pokazuje komunikat „Nic nie jest zablokowane.”.
+
+Naciśnij **Sprawdź ponownie** w wierszu, żeby zapytać KSeF o bieżący stan. Wiersz znika z listy, gdy sprawdzenie się zakończy. Ponowne sprawdzenie wymaga `company.salesInvoices.update`.
+
+## Faktury z KSeF [#invoices-from-ksef]
+
+Gdy administrator włączył pobieranie faktur zakupowych, Opero regularnie pobiera faktury wystawione twojej firmie przez dostawców. Nie stają się one same fakturami kosztowymi.
+
+| Kolumna albo element | Co pokazuje |
+| --- | --- |
+| **Strona faktury** | **Zakupowe**: faktury wystawione tobie. **Własne**: twoje własne faktury znalezione w KSeF, oznaczone jako **Tylko do uzgodnienia**; nigdy nie są importowane jako faktury kosztowe. |
+| **Sprzedawca**, **Numer faktury**, **Data wystawienia**, **Kwota brutto**, **Pobrano** | Faktura tak, jak została pobrana z KSeF. |
+| Status | **Oczekuje na regułę**, **Import w toku**, **Zaimportowana**, **Pominięta** albo **Błąd**. Zaimportowany wiersz prowadzi do faktury kosztowej. |
+
+Faktura zakupowa staje się fakturą kosztową, gdy uruchomi się dla niej reguła z krokiem **Utwórz fakturę kosztową z KSeF**, na przykład na wyzwalaczu **KSeF przekazał fakturę zakupu**. Do tego czasu ma status **Oczekuje na regułę**. Faktura kosztowa pojawia się potem w [Faktury kosztowe](/docs/pl/opero/09-moduly/ksiegowosc/faktury-kosztowe); jeśli wygląda na już zarejestrowaną, pokazuje ostrzeżenie **Potencjalny duplikat faktury kosztowej**.
+
+## Przekazanie do księgowości [#handover-to-accounting]
+
+Opero nie ma ekranu eksportu do księgowości. Fakturę kosztową potwierdza się do księgowania akcją **Oznacz jako gotową do księgowania**, a program księgowy odczytuje faktury przez API Opero. Zobacz [Faktury kosztowe](/docs/pl/opero/09-moduly/ksiegowosc/faktury-kosztowe#accounting-readiness).
+
+## Uwagi i ograniczenia [#notes-and-limits]
+
+- Wysyłka do KSeF nie korzysta z adresu ani e-maila kontrahenta. Jeśli nabywca twierdzi, że nie ma faktury, sprawdź status KSeF i podaj mu numer KSeF.
+- PDF faktury KSeF albo UPO tworzą kroki reguły **Wygeneruj PDF faktury KSeF** i **Wygeneruj PDF UPO KSeF**. Zobacz [Dokumenty PDF z szablonów](/docs/pl/opero/08-raporty-i-dokumenty/szablony-dokumentow).
+
+## Konfiguracja [#set-it-up]
+
+Podłączenie KSeF (certyfikat, środowisko, pobieranie faktur zakupowych, wystawianie offline), przygotowanie słowników, dodanie pozycji menu i reguł opisuje strona [Konfiguracja KSeF](/docs/pl/opero/09-moduly/ksiegowosc/konfiguracja-ksef).
+
+## Powiązane [#related]
+
+- [Faktury sprzedaży](/docs/pl/opero/09-moduly/ksiegowosc/faktury-sprzedazy)
+- [Faktury kosztowe](/docs/pl/opero/09-moduly/ksiegowosc/faktury-kosztowe)
+- [Kontrahenci](/docs/pl/opero/09-moduly/kontrahenci/kontrahenci)
+- [Integracje](/docs/pl/opero/10-integracje/integracje-wprowadzenie)
+- [Menu własne](/docs/pl/opero/03-poruszanie-sie-po-systemie/menu-wlasne)
+- [Reguły: wprowadzenie](/docs/pl/opero/07-automatyzacja/reguly-wprowadzenie)
+- [Konfiguracja KSeF](/docs/pl/opero/09-moduly/ksiegowosc/konfiguracja-ksef)
+- [Konfiguracja menu](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-menu)

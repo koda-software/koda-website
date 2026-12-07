@@ -8,39 +8,78 @@ import { createMDX } from "fumadocs-mdx/next";
  * (03-praca-na-danych/historia-zmian is now 05-rekordy/historia-zmian), and Google still
  * crawls the old addresses. Page names are unique across chapters and the same in both
  * languages, so each page's old address under any other chapter moves to its current one.
+ * Chapter 09-moduly nests a folder per module (09-moduly/ksiegowosc/faktury-sprzedazy);
+ * its pages used to sit directly under 09-moduly-gotowe, 08-raporty-i-dokumenty and
+ * 10-integracje, and the same rule moves those addresses. Kajtek's Markdown copies
+ * (/docs/:locale/md/opero/...) move the same way.
  */
 function movedGuideRedirects() {
   const guide = path.join(process.cwd(), "content/docs/pl/opero");
   const chapters = readdirSync(guide, { withFileTypes: true })
     .filter((entry) => entry.isDirectory())
     .map((entry) => entry.name);
+  // Every page under a chapter, at any depth: its chapter and its path below the guide.
+  const pagesIn = (dir: string): string[] =>
+    readdirSync(path.join(guide, dir), { withFileTypes: true }).flatMap((entry) =>
+      entry.isDirectory()
+        ? pagesIn(`${dir}/${entry.name}`)
+        : entry.name.endsWith(".mdx") && entry.name !== "index.mdx"
+          ? [`${dir}/${entry.name.replace(/\.mdx$/, "")}`]
+          : [],
+    );
   const pages = chapters.flatMap((chapter) =>
-    readdirSync(path.join(guide, chapter))
-      .filter((file) => file.endsWith(".mdx"))
-      .map((file) => ({ chapter, page: file.replace(/\.mdx$/, "") })),
+    pagesIn(chapter).map((current) => ({ chapter, page: current.split("/").pop()!, current })),
+  );
+  // Chapters with a page of their own (an index.mdx) keep their address.
+  const chapterPages = chapters.filter((chapter) =>
+    readdirSync(path.join(guide, chapter)).includes("index.mdx"),
   );
   // Old pages that were renamed as well as moved.
   const renamed = [
-    { old: "karta-rekordu", chapter: "05-rekordy", page: "formularz-rekordu" },
-    { old: "rejestr-rekordow", chapter: "04-listy-rekordow", page: "lista-rekordow" },
+    { old: "karta-rekordu", current: "05-rekordy/formularz-rekordu" },
+    { old: "rejestr-rekordow", current: "04-listy-rekordow/lista-rekordow" },
   ];
+  // Chapters that were renamed: their own address moves to the new chapter's page.
+  const renamedChapters = [{ old: "09-moduly-gotowe", current: "09-moduly" }];
   // The lookahead sees the rest of the path, so "not this chapter" ends in its slash.
   const oldChapter = (current: string) => `:chapter((?!${current}/)\\d{2}-[a-z0-9-]+)`;
+  const anyChapter = ":chapter(\\d{2}-[a-z0-9-]+)";
+  const bases = ["/docs/:locale(en|pl)/opero", "/docs/:locale(en|pl)/md/opero"];
+  const target = (base: string) => base.replace(":locale(en|pl)", ":locale");
 
   return [
-    ...pages.map(({ chapter, page }) => ({
-      source: `/docs/:locale(en|pl)/opero/${oldChapter(chapter)}/${page}`,
-      destination: `/docs/:locale/opero/${chapter}/${page}`,
+    ...bases.flatMap((base) => [
+      ...pages.map(({ chapter, page, current }) => ({
+        source: `${base}/${oldChapter(chapter)}/${page}`,
+        destination: `${target(base)}/${current}`,
+        permanent: true,
+      })),
+      ...renamed.map(({ old, current }) => ({
+        source: `${base}/${anyChapter}/${old}`,
+        destination: `${target(base)}/${current}`,
+        permanent: true,
+      })),
+    ]),
+    // A module folder inside a chapter (09-moduly/ksiegowosc) has no page of its own: its address
+    // opens the chapter's page. Temporary, so a module can get its own page later.
+    ...chapterPages.flatMap((chapter) =>
+      readdirSync(path.join(guide, chapter), { withFileTypes: true })
+        .filter((entry) => entry.isDirectory())
+        .filter((entry) => !readdirSync(path.join(guide, chapter, entry.name)).includes("index.mdx"))
+        .map((entry) => ({
+          source: `/docs/:locale(en|pl)/opero/${chapter}/${entry.name}`,
+          destination: `/docs/:locale/opero/${chapter}`,
+          permanent: false,
+        })),
+    ),
+    ...renamedChapters.map(({ old, current }) => ({
+      source: `/docs/:locale(en|pl)/opero/${old}`,
+      destination: `/docs/:locale/opero/${current}`,
       permanent: true,
     })),
-    ...renamed.map(({ old, chapter, page }) => ({
-      source: `/docs/:locale(en|pl)/opero/:chapter(\\d{2}-[a-z0-9-]+)/${old}`,
-      destination: `/docs/:locale/opero/${chapter}/${page}`,
-      permanent: true,
-    })),
-    // Chapters have no page of their own, old or current: their address goes to the guide's start.
+    // Chapters without a page of their own, old or current: their address goes to the guide's start.
     {
-      source: "/docs/:locale(en|pl)/opero/:chapter(\\d{2}-[a-z0-9-]+)",
+      source: `/docs/:locale(en|pl)/opero/:chapter((?!(?:${chapterPages.join("|")})/?$)\\d{2}-[a-z0-9-]+)`,
       destination: "/docs/:locale/opero",
       permanent: true,
     },

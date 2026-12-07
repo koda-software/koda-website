@@ -10,8 +10,8 @@ Szablon dokumentu to projekt pliku PDF: karty umowy, pisma, faktury. Opero wype�
 Szablonów nie otwierasz sam. Wygenerowany PDF pojawia się:
 
 - w panelu bocznym rekordu, w zakładce **Pliki**, gdy reguła, która go wygenerowała, dołączyła go też do rekordu;
-- jako załącznik e-maila wysłanego przez regułę (zobacz [Szablony i układy e-mail](/docs/pl/opero/08-raporty-i-dokumenty/szablony-e-mail));
-- jako plik do pobrania po wydrukowaniu zgłoszenia helpdesk (zobacz [Helpdesk](/docs/pl/opero/09-moduly-gotowe/helpdesk#change-the-ticket)).
+- jako załącznik e-maila wysłanego przez regułę (zobacz [Szablony i układy e-mail](/docs/pl/opero/09-moduly/klient-e-mail/szablony-e-mail));
+- jako plik do pobrania po wydrukowaniu zgłoszenia helpdesk (zobacz [Helpdesk](/docs/pl/opero/09-moduly/helpdesk/helpdesk#change-the-ticket)).
 
 ![Zakładka Pliki rekordu z plikiem PDF wygenerowanym z szablonu](/docs/_assets/opero/08-raporty-i-dokumenty/generated-pdf-files.pl.webp)
 
@@ -23,8 +23,8 @@ Rekordy nie mają przycisku „wygeneruj PDF”. PDF z szablonu powstaje na jede
 
 | Sposób | Co go uruchamia |
 | --- | --- |
-| Reguła z krokiem **Wygeneruj dokument** | Zdarzenie, na które czeka reguła, na przykład utworzenie rekordu, albo osoba, która uruchamia regułę ręcznie. Reguła zachowuje plik krokiem **Dołącz plik** albo wysyła go e-mailem (zobacz [Szablony i układy e-mail](/docs/pl/opero/08-raporty-i-dokumenty/szablony-e-mail)). |
-| **Drukuj** w zgłoszeniu helpdesk ([Helpdesk](/docs/pl/opero/09-moduly-gotowe/helpdesk#change-the-ticket)) | Agent wybiera **Szablon wydruku**. PDF zawiera zgłoszenie i jego publiczne odpowiedzi; notatki wewnętrzne nigdy nie są drukowane. |
+| Reguła z krokiem **Wygeneruj dokument** | Zdarzenie, na które czeka reguła, na przykład utworzenie rekordu, albo osoba, która uruchamia regułę ręcznie. Reguła zachowuje plik krokiem **Dołącz plik** albo wysyła go e-mailem (zobacz [Szablony i układy e-mail](/docs/pl/opero/09-moduly/klient-e-mail/szablony-e-mail)). |
+| **Drukuj** w zgłoszeniu helpdesk ([Helpdesk](/docs/pl/opero/09-moduly/helpdesk/helpdesk#change-the-ticket)) | Agent wybiera **Szablon wydruku**. PDF zawiera zgłoszenie i jego publiczne odpowiedzi; notatki wewnętrzne nigdy nie są drukowane. |
 | Kroki KSeF **Wygeneruj PDF faktury KSeF** i **Wygeneruj PDF UPO KSeF** | Reguła, dla faktur wysłanych do KSeF albo z niego odebranych. Korzystają z wbudowanego układu KSeF albo z szablonu. |
 
 PDF, który reguła wygenerowała, ale go nie dołączyła ani nie wysłała, nie jest zachowywany.
@@ -66,7 +66,7 @@ Menu ⋯ rekordu dokumentu ma pozycję **Drukuj dokument**. Otwiera ona okno dru
 ## Uwagi i ograniczenia [#notes-and-limits]
 
 - Generowanie plików PDF musi być też włączone dla instalacji. Gdy jest wyłączone, reguły nie mogą generować dokumentów.
-- Potwierdzenie UPO z KSeF integracja KSeF sama zapisuje w załącznikach faktury, bez szablonu. Zobacz [KSeF: wysyłanie i odbieranie faktur](/docs/pl/opero/10-integracje/ksef-i-eksport-ksiegowy).
+- Potwierdzenie UPO z KSeF integracja KSeF sama zapisuje w załącznikach faktury, bez szablonu. Zobacz [KSeF: wysyłanie i odbieranie faktur](/docs/pl/opero/09-moduly/ksiegowosc/ksef-i-eksport-ksiegowy).
 
 ## Powiązane [#related]
 
@@ -76,5 +76,5 @@ Menu ⋯ rekordu dokumentu ma pozycję **Drukuj dokument**. Otwiera ona okno dru
 - [Panel boczny](/docs/pl/opero/05-rekordy/panel-boczny)
 - [Lista rekordów](/docs/pl/opero/04-listy-rekordow/lista-rekordow)
 - [Konfiguracja szablonów dokumentów](/docs/pl/opero/08-raporty-i-dokumenty/konfiguracja-szablonow-dokumentow)
-- [Szablony i układy e-mail](/docs/pl/opero/08-raporty-i-dokumenty/szablony-e-mail)
-- [Helpdesk](/docs/pl/opero/09-moduly-gotowe/helpdesk)
+- [Szablony i układy e-mail](/docs/pl/opero/09-moduly/klient-e-mail/szablony-e-mail)
+- [Helpdesk](/docs/pl/opero/09-moduly/helpdesk/helpdesk)

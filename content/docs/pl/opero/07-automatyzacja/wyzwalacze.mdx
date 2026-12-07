@@ -27,7 +27,7 @@ Wyzwalacze są pogrupowane w **Obiekty wbudowane**, **Moduły własne**, **Pola 
 | **Workflow zakończony** | Rekord dochodzi do etapu końcowego. |
 | **Zmiana przypisanych w procesie** | Zmieniają się osoby przypisane do zadania, na przykład przy przejściu albo przekazaniu. |
 
-Moduły dodają własne wyzwalacze, gdy są włączone: faktury sprzedaży i kosztowe (Księgowość), [budżety](/docs/pl/opero/09-moduly-gotowe/budzety), e-mail (odebrany, wysłany, błąd wysyłki), [zgłoszenia helpdesk](/docs/pl/opero/09-moduly-gotowe/helpdesk) i [użytkownicy portalu](/docs/pl/opero/09-moduly-gotowe/portal-klienta).
+Moduły dodają własne wyzwalacze, gdy są włączone: faktury sprzedaży i kosztowe (Księgowość), [budżety](/docs/pl/opero/09-moduly/budzetowanie/budzety), e-mail (odebrany, wysłany, błąd wysyłki), [zgłoszenia helpdesk](/docs/pl/opero/09-moduly/helpdesk/helpdesk) i [użytkownicy portalu](/docs/pl/opero/09-moduly/portal/portal-klienta).
 
 Nie ma wyzwalacza dla zmiany jednego konkretnego pola rekordu. Użyj **Rekord zaktualizowany** i dodaj krok **Warunek**, który sprawdza, czy to pole się zmieniło.
 
@@ -48,7 +48,7 @@ Nie ma wyzwalacza dla zmiany jednego konkretnego pola rekordu. Użyj **Rekord za
 | **Ręczne uruchomienie** | Ktoś ją uruchamia. Zobacz niżej. |
 | **Odebrano webhook** | Inny system wywołuje adres reguły. Administrator tworzy adresy w **Adresy webhooka** i ustawia weryfikację nadawców. |
 
-Integracje dodają swoje wyzwalacze, dopóki są aktywne, na przykład odebranie lub doręczenie listu w e-Doręczeniach (zobacz [e-Doręczenia](/docs/pl/opero/10-integracje/e-doreczenia#build-the-mailroom-with-rules)) i odebranie faktury zakupowej w KSeF (zobacz [Konfiguracja KSeF](/docs/pl/opero/10-integracje/konfiguracja-ksef#add-the-rules)).
+Integracje dodają swoje wyzwalacze, dopóki są aktywne, na przykład odebranie lub doręczenie listu w e-Doręczeniach (zobacz [e-Doręczenia](/docs/pl/opero/10-integracje/e-doreczenia#build-the-mailroom-with-rules)) i odebranie faktury zakupowej w KSeF (zobacz [Konfiguracja KSeF](/docs/pl/opero/09-moduly/ksiegowosc/konfiguracja-ksef#add-the-rules)).
 
 ## Reguły uruchamiane ręcznie [#manual-rules]
 
@@ -82,4 +82,4 @@ Reguła ręczna może pytać o parametry uruchomienia (tekst, liczba, tak/nie, w
 - [Procesy: wprowadzenie](/docs/pl/opero/06-procesy-i-zadania/procesy-wprowadzenie)
 - [Konfiguracja reguły](/docs/pl/opero/07-automatyzacja/konfiguracja-reguly)
 - [e-Doręczenia](/docs/pl/opero/10-integracje/e-doreczenia)
-- [Konfiguracja KSeF](/docs/pl/opero/10-integracje/konfiguracja-ksef)
+- [Konfiguracja KSeF](/docs/pl/opero/09-moduly/ksiegowosc/konfiguracja-ksef)

@@ -1,0 +1,102 @@
+---
+title: "E-mail accounts"
+description: "Connect shared mailboxes in Manage → Modules → E-mail client → E-mail accounts: add an account (Google, Microsoft 365, IMAP or POP3), verify and activate it, choose the companies that use it, and set send identities, signature, folders, rules automation and API access."
+---
+
+An e-mail account is a shared mailbox, such as office@ or invoices@, that Opero synchronizes for your companies. Members read and send its mail in the e-mail client, helpdesk desks use it, and rules can act on its messages. This page covers adding an account, getting it running and its settings.
+
+## Before you start
+
+| You need | For |
+| --- | --- |
+| The **E-mail client** module | Everything on this page. When the plan does not include it, the menu item shows a padlock and the page says "Switched off". |
+| `org.emailAccounts.read` | Seeing the accounts. |
+| `org.emailAccounts.create` | **Add account**. |
+| `org.emailAccounts.update` | Changing settings, verifying, activating, pausing, send identities, folders and API access. |
+| `org.emailAccounts.sync` | **Sync now**. |
+| `org.emailAccounts.manageExposure` | **Manage access**: which companies use the account. |
+| `org.emailAccounts.automate` | **Allow Rules automation**. |
+| `org.emailAccounts.delete` | **Archive account**. |
+| The mailbox's sign-in details | Connecting: a Google or Microsoft account that can sign in to the mailbox, or the server's username and password (an app password where the provider requires one). |
+
+## Where to find it
+
+**Manage** → **Modules** → **E-mail client** → **E-mail accounts** (`/manage/<orgId>/email-accounts`). The list shows each account with its **E-mail address**, **Provider**, status and **Last sync**. An account opens at `/manage/<orgId>/email-accounts/<accountId>`.
+
+## Add an account
+
+<Steps>
+<Step>
+### Enter the mailbox
+
+Press **Add account**. On **Add e-mail account**, enter the **Mailbox address** and the **Account name** (shown in lists and in the mail client). Opero detects the provider and its servers from the domain; when it cannot, open **Server details, behavior and advanced settings** and pick the **Provider**: **Google Workspace / Gmail**, **Microsoft 365 / Exchange**, **IMAP / SMTP** or **POP3 / SMTP**.
+</Step>
+<Step>
+### Choose how Opero signs in
+
+Under **Authentication**, choose **Google sign-in**, **Microsoft sign-in** or **Microsoft application access** (this one needs your **Tenant**: the Microsoft Entra domain or directory ID), or enter **Username** and **Password or app password** for IMAP, POP3 and SMTP. For your own servers, set **Incoming server** and **Outgoing server** with **Implicit TLS** or **STARTTLS**.
+</Step>
+<Step>
+### Create it
+
+Press **Create**. With a password, Opero verifies the connection (up to 15 seconds). With Google or Microsoft sign-in, the account page opens with **Connect \{provider\}**: sign in with the mailbox account and approve; you return to Opero and the connection is verified.
+</Step>
+<Step>
+### Activate it
+
+When the account shows "Connection verified. Activate the mailbox to start synchronizing.", press **Activate**. Opero discovers the folders, starts synchronizing and enables sending.
+</Step>
+<Step>
+### Share it with companies
+
+Open the ⋯ menu → **Manage access** and choose the companies that use the account (**All companies** or **Selected companies**), then **Save assignment**. Until then the page says "This account is available in no company yet". See [Companies and assets](/docs/en/opero/11-konto-i-dostep/firmy-i-zasoby).
+</Step>
+</Steps>
+
+![Mailbox health card of a new IMAP/SMTP account: Setup steps Connection details (done), Verify with its button, and Activate](/docs/_assets/opero/10-integracje/email-account-setup.en.webp)
+
+## Account statuses
+
+| Status | Meaning |
+| --- | --- |
+| **Not connected** | Waiting for the provider sign-in. |
+| **Needs verification** | The connection changed or has not been checked. Press **Verify** (or **Verify again**). |
+| **Verified, inactive** | The connection works. Press **Activate**. |
+| **Active** | Synchronizing and sending. |
+| **Paused** | Synchronization and sending stopped; mail and settings stay. **Resume synchronization** starts it again. |
+| **Archived** | Synchronization and sending stopped for good; existing mail stays available. |
+
+Changing anything under **Connection** pauses the mailbox until it is verified again.
+
+## Account settings
+
+The account page has these sections:
+
+| Section | What you set |
+| --- | --- |
+| **Mailbox health** | Setup steps, last verification and synchronization, and the primary action (**Connect \{provider\}**, **Verify**, **Verify again** or **Activate**). |
+| **Mailbox features** | What the mail server supports (receive, send, instant updates, folders, server search and more), and what still needs a setting. |
+| **Mailbox** | **Account name** and **Mailbox address**. |
+| **Connection** | Provider, sign-in and servers. |
+| **Account features** | **Instant updates** (IMAP IDLE), **Draft synchronization**, **Exact-address matching** with the **Matching company**, and **Sent copy** (**Use provider default**, **Provider stores it**, **Append to Sent folder** or **Keep only in Opero**). |
+| **Signature** | Added below every new message and reply sent from this mailbox. |
+| **Configured send identities** | **Add identity**: **Sender display name**, **From address** and **Reply-to** offered when composing, one of them the **Default sender**. |
+| **Folders** | Folder roles and synchronization; **New folder** and **Edit folder name** change folders on the mail server. |
+| **Mailbox API access** | **Add grant** gives an existing company API token access to this mailbox: **Read mail**, **Send messages**, **Manage mail**, **Permanent deletion**. The token's own permissions, its company and the mailbox's companies must allow the operation too. |
+| **Advanced** | **Check for mail every (seconds)**, **Attachment download** (**Download immediately**, **Download when opened**, **Do not download**), **Keep original messages** and **Allow Rules automation** (lets authorized rules receive, find and act on this account's mail). |
+| **Incidents and activity** | Open incidents with a fix (**Verify connection**, **Reconnect**, **Update credentials**, **Retry synchronization**) and the recent synchronization history. |
+
+The ⋯ menu in the header has **Pause** (or **Resume synchronization**), **Sync now**, **Manage access** and **Archive account**. Settings are saved with the save bar at the bottom.
+
+## Google and Microsoft sign-in for your organization
+
+Google and Microsoft sign-in use the installation's shared OAuth client. To use your own, enter **Google OAuth client ID** and **Google OAuth client secret**, or **Microsoft OAuth client ID** and **Microsoft OAuth client secret**, in **Manage** → **Modules** → **E-mail client** → **Settings** (`/manage/<orgId>/modules/email-client`). The organization's value replaces the shared default.
+
+## Related
+
+- [E-mail client](/docs/en/opero/09-moduly/klient-e-mail/klient-e-mail)
+- [Set up helpdesk](/docs/en/opero/09-moduly/helpdesk/konfiguracja-helpdesku)
+- [E-mail templates and layouts](/docs/en/opero/09-moduly/klient-e-mail/szablony-e-mail)
+- [Companies and assets](/docs/en/opero/11-konto-i-dostep/firmy-i-zasoby)
+- [API tokens and connected apps](/docs/en/opero/10-integracje/tokeny-api-i-aplikacje)
+- [Set up a rule](/docs/en/opero/07-automatyzacja/konfiguracja-reguly)

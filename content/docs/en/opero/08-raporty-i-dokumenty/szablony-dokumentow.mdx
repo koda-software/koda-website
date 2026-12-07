@@ -10,8 +10,8 @@ A document template is the design of a PDF: a contract card, a letter, an invoic
 You do not open templates yourself. A generated PDF appears:
 
 - in the record's side panel, on the **Files** tab, when the rule that generated it also attached it to the record;
-- as an attachment of an email that a rule sent (see [E-mail templates and layouts](/docs/en/opero/08-raporty-i-dokumenty/szablony-e-mail));
-- as a download after you print a helpdesk ticket (see [Helpdesk](/docs/en/opero/09-moduly-gotowe/helpdesk#change-the-ticket)).
+- as an attachment of an email that a rule sent (see [E-mail templates and layouts](/docs/en/opero/09-moduly/klient-e-mail/szablony-e-mail));
+- as a download after you print a helpdesk ticket (see [Helpdesk](/docs/en/opero/09-moduly/helpdesk/helpdesk#change-the-ticket)).
 
 ![A record's Files tab with a PDF generated from a template](/docs/_assets/opero/08-raporty-i-dokumenty/generated-pdf-files.en.webp)
 
@@ -23,8 +23,8 @@ Opero has no "generate PDF" button on records. A PDF from a template is made in 
 
 | Way | What starts it |
 | --- | --- |
-| A rule with the **Generate document** step | An event the rule waits for, for example a record created, or a person who runs the rule by hand. The rule then keeps the file with an **Attach file** step or sends it by email (see [E-mail templates and layouts](/docs/en/opero/08-raporty-i-dokumenty/szablony-e-mail)). |
-| **Print** on a helpdesk ticket ([Helpdesk](/docs/en/opero/09-moduly-gotowe/helpdesk#change-the-ticket)) | An agent picks a **Printout template**. The PDF holds the ticket and its public replies; internal notes are never printed. |
+| A rule with the **Generate document** step | An event the rule waits for, for example a record created, or a person who runs the rule by hand. The rule then keeps the file with an **Attach file** step or sends it by email (see [E-mail templates and layouts](/docs/en/opero/09-moduly/klient-e-mail/szablony-e-mail)). |
+| **Print** on a helpdesk ticket ([Helpdesk](/docs/en/opero/09-moduly/helpdesk/helpdesk#change-the-ticket)) | An agent picks a **Printout template**. The PDF holds the ticket and its public replies; internal notes are never printed. |
 | The KSeF steps **Render KSeF invoice PDF** and **Render KSeF UPO PDF** | A rule, for invoices sent to or received from KSeF. They use the built-in KSeF layout or a template. |
 
 A PDF that a rule generated but did not attach or send is not kept.
@@ -66,7 +66,7 @@ The ⋯ menu of a document record has **Print document**. It opens the browser's
 ## Notes and limits
 
 - PDF generation must also be switched on for the installation. When it is off, rules cannot generate documents.
-- A KSeF UPO confirmation is saved in the invoice's attachments by the KSeF integration itself, without a template. See [KSeF: sending and receiving invoices](/docs/en/opero/10-integracje/ksef-i-eksport-ksiegowy).
+- A KSeF UPO confirmation is saved in the invoice's attachments by the KSeF integration itself, without a template. See [KSeF: sending and receiving invoices](/docs/en/opero/09-moduly/ksiegowosc/ksef-i-eksport-ksiegowy).
 
 ## Related
 
@@ -76,5 +76,5 @@ The ⋯ menu of a document record has **Print document**. It opens the browser's
 - [The side panel](/docs/en/opero/05-rekordy/panel-boczny)
 - [Record list](/docs/en/opero/04-listy-rekordow/lista-rekordow)
 - [Set up document templates](/docs/en/opero/08-raporty-i-dokumenty/konfiguracja-szablonow-dokumentow)
-- [E-mail templates and layouts](/docs/en/opero/08-raporty-i-dokumenty/szablony-e-mail)
-- [Helpdesk](/docs/en/opero/09-moduly-gotowe/helpdesk)
+- [E-mail templates and layouts](/docs/en/opero/09-moduly/klient-e-mail/szablony-e-mail)
+- [Helpdesk](/docs/en/opero/09-moduly/helpdesk/helpdesk)

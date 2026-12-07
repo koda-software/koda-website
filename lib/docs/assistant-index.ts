@@ -1,4 +1,5 @@
 import { absoluteUrl } from '@/lib/seo/site';
+import { assistantMarkdown } from '@/lib/docs/assistant-markdown.mjs';
 import { isApiOperationPage, isPhysicalLocalePage, source } from '@/lib/docs/source';
 import type { Locale } from '@/lib/docs/i18n';
 
@@ -66,7 +67,10 @@ export function assistantPageSlugs(locale: Locale): string[][] {
   return assistantPages(locale).map((page) => pagePath(page.slugs).split('/'));
 }
 
-/** The page as Markdown with its title and description on top; null when it is not listed. */
+/**
+ * The page as Markdown with its title and description on top, with absolute links and
+ * without MDX residue (see assistant-markdown.mjs); null when it is not listed.
+ */
 export async function assistantPageMarkdown(
   locale: Locale,
   slugs: readonly string[],
@@ -74,7 +78,12 @@ export async function assistantPageMarkdown(
   const path = slugs.join('/');
   const page = assistantPages(locale).find((candidate) => pagePath(candidate.slugs) === path);
   if (!page) return null;
-  const body = await page.data.getText('processed');
+  const url = absoluteUrl(page.url);
+  const body = assistantMarkdown(await page.data.getText('processed'), {
+    pageUrl: url,
+    absolute: absoluteUrl,
+    locale,
+  });
   const head = [`# ${page.data.title}`, page.data.description].filter(Boolean).join('\n\n');
-  return `${head}\n\nSource: ${absoluteUrl(page.url)}\n\n${body.trim()}\n`;
+  return `${head}\n\nSource: ${url}\n\n${body}\n`;
 }

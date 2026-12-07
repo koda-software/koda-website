@@ -1,0 +1,133 @@
+---
+title: "Portal klienta"
+description: "Konfiguracja portalu klienta w Zarządzaniu: tworzenie portalu, adres, status, role i menu ról, strony portalu, udostępnione obiekty i formularze, identyfikacja wizualna i użytkownicy portalu; zarządzanie użytkownikami portalu z firmy oraz to, co widzą członkowie portalu logujący się linkiem z e-maila."
+---
+
+Portal to witryna, w której osoby spoza zespołu logują się, aby zobaczyć to, co im udostępniasz: strony, własne rekordy, formularze i zgłoszenia do helpdesku. Każdy członek portalu ma jedną rolę, a rola decyduje, jakie menu widzi. Ta strona opisuje konfigurację portalu w Zarządzaniu, zarządzanie jego użytkownikami z firmy i to, co widzą członkowie portalu.
+
+## Zanim zaczniesz [#before-you-start]
+
+| Potrzebujesz | Do czego |
+| --- | --- |
+| Modułu Portal | Wszystkiego, co opisuje ta strona. Bez niego ekrany portali pokazują stronę z kłódką. |
+| `org.portals.read`, `org.portals.create`, `org.portals.update`, `org.portals.delete` | Oglądania, tworzenia, zmiany i archiwizowania portali. |
+| `org.portal_users.read` (oraz `.create`, `.update`, `.delete`) | Karty **Użytkownicy** portalu. |
+| `org.pages.read`, `org.menus.read`, `org.customModules.read` | Kart **Strony**, **Menu**, **Obiekty** i **Formularze**. |
+| `company.portal_users.read`, `company.portal_users.manage` | Oglądania użytkowników portalu z firmy i zarządzania nimi. |
+
+## Gdzie to znaleźć [#where-to-find-it]
+
+| Ekran | Gdzie |
+| --- | --- |
+| Portale | **Zarządzanie** → **Moduły** → **Portale** (`/manage/<orgId>/portals`) |
+| Portal | `/manage/<orgId>/portals/<portalId>`, z kartami **Ustawienia**, **Strony**, **Menu**, **Obiekty**, **Formularze**, **Identyfikacja wizualna** i **Użytkownicy** |
+| Użytkownicy portalu w firmie | We wbudowanej nawigacji Opero **Portal** → **Użytkownicy portalu**; `/dashboard/<firma>/modules/portal/users` |
+| Sam portal | `/portal/<adres>` |
+
+## Tworzenie portalu [#create-a-portal]
+
+<Steps>
+<Step>
+W **Portale** naciśnij **Nowy portal**.
+</Step>
+<Step>
+Wpisz **Nazwa** i **Adres** (od 3 do 63 małych liter, cyfr i pojedynczych myślników). Formularz pokazuje, gdzie portal będzie dostępny: „Portal będzie dostępny pod adresem /portal/…”.
+</Step>
+<Step>
+Naciśnij **Utwórz**. Potem ustaw role, menu i wygląd na kartach portalu.
+</Step>
+</Steps>
+
+## Ustawienia [#settings]
+
+Karta **Ustawienia** ma dwie sekcje. Po zmianach naciśnij **Zapisz zmiany**.
+
+| Pole | Do czego służy |
+| --- | --- |
+| **Nazwa** | Nazwa portalu dla twojego zespołu. |
+| **Adres** | Adres portalu. Zmiana adresu psuje linki, które użytkownicy już mają. |
+| **Status** | **Szkic**, **Aktywny** albo **Wyłączony**. Tylko aktywny portal pozwala użytkownikom się zalogować. |
+| **Nazwa w portalu** | Widoczna w portalu; puste pole pokazuje nazwę. |
+| **Domyślny język** | Język, który dostają nowe osoby, i język strony logowania dla gości, którzy go nie wybrali. |
+| **Opis** | Dla twojego zespołu; użytkownicy portalu go nie widzą. |
+
+W **Role** przycisk **Dodaj rolę** dodaje rolę (najwyżej 20 w portalu). Dla każdej roli ustaw nazwę, czy jest **Rola domyślna** (dostają ją nowi użytkownicy) i jej **Menu roli** albo **Użyj menu zapasowego**. **Menu zapasowe** widzą role bez własnego menu. Użytkownicy usuniętej roli dostają po zapisaniu rolę domyślną.
+
+W **Firmy** przycisk **Wybierz firmy** wskazuje firmy, których pracownicy mogą zarządzać użytkownikami tego portalu ze swojego pulpitu. To ustawienie zapisuje się osobno.
+
+![Ustawienia portalu, sekcja Dostęp: dwie role z rolą domyślną i menu każdej roli, przycisk Dodaj rolę i Menu zapasowe](/docs/_assets/opero/09-moduly-gotowe/portal-settings-access.pl.webp)
+
+## Strony i menu [#pages-and-menus]
+
+- **Strony**: **Utwórz stronę** dodaje stronę należącą do portalu. Strona jest dla **Członkowie portalu** albo dla **Twój zespół i członkowie portalu**; wybór następuje przy tworzeniu i nie można go później zmienić, a na wspólnej stronie można dodać tylko bloki działające w portalu. Strony portalu mogą zawierać nagłówki, separatory, szybkie linki, formularz zgłoszeniowy helpdesku, listy obiektów udostępnionych w portalu, formularze rekordów i bloki. Kto otwiera stronę, ustawia się w oknie **Zarządzaj dostępem** strony, na karcie **Członkowie portalu**: użytkownicy portalu z wybranymi rolami mogą otworzyć stronę i widzą ją w swoim menu. Zobacz [Konfiguracja stron](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-stron).
+- **Menu**: karta **Menu tego portalu** ustawia menu zapasowe; **Nowe menu** tworzy menu portalu. Oprócz stron, łączy internetowych i folderów menu portalu może zawierać wbudowane elementy **Moje zgłoszenia**, **Nowe zgłoszenie** i **Moje konto**. Zobacz [Konfiguracja menu](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-menu).
+
+## Obiekty i formularze [#objects-and-forms]
+
+Karta **Obiekty** pokazuje obiekty własne udostępnione w portalu, a karta **Formularze** oferowane w nim formularze. Udostępnia się je w ich własnych ustawieniach dostępu:
+
+<Steps>
+<Step>
+W **Zarządzanie** → **Konfiguracja** → **Dane** → **Moduły własne** otwórz okno **Zarządzaj dostępem** obiektu i przejdź na kartę **Członkowie portalu**.
+</Step>
+<Step>
+W **Kto widzi go w portalach** dodaj portal i wybierz jego role (albo **Wszystkie role**).
+</Step>
+<Step>
+Sprawdź **Które rekordy widzą użytkownicy portalu**: wszystkie rekordy obiektu albo tylko własne, zgodnie z ustawieniami dostępu obiektu.
+</Step>
+<Step>
+W **Użytkownicy portalu mogą** zezwól na **Tworzyć rekordy** (wtedy wybierz **Firma dla nowych rekordów**) i **Edytować własne rekordy** (wymaga opcji „Tylko własne rekordy”). Przeglądanie jest zawsze dozwolone; użytkownicy portalu nigdy nie usuwają rekordów.
+</Step>
+<Step>
+Dostęp portalu formularzowi nadaje się w ustawieniach dostępu formularza. Użytkownicy portalu widzą i wypełniają tylko pola umieszczone w tych formularzach.
+</Step>
+</Steps>
+
+Obiektów podrzędnych, obiektów z jednym rekordem ani nieaktywnych obiektów nie można pokazać w portalach. Zobacz [Konfiguracja modułów własnych](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-modulow-wlasnych) i [Konfiguracja formularzy](/docs/pl/opero/05-rekordy/konfiguracja-formularzy).
+
+## Identyfikacja wizualna [#branding]
+
+Karta **Identyfikacja wizualna** ustawia **Logotypy** widoczne w nagłówku portalu (każda zmiana zapisuje się od razu) i **Motyw** portalu.
+
+## Użytkownicy portalu [#portal-users]
+
+Na karcie **Użytkownicy** portalu albo na ekranie **Użytkownicy portalu** w firmie:
+
+<Steps>
+<Step>
+Naciśnij **Dodaj użytkownika**.
+</Step>
+<Step>
+Wpisz **E-mail**, **Imię** i **Nazwisko**, opcjonalnie **Numer telefonu**, i wybierz **Rola** oraz **Język**.
+</Step>
+<Step>
+Zostaw włączone **Wyślij e-mail z linkiem do logowania**, aby wysłać link do logowania, i zapisz. Użytkownicy logują się linkiem wysłanym e-mailem; hasło nie jest potrzebne.
+</Step>
+</Steps>
+
+Tabela pokazuje **Nazwa**, **E-mail**, **Rola**, **Status**, **Ostatnio widziany** i **Dodany przez**. Działania wiersza: **Edytuj**, **Wyłącz dostęp** / **Włącz dostęp**, **Wyślij ponownie e-mail z dostępem** i **Usuń**. Usunięcie odbiera dostęp do tego portalu; osoba bez innego dostępu traci konto, a jej imię i nazwisko znika z dawnych zgłoszeń.
+
+Ekran firmy **Użytkownicy portalu** ma pole **Wybierz portal** i pokazuje tylko portale udostępnione firmie; gdy nie ma żadnego, pokazuje „Ta firma nie ma jeszcze udostępnionych portali.” Agent może też dodać zgłaszającego do portalu ze zgłoszenia przyciskiem **Dodaj do portalu**.
+
+## Co widzą członkowie portalu [#what-portal-members-see]
+
+- **Logowanie**: strona logowania portalu prosi o adres e-mail; **Wyślij link do logowania** wysyła link, który działa 15 minut i tylko raz. **Przejdź do: \{portal\}** kończy logowanie. Konta z weryfikacją dwuetapową logują się hasłem („Pracownik? Zaloguj się hasłem”).
+- Po zalogowaniu portal otwiera element startowy menu roli. Menu biegnie u góry (na telefonie w wysuwanym panelu). Gdy nie ma dla nich stron, portal pokazuje „Nic tu jeszcze nie ma.”
+- **Moje zgłoszenia** pokazuje zgłoszenia członka do helpdesku (**Otwarte zgłoszenia**, **Rozwiązane zgłoszenia**, **Wszystkie zgłoszenia**); **Nowe zgłoszenie** otwiera formularz zgłoszenia dostępny dla jego roli. Zobacz [Helpdesk](/docs/pl/opero/09-moduly/helpdesk/helpdesk).
+- Rekordy z listy otwierają się w formularzu widoku obiektu, tylko z polami, na które pozwala portal; **Edytuj** pojawia się, gdy edycja jest dozwolona.
+- **Moje konto** zawiera **Dane osobowe** (imię i nazwisko, język, strefa czasowa), **Zmień hasło** i **Wyloguj się**.
+- Osoba należąca do kilku portali wybiera jeden w **Twoje portale**. Użytkownicy obszaru roboczego, którzy są też członkami portalu, otwierają go przez **Otwórz portal** w menu użytkownika.
+
+**Archiwizuj portal** (w menu działań portalu lub w jego wierszu) od razu wyłącza portal: jego użytkownicy nie mogą się już zalogować.
+
+Reguły reagują na użytkowników portalu wyzwalaczami **Dodano użytkownika portalu**, **Usunięto użytkownika portalu** i **Użytkownik portalu zalogował się** i mają kroki **Dodaj użytkownika portalu** i **Usuń użytkownika portalu**.
+
+## Powiązane [#related]
+
+- [Helpdesk](/docs/pl/opero/09-moduly/helpdesk/helpdesk)
+- [Konfiguracja helpdesku](/docs/pl/opero/09-moduly/helpdesk/konfiguracja-helpdesku)
+- [Konfiguracja stron](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-stron)
+- [Konfiguracja menu](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-menu)
+- [Konfiguracja modułów własnych](/docs/pl/opero/03-poruszanie-sie-po-systemie/konfiguracja-modulow-wlasnych)
+- [Formularze](/docs/pl/opero/05-rekordy/formularze)

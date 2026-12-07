@@ -27,7 +27,7 @@ Triggers are grouped in **Built-in entities**, **Custom modules**, **Custom fiel
 | **Workflow completed** | A record reaches a final stage. |
 | **Workflow assignees changed** | A task's assignees change, for example on a transition or a reassignment. |
 
-Modules add their own triggers when they are on: sales and cost invoices (Accounting), [budgets](/docs/en/opero/09-moduly-gotowe/budzety), email (received, sent, failed), [helpdesk tickets](/docs/en/opero/09-moduly-gotowe/helpdesk) and [portal users](/docs/en/opero/09-moduly-gotowe/portal-klienta).
+Modules add their own triggers when they are on: sales and cost invoices (Accounting), [budgets](/docs/en/opero/09-moduly/budzetowanie/budzety), email (received, sent, failed), [helpdesk tickets](/docs/en/opero/09-moduly/helpdesk/helpdesk) and [portal users](/docs/en/opero/09-moduly/portal/portal-klienta).
 
 There is no trigger for a change of one particular field of a record. Use **Record updated** and add a **Condition** step that checks whether that field changed.
 
@@ -48,7 +48,7 @@ There is no trigger for a change of one particular field of a record. Use **Reco
 | **Manual** | Someone runs it. See below. |
 | **Webhook received** | Another system calls the rule's URL. The administrator creates the URLs under **Webhook URLs** and sets how senders are verified. |
 
-Integrations add their triggers while they are active, for example e-Doręczenia's letter received or letter delivered (see [e-Doręczenia](/docs/en/opero/10-integracje/e-doreczenia#build-the-mailroom-with-rules)) and KSeF's purchase invoice received (see [Set up KSeF](/docs/en/opero/10-integracje/konfiguracja-ksef#add-the-rules)).
+Integrations add their triggers while they are active, for example e-Doręczenia's letter received or letter delivered (see [e-Doręczenia](/docs/en/opero/10-integracje/e-doreczenia#build-the-mailroom-with-rules)) and KSeF's purchase invoice received (see [Set up KSeF](/docs/en/opero/09-moduly/ksiegowosc/konfiguracja-ksef#add-the-rules)).
 
 ## Manual rules
 
@@ -82,4 +82,4 @@ A manual rule can ask for run parameters (text, number, yes/no, a choice). The b
 - [Workflows: introduction](/docs/en/opero/06-procesy-i-zadania/procesy-wprowadzenie)
 - [Set up a rule](/docs/en/opero/07-automatyzacja/konfiguracja-reguly)
 - [e-Doręczenia](/docs/en/opero/10-integracje/e-doreczenia)
-- [Set up KSeF](/docs/en/opero/10-integracje/konfiguracja-ksef)
+- [Set up KSeF](/docs/en/opero/09-moduly/ksiegowosc/konfiguracja-ksef)
