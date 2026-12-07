@@ -43,7 +43,7 @@ export const ewidencjaDokumentow: GlossaryTerm = {
       ],
     },
   ],
-  guide: { label: "Poradnik: rejestr pełnomocnictw w firmie", href: "/pl/blog/rejestr-pelnomocnictw" },
+  guides: [{ label: "Poradnik: rejestr pełnomocnictw w firmie", href: "/pl/blog/rejestr-pelnomocnictw" }],
   opero: {
     title: "Kartoteka dokumentów z automatyczną numeracją w Opero",
     body: "W Opero każdy rodzaj dokumentu (pismo, faktura, umowa, wniosek) to osobny obiekt z własnymi polami, numeracją i kartoteką. Numer nadaje się automatycznie przy rejestracji, pliki są przy wpisie, a status zmienia się razem z obiegiem akceptacji, z pełną historią zdarzeń.",

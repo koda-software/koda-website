@@ -48,7 +48,10 @@ export const bpms: GlossaryTerm = {
       ],
     },
   ],
-  guide: { label: "Poradnik: workflow - co to jest i jak zaprojektować obieg w firmie", href: "/pl/blog/workflow-co-to-jest" },
+  guides: [
+    { label: "Poradnik: workflow - co to jest i jak zaprojektować obieg w firmie", href: "/pl/blog/workflow-co-to-jest" },
+    { label: "Poradnik: automatyzacja procesów biznesowych - co automatyzować i jak zacząć", href: "/pl/blog/automatyzacja-procesow-biznesowych" },
+  ],
   opero: {
     title: "Opero jako platforma BPM low-code",
     body: "Opero łączy BPMS z obiegiem dokumentów i własnym modelem danych. Proces projektujesz wizualnie: dodajesz etapy, łączysz je przejściami, ustawiasz warunki i osoby odpowiedzialne. Zmiana procesu to konfiguracja, a nie projekt informatyczny: wchodzi po opublikowaniu, a sprawy w toku kończą się po staremu.",

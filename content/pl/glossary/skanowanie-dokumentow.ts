@@ -41,7 +41,7 @@ export const skanowanieDokumentow: GlossaryTerm = {
       ],
     },
   ],
-  guide: { label: "Poradnik: elektroniczny obieg dokumentów w firmie", href: "/pl/blog/obieg-dokumentow-w-firmie" },
+  guides: [{ label: "Poradnik: elektroniczny obieg dokumentów w firmie", href: "/pl/blog/obieg-dokumentow-w-firmie" }],
   opero: {
     title: "Skan przy sprawie, której dotyczy, w Opero",
     body: "W Opero skan nie trafia do folderu, tylko do rekordu: skan faktury przy fakturze kosztowej, skan protokołu w polu pliku przy zleceniu, zdjęcie usterki przy zgłoszeniu. Dokument ma swoje pola, numer i ścieżkę akceptacji, więc znajdziesz go po kontrahencie, numerze albo dacie, a nie po nazwie pliku.",

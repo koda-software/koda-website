@@ -2457,8 +2457,8 @@ export type GlossaryTerm = {
     /** A worked example, set apart from the running text. */
     example?: string;
   }>;
-  /** Our longer blog guide on the topic, linked after the sections. */
-  guide?: { label: string; href: string };
+  /** Our longer blog guides on the topic, linked after the sections; the anchors carry the keywords. */
+  guides?: Array<{ label: string; href: string }>;
   /** How the term maps to Opero, linking to the feature page that does the job. */
   opero: { title: string; body: string; link: { label: string; href: string } };
   faq: Array<{ question: string; answer: string }>;

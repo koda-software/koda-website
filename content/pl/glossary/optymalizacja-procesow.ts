@@ -45,7 +45,10 @@ export const optymalizacjaProcesow: GlossaryTerm = {
       ],
     },
   ],
-  guide: { label: "Poradnik: obieg faktury kosztowej krok po kroku", href: "/pl/blog/obieg-faktury-kosztowej-krok-po-kroku" },
+  guides: [
+    { label: "Poradnik: obieg faktury kosztowej krok po kroku", href: "/pl/blog/obieg-faktury-kosztowej-krok-po-kroku" },
+    { label: "Poradnik: automatyzacja procesów biznesowych - co automatyzować i jak zacząć", href: "/pl/blog/automatyzacja-procesow-biznesowych" },
+  ],
   opero: {
     title: "Proces, który da się zmierzyć i zmienić, w Opero",
     body: "W Opero każda sprawa przechodzi przez etapy z osobą odpowiedzialną i terminem, a historia przebiegu zapisuje każde przejście. Z tych danych budujesz raporty czasu i spraw po terminie. Gdy proces trzeba poprawić, zmieniasz konfigurację, a nie zamawiasz projekt: zmiana wchodzi po opublikowaniu, a sprawy w toku kończą się po staremu.",

@@ -49,7 +49,10 @@ export const bpmn: GlossaryTerm = {
       ],
     },
   ],
-  guide: { label: "Poradnik: workflow - co to jest i jak zaprojektować obieg w firmie", href: "/pl/blog/workflow-co-to-jest" },
+  guides: [
+    { label: "Poradnik: workflow - co to jest i jak zaprojektować obieg w firmie", href: "/pl/blog/workflow-co-to-jest" },
+    { label: "Poradnik: automatyzacja procesów biznesowych - co automatyzować i jak zacząć", href: "/pl/blog/automatyzacja-procesow-biznesowych" },
+  ],
   opero: {
     title: "Od diagramu do działającego obiegu w Opero",
     body: "W Opero nie trzeba znać BPMN. Obieg rysujesz jako etapy i przejścia na kanwie, a osoby odpowiedzialne, terminy i warunki ustawiasz w formularzach. Diagram BPMN, jeśli go masz, jest dobrym opisem wymagań: tory to osoby odpowiedzialne, bramki to warunki przejść, a zadania to etapy.",

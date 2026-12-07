@@ -42,7 +42,10 @@ export const dziennikPodawczy: GlossaryTerm = {
       ],
     },
   ],
-  guide: { label: "Poradnik: e-Doręczenia krok po kroku, od założenia skrzynki po terminy", href: "/pl/blog/e-doreczenia" },
+  guides: [
+    { label: "Poradnik: e-Doręczenia krok po kroku, od założenia skrzynki po terminy", href: "/pl/blog/e-doreczenia" },
+    { label: "Poradnik: elektroniczny obieg dokumentów w firmie", href: "/pl/blog/obieg-dokumentow-w-firmie" },
+  ],
   opero: {
     title: "Rejestr pism z terminami w Opero",
     body: "W Opero pismo przychodzące i wychodzące to rekord z numerem nadawanym przy rejestracji, plikiem pisma i osobą odpowiedzialną. Trafia do działu jako zadanie z terminem, a spóźniona odpowiedź uruchamia przypomnienie. E-Doręczenia są częścią tego samego obiegu co pozostałe pisma, a cała ścieżka zostaje w historii.",

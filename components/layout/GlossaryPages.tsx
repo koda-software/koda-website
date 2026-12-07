@@ -149,12 +149,16 @@ export function GlossaryTermPage({
             </section>
           ))}
 
-          {term.guide ? (
-            <p className={`${toolBodyClass} mt-10`}>
-              <Link className={`${linkClass} font-semibold`} href={term.guide.href}>
-                {term.guide.label}
-              </Link>
-            </p>
+          {term.guides?.length ? (
+            <div className="mt-10 grid gap-3">
+              {term.guides.map((guide) => (
+                <p className={toolBodyClass} key={guide.href}>
+                  <Link className={`${linkClass} font-semibold`} href={guide.href}>
+                    {guide.label}
+                  </Link>
+                </p>
+              ))}
+            </div>
           ) : null}
         </div>
       </article>
