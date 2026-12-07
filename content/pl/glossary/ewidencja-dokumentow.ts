@@ -6,9 +6,9 @@ export const ewidencjaDokumentow: GlossaryTerm = {
   term: "Ewidencja dokumentów",
   subtitle: "Uporządkowany spis dokumentów firmy z numerem, datą i miejscem przechowywania",
   seo: {
-    title: "Ewidencja dokumentów - co to znaczy i jak ją prowadzić",
+    title: "Ewidencja dokumentów: co to jest i co znaczy ewidencjonowanie",
     description:
-      "Ewidencja dokumentów to uporządkowany spis dokumentów firmy: numer, rodzaj, data, kontrahent i status. Co powinna zawierać i jak ją prowadzić.",
+      "Ewidencja to uporządkowany spis dokumentów z numerem, datą i statusem. Co znaczy zaewidencjonować dokument, co wpisać do ewidencji i jak ją prowadzić.",
   },
   definition:
     "Ewidencja dokumentów to uporządkowany spis dokumentów, które firma otrzymuje, tworzy i przechowuje. Każdy dokument dostaje w niej wpis z numerem, rodzajem, datą, stroną (np. kontrahentem), statusem i miejscem przechowywania, dzięki czemu można go odnaleźć i wykazać, co się z nim działo.",

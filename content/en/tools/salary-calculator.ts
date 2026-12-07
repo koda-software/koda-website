@@ -2,9 +2,9 @@ import type { SalaryCalculatorLabels, SalaryCalculatorPageContent } from "@/cont
 
 export const salaryCalculatorPage: SalaryCalculatorPageContent = {
   seo: {
-    title: "Polish salary calculator: gross to net",
+    title: "Poland salary calculator 2026: net pay from gross salary",
     description:
-      "Polish salary calculator for 2026: gross to net and net to gross on an employment contract, umowa zlecenie and umowa o dzieło, with the employer cost.",
+      "Free salary calculator for Poland: your 2026 net take-home pay from a gross monthly salary, or the gross you need, on umowa o pracę, zlecenie or o dzieło.",
   },
   navLabel: "Salary calculator",
   navDescription: "Gross to net and back on an employment contract, zlecenie and dzieło, with the employer cost.",
