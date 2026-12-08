@@ -1,2 +1,4 @@
 # Shell scripts must keep LF endings even where core.autocrlf is on, or bash fails on \r.
 *.sh text eol=lf
+# Docs pages are hashed into content/docs-build-manifest.json, so their bytes must match on every checkout.
+*.mdx text eol=lf
