@@ -1,0 +1,32 @@
+---
+title: operoctl
+description: "operoctl instaluje i utrzymuje Opero na Twoim serwerze: instalacja, aktualizacje i ich wycofanie, TLS, baza danych, kopie zapasowe i kod konfiguracji, z jednego narzędzia wiersza poleceń."
+---
+
+`operoctl` to narzędzie wiersza poleceń, które instaluje Opero na Twoim serwerze i utrzymuje je w działaniu. Przygotowuje Dockera, pobiera z Kodasoft Hub wydanie objęte Twoją licencją, konfiguruje HTTPS, uruchamia Opero i aktywuje licencję. Później aktualizuje Opero, wycofuje aktualizację, zmienia TLS lub bazę danych i wykonuje kopie zapasowe.
+
+Każde polecenie uruchamiasz na serwerze Opero jako root (`sudo`). Instancja znajduje się w `/var/lib/opero`.
+
+## Jak zdobyć operoctl
+
+Na nowym serwerze jedno polecenie instaluje `operoctl` i rozpoczyna [instalację z przewodnikiem](/docs/pl/operoctl/install):
+
+```bash
+curl -fsSL https://hub.kodasoft.pl/install | sudo bash
+```
+
+Skrypt instaluje podpisane, samodzielne `operoctl` (z własnym Node.js) i przekazuje pracę do `operoctl install --interactive`.
+
+## Co potrafi
+
+| Zadanie | Polecenie |
+| --- | --- |
+| Instalacja Opero | `sudo operoctl install --interactive` albo `--config` do instalacji bez pytań. Zobacz [Instalacja Opero](/docs/pl/operoctl/install). |
+| Ponowne wyświetlenie kodu konfiguracji | `sudo operoctl setup-token` |
+| Aktualizacja Opero | Backoffice → **Aktualizacje** albo `sudo operoctl update check`, `update plan`, `update apply` |
+| Wycofanie ostatniej aktualizacji | `sudo operoctl rollback` |
+| Zmiana TLS lub portów | `sudo operoctl deploy tls --config <instance.json>` |
+| Zmiana bazy danych | `sudo operoctl deploy database --config <instance.json>`. Zobacz [Własny serwer PostgreSQL](/docs/pl/operoctl/external-database). |
+| Sprawdzenie instancji | `sudo operoctl deploy status`, `sudo operoctl deploy inspect` |
+
+`sudo operoctl --help` wypisuje wszystkie polecenia, a `--help` po poleceniu opisuje jego opcje. Polecenia, które coś zmieniają, pokazują, co zrobią, i proszą o potwierdzenie albo przyjmują `--yes`.

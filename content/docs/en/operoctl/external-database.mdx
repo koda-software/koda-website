@@ -1,0 +1,104 @@
+---
+title: Use your own PostgreSQL server
+description: "Run self-hosted Opero on a PostgreSQL 16 server you manage instead of the bundled one: server requirements, installation with operoctl, moving an installed Opero between servers with operoctl deploy database, renewing the password or certificate, and backups."
+---
+
+By default Opero runs its own PostgreSQL in a container on the Opero server. It can instead use a PostgreSQL server you run, for example on a separate machine with your own monitoring. `operoctl` sets this up at installation, and moves an installed Opero between the bundled database and your server.
+
+Backoffice → **System status** shows which database Opero uses (**Database server**: bundled or the address of your server, the PostgreSQL version and the TLS mode). It is changed only on the server, with `operoctl`.
+
+## Server requirements
+
+The installer and `operoctl deploy database` check each point before anything changes. A failed requirement stops the installation; a warning is shown and recorded.
+
+| | Requirement |
+| --- | --- |
+| Connection | Reachable from the Opero server. `pg_hba.conf` lets the admin login connect over TLS (`hostssl`). |
+| TLS | `verify-full` (recommended): the server's certificate is signed by a CA you give and names the host. `require` encrypts without checking the certificate. `disable` only on a private network. |
+| Version | PostgreSQL 16. |
+| Admin login | A superuser. Opero creates its own roles (`app_runtime`, `app_ddl`, `app_readonly`, `app_mutation`, `app_query_view`) and sets their passwords with it. |
+| Database | Exists, owned by the admin login, and is empty. |
+| One Opero per server | None of Opero's roles exist yet: two Opero installations on one server would overwrite each other's role passwords. |
+| Extensions | `pg_trgm`, `unaccent` and `pg_stat_statements` are available. |
+| Settings | `max_locks_per_transaction` at least 512, `max_connections` at least 200 (a warning below 250). |
+| Recommended | `pg_stat_statements` in `shared_preload_libraries`, `TimeZone` set to UTC. |
+| Latency | The same data centre: each millisecond of round trip slows every page. Over 2 ms the installer warns, over 5 ms it asks before going on. |
+
+A minimal setup on the server, as the superuser:
+
+```sql
+CREATE ROLE opero_admin LOGIN SUPERUSER PASSWORD '…';
+CREATE DATABASE opero OWNER opero_admin;
+```
+
+Managed services such as Amazon RDS or Azure Database for PostgreSQL, whose admin login is not a superuser, are not supported yet.
+
+## Install on your own server
+
+In the guided installation, answer the database question with **External** and give the host, port, database name, admin login, password, TLS mode and, for `verify-full`, the path of the CA certificate. The installer connects and checks the server right away; a typo or an unfit server repeats the questions.
+
+For an installation without questions, add a `database` block to `instance.json` and pass the password and the CA as files:
+
+```json
+"database": {
+  "mode": "external",
+  "host": "db.company.internal",
+  "port": 5432,
+  "name": "opero",
+  "adminUser": "opero_admin",
+  "tls": { "mode": "verify-full", "caFile": "database/ca.pem" }
+}
+```
+
+```bash
+sudo operoctl install --config /root/instance.json --license-key-file /root/license.key \
+  --database-password-file /root/db-password --database-ca-file /root/db-ca.pem --yes
+```
+
+The password file holds the password alone on its first line, is owned by root and has mode `0600`. `caFile` is always `database/ca.pem`: the installer copies your CA there.
+
+Opero stores the admin password in `/var/lib/opero/secrets.json`: updates, snapshots and backups need it. The applications connect with their own roles, never as the admin.
+
+## Move an installed Opero
+
+`operoctl deploy database` moves Opero from the bundled database to your server, back, or from one server to another. Give it a copy of `/var/lib/opero/instance.json` in which only the `database` block changed:
+
+```bash
+# Check everything, change nothing:
+sudo operoctl deploy database --config /root/instance.json \
+  --database-password-file /root/db-password --database-ca-file /root/db-ca.pem
+# Move:
+sudo operoctl deploy database --config /root/instance.json \
+  --database-password-file /root/db-password --database-ca-file /root/db-ca.pem --yes
+```
+
+To move back to the bundled database, remove the `database` block and leave out the files.
+
+With `--yes`, `operoctl` checks the target as at installation, takes a safety snapshot, shows the maintenance page, copies the data and verifies the copy, prepares the target and restarts Opero on it, then points off-host backups at it. Opero is unavailable while the data is copied: plan a maintenance window, longer for a large database.
+
+- The database Opero ran on is never changed. If anything fails before Opero is running again, every file is put back and Opero starts on its previous database. Remove what was copied to the target yourself.
+- The bundled database left behind stays on the server, stopped. Moving back to the bundled database refuses while it still holds data. Once you no longer need it, delete it:
+
+  ```bash
+  sudo operoctl deploy database --remove-bundled-data --yes
+  ```
+
+  This only works while Opero runs on your own server.
+- If off-host backups could not be pointed at the new database, the command says so: run `sudo operoctl backups setup`.
+
+## Renew the password or the certificate
+
+Keep the same `database` block and pass the new files. `operoctl` checks that they connect, stores them and restarts the application services (a few seconds without service):
+
+```bash
+sudo operoctl deploy database --config /var/lib/opero/instance.json \
+  --database-password-file /root/new-db-password --database-ca-file /root/new-db-ca.pem --yes
+```
+
+Change the password on the PostgreSQL server first, then run this command: until then updates and backups cannot log in.
+
+## Backups and snapshots
+
+- Opero's snapshots (taken before each update) and the off-host backups in Backoffice → **Backups** work the same with your server. They also hold Opero's files and settings, which a backup of the PostgreSQL server alone does not.
+- Restoring a snapshot on your server keeps the database it replaces as `<name>_old_<unix time>`. Remove such databases once you no longer need them.
+- Keep your server on PostgreSQL 16: Opero's backup tools refuse a different major version, so an upgrade of the server to a newer major stops snapshots and updates.

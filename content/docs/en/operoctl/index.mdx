@@ -1,0 +1,32 @@
+---
+title: operoctl
+description: "operoctl installs and runs self-hosted Opero on your own server: installation, updates and rollback, TLS, the database, backups and the setup code, from one command line tool."
+---
+
+`operoctl` is the command line tool that installs Opero on your own server and keeps it running. It sets up Docker, downloads the release your license covers from Kodasoft Hub, configures HTTPS, starts Opero and activates the license. Later it updates Opero, rolls an update back, changes TLS or the database, and runs backups.
+
+Every command runs on the Opero server as root (`sudo`). The instance lives in `/var/lib/opero`.
+
+## Get operoctl
+
+On a fresh server, one command installs `operoctl` and starts the [guided installation](/docs/en/operoctl/install):
+
+```bash
+curl -fsSL https://hub.kodasoft.pl/install | sudo bash
+```
+
+The script installs a signed, self-contained `operoctl` (it brings its own Node.js) and hands over to `operoctl install --interactive`.
+
+## What it does
+
+| Task | Command |
+| --- | --- |
+| Install Opero | `sudo operoctl install --interactive`, or `--config` for an installation without questions. See [Install Opero](/docs/en/operoctl/install). |
+| Show the setup code again | `sudo operoctl setup-token` |
+| Update Opero | Backoffice → **Updates**, or `sudo operoctl update check`, `update plan`, `update apply` |
+| Undo the last update | `sudo operoctl rollback` |
+| Change TLS or ports | `sudo operoctl deploy tls --config <instance.json>` |
+| Change the database | `sudo operoctl deploy database --config <instance.json>`. See [Use your own PostgreSQL server](/docs/en/operoctl/external-database). |
+| Check the instance | `sudo operoctl deploy status`, `sudo operoctl deploy inspect` |
+
+`sudo operoctl --help` lists every command, and `--help` after a command explains its options. Commands that change something show what they will do and ask for confirmation, or take `--yes`.

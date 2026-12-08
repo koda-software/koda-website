@@ -1,0 +1,104 @@
+---
+title: Własny serwer PostgreSQL
+description: "Opero na własnym serwerze może korzystać z serwera PostgreSQL 16, którym zarządzasz, zamiast wbudowanego: wymagania serwera, instalacja z operoctl, przeniesienie zainstalowanego Opero między serwerami za pomocą operoctl deploy database, odnowienie hasła lub certyfikatu i kopie zapasowe."
+---
+
+Domyślnie Opero uruchamia własny PostgreSQL w kontenerze na serwerze Opero. Może zamiast tego korzystać z serwera PostgreSQL, którym zarządzasz, np. na osobnej maszynie z Twoim monitoringiem. `operoctl` konfiguruje to przy instalacji i przenosi zainstalowane Opero między wbudowaną bazą a Twoim serwerem.
+
+Backoffice → **Stan systemu** pokazuje, z jakiej bazy korzysta Opero (**Serwer bazy danych**: wbudowany albo adres Twojego serwera, wersja PostgreSQL i tryb TLS). Zmienia się to tylko na serwerze, za pomocą `operoctl`.
+
+## Wymagania serwera
+
+Instalator i `operoctl deploy database` sprawdzają każdy punkt, zanim cokolwiek się zmieni. Niespełnione wymaganie zatrzymuje instalację; ostrzeżenie jest pokazywane i zapisywane.
+
+| | Wymaganie |
+| --- | --- |
+| Połączenie | Serwer osiągalny z serwera Opero. `pg_hba.conf` pozwala loginowi administratora łączyć się przez TLS (`hostssl`). |
+| TLS | `verify-full` (zalecany): certyfikat serwera jest podpisany przez podane CA i zawiera nazwę hosta. `require` szyfruje bez sprawdzania certyfikatu. `disable` tylko w sieci prywatnej. |
+| Wersja | PostgreSQL 16. |
+| Login administratora | Superuser. Opero tworzy nim własne role (`app_runtime`, `app_ddl`, `app_readonly`, `app_mutation`, `app_query_view`) i ustawia ich hasła. |
+| Baza danych | Istnieje, należy do loginu administratora i jest pusta. |
+| Jedno Opero na serwer | Żadna z ról Opero jeszcze nie istnieje: dwie instalacje Opero na jednym serwerze nadpisywałyby sobie hasła ról. |
+| Rozszerzenia | Dostępne są `pg_trgm`, `unaccent` i `pg_stat_statements`. |
+| Ustawienia | `max_locks_per_transaction` co najmniej 512, `max_connections` co najmniej 200 (ostrzeżenie poniżej 250). |
+| Zalecane | `pg_stat_statements` w `shared_preload_libraries`, `TimeZone` ustawione na UTC. |
+| Opóźnienie | To samo centrum danych: każda milisekunda opóźnienia spowalnia każdą stronę. Powyżej 2 ms instalator ostrzega, powyżej 5 ms pyta, zanim przejdzie dalej. |
+
+Minimalna konfiguracja na serwerze, jako superuser:
+
+```sql
+CREATE ROLE opero_admin LOGIN SUPERUSER PASSWORD '…';
+CREATE DATABASE opero OWNER opero_admin;
+```
+
+Usługi zarządzane, takie jak Amazon RDS czy Azure Database for PostgreSQL, w których login administratora nie jest superuserem, nie są jeszcze obsługiwane.
+
+## Instalacja na własnym serwerze
+
+W instalacji z przewodnikiem wybierz w pytaniu o bazę danych opcję **External** (instalator mówi po angielsku) i podaj host, port, nazwę bazy, login administratora, hasło, tryb TLS oraz, dla `verify-full`, ścieżkę certyfikatu CA. Instalator od razu łączy się z serwerem i go sprawdza; literówka albo nieodpowiedni serwer powoduje ponowne pytania.
+
+Przy instalacji bez pytań dodaj blok `database` do `instance.json` i przekaż hasło oraz CA jako pliki:
+
+```json
+"database": {
+  "mode": "external",
+  "host": "db.firma.internal",
+  "port": 5432,
+  "name": "opero",
+  "adminUser": "opero_admin",
+  "tls": { "mode": "verify-full", "caFile": "database/ca.pem" }
+}
+```
+
+```bash
+sudo operoctl install --config /root/instance.json --license-key-file /root/license.key \
+  --database-password-file /root/db-password --database-ca-file /root/db-ca.pem --yes
+```
+
+Plik hasła zawiera samo hasło w pierwszej linii, należy do roota i ma uprawnienia `0600`. `caFile` to zawsze `database/ca.pem`: instalator kopiuje tam Twoje CA.
+
+Opero przechowuje hasło administratora w `/var/lib/opero/secrets.json`: potrzebują go aktualizacje, migawki i kopie zapasowe. Aplikacje łączą się własnymi rolami, nigdy jako administrator.
+
+## Przeniesienie zainstalowanego Opero
+
+`operoctl deploy database` przenosi Opero z wbudowanej bazy na Twój serwer, z powrotem albo z jednego serwera na drugi. Podaj kopię `/var/lib/opero/instance.json`, w której zmienił się tylko blok `database`:
+
+```bash
+# Sprawdź wszystko, niczego nie zmieniaj:
+sudo operoctl deploy database --config /root/instance.json \
+  --database-password-file /root/db-password --database-ca-file /root/db-ca.pem
+# Przenieś:
+sudo operoctl deploy database --config /root/instance.json \
+  --database-password-file /root/db-password --database-ca-file /root/db-ca.pem --yes
+```
+
+Aby wrócić do wbudowanej bazy, usuń blok `database` i pomiń pliki.
+
+Z `--yes` `operoctl` sprawdza serwer docelowy jak przy instalacji, robi migawkę bezpieczeństwa, pokazuje stronę prac serwisowych, kopiuje dane i sprawdza kopię, przygotowuje serwer docelowy i uruchamia na nim Opero, a następnie kieruje na niego kopie zapasowe poza serwerem. Podczas kopiowania danych Opero jest niedostępne: zaplanuj okno serwisowe, dłuższe dla dużej bazy.
+
+- Baza, na której działało Opero, nigdy nie jest zmieniana. Jeśli coś się nie powiedzie, zanim Opero znów działa, wszystkie pliki wracają na miejsce, a Opero uruchamia się na poprzedniej bazie. To, co zostało skopiowane na serwer docelowy, usuń samodzielnie.
+- Pozostawiona wbudowana baza zostaje na serwerze, zatrzymana. Powrót do wbudowanej bazy jest odrzucany, dopóki zawiera ona dane. Gdy nie jest już potrzebna, usuń ją:
+
+  ```bash
+  sudo operoctl deploy database --remove-bundled-data --yes
+  ```
+
+  Działa to tylko wtedy, gdy Opero korzysta z Twojego serwera.
+- Jeśli nie udało się skierować kopii zapasowych poza serwerem na nową bazę, polecenie o tym informuje: uruchom `sudo operoctl backups setup`.
+
+## Odnowienie hasła lub certyfikatu
+
+Zostaw ten sam blok `database` i przekaż nowe pliki. `operoctl` sprawdza, czy działają, zapisuje je i ponownie uruchamia usługi aplikacji (kilka sekund przerwy):
+
+```bash
+sudo operoctl deploy database --config /var/lib/opero/instance.json \
+  --database-password-file /root/new-db-password --database-ca-file /root/new-db-ca.pem --yes
+```
+
+Najpierw zmień hasło na serwerze PostgreSQL, potem uruchom to polecenie: do tego czasu aktualizacje i kopie zapasowe nie mogą się zalogować.
+
+## Kopie zapasowe i migawki
+
+- Migawki Opero (robione przed każdą aktualizacją) i kopie zapasowe poza serwerem w Backoffice → **Kopie zapasowe** działają tak samo z Twoim serwerem. Obejmują też pliki i ustawienia Opero, których kopia samego serwera PostgreSQL nie zawiera.
+- Przywrócenie migawki na Twoim serwerze zachowuje zastępowaną bazę jako `<nazwa>_old_<czas unix>`. Usuń takie bazy, gdy nie są już potrzebne.
+- Utrzymuj serwer na PostgreSQL 16: narzędzia kopii zapasowych Opero odrzucają inną wersję główną, więc aktualizacja serwera do nowszej wersji głównej zatrzymuje migawki i aktualizacje.

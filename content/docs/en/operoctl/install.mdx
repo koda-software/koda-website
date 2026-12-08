@@ -1,0 +1,76 @@
+---
+title: Install Opero
+description: "Install self-hosted Opero with operoctl: server requirements, the guided installation step by step, an installation without questions with --config, the TLS modes, and what to do when an installation stops."
+---
+
+This page takes a fresh server to a running Opero with `operoctl install`. At the end you get the address of Opero and a one-time setup code for the first administrator.
+
+## Before you start
+
+| You need | Details |
+| --- | --- |
+| A server | Ubuntu 24.04, Debian 12 or Debian 13, amd64, not a container, with systemd. |
+| CPU and memory | 2 vCPU and 3.5 GB RAM for production. A test or demo server can go down to 1 vCPU and 1.5 GB if you accept the risk. |
+| Disk | About 24 GB free on one file system before the download, more for your data. |
+| An address | A host name (for example `erp.company.pl`) whose DNS record points at the server. The installer shows the exact record to create. |
+| Ports | 80 and 443 free (only 80 when a proxy in front of the server handles HTTPS). |
+| A license key | From Kodasoft. The installer checks it with Kodasoft Hub. |
+
+The installer installs Docker from `download.docker.com` when it is missing. By default Opero runs its own PostgreSQL on the server; to use a PostgreSQL server you run, see [Use your own PostgreSQL server](/docs/en/operoctl/external-database).
+
+## Guided installation
+
+```bash
+curl -fsSL https://hub.kodasoft.pl/install | sudo bash
+```
+
+or, when `operoctl` is already installed, `sudo operoctl install --interactive`. The installer asks, in this order:
+
+1. **Opero's language** (Polish or English): the language of the users' interface and e-mails.
+2. **The license key**, hidden while you type it, checked with Kodasoft Hub. The key is never written to disk.
+3. **The address**, then the DNS record to create. The installer waits until the record is right (Enter checks now, `q` stops; running the command again continues).
+4. **The certificate**: an e-mail for Let's Encrypt (default), your own certificate files (`--tls-mode provided`), or the addresses of the proxy that handles HTTPS (`--tls-mode external`).
+5. **The database**: the bundled PostgreSQL (default) or [your own PostgreSQL server](/docs/en/operoctl/external-database).
+
+Before anything on the server changes, a summary shows the address, version, certificate, database, Docker and the download size and asks for confirmation. Then the installer prepares Docker and the firewall, downloads the release, writes the configuration, obtains the certificate, starts Opero and activates the license.
+
+The final screen shows `https://<address>/setup` and the one-time setup code. Open the address and create the first administrator with the code. `sudo operoctl setup-token` shows the code again.
+
+## Installation without questions
+
+```bash
+sudo operoctl install --config /root/instance.json --license-key-file /root/license.key \
+  --accept-docker-install --yes
+```
+
+- `instance.json` holds the answers:
+
+  ```json
+  {
+    "schemaVersion": 2,
+    "origin": "https://erp.company.pl",
+    "tls": { "mode": "acme", "email": "it@company.pl" },
+    "locale": "pl"
+  }
+  ```
+
+- The license key file holds only the key, is owned by root and has mode `0600` or `0400`.
+- `tls.mode: "provided"` also takes `--tls-cert /root/fullchain.pem --tls-key /root/privkey.pem` (`--allow-private-ca` for an internal CA).
+- `--accept-docker-install` is needed when Docker is missing, `--replace-conflicting-docker` when the system's own Docker packages are installed, `--accept-low-resources` below the production minimum.
+- An external database adds a `database` block and its files: see [Use your own PostgreSQL server](/docs/en/operoctl/external-database#install-on-your-own-server).
+
+Output is one JSON line per step. The setup code is not printed in this mode: run `sudo operoctl setup-token` on the server.
+
+## TLS modes
+
+| Mode | Certificate | Ports |
+| --- | --- | --- |
+| `acme` (default) | Let's Encrypt, renewed automatically. The installer first proves the server is reachable on port 80. | 80 and 443 |
+| `provided` | Your certificate chain and unencrypted key, checked for the host name, the key, at least 7 days of validity and a complete chain. | 80 and 443 |
+| `external` | A proxy or load balancer in front of the server handles HTTPS; Opero listens on port 80 and trusts forwarded client addresses only from the proxy addresses you list. | 80 |
+
+To change the mode after installation, use `sudo operoctl deploy tls`.
+
+## When an installation stops
+
+Every step is recorded. Run the same command again: the installation continues where it stopped, without asking the questions again (only the license key, when the remaining steps need it). Secrets and the installation identity are never generated twice.
