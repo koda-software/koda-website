@@ -6,9 +6,9 @@ export const dziennikPodawczy: GlossaryTerm = {
   term: "Dziennik podawczy",
   subtitle: "Rejestr korespondencji przychodzącej i wychodzącej",
   seo: {
-    title: "Dziennik podawczy - co to jest i jak prowadzić rejestr korespondencji",
+    title: "Dziennik podawczy: co to jest i jak prowadzić ewidencję korespondencji",
     description:
-      "Dziennik podawczy to rejestr pism przychodzących i wychodzących. Co powinien zawierać i jak prowadzić go elektronicznie, także z e-Doręczeniami.",
+      "Dziennik podawczy to ewidencja korespondencji przychodzącej i wychodzącej. Co wpisać (numer, data, nadawca, termin odpowiedzi) i jak prowadzić go elektronicznie.",
   },
   definition:
     "Dziennik podawczy to rejestr korespondencji przychodzącej i wychodzącej, w którym każde pismo dostaje kolejny numer, datę wpływu albo wysłania, nadawcę lub adresata i informację, kto się nim zajmuje. Pozwala ustalić, co i kiedy wpłynęło do firmy albo urzędu oraz co z tym zrobiono.",
