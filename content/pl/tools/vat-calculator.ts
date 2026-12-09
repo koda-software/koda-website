@@ -50,6 +50,21 @@ export const vatCalculatorPage: ToolPageContent = {
         answer: "Przy stawce 23% 1000 zł netto to 1230 zł brutto. Przy stawce 8% to 1080 zł, a przy 5% to 1050 zł.",
       },
       {
+        question: "Czym różni się cena netto od brutto?",
+        answer:
+          "Cena netto to kwota bez VAT, a brutto to kwota z VAT, czyli tyle, ile płaci kupujący. Firma, która odlicza VAT, patrzy na netto, a konsument płaci brutto. Przy stawce 23% 850 zł netto to 1045,50 zł brutto.",
+      },
+      {
+        question: "Jak obliczyć netto z brutto?",
+        answer:
+          "Podziel kwotę brutto przez 1 plus stawkę: przy 23% przez 1,23, przy 8% przez 1,08, a przy 5% przez 1,05. Na przykład 615 zł brutto przy stawce 23% to 500 zł netto.",
+      },
+      {
+        question: "Ile VAT jest w kwocie brutto?",
+        answer:
+          "Pomnóż kwotę brutto przez stawkę i podziel przez sto plus stawkę. Przy 23% w 1000 zł brutto jest 186,99 zł VAT, a netto wynosi 813,01 zł.",
+      },
+      {
         question: "VAT od sumy czy od każdej pozycji?",
         answer:
           "Najczęściej od sumy wartości netto w danej stawce. Część programów liczy VAT przy każdej pozycji i sumuje, przez co wynik może różnić się o kilka groszy. Tryb faktury pokazuje obie wersje.",
