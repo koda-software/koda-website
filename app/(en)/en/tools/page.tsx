@@ -27,7 +27,7 @@ export default function EnToolsPage() {
       <PageShell locale="en" page="tools" shell={commonContent} navItems={navItems}>
         <ToolsIndexPage
           content={toolsIndexContent}
-          ctas={{ primary: localizePath("en", "contact"), secondary: localizePath("en", "opero") }}
+          ctas={{ primary: localizePath("en", "demo"), secondary: localizePath("en", "opero") }}
           tools={toolLinks}
         />
       </PageShell>

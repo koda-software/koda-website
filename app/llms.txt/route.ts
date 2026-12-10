@@ -64,7 +64,8 @@ vendor's template. Changing the configuration does not require a developer.
 - [Product overview](${absoluteUrl(localizePath("en", "opero"))}): what the platform does, and where it fits between packaged ERP and custom software.
 - [Industry solutions](${absoluteUrl(localizePath("en", "solutions"))}): manufacturing, construction, professional services, field service, healthcare, retail chains, universities and the public sector.
 - [About the company](${absoluteUrl(localizePath("en", "about"))}): who builds it and why.
-- [Contact](${absoluteUrl(localizePath("en", "contact"))}): booking a demo.
+- [Book a demo](${absoluteUrl(localizePath("en", "demo"))}): pick a time for a demo call.
+- [Contact](${absoluteUrl(localizePath("en", "contact"))}): the contact form, email and phone.
 
 - [Documentation](${absoluteUrl("/docs/en")}): Opero API reference and product guides. Language-model index: ${absoluteUrl("/docs/llms.txt")}
 

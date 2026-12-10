@@ -180,6 +180,6 @@ export const aboutContent: AboutPageContent = {
 };
 
 export const aboutCtas = {
-  primary: localizePath("en", "contact"),
+  primary: localizePath("en", "demo"),
   secondary: localizePath("en", "opero"),
 };

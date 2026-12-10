@@ -1343,6 +1343,33 @@ export type ContactPageContent = {
   form: ContactFormContent;
 };
 
+/** The book-a-demo page: a short promise beside the Microsoft Bookings calendar. */
+export type DemoPageContent = {
+  seo: SeoContent;
+  hero: {
+    title: string;
+    description: string;
+  };
+  expect: {
+    title: string;
+    items: Array<{ title: string; description: string }>;
+  };
+  calendar: {
+    /** Accessible name of the embedded booking page. */
+    frameTitle: string;
+    openInNewTab: string;
+    /** Under the calendar: who provides it and where the data goes. */
+    note: string;
+    privacyLinkLabel: string;
+    /** Shown instead of the calendar while no booking page is configured. */
+    unavailable: string;
+  };
+  fallback: {
+    text: string;
+    linkLabel: string;
+  };
+};
+
 /** One block of a legal document: a heading and its body. */
 export type LegalSection = {
   heading: string;

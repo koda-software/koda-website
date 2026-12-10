@@ -106,6 +106,6 @@ export const blogContent: BlogUiContent = {
 };
 
 export const blogCtas = {
-  primary: localizePath("en", "contact"),
+  primary: localizePath("en", "demo"),
   secondary: localizePath("en", "opero"),
 };

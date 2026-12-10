@@ -30,6 +30,6 @@ export const featureNavItems: NavSubItem[] = featureKeys.map((feature) => ({
 }));
 
 export const featureCtas = {
-  primary: localizePath("pl", "contact"),
+  primary: localizePath("pl", "demo"),
   secondary: localizePath("pl", "opero"),
 };

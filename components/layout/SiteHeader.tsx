@@ -41,8 +41,8 @@ export function SiteHeader({ locale, page, content, navItems }: SiteHeaderProps)
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [isPhoneMenuOpen, setIsPhoneMenuOpen] = useState(false);
   const drawerRef = useRef<HTMLDivElement>(null);
-  const links = navItems.filter((item) => item.page !== "solutions" && item.page !== "contact");
-  const action = navItems.find((item) => item.page === "contact");
+  const links = navItems.filter((item) => item.page !== "solutions" && item.page !== "demo");
+  const action = navItems.find((item) => item.page === "demo");
   const opero = navItems.find((item) => item.submenu?.length);
 
   useEffect(() => {

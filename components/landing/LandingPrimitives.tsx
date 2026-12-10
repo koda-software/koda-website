@@ -115,7 +115,11 @@ export const heroTitleClass =
  * renders inside a nowrap span, which changes no text: the heading still reads
  * as a plain ASCII-hyphenated string to search engines and screen readers.
  */
-export function HeroTitle({ className = "", title }: { className?: string; title: string }) {
+/** The micro hero's headline: same voice as `heroTitleClass`, a step smaller, for pages that are not landings. */
+export const microHeroTitleClass =
+  "m-0 text-balance break-words text-[clamp(2rem,3.4vw,2.9rem)] leading-[1.06] tracking-[-0.045em] max-[809px]:text-[clamp(1.75rem,8vw,2.2rem)]";
+
+export function HeroTitle({ className = "", scale = "page", title }: { className?: string; scale?: "page" | "micro"; title: string }) {
   const keepHyphensWhole = (text: string) =>
     text.split(/(\s+)/).map((part, index) =>
       part.includes("-") && part.trim().length > 1 ? (
@@ -128,7 +132,7 @@ export function HeroTitle({ className = "", title }: { className?: string; title
     );
 
   return (
-    <h1 className={`${heroTitleClass} ${className}`.trim()}>
+    <h1 className={`${scale === "micro" ? microHeroTitleClass : heroTitleClass} ${className}`.trim()}>
       <TwoTone render={keepHyphensWhole} text={title} />
     </h1>
   );

@@ -17,7 +17,7 @@ import PercentIcon from "lucide-react/dist/esm/icons/percent.mjs";
 import ScaleIcon from "lucide-react/dist/esm/icons/scale.mjs";
 import ShieldCheckIcon from "lucide-react/dist/esm/icons/shield-check.mjs";
 import WholeWordIcon from "lucide-react/dist/esm/icons/whole-word.mjs";
-import { PageHero } from "@/components/landing/LandingPrimitives";
+import { MicroHero } from "./MicroHero";
 import type { ToolsIndexContent } from "@/content/types";
 import type { ToolKey } from "@/lib/i18n/tools";
 import { OperoBand } from "./OperoBand";
@@ -65,12 +65,8 @@ export function ToolsIndexPage({
 
   return (
     <>
-      <PageHero
-        description={content.hero.description}
-        sectionClassName="!min-h-[22rem] pb-[clamp(3rem,6vw,4.5rem)] pt-[clamp(7rem,11vw,9rem)]"
-        title={content.hero.title}
-      >
-        <nav aria-label={content.jumpLabel} className="flex flex-wrap gap-2.5 lg:justify-end">
+      <MicroHero description={content.hero.description} title={content.hero.title} width="narrow">
+        <nav aria-label={content.jumpLabel} className="flex flex-wrap gap-2.5">
           {content.categories.map((category) => (
             <a
               className="rounded-full border border-white/15 bg-white/[0.06] px-4 py-2 text-[0.95rem] text-white transition-colors hover:border-white/35 hover:bg-white/[0.12]"
@@ -82,7 +78,7 @@ export function ToolsIndexPage({
             </a>
           ))}
         </nav>
-      </PageHero>
+      </MicroHero>
 
       <section aria-label={content.trust.map((item) => item.title).join(", ")} className={`${toolShellClass} pt-[clamp(2.5rem,5vw,3.5rem)]`}>
         <ul className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(14rem,1fr))] gap-x-8 gap-y-6 p-0">

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import ArrowRightIcon from "lucide-react/dist/esm/icons/arrow-right.mjs";
-import { PageHero } from "@/components/landing/LandingPrimitives";
+import { MicroHero } from "./MicroHero";
 import type { ToolPageContent } from "@/content/types";
 import type { Locale } from "@/lib/i18n/config";
 import { OperoBand } from "./OperoBand";
@@ -40,22 +40,24 @@ export function ToolPage({ content, locale, index, ctas, otherTools, children, e
 
   return (
     <>
-      <PageHero
+      <MicroHero
+        breadcrumb={
+          <nav aria-label={index.breadcrumbLabel}>
+            <Link className="underline-offset-4 transition-colors hover:text-white hover:underline" href={index.href}>
+              {index.label}
+            </Link>
+            <span aria-hidden="true" className="px-2">
+              /
+            </span>
+            <span aria-current="page">{content.navLabel}</span>
+          </nav>
+        }
         description={content.hero.description}
-        sectionClassName="!min-h-[19rem] pb-[clamp(3rem,6vw,4.5rem)] pt-[clamp(7rem,11vw,9rem)]"
         title={content.hero.title}
+        width="narrow"
       />
 
       <section aria-label={content.navLabel} className={`${toolShellClass} pb-[clamp(3.5rem,7vw,4.5rem)] pt-[clamp(2rem,4vw,3rem)]`}>
-        <nav aria-label={index.breadcrumbLabel} className="mb-8 print:hidden text-[0.92rem] text-[var(--color-muted)]">
-          <Link className="underline-offset-4 hover:underline" href={index.href}>
-            {index.label}
-          </Link>
-          <span aria-hidden="true" className="px-2">
-            /
-          </span>
-          <span aria-current="page">{content.navLabel}</span>
-        </nav>
         {children}
       </section>
 

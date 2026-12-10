@@ -29,7 +29,7 @@ export default function PlGlossaryPage() {
       <PageShell alternatePaths={{ en: localizePath("en", "home"), pl: glossaryBasePath }} locale="pl" navItems={navItems} page="home" shell={commonContent}>
         <GlossaryIndexPage
           content={glossaryIndexContent}
-          ctas={{ primary: localizePath("pl", "contact"), secondary: localizePath("pl", "opero") }}
+          ctas={{ primary: localizePath("pl", "demo"), secondary: localizePath("pl", "opero") }}
           terms={glossaryTerms}
         />
       </PageShell>

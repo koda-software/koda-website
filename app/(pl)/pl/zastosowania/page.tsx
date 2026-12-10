@@ -23,7 +23,7 @@ export default function PlUseCasesPage() {
       <PageShell alternatePaths={{ en: localizePath("en", "home"), pl: useCasesBasePath }} locale="pl" navItems={navItems} page="home" shell={commonContent}>
         <UseCasesIndexPage
           content={useCasesIndexContent}
-          ctas={{ primary: localizePath("pl", "contact"), secondary: localizePath("pl", "opero") }}
+          ctas={{ primary: localizePath("pl", "demo"), secondary: localizePath("pl", "opero") }}
           links={useCaseHubLinks}
         />
       </PageShell>

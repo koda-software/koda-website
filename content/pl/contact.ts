@@ -2,7 +2,7 @@ import type { ContactPageContent } from "../types";
 
 export const contactContent: ContactPageContent = {
   seo: {
-    title: "Umów demo Opero",
+    title: "Kontakt z KodaSoft",
     description: "Skontaktuj się z KodaSoft, aby omówić Opero, automatyzację procesów, projektowanie procesów no-code i oprogramowanie dopasowane do pracy firmy.",
   },
   hero: {

@@ -43,7 +43,7 @@ export const commonContent: ShellContent = {
       { page: "solutions", label: "Solutions" },
       { page: "blog", label: "Blog" },
       { page: "about", label: "About" },
-      { page: "contact", label: "Book a demo" },
+      { page: "demo", label: "Book a demo" },
     ],
   },
   footer: {
@@ -52,7 +52,7 @@ export const commonContent: ShellContent = {
     tagline: "A low-code BPM platform built around how companies actually work.",
     description:
       "KodaSoft builds Opero for companies that need dependable software shaped around real operations, governance, automation, and practical AI.",
-    links: [{ label: "Tools", href: localizePath("en", "tools") }, { label: "Documentation", href: "/docs/en" }],
+    links: [{ label: "Tools", href: localizePath("en", "tools") }, { label: "Contact", href: localizePath("en", "contact") }, { label: "Documentation", href: "/docs/en" }],
     languageLabel: "Language",
     productLine: "Low-code BPM by KodaSoft",
     contact: {

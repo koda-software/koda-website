@@ -257,6 +257,6 @@ export const solutionsContent: SolutionsContent = {
 };
 
 export const solutionsCtas = {
-  primary: localizePath("en", "contact"),
+  primary: localizePath("en", "demo"),
   secondary: localizePath("en", "opero"),
 };

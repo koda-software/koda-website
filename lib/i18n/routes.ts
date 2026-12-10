@@ -1,6 +1,6 @@
 import { defaultLocale, type Locale, locales, rootLocale } from "./config";
 
-export type PageKey = "home" | "opero" | "solutions" | "blog" | "about" | "contact" | "privacy" | "tools";
+export type PageKey = "home" | "opero" | "solutions" | "blog" | "about" | "contact" | "demo" | "privacy" | "tools";
 
 /**
  * Slug per page and locale, mirroring how the feature pages are addressed. Most
@@ -14,11 +14,12 @@ export const pageSlugs: Record<Exclude<PageKey, "home">, Record<Locale, string>>
   blog: { en: "blog", pl: "blog" },
   about: { en: "about", pl: "o-nas" },
   contact: { en: "contact", pl: "contact" },
+  demo: { en: "book-demo", pl: "umow-demo" },
   privacy: { en: "privacy-policy", pl: "polityka-prywatnosci" },
   tools: { en: "tools", pl: "narzedzia" },
 };
 
-export const pageKeys: PageKey[] = ["home", "opero", "solutions", "blog", "about", "contact", "privacy", "tools"];
+export const pageKeys: PageKey[] = ["home", "opero", "solutions", "blog", "about", "contact", "demo", "privacy", "tools"];
 
 export function localizePath(locale: Locale, page: PageKey): string {
   if (page === "home") {

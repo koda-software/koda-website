@@ -44,7 +44,7 @@ export default async function PlUseCasePage({ params }: PageProps<"/pl/zastosowa
       <FaqJsonLd items={page.faq.items} />
       {page.hero.video ? <VideoJsonLd locale="pl" {...page.hero.video} /> : null}
       <PageShell alternatePaths={{ en: localizePath("en", "home"), pl: path }} locale="pl" navItems={navItems} page="home" shell={commonContent}>
-        <UseCasePage content={page} ctas={{ primary: localizePath("pl", "contact"), secondary: localizePath("pl", "opero") }} index={useCasesIndexContent} />
+        <UseCasePage content={page} ctas={{ primary: localizePath("pl", "demo"), secondary: localizePath("pl", "opero") }} index={useCasesIndexContent} />
       </PageShell>
     </>
   );

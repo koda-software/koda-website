@@ -380,6 +380,6 @@ export const homeContent: HomeContent = {
 };
 
 export const homeCtas = {
-  primary: localizePath("pl", "contact"),
+  primary: localizePath("pl", "demo"),
   secondary: localizePath("pl", "opero"),
 };

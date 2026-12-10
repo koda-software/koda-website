@@ -20,7 +20,7 @@ export const privacyContent: PrivacyContent = {
       "This site uses Google Analytics and Microsoft Clarity, loaded through Google Tag Manager, only after you consent. Without that consent, none of these scripts is requested and no analytics cookies are set.",
   },
   updatedLabel: "Last updated",
-  updatedAt: "2026-11-21",
+  updatedAt: "2026-12-10",
   sections: [
     {
       heading: "1. Data controller",
@@ -33,7 +33,7 @@ export const privacyContent: PrivacyContent = {
     {
       heading: "2. What we collect",
       paragraphs: [
-        "The contact form is the only place on this site where we ask for personal data. You send us:",
+        "We collect personal data in two places on this site. The first is the calendar on the book-a-demo page, an embedded Microsoft Bookings page: there you give your name, your email address, the time you pick and anything you choose to add in the booking form. The second is the contact form, where you send us:",
       ],
       list: [
         "your name - required,",
@@ -87,6 +87,7 @@ export const privacyContent: PrivacyContent = {
     {
       heading: "5. How long we keep it",
       paragraphs: [
+        "A booking made in the demo calendar is saved in our Microsoft 365 calendar, and we treat it like the correspondence described below.",
         "A form submission arrives in our mailbox as an email. The site stores it in no database of its own - once the message is sent, nothing of it remains on the website side.",
         "Correspondence that did not lead to working together is deleted no later than 24 months after the last contact.",
         "Where a contract was concluded, data relating to its performance is kept for the period required by law - tax and accounting rules in particular - and then until the relevant limitation periods expire.",
@@ -118,6 +119,11 @@ export const privacyContent: PrivacyContent = {
             "Google Tag Manager and Google Analytics, loaded only after consent, measure visits and site usage. Advertising storage, advertising user data, ad personalization and Google signals are disabled in the site's tag configuration.",
         },
         {
+          term: "Microsoft Ireland Operations Limited - Microsoft 365 and Microsoft Bookings",
+          description:
+            "The demo booking calendar, booking confirmations sent by email, and Microsoft Teams meetings. Processes what you enter in the booking form as our processor, under Microsoft's data protection addendum. The calendar loads from Microsoft's servers only on the book-a-demo page.",
+        },
+        {
           term: "Microsoft Ireland Operations Limited",
           description:
             "Microsoft Clarity, loaded only after analytics consent, creates the session recordings and heatmaps described in section 3. It also receives the Google Analytics client and session identifiers. According to Microsoft, Clarity operates as a data controller, so Microsoft also processes this data on its own account, under its privacy statement.",
@@ -127,7 +133,7 @@ export const privacyContent: PrivacyContent = {
     {
       heading: "7. Transfers outside the European Economic Area",
       paragraphs: [
-        "Vercel and Resend are established in the United States. Google Tag Manager and Google Analytics are provided in Europe by Google Ireland Limited, which may use affiliates and subprocessors in other countries. Microsoft Clarity is provided in Europe by Microsoft Ireland Operations Limited, which transfers data to Microsoft Corporation in the United States under standard contractual clauses. Data may therefore be processed outside the European Economic Area.",
+        "Vercel and Resend are established in the United States. Google Tag Manager and Google Analytics are provided in Europe by Google Ireland Limited, which may use affiliates and subprocessors in other countries. Microsoft Clarity and Microsoft 365 with Microsoft Bookings are provided in Europe by Microsoft Ireland Operations Limited, which transfers data to Microsoft Corporation in the United States under standard contractual clauses. Data may therefore be processed outside the European Economic Area.",
         "Such transfers rely on the safeguards set out in Chapter V GDPR - standard contractual clauses approved by the European Commission, or the adequacy decision covering the EU-US Data Privacy Framework - as set out in the data processing agreements concluded with those providers.",
         "We will provide a copy of the safeguards in place on request sent to kontakt@kodasoft.pl.",
       ],
@@ -159,6 +165,7 @@ export const privacyContent: PrivacyContent = {
         "The site stores your choice (the groups you allowed and the date of the decision) in local storage so it can respect it on later visits. This preference is necessary and needs no consent.",
         "Other services are grouped into analytics and marketing. They run in Google's basic consent mode: until you switch a group on, its scripts are not requested, no data is sent and no cookies are set. A group with no service is not shown in the banner.",
         "You can grant or withdraw consent at any time through Cookie settings in the footer. Withdrawing analytics consent stops further collection and removes the Google Analytics and Microsoft Clarity cookies set on this site's domain. Cookies Microsoft sets on its own domains (clarity.ms, bing.com) can be removed in your browser settings.",
+        "The demo booking calendar is Microsoft's own page embedded in ours, and it loads only on the book-a-demo page. Microsoft may set the cookies that page needs to work on its own domains; we do not read or use them.",
         "The typeface used on the site is bundled onto our own server when the site is built. Your browser makes no request to a third party to load it.",
         "Vercel Speed Insights also collects anonymous page-speed metrics such as how long the largest element takes to appear. It uses no cookies and cannot identify an individual.",
         "Services that need consent, with their cookies and how long they are kept:",

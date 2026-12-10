@@ -46,7 +46,9 @@ References: [`references/images.md`](references/images.md),
   works, comparisons, use cases with the four industries, pros/cons or
   mistakes, "when not to", a numbered "how to start", an **Opero section with
   honest limits**, FAQ, links to 2–4 related posts and the product page, and a
-  closing link to `https://www.kodasoft.pl/pl/contact` ("umów prezentację").
+  closing link to `https://www.kodasoft.pl/pl/umow-demo` ("umów prezentację";
+  the English version links to `https://www.kodasoft.pl/en/book-demo`). Only a
+  "write to us" link goes to `/pl/contact` or `/en/contact`.
 - Facts about Opero come only from `content/pl/features/*.ts`; quote limits
   exactly. No invented customers, results or speed multipliers.
 - Tune with a Fable subagent towards 80+ (recipe in `senuto-writer`). If the

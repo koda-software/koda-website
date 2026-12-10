@@ -313,6 +313,6 @@ export const operoProductContent: OperoProductContent = {
 };
 
 export const operoProductCtas = {
-  primary: localizePath("pl", "contact"),
+  primary: localizePath("pl", "demo"),
   secondary: localizePath("pl", "solutions"),
 };

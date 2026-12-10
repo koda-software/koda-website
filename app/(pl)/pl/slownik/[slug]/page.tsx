@@ -50,7 +50,7 @@ export default async function PlGlossaryTermPage({ params }: PageProps<"/pl/slow
       />
       <FaqJsonLd items={term.faq} />
       <PageShell alternatePaths={{ en: localizePath("en", "home"), pl: path }} locale="pl" navItems={navItems} page="home" shell={commonContent}>
-        <GlossaryTermPage content={glossaryIndexContent} ctas={{ primary: localizePath("pl", "contact") }} related={related} term={term} />
+        <GlossaryTermPage content={glossaryIndexContent} ctas={{ primary: localizePath("pl", "demo") }} related={related} term={term} />
       </PageShell>
     </>
   );

@@ -170,7 +170,7 @@ const toolFeature = {
 } as const satisfies Record<ToolKey, Parameters<typeof localizeFeaturePath>[1]>;
 
 export function toolCtas(tool: ToolKey) {
-  return { primary: localizePath("en", "contact"), secondary: localizeFeaturePath("en", toolFeature[tool]) };
+  return { primary: localizePath("en", "demo"), secondary: localizeFeaturePath("en", toolFeature[tool]) };
 }
 
 export const toolLinks = toolKeys.map((tool) => ({

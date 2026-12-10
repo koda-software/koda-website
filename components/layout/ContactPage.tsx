@@ -1,6 +1,6 @@
 import type { Locale } from "@/lib/i18n/config";
 import type { ContactPageContent } from "@/content/types";
-import { PageHero } from "@/components/landing/LandingPrimitives";
+import { MicroHero } from "./MicroHero";
 import { ContactForm } from "./ContactForm";
 import { TwoTone } from "@/components/landing/TwoTone";
 
@@ -18,12 +18,7 @@ const bodyClass = "m-0 text-[1.04rem] leading-[1.7] text-[var(--color-muted)]";
 export function ContactPage({ locale, content, reach }: ContactPageProps) {
   return (
     <>
-      <PageHero
-        description={content.hero.description}
-        photo="meeting"
-        title={content.hero.title}
-        titleClassName="max-w-[940px]"
-      />
+      <MicroHero description={content.hero.description} title={content.hero.title} />
 
       <section className={`${sectionClass} grid grid-cols-[minmax(0,0.78fr)_minmax(24rem,0.74fr)] gap-16 max-[980px]:grid-cols-1`}>
         <div>

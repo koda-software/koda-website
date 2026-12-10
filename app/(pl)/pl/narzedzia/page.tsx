@@ -27,7 +27,7 @@ export default function PlToolsPage() {
       <PageShell locale="pl" page="tools" shell={commonContent} navItems={navItems}>
         <ToolsIndexPage
           content={toolsIndexContent}
-          ctas={{ primary: localizePath("pl", "contact"), secondary: localizePath("pl", "opero") }}
+          ctas={{ primary: localizePath("pl", "demo"), secondary: localizePath("pl", "opero") }}
           tools={toolLinks}
         />
       </PageShell>

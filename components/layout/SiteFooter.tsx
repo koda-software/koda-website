@@ -40,7 +40,7 @@ export function SiteFooter({ locale, page, content, navItems, alternatePaths }: 
   const groups = footer.groups ?? [];
   const year = new Date().getFullYear();
   const operoHref = localizePath(locale, "opero");
-  const contactHref = localizePath(locale, "contact");
+  const demoHref = localizePath(locale, "demo");
 
   /* The module list already drives the Opero dropdown; the footer reads the
      same source rather than keeping a second copy that can drift. */
@@ -50,7 +50,7 @@ export function SiteFooter({ locale, page, content, navItems, alternatePaths }: 
   /* Everything in the header except Opero, which has its own column, and the
      demo, which belongs with the contact links. */
   const companyItems = navItems.filter(
-    (item) => item.page !== "opero" && item.page !== "contact",
+    (item) => item.page !== "opero" && item.page !== "demo",
   );
 
   return (
@@ -168,7 +168,7 @@ export function SiteFooter({ locale, page, content, navItems, alternatePaths }: 
           </div>
           <Link
             className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full border border-white/[0.16] px-4 py-2.5 text-[0.92rem] font-medium text-white transition-colors duration-200 hover:border-[rgba(56,182,255,0.45)] hover:bg-white/[0.06]"
-            href={contactHref}
+            href={demoHref}
           >
             {footer.contact.formLabel}
             <svg className="h-4 w-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
