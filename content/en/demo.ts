@@ -10,23 +10,6 @@ export const demoContent: DemoPageContent = {
     title: "Book a demo of Opero.",
     description: "Pick a time that suits you. The invitation with a Teams link arrives straight away.",
   },
-  expect: {
-    title: "What the call looks like.",
-    items: [
-      {
-        title: "Tell us how you work",
-        description: "How your company runs day to day: who approves what, where documents go, what still lives in email and spreadsheets.",
-      },
-      {
-        title: "See it in Opero",
-        description: "We show what that way of working looks like in Opero, built around your process rather than a generic slideshow.",
-      },
-      {
-        title: "A straight answer",
-        description: "By the end you will know whether Opero fits, and what it would take to get there.",
-      },
-    ],
-  },
   calendar: {
     frameTitle: "Choose a time for an Opero demo",
     openInNewTab: "Open the calendar in a new tab",

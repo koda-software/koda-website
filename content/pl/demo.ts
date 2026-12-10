@@ -10,23 +10,6 @@ export const demoContent: DemoPageContent = {
     title: "Umów demo Opero.",
     description: "Wybierz termin, który Ci pasuje. Zaproszenie z linkiem do Teams przyjdzie od razu.",
   },
-  expect: {
-    title: "Jak wygląda rozmowa.",
-    items: [
-      {
-        title: "Opowiedz, jak pracujecie",
-        description: "Jak na co dzień działa Twoja firma: kto co akceptuje, którędy krążą dokumenty, co wciąż żyje w mailach i arkuszach.",
-      },
-      {
-        title: "Zobacz to w Opero",
-        description: "Pokażemy, jak ten sposób pracy wygląda w Opero - dopasowany do Waszego procesu, a nie ogólna prezentacja.",
-      },
-      {
-        title: "Konkretna odpowiedź",
-        description: "Po rozmowie będziesz wiedzieć, czy Opero pasuje i czego wymagałoby wdrożenie.",
-      },
-    ],
-  },
   calendar: {
     frameTitle: "Wybierz termin demo Opero",
     openInNewTab: "Otwórz kalendarz w nowej karcie",

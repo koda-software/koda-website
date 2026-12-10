@@ -1343,16 +1343,12 @@ export type ContactPageContent = {
   form: ContactFormContent;
 };
 
-/** The book-a-demo page: a short promise beside the Microsoft Bookings calendar. */
+/** The book-a-demo page: a short banner over the Microsoft Bookings calendar. */
 export type DemoPageContent = {
   seo: SeoContent;
   hero: {
     title: string;
     description: string;
-  };
-  expect: {
-    title: string;
-    items: Array<{ title: string; description: string }>;
   };
   calendar: {
     /** Accessible name of the embedded booking page. */
