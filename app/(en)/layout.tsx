@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Atkinson_Hyperlegible_Next, Sora } from "next/font/google";
 import Script from "next/script";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { CtaTracker } from "@/components/analytics/CtaTracker";
 import { JourneyTracker } from "@/components/analytics/JourneyTracker";
 import { ConsentManager } from "@/components/consent/ConsentManager";
 import { commonContent } from "@/content/en/common";
@@ -64,6 +65,7 @@ export default function EnglishRootLayout({ children }: Readonly<{ children: Rea
         {children}
         <SpeedInsights />
         <JourneyTracker />
+        <CtaTracker />
         <ConsentManager content={commonContent.consent} locale="en" privacyHref={localizePath("en", "privacy")} />
       </body>
     </html>

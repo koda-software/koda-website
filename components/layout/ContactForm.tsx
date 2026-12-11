@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { FormEvent, useId, useState } from "react";
+import { FormEvent, useId, useRef, useState } from "react";
 import SendIcon from "lucide-react/dist/esm/icons/send.mjs";
+import { trackEvent } from "@/lib/analytics/events";
 import { currentJourney } from "@/lib/analytics/journey";
 import type { Locale } from "@/lib/i18n/config";
 import { localizePath } from "@/lib/i18n/routes";
@@ -52,6 +53,14 @@ export function ContactForm({ locale, content }: ContactFormProps) {
   const [form, setForm] = useState<FormState>(initialState);
   const [submitState, setSubmitState] = useState<SubmitState>("idle");
   const [message, setMessage] = useState("");
+  const started = useRef(false);
+
+  /** `lead_form_start`, once per page view, on the first field the visitor enters. */
+  function handleFocus() {
+    if (started.current) return;
+    started.current = true;
+    trackEvent("lead_form_start", { form: "contact", locale });
+  }
 
   function updateField(field: keyof FormState, value: string) {
     setForm((current) => ({ ...current, [field]: value }));
@@ -63,6 +72,7 @@ export function ContactForm({ locale, content }: ContactFormProps) {
     if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
       setSubmitState("error");
       setMessage(content.validationMessage);
+      trackEvent("lead_form_error", { form: "contact", locale, reason: "validation" });
       return;
     }
 
@@ -106,13 +116,14 @@ export function ContactForm({ locale, content }: ContactFormProps) {
       setMessage(content.successMessage);
       setForm(initialState);
     } catch {
+      trackEvent("lead_form_error", { form: "contact", locale, reason: "send" });
       setSubmitState("error");
       setMessage(content.errorMessage);
     }
   }
 
   return (
-    <form className="grid gap-5" onSubmit={handleSubmit}>
+    <form className="grid gap-5" onFocus={handleFocus} onSubmit={handleSubmit}>
       <div aria-hidden="true" className="hidden">
         <label htmlFor={`${formId}-website`}>Website</label>
         <input
