@@ -10,7 +10,6 @@ export const siteConfig = {
    */
   titleSuffix: "Opero by KodaSoft",
   url: normalizeSiteUrl(process.env.NEXT_PUBLIC_SITE_URL || "https://www.kodasoft.pl"),
-  defaultOgImage: "/og-image.png",
   logo: "/branding/kodasoft-logo.svg",
   /**
    * One plain sentence about what the company makes. Assistants answering
@@ -27,6 +26,21 @@ export const siteConfig = {
    */
   sameAs: ["https://www.linkedin.com/company/kodasoftpl/"],
 };
+
+/**
+ * Bump when the site-wide card's look or copy changes (lib/og/site-card.tsx).
+ * LinkedIn, Facebook and Slack keep a shared image for weeks by its address, so
+ * a new `?v=` is what makes them fetch the new card. The routes ignore the query.
+ */
+const siteCardVersion = "2";
+
+/**
+ * The site-wide 1200x630 link preview in the page's language (app/og-image.png
+ * and app/og-image-pl.png), for every page without a card of its own.
+ */
+export function defaultOgImage(locale: Locale) {
+  return `${locale === "pl" ? "/og-image-pl.png" : "/og-image.png"}?v=${siteCardVersion}`;
+}
 
 export const routeMap = pageKeys.map((page) => ({
   page,

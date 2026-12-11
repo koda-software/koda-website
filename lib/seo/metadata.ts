@@ -3,7 +3,7 @@ import type { Locale } from "@/lib/i18n/config";
 import { getFeatureAlternatePaths, localizeFeaturePath, type FeatureKey } from "@/lib/i18n/features";
 import { getAlternatePaths, localizePath, type PageKey } from "@/lib/i18n/routes";
 import { getToolAlternatePaths, localizeToolPath, type ToolKey } from "@/lib/i18n/tools";
-import { absoluteUrl, siteConfig } from "./site";
+import { absoluteUrl, defaultOgImage, siteConfig } from "./site";
 
 const ogLocale: Record<Locale, string> = {
   en: "en_US",
@@ -122,7 +122,7 @@ function buildMetadata({
 }): Metadata {
   const share = image
     ? { url: absoluteUrl(image.src), width: image.width, height: image.height, alt: image.alt }
-    : { url: absoluteUrl(siteConfig.defaultOgImage), width: 1200, height: 630, alt: `${siteConfig.name} ${locale === "pl" ? "i" : "and"} ${siteConfig.productName}` };
+    : { url: absoluteUrl(defaultOgImage(locale)), width: 1200, height: 630, alt: `${siteConfig.name} ${locale === "pl" ? "i" : "and"} ${siteConfig.productName}` };
   const languages = Object.fromEntries(
     Object.entries(alternates).map(([key, value]) => [key, absoluteUrl(value)]),
   );

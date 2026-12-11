@@ -49,7 +49,7 @@ export async function blogIndexMetadata(locale: BlogLocale, page = 1): Promise<M
     languages: isFirstPage ? symmetricAlternates({ en: blogIndexPath("en"), pl: blogIndexPath("pl") }) : undefined,
     // Pages 2..n only repeat article teasers: crawlers follow them, search shows the articles.
     noIndex: !isFirstPage,
-    image: await blogDefaultOgImage(),
+    image: await blogDefaultOgImage(locale),
   });
 }
 
@@ -72,7 +72,7 @@ export async function blogCategoryMetadata(locale: BlogLocale, slug: string): Pr
     path: categoryPath(locale, slug),
     languages: symmetricAlternates({ en: categoryPath("en", category.slugs.en), pl: categoryPath("pl", category.slugs.pl) }),
     noIndex: category.noindex === true,
-    image: await blogDefaultOgImage(),
+    image: await blogDefaultOgImage(locale),
   });
 }
 
@@ -93,7 +93,7 @@ export async function blogTagMetadata(locale: BlogLocale, slug: string): Promise
     // Tag pages are thin lists of teasers that competed with the articles in search, so they are
     // never indexed; crawlers still follow them to the articles.
     noIndex: true,
-    image: await blogDefaultOgImage(),
+    image: await blogDefaultOgImage(locale),
   });
 }
 
@@ -115,7 +115,7 @@ export async function blogAuthorMetadata(locale: BlogLocale, slug: string): Prom
     languages: symmetricAlternates({ en: authorPath("en", author.slugs.en), pl: authorPath("pl", author.slugs.pl) }),
     // Author pages list the same teasers as the index, so they stay out of search but are followed.
     noIndex: true,
-    image: await blogDefaultOgImage(),
+    image: await blogDefaultOgImage(locale),
   });
 }
 

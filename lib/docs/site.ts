@@ -1,4 +1,4 @@
-import { siteConfig } from '@/lib/seo/site';
+import { defaultOgImage, siteConfig } from '@/lib/seo/site';
 
 export const siteName = 'Opero Docs';
 export const siteDescription =
@@ -41,7 +41,8 @@ export function metaDescription(text: string | undefined, max = 160): string | u
 
 /** The site-wide 1200×630 share card; docs pages had none, so shared links rendered bare. */
 export const docsOgImage = {
-  url: new URL(siteConfig.defaultOgImage, siteConfig.url).toString(),
+  // Docs are written in English, so they share the English card.
+  url: new URL(defaultOgImage('en'), siteConfig.url).toString(),
   width: 1200,
   height: 630,
   alt: `${siteConfig.name} and ${siteConfig.productName}`,

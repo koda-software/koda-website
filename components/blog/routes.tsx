@@ -38,7 +38,7 @@ import { tiptapPlainText } from "@/lib/blog/tiptap";
 import type { ArticleListRow, BlogLocale, SystemFeatureRow } from "@/lib/blog/types";
 import { localizePath } from "@/lib/i18n/routes";
 import { ArticleJsonLd, BlogListJsonLd, BreadcrumbJsonLd, FaqJsonLd } from "@/lib/seo/json-ld";
-import { absoluteUrl, siteConfig } from "@/lib/seo/site";
+import { absoluteUrl, defaultOgImage } from "@/lib/seo/site";
 import { ArticlePage } from "./ArticlePage";
 import { AuthorLinks, type BlogAuthor } from "./AuthorBox";
 import { BlogHubPage } from "./BlogHubPage";
@@ -381,7 +381,7 @@ export async function BlogArticleRoute({ locale, slug }: { locale: BlogLocale; s
         datePublished={article.data_publikacji}
         description={article.meta_description ?? article.zajawka ?? ""}
         headline={article.tytul}
-        image={imageFileId ? absoluteUrl(blogImagePath(imageFileId)) : absoluteUrl(siteConfig.defaultOgImage)}
+        image={imageFileId ? absoluteUrl(blogImagePath(imageFileId)) : absoluteUrl(defaultOgImage(locale))}
         inLanguage={locale}
         articleSection={article.kategoria_nazwa ?? undefined}
         keywords={article.tagi?.map((tag) => tag.nazwa)}

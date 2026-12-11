@@ -1,4 +1,4 @@
-import { absoluteUrl, siteConfig } from "./site";
+import { absoluteUrl, defaultOgImage, siteConfig } from "./site";
 import type { ToolsIndexContent } from "@/content/types";
 import type { Locale } from "@/lib/i18n/config";
 import { localizePath } from "@/lib/i18n/routes";
@@ -335,7 +335,7 @@ export function OperoServiceJsonLd({
         category: "BusinessApplication",
         url: absoluteUrl(localizePath(locale, "opero")),
         description,
-        image: absoluteUrl(siteConfig.defaultOgImage),
+        image: absoluteUrl(defaultOgImage(locale)),
         provider: {
           "@type": "Organization",
           name: siteConfig.name,

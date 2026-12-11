@@ -4,7 +4,8 @@ import sharp from "sharp";
 
 const root = process.cwd();
 const siteUrl = "https://www.kodasoft.pl";
-const ogImage = `${siteUrl}/og-image.png`;
+// Mirrors defaultOgImage in lib/seo/site.ts.
+const ogImage = { en: `${siteUrl}/og-image.png?v=2`, pl: `${siteUrl}/og-image-pl.png?v=2` };
 
 // Mirrors featureSlugs in lib/i18n/features.ts.
 const featureSlugs = {
@@ -81,8 +82,8 @@ for (const page of pages) {
   assert(/<title>[^<]+<\/title>/.test(html), `${page.route}: missing title`);
   assert(/<meta name="description" content="[^"]+"/.test(html), `${page.route}: missing meta description`);
   assert(html.includes(`<link rel="canonical" href="${page.canonical}"`), `${page.route}: wrong canonical`);
-  assert(html.includes(`<meta property="og:image" content="${ogImage}"`), `${page.route}: wrong og:image`);
-  assert(html.includes(`<meta name="twitter:image" content="${ogImage}"`), `${page.route}: wrong twitter image`);
+  assert(html.includes(`<meta property="og:image" content="${ogImage[page.locale]}"`), `${page.route}: wrong og:image`);
+  assert(html.includes(`<meta name="twitter:image" content="${ogImage[page.locale]}"`), `${page.route}: wrong twitter image`);
 
   for (const [locale, href] of Object.entries(page.alternates)) {
     assert(html.includes(`hrefLang="${locale}" href="${href}"`), `${page.route}: missing alternate ${locale}`);
@@ -129,9 +130,11 @@ assert(robots.includes(`${siteUrl}/sitemap.xml`), "robots.txt missing sitemap UR
 assert(robots.includes(`${siteUrl}/blog-sitemap.xml`), "robots.txt missing blog sitemap URL");
 assert(robots.includes(`${siteUrl}/docs-sitemap.xml`), "robots.txt missing docs sitemap URL");
 
-const ogMetadata = await sharp(path.join(root, ".next/server/app/og-image.png.body")).metadata();
-assert(ogMetadata.width === 1200 && ogMetadata.height === 630, "OG image must be 1200x630");
-assert(ogMetadata.format === "png", "OG image must be PNG");
+for (const card of ["og-image.png", "og-image-pl.png"]) {
+  const ogMetadata = await sharp(path.join(root, `.next/server/app/${card}.body`)).metadata();
+  assert(ogMetadata.width === 1200 && ogMetadata.height === 630, `${card} must be 1200x630`);
+  assert(ogMetadata.format === "png", `${card} must be PNG`);
+}
 
 if (failures.length) {
   console.error(failures.map((failure) => `- ${failure}`).join("\n"));

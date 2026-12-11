@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { absoluteUrl, siteConfig, withoutBrandSuffix } from "@/lib/seo/site";
+import { absoluteUrl, defaultOgImage, siteConfig, withoutBrandSuffix } from "@/lib/seo/site";
 import type { Locale } from "@/lib/i18n/config";
 import { blogImagePath, isFileId } from "./images";
 import { articleOgImagePath } from "./og-image";
@@ -13,14 +13,14 @@ const ogLocale: Record<Locale, string> = {
 };
 
 /** Resolves the first usable image field to an absolute proxy URL. */
-function resolveOgImage(...candidates: Array<string | null | undefined>): string {
+function resolveOgImage(locale: Locale, ...candidates: Array<string | null | undefined>): string {
   for (const candidate of candidates) {
     if (isFileId(candidate)) {
       return absoluteUrl(blogImagePath(candidate));
     }
   }
 
-  return absoluteUrl(siteConfig.defaultOgImage);
+  return absoluteUrl(defaultOgImage(locale));
 }
 
 /** Cut at a word to what a search result shows (~160 characters); the page itself keeps the full text. */
@@ -58,7 +58,7 @@ export function createBlogMetadata({
   article,
 }: BlogMetadataInput): Metadata {
   const url = absoluteUrl(path);
-  const ogImage = image ?? absoluteUrl(siteConfig.defaultOgImage);
+  const ogImage = image ?? absoluteUrl(defaultOgImage(locale));
   const title = withoutBrandSuffix(rawTitle);
 
   return {
@@ -164,9 +164,9 @@ export function createArticleMetadata(article: ArticleFullRow, locale: BlogLocal
 }
 
 /** Shared default OG image for listing and archive pages. */
-export async function blogDefaultOgImage(): Promise<string> {
+export async function blogDefaultOgImage(locale: BlogLocale): Promise<string> {
   const settings = await getSettings();
-  return resolveOgImage(settings?.domyslny_og_image);
+  return resolveOgImage(locale, settings?.domyslny_og_image);
 }
 
 export function blogCanonical(locale: BlogLocale) {
