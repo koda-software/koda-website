@@ -24,8 +24,9 @@ import type { PrivacyContent } from "../types";
  * wraz z danymi identyfikującymi. Po rejestracji (planowo październik 2026)
  * trzeba uzupełnić punkt 1 o pełną nazwę, adres siedziby i numery NIP/KRS -
  * i dopiero wtedy dokument jest kompletny w rozumieniu art. 13 RODO.
- * - Strona rezerwacji demo (`components/layout/DemoPage.tsx`) osadza stronę
- *   Microsoft Bookings w ramce; dane rezerwacji trafiają wprost do Microsoft 365.
+ * - Strona rezerwacji demo (`components/layout/DemoBooking.tsx`) wysyła formularz
+ *   przez nasz serwer (`app/api/demo/book`) do Microsoft 365 i kopię do naszej
+ *   skrzynki przez Resend; serwis niczego z niego nie przechowuje.
  * Jeżeli którakolwiek z tych rzeczy się zmieni - dojdzie analityka, baza
  * zgłoszeń, zewnętrzny czat - ten dokument trzeba zmienić razem z nią.
  */
@@ -41,7 +42,7 @@ export const privacyContent: PrivacyContent = {
       "Ten serwis korzysta z Google Analytics i Microsoft Clarity, ładowanych przez Google Tag Manager, wyłącznie po wyrażeniu zgody. Bez niej żaden z tych skryptów nie jest pobierany i nie są zapisywane analityczne pliki cookies.",
   },
   updatedLabel: "Ostatnia aktualizacja",
-  updatedAt: "2026-12-10",
+  updatedAt: "2026-12-12",
   sections: [
     {
       heading: "1. Administrator danych",
@@ -54,7 +55,7 @@ export const privacyContent: PrivacyContent = {
     {
       heading: "2. Jakie dane zbieramy",
       paragraphs: [
-        "Dane osobowe zbieramy w dwóch miejscach serwisu. Pierwszym jest kalendarz na stronie rezerwacji demo, czyli osadzona strona Microsoft Bookings: podają w nim Państwo imię i nazwisko, adres e-mail, wybrany termin oraz informacje, które zechcą Państwo dopisać w formularzu rezerwacji. Drugim jest formularz kontaktowy, w którym przesyłają Państwo:",
+        "Dane osobowe zbieramy w dwóch miejscach serwisu. Pierwszym jest formularz rezerwacji na stronie demo: podają w nim Państwo imię i nazwisko, adres e-mail, opcjonalnie firmę i to, co chcą Państwo zobaczyć, oraz wybrany termin. Drugim jest formularz kontaktowy, w którym przesyłają Państwo:",
       ],
       list: [
         "imię i nazwisko - pole wymagane,",
@@ -108,7 +109,7 @@ export const privacyContent: PrivacyContent = {
     {
       heading: "5. Jak długo przechowujemy dane",
       paragraphs: [
-        "Rezerwacja z kalendarza demo zapisuje się w naszym kalendarzu Microsoft 365 i traktujemy ją jak korespondencję opisaną niżej.",
+        "Umówione demo staje się spotkaniem w naszych kalendarzach Microsoft 365, a kopia rezerwacji trafia do naszej skrzynki; oba traktujemy jak korespondencję opisaną niżej. Sam serwis niczego z formularza rezerwacji nie przechowuje.",
         "Zgłoszenie z formularza trafia do naszej skrzynki pocztowej jako wiadomość e-mail. Serwis nie zapisuje go w żadnej bazie danych - po wysłaniu wiadomości nie pozostaje po nim ślad po stronie strony internetowej.",
         "Korespondencję, która nie doprowadziła do współpracy, usuwamy najpóźniej po 24 miesiącach od ostatniego kontaktu.",
         "Jeżeli doszło do zawarcia umowy, dane związane z jej wykonaniem przechowujemy przez okres wymagany przepisami - w szczególności podatkowymi i rachunkowymi - a następnie do upływu terminów przedawnienia roszczeń.",
@@ -132,7 +133,7 @@ export const privacyContent: PrivacyContent = {
         {
           term: "Resend (Plus Five Five, Inc.)",
           description:
-            "Dostarczenie wiadomości e-mail wygenerowanej przez formularz kontaktowy. Przetwarza dane, które wpisali Państwo w formularzu, wyłącznie w celu przesłania ich do naszej skrzynki.",
+            "Dostarczenie wiadomości e-mail wygenerowanych przez formularz kontaktowy i formularz rezerwacji demo. Przetwarza dane, które wpisali Państwo w formularzu, wyłącznie w celu przesłania ich do naszej skrzynki.",
         },
         {
           term: "Google Ireland Limited",
@@ -140,9 +141,9 @@ export const privacyContent: PrivacyContent = {
             "Google Tag Manager i Google Analytics, ładowane wyłącznie po wyrażeniu zgody, mierzą odwiedziny i sposób korzystania z serwisu. Przechowywanie reklamowe, dane użytkownika na potrzeby reklam, personalizacja reklam i Google signals są wyłączone w konfiguracji tagu serwisu.",
         },
         {
-          term: "Microsoft Ireland Operations Limited - Microsoft 365 i Microsoft Bookings",
+          term: "Microsoft Ireland Operations Limited - Microsoft 365",
           description:
-            "Kalendarz rezerwacji demo, potwierdzenia rezerwacji wysyłane e-mailem i spotkania w Microsoft Teams. Przetwarza dane podane w formularzu rezerwacji jako nasz podmiot przetwarzający, na podstawie umowy powierzenia przetwarzania danych Microsoft. Kalendarz ładuje się z serwerów Microsoft dopiero na stronie rezerwacji demo.",
+            "Nasze kalendarze, poczta i spotkania w Microsoft Teams. Gdy umawiają Państwo demo, nasz serwer sprawdza, kiedy zespół ma wolny termin, i tworzy w Microsoft 365 spotkanie wraz z zaproszeniem i linkiem do Teams. Microsoft przetwarza dane podane w formularzu rezerwacji jako nasz podmiot przetwarzający, na podstawie umowy powierzenia przetwarzania danych Microsoft.",
         },
         {
           term: "Microsoft Ireland Operations Limited",
@@ -154,7 +155,7 @@ export const privacyContent: PrivacyContent = {
     {
       heading: "7. Przekazywanie danych poza Europejski Obszar Gospodarczy",
       paragraphs: [
-        "Vercel i Resend mają siedziby w Stanach Zjednoczonych. Usługi Google Tag Manager i Google Analytics świadczy w Europie Google Ireland Limited, która może korzystać z podmiotów powiązanych i podwykonawców w innych krajach. Usługi Microsoft Clarity oraz Microsoft 365 z Microsoft Bookings świadczy w Europie Microsoft Ireland Operations Limited, która przekazuje dane do Microsoft Corporation w Stanach Zjednoczonych na podstawie standardowych klauzul umownych. Dane mogą być zatem przetwarzane poza Europejskim Obszarem Gospodarczym.",
+        "Vercel i Resend mają siedziby w Stanach Zjednoczonych. Usługi Google Tag Manager i Google Analytics świadczy w Europie Google Ireland Limited, która może korzystać z podmiotów powiązanych i podwykonawców w innych krajach. Usługi Microsoft Clarity oraz Microsoft 365 świadczy w Europie Microsoft Ireland Operations Limited, która przekazuje dane do Microsoft Corporation w Stanach Zjednoczonych na podstawie standardowych klauzul umownych. Dane mogą być zatem przetwarzane poza Europejskim Obszarem Gospodarczym.",
         "Przekazywanie odbywa się na podstawie zabezpieczeń przewidzianych w rozdziale V RODO - standardowych klauzul umownych zatwierdzonych przez Komisję Europejską lub decyzji o odpowiednim stopniu ochrony dotyczącej Ram Ochrony Danych UE-USA - określonych w umowach powierzenia przetwarzania zawartych z tymi dostawcami.",
         "Kopię zastosowanych zabezpieczeń udostępnimy na żądanie przesłane na adres kontakt@kodasoft.pl.",
       ],
@@ -186,7 +187,6 @@ export const privacyContent: PrivacyContent = {
         "Serwis zapisuje Państwa wybór (grupy, na które wyrażono zgodę, i datę decyzji) w pamięci lokalnej przeglądarki, aby respektować go podczas kolejnych wizyt. Ta preferencja jest niezbędna i nie wymaga zgody.",
         "Pozostałe usługi są podzielone na grupy: analityka i marketing. Działają w podstawowym trybie zgody Google: dopóki nie włączą Państwo danej grupy, jej skrypty nie są pobierane, żadne dane nie są wysyłane i nie są zapisywane pliki cookies. Grupa bez żadnej usługi nie jest pokazywana w banerze.",
         "Zgodę można w każdej chwili udzielić lub wycofać w Ustawieniach cookies w stopce. Wycofanie zgody na analitykę wyłącza dalsze zbieranie danych i usuwa pliki cookies Google Analytics i Microsoft Clarity zapisane w domenie tego serwisu. Pliki cookies zapisane przez Microsoft w jego własnych domenach (clarity.ms, bing.com) można usunąć w ustawieniach przeglądarki.",
-        "Kalendarz rezerwacji demo to osadzona w naszej strona Microsoft, ładowana wyłącznie na stronie rezerwacji demo. Microsoft może zapisywać w swoich domenach pliki cookies potrzebne do działania tej strony; nie odczytujemy ich i nie wykorzystujemy.",
         "Krój pisma używany w serwisie jest osadzony na naszym serwerze w czasie budowania strony. Przeglądarka nie łączy się w tym celu z serwerami firm trzecich.",
         "Vercel Speed Insights również zbiera anonimowe wskaźniki szybkości ładowania stron - takie jak czas wyświetlenia największego elementu. Narzędzie nie używa ciasteczek i nie pozwala zidentyfikować pojedynczej osoby.",
         "Usługi wymagające zgody, z plikami cookies i okresem ich przechowywania:",

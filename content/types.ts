@@ -1350,19 +1350,40 @@ export type DemoPageContent = {
     title: string;
     description: string;
   };
-  calendar: {
-    /** Accessible name of the embedded booking page. */
-    frameTitle: string;
-    openInNewTab: string;
-    /** Under the calendar: who provides it and where the data goes. */
-    note: string;
-    privacyLinkLabel: string;
-    /** Shown instead of the calendar while no booking page is configured. */
+  booking: {
+    /** Accessible name of the whole widget. */
+    label: string;
+    dayHeading: string;
+    timeHeading: string;
+    /** "{zone}" is the visitor's time zone, e.g. "Europe/Warsaw". */
+    timeZoneNote: string;
+    pickDay: string;
+    loading: string;
+    /** No free time in the coming month. */
+    empty: string;
+    /** Online booking is switched off or Microsoft 365 cannot be reached. */
     unavailable: string;
-  };
-  fallback: {
-    text: string;
-    linkLabel: string;
+    selectedLabel: string;
+    changeLabel: string;
+    nameLabel: string;
+    emailLabel: string;
+    companyLabel: string;
+    noteLabel: string;
+    notePlaceholder: string;
+    consent: string;
+    consentLinkLabel: string;
+    submitLabel: string;
+    submittingLabel: string;
+    successTitle: string;
+    /** "{email}" is the visitor's address, "{when}" the booked time. */
+    successText: string;
+    errors: {
+      taken: string;
+      alreadyBooked: string;
+      invalid: string;
+      tooFast: string;
+      failed: string;
+    };
   };
 };
 

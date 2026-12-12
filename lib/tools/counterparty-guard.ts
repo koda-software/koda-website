@@ -18,8 +18,8 @@ function keyOf(scope: string, address: string) {
   return createHash("sha256").update(`${salt}:${scope}:${address}`).digest("base64url");
 }
 
-/** True when this address may make one more request in `scope` now. */
-export function takeToken(scope: string, address: string, now = Date.now()): boolean {
+/** True when this address may make one more request in `scope` now (at most `limit` per window). */
+export function takeToken(scope: string, address: string, now = Date.now(), limit = LIMIT): boolean {
   if (buckets.size > MAX_KEYS) {
     for (const [key, bucket] of buckets) if (bucket.resetAt <= now) buckets.delete(key);
     // Still full of live entries: start over rather than grow without bound.
@@ -32,7 +32,7 @@ export function takeToken(scope: string, address: string, now = Date.now()): boo
     buckets.set(key, { count: 1, resetAt: now + WINDOW_MS });
     return true;
   }
-  if (bucket.count >= LIMIT) return false;
+  if (bucket.count >= limit) return false;
   bucket.count += 1;
   return true;
 }
@@ -44,7 +44,7 @@ export function clientAddress(request: Request): string {
 }
 
 /** Null when the request may go ahead, otherwise the 429 to return. */
-export function guardRequest(request: Request, scope: string): Response | null {
-  if (takeToken(scope, clientAddress(request))) return null;
+export function guardRequest(request: Request, scope: string, limit = LIMIT): Response | null {
+  if (takeToken(scope, clientAddress(request), Date.now(), limit)) return null;
   return Response.json({ error: "limit" }, { status: 429, headers: { "Cache-Control": "no-store", "Retry-After": "600" } });
 }
