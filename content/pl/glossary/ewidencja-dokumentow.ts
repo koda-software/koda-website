@@ -46,6 +46,7 @@ export const ewidencjaDokumentow: GlossaryTerm = {
   guides: [
     { label: "Poradnik: rejestr pełnomocnictw w firmie", href: "/pl/blog/rejestr-pelnomocnictw" },
     { label: "Poradnik: okres przechowywania dokumentów w firmie, tabela terminów", href: "/pl/blog/okres-przechowywania-dokumentow" },
+    { label: "Poradnik: wdrożenie elektronicznego obiegu dokumentów krok po kroku", href: "/pl/blog/wdrozenie-elektronicznego-obiegu-dokumentow" },
   ],
   opero: {
     title: "Kartoteka dokumentów z automatyczną numeracją w Opero",

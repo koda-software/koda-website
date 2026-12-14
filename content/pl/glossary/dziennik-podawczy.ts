@@ -45,6 +45,7 @@ export const dziennikPodawczy: GlossaryTerm = {
   guides: [
     { label: "Poradnik: e-Doręczenia krok po kroku, od założenia skrzynki po terminy", href: "/pl/blog/e-doreczenia" },
     { label: "Poradnik: elektroniczny obieg dokumentów w firmie", href: "/pl/blog/obieg-dokumentow-w-firmie" },
+    { label: "Poradnik: wdrożenie elektronicznego obiegu dokumentów krok po kroku", href: "/pl/blog/wdrozenie-elektronicznego-obiegu-dokumentow" },
   ],
   opero: {
     title: "Rejestr pism z terminami w Opero",

@@ -6,6 +6,7 @@ import { localizeToolPath } from "@/lib/i18n/tools";
 const ksefGuide = articlePath("pl", "ksef-od-2027");
 const receiveGuide = articlePath("pl", "jak-odebrac-fakture-z-ksef");
 const workflowGuide = articlePath("pl", "obieg-faktury-kosztowej-krok-po-kroku");
+const rolloutGuide = articlePath("pl", "wdrozenie-elektronicznego-obiegu-dokumentow");
 const ksefViewer = localizeToolPath("pl", "ksefViewer");
 const whiteListTool = localizeToolPath("pl", "whiteList");
 const documentsPage = localizeFeaturePath("pl", "documents");
@@ -284,6 +285,7 @@ export const invoiceWorkflowUseCase: UseCasePageContent = {
     paragraphs: [
       "Wdrożenie systemu obiegu nie zaczyna się od integracji, tylko od progów i ról. Wdrożenie obiegu faktur zaczynamy od jednego rodzaju dokumentu: faktury kosztowej. Ustalamy pola, etapy akceptacji, limity kwot i uprawnienia, uruchamiamy go na prawdziwych dokumentach i dopiero potem dokładamy kolejne. Obieg konfiguruje się bez programowania, więc późniejsze zmiany wprowadza właściciel procesu.",
       ["Jak rozpisać role i wyjątki krok po kroku, pokazuje poradnik ", { label: "obieg faktury kosztowej krok po kroku", href: workflowGuide }, "."],
+      ["Harmonogram, listę kontrolną i składniki kosztu znajdziesz w poradniku ", { label: "wdrożenie elektronicznego obiegu dokumentów", href: rolloutGuide }, "."],
     ],
     steps: [
       { title: "Jeden rodzaj dokumentu", description: "Zaczynamy od faktury kosztowej, a nie od wszystkich dokumentów naraz." },

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { commonContent, navItems } from "@/content/pl/common";
 import { featureCtas, featurePages } from "@/content/pl/features";
 import { glossaryIndexContent, glossaryStripTitle, glossaryTermsForFeature } from "@/content/pl/glossary";
+import { featureGuideLinks, guidesStripLabels } from "@/content/pl/guides";
 import { aiPage } from "@/content/pl/features/ai";
 import { noCodePage } from "@/content/pl/features/no-code";
 import { documentsPage } from "@/content/pl/features/documents";
@@ -20,6 +21,7 @@ import { IntegrationsFeaturePage } from "@/components/layout/features/Integratio
 import { AiFeaturePage } from "@/components/layout/AiFeaturePage";
 import { NoCodeFeaturePage } from "@/components/layout/NoCodeFeaturePage";
 import { GlossaryTermsStrip } from "@/components/layout/GlossaryPages";
+import { GuideLinksStrip } from "@/components/layout/GuideLinksStrip";
 import { UseCaseLinksStrip } from "@/components/layout/UseCasePage";
 import { featureUseCaseLinks, useCasesIndexContent } from "@/content/pl/use-cases";
 import { PageShell } from "@/components/layout/PageShell";
@@ -126,6 +128,7 @@ export default async function PlOperoFeaturePage({ params }: PageProps<"/pl/oper
           />
         )}
         <UseCaseLinksStrip allLabel={useCasesIndexContent.labels.allUseCases} links={featureUseCaseLinks(feature)} title={useCasesIndexContent.labels.strip} />
+        <GuideLinksStrip allHref={guidesStripLabels.allHref} allLabel={guidesStripLabels.all} links={featureGuideLinks(feature)} title={guidesStripLabels.title} />
         <GlossaryTermsStrip allLabel={glossaryIndexContent.labels.allTerms} terms={glossaryTermsForFeature(feature)} title={glossaryStripTitle} />
       </PageShell>
     </>
