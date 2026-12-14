@@ -68,6 +68,7 @@ export function getGlossaryTerm(slug: string): GlossaryTerm | undefined {
 const termsByFeature: Partial<Record<FeatureKey, string[]>> = {
   documents: ["dziennik-podawczy", "ewidencja-dokumentow", "wersjonowanie-dokumentow", "skanowanie-dokumentow", "szablon-dokumentu"],
   processes: ["bpms", "bpmn", "optymalizacja-procesow"],
+  lowCode: ["bpms"],
   reports: ["raportowanie", "dashboard"],
 };
 
