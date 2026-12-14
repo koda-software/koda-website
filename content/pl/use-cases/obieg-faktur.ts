@@ -24,8 +24,10 @@ export const invoiceWorkflowUseCase: UseCasePageContent = {
   // The approval matrix template was taken out for now; add a `download` section back once the
   // XLSX exists (a section without its file would block publishing again).
   status: "published",
+  // Title and H1 lead with "system": the blog guide's title starts with "Elektroniczny obieg
+  // faktur" and outranks this page for that phrase, so the two must not open with the same words.
   seo: {
-    title: "Elektroniczny obieg faktur kosztowych z KSeF",
+    title: "System obiegu faktur kosztowych z KSeF",
     description:
       "System obiegu faktur kosztowych: faktury z KSeF trafiają do Opero same, przechodzą opis i akceptację według kwoty, a terminy płatności pilnuje system.",
   },
@@ -38,7 +40,7 @@ export const invoiceWorkflowUseCase: UseCasePageContent = {
   navLabel: "Obieg faktur kosztowych",
   cardDescription: "Faktura z KSeF sama staje się rekordem z osobą odpowiedzialną, ścieżką akceptacji według kwoty i terminem płatności.",
   hero: {
-    title: "Elektroniczny obieg faktur kosztowych z KSeF",
+    title: "System obiegu faktur kosztowych z KSeF",
     description:
       "Elektroniczny obieg faktur w Opero zaczyna się tam, gdzie kończy się KSeF. Faktura od dostawcy sama staje się rekordem z osobą odpowiedzialną, ścieżką akceptacji i terminem płatności. To system obiegu faktur dla firm, które chcą wiedzieć, u kogo leży dokument, a księgowość zostawić w programie, którego używają dziś.",
     primaryCta: "Umów demo",

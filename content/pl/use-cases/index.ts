@@ -116,6 +116,11 @@ const slugsByFeature: Partial<Record<FeatureKey, string[]>> = {
 const slugsByTool: Partial<Record<ToolKey, string[]>> = {
   ksefViewer: ["obieg-faktur"],
   whiteList: ["obieg-faktur"],
+  // Tools used while handling a supplier invoice: its exchange rate, an overdue payment, the
+  // supplier's registration data.
+  nbpRate: ["obieg-faktur"],
+  lateInterest: ["obieg-faktur"],
+  counterpartyCheck: ["obieg-faktur"],
 };
 
 export function featureUseCaseLinks(feature: FeatureKey): UseCaseLink[] {
