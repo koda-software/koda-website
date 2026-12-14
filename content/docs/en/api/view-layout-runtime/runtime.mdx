@@ -14,7 +14,7 @@ For dynamic object runtime work, the API token needs:
 - `api.view_layouts.read` for resolve and runtime data;
 - `api.custom_records.read` for reading dynamic object runtime data;
 - `api.custom_records.write` for creating or updating records;
-- an external custom object profile that exposes the object and allows the operation.
+- an [object external profile](/docs/en/api/custom-object-forms/runtime#object-external-profile) that exposes the object and allows the operation.
 
 The custom object profile controls which fields are readable, writable, filterable, sortable, and expandable. Runtime endpoints enforce those profile rules in addition to the published layout.
 
@@ -176,7 +176,7 @@ Runtime endpoints check:
 
 - API token permissions;
 - organization scope;
-- whether the custom object is externally exposed;
+- whether the custom object has an enabled [external profile](/docs/en/api/custom-object-forms/runtime#object-external-profile) and is available in the token's company;
 - whether the requested operation is allowed by the external profile;
 - whether submitted parent fields are writable;
 - whether nested relation and subordinate targets are exposed and allow the nested operation;

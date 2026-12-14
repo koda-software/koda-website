@@ -188,7 +188,7 @@ deliveryId: 6f1c0a2e-…
 | `subject.companyId` | tekst albo `null` | Firma adresu; `null` dla adresu instalacji. |
 | `deliveryId` | tekst | Identyfikator, który Opero nadało temu wywołaniu. |
 
-`request.headers` zawiera `content-type`, `user-agent`, `x-request-id` oraz nagłówki sprawdzania i deduplikacji webhooka. Zawiera też nagłówki `x-*` i `webhook-*`, których nazwa nie zawiera `authorization`, `cookie`, `token`, `secret`, `signature` ani `key`. Nigdy nie zawiera `authorization`, ciasteczek ani wspólnego sekretu. Nagłówków jest do 50, każdy do 2 KB.
+`request.headers` zawiera zawsze `content-type`, `user-agent` i `x-request-id`, nagłówek deduplikacji webhooka oraz jego nagłówki podpisu: przy `hmac_sha256` nagłówek z `verify.header`, przy `standard_webhooks` nagłówki `webhook-id`, `webhook-timestamp` i `webhook-signature`. Te nagłówki przechodzą nawet wtedy, gdy ich nazwa zawiera `signature` albo `key`. Pozostałe nagłówki `x-*` i `webhook-*` przechodzą tylko wtedy, gdy ich nazwa nie zawiera `authorization`, `cookie`, `token`, `secret`, `signature` ani `key`. Nigdy nie przechodzą `authorization`, `proxy-authorization`, ciasteczka ani nagłówek wspólnego sekretu (`shared_secret`). Nagłówków jest do 50, każdy do 2 KB.
 
 ## Akcja webhooka [#the-webhooks-action]
 

@@ -17,7 +17,7 @@ Rules endpoints use the base path `/v1/rules`. Every request needs an API token:
 Authorization: Bearer ek_...
 ```
 
-Use an organization token for rule definitions and builder configuration. Use the company workspace context intended for the integration when manually executing rules against operational data.
+Every API token is a [company token](/docs/en/api/authentication) and works only in its company. The External API has no endpoints to create or change rules: you configure rules in Opero, in Manage. With the same company token you read the rules exposed to the company and their executions (`api.company.rules.read`) and execute rules manually (`api.company.rules.execute`).
 
 The Rules module must be enabled for the organization of the token or company; otherwise the API returns `404`.
 
@@ -27,11 +27,10 @@ Rules API permissions are separate from dashboard permissions. Give each token o
 
 | Permission | Allows |
 | --- | --- |
-| `api.rules.read` | Read builder metadata, list rules, read rule details, related rules and execution history. |
-| `api.rules.manage` | Create, update, delete and validate rules and rule scripts. |
-| `api.rules.execute` | Manually execute active manual rules. |
+| `api.company.rules.read` | List the rules exposed to the company, read rule details and the rule's execution history. |
+| `api.company.rules.execute` | Execute rules manually and read a manual rule's parameters and their options. |
 
-The manage and execute endpoints do not require `api.rules.read`. A token with only `api.rules.execute` can execute a manual rule whose ID it knows, but cannot list or inspect rules.
+The execute endpoints do not require `api.company.rules.read`. A token with only `api.company.rules.execute` can execute a rule whose ID it knows, but cannot list or inspect rules.
 
 ## Rule Shape
 

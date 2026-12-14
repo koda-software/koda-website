@@ -186,7 +186,7 @@ The key names the extension everywhere and never changes. The version names one 
   type={{
     opero: {
       type: 'string',
-      description: 'The oldest Opero release the package works on, as a quoted minimum: ">=2026.22.0". Up to 40 characters.',
+      description: 'The oldest Opero release the package works on, as a quoted minimum, such as ">=2026.68.1". A release is year.number.patch. opero-ext validate prints the oldest release the package\'s features need and warns (requires.below_features) when requires.opero is lower. Up to 40 characters.',
     },
     modules: {
       type: 'string[]',

@@ -26,7 +26,7 @@ export const commonContent: ShellContent = {
       acceptAllLabel: "Akceptuj wszystkie",
       fields: { vendor: "Dostawca", cookies: "Pliki cookies", transfer: "Poza EOG" },
       noCookiesLabel: "Nie zapisuje plików cookies",
-      policyNote: "Pełna lista podmiotów i plików: polityka prywatności, punkt 10",
+      policyNote: "Pełna lista w polityce prywatności",
     },
     categories: {
       necessary: { label: "Niezbędne", description: "Zapamiętanie Twojego wyboru w pamięci przeglądarki." },

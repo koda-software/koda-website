@@ -61,8 +61,8 @@ Sources, in this order:
    `i18n/{en,pl}/*.json` and `libs/*`; behaviour, limits and permission checks in `libs/*`.
 3. **The running local app** (front `http://localhost:3002`), for flows the code does not make obvious.
    Use the helpers in `scripts/` (section 5). Local only: never write to opero.kodasoft.pl or any other
-   real installation. In the local instance you may create test data; name it realistically or prefix
-   it `DOCS-TEST`.
+   real installation. In the local instance you may create test data; name it realistically (`Umowy`, not
+   `DOCS-TEST Umowy`): names show on public pages and in screenshots.
 
 If the main checkouts are behind a branch that changes the UI, read the branch (a worktree) and write
 what the branch shows. Say so to the user.

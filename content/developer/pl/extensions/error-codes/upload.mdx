@@ -22,7 +22,7 @@ Wykrywa je `opero-ext validate`, a potem ponownie Opero przy przesłaniu paczki.
 | [`manifest.missing`](/docs/pl/developer/extensions/reference/package-folder#problems) | Brak `extension.yaml` na najwyższym poziomie zipa. |
 | [`manifest.missing_file`](/docs/pl/developer/extensions/reference/package-folder#problems) | Deskryptor wskazuje plik, którego nie ma. |
 | [`file.invalid_yaml`](/docs/pl/developer/extensions/reference/package-folder#problems) | Plik nie jest poprawnym YAML-em: wcięcia, zabłąkany `:`, pusty plik. |
-| [`file.yaml_feature_not_allowed`](/docs/pl/developer/extensions/reference/package-folder#problems) | Status w `failures` zapisany jako liczba. |
+| [`file.yaml_feature_not_allowed`](/docs/pl/developer/extensions/reference/package-folder#problems) | Plik YAML używa funkcji, której paczka nie przyjmuje: kotwicy (`&`), aliasu (`*`), tagu (`!`), klucza scalania (`<<`), drugiego dokumentu (`---`) albo klucza, który nie jest tekstem, np. statusu w `failures` zapisanego jako liczba (`403:` zamiast `"403":`). |
 | [`layout.invalid_path`](/docs/pl/developer/extensions/reference/package-folder#problems) | Pozycja listy, która nie ma postaci `actions/<folder>`, albo nazwa pliku spoza folderu funkcji. |
 | [`layout.unlisted_feature`](/docs/pl/developer/extensions/reference/package-folder#problems) | Deskryptor, którego nie wymienia żadna lista w `extension.yaml` (albo `connection.yaml` w przypadku `member.yaml`). |
 | [`layout.missing_descriptor`](/docs/pl/developer/extensions/reference/package-folder#problems) | Wymieniony folder bez `action.yaml` lub `filter.yaml` albo `settings: settings.yaml` bez tego pliku. |

@@ -223,7 +223,7 @@ Przypadek testowy takiej akcji podaje rekord w `record`: `type`, `id`, a dla `cu
 
 | Akcja, która | Nie może być akcją bloku ani poleceniem rekordu, ponieważ | Kod |
 | --- | --- | --- |
-| Zgłasza zdarzenia krokiem `EMIT_EVENT` | Uruchomienie rozpoczęte przez członka nigdy nie zgłasza zdarzeń. Robią to tylko harmonogram, webhook i hak połączenia członka. Zobacz [Zgłaszanie zdarzeń](/docs/pl/developer/extensions/reference/raising-events). | `event.emitted_from_step` |
+| Zgłasza zdarzenia krokiem `EMIT_EVENT` | Uruchomienie rozpoczęte przez członka nigdy nie zgłasza zdarzeń. Robią to tylko harmonogram, webhook i zaczep połączenia członka. Zobacz [Zgłaszanie zdarzeń](/docs/pl/developer/extensions/reference/raising-events). | `event.emitted_from_step` |
 | Używa `{{ userConnection.<field> }}` | Wartości członka istnieją tylko w uruchomieniach członka. | `action.member_outside_member_run` |
 | Jest uruchamiana przez harmonogram | Akcja harmonogramu nie jest udostępniana. | `schedule.action_exposed` |
 | Jest uruchamiana przez webhook | Akcja webhooka nie jest udostępniana. | `hook.action_exposed` |
@@ -276,7 +276,7 @@ Własną etykietę, opis i etykiety pól akcji opisuje strona [Akcje](/docs/pl/d
 | `action.record_command_invalid` | Polecenie rekordu bez celu albo z więcej niż 20 celami. | Wskaż od 1 do 20 celów. |
 | `action.record_command_unknown_target` | Cel obiektu, który nie jest obiektem paczki. | Popraw klucz albo dodaj obiekt. |
 | `action.record_command_unknown_field` | `result` wskazuje pole, które nie jest polem wyjścia akcji. | Wskaż pole wyjścia. |
-| `event.emitted_from_step` | Akcja, która zgłasza zdarzenia, jest udostępniona. | Zgłaszaj zdarzenia z akcji harmonogramu, webhooka albo haka połączenia członka. |
-| `action.member_outside_member_run` | Akcja, która używa wartości członka, jest udostępniona. | Uruchamiaj ją z haka albo harmonogramu połączenia członka. |
+| `event.emitted_from_step` | Akcja, która zgłasza zdarzenia, jest udostępniona. | Zgłaszaj zdarzenia z akcji harmonogramu, webhooka albo zaczepu połączenia członka. |
+| `action.member_outside_member_run` | Akcja, która używa wartości członka, jest udostępniona. | Uruchamiaj ją z zaczepu albo harmonogramu połączenia członka. |
 | `schedule.action_exposed` | Akcja harmonogramu jest udostępniona. | Daj harmonogramowi własną akcję. |
 | `hook.action_exposed` | Akcja webhooka jest udostępniona. | Daj webhookowi własną akcję. |

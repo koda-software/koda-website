@@ -22,7 +22,7 @@ Codes for the files of a package and for its tests. Each row says what the code 
 | [`manifest.missing`](/docs/en/developer/extensions/reference/package-folder#problems) | No `extension.yaml` at the top of the zip. |
 | [`manifest.missing_file`](/docs/en/developer/extensions/reference/package-folder#problems) | A descriptor names a file that is not there. |
 | [`file.invalid_yaml`](/docs/en/developer/extensions/reference/package-folder#problems) | The file is not YAML: indentation, a stray `:`, an empty file. |
-| [`file.yaml_feature_not_allowed`](/docs/en/developer/extensions/reference/package-folder#problems) | A status in `failures` written as a number. |
+| [`file.yaml_feature_not_allowed`](/docs/en/developer/extensions/reference/package-folder#problems) | The YAML file uses a feature a package does not accept: an anchor (`&`), alias (`*`), tag (`!`), merge key (`<<`), a second document (`---`), or a key that is not a text, such as a status in `failures` written as a number (`403:` instead of `"403":`). |
 | [`layout.invalid_path`](/docs/en/developer/extensions/reference/package-folder#problems) | A list entry that is not `actions/<folder>`, or a file name outside its feature's folder. |
 | [`layout.unlisted_feature`](/docs/en/developer/extensions/reference/package-folder#problems) | A descriptor that no list in `extension.yaml` (or `connection.yaml`, for `member.yaml`) names. |
 | [`layout.missing_descriptor`](/docs/en/developer/extensions/reference/package-folder#problems) | A listed folder without its `action.yaml` or `filter.yaml`, or `settings: settings.yaml` without the file. |

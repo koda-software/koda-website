@@ -46,19 +46,16 @@ Authorization: Bearer ek_...
 Content-Type: application/json
 ```
 
-Use an organization token for View Layout and custom object form configuration. Runtime record reads and saves use the company workspace context intended for the integration.
+Every API token is a [company token](/docs/en/api/authentication) and works only in its company. The External API has no endpoints to create or change View Layouts and custom object forms: you configure them in Opero, in Manage. With the same company token you read an object's forms, render published forms, and save records through them.
 
-Use the smallest permission set that matches the integration.
+Use the smallest permission set that matches the integration. Every form runtime endpoint needs the permission that matches the form's mode.
 
 | Permission | Needed for |
 | --- | --- |
-| `api.custom_forms.read` | List forms, read form details, list available forms, and read form access. |
-| `api.custom_forms.manage` | Create, update, delete forms, update defaults, and replace form access. |
-| `api.view_layouts.read` | Read layout metadata, discovery endpoints, versions, runtime resolve, and runtime data. |
-| `api.view_layouts.manage` | Create layout containers, update metadata, save drafts, archive layouts, restore drafts, and replace assignments. |
-| `api.view_layouts.publish` | Publish a saved draft. |
-| `api.custom_records.read` | Resolve and load dynamic object runtime data. |
-| `api.custom_records.write` | Create and update dynamic object records through a published layout. |
+| `api.company.schemas.read` | List an object's forms, list available forms, and read form details. |
+| `api.company.customRecords.read` | Work with a form in `VIEW` mode. |
+| `api.company.customRecords.create` | Work with a form in `CREATE` mode, including creating records. |
+| `api.company.customRecords.update` | Work with a form in `EDIT` mode, including updating records. |
 
 ## Choose The First Endpoint
 

@@ -15,27 +15,18 @@ Utwórz token API i nadaj mu tylko te uprawnienia do procesów, których potrzeb
 Authorization: Bearer ek_...
 ```
 
-Endpointy procesów w zewnętrznym API używają wersji `v1`. Definicje procesów są konfiguracją na poziomie organizacji i używają tokenów organizacji. Instancje procesów, historia runtime i zadania są danymi operacyjnymi i używają kontekstu przestrzeni firmy przeznaczonej dla integracji.
+Endpointy procesów w zewnętrznym API używają wersji `v1`. Każdy token API jest [tokenem firmy](/docs/pl/api/authentication) i pracuje tylko z danymi runtime swojej firmy. External API nie ma endpointów do tworzenia, edycji ani publikacji definicji procesów: procesy konfigurujesz w Opero, w Zarządzaniu. Tym samym tokenem firmy pracujesz z instancjami procesów, historią i zadaniami.
 
-Token firmy powinien pracować tylko z danymi runtime swojej firmy. Raportowanie procesów między firmami należy do jawnych powierzchni raportowania organizacji, a nie do zwykłych ekranów zadań lub instancji runtime.
-
-Używaj uprawnień definicji procesów do pracy konfiguracyjnej, uprawnień runtime do pracy z aktywnymi instancjami procesów oraz uprawnień zadań do kolejek zadań.
+Do odczytu używaj `api.company.workflows.read`. Do uruchamiania procesów, wykonywania przejść i zmiany przypisania zadań używaj `api.company.workflows.execute`.
 
 ## Uprawnienia
 
 | Uprawnienie | Pozwala |
 | --- | --- |
-| `api.workflows.read` | Odczytywać definicje procesów, wersje robocze, publikacje i szablony procesów. |
-| `api.workflows.manage` | Tworzyć procesy, aktualizować metadane procesów, zapisywać lub odrzucać wersje robocze, odtwarzać wersje robocze z publikacji i tworzyć procesy z szablonów. |
-| `api.workflows.publish` | Publikować wersje robocze procesów. |
-| `api.workflows.runtime.read` | Odczytywać opcje tworzenia procesu, stan procesu dla rekordu, instancje procesów, dane odtworzenia i historię. |
-| `api.workflows.runtime.execute` | Uruchamiać instancje procesów, aktualizować autora instancji i wykonywać zwykłe przejścia. |
-| `api.workflows.runtime.override` | Wykonywać przez API ograniczone przejścia, które bez tego byłyby blokowane przez ograniczenia ról dashboardu albo bieżącej osoby przypisanej. |
-| `api.workflows.tasks.read` | Wyświetlać listę i szczegóły zadań procesu. |
-| `api.workflows.tasks.manage` | Zmieniać przypisanie otwartych zadań procesu. |
-| `api.workflows.bypassMutationGuard` | Omijać ograniczenia edycji etapu procesu podczas modyfikowania rekordów przez API. To uprawnienie jest osobne od wykonywania runtime procesu. |
+| `api.company.workflows.read` | Odczytywać opcje tworzenia procesu, stan procesu dla rekordu, instancje procesów, dane odtworzenia, historię oraz listę i szczegóły zadań procesu. |
+| `api.company.workflows.execute` | Uruchamiać instancje procesów, aktualizować autora instancji, wykonywać przejścia i zmieniać przypisanie zadań procesu. |
 
-Wyszukiwanie kandydatów do przypisania jest dostępne dla tokenów, które mają dowolne z tych uprawnień: `api.workflows.read`, `api.workflows.manage`, `api.workflows.runtime.execute` albo `api.workflows.tasks.manage`.
+Wyszukiwanie kandydatów do przypisania jest dostępne dla tokenów, które mają `api.company.workflows.read` albo `api.company.workflows.execute`.
 
 ## Zarządzanie definicjami procesów
 

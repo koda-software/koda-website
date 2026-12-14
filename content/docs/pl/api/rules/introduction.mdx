@@ -17,7 +17,7 @@ Endpointy reguł korzystają ze ścieżki bazowej `/v1/rules`. Każde zapytanie 
 Authorization: Bearer ek_...
 ```
 
-Użyj tokenu organizacji do pracy z definicjami reguł i konfiguracją buildera. Podczas ręcznego uruchamiania reguł na danych operacyjnych użyj kontekstu przestrzeni firmy przeznaczonego dla integracji.
+Każdy token API jest [tokenem firmy](/docs/pl/api/authentication) i działa tylko w swojej firmie. External API nie ma endpointów do tworzenia ani zmiany reguł: reguły konfigurujesz w Opero, w Zarządzaniu. Tym samym tokenem firmy odczytujesz reguły udostępnione firmie i ich wykonania (`api.company.rules.read`) oraz ręcznie uruchamiasz reguły (`api.company.rules.execute`).
 
 Moduł Reguły musi być włączony w organizacji powiązanej z tokenem albo firmą; w przeciwnym razie API zwraca `404`.
 
@@ -27,11 +27,10 @@ Uprawnienia API Reguł są niezależne od uprawnień w dashboardzie. Nadaj token
 
 | Uprawnienie | Pozwala na |
 | --- | --- |
-| `api.rules.read` | Odczyt metadanych buildera, listy reguł, szczegółów reguł, powiązanych reguł i historii wykonań. |
-| `api.rules.manage` | Tworzenie, aktualizowanie, usuwanie i walidowanie reguł oraz skryptów reguł. |
-| `api.rules.execute` | Ręczne uruchamianie aktywnych reguł manualnych. |
+| `api.company.rules.read` | Listowanie reguł udostępnionych firmie, odczyt szczegółów reguły i historii jej wykonań. |
+| `api.company.rules.execute` | Ręczne uruchamianie reguł oraz odczyt parametrów reguły manualnej i ich opcji. |
 
-Endpointy zarządzające i uruchamiające nie wymagają `api.rules.read`. Token mający tylko `api.rules.execute` może uruchomić regułę manualną, której ID zna, ale nie może listować ani przeglądać reguł.
+Endpointy uruchamiające nie wymagają `api.company.rules.read`. Token mający tylko `api.company.rules.execute` może uruchomić regułę, której ID zna, ale nie może listować ani przeglądać reguł.
 
 ## Kształt reguły
 

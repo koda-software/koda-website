@@ -1,9 +1,16 @@
 ---
 title: Wprowadzenie do API zapytań
-description: "Twórz, waliduj i uruchamiaj zapytania Opero przez API: uprawnienia, zakresy zapytań, reguły SQL, zarządzanie zmianami i przewodnik po endpointach."
+description: "Odczytuj i uruchamiaj zapisane zapytania Opero przez API: zapytania odczytujące i zapisujące, uprawnienia tokenu, parametry, reguły SQL i przewodnik po endpointach."
 ---
 
-Zapytania pozwalają integracji zapisać w Opero zapytanie SQL wielokrotnego użytku, tylko do odczytu, i uruchamiać je później przez token API. Używaj ich do stabilnych eksportów, raportów, wyszukiwań i innych integracji, które potrzebują przewidywalnego kształtu wyniku.
+Zapisane zapytanie to nazwane polecenie SQL z parametrami, przechowywane w organizacji. Przez API listujesz i odczytujesz zapytania oraz je uruchamiasz. Używaj ich do stabilnych eksportów, raportów, wyszukiwań i zapisów danych, które potrzebują przewidywalnego kształtu wyniku.
+
+Zapytanie ma jeden z dwóch rodzajów, podany w polu `kind`:
+
+- `FETCH` odczytuje dane. To jedno polecenie `SELECT` albo jedno zapytanie `WITH`, które kończy się poleceniem `SELECT`.
+- `MUTATION` zapisuje dane. To jedno polecenie `INSERT`, `UPDATE` albo `DELETE`.
+
+Zapytań nie tworzysz ani nie zmieniasz przez API. Tworzysz je w Opero: **Zarządzanie** → **Konfiguracja** → **Dane** → **Zapytania SQL**. Opero rozpoznaje rodzaj zapytania po jego SQL. Zobacz [Zapytania SQL](/docs/pl/opero/04-listy-rekordow/zapytania-sql).
 
 Każde zapytanie ma stabilny `key`, treść SQL, opcjonalne parametry, zakres oraz wywnioskowany `resultSchema`. Gdy inny system zacznie używać zapytania, traktuj `key`, nazwy parametrów i nazwy kolumn wyniku jak kontrakt integracyjny.
 
@@ -15,45 +22,40 @@ Endpointy zapytań korzystają z bazowej ścieżki External API:
 /v1/saved-queries
 ```
 
-Każde żądanie HTTP musi zawierać token API:
+Każde żądanie HTTP musi zawierać [token API firmy](/docs/pl/api/authentication):
 
 ```http
 Authorization: Bearer ek_...
 ```
 
-Użyj tokenu organizacji do konfiguracji zapytań i raportowania organizacji. Użyj tokenu firmy, gdy integracja uruchamia zapytania dla operacyjnej przestrzeni jednej firmy.
+Token należy do jednej firmy. Zapytanie uruchomione tokenem działa w tej firmie, w trybie `COMPANY`. Opero sam ogranicza wiersze do organizacji i firmy tokenu. Nie dodawaj do SQL własnego filtra organizacji ani firmy, chyba że taki filtr jest częścią pytania biznesowego.
 
-Wykonanie zapytania ma dwa konteksty:
+Raportowanie organizacji, czyli zapytanie na danych wielu firm, nie jest dostępne przez API. Pole `executionMode` w treści żądania przyjmuje tylko `COMPANY`. Każda inna wartość kończy się błędem `400`.
 
-- normalne wykonanie w przestrzeni firmy dla danych powiązanych z jedną wybraną firmą
-- jawny tryb raportowania organizacji dla raportowania między firmami
-
-Klienci nie powinni dodawać własnego filtra izolacji organizacji albo firmy do SQL, chyba że taki filtr jest częścią pytania biznesowego. Użyj zakresu tokenu i trybu wykonania przeznaczonych dla integracji.
-
-Przed napisaniem SQL wywołaj `GET /v1/saved-queries/schema`. Endpoint zwraca tabele i kolumny dostępne dla zakresu tokenu i kontekstu wykonania, w tym obsługiwane tabele wbudowane oraz tabele obiektów własnych organizacji. Używaj wartości `qualifiedName` zwróconych przez API zamiast zgadywać nazwy tabel.
+Zapytanie może działać na innej bazie danych niż baza Opero. Wtedy jego pole `connectionId` nie jest `null`. Takie zapytanie nie ma zakresu firmy: zwraca to, co zwraca tamta baza. Reguły SQL na tej stronie dotyczą zapytań na bazie Opero.
 
 ## Uprawnienia
 
-Uprawnienia API zapytań są niezależne od uprawnień w dashboardzie. Nadaj tokenowi tylko te uprawnienia, których dana integracja potrzebuje.
+Uprawnienia tokenu API są niezależne od uprawnień w Opero. Nadaj tokenowi tylko te uprawnienia, których dana integracja potrzebuje.
 
 | Uprawnienie | Pozwala na |
 | --- | --- |
-| `api.saved_queries.read` | Listowanie zapytań, odczyt szczegółów zapytania i sprawdzanie schematu dostępnego dla SQL. |
-| `api.saved_queries.manage` | Walidowanie SQL, tworzenie zapytań, aktualizowanie zapytań organizacji i usuwanie zapytań organizacji. |
-| `api.saved_queries.execute` | Uruchamianie zapytań. |
+| `api.company.savedQueries.read` | Listowanie zapytań i odczyt szczegółów zapytania. |
+| `api.company.savedQueries.execute` | Uruchamianie zapytań `FETCH`. |
+| `api.company.savedQueries.executeMutation` | Uruchamianie zapytań `MUTATION`. |
 
-Jedno uprawnienie nie daje automatycznie pozostałych. Token mający tylko `api.saved_queries.manage` może tworzyć i aktualizować zapytania organizacji, ale nie może ich listować ani odczytywać. Token mający tylko `api.saved_queries.execute` może uruchomić znane ID zapytania, ale nie może odnaleźć go przez endpoint listy ani szczegółów.
+Jedno uprawnienie nie daje automatycznie pozostałych. Token mający tylko `api.company.savedQueries.execute` może uruchomić zapytanie o znanym ID, ale nie może odnaleźć go przez endpoint listy ani szczegółów. To samo dotyczy `api.company.savedQueries.executeMutation`.
 
 ## Zakresy zapytań
 
 Zapytania mają jeden z dwóch zakresów.
 
-| Zakres | Znaczenie | Zachowanie w External API |
-| --- | --- | --- |
-| `SYSTEM` | Wbudowane zapytanie zarządzane przez Opero. | Można je listować, odczytać i uruchomić, jeśli jest widoczne dla organizacji tokenu. Nie można go aktualizować ani usunąć przez External API. |
-| `ORGANIZATION` | Zapytanie należące do organizacji tokenu API. | Można je tworzyć, listować, odczytywać, aktualizować, uruchamiać i usuwać przy wymaganych uprawnieniach. |
+| Zakres | Znaczenie |
+| --- | --- |
+| `SYSTEM` | Wbudowane zapytanie zarządzane przez Opero. |
+| `ORGANIZATION` | Zapytanie utworzone w organizacji tokenu API. |
 
-Klienci External API zawsze tworzą zapytania `ORGANIZATION`. Nie mogą tworzyć zapytań `SYSTEM`.
+Przez API zapytania obu zakresów listujesz, odczytujesz i uruchamiasz tak samo.
 
 ## Zalecany przebieg pracy
 
@@ -61,41 +63,21 @@ Klienci External API zawsze tworzą zapytania `ORGANIZATION`. Nie mogą tworzyć
 
 Zdecyduj, co integracja może robić, zanim utworzysz token.
 
-- Narzędzie do tworzenia zapytań zwykle potrzebuje `api.saved_queries.read` i `api.saved_queries.manage`.
-- Integracja runtime firmy, która zna już ID zapytania, zwykle potrzebuje tylko `api.saved_queries.execute` na tokenie firmy.
-- Integracja, która uruchamia zapytania i musi odnaleźć zapytanie po `key`, potrzebuje `api.saved_queries.read` i `api.saved_queries.execute`.
-- Integracja raportująca między firmami powinna używać tokenu organizacji i jawnego trybu raportowania organizacji.
+- Integracja, która zna ID zapytania `FETCH`, potrzebuje tylko `api.company.savedQueries.execute`.
+- Integracja, która musi odnaleźć zapytanie po `key`, potrzebuje też `api.company.savedQueries.read`.
+- Integracja, która zapisuje dane zapytaniem `MUTATION`, potrzebuje `api.company.savedQueries.executeMutation`.
 
-Jeśli to możliwe, używaj osobnych tokenów do osobnych zadań. Na przykład zaplanowany eksport nie powinien używać tego samego tokenu co narzędzie administracyjne, które może zmieniać SQL zapytań.
+Jeśli to możliwe, używaj osobnych tokenów do osobnych zadań. Na przykład zaplanowany eksport nie powinien używać tego samego tokenu co integracja, która zapisuje dane.
 
-### Sprawdź schemat dla SQL
+### Znajdź zapytanie
 
-Przed zbudowaniem SQL wywołaj `GET /v1/saved-queries/schema`. Odpowiedź pokazuje, które tabele i kolumny są dostępne dla integracji.
+External API uruchamia zapytanie po `id`. Jeśli integracja zna tylko `key`, najpierw odszukaj zapytanie przez [listę zapytań](/docs/pl/api/queries/list-queries) i ustal jego `id`.
 
-Użyj odpowiedzi schematu, aby:
+Odpowiedzi listy nie zawierają SQL. [Odczyt jednego zapytania](/docs/pl/api/queries/get-query) zwraca SQL, parametry i `resultSchema`. Pole `kind` mówi, którym endpointem uruchomić zapytanie.
 
-- pokazywać poprawne podpowiedzi tabel i kolumn w edytorze zapytań
-- używać wartości `qualifiedName` dokładnie w postaci zwróconej przez API
-- unikać odwołań do tabel, które nie są udostępnione zakresowi tokenu
-- wykrywać tabele obiektów własnych organizacji, które można odpytywać
+### Przekaż parametry
 
-### Napisz SQL tylko do odczytu
-
-SQL zapytania musi być tylko do odczytu. Użyj jednego polecenia `SELECT` albo jednego zapytania `WITH`, które kończy się poleceniem `SELECT` tylko do odczytu.
-
-Używaj nazwanych parametrów dla wartości przekazywanych w czasie uruchomienia:
-
-```sql
-select contractor.id, contractor.name, contractor.tax_id as taxId
-from "Contractor" contractor
-where contractor.tax_id = :taxId
-```
-
-Wybieraj jawne kolumny i stabilne aliasy. Unikaj `select *`, bo kolumny wyniku stają się częścią kontraktu integracyjnego.
-
-### Zadeklaruj parametry
-
-Każdy nazwany parametr SQL musi być zadeklarowany w treści żądania HTTP, a każdy zadeklarowany parametr musi być użyty w SQL.
+Parametry zapytania są zadeklarowane w jego definicji, w polu `parameters`. Wartości przekazujesz w czasie uruchomienia w obiekcie `params`.
 
 Obsługiwane typy parametrów:
 
@@ -103,42 +85,59 @@ Obsługiwane typy parametrów:
 | --- | --- |
 | `string` | Wartość tekstowa. |
 | `number` | Wartość liczbowa. |
-| `date` | Data albo data z czasem akceptowana przez API. |
+| `date` | Tekst z datą, na przykład `2026-12-31`, albo z datą i czasem, na przykład `2026-12-31T10:00:00Z`. |
 | `uuid` | Tekstowy UUID. |
 | `boolean` | Wartość logiczna. |
 
-Parametry wymagane muszą być przekazane podczas wykonania. Parametry opcjonalne można pominąć; pominięte parametry opcjonalne trafiają do SQL jako `null`.
+Każda wartość musi mieć zadeklarowany typ. Na przykład liczbę przekaż jako `5`, a nie jako `"5"`.
 
-Dla filtrów opcjonalnych napisz SQL obsługujący `null`:
+Parametry wymagane musisz przekazać. Parametry opcjonalne możesz pominąć; pominięte parametry opcjonalne trafiają do SQL jako `null`.
 
-```sql
-where (:status is null or invoice.status = :status)
-```
+### Uruchom zapytanie FETCH
 
-### Waliduj przed zapisaniem
+Uruchom je przez [`POST /v1/saved-queries/{id}/execute`](/docs/pl/api/queries/execute-query) z opcjonalnym `params`.
 
-Podczas tworzenia zapytania wywołuj `POST /v1/saved-queries/validate`. Walidacja sprawdza bezpieczeństwo SQL, odwołania do tabel, deklaracje parametrów oraz to, czy PostgreSQL potrafi sparsować zapytanie. Niczego nie zapisuje.
+Wykonanie zwraca wiersze, `rowCount` i `hasMore`. API stosuje domyślny limit wierszy podczas wykonywania SQL. Gdy integracja potrzebuje przewidywalnego maksymalnego rozmiaru wyniku, zapytanie powinno mieć jawne `limit`.
 
-Żądania tworzenia i aktualizacji ponownie walidują SQL przed zapisem. Gdy zmieni się SQL albo parametry, Opero odświeża `resultSchema` na podstawie kolumn wyniku.
+Zapytanie `MUTATION` wysłane na ten endpoint kończy się błędem `400`.
 
-### Utwórz i uruchom
+### Uruchom zapytanie MUTATION
 
-Utwórz zapytanie przez `POST /v1/saved-queries`. `key` musi być unikalny wśród zapytań organizacji.
+Uruchom je przez [`POST /v1/saved-queries/{id}/execute-mutation`](/docs/pl/api/queries/post-saved-queries-id-execute-mutation) z opcjonalnym `params`. Token potrzebuje uprawnienia `api.company.savedQueries.executeMutation`.
 
-Uruchom je przez [`POST /v1/saved-queries/{id}/execute`](/docs/pl/api/queries/execute-query). External API wykonuje zapytanie po `id`; jeśli integracja ma tylko `key`, najpierw odszukaj zapytanie przez listę albo filtr i ustal jego `id`.
+Wykonanie zwraca:
 
-W przypadku danych operacyjnych uruchamiaj zapytanie w odpowiedniej przestrzeni firmy. Trybu raportowania organizacji używaj tylko wtedy, gdy zapytanie ma zwracać wyniki między firmami.
+- `operation`: `INSERT`, `UPDATE` albo `DELETE`
+- `rowCount`: liczbę zmienionych wierszy
+- `rows`: wiersze zwrócone przez klauzulę `RETURNING`; bez niej lista jest pusta
 
-Wykonanie zwraca wiersze, `rowCount` i `hasMore`. API stosuje domyślny limit wierszy podczas wykonywania SQL. Dodaj jawne `limit`, gdy integracja potrzebuje przewidywalnego maksymalnego rozmiaru wyniku.
+Zapytanie zapisujące zmienia wiersze bezpośrednio: nie uruchamia reguł, procesów ani historii rekordu.
+
+Zapytanie `FETCH` wysłane na ten endpoint kończy się błędem `400`.
 
 ## Reguły SQL
+
+Opero sprawdza SQL, gdy zapytanie jest zapisywane w Opero. Reguły dotyczą zapytań na bazie Opero.
+
+### Zapytania FETCH
 
 Dozwolone wzorce SQL:
 
 - jedno polecenie `SELECT`
 - jedno zapytanie `WITH`, które kończy się poleceniem `SELECT` tylko do odczytu
 - nazwane parametry, takie jak `:status` albo `:ownerId`
-- tabele zwrócone przez endpoint schematu
+
+```sql
+select contractor.id, contractor.name, contractor.tax_id as taxId
+from "Contractor" contractor
+where contractor.tax_id = :taxId
+```
+
+Dla filtrów opcjonalnych SQL obsługuje `null`:
+
+```sql
+where (:status is null or invoice.status = :status)
+```
 
 Niedozwolone są między innymi:
 
@@ -149,11 +148,17 @@ Niedozwolone są między innymi:
 - bloki wykonywane po stronie serwera, takie jak `CALL`, `DO` albo dynamiczne `EXECUTE`
 - operacje na plikach, rozszerzeniach, powiadomieniach albo kontroli backendu
 
-Opero sprawdza też dostęp do tabel i wykonuje walidację PostgreSQL `EXPLAIN` przed zapisaniem zapytania.
+Jawne kolumny i stabilne aliasy są lepsze niż `select *`, bo kolumny wyniku stają się częścią kontraktu integracyjnego.
+
+### Zapytania MUTATION
+
+- Zapytanie to jedno polecenie `INSERT`, `UPDATE` albo `DELETE`. Nie może zaczynać się od `WITH`.
+- Zapisuje do tabeli rekordów obiektu własnego, do tabel budżetów albo do pól własnych. Pozostałe tabele wbudowane, w tym faktury, można tylko odczytywać.
+- W tabeli obiektu podrzędnego dozwolone jest tylko `UPDATE` kolumn pól (`f_*`). Rekordy podrzędne tworzy się i usuwa przez rekord nadrzędny.
 
 ## Zarządzanie zmianami
 
-Zapytania często stają się kontraktami integracyjnymi. Przy zmianach stosuj te zasady:
+Zapytania często stają się kontraktami integracyjnymi. Gdy zmieniasz zapytanie w Opero, oceń wpływ zmiany na klientów API:
 
 | Zmiana | Ryzyko |
 | --- | --- |
@@ -168,23 +173,16 @@ Dla zmian niezgodnych utwórz nowe zapytanie z nowym `key`, przełącz klientów
 
 | Endpoint | Do czego służy |
 | --- | --- |
-| [`GET /v1/saved-queries`](/docs/pl/api/queries/list-queries) | Listuje zapytania `SYSTEM` i zapytania organizacji widoczne dla tokenu. Odpowiedzi listy nie zawierają SQL. |
-| `GET /v1/saved-queries/schema` | Pokazuje tabele i kolumny, których można używać w SQL zapytań. |
-| `POST /v1/saved-queries/validate` | Waliduje SQL i parametry bez zapisywania zapytania. |
-| `POST /v1/saved-queries` | Tworzy zapytanie organizacji. |
-| [`GET /v1/saved-queries/{id}`](/docs/pl/api/queries/get-query) | Odczytuje jedno zapytanie, w tym SQL i `resultSchema`. |
-| `PATCH /v1/saved-queries/{id}` | Aktualizuje zapytanie organizacji. |
-| [`POST /v1/saved-queries/{id}/execute`](/docs/pl/api/queries/execute-query) | Uruchamia zapytanie z opcjonalnym `params`. |
-| `DELETE /v1/saved-queries/{id}` | Usuwa zapytanie organizacji. |
+| [`GET /v1/saved-queries`](/docs/pl/api/queries/list-queries) | Listuje zapytania `SYSTEM` i zapytania organizacji tokenu. Odpowiedzi listy nie zawierają SQL. |
+| [`GET /v1/saved-queries/{id}`](/docs/pl/api/queries/get-query) | Odczytuje jedno zapytanie, w tym SQL, parametry i `resultSchema`. |
+| [`POST /v1/saved-queries/{id}/execute`](/docs/pl/api/queries/execute-query) | Uruchamia zapytanie `FETCH` z opcjonalnym `params`. |
+| [`POST /v1/saved-queries/{id}/execute-mutation`](/docs/pl/api/queries/post-saved-queries-id-execute-mutation) | Uruchamia zapytanie `MUTATION` z opcjonalnym `params`. |
 
 ## Typowe błędy
 
 | Status | Znaczenie |
 | --- | --- |
-| `400` | Nieprawidłowe ciało żądania HTTP, niedozwolony SQL, niedostępna tabela, niespójne deklaracje parametrów, brak wymaganego parametru wykonania, nieprawidłowy parametr UUID albo błąd wnioskowania `resultSchema`. |
+| `400` | Nieprawidłowe ciało żądania HTTP, `executionMode` inne niż `COMPANY`, brak wymaganego parametru, wartość parametru innego typu niż zadeklarowany albo zapytanie innego rodzaju niż endpoint. |
 | `401` | Brakujący albo nieprawidłowy token API. |
-| `403` | Token API nie ma wymaganego uprawnienia `api.saved_queries.*`. |
-| `404` | Zapytanie nie istnieje, nie jest widoczne dla organizacji tokenu albo klient próbował zaktualizować lub usunąć zapytanie `SYSTEM`. |
-| `409` | `key` zapytania istnieje już dla innego zapytania organizacji. |
-
-Jeśli walidacja albo tworzenie zwraca `DATABASE_READONLY_URL is not configured`, we wdrożeniu Opero brakuje połączenia do bazy danych tylko do odczytu. To problem konfiguracji serwera, a nie błąd żądania klienta.
+| `403` | Token API nie ma wymaganego uprawnienia `api.company.savedQueries.*`. |
+| `404` | Zapytanie nie istnieje albo nie jest widoczne dla organizacji tokenu. |

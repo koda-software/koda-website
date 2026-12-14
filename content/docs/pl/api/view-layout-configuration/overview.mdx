@@ -46,19 +46,16 @@ Authorization: Bearer ek_...
 Content-Type: application/json
 ```
 
-Użyj tokenu organizacji do konfiguracji układów View Layout i formularzy obiektów własnych. Odczyty i zapisy rekordów w runtime używają kontekstu przestrzeni firmy przeznaczonego dla integracji.
+Każdy token API jest [tokenem firmy](/docs/pl/api/authentication) i działa tylko w swojej firmie. External API nie ma endpointów do tworzenia ani zmiany układów widoku i formularzy obiektów własnych: konfigurujesz je w Opero, w Zarządzaniu. Tym samym tokenem firmy odczytujesz formularze obiektu, renderujesz opublikowane formularze i zapisujesz przez nie rekordy.
 
-Nadaj tokenowi najmniejszy zestaw uprawnień pasujący do integracji.
+Nadaj tokenowi najmniejszy zestaw uprawnień pasujący do integracji. Każdy endpoint formularza w czasie działania wymaga uprawnienia pasującego do trybu formularza.
 
 | Uprawnienie | Potrzebne do |
 | --- | --- |
-| `api.custom_forms.read` | Listowania formularzy, odczytu szczegółów formularza, listowania dostępnych formularzy i odczytu dostępu do formularzy. |
-| `api.custom_forms.manage` | Tworzenia, aktualizacji i usuwania formularzy, aktualizacji domyślnych formularzy oraz zastępowania dostępu. |
-| `api.view_layouts.read` | Odczytu metadanych układów, endpointów odkrywania, wersji, rozwiązywania runtime i danych runtime. |
-| `api.view_layouts.manage` | Tworzenia kontenerów układów, aktualizacji metadanych, zapisu wersji roboczych, archiwizacji układów, przywracania wersji roboczych i zastępowania przypisań. |
-| `api.view_layouts.publish` | Publikowania zapisanej wersji roboczej. |
-| `api.custom_records.read` | Rozwiązywania i ładowania danych runtime obiektów dynamicznych. |
-| `api.custom_records.write` | Tworzenia i aktualizacji rekordów obiektów dynamicznych przez opublikowany układ. |
+| `api.company.schemas.read` | Listowania formularzy obiektu, listowania dostępnych formularzy i odczytu szczegółów formularza. |
+| `api.company.customRecords.read` | Pracy z formularzem w trybie `VIEW`. |
+| `api.company.customRecords.create` | Pracy z formularzem w trybie `CREATE`, w tym tworzenia rekordów. |
+| `api.company.customRecords.update` | Pracy z formularzem w trybie `EDIT`, w tym aktualizacji rekordów. |
 
 ## Wybór pierwszego endpointu
 

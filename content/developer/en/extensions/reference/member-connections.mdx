@@ -195,7 +195,7 @@ The key is an HTTP status of three digits that starts with `4` or `5`, written i
 
 | Rule | Detail |
 | --- | --- |
-| Register Opero at the provider | The OAuth client must accept the Opero installation's callback address for member connections. Ask the installation's administrator for it. |
+| Register Opero at the provider | The OAuth client must accept the Opero installation's callback address for member connections: `https://<installation address>/bff/integrations/user-credentials/oauth/callback`, in the Opero cloud `https://opero.kodasoft.pl/bff/integrations/user-credentials/oauth/callback`. Every extension uses the same address. A self-hosted installation sets it with `INTEGRATIONS_OAUTH_CALLBACK_URL`. |
 | What is stored | The access token, the refresh token and the expiry, when the provider sends them, encrypted. Nothing can read them back. |
 | No token refresh | Opero does not renew an access token. When the provider stops accepting it, the member connects again. See [A refused token](#a-refused-token). |
 
@@ -321,4 +321,4 @@ The texts go under `member`: `label`, `description`, each `data` text by its pos
 | `action.member_outside_member_run` | A member action exposed as a step, a block action or a record command, used as the verify action, or run by a schedule that is not over members. | Run it only from a hook or a `forEach: userConnection` schedule. |
 | `rule.connection_unsupported` | `{{ userConnection.<field> }}` in a package without a member connection. | Add `connection/member.yaml`, or use `connection.*`. |
 | `connection.placeholder_position`, `connection.placeholder_not_bare`, `connection.unknown_field` | A member value used outside the places a secret may stand, with a filter, or naming no member value. | See [Connection and secrets](/docs/en/developer/extensions/reference/connection-and-secrets#problems). |
-| `file.yaml_feature_not_allowed` | A status in `failures` written without quotes. | Write `"403":`. |
+| [`file.yaml_feature_not_allowed`](/docs/en/developer/extensions/reference/package-folder#problems) | A status in `failures` written without quotes (a key that is not a text). | Write `"403":`. |

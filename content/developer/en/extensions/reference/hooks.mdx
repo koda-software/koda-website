@@ -188,7 +188,7 @@ deliveryId: 6f1c0a2e-…
 | `subject.companyId` | text or `null` | The URL's company; `null` for an installation URL. |
 | `deliveryId` | text | The id Opero gave this call. |
 
-`request.headers` holds `content-type`, `user-agent`, `x-request-id`, and the webhook's verify and dedupe headers. It also holds `x-*` and `webhook-*` headers whose name contains none of `authorization`, `cookie`, `token`, `secret`, `signature` or `key`. It never holds `authorization`, cookies or a shared secret. There are up to 50 headers of 2 KB each.
+`request.headers` always holds `content-type`, `user-agent` and `x-request-id`, the webhook's dedupe header and its signature headers: for `hmac_sha256` the header named in `verify.header`, for `standard_webhooks` the `webhook-id`, `webhook-timestamp` and `webhook-signature` headers. These pass even when their name contains `signature` or `key`. Other `x-*` and `webhook-*` headers pass only when their name contains none of `authorization`, `cookie`, `token`, `secret`, `signature` or `key`. `authorization`, `proxy-authorization`, cookies and the shared secret header (`shared_secret`) never pass. There are up to 50 headers of 2 KB each.
 
 ## The webhook's action
 

@@ -24,7 +24,7 @@ export const commonContent: ShellContent = {
       acceptAllLabel: "Accept all",
       fields: { vendor: "Provider", cookies: "Cookies", transfer: "Outside the EEA" },
       noCookiesLabel: "Sets no cookies",
-      policyNote: "Full list of providers and cookies: privacy policy, section 10",
+      policyNote: "Full list in the privacy policy",
     },
     categories: {
       necessary: { label: "Necessary", description: "Remembers your choice in the browser's storage." },

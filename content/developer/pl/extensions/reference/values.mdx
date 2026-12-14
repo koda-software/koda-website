@@ -101,7 +101,7 @@ Akcja uruchamiana przez [webhook](/docs/pl/developer/extensions/reference/hooks)
 | --- | --- | --- |
 | `hook` | tekst | Nazwa webhooka, który odebrał żądanie. |
 | `request.method` | tekst | Jedna z `methods` webhooka. |
-| `request.headers` | obiekt tekstów | Nagłówki żądania, które Opero przepuszcza, z nazwami małymi literami. Nigdy `authorization`, ciasteczka ani wspólny sekret. |
+| `request.headers` | obiekt tekstów | Nagłówki żądania, które Opero przepuszcza, z nazwami małymi literami. Które to są, opisuje [Webhooki](/docs/pl/developer/extensions/reference/hooks#the-actions-input). |
 | `request.query` | obiekt | Parametry zapytania. Każdy to tekst albo lista tekstów, gdy się powtarza. |
 | `request.body` | dowolny albo null | Sparsowana treść JSON. `null`, gdy treści nie ma albo nie jest JSON-em. |
 | `request.rawBody` | tekst albo null | Treść jako tekst, gdy nie została sparsowana jako JSON. |

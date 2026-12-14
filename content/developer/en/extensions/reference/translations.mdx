@@ -126,5 +126,5 @@ Of a dictionary, only the entry labels are translated.
 | `locale.invalid` | A text where a group of texts belongs, or a translation that is not a text of 1 to 2,000 characters. | Mirror the package's structure. |
 | `locale.unknown_text` | A key that names no text of the package, or names one that is not translated. | Fix the key, or remove it. |
 | `file.invalid_yaml` | The file is empty, is not YAML, or repeats a key. | Fix the line given, or remove the language from `locales`. |
-| `file.yaml_feature_not_allowed` | A key that is not a text, such as `0:`, or an anchor, alias or tag. | Quote the key: `"0":`. |
+| `file.yaml_feature_not_allowed` | A key that is not a text, such as `0:`, or an anchor, alias, tag, merge key (`<<`) or a second document in the file. | Quote the key: `"0":`. |
 | `manifest.invalid` | `en`, a language written twice, or one of the wrong form in `locales`. | List each translation language once. |

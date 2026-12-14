@@ -101,7 +101,7 @@ Every item is checked before any is raised. When a check fails, the step fails a
 | --- | --- |
 | `EXTENSION_EVENT_INVALID` | `items` is not a list, or an item is not an object, does not match the trigger's data, is over 32 KB, or has no usable key. |
 | `EXTENSION_EVENT_LIMIT` | More than 500 items in the step, or more than 2,000 events in the run. |
-| `EXTENSION_EVENT_NOT_ALLOWED` | The run is not one Opero started for the extension, or the trigger is not one the installed version declares. A package that passed its checks does not meet it. |
+| `EXTENSION_EVENT_NOT_ALLOWED` | No schedule, webhook or member connection hook started the run (see [Which runs may raise events](/docs/en/developer/extensions/concepts/events#which-runs-may-raise-events)), or the trigger is not one the installed version declares. A package that passed its checks does not meet it. |
 
 ## Problems
 

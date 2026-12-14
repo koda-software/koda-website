@@ -48,15 +48,20 @@ export function ConsentPreferences({ categories, content, initial, locale, priva
           <h2 id="consent-preferences-title" className="m-0 font-[family-name:var(--font-sans-brand)] text-[1.5rem] font-semibold leading-[1.25] tracking-[-0.02em] max-[640px]:text-[1.375rem]">
             {t.title}
           </h2>
-          <p className="m-0 text-[0.94rem] leading-[1.55] text-[var(--color-muted)]">{t.description}</p>
+          <p className="m-0 text-[0.94rem] leading-[1.55] text-[var(--color-muted)]">
+            {t.description}{" "}
+            <Link className="font-medium text-[var(--color-blue)] underline underline-offset-4 hover:text-[var(--color-blue-deep)]" href={privacyHref} onClick={onClose}>
+              {t.policyNote}
+            </Link>
+          </p>
         </div>
         <button
           aria-label={t.closeLabel}
-          className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-[var(--radius-button)] border-0 bg-[var(--color-mist)] text-[var(--color-ink)] hover:bg-[var(--color-border-light)]"
+          className="-mr-2 -mt-1 flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent text-[var(--color-muted)] transition-colors hover:bg-[var(--color-mist)] hover:text-[var(--color-ink)]"
           type="button"
           onClick={onClose}
         >
-          <svg aria-hidden="true" fill="none" height="18" stroke="currentColor" strokeLinecap="round" strokeWidth="2" viewBox="0 0 24 24" width="18">
+          <svg aria-hidden="true" fill="none" height="20" stroke="currentColor" strokeLinecap="round" strokeWidth="1.75" viewBox="0 0 24 24" width="20">
             <path d="M6 6l12 12M18 6L6 18" />
           </svg>
         </button>
@@ -118,17 +123,14 @@ export function ConsentPreferences({ categories, content, initial, locale, priva
         </button>
       </div>
 
-      <p className="mb-0 mt-4 text-[0.82rem] text-[var(--color-muted)]">
-        <Link className="text-[var(--color-blue)] underline underline-offset-4" href={privacyHref} onClick={onClose}>
-          {t.policyNote}
-        </Link>
-      </p>
     </dialog>
   );
 }
 
-const choiceButton = "action action-line w-full px-4";
-const primaryButton = "action action-ink w-full px-4";
+/** Shared with the banner so both layers carry the same, compact buttons. */
+const compact = "w-full min-h-11 whitespace-nowrap px-4 py-2 text-[0.9rem]";
+export const choiceButton = `action action-line ${compact}`;
+export const primaryButton = `action action-ink ${compact}`;
 
 /** An on/off switch; `disabled` shows a category that cannot be turned off. */
 export function ConsentSwitch({

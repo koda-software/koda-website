@@ -1,0 +1,48 @@
+diff --git a/dist/playground/components/server-select.js b/dist/playground/components/server-select.js
+index d80135e89fc3830bd5d1b4ebb0773b9fb5282dda..f8e0398d16660831d809023c857276626193548a 100644
+--- a/dist/playground/components/server-select.js
++++ b/dist/playground/components/server-select.js
+@@ -21,6 +21,7 @@ function ServerSelect(props) {
+ 	}, []);
+ 	if (!servers || servers.length <= 0) return;
+ 	const serverSchema = server ? servers.find((obj) => obj.url === server.url) : null;
++	const serverUrl = server ? resolveServerUrl(server.url, server.variables) : null;
+ 	return /* @__PURE__ */ jsxs(Dialog, {
+ 		open,
+ 		onOpenChange: setOpen,
+@@ -34,7 +35,7 @@ function ServerSelect(props) {
+ 				}),
+ 				/* @__PURE__ */ jsx("code", {
+ 					className: "truncate min-w-0 flex-1",
+-					children: isMounted ? new URL(server ? resolveServerUrl(server.url, server.variables) : "/", window.location.origin).href : t("loading...")
++					children: isMounted ? new URL(serverUrl ?? "/", window.location.origin).href : serverUrl !== null && URL.canParse(serverUrl) ? new URL(serverUrl).href : t("loading...")
+ 				}),
+ 				/* @__PURE__ */ jsx(EditIcon, { className: "size-4" })
+ 			]
+diff --git a/dist/ui/contexts/api.js b/dist/ui/contexts/api.js
+index 9372dacc233a2268649b36a0846693b9a3e38543..f89c2e4bb4ba627ecea049dba6cda85931173799 100644
+--- a/dist/ui/contexts/api.js
++++ b/dist/ui/contexts/api.js
+@@ -37,7 +37,7 @@ function ServerProvider({ servers, children }) {
+ 		if (!cached) return;
+ 		try {
+ 			const obj = JSON.parse(cached);
+-			if (typeof obj === "object" && obj !== null && "url" in obj && typeof obj.url === "string" && "variables" in obj && typeof obj.variables === "object" && obj.variables !== null) setServer(obj);
++			if (typeof obj === "object" && obj !== null && "url" in obj && typeof obj.url === "string" && "variables" in obj && typeof obj.variables === "object" && obj.variables !== null && servers?.some((item) => item.url === obj.url)) setServer(obj);
+ 		} catch {}
+ 	}, [storageKey]);
+ 	return /* @__PURE__ */ jsx(ServerContext, {
+diff --git a/dist/ui/operation/usage-tabs.js b/dist/ui/operation/usage-tabs.js
+index c09578845974cc32161434cf816da4167a344145..2e8f306dab250f0bc94aee1fa40eef4936753769 100644
+--- a/dist/ui/operation/usage-tabs.js
++++ b/dist/ui/operation/usage-tabs.js
+@@ -117,7 +117,8 @@ function UsageTab({ id, lang }) {
+ 	}, [addListener, removeListener]);
+ 	const code = useMemo(() => {
+ 		if (!data) return;
+-		const url = joinURL(server && mounted ? new URL(resolveServerUrl(server.url, server.variables), window.location.origin).href : "https://example.com", pathnameFromRequest(route, data));
++		const serverUrl = server ? resolveServerUrl(server.url, server.variables) : null;
++		const url = joinURL(serverUrl !== null && mounted ? new URL(serverUrl, window.location.origin).href : serverUrl !== null && URL.canParse(serverUrl) ? new URL(serverUrl).href : "https://example.com", pathnameFromRequest(route, data));
+ 		if (!codegen) return;
+ 		return codegen.generate({
+ 			...data,

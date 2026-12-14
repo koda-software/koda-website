@@ -101,7 +101,7 @@ Każdy element jest sprawdzany, zanim jakikolwiek zostanie zgłoszony. Gdy spraw
 | --- | --- |
 | `EXTENSION_EVENT_INVALID` | `items` nie jest listą albo element nie jest obiektem, nie pasuje do danych wyzwalacza, ma ponad 32 KB albo nie ma użytecznego klucza. |
 | `EXTENSION_EVENT_LIMIT` | Ponad 500 elementów w kroku albo ponad 2000 zdarzeń w uruchomieniu. |
-| `EXTENSION_EVENT_NOT_ALLOWED` | Uruchomienie nie zostało rozpoczęte przez Opero dla rozszerzenia albo wyzwalacza nie deklaruje zainstalowana wersja. Paczka, która przeszła sprawdzenia, go nie spotyka. |
+| `EXTENSION_EVENT_NOT_ALLOWED` | Uruchomienia nie rozpoczął harmonogram, webhook ani zaczep połączenia członka (zobacz [Które uruchomienia mogą zgłaszać zdarzenia](/docs/pl/developer/extensions/concepts/events#which-runs-may-raise-events)) albo wyzwalacza nie deklaruje zainstalowana wersja. Paczka, która przeszła sprawdzenia, go nie spotyka. |
 
 ## Problemy [#problems]
 
@@ -110,6 +110,6 @@ Każdy element jest sprawdzany, zanim jakikolwiek zostanie zgłoszony. Gdy spraw
 | `event.unknown` | `event` nie wskazuje żadnego wyzwalacza paczki. | Popraw nazwę albo dodaj wyzwalacz. |
 | `event.not_literal` | `event` jest szablonem. | Wpisz nazwę wyzwalacza wprost. |
 | `event.key_required` | `dedupe: true` bez `key`. | Dodaj pole, które identyfikuje element. |
-| `event.emitted_from_step` | Akcja, która zgłasza zdarzenia, jest udostępniona jako krok reguły, akcja bloku albo polecenie rekordu albo jest akcją weryfikującą połączenie. | Uruchamiaj ją z harmonogramu, z webhooka albo z haka połączenia członka. |
+| `event.emitted_from_step` | Akcja, która zgłasza zdarzenia, jest udostępniona jako krok reguły, akcja bloku albo polecenie rekordu albo jest akcją weryfikującą połączenie. | Uruchamiaj ją z harmonogramu, z webhooka albo z zaczepu połączenia członka. |
 | `step.config_not_allowed` | Ustawienie inne niż cztery powyższe, `items`, które nie jest jednym wyrażeniem, `dedupe`, które nie jest `true` ani `false`, albo `key`, który nie jest kluczem pola lub polem danych wyzwalacza. | Trzymaj się czterech ustawień. |
 | `test.event_untested` | Żaden przypadek testowy akcji nie wymienia oczekiwanych zdarzeń. | Dodaj przypadek z `events`. |

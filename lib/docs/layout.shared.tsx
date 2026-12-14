@@ -100,6 +100,7 @@ export const translations = i18n
       'Use the {name} type in TypeScript.(TypeScript definitions)':
         'Użyj typu {name} w TypeScript.',
       'Value in(schema UI)': 'Wartość',
+      'loading...(playground server select)': 'ładowanie...',
       displayName: 'Polski',
     },
   });

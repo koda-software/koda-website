@@ -14,7 +14,7 @@ Dla pracy runtime z obiektami dynamicznymi token API potrzebuje:
 - `api.view_layouts.read` do rozwiązywania układów i danych runtime;
 - `api.custom_records.read` do odczytu danych runtime obiektów dynamicznych;
 - `api.custom_records.write` do tworzenia albo aktualizacji rekordów;
-- zewnętrznego profilu obiektu własnego, który udostępnia obiekt i pozwala na operację.
+- [profilu zewnętrznego obiektu](/docs/pl/api/custom-object-forms/runtime#object-external-profile), który udostępnia obiekt i pozwala na operację.
 
 Profil obiektu własnego kontroluje, które pola są czytelne, zapisywalne, filtrowalne, sortowalne i rozwijalne. Endpointy runtime wymuszają te reguły profilu oprócz opublikowanego układu.
 
@@ -176,7 +176,7 @@ Endpointy runtime sprawdzają:
 
 - uprawnienia tokenu API;
 - zakres organizacji;
-- czy obiekt własny jest udostępniony zewnętrznie;
+- czy obiekt własny ma włączony [profil zewnętrzny](/docs/pl/api/custom-object-forms/runtime#object-external-profile) i jest dostępny w firmie tokenu;
 - czy żądana operacja jest dozwolona przez profil zewnętrzny;
 - czy wysłane pola nadrzędne są zapisywalne;
 - czy zagnieżdżone targety relacji i obiektów podrzędnych są udostępnione i pozwalają na operację zagnieżdżoną;

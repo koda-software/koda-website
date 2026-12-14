@@ -126,5 +126,5 @@ W słowniku tłumaczy się tylko etykiety wpisów.
 | `locale.invalid` | Tekst tam, gdzie powinna być grupa tekstów, albo tłumaczenie, które nie jest tekstem od 1 do 2000 znaków. | Odwzoruj strukturę paczki. |
 | `locale.unknown_text` | Klucz, który nie wskazuje żadnego tekstu paczki albo wskazuje tekst, którego się nie tłumaczy. | Popraw klucz albo go usuń. |
 | `file.invalid_yaml` | Plik jest pusty, nie jest YAML-em albo powtarza klucz. | Popraw wskazany wiersz albo usuń język z `locales`. |
-| `file.yaml_feature_not_allowed` | Klucz, który nie jest tekstem, np. `0:`, albo kotwica, alias lub tag. | Ujmij klucz w cudzysłów: `"0":`. |
+| `file.yaml_feature_not_allowed` | Klucz, który nie jest tekstem, np. `0:`, albo kotwica, alias, tag, klucz scalania (`<<`) lub drugi dokument w pliku. | Ujmij klucz w cudzysłów: `"0":`. |
 | `manifest.invalid` | `en`, dwa razy ten sam język albo język w złej postaci w `locales`. | Wymień każdy język tłumaczenia raz. |

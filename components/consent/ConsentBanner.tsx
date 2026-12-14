@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import type { ConsentCategory, ConsentContent } from "@/content/types";
-import { ConsentSwitch } from "./ConsentPreferences";
+import { ConsentSwitch, choiceButton, primaryButton } from "./ConsentPreferences";
 
 type ConsentBannerProps = {
   categories: ConsentCategory[];
@@ -74,13 +74,13 @@ export function ConsentBanner({ categories, content, privacyHref, selected, onSe
 
       <div className="grid gap-4 px-10 pb-8 pt-7 max-[640px]:px-5 max-[640px]:pb-[max(1.25rem,env(safe-area-inset-bottom))] max-[640px]:pt-5">
         <div className="grid grid-cols-3 gap-3 max-[640px]:grid-cols-2">
-          <button className="action action-line w-full px-4 max-[640px]:order-2" type="button" onClick={() => onDecide(all(false))}>
+          <button className={`${choiceButton} max-[640px]:order-2`} type="button" onClick={() => onDecide(all(false))}>
             {content.rejectLabel}
           </button>
-          <button className="action action-line w-full px-4 max-[640px]:order-3" type="button" onClick={() => onDecide(selected)}>
+          <button className={`${choiceButton} max-[640px]:order-3`} type="button" onClick={() => onDecide(selected)}>
             {content.preferences.saveLabel}
           </button>
-          <button className="action action-ink w-full px-4 max-[640px]:order-1 max-[640px]:col-span-2" type="button" onClick={() => onDecide(all(true))}>
+          <button className={`${primaryButton} max-[640px]:order-1 max-[640px]:col-span-2`} type="button" onClick={() => onDecide(all(true))}>
             {content.acceptLabel}
           </button>
         </div>

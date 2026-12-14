@@ -20,7 +20,7 @@ A failed step carries its code on its error port, where a rule can handle it.
 | [`service_connection_not_configured`](/docs/en/developer/extensions/reference/steps/send-email) | A `SEND_EMAIL` step ran on an installation without an email service. |
 | [`EXTENSION_EVENT_INVALID`](/docs/en/developer/extensions/reference/raising-events#limits-and-failures) | An `EMIT_EVENT` step was given items that do not fit the trigger's data. Nothing was raised. |
 | [`EXTENSION_EVENT_LIMIT`](/docs/en/developer/extensions/reference/raising-events#limits-and-failures) | An `EMIT_EVENT` step was given more than 500 items, or the run would raise more than 2,000 events. |
-| [`EXTENSION_EVENT_NOT_ALLOWED`](/docs/en/developer/extensions/reference/raising-events#limits-and-failures) | An `EMIT_EVENT` step ran outside a schedule or connection-hook run, or for an undeclared trigger. |
+| [`EXTENSION_EVENT_NOT_ALLOWED`](/docs/en/developer/extensions/reference/raising-events#limits-and-failures) | An `EMIT_EVENT` step ran in a run that no schedule, webhook or member connection hook started (for example as a rule step of the organization, a block action, a record command or **Test connection**), or for a trigger the installed version does not declare. |
 | [`EXTENSION_ACTION_CREDENTIAL_REVOKED`](/docs/en/developer/extensions/reference/member-connections#a-refused-token) | In a run for a member, the service answered `401` to the member's token. The member is asked to connect again. |
 | [`EXTENSION_MANAGED_RULE_RUN`](/docs/en/developer/extensions/reference/actions#problems) | Someone tried to run, test or replay an extension's rule directly. It runs only through its step. |
 

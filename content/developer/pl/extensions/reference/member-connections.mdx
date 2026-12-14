@@ -195,7 +195,7 @@ Klucz to trzycyfrowy status HTTP zaczynający się od `4` albo `5`, zapisany w c
 
 | Zasada | Szczegóły |
 | --- | --- |
-| Zarejestruj Opero u dostawcy | Klient OAuth musi akceptować adres zwrotny połączeń członków danej instalacji Opero. Zapytaj o niego administratora instalacji. |
+| Zarejestruj Opero u dostawcy | Klient OAuth musi akceptować adres zwrotny połączeń członków instalacji Opero: `https://<adres instalacji>/bff/integrations/user-credentials/oauth/callback`, w chmurze Opero `https://opero.kodasoft.pl/bff/integrations/user-credentials/oauth/callback`. Ten sam adres służy wszystkim rozszerzeniom. W instalacji własnej ustawia go zmienna `INTEGRATIONS_OAUTH_CALLBACK_URL`. |
 | Co jest przechowywane | Token dostępu, token odświeżania i czas wygaśnięcia, gdy dostawca je przyśle, zaszyfrowane. Niczego nie da się odczytać z powrotem. |
 | Bez odświeżania tokenu | Opero nie odnawia tokenu dostępu. Gdy dostawca przestanie go akceptować, członek łączy się ponownie. Zobacz [Odrzucony token](#a-refused-token). |
 
@@ -203,7 +203,7 @@ Klucz to trzycyfrowy status HTTP zaczynający się od `4` albo `5`, zapisany w c
 
 Wartości z `config` trafiają do akcji jako `config`.
 
-W polu `company` członek wybiera jedną ze swoich firm. Staje się ona firmą jego uruchomień. W niej działają uruchomienia harmonogramu i akcje haków, w niej pracują kroki danych i do niej trafiają zgłaszane zdarzenia.
+W polu `company` członek wybiera jedną ze swoich firm. Staje się ona firmą jego uruchomień. W niej działają uruchomienia harmonogramu i akcje zaczepów, w niej pracują kroki danych i do niej trafiają zgłaszane zdarzenia.
 
 ## Połączenie: afterConnect [#connecting-afterconnect]
 
@@ -283,7 +283,7 @@ Plik reguły zapisuje sekrety członka jako `{{ userConnection.<field> }}`. Mog�
 
 Reguła nie może wskazać żadnego innego pola. Czas wygaśnięcia tokenu jest przechowywany, ale reguła nie może go odczytać.
 
-Akcja, której reguła używa `{{ userConnection.<field> }}`, to **akcja członka**. Działa tylko dla jednego członka, z jego wartościami, z haka `afterConnect` lub `beforeDisconnect` albo z harmonogramu `forEach: userConnection`. Nigdy nie jest krokiem reguły, akcją bloku, poleceniem rekordu ani akcją weryfikującą. W przypadku testowym podaj wartości w `userConnection`; zobacz [Testy](/docs/pl/developer/extensions/reference/tests#member-actions).
+Akcja, której reguła używa `{{ userConnection.<field> }}`, to **akcja członka**. Działa tylko dla jednego członka, z jego wartościami, z zaczepu `afterConnect` lub `beforeDisconnect` albo z harmonogramu `forEach: userConnection`. Nigdy nie jest krokiem reguły, akcją bloku, poleceniem rekordu ani akcją weryfikującą. W przypadku testowym podaj wartości w `userConnection`; zobacz [Testy](/docs/pl/developer/extensions/reference/tests#member-actions).
 
 ## Odrzucony token [#a-refused-token]
 
@@ -310,7 +310,7 @@ Teksty trafiają do `member`: `label`, `description`, każdy tekst `data` wedłu
 
 | Kod | Przyczyna | Rozwiązanie |
 | --- | --- | --- |
-| `member.invalid` | Nieznany klucz, brak `label`, `oauth` lub `afterConnect`, tekst ponad limit, zakres OAuth wymieniony dwa razy, adres punktu końcowego niewpisany w całości, akcja haka w złej postaci albo udostępniona jako krok reguły, pole `output`, którego akcja nie zwraca, wartość `output` inna niż `secret` lub `meta`, klucz `failures`, który nie jest statusem `4xx` ani `5xx`, dwa pola `company` albo jedna nazwa niepowodzenia z dwoma różnymi komunikatami. | Popraw klucz wskazany w komunikacie. |
+| `member.invalid` | Nieznany klucz, brak `label`, `oauth` lub `afterConnect`, tekst ponad limit, zakres OAuth wymieniony dwa razy, adres punktu końcowego niewpisany w całości, akcja zaczepu w złej postaci albo udostępniona jako krok reguły, pole `output`, którego akcja nie zwraca, wartość `output` inna niż `secret` lub `meta`, klucz `failures`, który nie jest statusem `4xx` ani `5xx`, dwa pola `company` albo jedna nazwa niepowodzenia z dwoma różnymi komunikatami. | Popraw klucz wskazany w komunikacie. |
 | `member.host_not_listed` | Hosta `authorize` albo `token` nie ma w `permissions.network`. | Dodaj oba hosty z powodem. |
 | `member.client_field_unknown` | `oauth.client` nie wskazuje dwóch pól danych uwierzytelniających jednej metody połączenia. | Wskaż pola identyfikatora i sekretu metody. |
 | `member.action_unknown` | Hak wskazuje akcję, której paczka nie ma. | Popraw nazwę albo dodaj akcję. |
@@ -318,7 +318,7 @@ Teksty trafiają do `member`: `label`, `description`, każdy tekst `data` wedłu
 | `layout.unlisted_feature` | `connection/member.yaml`, którego nie wskazuje `connection.yaml`. | Dodaj `member: member.yaml`. |
 | `layout.missing_descriptor` | `connection.yaml` zawiera `member: member.yaml`, ale brakuje pliku. | Dodaj plik albo usuń klucz. |
 | `field.invalid` | Pole `config` o złej strukturze: `nullable`, `secret` albo `hint`, albo pole `company` poniżej najwyższego poziomu. Także pole `company` poza formularzem członka. | Trzymaj pola `company` na najwyższym poziomie `config`. |
-| `action.member_outside_member_run` | Akcja członka udostępniona jako krok, akcja bloku albo polecenie rekordu, użyta jako akcja weryfikująca albo uruchamiana przez harmonogram, który nie dotyczy członków. | Uruchamiaj ją tylko z haka albo z harmonogramu `forEach: userConnection`. |
+| `action.member_outside_member_run` | Akcja członka udostępniona jako krok, akcja bloku albo polecenie rekordu, użyta jako akcja weryfikująca albo uruchamiana przez harmonogram, który nie dotyczy członków. | Uruchamiaj ją tylko z zaczepu albo z harmonogramu `forEach: userConnection`. |
 | `rule.connection_unsupported` | `{{ userConnection.<field> }}` w paczce bez połączenia członka. | Dodaj `connection/member.yaml` albo użyj `connection.*`. |
 | `connection.placeholder_position`, `connection.placeholder_not_bare`, `connection.unknown_field` | Wartość członka poza miejscami, w których może stać sekret, z filtrem albo bez odpowiadającej jej wartości członka. | Zobacz [Połączenie i sekrety](/docs/pl/developer/extensions/reference/connection-and-secrets#problems). |
-| `file.yaml_feature_not_allowed` | Status w `failures` zapisany bez cudzysłowu. | Napisz `"403":`. |
+| [`file.yaml_feature_not_allowed`](/docs/pl/developer/extensions/reference/package-folder#problems) | Status w `failures` zapisany bez cudzysłowu (klucz, który nie jest tekstem). | Napisz `"403":`. |

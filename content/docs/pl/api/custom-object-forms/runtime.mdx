@@ -15,7 +15,7 @@ Potrzebujesz:
 - `api.custom_records.read`, aby czytać dane istniejących rekordów i wiersze relacji;
 - `api.custom_records.write`, aby tworzyć lub aktualizować rekordy.
 
-Profil API obiektu własnego musi również pozwalać na żądaną operację na rekordach i dostęp do pól.
+[Profil zewnętrzny obiektu](#object-external-profile) musi również pozwalać na żądaną operację na rekordach i dostęp do pól.
 
 Przykłady używają:
 
@@ -23,6 +23,29 @@ Przykłady używają:
 - klucza obiektu: `ticket`;
 - ID formularza: `form_ticket_intake`;
 - ID rekordu: `record_123`.
+
+## Profil zewnętrzny obiektu [#object-external-profile]
+
+Profil zewnętrzny decyduje, co token API może robić z rekordami jednego obiektu własnego. Opero tworzy go automatycznie dla każdego obiektu własnego, z tymi ustawieniami:
+
+- profil jest włączony;
+- odczyt, tworzenie i aktualizacja rekordów są dozwolone;
+- usuwanie rekordów jest wyłączone;
+- wszystkie pola można odczytywać i zapisywać.
+
+Profil ma też listy pól, po których można filtrować i sortować, oraz pól, które można rozwijać przez `expand`. Nowe pole obiektu trafia do listy profilu tylko wtedy, gdy lista obejmowała dotąd wszystkie pola. Zawężona lista pozostaje zawężona.
+
+Profilu nie zmienisz w panelu Opero. Odczytujesz go i zmieniasz tylko przez serwer MCP Opero, narzędziami `custom_objects_get_external_profile` i `custom_objects_set_external_profile`. Odczyt wymaga uprawnienia `org.customModules.read`, a zmiana `org.customModules.update`. Jak połączyć asystenta AI z Opero, opisuje [Łączenie asystenta AI](/docs/pl/opero/10-integracje/tokeny-api-i-aplikacje#connect-an-ai-assistant).
+
+Obiekt musi też być dostępny w firmie tokenu. Decyduje o tym tryb udostępniania obiektu: **Wszystkie firmy**, **Wybrane firmy** albo **Tak jak moduł**. Zobacz [Zarządzaj dostępem](/docs/pl/opero/11-konto-i-dostep/firmy-i-zasoby#manage-access).
+
+Profil obowiązuje na endpointach rekordów obiektów własnych (`/v1/custom-modules/...`) i formularzy w czasie działania (`/v1/companies/{companyId}/forms/{formId}/...`). Gdy profil blokuje żądanie, API odpowiada tak:
+
+| Sytuacja | Status |
+| --- | --- |
+| Obiekt nie ma profilu, profil jest wyłączony albo obiekt nie jest dostępny w firmie tokenu. | `404` |
+| Profil nie pozwala na operację, na przykład na usuwanie rekordów. | `403` |
+| Pola nie można według profilu zapisać, odczytać, użyć w filtrze lub sortowaniu albo rozwinąć. | `400` |
 
 ## Rozwiązanie Układu Tworzenia
 
@@ -132,7 +155,7 @@ Przesłane pole lub mutacja dziecka musi przejść każdą warstwę:
 - Pole lub relacja istnieje na obiekcie własnym.
 - Pole lub relacja jest uwzględniona w rozwiązanym układzie.
 - Pole jest zapisywalne w żądanym trybie.
-- Profil API obiektu własnego pozwala tokenowi użyć operacji i zapisać pole.
+- Profil zewnętrzny obiektu pozwala tokenowi użyć operacji i zapisać pole.
 - Token ma wymagane uprawnienia API.
 - Stan procesu pozwala na mutację, gdy rekord uczestniczy w procesie.
 
@@ -158,7 +181,7 @@ Sprawdź, czy formularz jest aktywny, należy do tego samego obiektu własnego i
 
 ### Pole Jest Odrzucone
 
-Rozwiąż układ i potwierdź, że blok pola jest obecny dla żądanego trybu. Następnie sprawdź profil API obiektu własnego i uprawnienia tokena.
+Rozwiąż układ i potwierdź, że blok pola jest obecny dla żądanego trybu. Następnie sprawdź profil zewnętrzny obiektu i uprawnienia tokena.
 
 ### Publiczny Formularz Używa Starego Układu
 

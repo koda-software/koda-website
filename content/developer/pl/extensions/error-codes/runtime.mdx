@@ -20,7 +20,7 @@ Nieudany krok przekazuje swój kod na port błędu, gdzie reguła może go obsł
 | [`service_connection_not_configured`](/docs/pl/developer/extensions/reference/steps/send-email) | Krok `SEND_EMAIL` uruchomił się w instalacji bez usługi e-mail. |
 | [`EXTENSION_EVENT_INVALID`](/docs/pl/developer/extensions/reference/raising-events#limits-and-failures) | Krok `EMIT_EVENT` dostał elementy niepasujące do danych wyzwalacza. Niczego nie zgłoszono. |
 | [`EXTENSION_EVENT_LIMIT`](/docs/pl/developer/extensions/reference/raising-events#limits-and-failures) | Krok `EMIT_EVENT` dostał ponad 500 elementów albo uruchomienie zgłosiłoby ponad 2000 zdarzeń. |
-| [`EXTENSION_EVENT_NOT_ALLOWED`](/docs/pl/developer/extensions/reference/raising-events#limits-and-failures) | Krok `EMIT_EVENT` uruchomił się poza harmonogramem i hakiem połączenia albo dla niezadeklarowanego wyzwalacza. |
+| [`EXTENSION_EVENT_NOT_ALLOWED`](/docs/pl/developer/extensions/reference/raising-events#limits-and-failures) | Krok `EMIT_EVENT` uruchomił się w uruchomieniu, którego nie rozpoczął harmonogram, webhook ani zaczep połączenia członka (np. jako krok reguły organizacji, akcja bloku, polecenie rekordu albo **Sprawdź połączenie**), albo dla wyzwalacza, którego zainstalowana wersja nie deklaruje. |
 | [`EXTENSION_ACTION_CREDENTIAL_REVOKED`](/docs/pl/developer/extensions/reference/member-connections#a-refused-token) | W uruchomieniu dla członka usługa odpowiedziała `401` na jego token. Członek jest proszony o ponowne połączenie. |
 | [`EXTENSION_MANAGED_RULE_RUN`](/docs/pl/developer/extensions/reference/actions#problems) | Ktoś próbował bezpośrednio uruchomić, przetestować lub ponowić regułę rozszerzenia. Działa ona tylko przez swój krok. |
 

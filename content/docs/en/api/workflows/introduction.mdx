@@ -15,27 +15,18 @@ Create an API token and give it only the workflow permissions it needs. Send the
 Authorization: Bearer ek_...
 ```
 
-External API workflow endpoints use version `v1`. Workflow definitions are organization-level configuration and use organization tokens. Workflow instances, runtime history, and tasks are operational data and use the company workspace context intended for the integration.
+External API workflow endpoints use version `v1`. Every API token is a [company token](/docs/en/api/authentication) and works only with runtime data of its company. The External API has no endpoints to create, edit, or publish workflow definitions: you configure workflows in Opero, in Manage. With the same company token you work with workflow instances, history, and tasks.
 
-A company token should only work with runtime data for its company. Cross-company workflow reporting belongs to explicit organization reporting surfaces, not ordinary runtime task or instance screens.
-
-Use workflow definition permissions for configuration work, runtime permissions for active workflow instances, and task permissions for task queues.
+Use `api.company.workflows.read` for reads. Use `api.company.workflows.execute` to start workflows, execute transitions, and reassign tasks.
 
 ## Permissions
 
 | Permission | Allows |
 | --- | --- |
-| `api.workflows.read` | Read workflow definitions, drafts, publications, and workflow templates. |
-| `api.workflows.manage` | Create workflows, update workflow metadata, save or discard drafts, restore drafts from publications, and create workflows from templates. |
-| `api.workflows.publish` | Publish workflow drafts. |
-| `api.workflows.runtime.read` | Read workflow create options, target workflow state, workflow instances, replay data, and history. |
-| `api.workflows.runtime.execute` | Start workflow instances, update instance authors, and execute normal transitions. |
-| `api.workflows.runtime.override` | Execute restricted transitions from the API when dashboard role or current-assignee restrictions would otherwise block the token. |
-| `api.workflows.tasks.read` | List and read workflow tasks. |
-| `api.workflows.tasks.manage` | Reassign open workflow tasks. |
-| `api.workflows.bypassMutationGuard` | Bypass workflow stage edit restrictions when mutating records through the API. This is separate from workflow runtime execution. |
+| `api.company.workflows.read` | Read workflow create options, target workflow state, workflow instances, replay data, history, and the list and details of workflow tasks. |
+| `api.company.workflows.execute` | Start workflow instances, update instance authors, execute transitions, and reassign workflow tasks. |
 
-Assignment candidate lookup is available to tokens that have at least one of these permissions: `api.workflows.read`, `api.workflows.manage`, `api.workflows.runtime.execute`, or `api.workflows.tasks.manage`.
+Assignment candidate lookup is available to tokens that have `api.company.workflows.read` or `api.company.workflows.execute`.
 
 ## Manage Workflow Definitions
 

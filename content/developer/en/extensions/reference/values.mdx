@@ -101,7 +101,7 @@ An action a [webhook](/docs/en/developer/extensions/reference/hooks) runs declar
 | --- | --- | --- |
 | `hook` | text | The name of the webhook that received the request. |
 | `request.method` | text | One of the webhook's `methods`. |
-| `request.headers` | object of texts | The request headers Opero lets through, names in lower case. Never `authorization`, cookies or a shared secret. |
+| `request.headers` | object of texts | The request headers Opero lets through, names in lower case. [Webhooks](/docs/en/developer/extensions/reference/hooks#the-actions-input) lists which ones. |
 | `request.query` | object | The query parameters. Each is a text, or a list of texts when it is repeated. |
 | `request.body` | any or null | The parsed JSON body. `null` when there is no body or it is not JSON. |
 | `request.rawBody` | text or null | The body as text when it was not parsed as JSON. |

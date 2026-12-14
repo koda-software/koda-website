@@ -54,7 +54,7 @@ Press **Create report**. The report is created with the status **Draft** and its
 
 In **Data source** you can change the **SQL query** and the **Execution scope**, and see the query's **Available columns**. "Changing the source resets the report layout": the dimensions, columns and measures are cleared.
 
-Choose **Organization-wide** only on purpose. Such a report shows every company's numbers to anyone who can open the page it is on, and its rows cannot link to records.
+Choose **Organization-wide** only on purpose. Such a report sums every company's data, but only people with the `org.companyData.readAll` permission see that data. Others do not, even when they can open the page the report is on. Its rows cannot link to records.
 
 ## Set the parameters
 
