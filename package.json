@@ -12,6 +12,7 @@
     "typegen": "next typegen",
     "type-check": "fumadocs-mdx && tsc --noEmit --incremental false",
     "quality:nonvisual": "node scripts/quality-nonvisual.mjs",
+    "sitemap:lastmod": "node scripts/sitemap-lastmod.mjs",
     "quality:lighthouse": "node scripts/quality-lighthouse.mjs",
     "quality:precommit": "pnpm run typegen && pnpm run type-check && pnpm run lint && pnpm run test:tools && pnpm run docs:check-snapshot && pnpm run docs:check-links",
     "postinstall": "fumadocs-mdx",

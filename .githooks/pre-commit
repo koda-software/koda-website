@@ -11,5 +11,9 @@ if ! command -v npm >/dev/null 2>&1; then
   fi
 fi
 
+# Keep the sitemap's <lastmod> dates in step with the content being committed.
+node scripts/sitemap-lastmod.mjs
+git add lib/seo/sitemap-lastmod.json
+
 echo "Running pre-commit quality gate..."
 pnpm run quality:precommit
