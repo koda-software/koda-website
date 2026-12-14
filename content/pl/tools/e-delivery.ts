@@ -5,7 +5,7 @@ export const eDeliveryPage: EDeliveryPageContent = {
   seo: {
     title: "Wyszukiwarka e-Doręczeń: baza adresów urzędów i firm",
     description:
-      "Darmowa wyszukiwarka adresów do e-Doręczeń urzędów i firm. Wpisz nazwę, NIP, KRS lub REGON i skopiuj adres AE:PL z gov.pl, KRS lub CEIDG. Bez logowania.",
+      "Darmowa wyszukiwarka adresów do e-Doręczeń urzędów i firm z bazy adresów elektronicznych (BAE). Wpisz nazwę, NIP, KRS lub REGON i skopiuj adres. Bez logowania.",
   },
   navLabel: "Adres do e-Doręczeń",
   navDescription: "Znajdź adres AE:PL urzędu albo firmy po nazwie, NIP, KRS lub REGON.",
@@ -18,6 +18,7 @@ export const eDeliveryPage: EDeliveryPageContent = {
     title: "Jak znaleźć adres do e-Doręczeń",
     paragraphs: [
       "Adres do e-Doręczeń to elektroniczny odpowiednik adresu do korespondencji poleconej. Ma postać AE:PL-12345-67890-ABCDE-12. Pismo wysłane na ten adres przez e-Doręczenia ma taki sam skutek prawny jak list polecony za potwierdzeniem odbioru.",
+      "Każdy adres do e-Doręczeń jest wpisany do bazy adresów elektronicznych (BAE), rejestru prowadzonego przez ministra właściwego do spraw informatyzacji. Ta wyszukiwarka pokazuje adresy z BAE tak, jak publikują je oficjalne źródła: lista podmiotów publicznych na gov.pl, KRS i CEIDG.",
       "Adresy urzędów, szkół, sądów i innych podmiotów publicznych publikuje Ministerstwo Cyfryzacji na gov.pl. Lista jest aktualizowana w dni robocze. Adresy spółek i innych podmiotów z KRS są w ich wpisie w Krajowym Rejestrze Sądowym, a jednoosobowych firm we wpisie w CEIDG.",
       "Wpisz nazwę urzędu i miejscowość, a znajdziemy go w liście z gov.pl. Wpisz NIP, a sprawdzimy w wykazie podatników VAT numer KRS firmy i pobierzemy jej wpis z KRS. Jeśli firmy nie ma w KRS, sprawdzimy CEIDG. Numer KRS możesz wpisać z zerami na początku albo bez nich.",
       "Adresów osób prywatnych nie wyszukujemy. Prawo udostępnia je tylko podmiotom publicznym. Adwokatów, radców prawnych i innych zawodów zaufania publicznego znajdziesz w wyszukiwarce bazy adresów elektronicznych w aplikacji e-Doręczenia, jeśli masz własną skrzynkę.",
@@ -81,6 +82,11 @@ export const eDeliveryPage: EDeliveryPageContent = {
         question: "Co to jest adres do e-Doręczeń?",
         answer:
           "To adres skrzynki do doręczeń elektronicznych wpisany do bazy adresów elektronicznych (BAE), np. AE:PL-12236-59999-IBJFI-32. Pismo wysłane na ten adres ma taki skutek jak list polecony za potwierdzeniem odbioru.",
+      },
+      {
+        question: "Co to jest baza adresów elektronicznych (BAE) i jak ją przeszukać?",
+        answer:
+          "Baza adresów elektronicznych to państwowy rejestr wszystkich adresów do e-Doręczeń: urzędów, firm, zawodów zaufania publicznego i osób prywatnych. Pełna wyszukiwarka BAE jest w aplikacji e-Doręczenia i wymaga własnej skrzynki. Bez logowania sprawdzisz tutaj adresy podmiotów publicznych z listy na gov.pl oraz adresy firm wpisane do KRS i CEIDG.",
       },
       {
         question: "Jak sprawdzić adres do e-Doręczeń urzędu?",
