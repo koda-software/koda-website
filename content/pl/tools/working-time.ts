@@ -8,8 +8,8 @@ const months = ["Styczeń", "Luty", "Marzec", "Kwiecień", "Maj", "Czerwiec", "L
 
 export const workingTimePage: WorkingTimePageContent = {
   seo: {
-    title: `Wymiar czasu pracy ${firstYear} i ${secondYear}`,
-    description: `Wymiar czasu pracy ${firstYear} i ${secondYear} po miesiącach: godziny, dni pracy i święta. Policz wymiar dla okresu rozliczeniowego, części etatu i 7 h 35 min.`,
+    title: `Wymiar czasu pracy i dni robocze ${firstYear} i ${secondYear}`,
+    description: `Ile dni roboczych w roku? W ${firstYear} i ${secondYear} po 253 dni roboczych i 251 dni pracy (2008 h). Wymiar po miesiącach, okresy rozliczeniowe, część etatu.`,
   },
   navLabel: "Wymiar czasu pracy",
   navDescription: "Godziny i dni pracy w miesiącu i okresie rozliczeniowym, z kalendarzem świąt.",
@@ -47,7 +47,7 @@ export const workingTimePage: WorkingTimePageContent = {
     },
   },
   years: {
-    title: "Wymiar czasu pracy {year}",
+    title: "Wymiar czasu pracy i dni robocze {year}",
     anchor: "rok-{year}",
     intro: "W {year} roku wymiar czasu pracy na pełny etat to {hours}, czyli {days}.",
     businessNone: "Dni roboczych od poniedziałku do piątku bez świąt jest tyle samo, bo żadne święto nie wypada w sobotę.",
@@ -96,6 +96,11 @@ export const workingTimePage: WorkingTimePageContent = {
         question: "Ile wynosi wymiar czasu pracy w 2027 roku?",
         answer:
           "Na pełny etat 2008 godzin, czyli 251 dni pracy po 8 godzin. Najkrótszy jest maj (144 godziny), bo 1 maja wypada w sobotę, a 3 maja i Boże Ciało w dni robocze. Najdłuższe są marzec, kwiecień i miesiące od czerwca do września, po 176 godzin.",
+      },
+      {
+        question: "Ile jest dni roboczych w roku?",
+        answer:
+          "W 2026 i w 2027 roku tyle samo: 253 dni robocze od poniedziałku do piątku bez świąt i 251 dni pracy w wymiarze, czyli 2008 godzin na pełny etat. Różnica to dwa święta w sobotę, które obniżają wymiar, ale nie zmieniają liczby dni roboczych. W 2026 roku to 15 sierpnia i 26 grudnia, w 2027 roku 1 maja i 25 grudnia.",
       },
       {
         question: "Ile dni roboczych jest w 2027 roku?",
