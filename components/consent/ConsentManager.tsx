@@ -51,7 +51,6 @@ export function ConsentManager({ content, locale, privacyHref }: ConsentManagerP
   const [preferencesOpen, setPreferencesOpen] = useState(false);
   /** The banner's switches, kept here so they survive a trip to the details and back. */
   const [draft, setDraft] = useState<Record<ConsentCategory, boolean>>({ analytics: false, marketing: false });
-  const [loadTags, setLoadTags] = useState(false);
 
   // null: still on the server or hydrating, so render nothing that could mismatch.
   const choice = stored === null ? null : (stored ?? sessionChoice);
@@ -74,18 +73,6 @@ export function ConsentManager({ content, locale, privacyHref }: ConsentManagerP
     };
   }, [choice, revealed]);
 
-  // Once allowed, the tag loads when the main thread is idle and stays loaded;
-  // a later withdrawal is handled by consent signals, not by unmounting.
-  useEffect(() => {
-    if (!granted || loadTags) return;
-    if ("requestIdleCallback" in window) {
-      const id = window.requestIdleCallback(() => setLoadTags(true), { timeout: 3000 });
-      return () => window.cancelIdleCallback(id);
-    }
-    const id = globalThis.setTimeout(() => setLoadTags(true), 1500);
-    return () => globalThis.clearTimeout(id);
-  }, [granted, loadTags]);
-
   function decide(categories: Record<ConsentCategory, boolean>) {
     const next = makeChoice(categories);
     if (!writeConsent(next)) setSessionChoice(next);
@@ -100,9 +87,7 @@ export function ConsentManager({ content, locale, privacyHref }: ConsentManagerP
 
   return (
     <>
-      {loadTags ? (
-<GoogleTagManager gtmId={GOOGLE_TAG_MANAGER_ID} />
-      ) : null}
+      {granted ? <GoogleTagManager gtmId={GOOGLE_TAG_MANAGER_ID} /> : null}
 
       {bannerVisible ? (
         <ConsentBanner
