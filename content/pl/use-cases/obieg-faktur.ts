@@ -25,12 +25,11 @@ export const invoiceWorkflowUseCase: UseCasePageContent = {
   // The approval matrix template was taken out for now; add a `download` section back once the
   // XLSX exists (a section without its file would block publishing again).
   status: "published",
-  // Title and H1 lead with "system": the blog guide's title starts with "Elektroniczny obieg
-  // faktur" and outranks this page for that phrase, so the two must not open with the same words.
+  // Lead with the product use case; the blog guide remains the how-to resource.
   seo: {
-    title: "System obiegu faktur kosztowych z KSeF",
+    title: "System elektronicznego obiegu faktur kosztowych z KSeF",
     description:
-      "System obiegu faktur kosztowych: faktury z KSeF trafiają do Opero same, przechodzą opis i akceptację według kwoty, a terminy płatności pilnuje system.",
+      "Zobacz obieg faktury z KSeF w Opero: pobranie, opis, akceptacja według kwoty i przekazanie do księgowości. Sprawdź, co jest gotowe, a co wymaga konfiguracji.",
   },
   shareImage: {
     src: "/opero/use-cases/obieg-faktur/og.jpg",
@@ -39,11 +38,11 @@ export const invoiceWorkflowUseCase: UseCasePageContent = {
     alt: "Skrzynka odbiorcza z fakturą od dostawcy i karteczka z pytaniem, kto akceptuje fakturę: pierwsza klatka filmu o obiegu faktur w Opero",
   },
   navLabel: "Obieg faktur kosztowych",
-  cardDescription: "Faktura z KSeF sama staje się rekordem z osobą odpowiedzialną, ścieżką akceptacji według kwoty i terminem płatności.",
+  cardDescription: "Obieg od pobrania faktury z KSeF przez opis i akceptację według kwoty po przekazanie do księgowości.",
   hero: {
-    title: "System obiegu faktur kosztowych z KSeF",
+    title: "System elektronicznego obiegu faktur kosztowych z KSeF",
     description:
-      "Elektroniczny obieg faktur w Opero zaczyna się tam, gdzie kończy się KSeF. Faktura od dostawcy sama staje się rekordem z osobą odpowiedzialną, ścieżką akceptacji i terminem płatności. To system obiegu faktur dla firm, które chcą wiedzieć, u kogo leży dokument, a księgowość zostawić w programie, którego używają dziś.",
+      "Pobieraj faktury z KSeF, kieruj je do opisu i akceptacji, a zatwierdzone przekazuj księgowości. W Opero widać, u kogo jest faktura i kiedy przypada płatność. Nie musisz wymieniać programu księgowego.",
     primaryCta: "Umów demo",
     secondaryCta: "Zobacz proces krok po kroku",
     shot: {
@@ -60,17 +59,17 @@ export const invoiceWorkflowUseCase: UseCasePageContent = {
     },
   },
   problem: {
-    title: "Obieg faktur w firmie dziś: mail, arkusz i pytanie „u kogo to leży?”",
+    title: "Co Opero ma wbudowane, a co trzeba skonfigurować",
     description:
-      "W większości firm obieg dokumentów kosztowych wygląda podobnie. Faktura przychodzi na skrzynkę, ktoś przesyła ją dalej z dopiskiem „do akceptacji”, a księgowość prowadzi arkusz, w którym zaznacza, co wróciło. Przepływ dokumentów opiera się na pamięci ludzi, więc nikt nie umie powiedzieć, ile faktur czeka i na kogo.",
+      "Opero zastępuje arkusz i przekazywanie faktur mailem, nie zastępuje programu księgowego. Przed wyborem systemu warto sprawdzić, które elementy są gotowe, a które zależą od zasad w Waszej firmie.",
     items: [
-      { title: "Faktura bez właściciela", icon: "userX", description: "Nikt nie czuje się w obowiązku jej opisać, więc leży." },
-      { title: "Akceptacja w wątku mailowym", icon: "mail", description: "„OK” od kierownika trudno znaleźć po trzech miesiącach, a przy kontroli jeszcze trudniej." },
-      { title: "Termin płatności w czyjejś głowie", icon: "clock", description: "Telefon od dostawcy przychodzi, zanim ktokolwiek zauważy opóźnienie." },
-      { title: "Te same dane wpisywane dwa razy", icon: "copy", description: "Raz do arkusza, raz do programu księgowego." },
+      { title: "W module faktur kosztowych", icon: "copy", description: "Karta faktury z danymi i załącznikami, kontrola duplikatów, termin płatności i status rozliczenia." },
+      { title: "Do włączenia: import z KSeF", icon: "mail", description: "Podłączacie certyfikat i włączacie pobieranie. Reguła tworzy fakturę kosztową z pobranego XML-a, bez przepisywania danych." },
+      { title: "Do ustawienia: obieg i przypomnienia", icon: "clock", description: "Określacie, kto opisuje fakturę, kto ją akceptuje przy danej kwocie i kiedy reguła ma przypomnieć o płatności." },
+      { title: "Do połączenia: program księgowy", icon: "plug", description: "W Opero oznaczacie fakturę jako gotową do księgowania. Automatyczne przekazanie danych wymaga połączenia przez API; dekretacja i księgi zostają w Waszym programie." },
     ],
     closing:
-      "Uporządkowany proces obiegu nie wymaga wymiany programu księgowego. Cyfrowy obieg dokumentów to też nie skany w folderze: elektroniczny proces obiegu zaczyna się wtedy, gdy każda faktura ma etap, właściciela i termin. Tak rozumiemy elektroniczny obieg faktur w firmie i tak działa system obiegu faktur w Opero.",
+      "Na ekranach niżej prześledzisz jedną fakturę na 12 300 zł: od pobrania z KSeF, przez zadanie dla kierownika, po przekazanie do księgowości.",
   },
   division: {
     title: "KSeF dostarcza fakturę. Elektroniczny obieg faktur kosztowych zaczyna się potem",
@@ -111,7 +110,7 @@ export const invoiceWorkflowUseCase: UseCasePageContent = {
         title: "Wpływ: automatyczne pobieranie faktur z KSeF",
         label: "Wpływ z KSeF",
         paragraphs: [
-          "Po włączeniu pobierania Opero odpytuje KSeF domyślnie co 30 minut, a najczęściej co 15, bo taką granicę wyznaczają limity samego KSeF. Każda faktura zakupu staje się fakturą kosztową: NIP sprzedawcy, numer i kwoty są odczytywane z XML-a FA(3), bez przepisywania. Jeśli dostawcy nie ma w kartotece, reguła może go dodać. Kolejny krok generuje PDF z kodem QR do weryfikacji i dołącza go do faktury.",
+          "Po włączeniu pobierania Opero odpytuje KSeF domyślnie co 30 minut, a najczęściej co 15, bo taką granicę wyznaczają limity samego KSeF. Pobrana faktura czeka na regułę, która tworzy fakturę kosztową i odczytuje NIP sprzedawcy, numer oraz kwoty z XML-a FA(3). Reguła może też dodać brakującego dostawcę i wygenerować PDF z kodem QR do weryfikacji.",
         ],
         shot: {
           brief: "Faktura kosztowa z KSeF: pozycje, podsumowanie i numer KSeF w szczegółach.",
@@ -155,7 +154,7 @@ export const invoiceWorkflowUseCase: UseCasePageContent = {
         title: "Kontrola kosztów i terminów płatności",
         label: "Termin płatności",
         paragraphs: [
-          "Każda faktura kosztowa ma termin płatności i status rozliczenia, więc widać, co jest pilne, a co po terminie. Przypomnienia o przeterminowanych dokumentach przychodzą powiadomieniem, zwykle zbiorczo raz na dobę, żeby nie zasypywać skrzynki. Kontrola kosztów przestaje zależeć od tego, czy ktoś zajrzał do arkusza.",
+          "Każda faktura kosztowa ma termin płatności i status rozliczenia, więc widać, co jest pilne, a co po terminie. Po ustawieniu reguły Opero może wysłać zbiorcze przypomnienie o dokumentach po terminie. Kontrola kosztów przestaje zależeć od tego, czy ktoś zajrzał do arkusza.",
         ],
         shot: {
           brief: "Faktura po terminie płatności: status rozliczenia i liczba dni po terminie.",
@@ -166,7 +165,7 @@ export const invoiceWorkflowUseCase: UseCasePageContent = {
         title: "Dokumenty księgowe trafiają do księgowości, historia zostaje",
         label: "Księgowość",
         paragraphs: [
-          "Zatwierdzona faktura idzie do księgowości z kompletem: opisem, decyzjami i plikiem źródłowym. W Opero zostaje jako rekord procesu. Historia zmian dokumentów pokazuje, kto fakturę zarejestrował, kto ją zaakceptował i kiedy. Audyt dokumentów sprowadza się wtedy do otwarcia rekordu, a nie do przeszukiwania skrzynek.",
+          "Zatwierdzoną fakturę można oznaczyć jako gotową do księgowania. Program księgowy może pobrać dane przez API po skonfigurowaniu połączenia. Opis, decyzje i plik źródłowy zostają przy rekordzie w Opero. Historia zmian dokumentów pokazuje, kto fakturę zarejestrował, kto ją zaakceptował i kiedy. Audyt dokumentów sprowadza się wtedy do otwarcia rekordu, a nie do przeszukiwania skrzynek.",
           "Formalna archiwizacja dokumentów zostaje w KSeF i w księgowości: Opero to nie elektroniczne archiwum dokumentów z harmonogramem retencji, tylko rekord z plikiem, opisem i decyzjami.",
         ],
         shot: {
@@ -305,7 +304,7 @@ export const invoiceWorkflowUseCase: UseCasePageContent = {
       {
         question: "Jak faktury z KSeF trafiają do Opero?",
         answer:
-          "Po włączeniu pobierania Opero pobiera faktury zakupu w formacie FA(3) domyślnie co 30 minut i zakłada z nich faktury kosztowe. Uwierzytelnia się certyfikatami KSeF, a nie tokenami. Nieudany przebieg niczego nie gubi: następny zaczyna w tym samym miejscu.",
+          "Po podłączeniu certyfikatu i włączeniu pobierania Opero pobiera faktury zakupu w formacie FA(3) domyślnie co 30 minut. Fakturę kosztową tworzy skonfigurowana reguła. Uwierzytelnia się certyfikatami KSeF, a nie tokenami. Nieudany przebieg niczego nie gubi: następny zaczyna w tym samym miejscu.",
       },
       {
         question: "Co z fakturami, których nie ma w KSeF?",
