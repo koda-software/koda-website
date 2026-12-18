@@ -109,9 +109,9 @@ export const jpkViewerPage: JpkViewerPageContent = {
     title: "Częste pytania",
     items: [
       {
-        question: "Jak otworzyć plik JPK?",
+        question: "Jak otworzyć plik JPK XML?",
         answer:
-          "Plik JPK to zwykły plik XML. Notatnik lub przeglądarka pokażą tylko kod. Żeby zobaczyć tabele, upuść plik w podglądzie na tej stronie: zobaczysz deklarację, sprzedaż, zakupy i sumy kontrolne.",
+          "Przeciągnij plik XML w formacie JPK_V7M lub JPK_V7K do podglądu na tej stronie. Zobaczysz deklarację, sprzedaż, zakupy i sumy kontrolne w czytelnych tabelach. Plik pozostaje w Twojej przeglądarce.",
       },
       {
         question: "Czy plik JPK jest gdzieś wysyłany?",
