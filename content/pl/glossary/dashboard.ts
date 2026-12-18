@@ -6,9 +6,9 @@ export const dashboard: GlossaryTerm = {
   term: "Dashboard",
   subtitle: "Pulpit nawigacyjny - najważniejsze liczby firmy na jednym ekranie",
   seo: {
-    title: "Dashboard - co to jest i co powinien pokazywać",
+    title: "Dashboard – co to jest? Znaczenie po polsku i przykłady",
     description:
-      "Dashboard (pulpit nawigacyjny) to ekran z najważniejszymi wskaźnikami na wykresach i w liczbach. Jak go zaprojektować i czym różni się od raportu.",
+      "Dashboard po polsku to pulpit nawigacyjny lub menedżerski. Zobacz, do czego służy, jak wygląda w firmie i czym różni się od raportu.",
   },
   definition:
     "Dashboard, po polsku pulpit nawigacyjny albo pulpit menedżerski, to jeden ekran z najważniejszymi wskaźnikami w formie wykresów, liczb i krótkich zestawień. Służy do szybkiej oceny sytuacji: czy coś rośnie, spada albo wymaga reakcji, bez otwierania wielu raportów.",
